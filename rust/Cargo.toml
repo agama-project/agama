@@ -23,6 +23,7 @@ members = [
     "agama-storage",
     "agama-storage-client",
     "agama-transfer",
+    "agama-tui",
     "agama-utils",
     "agama-users",
 #   suse connect members below are build only if agama-software require it to avoid build on 32-bit arch
