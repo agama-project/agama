@@ -147,4 +147,14 @@ impl WebSocketClient {
             }
         }
     }
+
+    /// Receive an event from the websocket.
+    ///
+    /// It returns the message as an event.
+    pub async fn receive(&mut self) -> Result<Event, WebSocketError> {
+        let msg = self.socket.next().await.ok_or(WebSocketError::Closed)?;
+        let content = msg?.to_string();
+        let event: Event = serde_json::from_str(&content)?;
+        Ok(event)
+    }
 }
