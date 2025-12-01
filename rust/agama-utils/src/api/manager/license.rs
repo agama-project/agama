@@ -20,7 +20,7 @@
 
 //! Implements support for reading software licenses.
 
-use std::fmt::Display;
+use std::{fmt::Display, str::FromStr};
 
 use agama_locale_data::LocaleId;
 use regex::Regex;
@@ -96,6 +96,16 @@ impl From<&LocaleId> for LanguageTag {
             language: locale.language.clone(),
             territory: Some(locale.territory.clone()),
         }
+    }
+}
+
+// Required by serde_as. Perhaps we should replace the implementation of try_from
+// with this one.
+impl FromStr for LanguageTag {
+    type Err = InvalidLanguageCode;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        LanguageTag::try_from(s)
     }
 }
 

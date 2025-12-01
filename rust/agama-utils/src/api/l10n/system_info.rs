@@ -23,6 +23,7 @@ use gettextrs::dgettext;
 use schemars::JsonSchema;
 use serde::ser::SerializeStruct;
 use serde::Serialize;
+use serde::{ser::SerializeStruct, Deserialize};
 use serde_with::{serde_as, DisplayFromStr};
 
 /// Localization-related information of the system where the installer is running.
