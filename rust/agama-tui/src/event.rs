@@ -25,4 +25,5 @@ pub enum AppEvent {
     ApiStateChanged,
     RequestStarted,
     RequestFinished,
+    ProductSelected,
 }
