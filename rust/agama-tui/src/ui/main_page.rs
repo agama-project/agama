@@ -63,6 +63,7 @@ pub struct MainPageState {
     overview_state: OverviewPageState,
     storage_state: StoragePageState,
     product_state: ProductPageState,
+    progress_state: ProgressState,
     product_popup: bool,
 }
 
@@ -185,8 +186,23 @@ impl StatefulWidget for MainPage {
     type State = MainPageState;
 
     fn render(self, area: Rect, buf: &mut Buffer, state: &mut Self::State) {
-        let layout = Layout::vertical([Constraint::Length(2), Constraint::Min(0)]);
-        let [tab_area, main_area] = layout.areas(area);
+        use Constraint::{Length, Min};
+
+        let has_progress = state.progress_state.has_progress();
+        let mut constraints = vec![Length(2), Min(0)];
+
+        let tab_area: Rect;
+        let main_area: Rect;
+        let mut progress_area = Rect::default();
+
+        if has_progress {
+            constraints.push(Length(4));
+            let layout = Layout::vertical(&constraints);
+            [tab_area, main_area, progress_area] = layout.areas(area);
+        } else {
+            let layout = Layout::vertical(&constraints);
+            [tab_area, main_area] = layout.areas(area);
+        }
 
         let highlight_style = Style::default().add_modifier(Modifier::UNDERLINED);
         let selected_tab_index = state.selected_tab.index();
@@ -204,6 +220,15 @@ impl StatefulWidget for MainPage {
             SelectedTab::Network(state) => {
                 StatefulWidget::render(&NetworkPage, main_area, buf, state)
             }
+        }
+
+        if has_progress {
+            StatefulWidget::render(
+                ProgressWidget,
+                progress_area,
+                buf,
+                &mut state.progress_state,
+            )
         }
 
         if state.product_popup {
