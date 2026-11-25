@@ -80,6 +80,11 @@ pub struct NetworkState {
     pub devices: Vec<Device>,
     /// List of network connections (profiles).
     pub connections: Vec<Connection>,
+    /// Problems found while applying the configuration.
+    ///
+    /// They are not read from the system, so they survive the syncs with it (see
+    /// [Self::sync_from]).
+    pub problems: Vec<Problem>,
 }
 
 impl NetworkState {
@@ -104,6 +109,7 @@ impl NetworkState {
             access_points,
             devices,
             connections,
+            problems: vec![],
         }
     }
 
@@ -168,12 +174,38 @@ impl NetworkState {
     /// * `state`: The new network state to sync from.
     pub fn sync_from(&mut self, mut state: NetworkState) -> bool {
         state.user_config = self.user_config.clone();
+        state.problems = self.problems.clone();
         if *self != state {
             *self = state;
             true
         } else {
             false
         }
+    }
+
+    /// Replaces the problems found while applying the configuration.
+    ///
+    /// Returns whether they changed.
+    ///
+    /// * `problems`: the new problems.
+    pub fn set_problems(&mut self, problems: Vec<Problem>) -> bool {
+        if self.problems == problems {
+            return false;
+        }
+        self.problems = problems;
+        true
+    }
+
+    /// Removes the problems about the given connection, e.g. once it comes up.
+    ///
+    /// Returns whether there was any.
+    ///
+    /// * `id`: connection ID.
+    pub fn clear_connection_problems(&mut self, id: &str) -> bool {
+        let before = self.problems.len();
+        self.problems
+            .retain(|p| p.connection.as_deref() != Some(id));
+        self.problems.len() != before
     }
 
     /// Returns the controller's connection for the given connection Uuid.
@@ -1758,6 +1790,7 @@ impl TryFrom<NetworkState> for SystemInfo {
             connections,
             devices: state.devices,
             state: state.general_state.try_into()?,
+            problems: state.problems,
         })
     }
 }

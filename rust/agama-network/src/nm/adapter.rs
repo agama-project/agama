@@ -22,7 +22,8 @@ use crate::{
     adapter::Watcher,
     model::{Connection, NetworkState, StateConfig},
     nm::{NetworkManagerClient, NetworkManagerWatcher},
-    types::ConnectionState,
+    problems,
+    types::{ConnectionState, Problem},
     Adapter, NetworkAdapterError,
 };
 use anyhow::anyhow;
@@ -148,7 +149,7 @@ impl Adapter for NetworkManagerAdapter<'_> {
     /// simpler approach.
     ///
     /// * `network`: network model.
-    async fn write(&self, network: &NetworkState) -> Result<(), NetworkAdapterError> {
+    async fn write(&self, network: &NetworkState) -> Result<Vec<Problem>, NetworkAdapterError> {
         let old_state = self.read(StateConfig::default()).await?;
         let checkpoint = self
             .client
@@ -177,6 +178,7 @@ impl Adapter for NetworkManagerAdapter<'_> {
             return Err(NetworkAdapterError::Write(anyhow!(e)));
         }
 
+        let mut problems = vec![];
         let mut active_paths = vec![];
         for conn in ordered_connections(network) {
             let ctrl = conn
@@ -210,6 +212,7 @@ impl Adapter for NetworkManagerAdapter<'_> {
                 tracing::info!("Deleting connection {} ({})", conn.id, conn.uuid);
                 if let Err(e) = self.client.remove_connection(conn.uuid).await {
                     tracing::error!("Could not delete the connection {}: {}", conn.id, &e);
+                    problems.push(problems::remove_failed(conn, e));
                 }
             } else {
                 tracing::info!("Updating connection {} ({})", conn.id, conn.uuid);
@@ -241,17 +244,19 @@ impl Adapter for NetworkManagerAdapter<'_> {
                             // Only wait for top-level connections / controllers that hold IP settings.
                             // Ports must not delay apply return (e.g. unplugged backup bond slaves).
                             if conn.controller.is_none() || conn.keeps_ip_config_as_port() {
-                                active_paths.push(active_path);
+                                active_paths.push((active_path, conn));
                             }
                         }
                         Err(e) => {
                             tracing::error!("Failed to activate connection {}: {}", &conn.id, e);
+                            problems.push(problems::activation_failed(conn, Some(e.to_string())));
                         }
                     }
                 } else if conn.is_down() {
                     tracing::info!("Deactivating connection {}", &conn.id);
                     if let Err(e) = self.client.deactivate_connection(path).await {
                         tracing::error!("Failed to deactivate connection {}: {}", &conn.id, e);
+                        problems.push(problems::deactivation_failed(conn, e));
                     }
                 }
             }
@@ -268,7 +273,7 @@ impl Adapter for NetworkManagerAdapter<'_> {
             while !active_paths.is_empty() && start.elapsed() < timeout {
                 let mut i = 0;
                 while i < active_paths.len() {
-                    let path = &active_paths[i];
+                    let (path, conn) = &active_paths[i];
                     match self.client.active_connection_state(path).await {
                         // Finished if state is ACTIVATED or DEACTIVATED
                         Ok(ConnectionState::Activated) => {
@@ -276,7 +281,9 @@ impl Adapter for NetworkManagerAdapter<'_> {
                             active_paths.remove(i);
                         }
                         Ok(ConnectionState::Deactivated) => {
+                            // It was asked to come up, so going down means it failed.
                             tracing::info!("The connection for {} was deactivated", &path);
+                            problems.push(problems::activation_failed(conn, None));
                             active_paths.remove(i);
                         }
                         Ok(_) => {
@@ -296,9 +303,14 @@ impl Adapter for NetworkManagerAdapter<'_> {
                     sleep(Duration::from_millis(500)).await;
                 }
             }
+
+            for (path, conn) in active_paths {
+                tracing::warn!("The connection for {} did not come up in time", &path);
+                problems.push(problems::activation_timeout(conn));
+            }
         }
 
-        Ok(())
+        Ok(problems)
     }
 
     fn watcher(&self) -> Option<Box<dyn Watcher + Send>> {

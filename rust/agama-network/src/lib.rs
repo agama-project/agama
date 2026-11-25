@@ -27,6 +27,7 @@ pub mod error;
 pub mod message;
 pub mod model;
 mod nm;
+pub mod problems;
 mod service;
 pub mod types;
 
@@ -42,8 +43,9 @@ mod tests {
     use crate::{
         message,
         model::{Connection, GeneralState},
+        problems,
         test_utils::{stacked_connections, TestAdapter},
-        types::{Config, Device},
+        types::{Config, ConnectionState, Device},
         NetworkState, Service, Starter,
     };
     use agama_utils::{
@@ -210,6 +212,97 @@ mod tests {
 
         let system = ctx.handler.call(message::GetSystem).await?;
         assert!(system.connections.0.iter().any(|c| c.common.id == "eth2"));
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
+    async fn test_report_apply_problems(
+        ctx: &mut Context,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        let eth0 = stacked_connections().remove(0);
+        ctx.adapter
+            .set_problems(vec![problems::activation_failed(&eth0, None)]);
+
+        ctx.handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await?;
+
+        let system = ctx.handler.call(message::GetSystem).await?;
+        let [problem] = system.problems.as_slice() else {
+            panic!("expected one problem, got {:?}", system.problems);
+        };
+        assert_eq!(problem.class, "activationFailed");
+        assert_eq!(problem.connection.as_deref(), Some("eth0"));
+        assert_eq!(problem.device.as_deref(), Some("eth0"));
+
+        // The next apply replaces them.
+        ctx.adapter.set_problems(vec![]);
+        ctx.handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await?;
+        let system = ctx.handler.call(message::GetSystem).await?;
+        assert!(system.problems.is_empty());
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
+    async fn test_report_rejected_config(
+        ctx: &mut Context,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        let config: Config = serde_json::from_value(serde_json::json!({
+            "connections": [{ "id": "eth0" }, { "id": "eth0" }]
+        }))?;
+
+        let result = ctx.handler.call(message::SetConfig::new(config)).await;
+        assert!(result.is_err());
+        assert_eq!(ctx.network_events(), ["SystemChanged"]);
+
+        let system = ctx.handler.call(message::GetSystem).await?;
+        let [problem] = system.problems.as_slice() else {
+            panic!("expected one problem, got {:?}", system.problems);
+        };
+        assert_eq!(problem.class, "configRejected");
+        assert_eq!(problem.connection.as_deref(), Some("eth0"));
+        assert!(problem.details.is_some());
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
+    async fn test_clear_problems_once_activated(
+        ctx: &mut Context,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        let eth0 = stacked_connections().remove(0);
+        ctx.adapter
+            .set_problems(vec![problems::activation_failed(&eth0, None)]);
+        ctx.handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await?;
+        ctx.network_events();
+
+        let system = ctx.handler.call(message::GetSystem).await?;
+        assert_eq!(system.problems.len(), 1);
+        let uuid = ctx
+            .adapter
+            .state()
+            .connections
+            .iter()
+            .find(|c| c.id == "eth0")
+            .map(|c| c.uuid)
+            .expect("eth0 was written");
+
+        ctx.handler
+            .call(message::ChangeConnectionState {
+                uuid,
+                state: ConnectionState::Activated,
+            })
+            .await?;
+        assert_eq!(ctx.network_events(), ["SystemChanged"]);
+
+        let system = ctx.handler.call(message::GetSystem).await?;
+        assert!(system.problems.is_empty());
         Ok(())
     }
 }
