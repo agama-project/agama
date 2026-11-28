@@ -188,11 +188,7 @@ export default function QuestionDialog({
 
   if (!hasForm) return dialog;
 
-  return (
-    <QuestionFormContext.Provider value={{ formId, handleSubmit }}>
-      {dialog}
-    </QuestionFormContext.Provider>
-  );
+  return <QuestionFormContext value={{ formId, handleSubmit }}>{dialog}</QuestionFormContext>;
 }
 
 QuestionDialog.Form = QuestionForm;

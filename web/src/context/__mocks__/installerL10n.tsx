@@ -42,5 +42,5 @@ export const InstallerL10nProvider = ({ children }) => {
     changeL10n: jest.fn(),
   };
 
-  return <L10nContext.Provider value={value}>{children}</L10nContext.Provider>;
+  return <L10nContext value={value}>{children}</L10nContext>;
 };

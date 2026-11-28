@@ -92,11 +92,7 @@ function AuthProvider({ children }: React.PropsWithChildren) {
       .catch(() => setIsLoggedIn(false));
   }, []);
 
-  return (
-    <AuthContext.Provider value={{ login, logout, isLoggedIn, error }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext value={{ login, logout, isLoggedIn, error }}>{children}</AuthContext>;
 }
 
 export { AuthProvider, useAuth, AuthErrors };

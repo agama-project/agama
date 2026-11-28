@@ -62,7 +62,7 @@ export default function DetailsSection({ title, children }: DetailsSectionProps)
         gap={{ default: "gapMd" }}
         className="agm-details-section__content"
       >
-        <TitleIdContext.Provider value={titleId}>{children}</TitleIdContext.Provider>
+        <TitleIdContext value={titleId}>{children}</TitleIdContext>
       </Flex>
     </Flex>
   );
