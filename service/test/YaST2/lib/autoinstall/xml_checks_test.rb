@@ -62,7 +62,8 @@ describe Y2Autoinstallation::XmlChecks do
       let(:valid) { false }
 
       it "logs the validation errors" do
-        expect(subject.log).to receive(:warn).with(/ERROR/)
+        expect(subject.log).to receive(:warn).with(/is NOT valid/)
+        allow(subject.log).to receive(:warn)
 
         subject.check(xml, schema)
       end
