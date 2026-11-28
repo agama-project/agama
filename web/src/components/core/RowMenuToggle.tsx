@@ -40,6 +40,8 @@ export type RowMenuToggleProps = Omit<MenuToggleProps, "ref"> & {
    * that does not say what it opens.
    */
   hasTooltip?: boolean;
+  /** Ref to the toggle button. */
+  ref?: React.Ref<HTMLButtonElement>;
 };
 
 /**
@@ -49,18 +51,20 @@ export type RowMenuToggleProps = Omit<MenuToggleProps, "ref"> & {
  * The label is required, since a page with several of these needs each one
  * named after its item.
  */
-const RowMenuToggle = React.forwardRef<HTMLButtonElement, RowMenuToggleProps>(
-  ({ label, icon = "more_horiz", hasTooltip = false, ...props }, ref) => {
-    const toggle = (
-      <MenuToggle ref={ref} variant="plain" aria-label={label} {...props}>
-        <Icon name={icon} />
-      </MenuToggle>
-    );
+function RowMenuToggle({
+  label,
+  icon = "more_horiz",
+  hasTooltip = false,
+  ref,
+  ...props
+}: RowMenuToggleProps) {
+  const toggle = (
+    <MenuToggle ref={ref} variant="plain" aria-label={label} {...props}>
+      <Icon name={icon} />
+    </MenuToggle>
+  );
 
-    return hasTooltip ? <VisualTooltip content={label}>{toggle}</VisualTooltip> : toggle;
-  },
-);
-
-RowMenuToggle.displayName = "RowMenuToggle";
+  return hasTooltip ? <VisualTooltip content={label}>{toggle}</VisualTooltip> : toggle;
+}
 
 export default RowMenuToggle;
