@@ -78,9 +78,9 @@ module Y2Autoinstallation
       validator = XmlValidator.new(file, schema)
 
       if validator.valid?
-        log.info "XML file #{file} is valid."
+        log.info "File #{file} is valid."
       else
-        log.warn "XML file #{file} is NOT valid"
+        log.warn "File #{file} is NOT valid"
         log.warn "Note: The following errors reported by libxml2 are very often misleading,"
         log.warn "it is recommended to use the 'jing' tool which reports much more accurate errors."
         log.warn "Validation errors: #{validator.errors.join("\n")}"
