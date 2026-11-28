@@ -20,12 +20,14 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { LegacyRef } from "react";
+import React from "react";
 import { screen, within } from "@testing-library/react";
 import { Divider } from "@patternfly/react-core";
 import { installerRender, mockNavigateFn } from "~/test-utils";
 import MenuButton, { CustomToggleProps, MenuButtonItem } from "~/components/core/MenuButton";
 import { _ } from "~/i18n";
+
+import type { Ref } from "react";
 
 // NOTE: Keyboard navigation tests (arrow keys open menu) are not duplicated here because:
 //   - The behavior is comprehensively tested in use-select-keyboard.test.tsx
@@ -297,13 +299,11 @@ it("allows defining items as link preserving query string", async () => {
 });
 
 it("allows receiving a fully custom toggle", async () => {
-  const LinkToggle = React.forwardRef(
-    (props: CustomToggleProps, ref: LegacyRef<HTMLAnchorElement>) => (
-      <a ref={ref} href="#" onClick={props.onClick}>
-        Link as a custom toggle
-      </a>
-    ),
-  );
+  const LinkToggle = React.forwardRef((props: CustomToggleProps, ref: Ref<HTMLAnchorElement>) => (
+    <a ref={ref} href="#" onClick={props.onClick}>
+      Link as a custom toggle
+    </a>
+  ));
 
   const { user } = installerRender(
     <MenuButton

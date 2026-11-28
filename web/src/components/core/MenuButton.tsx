@@ -156,7 +156,7 @@ function keepInView(flyout: HTMLElement) {
  * @see https://www.w3.org/WAI/ARIA/apg/patterns/menubar/
  */
 function useMenuItemAria(
-  ref: React.RefObject<HTMLElement>,
+  ref: React.RefObject<HTMLElement | null>,
   { hasFlyout, isChecked }: { hasFlyout: boolean; isChecked?: boolean },
 ) {
   useEffect(() => {
