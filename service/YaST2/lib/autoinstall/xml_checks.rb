@@ -90,7 +90,7 @@ module Y2Autoinstallation
         log.warn "Profile #{file} is NOT valid"
         LIBXML2_NOTE.each { |line| log.warn line }
         log.warn "Validation errors: #{validator.errors.join("\n")}"
-				# additionally log also to the systemd journal so it is more visible
+        # additionally log also to the systemd journal so it is more visible
         log_to_journal(file, validator.errors)
       end
 
