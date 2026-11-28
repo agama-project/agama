@@ -23,6 +23,7 @@
 # (yast2-xml), which stays a kept dependency for this reason.
 
 require "singleton"
+require "cheetah"
 
 require "yast"
 require "autoinstall/xml_validator"
@@ -43,6 +44,12 @@ module Y2Autoinstallation
     PROFILE_SCHEMA = "/usr/share/YaST2/schema/autoyast/rng/profile.rng".freeze
     RULES_SCHEMA = "/usr/share/YaST2/schema/autoyast/rng/rules.rng".freeze
     CLASSES_SCHEMA = "/usr/share/YaST2/schema/autoyast/rng/classes-use.rng".freeze
+
+    # Note about the reliability of the libxml2 validation errors
+    LIBXML2_NOTE = [
+      "Note: The following errors reported by libxml2 are very often misleading,",
+      "it is recommended to use the 'jing' tool which reports much more accurate errors."
+    ].freeze
 
     # Is the file a valid AutoYaST XML profile?
     # @param file [String] pahth to the classes file
@@ -78,15 +85,36 @@ module Y2Autoinstallation
       validator = XmlValidator.new(file, schema)
 
       if validator.valid?
-        log.info "File #{file} is valid."
+        log.info "Profile #{file} is valid."
       else
-        log.warn "File #{file} is NOT valid"
-        log.warn "Note: The following errors reported by libxml2 are very often misleading,"
-        log.warn "it is recommended to use the 'jing' tool which reports much more accurate errors."
+        log.warn "Profile #{file} is NOT valid"
+        LIBXML2_NOTE.each { |line| log.warn line }
         log.warn "Validation errors: #{validator.errors.join("\n")}"
+				# additionally log also to the systemd journal so it is more visible
+        log_to_journal(file, validator.errors)
       end
 
       true
+    end
+
+  private
+
+    # Syslog identifier used for the systemd journal messages
+    JOURNAL_IDENTIFIER = "agama-autoyast".freeze
+
+    # Writes a warning to the systemd journal
+    #
+    # @param file [String] path to the validated XML file
+    # @param errors [Array<String>] validation errors
+    def log_to_journal(file, errors)
+      message = [
+        "Profile #{file} is NOT valid",
+        *LIBXML2_NOTE,
+        *errors
+      ].join("\n")
+      Cheetah.run("systemd-cat", "-t", JOURNAL_IDENTIFIER, "-p", "warning", stdin: message)
+    rescue StandardError => e
+      log.warn "Could not write to the systemd journal: #{e.message}"
     end
   end
 end

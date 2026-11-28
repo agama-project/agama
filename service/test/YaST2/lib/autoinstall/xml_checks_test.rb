@@ -71,6 +71,27 @@ describe Y2Autoinstallation::XmlChecks do
       it "returns true" do
         expect(subject.check(xml, schema)).to eql(true)
       end
+
+      it "writes the validation errors to the systemd journal" do
+        expect(Cheetah).to receive(:run).with(
+          "systemd-cat", "-t", "agama-autoyast", "-p", "warning",
+          stdin: /foo\.xml.*misleading.*jing.*\nERROR/m
+        )
+
+        subject.check(xml, schema)
+      end
+
+      context "and writing to the journal fails" do
+        before do
+          allow(Cheetah).to receive(:run).and_raise(Cheetah::ExecutionFailed.new(
+            nil, nil, nil, nil
+          ))
+        end
+
+        it "returns true" do
+          expect(subject.check(xml, schema)).to eql(true)
+        end
+      end
     end
   end
 end
