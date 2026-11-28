@@ -21,7 +21,7 @@
  */
 
 import React from "react";
-import { screen, waitForElementToBeRemoved, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { installerRender } from "~/test-utils";
 import SplitButton from "./SplitButton";
 import { _ } from "~/i18n";
@@ -70,12 +70,12 @@ describe("SplitButton", () => {
     await user.click(toggleAction);
     expect(mainOnClickFn).not.toHaveBeenCalled();
     expect(toggleAction).toHaveAttribute("aria-expanded", "true");
-    const moreActions = screen.getByRole("menu");
+    screen.getByRole("menu");
 
     // Click on the toggle button to open the menu
     await user.click(toggleAction);
     expect(toggleAction).toHaveAttribute("aria-expanded", "false");
-    await waitForElementToBeRemoved(moreActions);
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
   });
 
   it("closes the menu when a secondary action is clicked", async () => {
@@ -97,6 +97,6 @@ describe("SplitButton", () => {
 
     // Ensure that the menu is closed
     expect(toggleAction).toHaveAttribute("aria-expanded", "false");
-    await waitForElementToBeRemoved(moreActions);
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
   });
 });
