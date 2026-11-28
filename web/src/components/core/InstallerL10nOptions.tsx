@@ -556,7 +556,7 @@ export type InstallerL10nOptionsProps = {
    * dialog. If not provided, a default toggle button will be rendered based on
    * the selected variant.
    */
-  toggle?: (props: ToggleProps) => JSX.Element;
+  toggle?: (props: ToggleProps) => React.JSX.Element;
   /**
    * Whether the toggle should display the current values next to the icons.
    * Defaults to false (icon-only) to save space in crowded headers.
