@@ -21,9 +21,16 @@
  */
 
 import React from "react";
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { plainRender } from "~/test-utils";
 import ProductLogo from "./ProductLogo";
+
+let mockIsDark = false;
+
+jest.mock("~/context/appearance", () => ({
+  ...jest.requireActual("~/context/appearance"),
+  useAppearance: () => ({ isDark: mockIsDark }),
+}));
 
 const product = {
   id: "Tumbleweed",
@@ -34,6 +41,10 @@ const product = {
 };
 
 describe("ProductLogo", () => {
+  beforeEach(() => {
+    mockIsDark = false;
+  });
+
   it("renders nothing when product is null", () => {
     const { container } = plainRender(<ProductLogo product={null} />);
 
@@ -75,5 +86,58 @@ describe("ProductLogo", () => {
     const img = screen.getByRole("img", { hidden: true });
     expect(img.style.verticalAlign).toBe("var(--agm-t--logo--align, middle)");
     expect(img.style.maxInlineSize).toBe("var(--agm-t--logo--max-size, none)");
+  });
+
+  describe("on the dark theme", () => {
+    beforeEach(() => {
+      mockIsDark = true;
+    });
+
+    it("uses the dark variant at first", () => {
+      plainRender(<ProductLogo product={{ ...product, icon: "first-dark-case.svg" }} />);
+
+      const img = screen.getByRole("img", { hidden: true });
+      expect(img).toHaveAttribute("src", "assets/logos/first-dark-case-dark.svg");
+    });
+
+    it("falls back to the light logo when the dark variant fails to load", () => {
+      plainRender(<ProductLogo product={{ ...product, icon: "fallback-case.svg" }} />);
+
+      fireEvent.error(screen.getByRole("img", { hidden: true }));
+
+      const img = screen.getByRole("img", { hidden: true });
+      expect(img).toHaveAttribute("src", "assets/logos/fallback-case.svg");
+    });
+
+    it("starts with the light logo when the dark variant is known to be missing", () => {
+      const missing = { ...product, icon: "remount-case.svg" };
+      const { unmount } = plainRender(<ProductLogo product={missing} />);
+      fireEvent.error(screen.getByRole("img", { hidden: true }));
+      unmount();
+
+      plainRender(<ProductLogo product={missing} />);
+
+      const img = screen.getByRole("img", { hidden: true });
+      expect(img).toHaveAttribute("src", "assets/logos/remount-case.svg");
+    });
+
+    it("still tries the dark variant of other logos", () => {
+      const missing = { ...product, icon: "missing-case.svg" };
+      const { unmount } = plainRender(<ProductLogo product={missing} />);
+      fireEvent.error(screen.getByRole("img", { hidden: true }));
+      unmount();
+
+      plainRender(<ProductLogo product={{ ...product, icon: "other-case.svg" }} />);
+
+      const img = screen.getByRole("img", { hidden: true });
+      expect(img).toHaveAttribute("src", "assets/logos/other-case-dark.svg");
+    });
+  });
+
+  it("uses the light logo on the light theme", () => {
+    plainRender(<ProductLogo product={{ ...product, icon: "light-case.svg" }} />);
+
+    const img = screen.getByRole("img", { hidden: true });
+    expect(img).toHaveAttribute("src", "assets/logos/light-case.svg");
   });
 });

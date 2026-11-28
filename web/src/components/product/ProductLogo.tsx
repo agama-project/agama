@@ -33,13 +33,23 @@ function darkVariant(icon: string): string {
   return dot === -1 ? `${icon}-dark` : `${icon.slice(0, dot)}-dark${icon.slice(dot)}`;
 }
 
+/**
+ * Logos known to ship no dark variant. Remembered for the whole session: a
+ * logo shown again (every page renders its own header) starts from the light
+ * one, instead of asking for the missing variant and collapsing until the
+ * fallback loads.
+ */
+const missingDarkVariants = new Set<string>();
+
 export default function ProductLogo({ product, width = "80px" }) {
   const { isDark } = useAppearance();
+  const icon = product?.icon;
   // Prefer the dark variant on the dark theme, falling back to the light logo
   // for products that do not ship one (handled by onError below).
-  const [useDark, setUseDark] = useState(isDark);
+  const wantsDark = isDark && !missingDarkVariants.has(icon);
+  const [useDark, setUseDark] = useState(wantsDark);
 
-  useEffect(() => setUseDark(isDark), [isDark]);
+  useEffect(() => setUseDark(wantsDark), [wantsDark]);
 
   if (!product || !product.icon) return;
 
@@ -53,7 +63,11 @@ export default function ProductLogo({ product, width = "80px" }) {
       aria-hidden
       src={useDark ? darkSrc : lightSrc}
       alt={logoAltText}
-      onError={() => useDark && setUseDark(false)}
+      onError={() => {
+        if (!useDark) return;
+        missingDarkVariants.add(icon);
+        setUseDark(false);
+      }}
       style={{
         verticalAlign: "var(--agm-t--logo--align, middle)",
         maxInlineSize: "var(--agm-t--logo--max-size, none)",
