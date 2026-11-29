@@ -41,6 +41,13 @@ function darkVariant(icon: string): string {
  */
 const missingDarkVariants = new Set<string>();
 
+/**
+ * Renders the logo of a product.
+ *
+ * Product logos are expected to be square. The image keeps a square box, so
+ * its space is reserved while the file loads, and a logo with other
+ * proportions fits inside that box instead of being stretched.
+ */
 export default function ProductLogo({ product, width = "80px" }) {
   const { isDark } = useAppearance();
   const icon = product?.icon;
@@ -72,6 +79,8 @@ export default function ProductLogo({ product, width = "80px" }) {
         verticalAlign: "var(--agm-t--logo--align, middle)",
         maxInlineSize: "var(--agm-t--logo--max-size, none)",
         width,
+        aspectRatio: 1,
+        objectFit: "contain",
       }}
     />
   );
