@@ -54,12 +54,7 @@ jest.mock("~/hooks/model/config/product", () => ({
 }));
 
 describe("Header", () => {
-  it("renders given title as heading level 1", () => {
-    plainRender(<Header title={tumbleweed.name} />);
-    screen.getByRole("heading", { name: tumbleweed.name, level: 1 });
-  });
-
-  it("renders the product name and the 'Installation' breadcrumb when no title is given", () => {
+  it("renders the product name and the 'Installation' breadcrumb", () => {
     installerRender(<Header breadcrumbs={[{ label: "Authentication", path: "/auth" }]} />);
     screen.getByText(tumbleweed.name);
     screen.getByRole("link", { name: "Installation" });
@@ -128,7 +123,6 @@ describe("Header", () => {
   it("renders the given additional content", () => {
     plainRender(
       <Header
-        title="Storage"
         additionalContent={
           <>
             <div role="progressbar" aria-label="Installation progress" />

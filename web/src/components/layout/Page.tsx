@@ -313,9 +313,9 @@ type PageProps =
  *
  * @see {@link https://www.patternfly.org/components/page | PatternFly Page}
  *
- * @example <caption>A page with a title and its own content</caption>
+ * @example <caption>A page with breadcrumbs and its own content</caption>
  * ```tsx
- * <Page title="Software">
+ * <Page breadcrumbs={[{ label: "Software" }]}>
  *   <Page.Content>
  *     <Page.Section title="Patterns">
  *       <PatternSelector />
