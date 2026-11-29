@@ -72,13 +72,6 @@ describe("Header", () => {
     screen.getByRole("link", { name: "Skip to content" });
   });
 
-  it("does not render skip to content link when hideSkipToContent is truthy", async () => {
-    const { rerender } = plainRender(<Header hideSkipToContent />);
-    expect(screen.queryByRole("link", { name: "Skip to content" })).toBeNull();
-    rerender(<Header hideSkipToContent={false} />);
-    screen.queryByRole("link", { name: "Skip to content" });
-  });
-
   it("renders a skip to terminal link while the terminal is open", async () => {
     const { user } = plainRender(
       <>

@@ -80,9 +80,6 @@ export type HeaderProps = {
    * buttons...).
    */
   additionalContent?: React.ReactNode;
-
-  /** Whether to hide the "Skip to content" accessibility link. */
-  hideSkipToContent?: boolean;
 };
 
 /**
@@ -164,15 +161,14 @@ export default function Header({
   breadcrumbs,
   hideSummaryLink = false,
   additionalContent,
-  hideSkipToContent = false,
 }: HeaderProps): React.ReactNode {
   const { isOpen: isTerminalOpen, restore: restoreTerminal } = useTerminal();
 
   return (
     <Masthead>
       <MastheadMain className={spacingStyles.pXs}>
-        {!hideSkipToContent && <SkipTo />}
-        {!hideSkipToContent && isTerminalOpen && (
+        <SkipTo />
+        {isTerminalOpen && (
           // The terminal sits at the very end of the page, after everything
           // else, so reaching it with the keyboard takes a long walk. A
           // collapsed panel is expanded on the way, so the link always lands
