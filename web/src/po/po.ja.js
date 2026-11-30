@@ -168,6 +168,9 @@ export default {
   "(optional)": [
     "(任意)"
   ],
+  "(port of %s)": [
+    "(%s のポート)"
+  ],
   "(step %s of %s)": [
     "(ステップ %s / %s)"
   ],
@@ -180,26 +183,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "可能であれば、 %2$s の %1$s を %3$s 向けに作成します"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "可能であれば、少なくとも %2$s の %1$s を %3$s 向けに作成します"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "可能であれば、 %2$s から %3$s までの範囲で %1$s を %4$s 向けに作成します"
-  ],
   "A file system will be used for the whole device": [
     "ファイルシステムはデバイス全体を使用する"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "新しい %2$s に対して少なくとも %1$s を使用します"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "新しい %2$s に対して一般的なサイズ %1$s を使用します"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "新しい %3$s に対して一般的なサイズ %1$s から %2$s の範囲を使用します"
   ],
   "A logical volume may be deleted": [
     "論理ボリュームを削除するかもしれません"
@@ -339,9 +324,6 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "利用可能な全ての zFCP コントローラが有効化済みです。"
   ],
-  "Allow growing": [
-    "サイズ拡大を許可する"
-  ],
   "Allow shrinking": [
     "サイズ縮小を許可する"
   ],
@@ -440,15 +422,6 @@ export default {
   ],
   "Back": [
     "戻る"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "システムのメモリサイズに応じて、 %2$s の %1$s を %3$s 向けに計画します"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "システムのメモリサイズに応じて、少なくとも %2$s の %1$s を %3$s 向けに計画します"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "システムのメモリサイズに応じて、 %2$s から %3$s までの範囲で %1$s を %4$s 向けに計画します"
   ],
   "Based on the mount point": [
     "マウントポイントをもとに設定します"
@@ -649,10 +622,13 @@ export default {
     "モードを選択"
   ],
   "Choose a product": [
-    "利用可能な %d 個の製品の中から選択してください"
+    "製品を選択してください"
   ],
   "Choose a volume group to define logical volumes": [
     "論理ボリュームを設定するボリュームグループを選択してください"
+  ],
+  "Choose from %d available products": [
+    "利用可能な %d 個の製品の中から選択してください"
   ],
   "Choose whether to enable the root account.": [
     "root アカウントを有効化するかどうかを洗濯してください。"
@@ -795,6 +771,9 @@ export default {
   "Contrast": [
     "コントラスト"
   ],
+  "Controller": [
+    "コントローラ"
+  ],
   "Copy to the clipboard": [
     "クリップボードにコピー"
   ],
@@ -897,9 +876,6 @@ export default {
   "Default selection": [
     "既定の選択"
   ],
-  "Define a custom size": [
-    "独自のサイズを指定する"
-  ],
   "Define a new LVM on the disk": [
     "ディスクに対して新しい LVM を設定する"
   ],
@@ -968,9 +944,6 @@ export default {
   ],
   "Discard changes": [
     "変更点を破棄する"
-  ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "最大サイズの設定を破棄してシンプルな設定にして続ける"
   ],
   "Disconnect": [
     "切断"
@@ -1395,7 +1368,7 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "不安な場合はいったんキャンセルして、 [ストレージ] 設定をご確認ください。"
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
     "このチェックを無効化したい場合は、カーネルのコマンドラインに \"inst.ay_check=0\" を指定してください"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
@@ -1595,9 +1568,6 @@ export default {
   ],
   "Language and region": [
     "言語と地域"
-  ],
-  "Let the installer propose a sensible size": [
-    "インストーラに適切なサイズを提案させる"
   ],
   "Let the installer set the size": [
     "インストーラに適切なサイズを設定させる"
@@ -2574,9 +2544,6 @@ export default {
   "Size": [
     "サイズ"
   ],
-  "Size modes": [
-    "サイズのモード"
-  ],
   "Skip to content": [
     "コンテンツに移動"
   ],
@@ -2757,15 +2724,6 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "新しい製品に対する既定値を適用するため、現在の設定が破棄されます。"
   ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "現在の設定では %2$s の %1$s を作成する予定になります。"
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "現在の設定では少なくとも %2$s の %1$s を作成する予定になります。"
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "現在の設定では %2$s から %3$s までの %1$s を作成する予定になります。"
-  ],
   "The current file system will be mounted at %s": [
     "現在のファイルシステムを %s にマウントします"
   ],
@@ -2826,9 +2784,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "ファイル %s には、ここまでにインストーラが実施した処理の記録が含まれています。インストール時に何らかの問題が発生した場合の解析に有用です。"
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "最終的なサイズは、連続した空き容量にあわせて拡大される可能性があります。"
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Trusted Platform Module (TPM) の設定の最後では、新しいシステムの初回起動時に暗号化されたデバイスを自動で解除するよう設定します。これを動作させるためには、マシンが新しいブートローダを直接起動するように設定しておく必要があります。"
   ],
@@ -2873,42 +2828,6 @@ export default {
   ],
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "リポジトリ内には製品が見つかりませんでした。そのため、インストールを続行することができません。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "システムのメモリサイズと %2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "システムのメモリサイズと %2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "システムのメモリサイズと btrfs スナップショットの使用可否、そして %2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "システムのメモリサイズと btrfs スナップショットの使用可否、そして %2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "%2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "%2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "btrfs スナップショットの使用可否と %2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "btrfs スナップショットの使用可否と %2$s 向けの個別のファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "システムのメモリサイズと btrfs スナップショットの使用可否に応じて、 %s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "btrfs スナップショットの使用可否に応じて、 %s 向けのサイズを動的に調整します。"
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "サイズを %s から %s までの範囲で設定していますが、この最大値の設定は本インターフェイスではサポートされていません。"
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "サイズは、数値の後に GiB (2 のべき乗で指定する場合) や GB (10 のべき乗で指定する場合) の形式で単位を付けて入力する必要があります。"
   ],
   "The software selection could not be loaded.": [
     "ソフトウエア選択を読み込めませんでした。"
@@ -3234,9 +3153,6 @@ export default {
   "Using %s keyboard layout": [
     "%s キーボードレイアウトを使用しています"
   ],
-  "Using [%s] keyboard layout": [
-    "[%s] キーボードレイアウトを使用しています"
-  ],
   "Using a hashed password.": [
     "ハッシュ化されたパスワードを使用します。"
   ],
@@ -3357,9 +3273,6 @@ export default {
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] が有効化されています"
   ],
-  "approx. %s": [
-    "おおよそ %s"
-  ],
   "at least %s": [
     "少なくとも %s"
   ],
@@ -3377,12 +3290,6 @@ export default {
   ],
   "immutable Btrfs": [
     "不変性を持つ btrfs"
-  ],
-  "logical volume": [
-    "論理ボリューム"
-  ],
-  "partition": [
-    "パーティション"
   ],
   "reset to defaults": [
     "既定値に戻す"

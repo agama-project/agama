@@ -180,6 +180,9 @@ export default {
   "(optional)": [
     "(opcional)"
   ],
+  "(port of %s)": [
+    "(port de %s)"
+  ],
   "(step %s of %s)": [
     "(pas %s de %s)"
   ],
@@ -193,26 +196,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "Si és possible, es crearà una %1$s de %2$s per a %3$s"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "Si és possible es crearà una %1$s de com a mínim %2$s per a %3$s"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "Si és possible, es crearà una %1$s amb una mida entre %2$s i %3$s per a %4$s"
-  ],
   "A file system will be used for the whole device": [
     "S'usarà un sistema de fitxers per al dispositiu sencer"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "S'usarà una mida mínima genèrica de %1$s per a la %2$s nova"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "S'usarà una mida genèrica de %1$s per a la %2$s nova"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "S'usarà un interval de mida genèric entre %1$s i %2$s per a la %3$s nova"
   ],
   "A logical volume may be deleted": [
     "Es pot suprimir un volum lògic"
@@ -242,6 +227,9 @@ export default {
   ],
   "Accept": [
     "Accepta-ho"
+  ],
+  "Accepted licenses": [
+    "Llicències acceptades"
   ],
   "Action": [
     "Acció"
@@ -355,9 +343,6 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Tots els controladors de zFCP disponibles ja estan activats."
   ],
-  "Allow growing": [
-    "Permet-ne l'eixamplament"
-  ],
   "Allow shrinking": [
     "Permet-ne l'encongiment"
   ],
@@ -458,15 +443,6 @@ export default {
   ],
   "Back": [
     "Ves enrere"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "Segons la quantitat de memòria RAM del sistema, es planificarà una %1$s de %2$s per a %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "Segons la quantitat de memòria RAM del sistema, es planificarà una %1$s d'almenys %2$s per a %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Segons la quantitat de memòria RAM del sistema, es planificarà una %1$s amb una mida d'entre %2$s i %3$s per a %4$s"
   ],
   "Based on the mount point": [
     "Es basa en el punt de muntatge"
@@ -668,11 +644,13 @@ export default {
     "Trieu-ne el mode"
   ],
   "Choose a product": [
-    "Trieu el producte",
-    "Trieu entre %d productes disponibles"
+    "Trieu un producte"
   ],
   "Choose a volume group to define logical volumes": [
     "Trieu un grup de volums per definir-ne els volums lògics"
+  ],
+  "Choose from %d available products": [
+    "Trieu d'entre %d productes disponibles"
   ],
   "Choose whether to enable the root account.": [
     "Trieu si voleu habilitar el compte d'arrel."
@@ -816,6 +794,9 @@ export default {
   "Contrast": [
     "Contrast"
   ],
+  "Controller": [
+    "Controlador"
+  ],
   "Copy to the clipboard": [
     "Copia-ho al porta-retalls"
   ],
@@ -918,9 +899,6 @@ export default {
   "Default selection": [
     "Selecció per defecte"
   ],
-  "Define a custom size": [
-    "Definiu una mida personalitzada"
-  ],
   "Define a new LVM on the disk": [
     "Definiu un LVM nou al disc"
   ],
@@ -989,9 +967,6 @@ export default {
   ],
   "Discard changes": [
     "Descarta'n els canvis"
-  ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Descarta la mida màxima i continua la configuració simplificada"
   ],
   "Disconnect": [
     "Desconnecta"
@@ -1362,6 +1337,9 @@ export default {
   "Hostnames, IP addresses, or fully qualified domain names (FQDNs). E.g., pool.ntp.org": [
     "Noms d'amfitrió, adreces IP o noms de domini completament qualificats (FQDN). P. ex., pool.ntp.org"
   ],
+  "I have read and accept the %s": [
+    "He llegit i accepto la %s"
+  ],
   "I have read and accept the [license] for %s": [
     "He llegit i accepto la [llicència] de %s"
   ],
@@ -1419,8 +1397,8 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Si no ho teniu clar, cancel·leu-ho i reviseu la configuració de l'[emmagatzematge]."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Si voleu desactivar aquesta comprovació, especifiqueu \"inst.ay_check=0\" a la línia d'ordres del nucli."
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
+    "Si voleu desactivar aquesta comprovació, especifiqueu «inst.ay_check=0» a la línia d'ordres del nucli."
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Inclou %1$d patró addicional. Requereix %2$s",
@@ -1620,9 +1598,6 @@ export default {
   ],
   "Language and region": [
     "Llengua i regió"
-  ],
-  "Let the installer propose a sensible size": [
-    "Permet que l'instal·lador proposi una mida raonable"
   ],
   "Let the installer set the size": [
     "Permeteu que l'instal·lador n'estableixi la mida"
@@ -1890,6 +1865,9 @@ export default {
   "No DASD devices found in this machine.": [
     "No s'han trobat dispositius DASD en aquesta màquina."
   ],
+  "No IP configuration for this protocol": [
+    "No hi ha configuració d'IP per a aquest protocol"
+  ],
   "No LVM volume groups are available for selection.": [
     "No hi ha grups de volums d'LVM disponibles per a la selecció."
   ],
@@ -1918,7 +1896,7 @@ export default {
     "Cap connexió coincideix amb els filtres"
   ],
   "No content found": [
-    "No s'ha trobat contingut."
+    "No s'ha trobat el contingut."
   ],
   "No controllers available": [
     "No hi ha controladors disponibles"
@@ -2137,7 +2115,7 @@ export default {
     "Contrasenya"
   ],
   "Password Required": [
-    "Cal una contrasenya."
+    "Cal una contrasenya"
   ],
   "Password and SSH Public Key": [
     "Contrasenya i clau pública SSH"
@@ -2155,7 +2133,7 @@ export default {
     "La contrasenya està buida."
   ],
   "Password is required": [
-    "Cal una contrasenya."
+    "Cal una contrasenya"
   ],
   "Password visibility button": [
     "Botó de visibilitat de la contrasenya"
@@ -2245,7 +2223,7 @@ export default {
     "Xarxa pública"
   ],
   "Question": [
-    "Pregunta"
+    "Qüestió"
   ],
   "RAID": [
     "RAID"
@@ -2549,7 +2527,7 @@ export default {
     "Establiu-ne el mínim i el màxim"
   ],
   "Set minimum; use more space if available": [
-    "Establiment d'un mínim; usa més espai si està disponible."
+    "Estableix el mínim. Usa més espai si està disponible."
   ],
   "Sets up a main login account. It can run administrator commands using [sudo] but is separate from the root account.": [
     "Estableix un compte d'inici de sessió principal. Pot executar ordres d'administrador amb [sudo] però és independent del compte d'arrel."
@@ -2602,9 +2580,6 @@ export default {
   ],
   "Size": [
     "Mida"
-  ],
-  "Size modes": [
-    "Modes de mida"
   ],
   "Skip to content": [
     "Omet i ves al contingut"
@@ -2790,15 +2765,6 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "La configuració actual es descartarà per aplicar els paràmetres predeterminats del producte nou."
   ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "La configuració actual tindrà com a resultat un intent de crear una %1$s de %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "La configuració actual tindrà com a resultat un intent de crear una %1$s d'almenys %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "La configuració actual tindrà com a resultat un intent de crear una %1$s amb una mida d'entre %2$s i %3$s."
-  ],
   "The current file system will be mounted at %s": [
     "El sistema de fitxers actual es muntarà a %s"
   ],
@@ -2860,9 +2826,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "El fitxer %s conté un registre de l'activitat de l'instal·lador fins ara, útil per diagnosticar problemes d'instal·lació."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "La mida final pot ser més grossa per omplir l'espai lliure extra."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "El pas final per configurar el Mòdul de plataforma de confiança (TPM) per obrir automàticament dispositius encriptats es farà durant la primera arrencada del nou sistema. Perquè això funcioni, la màquina ha d'arrencar directament amb el carregador d'arrencada nou."
   ],
@@ -2912,42 +2875,6 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "No s'ha trobat el producte als repositoris, per la qual cosa no és possible continuar la instal·lació."
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons la quantitat de RAM del sistema i de la presència d'un sistema de fitxers separat per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons la quantitat de RAM del sistema i la presència de sistemes de fitxers separats per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons la quantitat de RAM del sistema, l'ús de les instantànies de Btrfs i la presència d'un sistema de fitxers separat per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons la quantitat de RAM del sistema, l'ús de les instantànies de Btrfs i la presència de sistemes de fitxers separats per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons la presència d'un sistema de fitxers separat per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons la presència de sistemes de fitxers separats per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons l'ús de les instantànies de Btrfs i la presència d'un sistema de fitxers separat per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons l'ús de les instantànies de Btrfs i la presència de sistemes de fitxers separats per a %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "La mida de %s s'ajustarà dinàmicament segons la quantitat de RAM del sistema i l'ús de les instantànies de Btrfs."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "La mida de %s s'ajustarà dinàmicament segons l'ús de les instantànies de Btrfs."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "La mida està configurada com a interval entre %s i %s, però aquesta interfície no pot gestionar intervals amb una mida màxima determinada."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "La mida ha de ser un número seguit d'una unitat del tipus GiB (potència de 2) o GB (potència de 10)."
-  ],
   "The software selection could not be loaded.": [
     "No s'ha pogut carregar la selecció de programari."
   ],
@@ -2964,7 +2891,7 @@ export default {
     "El sistema arrencarà des d'una interfície de línia d'ordres."
   ],
   "The terminal requires a larger screen size": [
-    "El terminal requereix una mida de pantalla més gran."
+    "El terminal requereix una mida de pantalla més grossa."
   ],
   "The whole device will be used for %s": [
     "S'usarà el dispositiu sencer per a %s"
@@ -3098,7 +3025,7 @@ export default {
     "Desmarqueu-los o activeu-los i torneu-ho a provar."
   ],
   "Unsupported AutoYaST elements": [
-    "Elements d'AutoYaST no compatibles"
+    "Elements de l'AutoYaST no admesos"
   ],
   "Unused space": [
     "Espai sense ús"
@@ -3275,9 +3202,6 @@ export default {
   "Using %s keyboard layout": [
     "S'usa la disposició de teclat per a %s"
   ],
-  "Using [%s] keyboard layout": [
-    "S'usa ls disposició de teclat per a [%s]"
-  ],
   "Using a hashed password.": [
     "S'usa una contrasenya amb funció resum."
   ],
@@ -3398,9 +3322,6 @@ export default {
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] activat"
   ],
-  "approx. %s": [
-    "aprox. %s"
-  ],
   "at least %s": [
     "almenys %s"
   ],
@@ -3418,12 +3339,6 @@ export default {
   ],
   "immutable Btrfs": [
     "Btrfs immutable"
-  ],
-  "logical volume": [
-    "volum lògic"
-  ],
-  "partition": [
-    "partició"
   ],
   "reset to defaults": [
     "restableix els valors predeterminats"

@@ -180,26 +180,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "%1$s dari %2$s akan dibuat untuk %3$s jika memungkinkan"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "%1$s dengan minimal %2$s akan dibuat untuk %3$s jika memungkinkan"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "%1$s dengan ukuran antara %2$s dan %3$s akan dibuat untuk %4$s jika memungkinkan"
-  ],
   "A file system will be used for the whole device": [
     "Sistem berkas akan digunakan untuk seluruh perangkat"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "Ukuran minimum standar %1$s akan digunakan untuk %2$s yang baru"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "Ukuran standar %1$s akan digunakan untuk %2$s yang baru"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "Rentang ukuran umum antara %1$s dan %2$s akan digunakan untuk %3$s yang baru"
   ],
   "A logical volume may be deleted": [
     "Sebuah volume logis mungkin akan dihapus"
@@ -339,9 +321,6 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Semua pengontrol zFCP yang tersedia sudah diaktifkan."
   ],
-  "Allow growing": [
-    "Izinkan pertumbuhan"
-  ],
   "Allow shrinking": [
     "Izinkan pengecilan"
   ],
@@ -440,15 +419,6 @@ export default {
   ],
   "Back": [
     "Kembali"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "Berdasarkan jumlah RAM yang tersedia di sistem, %1$s dari %2$s akan dialokasikan untuk %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "Berdasarkan jumlah RAM yang tersedia di sistem, %1$s sebesar minimal %2$s akan dialokasikan untuk %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Berdasarkan jumlah RAM yang tersedia di sistem, sebuah %1$s dengan ukuran antara %2$s dan %3$s akan direncanakan untuk %4$s"
   ],
   "Based on the mount point": [
     "Berdasarkan mount point"
@@ -647,9 +617,6 @@ export default {
   ],
   "Choose a mode": [
     "Pilih mode"
-  ],
-  "Choose a product": [
-    "Pilih dari %d produk yang tersedia"
   ],
   "Choose a volume group to define logical volumes": [
     "Pilih grup volume untuk mendefinisikan volume logis"
@@ -897,9 +864,6 @@ export default {
   "Default selection": [
     "Pilihan default"
   ],
-  "Define a custom size": [
-    "Tentukan ukuran kustom"
-  ],
   "Define a new LVM on the disk": [
     "Buat partisi LVM baru di disk"
   ],
@@ -968,9 +932,6 @@ export default {
   ],
   "Discard changes": [
     "Buang perubahan"
-  ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Buang ukuran maksimum dan lanjutkan dengan konfigurasi sederhana"
   ],
   "Disconnect": [
     "Putuskan sambungan"
@@ -1395,9 +1356,6 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Jika tidak yakin, batalkan dan tinjau pengaturan [storage]."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Jika Anda ingin menonaktifkan pemeriksaan ini, harap tentukan \"inst.ay_check=0\" pada baris perintah kernel"
-  ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Menyertakan %1$d pola tambahan. Membutuhkan %2$s"
   ],
@@ -1595,9 +1553,6 @@ export default {
   ],
   "Language and region": [
     "Bahasa dan wilayah"
-  ],
-  "Let the installer propose a sensible size": [
-    "Biarkan penginstal mengusulkan ukuran yang masuk akal"
   ],
   "Let the installer set the size": [
     "Biarkan installer menetapkan ukurannya"
@@ -2574,9 +2529,6 @@ export default {
   "Size": [
     "Ukuran"
   ],
-  "Size modes": [
-    "Mode ukuran"
-  ],
   "Skip to content": [
     "Lewati ke konten"
   ],
@@ -2757,15 +2709,6 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "Konfigurasi saat ini akan dibuang untuk menerapkan pengaturan default produk baru."
   ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "Konfigurasi saat ini akan mengakibatkan upaya untuk membuat %1$s dari %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "Konfigurasi saat ini akan mengakibatkan upaya untuk membuat %1$s dengan jumlah minimal %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "Konfigurasi saat ini akan mengakibatkan upaya untuk membuat %1$s dengan ukuran antara %2$s dan %3$s."
-  ],
   "The current file system will be mounted at %s": [
     "Sistem berkas saat ini akan di-mount di %s"
   ],
@@ -2826,9 +2769,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "Berkas %s berisi catatan aktivitas penginstal sejauh ini, berguna untuk mendiagnosis masalah instalasi."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "Ukuran akhir dapat dibuat lebih besar untuk mengisi ruang kosong yang tersisa."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Langkah terakhir untuk mengonfigurasi Trusted Platform Module (TPM) agar dapat membuka perangkat yang dienkripsi secara otomatis selama booting pertama dari sistem yang baru. Agar dapat berfungsi, mesin harus melakukan booting secara langsung ke boot loader yang baru."
   ],
@@ -2873,42 +2813,6 @@ export default {
   ],
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Produk tidak ditemukan di repositori sehingga tidak memungkinkan untuk melanjutkan instalasi."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan jumlah RAM dalam sistem dan keberadaan sistem berkas yang terpisah untuk %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan jumlah RAM dalam sistem dan keberadaan sistem berkas yang terpisah untuk %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan jumlah RAM dalam sistem, penggunaan snapshot Btrfs, dan keberadaan sistem berkas yang terpisah untuk %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan jumlah RAM dalam sistem, penggunaan snapshot Btrfs, dan keberadaan sistem berkas yang terpisah untuk %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan keberadaan sistem berkas terpisah untuk %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan keberadaan sistem berkas terpisah untuk %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan penggunaan snapshot Btrfs dan keberadaan sistem berkas yang terpisah untuk %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan penggunaan snapshot Btrfs dan keberadaan sistem berkas yang terpisah untuk %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "Ukuran untuk %s akan disesuaikan secara dinamis berdasarkan jumlah RAM yang tersedia di sistem dan penggunaan snapshot Btrfs."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "Ukuran untuk %s akan disesuaikan secara dinamis berdasarkan penggunaan snapshot Btrfs."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "Ukuran dikonfigurasi sebagai rentang antara %s dan %s, tetapi antarmuka ini tidak dapat menangani rentang dengan ukuran maksimum yang ditentukan."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "Ukuran harus berupa angka diikuti dengan satuan dalam bentuk GiB (pangkat 2) atau GB (pangkat 10)."
   ],
   "The software selection could not be loaded.": [
     "Pemilihan perangkat lunak tidak dapat dimuat."
@@ -3234,9 +3138,6 @@ export default {
   "Using %s keyboard layout": [
     "Menggunakan tata letak keyboard %s"
   ],
-  "Using [%s] keyboard layout": [
-    "Menggunakan tata letak keyboard [%s]"
-  ],
   "Using a hashed password.": [
     "Menggunakan kata sandi yang dienkripsi."
   ],
@@ -3357,9 +3258,6 @@ export default {
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] aktif"
   ],
-  "approx. %s": [
-    "sekitar %s"
-  ],
   "at least %s": [
     "setidaknya %s"
   ],
@@ -3377,12 +3275,6 @@ export default {
   ],
   "immutable Btrfs": [
     "Btrfs immutable"
-  ],
-  "logical volume": [
-    "volume logis"
-  ],
-  "partition": [
-    "partisi"
   ],
   "reset to defaults": [
     "kembalikan ke default"

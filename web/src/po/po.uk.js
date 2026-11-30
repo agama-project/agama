@@ -206,26 +206,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "Для %3$s буде створено розділ %1$s розміром %2$s, якщо це можливо"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "Для %3$s буде створено розділ %1$s розміром щонайменше %2$s, якщо це можливо"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "Для %4$s буде створено розділ %1$s розміром від %2$s до %3$s, якщо це можливо"
-  ],
   "A file system will be used for the whole device": [
     "Файлову систему буде використано для всього пристрою"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "Для нового розділу %2$s буде використано типовий мінімальний розмір %1$s"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "Для нового розділу %2$s буде використано %1$s"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "Для нового розділу %3$s буде використано типовий діапазон розмірів між %1$s і %2$s"
   ],
   "A logical volume may be deleted": [
     "Логічний том можна видалити"
@@ -371,9 +353,6 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Усі наявні контролери zFCP вже активовано."
   ],
-  "Allow growing": [
-    "Дозволити зростання"
-  ],
   "Allow shrinking": [
     "Дозволити стиснення"
   ],
@@ -476,15 +455,6 @@ export default {
   ],
   "Back": [
     "Назад"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "На основі обсягу оперативної пам'яті в системі, для %3$s буде заплановано розділ %1$s розміром %2$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "На основі обсягу оперативної пам'яті в системі, для %3$s буде заплановано розділ %1$s розміром не менше %2$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Виходячи з обсягу оперативної пам'яті в системі, для %4$s буде заплановано розділ %1$s розміром від %2$s до %3$s"
   ],
   "Based on the mount point": [
     "Залежно від точки монтування"
@@ -685,11 +655,6 @@ export default {
   ],
   "Choose a mode": [
     "Виберіть режим"
-  ],
-  "Choose a product": [
-    "Виберіть %d продукт",
-    "Виберіть із %d доступних продуктів",
-    "Виберіть із %d доступних продуктів"
   ],
   "Choose a volume group to define logical volumes": [
     "Виберіть групу томів, щоб задати логічні томи"
@@ -939,9 +904,6 @@ export default {
   "Default selection": [
     "Типовий вибір"
   ],
-  "Define a custom size": [
-    "Вказати власний розмір"
-  ],
   "Define a new LVM on the disk": [
     "Задати новий LVM на диску"
   ],
@@ -1010,9 +972,6 @@ export default {
   ],
   "Discard changes": [
     "Скасувати зміни"
-  ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Відмовтеся від максимального розміру і продовжте роботу зі спрощеною конфігурацією"
   ],
   "Disconnect": [
     "Роз'єднати"
@@ -1443,9 +1402,6 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Якщо Ви не впевнені, скасуйте та перегляньте налаштування [storage]."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Якщо Ви хочете вимкнути цю перевірку, вкажіть \"inst.ay_check=0\" у командному рядку ядра"
-  ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Містить %1$d додатковий шаблон. Потрібно %2$s",
     "Містить %1$d додаткових шаблона. Потрібно %2$s",
@@ -1645,9 +1601,6 @@ export default {
   ],
   "Language and region": [
     "Мова і регіон"
-  ],
-  "Let the installer propose a sensible size": [
-    "Дозволити інсталятору запропонувати розумний розмір"
   ],
   "Let the installer set the size": [
     "Дозволити інсталятору встановити розмір"
@@ -2632,9 +2585,6 @@ export default {
   "Size": [
     "Розмір"
   ],
-  "Size modes": [
-    "Режими розміру"
-  ],
   "Skip to content": [
     "Перейти до вмісту"
   ],
@@ -2823,15 +2773,6 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "Поточна конфігурація буде скасована, щоб застосувати стандартні налаштування нового продукту."
   ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "Поточна конфігурація призведе до спроби утворення розділу %1$s розміром %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "Поточна конфігурація призведе до спроби утворення розділу %1$s розміром щонайменше %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "Поточна конфігурація призведе до спроби утворення розділу %1$s розміром від %2$s до %3$s."
-  ],
   "The current file system will be mounted at %s": [
     "Поточна файлова система буде змонтована за шляхом %s"
   ],
@@ -2894,9 +2835,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "Файл %s містить звіт про хід роботи інсталятора на даний момент, що може бути корисним для діагностики проблем під час інсталяції."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "Кінцевий розмір може бути більшим, щоб заповнити вільний простір."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Останній крок з налаштування модуля довіреної платформи (TPM) для автоматичного відкриття зашифрованих пристроїв відбудеться під час першого завантаження нової системи. Щоб це спрацювало, комп'ютер повинен завантажитися безпосередньо з новим завантажувачем."
   ],
@@ -2949,42 +2887,6 @@ export default {
   ],
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Продукт не знайдено в репозиторіях, тому неможливо продовжити встановлення."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися залежно від обсягу оперативної пам'яті в системі та наявності окремої файлової системи для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися залежно від обсягу оперативної пам'яті в системі та наявності окремих файлових систем для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися залежно від обсягу оперативної пам'яті в системі, використання знімків Btrfs і наявності окремої файлової системи для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися залежно від обсягу оперативної пам'яті в системі, використання знімків Btrfs і наявності окремих файлових систем для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися залежно від наявності окремої файлової системи для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися залежно від наявності окремих файлових систем для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися на основі використання знімків Btrfs і наявності окремої файлової системи для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Розмір для %1$s буде динамічно змінено на основі використання знімків Btrfs та наявності окремих файлових систем для %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "Розмір для %s буде динамічно коригуватися залежно від обсягу оперативної пам'яті в системі та використання знімків Btrfs."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "Розмір для %s буде динамічно коригуватися на основі використання знімків Btrfs."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "Розмір налаштовано як діапазон між %s і %s, але цей інтерфейс не може обробляти діапазони із заданим максимальним розміром."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "Розміри мають вводитися у вигляді чисел, за якими слідує одиниця виміру у вигляді GiB (кратно 2) або GB (кратно 10)."
   ],
   "The software selection could not be loaded.": [
     "Не вдалося завантажити вибране програмне забезпечення."
@@ -3316,9 +3218,6 @@ export default {
   "Using %s keyboard layout": [
     "Використано %s розкладку клавіатури"
   ],
-  "Using [%s] keyboard layout": [
-    "Використано розкладку клавіатури [%s]"
-  ],
   "Using a hashed password.": [
     "Використовуючи хешований пароль."
   ],
@@ -3439,9 +3338,6 @@ export default {
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] увімкнений"
   ],
-  "approx. %s": [
-    "прибл. %s"
-  ],
   "at least %s": [
     "не менше %s"
   ],
@@ -3459,12 +3355,6 @@ export default {
   ],
   "immutable Btrfs": [
     "незмінна Btrfs"
-  ],
-  "logical volume": [
-    "логічний том"
-  ],
-  "partition": [
-    "розділ"
   ],
   "reset to defaults": [
     "скинути до типових налаштувань"
