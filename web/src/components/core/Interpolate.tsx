@@ -21,6 +21,7 @@
  */
 
 import React from "react";
+import textStyles from "@patternfly/react-styles/css/utilities/Text/text";
 
 type RenderFunction = (text: string) => React.ReactNode;
 
@@ -144,12 +145,18 @@ export default function Interpolate({ sentence, children }: InterpolateProps) {
   const printfMatches = [...sentence.matchAll(PRINTF_PLACEHOLDER)];
   const markerMatches = [...sentence.matchAll(MARKER_PLACEHOLDER)];
 
+  let useMarkers = markerMatches.length > 0;
+
   if (printfMatches.length > 0 && markerMatches.length > 0) {
-    throw new Error("Interpolate: cannot mix printf and [marker] placeholders.");
+    console.error("<Interpolate>: Cannot mix printf and [marker] placeholders in: ", sentence);
+
+    // try to guess which placeholder style to actually use: if the render functions accept an
+    // argument use the markers, otherwise use the printf style
+    useMarkers = renderers.every((render) => render.length > 0);
+    console.warn("Automatically using the", useMarkers ? "markers" : "printf", "style");
   }
 
-  const isPrintf = printfMatches.length > 0;
-  const matches = isPrintf ? printfMatches : markerMatches;
+  const matches = useMarkers ? markerMatches : printfMatches;
 
   if (matches.length === 0) {
     return <>{sentence}</>;
@@ -159,23 +166,36 @@ export default function Interpolate({ sentence, children }: InterpolateProps) {
      what lets a translation reorder the values without swapping what they are:
      "%2$s on %1$s" still puts the device where the device belongs. Half of them
      numbered is not a sentence we can read, since the rest would silently take
-     whatever position they happen to sit in; gettext rejects it too. */
-  const numbered = printfMatches.filter((match) => match[1] !== undefined);
-  const isNumbered = numbered.length > 0;
+     whatever position they happen to sit in (gettext rejects it too), so such a
+     sentence is read as if none were numbered. */
+  const numbered = useMarkers ? [] : matches.filter((match) => match[1] !== undefined);
+  const isNumbered = numbered.length > 0 && numbered.length === matches.length;
 
-  if (isNumbered && numbered.length < printfMatches.length) {
-    throw new Error("Interpolate: number all printf placeholders or none of them.");
+  if (numbered.length > 0 && !isNumbered) {
+    console.error("<Interpolate>: Number all printf placeholders or none of them in: ", sentence);
   }
 
   /* How many values the sentence asks for. A number used twice asks for the
      same value twice, not for two. */
-  const slots = isNumbered ? new Set(numbered.map((match) => match[1])).size : matches.length;
+  const slots = isNumbered
+    ? Math.max(...numbered.map((match) => Number(match[1])))
+    : matches.length;
 
-  if (slots !== renderers.length) {
-    throw new Error(
-      `Interpolate: found ${slots} placeholder(s) but received ${renderers.length} render function(s).`,
+  if (slots < renderers.length) {
+    console.warn(
+      `<Interpolate>: Specified more renderers (${renderers.length}) than the matches (${slots}) for text: ${sentence}`,
+    );
+  } else if (slots > renderers.length) {
+    console.error(
+      `<Interpolate>: Found ${slots} placeholder(s) but received ${renderers.length} render function(s) for text: ${sentence}`,
     );
   }
+
+  // Shown in place of a value nobody supplied, so the gap is visible in the UI
+  // instead of crashing the page over a broken translation.
+  const missing: RenderFunction = () => (
+    <strong className={textStyles.textColorStatusDanger}>???</strong>
+  );
 
   const result: React.ReactNode[] = [];
 
@@ -183,22 +203,16 @@ export default function Interpolate({ sentence, children }: InterpolateProps) {
 
   matches.forEach((match, index) => {
     const placeholder = match[0];
-    /* The marker expression captures the text inside the brackets; the printf
-       one captures the number, when the placeholder carries one. */
-    const captured = match[1];
 
     // Text before the placeholder.
     result.push(sentence.slice(lastIndex, match.index));
 
-    // The caller supplies the whole content of a printf placeholder.
-    const content = isPrintf ? "" : captured;
-    const at = isNumbered ? Number(captured) - 1 : index;
+    // Marker text for [text]; the caller supplies the whole content of a printf placeholder.
+    const content = useMarkers ? (match[1] ?? "") : "";
+    const at = isNumbered ? Number(match[1]) - 1 : index;
+    const render = renderers[at] ?? missing;
 
-    if (at < 0 || at >= renderers.length) {
-      throw new Error(`Interpolate: placeholder ${placeholder} has no render function to fill it.`);
-    }
-
-    result.push(<React.Fragment key={index}>{renderers[at](content)}</React.Fragment>);
+    result.push(<React.Fragment key={index}>{render(content)}</React.Fragment>);
 
     lastIndex = match.index + placeholder.length;
   });

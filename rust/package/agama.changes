@@ -1,4 +1,374 @@
 -------------------------------------------------------------------
+Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Support setting the bootloader type (grub2, systemd-boot, none)
+  in the JSON configuration schema (bootloader.type).
+- Expose the proposed bootloader type in the proposal endpoint.
+  (gh#agama/agama-project#4277)
+
+-------------------------------------------------------------------
+Wed Nov 25 15:36:17 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Export deprecated aliases for question answers and IEEE 802.1X
+  in OpenAPI schema (gh#agama-project/agama#4235, bsc#1290384).
+  
+-------------------------------------------------------------------
+Wed Nov 25 15:36:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Filter out `live.password`, `inst.mcp.token`, sensitive boot
+  parameters, and basic auth passwords in URLs from MCP server logs,
+  replacing secrets with `<FILTERED>` to prevent credential exposure.
+
+-------------------------------------------------------------------
+Wed Nov 25 15:34:30 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Make the wireless "mode" and "security" settings of a network
+  connection optional again in the profile, defaulting to
+  "infrastructure" and "none" as documented. The generated network
+  schema had made them required, and a profile without them failed
+  to load.
+- Accept the IEEE 802.1X settings of a network connection under the
+  "ieee-8021x" key in the profile schema too, as the profile already
+  did.
+
+-------------------------------------------------------------------
+Wed Nov 25 11:42:38 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Improve the questions API (gh#agama-project/agama#2028,
+  gh#agama-project/agama#4278):
+  - Add a title to each question.
+  - Fix the wrong checksum question which was using the wrong class
+    ID.
+
+-------------------------------------------------------------------
+Tue Nov 24 16:58:01 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Report the state of the ports nested in a bond or a bridge in the
+  network system information. Its connection types are renamed to
+  SystemNetworkConnection and SystemNetworkConnections in the
+  OpenAPI specification (gh#agama-project/agama#4255).
+
+-------------------------------------------------------------------
+Mon Nov 23 12:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Start agama-web-server after NetworkManager instead of waiting
+  for network-online.target (gh#agama-project/agama#4217).
+- Parallelize service startup and l10n database loading:
+  - Decompress and parse locales, timezones, and keymaps XML databases
+    concurrently using threads in agama-l10n.
+  - Add GetLocale message to agama-l10n to query active system locale
+    without assembling full system info.
+  - Run hardware scanning (lshw) in background task to overlap with
+    sub-service initialization in agama-manager.
+  - Start independent sub-services concurrently in agama-manager.
+  - Skip reading fallback languages in licenses registry when licenses
+    directory is empty.
+- Add fast file and disk-label existence check for predefined profile
+  locations in agama-autoinstall before delegating to YaST.
+
+-------------------------------------------------------------------
+Wed Nov 18 15:32:09 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Added the "inst.cors=<origin>" boot option, its value is passed
+  to the "--enable-cors" option of the web server
+
+-------------------------------------------------------------------
+Tue Nov 17 11:30:16 UTC 2026 - José Iván López González <jlopez@suse.com>
+
+- Add "linux_var" and "linux_var_tmp" to the partition ids in the
+  storage schemas and allow the "xbootldr" partition id in the storage
+  config and model (jsc#PED-17039).
+
+-------------------------------------------------------------------
+Mon Nov 16 08:23:59 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Added "x-agama-translated" vendor flag to the openAPI
+  specification to mark the end points which return translated
+  texts in the response
+
+-------------------------------------------------------------------
+Fri Nov 13 15:08:12 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Require at least 1.5GB RAM per parallel build job on s390x to
+  avoid running out of memory (bsc#1290197)
+
+-------------------------------------------------------------------
+Thu Nov 12 15:30:01 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Drop the yast2-pkg-bindings dependency (gh#agama-project/agama#4223).
+
+-------------------------------------------------------------------
+Wed Nov 11 12:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Enable autorefresh for extraRepositories and disable it for the
+  Full Live medium repository (bsc#1279856).
+
+-------------------------------------------------------------------
+Mon Nov  9 13:40:53 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Install the chrony-pool-empty package when using a custom
+  NTP configuration (bsc#1280027).
+
+-------------------------------------------------------------------
+Fri Nov  6 14:59:52 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Do not parse the Config object from the CLI, just treat it
+  as a generic JSON object (gh#agama-project/agama#4199).
+
+-------------------------------------------------------------------
+Fri Nov  6 14:58:52 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Offer only the products available on the current architecture,
+  honoring the "archs" of their definition (e.g., SLES for SAP was
+  offered on aarch64) (bsc#1289499, gh#agama-project/agama#4196).
+
+-------------------------------------------------------------------
+Fri Nov  6 14:57:52 UTC 2026 - Josef Reidinger <jreidinger@suse.cz>
+
+- Fix syntax of zypp.conf.d that is generated if onlyRequired is
+  set to true (bsc#1285975)
+
+-------------------------------------------------------------------
+Fri Nov  6 14:56:52 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Add forward-compatibility fallbacks to client-facing enums
+  (gh#agama-project/agama#3993).
+
+-------------------------------------------------------------------
+Fri Nov  6 14:55:52 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Keep the IP configuration of the Open vSwitch internal interface
+  when writing it to NetworkManager, fixing the migration of OVS
+  bridges from wicked (gh#agama-project/agama#4190).
+
+-------------------------------------------------------------------
+Fri Nov  6 14:54:52 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Fix scripts execution progress reporting (bsc#1285983,
+  gh#agama-project/agama#4116).
+
+-------------------------------------------------------------------
+Fri Nov  6 14:53:52 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Do not fail to read the hardware information when lshw reports
+  unescaped control characters in some strings (bsc#1271190).
+
+-------------------------------------------------------------------
+Fri Nov  6 13:48:02 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Add embedded Model Context Protocol (MCP) server at /mcp:
+  - Configurable via kernel command line `inst.mcp=full` or
+    `inst.mcp=config` (default: disabled).
+  - Provide tools to probe hardware, inspect profile schemas,
+    inject configurations, verify proposals, answer interactive
+    questions, and track installation progress and logs.
+  - Expose `agama://schema/config.json` as an MCP resource.
+  - Enforce token isolation with dedicated MCP credentials via
+    `inst.mcp.token` or local `/run/agama/mcp-token`.
+  - add to agama-web-server CLI options
+    `--mcp` and --mcp-token` to manually start mcp server
+  (gh#agama-project/agama#4080)
+
+-------------------------------------------------------------------
+Thu Nov  5 15:48:22 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Probe and add reachable online repositories alongside local
+  installation media when network is available
+  (gh#agama-project/agama#3926).
+- Ensure software configuration task waits for proxy
+  setup (gh#agama-project/agama#3926).
+
+-------------------------------------------------------------------
+Wed Nov  4 20:49:37 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Omit null values when serializing optional fields and empty
+  configuration structures so produced JSON are valid against JSON
+  schemas (gh#agama-project/agama#4177).
+
+-------------------------------------------------------------------
+Tue Nov  3 08:35:30 UTC 2026 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
+
+- Support the IPv6 address generation mode (ipv6.addr-gen-mode)
+  in network connections (bsc#1279546)
+
+-------------------------------------------------------------------
+Fri Oct 30 10:17:43 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Move the network service to the actor based model used by the
+  rest of services (gh#agama-project/agama#3340).
+
+-------------------------------------------------------------------
+Tue Oct 27 12:08:59 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Allow nesting the ports of bonds and bridges in a new
+  "portConnections" list, so stacked setups can be read and
+  modified (gh#agama-project/agama#3995).
+- Deprecate the "ports" list of names. It keeps working, but it is
+  ignored when "portConnections" is given.
+- Allow port settings only on the ports nested in their
+  controller, and no IP settings on them.
+- Accept any kind of connection in "portConnections", as
+  NetworkManager does, but the port settings only on the ports
+  of a bridge.
+- Keep the settings not modelled by the API when updating a
+  connection.
+- Fix reading the path cost of bridge ports from NetworkManager.
+- Accept "link-local" as the IP method, as documented, which also
+  fixes the AutoYaST "autoip" boot protocol. "linkLocal" is still
+  accepted.
+- Report the state of the connections only in the system
+  information, and not for the ports nested in their controller.
+
+-------------------------------------------------------------------
+Tue Oct 27 10:26:54 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Improve JSON Schema and OpenAPI generation:
+  - Enforce strict validation in configuration schemas by adding
+    `#[serde(deny_unknown_fields)]` across configuration structs and
+    test that each entry defines `additionalProperties`.
+  - Simplify enum schemas to scalar types with Markdown variant
+    descriptions and vendor extension maps.
+  - Eliminate nullable `anyOf` wraps for `Option<T>` fields.
+    (gh#agama-project/agama#4129).
+
+-------------------------------------------------------------------
+Sun Oct 25 16:25:30 UTC 2026 - Martin Pluskal <martin@pluskal.org>
+
+- Report the checksums correctly when asking the user to accept a file
+  with a wrong digest. The question mixed up the expected and the
+  found checksum and kept the Ruby gettext placeholders, so neither
+  checksum nor the file name was shown at all
+  (gh#agama-project/agama#2703).
+
+-------------------------------------------------------------------
+Thu Oct 22 09:42:52 UTC 2026 - José Iván López González <jlopez@suse.com>
+
+- Version 25
+
+-------------------------------------------------------------------
+Thu Oct 15 07:36:10 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Do not run RPM scriptlets when updating the agama-scripts package
+  (bsc#1285032).
+
+-------------------------------------------------------------------
+Thu Oct 15 07:35:10 UTC 2026 - José Iván López González <jlopez@suse.com>
+
+- Fix storage model schema: request password attribute instead of
+  non-existent method attribute (gh#agama-project/agama#4038).
+
+-------------------------------------------------------------------
+Thu Oct 15 07:34:10 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Fix the proxy section of the profile JSON schema to use the
+  same property names as the proxy config (http, https, ftp,
+  gopher, socks, socks5) and reject unknown properties instead of
+  silently ignoring them (gh#agama-project/agama#3999, related to
+  gh#agama-project/agama#3069).
+
+-------------------------------------------------------------------
+Thu Oct 15 07:34:10 UTC 2026 - Michal Filka <mfilka@suse.com>
+
+- bsc#1271374
+  - added references to storage definitions into the OpenAPI schema
+
+-------------------------------------------------------------------
+Thu Oct  8 06:22:28 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Move back packaging agama-openapi-nightly into agama.srpm as
+  it is fast moving target, so it make sense to live together with
+  code from which it is generated. agama-openapi will be from
+  separated repo for stable releases.
+
+-------------------------------------------------------------------
+Thu Oct  1 11:55:11 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- properly copy SSL certificates to target system (bsc#1283318)
+
+-------------------------------------------------------------------
+Thu Oct  1 11:53:11 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Unify OpenAPI specification and manual JSON schemas:
+  - Generate standalone profile, proposal, and system schemas from
+    OpenAPI components using `cargo xtask openapi`.
+  - Replace manually maintained profile.schema.json and
+    software.schema.json with schemas generated from Rust sources.
+  - Move packaging of OpenAPI specifications and schemas to standalone
+    agama-openapi package, and require agama-openapi-nightly in
+    agama-common.
+  - Port descriptions, titles, and examples from legacy schemas.
+
+-------------------------------------------------------------------
+Tue Sep 29 16:45:27 UTC 2026 - Martin Pluskal <martin@pluskal.org>
+
+- Do not query the software service while a software task is
+  pending: it cannot answer until the software proposal is ready,
+  and the waiting request held every other API request back
+  (bsc#1283098). Pending storage tasks now count too while
+  installing.
+
+-------------------------------------------------------------------
+Mon Sep 28 09:10:11 UTC 2026 - José Iván López González <jlopez@suse.com>
+
+- Allow finishing installation independently on the current stage
+  (needed for gh#agama-project/agama#3911).
+
+-------------------------------------------------------------------
+Mon Sep 28 08:50:52 UTC 2026 - Andreas Schwab <schwab@suse.de>
+
+- Add support for riscv64 (gh#agama-project/agama#3867)
+
+-------------------------------------------------------------------
+Tue Sep 22 14:39:11 UTC 2026 - José Iván López González <jlopez@suse.com>
+
+- Use correct scope to detect active storage tasks
+  (gh#agama-project/agama#3972).
+
+-------------------------------------------------------------------
+Tue Sep 22 13:50:57 UTC 2026 - José Iván López González <jlopez@suse.com>
+
+- Avoid starting a task if there is already a previous task for the
+  same scope (bsc#1280257).
+
+-------------------------------------------------------------------
+Mon Sep 21 15:32:00 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Allow defining multiple licenses per product (jsc#PED-16988,
+  gh#agama-project/agama#3953).
+
+-------------------------------------------------------------------
+Mon Sep 21 15:31:00 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Recognize the ports whose connection refers to its controller by
+  UUID instead of by interface name, so the bonds and bridges
+  created by dracut are not broken when Agama writes the connections
+  back (gh#agama-project/agama#3562).
+
+-------------------------------------------------------------------
+Mon Sep 21 15:30:00 UTC 2026 - José Iván López González <jlopez@suse.com>
+
+- Avoid blocking storage service (bsc#1280751).
+
+-------------------------------------------------------------------
+Mon Sep 21 07:11:10 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Drop the dependency on async_trait (gh#agama-project/agama#3950)
+  because it is not needed by our use case. This change reduces the
+  build time.
+
+-------------------------------------------------------------------
+Fri Sep 18 07:30:00 UTC 2026 - José Iván López González <jlopez@suse.com>
+
+- Cancel actions if setting storage, DASD, zFCP, iSCSI or bootloader
+  configs fail (related to bsc#1280006).
+
+-------------------------------------------------------------------
+Wed Sep 16 11:50:09 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Add experimental support for 32 bit architectures which are in
+  TW ports (bsc#1266309)
+
+-------------------------------------------------------------------
 Thu Sep 10 14:00:00 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
 
 - Report more details about the network devices ("speed",

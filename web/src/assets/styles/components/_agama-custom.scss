@@ -211,6 +211,15 @@ nav.agm-breadcrumb > ol > li > a {
     grid-area: body;
   }
 
+  // Opt-in for content that keeps its size while it changes, so it does not
+  // move the rest of the screen around (see the stretchBody prop). It fills
+  // the column and, having no box of its own to be centered in, aligns to
+  // the start.
+  &--stretch &__body {
+    justify-self: stretch;
+    text-align: start;
+  }
+
   &__divider {
     display: none;
   }
@@ -470,4 +479,26 @@ nav.agm-breadcrumb > ol > li > a {
 // Device details section content, indented under its title.
 .agm-details-section__content {
   padding-inline-start: var(--pf-t--global--spacer--md);
+}
+
+// PatternFly's Truncate pushes the start of the text and its final characters
+// to opposite ends when given more room than the text needs, so a shortened
+// name reads as a broken one. Packing them at the start keeps it one name.
+.pf-v6-c-truncate {
+  justify-content: start;
+}
+
+// What is being installed right now, under the current step. The maximum keeps
+// the line short enough to stay comfortable to read on a wide screen.
+.agm-progress-detail {
+  max-inline-size: 80ch;
+}
+
+// Technical details: the label sits on the left of the code block header and
+// the copy button on the right. PatternFly's header expects only actions, so it
+// pushes them all to the end.
+.agm-technical-details .pf-v6-c-code-block__actions {
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
 }

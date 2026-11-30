@@ -74,21 +74,6 @@ const locationReload = () => {
 };
 
 /**
- * Wrapper around window.location.search setter
- *
- * It's needed mainly to ease testing as we can't override window in jest with jsdom anymore
- *
- * See below links
- *   - https://github.com/jsdom/jsdom/blob/master/Changelog.md#2100
- *   - https://github.com/jsdom/jsdom/issues/3492
- *
- * @param query
- */
-const setLocationSearch = (query: string) => {
-  window.location.search = query;
-};
-
-/**
  * Whether Agama server is running locally or not.
  *
  * This function should be used only in special cases, the Agama behavior should
@@ -774,6 +759,18 @@ const translateEntries = (
 const isoTimestamp = (): string => new Date().toISOString().replace(/[:.]/g, "-");
 
 /**
+ * Whether a click came from the keyboard rather than from a pointer.
+ *
+ * Pressing Enter or Space on a button fires a click just like a mouse or a
+ * finger does, and nothing in the event says which it was. The one thing that
+ * tells them apart is `detail`, the click count: a real pointer always reports
+ * at least one, while a click synthesized from a key press reports none.
+ *
+ * It is a hint, not a fact: treat a `false` as "assume a pointer".
+ */
+const isKeyboardActivation = (event: { detail: number }): boolean => event.detail === 0;
+
+/**
  * Fetches a resource and triggers a browser file download.
  *
  * The download is performed via `fetch` so the caller can `await` completion,
@@ -807,7 +804,6 @@ export {
   compact,
   hex,
   locationReload,
-  setLocationSearch,
   localConnection,
   dateTimeFormat,
   clearDateTimeFormatCache,
@@ -820,5 +816,6 @@ export {
   extendCollection,
   translateEntries,
   isoTimestamp,
+  isKeyboardActivation,
   download,
 };

@@ -50,9 +50,15 @@ export default {
   "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
     "%1$s ainda incluirá o grupo de LVM '%2$s' e as partições necessárias para inicialização"
   ],
+  "%1$s+%2$s+%3$s to move focus out": [
+    ""
+  ],
   "%1$s, %2$s and [%3$d more]": [
     "%1$s, %2$s e [mais %3$d]",
     "%1$s, %2$s e [mais %3$d]"
+  ],
+  "%d Mb/s": [
+    ""
   ],
   "%d NTP server": [
     "%d servidor NTP",
@@ -111,6 +117,9 @@ export default {
   "%s - %s": [
     "%s - %s"
   ],
+  "%s Gb/s": [
+    ""
+  ],
   "%s added but is invalid: %s. Select to edit.": [
     "A entrada %s foi adicionada, mas é inválida: %s. Selecione-a para editar."
   ],
@@ -128,6 +137,9 @@ export default {
   ],
   "%s at portal %s does not exist or cannot be reached.": [
     "Não existe %s no portal %s ou não pode ser acessado."
+  ],
+  "%s cannot be a port of itself": [
+    ""
   ],
   "%s disk": [
     "disco %s"
@@ -152,6 +164,9 @@ export default {
   ],
   "%s removed.": [
     "A entrada %s foi removida."
+  ],
+  "%s shown in the list of options.": [
+    ""
   ],
   "%s task active": [
     "%s tarefa ativa",
@@ -193,26 +208,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "Se possível, %1$s de %2$s será criado(a) para %3$s"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "Se possível, %1$s de pelo menos %2$s será criado(a) para %3$s"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "Se possível, %1$s com tamanho entre %2$s e %3$s será criado(a) para %4$s"
-  ],
   "A file system will be used for the whole device": [
     "Um sistema de arquivos será usado para o dispositivo inteiro"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "Um tamanho mínimo genérico de %1$s será usado para o novo %2$s"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "Um tamanho genérico de %1$s será usado para a nova %2$s"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "Uma faixa de tamanhos genéricos entre %1$s e %2$s será usada para o novo %3$s"
   ],
   "A logical volume may be deleted": [
     "Um volume lógico pode ser excluído"
@@ -355,9 +352,6 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Todos os controladores zFCP disponíveis já estão ativados."
   ],
-  "Allow growing": [
-    "Permitir expansão"
-  ],
   "Allow shrinking": [
     "Permitir redução"
   ],
@@ -453,20 +447,8 @@ export default {
   "Automatic contrast": [
     "Contraste automático"
   ],
-  "Available devices: %s": [
-    "Dispositivos disponíveis: %s"
-  ],
   "Back": [
     "Voltar"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "Com base na quantidade de RAM no sistema, uma %1$s de %2$s será planejada para %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "Com base na quantidade de RAM no sistema, uma %1$s de pelo menos %2$s será planejada para %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Com base na quantidade de RAM no sistema, uma %1$s com tamanho entre %2$s e %3$s será planejada para %4$s"
   ],
   "Based on the mount point": [
     "Com base no ponto de montagem"
@@ -707,6 +689,9 @@ export default {
   "Configuration from the network plus static addresses and gateway": [
     "Configuração da rede, além de endereços estáticos e gateway"
   ],
+  "Configuration pre-scripts have been executed and may have modified your system. You can reboot or shut down, but any changes made by these scripts will not be undone.": [
+    ""
+  ],
   "Configuration read from the iSCSI Boot Firmware Table (iBFT). Initiator cannot be changed.": [
     "Configuração lida da Tabela de Firmware de Inicialização iSCSI (iBFT). Não é possível alterar o iniciador."
   ],
@@ -816,9 +801,6 @@ export default {
   "Copy to the clipboard": [
     "Copiar para a área de transferência"
   ],
-  "Could not authenticate against the server.": [
-    "Não foi possível autenticar no servidor."
-  ],
   "Could not log in": [
     "Não foi possível efetuar login"
   ],
@@ -836,6 +818,9 @@ export default {
   ],
   "Create another LVM volume group on %s": [
     "Criar outro grupo de volumes LVM em %s"
+  ],
+  "Ctrl": [
+    ""
   ],
   "Curated sets of packages for common use cases and features to extend the system.": [
     "Conjuntos de pacotes selecionados para casos de uso e recursos comuns para estender o sistema."
@@ -915,9 +900,6 @@ export default {
   "Default selection": [
     "Seleção padrão"
   ],
-  "Define a custom size": [
-    "Definir um tamanho personalizado"
-  ],
   "Define a new LVM on the disk": [
     "Definir uma nova LVM no disco"
   ],
@@ -987,9 +969,6 @@ export default {
   "Discard changes": [
     "Descartar alterações"
   ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Descartar o tamanho máximo e continuar com a configuração simplificada"
-  ],
   "Disconnect": [
     "Desconectar"
   ],
@@ -1040,6 +1019,9 @@ export default {
   ],
   "Do not use": [
     "Não usar"
+  ],
+  "Down arrow for options, Enter to add": [
+    ""
   ],
   "Download configuration": [
     "Configuração de download"
@@ -1143,6 +1125,9 @@ export default {
   "Encryption settings": [
     "Configurações de criptografia"
   ],
+  "Enter": [
+    ""
+  ],
   "Enter a hostname value.": [
     "Insira um valor de nome de host."
   ],
@@ -1158,14 +1143,20 @@ export default {
   "Enter a server URL": [
     "Inserir URL de um servidor"
   ],
-  "Enter or Tab to add": [
-    "Enter ou Tab para adicionar"
+  "Enter removes every value, Left arrow goes back to the text box.": [
+    ""
   ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Enter ou Tab para adicionar, Backspace ou Delete para remover, teclas de setas para navegar"
+  "Enter selects or deselects an option, Escape closes the list.": [
+    ""
   ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Enter ou Tab para adicionar, Backspace ou Delete para remover, teclas de setas para navegar pelas entradas, Escape para sair"
+  "Enter shows a chosen value in the list or takes a written one back to the text box, Delete removes it, arrow keys move between values.": [
+    ""
+  ],
+  "Enter shows a value in the list, Delete removes it, arrow keys move between values.": [
+    ""
+  ],
+  "Enter shows or hides the remaining values.": [
+    ""
   ],
   "Ethernet": [
     "Ethernet"
@@ -1334,9 +1325,6 @@ export default {
   ],
   "Hide technical details": [
     "Ocultar detalhes técnicos"
-  ],
-  "Hide terminal": [
-    "Ocultar terminal"
   ],
   "High": [
     "Alto"
@@ -1612,8 +1600,8 @@ export default {
   "Language and region": [
     "Idioma e região"
   ],
-  "Let the installer propose a sensible size": [
-    "Permitir que o instalador sugira um tamanho adequado"
+  "Left arrow reaches the %d values already added.": [
+    ""
   ],
   "Let the installer set the size": [
     "Permitir que o instalador defina o tamanho"
@@ -1632,6 +1620,12 @@ export default {
   ],
   "Light color scheme": [
     "Esquema de cores Claro"
+  ],
+  "Link": [
+    ""
+  ],
+  "Link up": [
+    ""
   ],
   "Linux command-line with administrative privileges on the installer system.": [
     "Linha de comando do Linux com privilégios administrativos no sistema do instalador."
@@ -1770,6 +1764,9 @@ export default {
   ],
   "More": [
     "Mais"
+  ],
+  "More actions": [
+    "Mais ações"
   ],
   "More devices": [
     "Mais dispositivos"
@@ -1955,6 +1952,9 @@ export default {
   ],
   "No information available yet": [
     "Ainda não há informações disponíveis"
+  ],
+  "No link": [
+    ""
   ],
   "No partitions will be automatically configured for booting.": [
     "Nenhuma partição será configurada automaticamente para inicialização."
@@ -2189,6 +2189,9 @@ export default {
   ],
   "Potential data loss affecting at least %s": [
     "Possível perda de dados que afeta pelo menos %s"
+  ],
+  "Press %1$s or %2$s to type here, or %3$s to move on.": [
+    ""
   ],
   "Priority": [
     "Prioridade"
@@ -2554,6 +2557,9 @@ export default {
   "Several partitions will be deleted": [
     "Várias partições serão excluídas"
   ],
+  "Shift": [
+    ""
+  ],
   "Show": [
     "Mostrar"
   ],
@@ -2576,8 +2582,11 @@ export default {
   "Show technical details": [
     "Mostrar detalhes técnicos"
   ],
-  "Show terminal": [
-    "Mostrar terminal"
+  "Showing %d of %d values.": [
+    ""
+  ],
+  "Showing all %d values.": [
+    ""
   ],
   "Shrink existing logical volumes": [
     "Reduzir volumes lógicos existentes"
@@ -2585,14 +2594,14 @@ export default {
   "Shrink existing partitions": [
     "Diminuir partições existentes"
   ],
+  "Shut down": [
+    ""
+  ],
   "Signal strength": [
     "Força do sinal"
   ],
   "Size": [
     "Tamanho"
-  ],
-  "Size modes": [
-    "Modos de tamanho"
   ],
   "Skip to content": [
     "Pular para conteúdo"
@@ -2647,6 +2656,9 @@ export default {
   ],
   "Something went wrong": [
     "Alguma coisa deu errado"
+  ],
+  "Space": [
+    ""
   ],
   "Spanning Tree Protocol (STP)": [
     "Spanning Tree Protocol (STP)"
@@ -2729,6 +2741,9 @@ export default {
   "TPM sealing requires the new system to be booted directly.": [
     "A vedação TPM exige que o novo sistema seja inicializado diretamente."
   ],
+  "Tab": [
+    ""
+  ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "Dedique um momento para revisar as configurações de instalação abaixo e ajustá-las conforme necessário."
   ],
@@ -2777,15 +2792,6 @@ export default {
   ],
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "A configuração atual será descartada para aplicar as configurações padrão do novo produto."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "A configuração atual resultará na tentativa de criar %1$s de %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "A configuração atual resultará na tentativa de criar %1$s de pelo menos %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "A configuração atual resultará na tentativa de criar %1$s com tamanho entre %2$s e %3$s."
   ],
   "The current file system will be mounted at %s": [
     "O sistema de arquivos atual será montado em %s"
@@ -2848,9 +2854,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "O arquivo %s contém um registro das atividades do instalador até o momento, o que é útil para diagnosticar problemas na instalação."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "O tamanho final pode ser maior para preencher o espaço livre extra."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "A etapa final para configurar o Trusted Platform Module (TPM) para abrir automaticamente dispositivos criptografados ocorrerá durante a primeira inicialização do novo sistema. Para que isso funcione, a máquina precisa inicializar diretamente no novo gerenciador de boot."
   ],
@@ -2900,42 +2903,6 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "O produto não foi encontrado nos repositórios, portanto, não é possível continuar a instalação."
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "O tamanho para %1$s será ajustado dinamicamente com base na quantidade de RAM no sistema e na presença de um sistema de arquivos separado para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "O tamanho para %1$s será ajustado dinamicamente com base na quantidade de RAM no sistema e na presença de sistemas de arquivos separados para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "O tamanho para %1$s será ajustado dinamicamente com base na quantidade de RAM no sistema, no uso de instantâneos Btrfs e na presença de um sistema de arquivos separado para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "O tamanho para %1$s será ajustado dinamicamente com base na quantidade de RAM no sistema, no uso de instantâneos Btrfs e na presença de sistemas de arquivos separados para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "O tamanho para %1$s será ajustado dinamicamente com base na presença de um sistema de arquivos separado para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "O tamanho para %1$s será ajustado dinamicamente com base na presença de sistemas de arquivos separados para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "O tamanho para %1$s será ajustado dinamicamente com base no uso de instantâneos Btrfs e na presença de um sistema de arquivos separado para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "O tamanho para %1$s será ajustado dinamicamente com base no uso de instantâneos Btrfs e na presença de sistemas de arquivos separados para %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "O tamanho para %s será ajustado dinamicamente com base na quantidade de RAM no sistema e no uso de instantâneos Btrfs."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "O tamanho para %s será ajustado dinamicamente com base no uso de instantâneos Btrfs."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "O tamanho foi configurado como uma faixa entre %s e %s, mas esta interface não aceita faixas com um tamanho máximo especificado."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "O tamanho deve ser um número seguido da unidade na forma de GiB (potência de 2) ou GB (potência de 10)."
-  ],
   "The software selection could not be loaded.": [
     "Não foi possível carregar a seleção de software."
   ],
@@ -2956,6 +2923,9 @@ export default {
   ],
   "The whole device will be used for %s": [
     "O dispositivo inteiro será usado para %s"
+  ],
+  "Then %1$s+%2$s+%3$s to move out.": [
+    ""
   ],
   "There are %s deactivated zFCP controllers.": [
     "Há %s controladores zFCP desativados."
@@ -3060,6 +3030,12 @@ export default {
   ],
   "Type": [
     "Tipo"
+  ],
+  "Type to filter the options, or to write a value of your own.": [
+    ""
+  ],
+  "Type to filter the options.": [
+    ""
   ],
   "Unable to modify the settings": [
     "Impossível modificar as configurações"
@@ -3229,6 +3205,9 @@ export default {
   "Use this to reproduce this installation later using the installer command-line interface or the unattended mode.": [
     "Use para reproduzir esta instalação mais tarde por meio da interface de linha de comando do instalador ou do modo não assistido."
   ],
+  "Used by": [
+    ""
+  ],
   "User name": [
     "Nome de usuário"
   ],
@@ -3258,10 +3237,7 @@ export default {
     "Usando %s como servidor NTP"
   ],
   "Using %s keyboard layout": [
-    "Usando o layout de teclado [%s]"
-  ],
-  "Using [%s] keyboard layout": [
-    "Usando o layout de teclado [%s]"
+    "Usando o layout de teclado %s"
   ],
   "Using a hashed password.": [
     "Usando uma senha com hash."
@@ -3365,6 +3341,9 @@ export default {
   "You can safely close this window.": [
     "Você pode fechar esta janela com segurança."
   ],
+  "You can safely reboot or shut down the system. No changes have been made to your disks, and your current installation setup will be canceled.": [
+    ""
+  ],
   "You may want to discard the current settings and start from scratch with a simple configuration.": [
     "Você pode descartar as configurações atuais e começar do zero com uma configuração simples."
   ],
@@ -3379,9 +3358,6 @@ export default {
   ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] ativado"
-  ],
-  "approx. %s": [
-    "aprox. %s"
   ],
   "at least %s": [
     "Pelo menos %s"
@@ -3400,12 +3376,6 @@ export default {
   ],
   "immutable Btrfs": [
     "Btrfs imutável"
-  ],
-  "logical volume": [
-    "volume lógico"
-  ],
-  "partition": [
-    "partição"
   ],
   "reset to defaults": [
     "redefinir aos padrões"

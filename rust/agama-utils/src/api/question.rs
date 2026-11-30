@@ -35,12 +35,14 @@ pub enum Error {
 
 /// Questions configuration.
 #[derive(Clone, Debug, Default, Serialize, Deserialize, Merge, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-#[schemars(rename = "questions.Config")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[schemars(rename = "questions.Config", title = "How to handle Agama questions")]
 pub struct Config {
+    /// Policy to answer questions: "auto" to automatically answer questions or "user" to ask the user.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[merge(strategy = merge::option::overwrite_none)]
     pub policy: Option<Policy>,
+    /// List of answers to automatically use for matching questions.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[merge(strategy = merge::option::overwrite_none)]
     pub answers: Option<Vec<AnswerRule>>,
@@ -60,8 +62,11 @@ pub enum Policy {
 /// If the rule matches with the question ([class](Self::class),
 /// [text](Self::text) or [data](Self::data), it applies the specified `answer`).
 #[derive(Clone, Serialize, Deserialize, Debug, JsonSchema, PartialEq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[schemars(title = "Automatic answer to questions")]
 pub struct AnswerRule {
     /// Question class (see [QuestionSpec::class]).
+    #[schemars(example = &"multipathActivation")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub class: Option<String>,
     /// Question text (see [QuestionSpec::text]).
@@ -218,6 +223,9 @@ impl Question {
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct QuestionSpec {
+    /// Question title.
+    #[serde(default = "default_question_title")]
+    pub title: String,
     /// Question text.
     pub text: String,
     /// Question class (e.g., "autoyastUnsupported"). It works as a hint for
@@ -240,13 +248,19 @@ pub struct QuestionSpec {
     pub data: HashMap<String, String>,
 }
 
+fn default_question_title() -> String {
+    gettext("Question")
+}
+
 impl QuestionSpec {
     /// Creates a new question specification.
     ///
+    /// * `title`: question title.
     /// * `text`: question text.
     /// * `class`: question class.
-    pub fn new(text: &str, class: &str) -> Self {
+    pub fn new(title: &str, text: &str, class: &str) -> Self {
         Self {
+            title: title.to_string(),
             text: text.to_string(),
             class: class.to_string(),
             field: QuestionField::None,
@@ -329,7 +343,8 @@ impl QuestionSpec {
     ///
     /// ```
     ///   use agama_utils::api::question::QuestionSpec;
-    ///   let q = QuestionSpec::new("Continue?", "q.continue").with_yes_no_actions();
+    ///   let q = QuestionSpec::new("Confirmation", "Do you want to continue?", "continue")
+    ///       .with_yes_no_actions();
     ///   assert_eq!(q.default_action.as_deref(), Some("No"));
     ///   assert_eq!(q.actions.len(), 2);
     ///   assert_eq!(q.actions[0].id, "Yes");
@@ -378,6 +393,13 @@ pub enum QuestionField {
     Password,
     /// A selector field.
     Select { options: Vec<SelectionOption> },
+    /// Fallback for field types this client doesn't know about yet.
+    ///
+    /// Keeps older clients from failing to deserialize a question when a newer server sends a
+    /// field type that didn't exist when this client was built. See
+    /// API-COMPATIBILITY-POLICY.md.
+    #[serde(other)]
+    Unknown,
 }
 
 /// Selector option.
@@ -422,10 +444,13 @@ impl Action {
 /// It includes the action and, optionally, and additional value which depends
 /// on the question field.
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, JsonSchema)]
-#[schemars(rename = "questions.Answer")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[schemars(rename = "questions.Answer", title = "Predefined question action")]
 pub struct Answer {
+    /// Action to use for answering the question.
     #[serde(alias = "answer")]
     pub action: String,
+    /// Value to use for the question (e.g. password or string input, depending on the question type).
     #[serde(alias = "password", skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
 }
@@ -468,7 +493,7 @@ mod tests {
 
     #[test]
     fn test_string_question() {
-        let q = QuestionSpec::new("Please, enter a username", "username")
+        let q = QuestionSpec::new("User", "Please, enter a username", "username")
             .as_string()
             .with_action_ids(&["Next", "Cancel"]);
 
@@ -481,7 +506,7 @@ mod tests {
 
     #[test]
     fn test_password_question() {
-        let q = QuestionSpec::new("Decrypt the device", "luks")
+        let q = QuestionSpec::new("Encryption", "Decrypt the device", "luks")
             .as_password()
             .with_action_ids(&["Decrypt", "Skip"]);
 
@@ -494,9 +519,13 @@ mod tests {
 
     #[test]
     fn test_select_question() {
-        let q = QuestionSpec::new("There is a solver conflict...", "conflict")
-            .as_select(&[("opt1", "Option 1"), ("opt2", "Option 2")])
-            .with_action_ids(&["Decrypt", "Skip"]);
+        let q = QuestionSpec::new(
+            "Package conflict",
+            "There is a solver conflict...",
+            "conflict",
+        )
+        .as_select(&[("opt1", "Option 1"), ("opt2", "Option 2")])
+        .with_action_ids(&["Decrypt", "Skip"]);
 
         let q_str = serde_json::to_string_pretty(&q).unwrap();
         println!("{}", &q_str);
@@ -515,7 +544,7 @@ mod tests {
             value: None,
         };
 
-        let q = QuestionSpec::new("Please, enter a username", "username")
+        let q = QuestionSpec::new("User", "Please, enter a username", "username")
             .as_string()
             .with_data(&[("id", "1")])
             .with_action_ids(&["Next", "Cancel"]);
@@ -562,8 +591,8 @@ mod tests {
 
         // The question is created with its current class name only, the
         // mapping to the deprecated one is resolved internally.
-        let q =
-            QuestionSpec::new("Activate the LUKS device?", "luksActivation").with_yes_no_actions();
+        let q = QuestionSpec::new("LUKS", "Activate the LUKS device?", "luksActivation")
+            .with_yes_no_actions();
 
         // A rule using the old (deprecated) class still matches.
         let rule_by_deprecated_class = AnswerRule {
@@ -609,15 +638,19 @@ mod tests {
         };
 
         // The question data uses camelCase, as some producers do.
-        let q = QuestionSpec::new("Failed to install the package", "packageProvideError")
-            .with_data(&[("errorCode", "INVALID")]);
+        let q = QuestionSpec::new(
+            "Package installation failed",
+            "Failed to install the package",
+            "packageProvideError",
+        )
+        .with_data(&[("errorCode", "Invalid")]);
 
         let rule = AnswerRule {
             text: Default::default(),
             class: Default::default(),
             data: Some(HashMap::from([(
                 "error_code".to_string(),
-                "INVALID".to_string(),
+                "Invalid".to_string(),
             )])),
             answer: answer.clone(),
         };
@@ -632,8 +665,12 @@ mod tests {
         };
 
         // The question data uses snake_case, as some producers do.
-        let q = QuestionSpec::new("Failed to load the configuration", "loadConfigError")
-            .with_data(&[("original_value", "http://example.com/profile.json")]);
+        let q = QuestionSpec::new(
+            "Configuration failed",
+            "Failed to load the configuration",
+            "loadConfigError",
+        )
+        .with_data(&[("original_value", "http://example.com/profile.json")]);
 
         let rule = AnswerRule {
             text: Default::default(),
@@ -654,8 +691,12 @@ mod tests {
             value: None,
         };
 
-        let q = QuestionSpec::new("Failed to install the package", "packageProvideError")
-            .with_data(&[("errorCode", "INVALID")]);
+        let q = QuestionSpec::new(
+            "Package installatrion failed",
+            "Failed to install the package",
+            "packageProvideError",
+        )
+        .with_data(&[("errorCode", "Invalid")]);
 
         // Same key (in both forms), but a different value.
         let rule_with_wrong_value = AnswerRule {
@@ -675,7 +716,7 @@ mod tests {
             class: Default::default(),
             data: Some(HashMap::from([(
                 "unknown_key".to_string(),
-                "INVALID".to_string(),
+                "Invalid".to_string(),
             )])),
             answer: answer.clone(),
         };

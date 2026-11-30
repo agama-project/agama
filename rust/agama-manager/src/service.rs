@@ -30,7 +30,7 @@ use agama_utils::{
     actor::{self, Actor, Handler, MessageHandler},
     api::{
         self, event,
-        manager::{self, LicenseContent},
+        manager::{self, LanguageTag, LicenseContent},
         status::Stage,
         Action, Config, Event, Issue, IssueMap, Proposal, Scope, Status, SystemInfo,
     },
@@ -39,9 +39,7 @@ use agama_utils::{
     products::{self, ProductSpec},
     progress, question,
 };
-use async_trait::async_trait;
 use merge::Merge;
-use network::NetworkSystemClient;
 use serde_json::Value;
 use std::{collections::HashMap, sync::Arc};
 use strum::VariantArray;
@@ -117,7 +115,7 @@ pub struct Starter {
     hostname: Option<Handler<hostname::Service>>,
     iscsi: Option<Handler<iscsi::Service>>,
     l10n: Option<Handler<l10n::Service>>,
-    network: Option<NetworkSystemClient>,
+    network: Option<Handler<network::Service>>,
     proxy: Option<Handler<proxy::Service>>,
     ntp: Option<Handler<ntp::Service>>,
     security: Option<Handler<security::Service>>,
@@ -175,7 +173,7 @@ impl Starter {
         self
     }
 
-    pub fn with_network(mut self, network: NetworkSystemClient) -> Self {
+    pub fn with_network(mut self, network: Handler<network::Service>) -> Self {
         self.network = Some(network);
         self
     }
@@ -242,6 +240,18 @@ impl Starter {
 
     /// Starts the service and returns a handler to communicate with it.
     pub async fn start(self) -> Result<Handler<Service>, Error> {
+        let mut hardware = match self.hardware {
+            Some(hardware) => hardware,
+            None => hardware::Registry::new_from_system(),
+        };
+
+        let hardware_task = tokio::spawn(async move {
+            if let Err(e) = hardware.read().await {
+                tracing::warn!("Failed to read hardware information: {e}");
+            }
+            hardware
+        });
+
         let issues = match self.issues {
             Some(issues) => issues,
             None => issue::Service::starter(self.events.clone()).start(),
@@ -252,42 +262,76 @@ impl Starter {
             None => progress::Service::starter(self.events.clone()).start(),
         };
 
-        let bootloader = match self.bootloader {
-            Some(bootloader) => bootloader,
-            None => {
-                bootloader::Service::starter(self.dbus.clone())
-                    .start()
-                    .await?
-            }
-        };
-
-        let hostname = match self.hostname {
-            Some(hostname) => hostname,
-            None => {
-                hostname::Service::starter(self.events.clone(), issues.clone())
-                    .start()
-                    .await?
-            }
-        };
-
         let proxy = match self.proxy {
             Some(proxy) => proxy,
             None => proxy::Service::starter(self.events.clone()).start()?,
         };
 
-        let l10n = match self.l10n {
-            Some(l10n) => l10n,
-            None => {
-                l10n::Service::starter(self.events.clone(), issues.clone())
-                    .start()
-                    .await?
-            }
+        let ntp = match self.ntp {
+            Some(ntp) => ntp,
+            None => ntp::Service::starter(self.events.clone()).start()?,
         };
 
         let security = match self.security {
             Some(security) => security,
             None => security::Service::starter(self.questions.clone()).start()?,
         };
+
+        let access = agama_access::Service::starter(self.events.clone()).start()?;
+
+        macro_rules! get_or_start {
+            ($field:expr, $starter:expr) => {
+                async {
+                    match $field {
+                        Some(service) => Ok(service),
+                        None => $starter.start().await.map_err(Error::from),
+                    }
+                }
+            };
+        }
+
+        let (bootloader, hostname, l10n, storage, iscsi, files, network, users) = tokio::try_join!(
+            get_or_start!(
+                self.bootloader,
+                bootloader::Service::starter(self.dbus.clone())
+            ),
+            get_or_start!(
+                self.hostname,
+                hostname::Service::starter(self.events.clone(), issues.clone())
+            ),
+            get_or_start!(
+                self.l10n,
+                l10n::Service::starter(self.events.clone(), issues.clone())
+            ),
+            get_or_start!(
+                self.storage,
+                storage::Service::starter(
+                    self.events.clone(),
+                    issues.clone(),
+                    progress.clone(),
+                    self.dbus.clone(),
+                )
+            ),
+            get_or_start!(
+                self.iscsi,
+                iscsi::Service::starter(self.events.clone(), progress.clone(), self.dbus.clone(),)
+            ),
+            get_or_start!(
+                self.files,
+                files::Service::starter(progress.clone(), self.questions.clone())
+            ),
+            get_or_start!(
+                self.network,
+                network::Service::starter(self.events.clone(), progress.clone())
+            ),
+            get_or_start!(
+                self.users,
+                users::Service::starter(self.events.clone(), issues.clone(), access.clone())
+            ),
+        )?;
+
+        let locale = l10n.call(l10n::message::GetLocale).await?;
+        let language = LanguageTag::from(&locale);
 
         let software = match self.software {
             Some(software) => software,
@@ -302,68 +346,6 @@ impl Starter {
                 )
                 .start()
                 .await?
-            }
-        };
-
-        let storage = match self.storage {
-            Some(storage) => storage,
-            None => {
-                storage::Service::starter(
-                    self.events.clone(),
-                    issues.clone(),
-                    progress.clone(),
-                    self.dbus.clone(),
-                )
-                .start()
-                .await?
-            }
-        };
-
-        let ntp = match self.ntp {
-            Some(ntp) => ntp,
-            None => ntp::Service::starter(self.events.clone()).start()?,
-        };
-
-        let iscsi = match self.iscsi {
-            Some(iscsi) => iscsi,
-            None => {
-                iscsi::Service::starter(self.events.clone(), progress.clone(), self.dbus.clone())
-                    .start()
-                    .await?
-            }
-        };
-
-        let files = match self.files {
-            Some(files) => files,
-            None => {
-                files::Service::starter(progress.clone(), self.questions.clone())
-                    .start()
-                    .await?
-            }
-        };
-
-        let network = match self.network {
-            Some(network) => network,
-            None => {
-                network::Service::starter(self.events.clone(), progress.clone())
-                    .start()
-                    .await?
-            }
-        };
-
-        let hardware = match self.hardware {
-            Some(hardware) => hardware,
-            None => hardware::Registry::new_from_system(),
-        };
-
-        let access = agama_access::Service::starter(self.events.clone()).start()?;
-
-        let users = match self.users {
-            Some(users) => users,
-            None => {
-                users::Service::starter(self.events.clone(), issues.clone(), access.clone())
-                    .start()
-                    .await?
             }
         };
 
@@ -386,6 +368,10 @@ impl Starter {
             }
         };
 
+        let hardware = hardware_task
+            .await
+            .unwrap_or_else(|_| hardware::Registry::new_from_system());
+
         let task_manager = Arc::new(TaskManager::new(self.events.clone()));
 
         let mut service = Service {
@@ -405,7 +391,7 @@ impl Starter {
             software,
             storage,
             products: products::Registry::default(),
-            licenses: licenses::Registry::from_default_path()?,
+            licenses: licenses::Registry::from_default_path(language)?,
             hardware,
             config: Config::default(),
             system: manager::SystemInfo::default(),
@@ -430,7 +416,7 @@ pub struct Service {
     issues: Handler<issue::Service>,
     l10n: Handler<l10n::Service>,
     licenses: licenses::Registry,
-    network: NetworkSystemClient,
+    network: Handler<network::Service>,
     ntp: Handler<ntp::Service>,
     product: Option<Arc<RwLock<ProductSpec>>>,
     products: products::Registry,
@@ -460,7 +446,6 @@ impl Service {
     ///
     /// If a default product is set, it asks the other services to initialize their configurations.
     pub async fn setup(&mut self) -> Result<(), Error> {
-        self.network_default().await?;
         self.read_system_info().await?;
 
         if let Some(product) = self.products.default_product() {
@@ -473,19 +458,8 @@ impl Service {
         Ok(())
     }
 
-    // Configure the network according to defaults
-    async fn network_default(&mut self) -> Result<(), Error> {
-        self.network.propose_default().await?;
-        self.network.apply().await?;
-        Ok(())
-    }
-
     async fn read_system_info(&mut self) -> Result<(), Error> {
         self.products.read()?;
-        if let Err(error) = self.hardware.read().await {
-            tracing::warn!("Failed to read hardware information: {error}");
-        }
-
         self.system.products = self.products.products();
         self.system.hardware = self.hardware.to_hardware_info();
 
@@ -535,20 +509,23 @@ impl Service {
         Ok(())
     }
 
-    async fn configure_l10n(&self, config: api::l10n::SystemConfig) -> Result<(), Error> {
+    async fn configure_l10n(&mut self, config: api::l10n::SystemConfig) -> Result<(), Error> {
         self.l10n
             .call(l10n::message::SetSystem::new(config.clone()))
             .await?;
         if let Some(locale) = config.locale {
             self.software
-                .cast(software::message::SetLocale::new(locale.as_str()))?;
+                .cast(software::message::SetLocale::new(locale.clone()))?;
             self.storage
-                .cast(storage::message::SetLocale::new(locale.as_str()))?;
+                .cast(storage::message::SetLocale::new(locale.clone()))?;
             self.users
-                .cast(users::message::SetLocale::new(locale.as_str()))?;
+                .cast(users::message::SetLocale::new(locale.clone()))?;
             if let Some(s390) = &self.s390 {
-                s390.cast(s390::message::SetLocale::new(locale.as_str()))?;
+                s390.cast(s390::message::SetLocale::new(locale.clone()))?;
             }
+
+            let lang: LanguageTag = locale.as_str().try_into().map_err(licenses::Error::from)?;
+            self.licenses.read(&lang)?;
         }
         Ok(())
     }
@@ -614,18 +591,61 @@ impl Service {
         Ok(())
     }
 
+    /// Determines whether the storage service is available.
+    ///
+    /// Consider the service as available if it is not in the installing stage or there is no
+    /// pending progress/task.
+    ///
+    /// NOTE: This is a workaround to avoid blocking the agama-storage-client.
+    ///
+    /// How can agama-storage-client get blocked? The D-Bus requests related to the installing stage
+    /// (i.e., install and umount actions) are not performed is a separated Tokio task. If any of
+    /// these actions raises a question, then the service is busy and cannot answer any new request,
+    /// even for getting the cached D-Bus data. Trying to get some information (e.g., system)
+    /// meanwhile the service is busy would produce a deadlock.
+    ///
+    /// What happens with the rest of storage actions (activate and probe)? For these actions, the
+    /// D-Bus call is already done in a separate task, so the main task of the agama-storage-client
+    /// service keeps available.
+    ///
+    /// Why not to move install and umount actions to a separate task? Because this would imply more
+    /// changes in the code, which could be risky at the SLE 16.1 GMC phase. To properly implement
+    /// it, the action calls need to report a receiver channel, so the caller can wait for the
+    /// result and check whether the action was properly executed. Otherwise, the chain of
+    /// installation tasks cannot be canceled if something goes wrong. Note that the curren sync
+    /// version of these actions are already reporting the D-Bus result.
+    ///
+    /// All these action calls will be improved for 16.2, making this method unnecessary.
+    fn is_storage_available(status: &Status) -> bool {
+        let is_installing = status.stage == Stage::Installing;
+        let has_progress = status.progresses.iter().any(|p| p.scope == Scope::Storage);
+        let has_tasks = status.tasks.iter().any(|p| p.scope == Scope::Storage);
+        !(is_installing && (has_progress || has_tasks))
+    }
+
     /// Determines whether the software service is available.
     ///
-    /// Consider the service as available if there is no pending progress.
-    async fn is_software_available(&self) -> Result<bool, Error> {
-        let status = self.progress.call(progress::message::GetStatus).await?;
+    /// Consider the service as available if there is no pending progress or task.
+    fn is_software_available(status: &Status) -> bool {
         if status.stage == Stage::Installing {
-            return Ok(false);
+            return false;
         }
 
         let is_busy = status.progresses.iter().any(|p| p.scope == Scope::Software)
             || status.tasks.iter().any(|p| p.scope == Scope::Software);
-        Ok(!is_busy)
+        !is_busy
+    }
+
+    /// Returns the installation status, including the pending tasks.
+    ///
+    /// The progress service does not know about the tasks, so its status alone
+    /// never reports them.
+    async fn status(&self) -> Result<Status, Error> {
+        let pending_tasks = self.task_manager.get_all_metadata().await;
+        // TODO: drop status from progress service. The stage should be kept by the manager.
+        let mut status = self.progress.call(progress::message::GetStatus).await?;
+        status.tasks = pending_tasks.into_iter().map(|m| m.into()).collect();
+        Ok(status)
     }
 
     /// Returns the product configuration.
@@ -652,25 +672,50 @@ impl Actor for Service {
     type Error = Error;
 }
 
-#[async_trait]
 impl MessageHandler<progress::message::GetStatus> for Service {
     /// It returns the status of the installation.
-    async fn handle(&mut self, message: progress::message::GetStatus) -> Result<Status, Error> {
-        let pending_tasks = self.task_manager.get_all_metadata().await;
-        // TODO: drop status from progress service. The stage should be kept by the manager.
-        let mut status = self.progress.call(message).await?;
-        status.tasks = pending_tasks.into_iter().map(|m| m.into()).collect();
-
-        Ok(status)
+    async fn handle(&mut self, _message: progress::message::GetStatus) -> Result<Status, Error> {
+        self.status().await
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::GetSystem> for Service {
-    /// It returns the information of the underlying system.
+    /// Returns the information of the underlying system.
+    ///
+    /// Subsystem worker queries are executed concurrently using [`tokio::try_join!`].
     async fn handle(&mut self, _message: message::GetSystem) -> Result<SystemInfo, Error> {
-        let hostname = self.hostname.call(hostname::message::GetSystem).await?;
-        let l10n = self.l10n.call(l10n::message::GetSystem).await?;
+        let status = self.status().await?;
+        let storage_available = Self::is_storage_available(&status);
+        let software_available = Self::is_software_available(&status);
+
+        let (hostname, l10n, iscsi, bootloader, network, storage, s390, software) = tokio::try_join!(
+            async { Ok::<_, Error>(self.hostname.call(hostname::message::GetSystem).await?) },
+            async { Ok::<_, Error>(self.l10n.call(l10n::message::GetSystem).await?) },
+            async { Ok::<_, Error>(self.iscsi.call(iscsi::message::GetSystem).await?) },
+            async { Ok::<_, Error>(self.bootloader.call(bootloader::message::GetSystem).await?) },
+            async { Ok::<_, Error>(self.network.call(network::message::GetSystem).await?) },
+            async {
+                if storage_available {
+                    Ok::<_, Error>(self.storage.call(storage::message::GetSystem).await?)
+                } else {
+                    Ok(Default::default())
+                }
+            },
+            async {
+                if let Some(s390) = &self.s390 {
+                    Ok::<_, Error>(Some(s390.call(s390::message::GetSystem).await?))
+                } else {
+                    Ok(None)
+                }
+            },
+            async {
+                if software_available {
+                    Ok::<_, Error>(self.software.call(software::message::GetSystem).await?)
+                } else {
+                    Ok(Default::default())
+                }
+            },
+        )?;
 
         let lang = &l10n.locale.language;
         tracing::debug!("Filtering products for language: {}", lang);
@@ -678,25 +723,9 @@ impl MessageHandler<message::GetSystem> for Service {
         // Build manager system info with language-filtered products. It filters the products
         // to include only translations for the current language.
         let mut manager = self.system.clone();
+        manager.hardware = self.hardware.to_hardware_info();
         manager.products = self.products.products_for_lang(lang);
-
-        let storage = self.storage.call(storage::message::GetSystem).await?;
-        let iscsi = self.iscsi.call(iscsi::message::GetSystem).await?;
-        let bootloader = self.bootloader.call(bootloader::message::GetSystem).await?;
-        let network = self.network.get_system().await?;
-
-        let s390 = if let Some(s390) = &self.s390 {
-            Some(s390.call(s390::message::GetSystem).await?)
-        } else {
-            None
-        };
-
-        // If the software service is busy, it will not answer.
-        let software = if self.is_software_available().await? {
-            self.software.call(software::message::GetSystem).await?
-        } else {
-            Default::default()
-        };
+        manager.licenses = self.licenses.licenses();
 
         Ok(SystemInfo {
             hostname,
@@ -712,46 +741,79 @@ impl MessageHandler<message::GetSystem> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::GetExtendedConfig> for Service {
-    /// Gets the current configuration.
+    /// Gets the current configuration (user and default values).
     ///
-    /// It includes user and default values.
+    /// Subsystem configuration queries are executed concurrently using [`tokio::try_join!`].
     async fn handle(&mut self, _message: message::GetExtendedConfig) -> Result<Config, Error> {
-        let bootloader = self
-            .bootloader
-            .call(bootloader::message::GetConfig)
-            .await?
-            .to_option();
-        let hostname = self.hostname.call(hostname::message::GetConfig).await?;
-        let iscsi = self.iscsi.call(iscsi::message::GetConfig).await?;
-        let l10n = self.l10n.call(l10n::message::GetConfig).await?;
+        let status = self.status().await?;
+        let storage_available = Self::is_storage_available(&status);
+        let software_available = Self::is_software_available(&status);
+
+        let (
+            bootloader,
+            hostname,
+            iscsi,
+            l10n,
+            proxy,
+            ntp,
+            questions,
+            network,
+            access,
+            storage,
+            users,
+            s390,
+            software,
+        ) = tokio::try_join!(
+            async {
+                Ok::<_, Error>(
+                    self.bootloader
+                        .call(bootloader::message::GetConfig)
+                        .await?
+                        .to_option(),
+                )
+            },
+            async { Ok::<_, Error>(self.hostname.call(hostname::message::GetConfig).await?) },
+            async { Ok::<_, Error>(self.iscsi.call(iscsi::message::GetConfig).await?) },
+            async { Ok::<_, Error>(self.l10n.call(l10n::message::GetConfig).await?) },
+            async { Ok::<_, Error>(self.proxy.call(proxy::message::GetConfig).await?) },
+            async { Ok::<_, Error>(self.ntp.call(ntp::message::GetConfig).await?) },
+            async { Ok::<_, Error>(self.questions.call(question::message::GetConfig).await?) },
+            async { Ok::<_, Error>(self.network.call(network::message::GetConfig).await?) },
+            async { Ok::<_, Error>(self.access.call(agama_access::message::GetConfig).await?) },
+            async {
+                if storage_available {
+                    Ok::<_, Error>(self.storage.call(storage::message::GetConfig).await?)
+                } else {
+                    Ok(Default::default())
+                }
+            },
+            async { Ok::<_, Error>(self.users.call(users::message::GetConfig).await?) },
+            async {
+                if let Some(s390) = &self.s390 {
+                    Ok::<_, Error>(Some(s390.call(s390::message::GetConfig).await?))
+                } else {
+                    Ok(None)
+                }
+            },
+            async {
+                if software_available {
+                    Ok::<_, Error>(Some(
+                        self.software.call(software::message::GetConfig).await?,
+                    ))
+                } else {
+                    self.product_software_config().await
+                }
+            },
+        )?;
+
         // FIXME: the security service might be busy asking some question, so it cannot answer.
         // By now, let's consider that the whole security configuration is set by the user
         // (ignoring imported certificates by questions).
         let security = self.config.security.clone();
-        let proxy = self.proxy.call(proxy::message::GetConfig).await?;
-        let ntp = self.ntp.call(ntp::message::GetConfig).await?;
-        let questions = self.questions.call(question::message::GetConfig).await?;
-        let network = self.network.get_config().await?;
-        let access = self.access.call(agama_access::message::GetConfig).await?;
-        let storage = self.storage.call(storage::message::GetConfig).await?;
-        let users = self.users.call(users::message::GetConfig).await?;
-
-        let s390 = if let Some(s390) = &self.s390 {
-            Some(s390.call(s390::message::GetConfig).await?)
-        } else {
-            None
-        };
-
-        // If the software service is busy, it will not answer.
-        let software = if self.is_software_available().await? {
-            Some(self.software.call(software::message::GetConfig).await?)
-        } else {
-            self.product_software_config().await?
-        };
 
         Ok(Config {
+            schema: None,
             bootloader,
             hostname: Some(hostname),
             iscsi,
@@ -771,7 +833,6 @@ impl MessageHandler<message::GetExtendedConfig> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::GetConfig> for Service {
     /// Gets the current configuration set by the user.
     ///
@@ -781,7 +842,6 @@ impl MessageHandler<message::GetConfig> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::SetConfig> for Service {
     /// Sets the user configuration with the given values.
     async fn handle(&mut self, message: message::SetConfig) -> Result<(), Error> {
@@ -790,7 +850,6 @@ impl MessageHandler<message::SetConfig> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::UpdateConfig> for Service {
     /// Patches the config.
     async fn handle(&mut self, message: message::UpdateConfig) -> Result<(), Error> {
@@ -799,25 +858,50 @@ impl MessageHandler<message::UpdateConfig> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::GetProposal> for Service {
-    /// It returns the current proposal, if any.
+    /// Returns the current configuration proposal, if any.
+    ///
+    /// Subsystem proposal queries are executed concurrently using [`tokio::try_join!`].
     async fn handle(&mut self, _message: message::GetProposal) -> Result<Option<Proposal>, Error> {
-        let hostname = self.hostname.call(hostname::message::GetProposal).await?;
-        let l10n = self.l10n.call(l10n::message::GetProposal).await?;
-        let storage = self.storage.call(storage::message::GetProposal).await?;
-        let network = self.network.get_proposal().await?;
-        let users = self.users.call(users::message::GetProposal).await?;
-        let access = self.access.call(agama_access::message::GetProposal).await?;
+        let status = self.status().await?;
+        let storage_available = Self::is_storage_available(&status);
+        let software_available = Self::is_software_available(&status);
 
-        // If the software service is busy, it will not answer.
-        let software = if self.is_software_available().await? {
-            self.software.call(software::message::GetProposal).await?
-        } else {
-            None
-        };
+        let (bootloader, hostname, l10n, storage, network, users, access, software) = tokio::try_join!(
+            async {
+                if storage_available {
+                    Ok::<_, Error>(
+                        self.bootloader
+                            .call(bootloader::message::GetProposal)
+                            .await?,
+                    )
+                } else {
+                    Ok(None)
+                }
+            },
+            async { Ok::<_, Error>(self.hostname.call(hostname::message::GetProposal).await?) },
+            async { Ok::<_, Error>(self.l10n.call(l10n::message::GetProposal).await?) },
+            async {
+                if storage_available {
+                    Ok::<_, Error>(self.storage.call(storage::message::GetProposal).await?)
+                } else {
+                    Ok(Default::default())
+                }
+            },
+            async { Ok::<_, Error>(self.network.call(network::message::GetProposal).await?) },
+            async { Ok::<_, Error>(self.users.call(users::message::GetProposal).await?) },
+            async { Ok::<_, Error>(self.access.call(agama_access::message::GetProposal).await?) },
+            async {
+                if software_available {
+                    Ok::<_, Error>(self.software.call(software::message::GetProposal).await?)
+                } else {
+                    Ok(None)
+                }
+            },
+        )?;
 
         Ok(Some(Proposal {
+            bootloader,
             hostname,
             l10n,
             network,
@@ -829,7 +913,6 @@ impl MessageHandler<message::GetProposal> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::GetIssues> for Service {
     /// It returns the current proposal, if any.
     async fn handle(&mut self, _message: message::GetIssues) -> Result<IssueMap, Error> {
@@ -837,17 +920,15 @@ impl MessageHandler<message::GetIssues> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::GetLicense> for Service {
     async fn handle(
         &mut self,
         message: message::GetLicense,
     ) -> Result<Option<LicenseContent>, Error> {
-        Ok(self.licenses.find(&message.id, &message.lang))
+        Ok(self.licenses.find(&message.id))
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::RunAction> for Service {
     /// It runs the given action.
     async fn handle(&mut self, message: message::RunAction) -> Result<(), Error> {
@@ -887,6 +968,7 @@ impl MessageHandler<message::RunAction> for Service {
                     proxy: self.proxy.clone(),
                     ntp: self.ntp.clone(),
                     access: self.access.clone(),
+                    security: self.security.clone(),
                     software: self.software.clone(),
                     storage: self.storage.clone(),
                     files: self.files.clone(),
@@ -900,24 +982,25 @@ impl MessageHandler<message::RunAction> for Service {
                 tracing::info!("Installation tasks spawned");
             }
             Action::Finish(method) => {
-                checks::check_stage(&self.progress, Stage::Finished).await?;
-                let action = FinishAction::new(method);
-                action.run();
+                FinishAction::new(method).run();
             }
         }
         Ok(())
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::GetStorageModel> for Service {
     /// It returns the storage model.
     async fn handle(&mut self, _message: message::GetStorageModel) -> Result<Option<Value>, Error> {
-        Ok(self.storage.call(storage::message::GetConfigModel).await?)
+        let status = self.status().await?;
+        // If the storage service is busy, it will not answer.
+        if Self::is_storage_available(&status) {
+            return Ok(self.storage.call(storage::message::GetConfigModel).await?);
+        }
+        Ok(None)
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::SetStorageModel> for Service {
     /// Sets the storage model.
     async fn handle(&mut self, message: message::SetStorageModel) -> Result<(), Error> {
@@ -934,7 +1017,6 @@ impl MessageHandler<message::SetStorageModel> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::SolveStorageModel> for Service {
     /// It solves the storage model.
     async fn handle(
@@ -950,7 +1032,6 @@ impl MessageHandler<message::SolveStorageModel> for Service {
 }
 
 // FIXME: write a macro to forward a message.
-#[async_trait]
 impl MessageHandler<software::message::SetResolvables> for Service {
     /// It sets the software resolvables.
     async fn handle(&mut self, message: software::message::SetResolvables) -> Result<(), Error> {
@@ -960,12 +1041,60 @@ impl MessageHandler<software::message::SetResolvables> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<users::message::CheckPassword> for Service {
     async fn handle(
         &mut self,
         message: users::message::CheckPassword,
     ) -> Result<PasswordCheckResult, Error> {
         Ok(self.users.call(message).await?)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use agama_utils::api::{
+        progress::Progress,
+        status::{Stage, Status, Task},
+        Scope,
+    };
+
+    #[test]
+    fn test_is_storage_available() {
+        let mut status = Status::default();
+        assert!(Service::is_storage_available(&status));
+
+        status.stage = Stage::Installing;
+        assert!(Service::is_storage_available(&status));
+
+        status.progresses.push(Progress {
+            scope: Scope::Storage,
+            size: 1,
+            steps: vec![],
+            step: String::new(),
+            index: 1,
+        });
+        assert!(!Service::is_storage_available(&status));
+
+        status.stage = Stage::Configuring;
+        assert!(Service::is_storage_available(&status));
+    }
+
+    #[test]
+    fn test_is_software_available() {
+        let mut status = Status::default();
+        assert!(Service::is_software_available(&status));
+
+        status.stage = Stage::Installing;
+        assert!(!Service::is_software_available(&status));
+
+        status.stage = Stage::Configuring;
+        status.tasks.push(Task {
+            id: 1,
+            scope: Scope::Software,
+            name: "install".to_string(),
+            description: "installing".to_string(),
+        });
+        assert!(!Service::is_software_available(&status));
     }
 }

@@ -24,7 +24,7 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use std::{io, num::ParseIntError, path::Path, process};
 
-use crate::api::files::{FileSource, FileSourceError, WithFileSource};
+use crate::api::files::{FileSource, FileSourceError};
 use agama_transfer::Error as TransferError;
 
 #[derive(thiserror::Error, Debug)]
@@ -46,20 +46,21 @@ pub enum Error {
 /// Represents individual settings for single file deployment
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, JsonSchema)]
 #[serde(rename_all = "camelCase")]
+#[schemars(title = "User-defined file to deploy")]
 pub struct UserFile {
     /// File content or URL.
     #[serde(flatten)]
     pub source: FileSource,
-    /// Permissions for file
+    /// Permissions for file on installed system (e.g., "0644").
     #[serde(default = "UserFile::default_permissions")]
     pub permissions: String, // TODO: better type?
-    /// User owning the file
+    /// User owning the file on installed system. The user has to already exist.
     #[serde(default = "UserFile::default_user")]
     pub user: String,
-    /// Group owning the file
+    /// Group owning the file on installed system. The group has to already exist.
     #[serde(default = "UserFile::default_group")]
     pub group: String,
-    /// destination for file like "/etc/config.d/my.conf"
+    /// Destination path where file should be deployed (e.g., "/etc/config.d/my.conf").
     pub destination: String,
 }
 
@@ -148,17 +149,5 @@ impl UserFile {
             ));
         }
         Ok(())
-    }
-}
-
-impl WithFileSource for UserFile {
-    /// File source.
-    fn file_source(&self) -> &FileSource {
-        &self.source
-    }
-
-    /// Mutable file source.
-    fn file_source_mut(&mut self) -> &mut FileSource {
-        &mut self.source
     }
 }
