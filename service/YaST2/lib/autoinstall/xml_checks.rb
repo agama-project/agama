@@ -31,11 +31,7 @@ require "autoinstall/xml_validator"
 Yast.import "AutoinstConfig"
 
 module Y2Autoinstallation
-  # Validates an AutoYaST XML document. Invalid documents are not rejected, the validation
-  # problems are only logged and the processing continues.
-  #
-  # NOTE: the upstream implementation displayed a popup allowing the user to continue
-  # or abort. That code was removed because we cannot display a popup in Agama.
+  # Validates an AutoYaST XML document. It only logs a warning for invalid XML files.
   class XmlChecks
     include Singleton
     include Yast::Logger

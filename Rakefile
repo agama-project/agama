@@ -83,6 +83,7 @@ def package_translations
      "--owner=root --group=root --mtime=#{Shellwords.escape(mtime)} po/*.po")
 end
 
+# extract gem version from the file name
 # "/foo/agama/service/agama-yast-10.devel201.gem" -> "10.devel201"
 def gem_version(gem_filename)
   gem_filename.sub(/\.gem$/, "").sub(/.*-/, "")
@@ -105,15 +106,15 @@ def package_agama_autoyast_schema(gem_filename)
   schema_dir = File.expand_path("schema", Dir.pwd)
   name = "agama-autoyast-schema"
 
+  # Create spec file
   spec_text = File.read("#{name}.spec.in")
   spec_text.gsub!("@VERSION@", version)
   File.write(File.join(package_dir, "#{name}.spec"), spec_text)
 
-  # The tarball name must match the Source0 tag in the spec file and the top level
-  # directory must match the "%setup -n" option.
+  # Create source tarball
   tarball = File.join(package_dir, "#{name}-#{version}.tar.xz")
   Dir.chdir(schema_dir) do
-    # see package_translations for the explanation of the tar options
+    # see package_translations() for the explanation of the tar options
     mtime = `git show -s --format=%ci`.chomp
     sh("LC_ALL=C tar -c -J -f #{Shellwords.escape(tarball)} --format=gnu --sort=name " \
        "--owner=root --group=root --mtime=#{Shellwords.escape(mtime)} " \
