@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-10 11:22+0000\n"
-"PO-Revision-Date: 2026-01-26 20:04+0000\n"
-"Last-Translator: Timo Jyrinki <tjyrinki@suse.com>\n"
+"POT-Creation-Date: 2026-11-10 09:47+0000\n"
+"PO-Revision-Date: 2026-11-29 22:13+0000\n"
+"Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/agama/agama-"
 "service-sle-16/fi/>\n"
 "Language: fi\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. Reports the problems and decide whether to continue or not.
 #.
@@ -51,7 +51,7 @@ msgstr "Asenna ohjelmistoja"
 
 #: service/lib/agama/manager.rb:120
 msgid "Configure the system"
-msgstr "Tee järjestelmän asetukset"
+msgstr "Määritä järjestelmän asetukset"
 
 #. rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 #: service/lib/agama/manager.rb:161
@@ -791,7 +791,8 @@ msgstr[1] "Seuraavat valitut laitteet eivät löydy järjestelmästä: %{devices
 msgid ""
 "Defining a user, setting the root password or a SSH public key is required"
 msgstr ""
-"Määritetään käyttäjää, pääkäyttäjän salasana tai julkinen SSH-avain vaaditaan"
+"Käyttäjän määrittäminen, pääkäyttäjän salasanan tai SSH-julkisen avaimen "
+"asettaminen vaaditaan"
 
 #~ msgid "Selecting Linux Security Modules"
 #~ msgstr "Valitaan Linuxin tietoturvamoduuleita (LSM)"
