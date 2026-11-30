@@ -206,26 +206,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "Для %3$s будет создан раздел %1$s размером %2$s, если это возможно"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "Для %3$s будет создан раздел %1$s с размером не менее %2$s, если это возможно"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "Для %4$s будет создан раздел %1$s с размером между %2$s и %3$s, если это возможно"
-  ],
   "A file system will be used for the whole device": [
     "Файловая система будет использована для всего устройства"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "Для нового раздела %2$s будет использоваться минимум %1$s"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "Для нового раздела %2$s будет использовано %1$s"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "Для нового раздела %3$s будет использовано пространство в диапазоне между %1$s и %2$s"
   ],
   "A logical volume may be deleted": [
     "Логический том может быть удалён"
@@ -371,9 +353,6 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Все доступные контроллеры zFCP уже активированы."
   ],
-  "Allow growing": [
-    "Разрешить рост"
-  ],
   "Allow shrinking": [
     "Разрешить уменьшение"
   ],
@@ -476,15 +455,6 @@ export default {
   ],
   "Back": [
     "Назад"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "Исходя из объема оперативной памяти в системе, для %3$s будет запланирован раздел %1$s размером %2$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "Исходя из объема оперативной памяти в системе, для %3$s будет запланирован раздел %1$s размером не менее %2$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Исходя из объема оперативной памяти в системе, для %4$s будет запланирован раздел %1$s размером от %2$s до %3$s"
   ],
   "Based on the mount point": [
     "На основе точки монтирования"
@@ -685,11 +655,6 @@ export default {
   ],
   "Choose a mode": [
     "Выберите режим"
-  ],
-  "Choose a product": [
-    "Выберите продукт",
-    "Выберите из %d доступных продуктов",
-    "Выберите из %d доступных продуктов"
   ],
   "Choose a volume group to define logical volumes": [
     "Выберите группу томов для определения логических томов"
@@ -939,9 +904,6 @@ export default {
   "Default selection": [
     "Выбор по умолчанию"
   ],
-  "Define a custom size": [
-    "Определить пользовательский размер"
-  ],
   "Define a new LVM on the disk": [
     "Определить новый LVM на диске"
   ],
@@ -1010,9 +972,6 @@ export default {
   ],
   "Discard changes": [
     "Отменить изменения"
-  ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Откажитесь от максимального размера и продолжите работу с упрощенной конфигурацией"
   ],
   "Disconnect": [
     "Отключить"
@@ -1443,9 +1402,6 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Если не уверены, отмените и проверьте настройки [хранилища]."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Если хотите отключить эту проверку, укажите «inst.ay_check=0» в командной строке ядра"
-  ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Включает %1$d дополнительный шаблон. Требуется %2$s",
     "Включает %1$d дополнительных шаблона. Требуется %2$s",
@@ -1645,9 +1601,6 @@ export default {
   ],
   "Language and region": [
     "Язык и регион"
-  ],
-  "Let the installer propose a sensible size": [
-    "Программа установки предложит разумный размер"
   ],
   "Let the installer set the size": [
     "Позволить установщику определить размер"
@@ -2632,9 +2585,6 @@ export default {
   "Size": [
     "Размер"
   ],
-  "Size modes": [
-    "Режимы размера"
-  ],
   "Skip to content": [
     "Перейти к содержимому"
   ],
@@ -2823,15 +2773,6 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "Текущая конфигурация будет отброшена для применения настроек по умолчанию нового продукта."
   ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "Текущая конфигурация приведет к попытке создания раздела %1$s размером %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "Текущая конфигурация приведет к попытке создания раздела %1$s размером не менее %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "Текущая конфигурация приведет к попытке создания раздела %1$s размером от %2$s до %3$s."
-  ],
   "The current file system will be mounted at %s": [
     "Текущая файловая система будет смонтирована по пути %s"
   ],
@@ -2894,9 +2835,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "Файл %s содержит запись действий установщика на данный момент, полезную для диагностики проблем с установкой."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "Итоговый размер может быть больше, чтобы заполнить свободное пространство."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Последний шаг по настройке Доверенного платформенного модуля (TPM) на автоматическое открытие зашифрованных устройств будет выполнен во время первой загрузки новой системы. Чтобы это сработало, машина должна загрузиться непосредственно в новый загрузчик."
   ],
@@ -2949,42 +2887,6 @@ export default {
   ],
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Продукт не найден в репозиториях, поэтому невозможно продолжить установку."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "Размер для %1$s будет динамически корректироваться в зависимости от объема оперативной памяти в системе и наличия отдельной файловой системы для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "Размер для %1$s будет динамически корректироваться в зависимости от объема оперативной памяти в системе и наличия отдельных файловых систем для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Размер для %1$s будет динамически корректироваться в зависимости от объема оперативной памяти в системе, использования моментальных снимков Btrfs и наличия отдельной файловой системы для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Размер для %1$s будет динамически корректироваться в зависимости от объема оперативной памяти в системе, использования моментальных снимков Btrfs и наличия отдельных файловых систем для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "Размер для %1$s будет динамически корректироваться в зависимости от наличия отдельной файловой системы для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "Размер для %1$s будет динамически корректироваться в зависимости от наличия отдельных файловых систем для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Размер для %1$s будет динамически корректироваться в зависимости от использования моментальных снимков Btrfs и наличия отдельной файловой системы для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Размер для %1$s будет динамически корректироваться в зависимости от использования моментальных снимков Btrfs и наличия отдельных файловых систем для %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "Размер для %s будет динамически корректироваться в зависимости от объема оперативной памяти в системе и использования моментальных снимков Btrfs."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "Размер для %s будет динамически корректироваться в зависимости от использования моментальных снимков Btrfs."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "Размер настроен как диапазон между %s и %s, но этот интерфейс не может обрабатывать диапазоны с заданным максимальным размером."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "Размер должен быть числом, за которым следует единица измерения в виде GiB (степень 2) или GB (степень 10)."
   ],
   "The software selection could not be loaded.": [
     "Не удалось загрузить выбор программного обеспечения."
@@ -3316,9 +3218,6 @@ export default {
   "Using %s keyboard layout": [
     "Используется раскладка клавиатуры %s"
   ],
-  "Using [%s] keyboard layout": [
-    "Используется раскладка клавиатуры [%s]"
-  ],
   "Using a hashed password.": [
     "Используя хэшированный пароль."
   ],
@@ -3439,9 +3338,6 @@ export default {
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] включён"
   ],
-  "approx. %s": [
-    "прибл. %s"
-  ],
   "at least %s": [
     "не менее %s"
   ],
@@ -3459,12 +3355,6 @@ export default {
   ],
   "immutable Btrfs": [
     "неизменяемый Btrfs"
-  ],
-  "logical volume": [
-    "логический том"
-  ],
-  "partition": [
-    "раздел"
   ],
   "reset to defaults": [
     "сброс настроек по умолчанию"
