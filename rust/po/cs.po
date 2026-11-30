@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-31 11:33+0000\n"
+"POT-Creation-Date: 2026-11-25 13:16+0000\n"
 "PO-Revision-Date: 2026-03-25 18:04+0000\n"
 "Last-Translator: Ondřej  Sedlák <sedlak.o@tutanota.com>\n"
 "Language-Team: Czech <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -34,7 +34,7 @@ msgstr "Načítám konfiguraci"
 msgid "Skip and configure manually"
 msgstr ""
 
-#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:371
+#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:372
 msgid "Found unsupported elements in the AutoYaST profile:"
 msgstr ""
 
@@ -333,7 +333,7 @@ msgstr ""
 msgid "It is not a valid JSON file"
 msgstr ""
 
-#: agama-cli/src/config.rs:434
+#: agama-cli/src/config.rs:435
 msgid "Ignoring the changes because the editor was closed with an error code."
 msgstr ""
 
@@ -493,6 +493,11 @@ msgstr ""
 msgid "Security"
 msgstr ""
 
+#. TRANSLATORS: fallback for a scope not known to this client version
+#: agama-cli/src/monitor/ui.rs:77 agama-cli/src/monitor/ui/summary.rs:106
+msgid "Unknown"
+msgstr ""
+
 #: agama-cli/src/monitor/ui/content.rs:64
 #, fuzzy
 msgid "Installation complete."
@@ -563,6 +568,12 @@ msgstr ""
 msgid "Value"
 msgstr ""
 
+#: agama-cli/src/monitor/ui/question.rs:413
+msgid ""
+"This question needs a kind of answer this client version does not support. "
+"Choosing an action below might not answer it as intended."
+msgstr ""
+
 #: agama-cli/src/monitor/ui/summary.rs:47
 msgid "Host: "
 msgstr ""
@@ -615,7 +626,7 @@ msgstr "Konfigurují se zařízení DASD"
 msgid "Finished"
 msgstr ""
 
-#: agama-cli/src/monitor/ui/summary.rs:118
+#: agama-cli/src/monitor/ui/summary.rs:119
 msgid "Not selected yet"
 msgstr ""
 
@@ -709,120 +720,120 @@ msgstr "Nepodařilo se načíst skript %s. Chcete to zkusit znovu?"
 msgid "Failed to write the file %s. Do you want to try again?"
 msgstr "Nepodařilo se zapsat do souboru %s. Chcete to zkusit znovu?"
 
-#: agama-manager/src/actions.rs:78
+#: agama-manager/src/actions.rs:79
 msgid "Prepare the system"
 msgstr "Nachystat systém"
 
-#: agama-manager/src/actions.rs:79
+#: agama-manager/src/actions.rs:80
 msgid "Install software"
 msgstr "Instalovat software"
 
-#: agama-manager/src/actions.rs:80
+#: agama-manager/src/actions.rs:81
 msgid "Configure the system"
 msgstr "Nakonfigurovat systém"
 
-#: agama-manager/src/actions.rs:94
+#: agama-manager/src/actions.rs:95
 #, fuzzy
 msgid "Preparing storage"
 msgstr "Připravuje se návrh úložiště"
 
-#: agama-manager/src/actions.rs:112
+#: agama-manager/src/actions.rs:113
 #, fuzzy
 msgid "Running post-partitioning scripts"
 msgstr "Spouští se uživatelské předinstalační skripty"
 
-#: agama-manager/src/actions.rs:137
+#: agama-manager/src/actions.rs:138
 #, fuzzy
 msgid "Installing software"
 msgstr "Instalovat software"
 
-#: agama-manager/src/actions.rs:174
+#: agama-manager/src/actions.rs:176
 #, fuzzy
 msgid "Configuring the system"
 msgstr "Nakonfigurovat systém"
 
-#: agama-manager/src/actions.rs:242
+#: agama-manager/src/actions.rs:248
 msgid "Finishing installation"
 msgstr ""
 
-#: agama-manager/src/actions.rs:271
+#: agama-manager/src/actions.rs:277
 #, fuzzy
 msgid "Finalize installation"
 msgstr "Vyhodnocuje se návrh softwaru"
 
-#: agama-manager/src/actions.rs:346
+#: agama-manager/src/actions.rs:352
 msgid "Storing questions settings"
 msgstr "Ukládá se nastavení otázek"
 
-#: agama-manager/src/actions.rs:357
+#: agama-manager/src/actions.rs:363
 #, fuzzy
 msgid "Importing user files and scripts"
 msgstr "Importují se uživatelské soubory"
 
-#: agama-manager/src/actions.rs:371
+#: agama-manager/src/actions.rs:377
 msgid "Running user pre-installation scripts"
 msgstr "Spouští se uživatelské předinstalační skripty"
 
-#: agama-manager/src/actions.rs:386
+#: agama-manager/src/actions.rs:392
 msgid "Storing security settings"
 msgstr "Ukládají se bezpečnostní nastavení"
 
-#: agama-manager/src/actions.rs:396
+#: agama-manager/src/actions.rs:402
 #, fuzzy
 msgid "Configuring remote access"
 msgstr "Konfigurují se zařízení DASD"
 
-#: agama-manager/src/actions.rs:406
+#: agama-manager/src/actions.rs:412
 msgid "Setting up the hostname"
 msgstr "Nastavuje se jméno hostitele"
 
-#: agama-manager/src/actions.rs:416
+#: agama-manager/src/actions.rs:422
 msgid "Setting up the network proxy"
 msgstr "Nastavuje se síťová proxy"
 
-#: agama-manager/src/actions.rs:427
+#: agama-manager/src/actions.rs:433
 #, fuzzy
 msgid "Setting up NTP"
 msgstr "Nastavuje konfigurace sítě"
 
-#: agama-manager/src/actions.rs:437
+#: agama-manager/src/actions.rs:443
 msgid "Storing localization settings"
 msgstr "Ukládá se nastavení lokalizace"
 
-#: agama-manager/src/actions.rs:447
+#: agama-manager/src/actions.rs:453
 msgid "Storing users settings"
 msgstr "Ukládají se uživatelská nastavení"
 
-#: agama-manager/src/actions.rs:557
+#: agama-manager/src/actions.rs:563
 msgid "Configuring iSCSI devices"
 msgstr "Konfigurují se zařízení iSCSI"
 
-#: agama-manager/src/actions.rs:581
+#: agama-manager/src/actions.rs:588
 #, fuzzy
 msgid "Configuring zFCP devices"
 msgstr "Konfigurují se zařízení iSCSI"
 
-#: agama-manager/src/actions.rs:606
+#: agama-manager/src/actions.rs:614
 msgid "Configuring DASD devices"
 msgstr "Konfigurují se zařízení DASD"
 
-#: agama-manager/src/actions.rs:631
+#: agama-manager/src/actions.rs:640
 msgid "Setting up the network"
 msgstr "Nastavuje konfigurace sítě"
 
-#: agama-manager/src/actions.rs:661
+#: agama-manager/src/actions.rs:670
 msgid "Preparing the storage proposal"
 msgstr "Připravuje se návrh úložiště"
 
-#: agama-manager/src/actions.rs:690
+#: agama-manager/src/actions.rs:700
 msgid "Storing bootloader settings"
 msgstr "Ukládá se nastavení zavaděče"
 
-#: agama-manager/src/actions.rs:723
+#: agama-manager/src/actions.rs:734
 msgid "Preparing the software proposal"
 msgstr "Připravuje se návrh softwaru"
 
-#: agama-manager/src/actions.rs:753
+#: agama-manager/src/actions.rs:764
 #, fuzzy
 msgid "Configuring SELinux"
 msgstr "Konfigurují se zařízení DASD"
@@ -835,16 +846,16 @@ msgstr "Zapisuji síťové nastavení"
 msgid "Syncing the network service state"
 msgstr "Synchronizace stavu síťové služby"
 
-#: agama-security/src/service.rs:226
+#: agama-security/src/service.rs:228
 msgid "Reject"
 msgstr "Odmítnout"
 
-#: agama-security/src/service.rs:226
-#: agama-software/src/callbacks/security.rs:111
+#: agama-security/src/service.rs:228
+#: agama-software/src/callbacks/security.rs:119
 msgid "Trust"
 msgstr "Důvěřovat"
 
-#: agama-security/src/service.rs:227
+#: agama-security/src/service.rs:229
 msgid ""
 "Trying to import a self-signed certificate. Do you want to trust it and "
 "register the product?"
@@ -874,11 +885,7 @@ msgstr ""
 msgid "AutoYaST conversion failed"
 msgstr ""
 
-#: agama-server/src/server/web.rs:86
-msgid "Missing Language Tag"
-msgstr ""
-
-#: agama-server/src/server/web.rs:89
+#: agama-server/src/server/web.rs:83
 msgid "Profile error"
 msgstr ""
 
@@ -898,14 +905,14 @@ msgid "There was a problem running a package script."
 msgstr "Vyskytla se chyba při běhu skriptu balíku."
 
 #. TRANSLATORS: substituting: key ID, (key name), fingerprint
-#: agama-software/src/callbacks/security.rs:104
+#: agama-software/src/callbacks/security.rs:112
 msgid ""
 "The key {0} ({1}) with fingerprint {2} is unknown. Do you want to trust this "
 "key?"
 msgstr ""
 "Klíč {0} ({1}) s otiskem {2} není známý. Chcete důvěřovat tomuto klíči?"
 
-#: agama-software/src/callbacks/security.rs:111
+#: agama-software/src/callbacks/security.rs:119
 msgid "Skip"
 msgstr "Přeskočit"
 
@@ -922,32 +929,32 @@ msgstr ""
 msgid "Packages download and installation failed. Would you like to retry?"
 msgstr ""
 
-#: agama-software/src/zypp_server.rs:367
+#: agama-software/src/zypp_server.rs:368
 msgid "Updating the list of repositories"
 msgstr "Aktualizuji seznam repozitářů"
 
-#: agama-software/src/zypp_server.rs:368
+#: agama-software/src/zypp_server.rs:369
 msgid "Refreshing metadata from the repositories"
 msgstr "Obnovuji metadata repozitářů"
 
-#: agama-software/src/zypp_server.rs:369
+#: agama-software/src/zypp_server.rs:370
 msgid "Calculating the software proposal"
 msgstr "Vyhodnocuje se návrh softwaru"
 
-#: agama-software/src/zypp_server.rs:372
+#: agama-software/src/zypp_server.rs:373
 msgid "Registering the system"
 msgstr "Systém se registruje"
 
 #. TRANSLATORS: %s is the alias of the repository.
-#: agama-software/src/zypp_server.rs:445
+#: agama-software/src/zypp_server.rs:451
 msgid "Could not remove the repository %s"
 msgstr "Nepodařilo se odebrat repozitář %s"
 
-#: agama-software/src/zypp_server.rs:465
+#: agama-software/src/zypp_server.rs:471
 msgid "Could not read the repositories"
 msgstr "Nepodařilo se načíst repozitáře"
 
-#: agama-software/src/zypp_server.rs:501
+#: agama-software/src/zypp_server.rs:507
 msgid ""
 "Failed to find the product in the repositories. You might need to register "
 "the system."
@@ -955,21 +962,21 @@ msgstr ""
 "Nepodařilo se najít produkt v repozitářích. Možná je nutné systém "
 "zaregistrovat."
 
-#: agama-software/src/zypp_server.rs:504
+#: agama-software/src/zypp_server.rs:510
 msgid "Failed to find the product in the repositories."
 msgstr "Nepodařilo se najít produkt v repozitářích."
 
-#: agama-software/src/zypp_server.rs:567
+#: agama-software/src/zypp_server.rs:573
 msgid "There are conflicts in the software selection"
 msgstr "Při výběru softwaru došlo ke konfliktům"
 
 #. TRANSLATORS: the first %s is the kind of resolvable (e.g., "package")
 #. and the second %s is the name of the resolvable.
-#: agama-software/src/zypp_server.rs:594
+#: agama-software/src/zypp_server.rs:600
 msgid "Could not select %s '%s' for installation"
 msgstr "Nepodařilo se vybrat %s '%s' k instalaci"
 
-#: agama-software/src/zypp_server.rs:1006
+#: agama-software/src/zypp_server.rs:1018
 msgid "Failed to register the system"
 msgstr "Registrace systému selhala"
 
@@ -984,32 +991,36 @@ msgstr ""
 msgid "First user information is incomplete"
 msgstr "Nastavení prvního uživatele není kompletní"
 
-#: agama-utils/src/api/problem_details.rs:113
+#: agama-utils/src/api/problem_details.rs:122
 #, fuzzy
 msgid "Schema validation failed"
 msgstr "Instalovat software"
 
-#: agama-utils/src/api/problem_details.rs:115
+#: agama-utils/src/api/problem_details.rs:124
 msgid "The provided configuration does not match the required schema"
 msgstr ""
 
-#: agama-utils/src/api/problem_details.rs:124
+#: agama-utils/src/api/problem_details.rs:133
 msgid "Invalid JSON"
 msgstr ""
 
-#: agama-utils/src/api/problem_details.rs:132
+#: agama-utils/src/api/problem_details.rs:141
 msgid "Internal server error"
 msgstr ""
 
-#: agama-utils/src/api/problem_details.rs:140
+#: agama-utils/src/api/problem_details.rs:149
 msgid "Unauthorized"
 msgstr ""
 
 #: agama-utils/src/api/problem_details.rs:189
+msgid "An error occurred that this client version doesn't recognize"
+msgstr ""
+
+#: agama-utils/src/api/problem_details.rs:205
 msgid "Error:"
 msgstr ""
 
-#: agama-utils/src/api/problem_details.rs:192
+#: agama-utils/src/api/problem_details.rs:208
 msgid "Details:"
 msgstr ""
 
