@@ -934,7 +934,7 @@ export default {
     "Om du fortsätter kommer partitionerna på din hårddisk att modifieras enligt de medföljande installationsinställningarna."
   ],
   "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
-    "Om du vill inaktivera den här kontrollen, ange \"inst.ay_check=0\" för kärnans kommandorad"
+    "Om du vill inaktivera den här kontrollen, ange \"inst.ay_check=0\" på kärnans kommandorad"
   ],
   "In progress": [
     "Pågår"
@@ -2115,7 +2115,7 @@ export default {
     "Avmarkera eller aktivera dem och försök igen."
   ],
   "Unsupported AutoYaST elements": [
-    "Ostödda AutoYaST-element"
+    "AutoYaST element som inte stöds"
   ],
   "Unused space": [
     "Oanvänt utrymme"

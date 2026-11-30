@@ -415,7 +415,7 @@ export default {
     "Asetuksia ei voida ladata tai ne eivät ole kelvollisia"
   ],
   "Configure DASD": [
-    "Tee DASD-asetukset"
+    "Määritä DASD"
   ],
   "Configure LVM Volume Group": [
     "Tee LVM-taltioryhmän asetukset"
@@ -430,13 +430,13 @@ export default {
     "Laitteen asetusvalikko"
   ],
   "Configure iSCSI": [
-    "Tee iSCSI-asetukset"
+    "Määritä iSCSI"
   ],
   "Configure partition at %s": [
     "Teen osion %s asetukset"
   ],
   "Configure zFCP": [
-    "Tee zFCP-asetukset"
+    "Määritä zFCP"
   ],
   "Configured for installation only": [
     "Asetukset tehty vain asennuksen ajaksi"
@@ -883,7 +883,7 @@ export default {
     "Piilota yksityiskohdat"
   ],
   "Hostname": [
-    "Verkkonimi"
+    "Isäntänimi"
   ],
   "Hostname could not be updated": [
     "Verkkonimeä ei voi päivittää"
@@ -1173,7 +1173,7 @@ export default {
     "Liitoskohta"
   ],
   "Mount RAID %s": [
-    "Liitäs RAID %s"
+    "Liitä RAID %s"
   ],
   "Mount disk %s": [
     "Liitä levy %s"
@@ -1260,7 +1260,7 @@ export default {
     "Laitteiden asetuksia ei ole tehty"
   ],
   "No devices found": [
-    "Laitteita ei löydy"
+    "Laitteita ei löytynyt"
   ],
   "No iSCSI Boot Firmware Table (iBFT) found. The initiator can be configured manually.": [
     "iSCSI Boot Firmware Table (iBFT):tä ei löydy. Alullepanija (initiator) voidaan määrittää käsin."
@@ -1311,7 +1311,7 @@ export default {
     "Ei saatavilla"
   ],
   "Not configured yet": [
-    "Asetuksia ei ole vielä tehty"
+    "Ei vielä määritetty"
   ],
   "Not defined": [
     "Ei määritelty"
@@ -1326,7 +1326,7 @@ export default {
     "Ei suojattu verkko"
   ],
   "Not selected yet": [
-    "Ei valittu vielä"
+    "Ei vielä valittu"
   ],
   "Not supported (%s)": [
     "Ei tuettu (%s)"
@@ -1990,7 +1990,7 @@ export default {
     "Tallennustilan asetukset ovat kelvolliset (katso alla) mutta ne käyttävät elementtejä, joita tämä liitäntä ei tue."
   ],
   "The storage configuration uses elements not supported by this interface.": [
-    "Tämä liitäntä ei tue tallennustilan käyttämäiä elementtejä."
+    "Tämä liitäntä ei tue tallennustilan käyttämiä elementtejä."
   ],
   "The system does not support Wi-Fi connections, probably because of missing or disabled hardware.": [
     "Järjestelmä ei tue Wi-Fi-yhteyksiä, luultavasti puuttuvan tai käytöstä poistetun laitteiston takia."
@@ -2112,7 +2112,7 @@ export default {
     "Enimmillään %s voidaan vapauttaa pienentämällä laitetta."
   ],
   "Update available disks and activate crypt devices": [
-    "Päivitä saatavilla olevia laitteita ja aktivoi salatut laitteet"
+    "Päivitä saatavilla olevat levyt ja aktivoi salatut laitteet"
   ],
   "Updating the hostname now or later will not change the currently registered hostname.": [
     "Isäntänimen päivittäminen nyt tai myöhemmin ei muuta tällä hetkellä rekisteröityä isäntänimeä."
@@ -2157,7 +2157,7 @@ export default {
     "Käytä kohdetta RAID %s asennukseen"
   ],
   "Use RAID %s to install and boot": [
-    "Käytä RAID-kohdetta %s asennukseen ja käynnistämiseen"
+    "Käytä kohdetta RAID %s asennukseen ja käynnistämiseen"
   ],
   "Use RAID %s to install and host LVM": [
     "Käytä kohdetta RAID %s asennukseen ja LVM-taltioihin"
