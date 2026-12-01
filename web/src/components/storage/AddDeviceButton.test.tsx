@@ -26,7 +26,7 @@ import { mockNavigateFn, installerRender } from "~/test-utils";
 import { _ } from "~/i18n";
 import type { Storage } from "~/model/proposal";
 import type { ConfigModel } from "~/model/storage/config-model";
-import ConfigureDeviceMenu from "./ConfigureDeviceMenu";
+import AddDeviceButton from "./AddDeviceButton";
 
 const vda: Storage.Device = {
   sid: 59,
@@ -101,27 +101,27 @@ jest.mock("~/hooks/model/storage/config-model", () => ({
   useAddVolumeGroup: () => jest.fn(),
 }));
 
-describe("ConfigureDeviceMenu", () => {
+describe("AddDeviceButton", () => {
   beforeEach(() => {
     mockUseModel.mockReturnValue({ drives: [], mdRaids: [], volumeGroups: [] });
     mockUseAvailableDevices.mockReturnValue([vda, vdb]);
   });
 
   it("keeps its own wording where the caller has nothing to add", () => {
-    installerRender(<ConfigureDeviceMenu />);
+    installerRender(<AddDeviceButton />);
 
     screen.getByRole("button", { name: "More devices" });
   });
 
   it("takes the words its surroundings need", () => {
-    installerRender(<ConfigureDeviceMenu label={_("Add more devices")} />);
+    installerRender(<AddDeviceButton label={_("Add more devices")} />);
 
     screen.getByRole("button", { name: "Add more devices" });
     expect(screen.queryByRole("button", { name: "More devices" })).not.toBeInTheDocument();
   });
 
   it("renders an initially closed menu ", async () => {
-    const { user } = installerRender(<ConfigureDeviceMenu />);
+    const { user } = installerRender(<AddDeviceButton />);
     const toggler = screen.getByRole("button", { name: "More devices", expanded: false });
     expect(screen.queryAllByRole("menu").length).toBe(0);
     await user.click(toggler);
@@ -130,7 +130,7 @@ describe("ConfigureDeviceMenu", () => {
   });
 
   it("allows users to add a new LVM volume group", async () => {
-    const { user } = installerRender(<ConfigureDeviceMenu />);
+    const { user } = installerRender(<AddDeviceButton />);
     const toggler = screen.getByRole("button", { name: "More devices", expanded: false });
     await user.click(toggler);
     const lvmMenuItem = screen.getByRole("menuitem", { name: /LVM/ });
@@ -141,7 +141,7 @@ describe("ConfigureDeviceMenu", () => {
   describe("when there are unused disks", () => {
     describe("and no disks have been configured yet", () => {
       it("allows users to add a new drive", async () => {
-        const { user } = installerRender(<ConfigureDeviceMenu />);
+        const { user } = installerRender(<AddDeviceButton />);
         const toggler = screen.getByRole("button", { name: /More devices/ });
         await user.click(toggler);
         const disksMenuItem = screen.getByRole("menuitem", { name: "Add device menu" });
@@ -156,7 +156,7 @@ describe("ConfigureDeviceMenu", () => {
       });
 
       it("shows intro text in the device selector", async () => {
-        const { user } = installerRender(<ConfigureDeviceMenu />);
+        const { user } = installerRender(<AddDeviceButton />);
         const toggler = screen.getByRole("button", { name: /More devices/ });
         await user.click(toggler);
         await user.click(screen.getByRole("menuitem", { name: "Add device menu" }));
@@ -164,7 +164,7 @@ describe("ConfigureDeviceMenu", () => {
       });
 
       it("allows canceling the device selector without adding any device", async () => {
-        const { user } = installerRender(<ConfigureDeviceMenu />);
+        const { user } = installerRender(<AddDeviceButton />);
         const toggler = screen.getByRole("button", { name: /More devices/ });
         await user.click(toggler);
         await user.click(screen.getByRole("menuitem", { name: "Add device menu" }));
@@ -180,7 +180,7 @@ describe("ConfigureDeviceMenu", () => {
       });
 
       it("allows users to add a new drive to an unused disk", async () => {
-        const { user } = installerRender(<ConfigureDeviceMenu />);
+        const { user } = installerRender(<AddDeviceButton />);
         const toggler = screen.getByRole("button", { name: /More devices/ });
         await user.click(toggler);
         const disksMenuItem = screen.getByRole("menuitem", { name: "Add device menu" });
@@ -203,7 +203,7 @@ describe("ConfigureDeviceMenu", () => {
     });
 
     it("renders the disks menu as disabled with an informative label", async () => {
-      const { user } = installerRender(<ConfigureDeviceMenu />);
+      const { user } = installerRender(<AddDeviceButton />);
       const toggler = screen.getByRole("button", { name: /More devices/ });
       await user.click(toggler);
       const disksMenuItem = screen.getByRole("menuitem", { name: "Add device menu" });
@@ -218,7 +218,7 @@ describe("ConfigureDeviceMenu", () => {
     });
 
     it("allows adding an MD RAID device", async () => {
-      const { user } = installerRender(<ConfigureDeviceMenu />);
+      const { user } = installerRender(<AddDeviceButton />);
       const toggler = screen.getByRole("button", { name: /More devices/ });
       await user.click(toggler);
       await user.click(screen.getByRole("menuitem", { name: "Add device menu" }));

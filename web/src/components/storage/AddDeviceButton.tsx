@@ -129,15 +129,15 @@ const AddDeviceMenuItem = ({
 /** An existing device just picked, until the configuration holds it. */
 type Picked = { collection: DetailsCollection; name: string };
 
-export type ConfigureDeviceMenuProps = {
+export type AddDeviceButtonProps = {
   /** The toggle label. */
   label?: TranslatedString;
 };
 
 /** Menu that provides options for users to configure storage drives. */
-export default function ConfigureDeviceMenu({
+export default function AddDeviceButton({
   label = _("More devices"),
-}: ConfigureDeviceMenuProps): React.ReactNode {
+}: AddDeviceButtonProps): React.ReactNode {
   const [deviceSelectorOpen, setDeviceSelectorOpen] = useState(false);
   const openDeviceSelector = () => setDeviceSelectorOpen(true);
   const closeDeviceSelector = () => setDeviceSelectorOpen(false);
