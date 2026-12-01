@@ -21,13 +21,13 @@
 use std::fmt;
 
 use schemars::JsonSchema;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_with::skip_serializing_none;
 
 /// Software-related information of the system where the installer
 /// is running.
 #[skip_serializing_none]
-#[derive(Clone, Debug, Default, Serialize, JsonSchema)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize, JsonSchema)]
 pub struct SystemInfo {
     /// List of known patterns.
     pub patterns: Vec<Pattern>,
@@ -52,7 +52,7 @@ pub struct Repository {
     pub autorefresh: bool,
 }
 
-#[derive(Clone, Debug, Serialize, JsonSchema)]
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 pub struct Pattern {
     /// Pattern name (eg., "aaa_base", "gnome")
     pub name: String,
@@ -71,7 +71,7 @@ pub struct Pattern {
 }
 
 #[skip_serializing_none]
-#[derive(Clone, Default, Serialize, JsonSchema)]
+#[derive(Clone, Default, Serialize, Deserialize, JsonSchema)]
 pub struct RegistrationInfo {
     /// Registration code.
     pub code: Option<String>,
@@ -95,7 +95,7 @@ impl fmt::Debug for RegistrationInfo {
 }
 
 /// Addon registration
-#[derive(Clone, Debug, Serialize, JsonSchema)]
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AddonInfo {
     /// Addon identifier
@@ -118,7 +118,7 @@ pub struct AddonInfo {
     pub registration: AddonRegistration,
 }
 
-#[derive(Clone, Debug, Serialize, JsonSchema)]
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 #[serde(tag = "status")]
 pub enum AddonRegistration {

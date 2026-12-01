@@ -25,14 +25,14 @@ use std::{fmt::Display, str::FromStr};
 use agama_locale_data::LocaleId;
 use regex::Regex;
 use schemars::JsonSchema;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_with::{serde_as, DisplayFromStr};
 use thiserror::Error;
 
 /// Represents a product license.
 ///
 /// It contains the license ID and name, in the current system language.
-#[derive(Clone, Debug, Serialize, JsonSchema)]
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 pub struct License {
     /// License ID.
     pub id: String,
