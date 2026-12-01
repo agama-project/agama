@@ -38,10 +38,10 @@ pub struct ApiState {
 
 impl ApiState {
     pub async fn from_client(http: &BaseHTTPClient) -> anyhow::Result<Self> {
-        let system_info = http.get::<SystemInfo>("v2/system").await?;
-        let proposal = http.get::<Proposal>("v2/proposal").await?;
-        let config = http.get::<Config>("v2/config").await?;
-        let status = http.get::<Status>("v2/status").await?;
+        let system_info = http.get::<SystemInfo>("system").await?;
+        let proposal = http.get::<Proposal>("proposal").await?;
+        let config = http.get::<Config>("config").await?;
+        let status = http.get::<Status>("status").await?;
 
         Ok(Self {
             system_info,
@@ -147,7 +147,7 @@ impl Api {
     pub async fn select_product(&self, id: String) -> anyhow::Result<()> {
         self.messages.send(Message::RequestStarted).await?;
         let config = Config::with_product(id.to_string());
-        self.http.put_void("v2/config", &config).await?;
+        self.http.put_void("config", &config).await?;
         self.messages.send(Message::RequestFinished).await?;
         self.messages.send(Message::ProductSelected).await?;
         Ok(())
@@ -215,7 +215,7 @@ impl ApiMonitor {
     }
 
     async fn update_progress(&mut self) {
-        let status = self.http.get::<Status>("v2/status").await.unwrap();
+        let status = self.http.get::<Status>("status").await.unwrap();
         let mut state = self.state.lock().unwrap();
         state.status = status;
     }
