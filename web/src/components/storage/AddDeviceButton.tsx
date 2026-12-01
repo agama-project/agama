@@ -21,9 +21,7 @@
  */
 
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
-import MenuButton, { MenuButtonItem } from "~/components/core/MenuButton";
-import { Divider, MenuItemProps } from "@patternfly/react-core";
+import { Button } from "@patternfly/react-core";
 import { useAvailableDevices } from "~/hooks/model/system/storage";
 import {
   useConfigModel,
@@ -31,7 +29,6 @@ import {
   useAddMdRaid,
   useAddVolumeGroup,
 } from "~/hooks/model/storage/config-model";
-import { STORAGE as PATHS } from "~/routes/paths";
 import { sprintf } from "sprintf-js";
 import { _, n_ } from "~/i18n";
 import DeviceSelectorModal from "./DeviceSelectorModal";
@@ -43,17 +40,6 @@ import type { DetailsCollection } from "~/components/storage/shared/use-device-d
 import type { Storage } from "~/model/system";
 import type { TranslatedString } from "~/i18n";
 
-type AddDeviceMenuItemProps = {
-  /** Whether some of the available devices is an MD RAID */
-  withRaids: boolean;
-  /** Whether some of the available devices is an LVM volume group */
-  withLvm: boolean;
-  /** Available devices to be chosen */
-  devices: Storage.Device[];
-  /** The total amount of devices (drives, RAIDs and VGs) already configured */
-  usedCount: number;
-} & MenuItemProps;
-
 const AddDeviceTitle = ({ withRaids, withLvm, usedCount }) => {
   if (withRaids || withLvm) {
     if (usedCount === 0) return _("Select an existing device");
@@ -64,12 +50,7 @@ const AddDeviceTitle = ({ withRaids, withLvm, usedCount }) => {
   return _("Select another disk");
 };
 
-const AddDeviceDescription = ({ withRaids, withLvm, usedCount, isDisabled = false }) => {
-  if (isDisabled) {
-    if (withRaids || withLvm) return _("Already using all available devices");
-    return _("Already using all available disks");
-  }
-
+const AddDeviceDescription = ({ withRaids, withLvm, usedCount }) => {
   if (usedCount) {
     if (withRaids || withLvm)
       return sprintf(
@@ -94,38 +75,6 @@ const AddDeviceDescription = ({ withRaids, withLvm, usedCount, isDisabled = fals
   return _("Start configuring a basic installation");
 };
 
-/**
- * Internal component holding the logic for rendering the disks drilldown menu
- */
-const AddDeviceMenuItem = ({
-  withRaids,
-  withLvm,
-  usedCount,
-  devices,
-  onClick,
-}: AddDeviceMenuItemProps): React.ReactNode => {
-  const isDisabled = !devices.length;
-  return (
-    <>
-      <MenuButtonItem
-        aria-label={_("Add device menu")}
-        isDisabled={isDisabled}
-        description={
-          <AddDeviceDescription
-            withRaids={withRaids}
-            withLvm={withLvm}
-            usedCount={usedCount}
-            isDisabled={isDisabled}
-          />
-        }
-        onClick={onClick}
-      >
-        <AddDeviceTitle withRaids={withRaids} withLvm={withLvm} usedCount={usedCount} />
-      </MenuButtonItem>
-    </>
-  );
-};
-
 /** An existing device just picked, until the configuration holds it. */
 type Picked = { collection: DetailsCollection; name: string };
 
@@ -134,7 +83,7 @@ export type AddDeviceButtonProps = {
   label?: TranslatedString;
 };
 
-/** Menu that provides options for users to configure storage drives. */
+/** Button that opens a popup to pick more devices to configure. */
 export default function AddDeviceButton({
   label = _("More devices"),
 }: AddDeviceButtonProps): React.ReactNode {
@@ -142,7 +91,6 @@ export default function AddDeviceButton({
   const openDeviceSelector = () => setDeviceSelectorOpen(true);
   const closeDeviceSelector = () => setDeviceSelectorOpen(false);
 
-  const navigate = useNavigate();
   const { openDetails } = useDeviceDetails();
   const [picked, setPicked] = useState<Picked | null>(null);
 
@@ -190,40 +138,15 @@ export default function AddDeviceButton({
     openDetails({ collection: picked.collection, index });
   }, [picked, config, openDetails]);
 
-  const lvmDescription = allDevices.length
+  const lvmLinkText = allDevices.length
     ? _("Define a new LVM on top of one or several disks")
     : _("Define a new LVM on the disk");
 
   return (
     <>
-      <MenuButton
-        menuProps={{
-          "aria-label": _("Configure device menu"),
-          popperProps: { position: "left" },
-        }}
-        /* Bordered, so it does not look like a link to another page. */
-        toggleProps={{ variant: "default", icon: <Icon name="add_circle" /> }}
-        items={[
-          <AddDeviceMenuItem
-            key="select-disk-option"
-            usedCount={usedDevicesCount}
-            devices={availableDevices}
-            withRaids={withRaids}
-            withLvm={withLvm}
-            onClick={openDeviceSelector}
-          />,
-          <Divider key="divider-option" />,
-          <MenuButtonItem
-            key="add-lvm-option"
-            onClick={() => navigate(PATHS.volumeGroup.add)}
-            description={lvmDescription}
-          >
-            {_("Add LVM volume group")}
-          </MenuButtonItem>,
-        ]}
-      >
+      <Button variant="secondary" icon={<Icon name="add_circle" />} onClick={openDeviceSelector}>
         {label}
-      </MenuButton>
+      </Button>
       {deviceSelectorOpen && (
         <DeviceSelectorModal
           disks={disks}
@@ -244,6 +167,7 @@ export default function AddDeviceButton({
             mdRaids: _("Choose a RAID device to define partitions or to mount"),
             volumeGroups: _("Choose a volume group to define logical volumes"),
           }}
+          newDeviceLinkTexts={{ volumeGroups: lvmLinkText }}
           onCancel={closeDeviceSelector}
           onConfirm={([device]) => {
             addDevice(device);
