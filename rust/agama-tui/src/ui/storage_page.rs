@@ -24,7 +24,7 @@ use ratatui::{
     prelude::{Buffer, Rect},
     style::{Modifier, Style, Stylize},
     text::Line,
-    widgets::{Block, List, ListItem, ListState, StatefulWidget, Widget},
+    widgets::{Block, List, ListItem, ListState, Paragraph, StatefulWidget, Widget},
 };
 use serde_json::Value;
 use tokio::sync::mpsc;
@@ -63,9 +63,10 @@ impl StoragePageState {
     pub fn from_api(api_state: &ApiState) -> Self {
         let candidate_devices = Self::candidate_devices_from_api(api_state).unwrap_or_default();
         let actions = Self::actions_from_api(api_state).unwrap_or_default();
+        let cursor = candidate_devices.iter().position(|d| d.selected).unwrap_or(0);
         Self {
             candidate_devices,
-            candidates_list: ListState::default().with_selected(Some(0)),
+            candidates_list: ListState::default().with_selected(Some(cursor)),
             actions,
             actions_list: ListState::default().with_selected(Some(0)),
             focus: Section::default(),
@@ -73,11 +74,11 @@ impl StoragePageState {
     }
 
     pub fn update_from_api(&mut self, api_state: &ApiState) {
-        self.candidate_devices =
-            Self::candidate_devices_from_api(api_state).unwrap_or_else(|| vec![]);
+        self.candidate_devices = Self::candidate_devices_from_api(api_state).unwrap_or_default();
+        self.actions = Self::actions_from_api(api_state).unwrap_or_default();
     }
 
-    pub fn update(&mut self, message: Message, messages_tx: mpsc::Sender<Message>) {
+    pub async fn update(&mut self, message: Message, messages_tx: mpsc::Sender<Message>) {
         let Message::Key(event) = message else {
             return;
         };
@@ -91,25 +92,36 @@ impl StoragePageState {
                 self.change_focus();
             }
             _ => match self.focus {
-                Section::Devices => self.handle_devices_key_event(event, messages_tx),
+                Section::Devices => self.handle_devices_key_event(event, messages_tx).await,
                 Section::Actions => self.handle_actions_key_event(event),
             },
         }
     }
 
-    fn handle_devices_key_event(&mut self, event: KeyEvent, messages_tx: mpsc::Sender<Message>) {
+    async fn handle_devices_key_event(
+        &mut self,
+        event: KeyEvent,
+        messages_tx: mpsc::Sender<Message>,
+    ) {
         match event.code {
-            KeyCode::Enter => {
-                if let Some(device) = self.selected_device() {
-                    device.selected = !device.selected;
-                    let names: Vec<_> = self
-                        .candidate_devices
-                        .iter()
-                        .filter(|d| d.selected)
-                        .map(|d| d.name.to_string())
-                        .collect();
-                    _ = messages_tx.send(Message::SetStorageDevices(names))
+            KeyCode::Enter | KeyCode::Char(' ') => {
+                let Some(index) = self.candidates_list.selected() else {
+                    return;
+                };
+                let Some(device) = self.candidate_devices.get(index) else {
+                    return;
+                };
+                if device.selected {
+                    return;
                 }
+
+                let name = device.name.clone();
+                // Reflect the change immediately; the proposal will be refreshed
+                // when the server notifies the changes.
+                for (i, device) in self.candidate_devices.iter_mut().enumerate() {
+                    device.selected = i == index;
+                }
+                _ = messages_tx.send(Message::SetStorageDevice(name)).await;
             }
             KeyCode::Down | KeyCode::Char('j') => {
                 self.candidates_list.select_next();
@@ -141,13 +153,6 @@ impl StoragePageState {
         };
     }
 
-    fn selected_device(&mut self) -> Option<&mut Device> {
-        if let Some(selected) = self.candidates_list.selected() {
-            return self.candidate_devices.get_mut(selected);
-        }
-        None
-    }
-
     fn candidate_devices_from_api(api_state: &ApiState) -> Option<Vec<Device>> {
         let Some(storage) = api_state.system_info.storage.as_ref() else {
             return None;
@@ -156,17 +161,50 @@ impl StoragePageState {
         let ids = storage["candidateDrives"].as_array()?;
         let ids: Vec<_> = ids.iter().flat_map(|n| n.as_i64()).collect();
 
+        let selected = Self::selected_devices_from_api(api_state);
+
         let devices = storage["devices"].as_array()?;
-        let devices: Vec<_> = devices
+        let candidate_devices = devices
             .iter()
             .flat_map(|d| Self::device_from_json(d))
-            .collect();
-
-        let candidate_devices = devices
-            .into_iter()
             .filter(|d| ids.contains(&d.sid))
+            .map(|mut d| {
+                d.selected = selected.contains(&d.name);
+                d
+            })
             .collect();
         Some(candidate_devices)
+    }
+
+    /// Returns the names of the drives used by the storage configuration.
+    ///
+    /// The drives are taken from the extended config, which includes the
+    /// default settings when the user did not configure the storage yet.
+    fn selected_devices_from_api(api_state: &ApiState) -> Vec<String> {
+        let Some(storage) = api_state
+            .extended_config
+            .storage
+            .as_ref()
+            .and_then(|s| s.storage.as_ref())
+        else {
+            return vec![];
+        };
+
+        let Some(drives) = storage["drives"].as_array() else {
+            return vec![];
+        };
+
+        drives
+            .iter()
+            .flat_map(|d| {
+                let search = &d["search"];
+                // "search" is either a device name or an object with a condition.
+                search
+                    .as_str()
+                    .or_else(|| search["condition"]["name"].as_str())
+                    .map(|n| n.to_string())
+            })
+            .collect()
     }
 
     fn device_from_json(json: &Value) -> Option<Device> {
@@ -245,10 +283,17 @@ impl StatefulWidget for StoragePage {
         let block = Block::bordered()
             .border_style(state.block_style_for(Section::Actions))
             .title(" Actions ");
-        let list = List::new(&state.actions)
-            .block(block)
-            .highlight_style(state.list_style_for(Section::Actions));
-        StatefulWidget::render(list, actions_area, buf, &mut state.actions_list)
+        if state.actions.is_empty() {
+            // Without actions, there is no storage proposal.
+            Paragraph::new("Failed to calculate a storage layout.")
+                .block(block)
+                .render(actions_area, buf);
+        } else {
+            let list = List::new(&state.actions)
+                .block(block)
+                .highlight_style(state.list_style_for(Section::Actions));
+            StatefulWidget::render(list, actions_area, buf, &mut state.actions_list)
+        }
     }
 }
 
@@ -256,9 +301,9 @@ impl From<&Device> for ListItem<'_> {
     fn from(value: &Device) -> Self {
         let description = format!("{}, {}", &value.name, &value.description);
         let line = if value.selected {
-            format!("✓ {}", description)
+            format!("(•) {}", description)
         } else {
-            format!("☐ {}", description)
+            format!("( ) {}", description)
         };
         ListItem::new(line)
     }

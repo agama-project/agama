@@ -114,6 +114,9 @@ impl App {
             Message::SelectProduct(id) => {
                 _ = self.api.select_product(&id).await;
             }
+            Message::SetStorageDevice(name) => {
+                _ = self.api.set_storage_device(&name).await;
+            }
             Message::ApiStateChanged | Message::Key(_) | Message::ProductSelected => {
                 match &mut self.current_page {
                     Page::Main(model) => model.update(message, messages_tx).await,

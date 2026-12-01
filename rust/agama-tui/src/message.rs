@@ -32,5 +32,6 @@ pub enum Message {
     RequestStarted,
     RequestFinished,
     ApiStateChanged,
-    SetStorageDevices(Vec<String>),
+    /// Use the given device (e.g., "/dev/vda") as the installation disk.
+    SetStorageDevice(String),
 }

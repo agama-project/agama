@@ -25,6 +25,7 @@ use std::sync::{Arc, Mutex};
 
 use agama_lib::http::{BaseHTTPClient, WebSocketClient};
 use agama_utils::api::{manager::Product, Config, Event, Proposal, Status, SystemInfo};
+use serde_json::json;
 use tokio::sync::mpsc;
 
 use crate::message::Message;
@@ -33,6 +34,8 @@ pub struct ApiState {
     pub system_info: SystemInfo,
     pub proposal: Proposal,
     pub config: Config,
+    /// Configuration including the default values (e.g., the default storage settings).
+    pub extended_config: Config,
     pub status: Status,
 }
 
@@ -41,12 +44,14 @@ impl ApiState {
         let system_info = http.get::<SystemInfo>("system").await?;
         let proposal = http.get::<Proposal>("proposal").await?;
         let config = http.get::<Config>("config").await?;
+        let extended_config = http.get::<Config>("extended_config").await?;
         let status = http.get::<Status>("status").await?;
 
         Ok(Self {
             system_info,
             proposal,
             config,
+            extended_config,
             status,
         })
     }
@@ -68,6 +73,7 @@ impl ApiState {
 
 enum ApiAction {
     SelectProduct(String),
+    SetStorageDevice(String),
 }
 
 /// Client to interact with the Agama API.
@@ -83,6 +89,14 @@ impl ApiClient {
     pub async fn select_product(&self, id: &str) -> anyhow::Result<()> {
         self.actions_tx
             .send(ApiAction::SelectProduct(id.to_string()))
+            .await?;
+        Ok(())
+    }
+
+    /// Sets the device to install the system into.
+    pub async fn set_storage_device(&self, name: &str) -> anyhow::Result<()> {
+        self.actions_tx
+            .send(ApiAction::SetStorageDevice(name.to_string()))
             .await?;
         Ok(())
     }
@@ -141,6 +155,9 @@ impl Api {
             ApiAction::SelectProduct(id) => {
                 _ = self.select_product(id).await;
             }
+            ApiAction::SetStorageDevice(name) => {
+                _ = self.set_storage_device(name).await;
+            }
         }
     }
 
@@ -151,6 +168,28 @@ impl Api {
         self.messages.send(Message::RequestFinished).await?;
         self.messages.send(Message::ProductSelected).await?;
         Ok(())
+    }
+
+    /// Installs the system into the given device, deleting its content and
+    /// creating the default partitions.
+    pub async fn set_storage_device(&self, name: String) -> anyhow::Result<()> {
+        self.messages.send(Message::RequestStarted).await?;
+        let patch = json!({
+            "update": {
+                "storage": {
+                    "drives": [{
+                        "search": name,
+                        "partitions": [
+                            { "search": "*", "delete": true },
+                            { "generate": "default" }
+                        ]
+                    }]
+                }
+            }
+        });
+        let result = self.http.patch_void("config", &patch).await;
+        self.messages.send(Message::RequestFinished).await?;
+        Ok(result?)
     }
 }
 

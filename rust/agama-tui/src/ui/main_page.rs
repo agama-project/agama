@@ -165,7 +165,7 @@ impl MainPageState {
                 self.network_state.update(message, messages_tx).await;
             }
             SelectedTab::Storage => {
-                self.storage_state.update(message, messages_tx);
+                self.storage_state.update(message, messages_tx).await;
             }
             SelectedTab::Overview => {}
         }
