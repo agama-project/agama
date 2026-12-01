@@ -196,16 +196,23 @@ impl NetworkState {
         true
     }
 
-    /// Removes the problems about the given connection, e.g. once it comes up.
+    /// Merges the problems found by an attempt to apply the configuration with the ones that
+    /// are still present (see [crate::problems::merge]).
+    ///
+    /// Returns whether they changed.
+    ///
+    /// * `problems`: problems found by the attempt.
+    pub fn merge_problems(&mut self, problems: Vec<Problem>) -> bool {
+        let problems = crate::problems::merge(&self.problems, problems, self);
+        self.set_problems(problems)
+    }
+
+    /// Drops the problems that are no longer present, e.g. once a connection comes up.
     ///
     /// Returns whether there was any.
-    ///
-    /// * `id`: connection ID.
-    pub fn clear_connection_problems(&mut self, id: &str) -> bool {
-        let before = self.problems.len();
-        self.problems
-            .retain(|p| p.connection.as_deref() != Some(id));
-        self.problems.len() != before
+    pub fn refresh_problems(&mut self) -> bool {
+        let problems = crate::problems::still_present(&self.problems, self);
+        self.set_problems(problems)
     }
 
     /// Returns the controller's connection for the given connection Uuid.

@@ -37,6 +37,25 @@ pub enum ProblemSeverity {
     Warning,
 }
 
+/// Kind of problem, for clients to tell them apart.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
+#[schemars(rename = "network.ProblemClass")]
+pub enum ProblemClass {
+    /// The configuration is not valid, so the network keeps its previous state.
+    ConfigRejected,
+    /// The configuration could not be written, so the network keeps its previous state.
+    ConfigNotApplied,
+    /// A connection could not be removed.
+    RemoveFailed,
+    /// A connection could not be activated.
+    ActivationFailed,
+    /// A connection did not come up in time.
+    ActivationTimeout,
+    /// A connection could not be deactivated.
+    DeactivationFailed,
+}
+
 /// A problem found while applying the network configuration.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
@@ -44,8 +63,8 @@ pub enum ProblemSeverity {
 pub struct Problem {
     /// How serious the problem is.
     pub severity: ProblemSeverity,
-    /// Kind of problem, e.g. "activationFailed", for clients to tell them apart.
-    pub class: String,
+    /// Kind of problem, for clients to tell them apart.
+    pub class: ProblemClass,
     /// Translated description of the problem.
     pub description: String,
     /// Technical details, e.g. the error reported by NetworkManager.
@@ -60,14 +79,14 @@ pub struct Problem {
 }
 
 impl Problem {
-    /// Returns an error about the given connection.
+    /// Returns an error problem.
     ///
     /// * `class`: kind of problem.
     /// * `description`: translated description.
-    pub fn error(class: &str, description: String) -> Self {
+    pub fn error(class: ProblemClass, description: String) -> Self {
         Self {
             severity: ProblemSeverity::Error,
-            class: class.to_string(),
+            class,
             description,
             details: None,
             connection: None,

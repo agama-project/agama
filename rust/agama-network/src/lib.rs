@@ -45,7 +45,7 @@ mod tests {
         model::{Connection, GeneralState},
         problems,
         test_utils::{stacked_connections, TestAdapter},
-        types::{Config, ConnectionState, Device},
+        types::{Config, ConnectionState, Device, ProblemClass},
         NetworkState, Service, Starter,
     };
     use agama_utils::{
@@ -232,17 +232,38 @@ mod tests {
         let [problem] = system.problems.as_slice() else {
             panic!("expected one problem, got {:?}", system.problems);
         };
-        assert_eq!(problem.class, "activationFailed");
+        assert_eq!(problem.class, ProblemClass::ActivationFailed);
         assert_eq!(problem.connection.as_deref(), Some("eth0"));
         assert_eq!(problem.device.as_deref(), Some("eth0"));
 
-        // The next apply replaces them.
+        // An apply that leaves eth0 alone cannot tell whether it is fine now, so it is kept.
         ctx.adapter.set_problems(vec![]);
         ctx.handler
             .call(message::SetConfig::new(stacked_config()))
             .await?;
         let system = ctx.handler.call(message::GetSystem).await?;
-        assert!(system.problems.is_empty());
+        let classes: Vec<_> = system.problems.iter().map(|p| p.class).collect();
+        assert_eq!(classes, [ProblemClass::ActivationFailed]);
+
+        // A rejected configuration does not touch the network, so it is still there too.
+        let rejected: Config = serde_json::from_value(serde_json::json!({
+            "connections": [{ "id": "eth9" }, { "id": "eth9" }]
+        }))?;
+        let _ = ctx.handler.call(message::SetConfig::new(rejected)).await;
+        let system = ctx.handler.call(message::GetSystem).await?;
+        let classes: Vec<_> = system.problems.iter().map(|p| p.class).collect();
+        assert_eq!(
+            classes,
+            [ProblemClass::ActivationFailed, ProblemClass::ConfigRejected]
+        );
+
+        // The rejection only concerns that attempt.
+        ctx.handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await?;
+        let system = ctx.handler.call(message::GetSystem).await?;
+        let classes: Vec<_> = system.problems.iter().map(|p| p.class).collect();
+        assert_eq!(classes, [ProblemClass::ActivationFailed]);
         Ok(())
     }
 
@@ -263,7 +284,7 @@ mod tests {
         let [problem] = system.problems.as_slice() else {
             panic!("expected one problem, got {:?}", system.problems);
         };
-        assert_eq!(problem.class, "configRejected");
+        assert_eq!(problem.class, ProblemClass::ConfigRejected);
         assert_eq!(problem.connection.as_deref(), Some("eth0"));
         assert!(problem.details.is_some());
         Ok(())

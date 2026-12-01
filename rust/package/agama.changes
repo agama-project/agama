@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec  1 10:00:00 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Report the problems found when applying the network configuration
+  (a rejected configuration, or connections that could not be
+  activated, deactivated or removed) in the network system
+  information. They do not block the installation
+  (gh#agama-project/agama#4095).
+
+-------------------------------------------------------------------
 Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
 - Support setting the bootloader type (grub2, systemd-boot, none)
