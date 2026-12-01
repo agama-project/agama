@@ -25,7 +25,7 @@ import { screen } from "@testing-library/react";
 import { plainRender } from "~/test-utils";
 import GlobalActions from "~/components/storage/storage-page/GlobalActions";
 
-jest.mock("~/components/storage/ConfigureDeviceMenu", () => ({ label }: { label: string }) => (
+jest.mock("~/components/storage/AddDeviceButton", () => ({ label }: { label: string }) => (
   <button>{label}</button>
 ));
 

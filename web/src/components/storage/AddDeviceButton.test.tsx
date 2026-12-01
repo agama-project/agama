@@ -22,11 +22,11 @@
 
 import React from "react";
 import { screen, within } from "@testing-library/react";
-import { mockNavigateFn, installerRender } from "~/test-utils";
+import { installerRender } from "~/test-utils";
 import { _ } from "~/i18n";
 import type { Storage } from "~/model/proposal";
 import type { ConfigModel } from "~/model/storage/config-model";
-import ConfigureDeviceMenu from "./ConfigureDeviceMenu";
+import AddDeviceButton from "./AddDeviceButton";
 
 const vda: Storage.Device = {
   sid: 59,
@@ -69,6 +69,14 @@ const md0: Storage.Device = {
   },
 };
 
+const vg0: Storage.Device = {
+  sid: 62,
+  class: "volumeGroup",
+  name: "/dev/vg0",
+  volumeGroup: { size: 1e12, physicalVolumes: [59] },
+  logicalVolumes: [],
+};
+
 const vdaDrive: ConfigModel.Drive = {
   name: "/dev/vda",
   spacePolicy: "delete",
@@ -101,73 +109,80 @@ jest.mock("~/hooks/model/storage/config-model", () => ({
   useAddVolumeGroup: () => jest.fn(),
 }));
 
-describe("ConfigureDeviceMenu", () => {
+describe("AddDeviceButton", () => {
   beforeEach(() => {
     mockUseModel.mockReturnValue({ drives: [], mdRaids: [], volumeGroups: [] });
     mockUseAvailableDevices.mockReturnValue([vda, vdb]);
   });
 
   it("keeps its own wording where the caller has nothing to add", () => {
-    installerRender(<ConfigureDeviceMenu />);
+    installerRender(<AddDeviceButton />);
 
     screen.getByRole("button", { name: "More devices" });
   });
 
   it("takes the words its surroundings need", () => {
-    installerRender(<ConfigureDeviceMenu label={_("Add more devices")} />);
+    installerRender(<AddDeviceButton label={_("Add more devices")} />);
 
     screen.getByRole("button", { name: "Add more devices" });
     expect(screen.queryByRole("button", { name: "More devices" })).not.toBeInTheDocument();
   });
 
-  it("renders an initially closed menu ", async () => {
-    const { user } = installerRender(<ConfigureDeviceMenu />);
-    const toggler = screen.getByRole("button", { name: "More devices", expanded: false });
-    expect(screen.queryAllByRole("menu").length).toBe(0);
-    await user.click(toggler);
-    expect(toggler).toHaveAttribute("aria-expanded", "true");
-    expect(screen.queryAllByRole("menu").length).not.toBe(0);
+  it("is a button, not a menu", async () => {
+    const { user } = installerRender(<AddDeviceButton />);
+    const button = screen.getByRole("button", { name: "More devices" });
+    expect(button).not.toHaveAttribute("aria-haspopup");
+    expect(button).not.toHaveAttribute("aria-expanded");
+    await user.click(button);
+    expect(screen.queryByRole("menu")).toBeNull();
+    const dialog = screen.getByRole("dialog");
+    ["Disks", "RAID", "LVM"].forEach((name) => within(dialog).getByRole("tab", { name }));
   });
 
-  it("allows users to add a new LVM volume group", async () => {
-    const { user } = installerRender(<ConfigureDeviceMenu />);
-    const toggler = screen.getByRole("button", { name: "More devices", expanded: false });
-    await user.click(toggler);
-    const lvmMenuItem = screen.getByRole("menuitem", { name: /LVM/ });
-    await user.click(lvmMenuItem);
-    expect(mockNavigateFn).toHaveBeenCalledWith("/storage/volume-groups/add");
+  describe("LVM tab", () => {
+    it("links to the volume group creation page when there are no volume groups", async () => {
+      const { user } = installerRender(<AddDeviceButton />);
+      await user.click(screen.getByRole("button", { name: "More devices" }));
+      const dialog = screen.getByRole("dialog");
+      await user.click(within(dialog).getByRole("tab", { name: "LVM" }));
+      const link = within(dialog).getByRole("link", { name: /Define a new LVM/ });
+      expect(link).toHaveAttribute("href", "/storage/volume-groups/add");
+    });
+
+    it("links to the volume group creation page when there are volume groups", async () => {
+      mockUseAvailableDevices.mockReturnValue([vda, vg0]);
+      const { user } = installerRender(<AddDeviceButton />);
+      await user.click(screen.getByRole("button", { name: "More devices" }));
+      const dialog = screen.getByRole("dialog");
+      await user.click(within(dialog).getByRole("tab", { name: "LVM" }));
+      within(dialog).getByRole("row", { name: /vg0/ });
+      const link = within(dialog).getByRole("link", { name: /Define a new LVM/ });
+      expect(link).toHaveAttribute("href", "/storage/volume-groups/add");
+    });
   });
 
   describe("when there are unused disks", () => {
     describe("and no disks have been configured yet", () => {
       it("allows users to add a new drive", async () => {
-        const { user } = installerRender(<ConfigureDeviceMenu />);
-        const toggler = screen.getByRole("button", { name: /More devices/ });
-        await user.click(toggler);
-        const disksMenuItem = screen.getByRole("menuitem", { name: "Add device menu" });
-        await user.click(disksMenuItem);
+        const { user } = installerRender(<AddDeviceButton />);
+        await user.click(screen.getByRole("button", { name: /More devices/ }));
         const dialog = screen.getByRole("dialog", { name: /Select a disk/ });
         const confirmButton = screen.getByRole("button", { name: /Add/ });
         const vdaItemRow = within(dialog).getByRole("row", { name: /vda/ });
-        const vdaItemRadio = within(vdaItemRow).getByRole("radio");
-        await user.click(vdaItemRadio);
+        await user.click(within(vdaItemRow).getByRole("radio"));
         await user.click(confirmButton);
         expect(mockAddDrive).toHaveBeenCalledWith({ name: "/dev/vda", spacePolicy: "keep" });
       });
 
       it("shows intro text in the device selector", async () => {
-        const { user } = installerRender(<ConfigureDeviceMenu />);
-        const toggler = screen.getByRole("button", { name: /More devices/ });
-        await user.click(toggler);
-        await user.click(screen.getByRole("menuitem", { name: "Add device menu" }));
+        const { user } = installerRender(<AddDeviceButton />);
+        await user.click(screen.getByRole("button", { name: /More devices/ }));
         within(screen.getByRole("dialog")).getByText("Start configuring a basic installation");
       });
 
       it("allows canceling the device selector without adding any device", async () => {
-        const { user } = installerRender(<ConfigureDeviceMenu />);
-        const toggler = screen.getByRole("button", { name: /More devices/ });
-        await user.click(toggler);
-        await user.click(screen.getByRole("menuitem", { name: "Add device menu" }));
+        const { user } = installerRender(<AddDeviceButton />);
+        await user.click(screen.getByRole("button", { name: /More devices/ }));
         await user.click(screen.getByRole("button", { name: "Cancel" }));
         expect(screen.queryByRole("dialog")).toBeNull();
         expect(mockAddDrive).not.toHaveBeenCalled();
@@ -180,17 +195,13 @@ describe("ConfigureDeviceMenu", () => {
       });
 
       it("allows users to add a new drive to an unused disk", async () => {
-        const { user } = installerRender(<ConfigureDeviceMenu />);
-        const toggler = screen.getByRole("button", { name: /More devices/ });
-        await user.click(toggler);
-        const disksMenuItem = screen.getByRole("menuitem", { name: "Add device menu" });
-        await user.click(disksMenuItem);
+        const { user } = installerRender(<AddDeviceButton />);
+        await user.click(screen.getByRole("button", { name: /More devices/ }));
         const dialog = screen.getByRole("dialog", { name: /Select another disk/ });
         const confirmButton = screen.getByRole("button", { name: /Add/ });
         expect(screen.queryByRole("row", { name: /vda/ })).toBeNull();
         const vdbItemRow = within(dialog).getByRole("row", { name: /vdb/ });
-        const vdbItemRadio = within(vdbItemRow).getByRole("radio");
-        await user.click(vdbItemRadio);
+        await user.click(within(vdbItemRow).getByRole("radio"));
         await user.click(confirmButton);
         expect(mockAddDrive).toHaveBeenCalledWith({ name: "/dev/vdb", spacePolicy: "keep" });
       });
@@ -202,13 +213,15 @@ describe("ConfigureDeviceMenu", () => {
       mockUseModel.mockReturnValue({ drives: [vdaDrive, vdbDrive], mdRaids: [], volumeGroups: [] });
     });
 
-    it("renders the disks menu as disabled with an informative label", async () => {
-      const { user } = installerRender(<ConfigureDeviceMenu />);
-      const toggler = screen.getByRole("button", { name: /More devices/ });
-      await user.click(toggler);
-      const disksMenuItem = screen.getByRole("menuitem", { name: "Add device menu" });
-      expect(disksMenuItem).toBeDisabled();
-      within(disksMenuItem).getByText("Already using all available disks");
+    it("keeps the button enabled and opens the popup", async () => {
+      const { user } = installerRender(<AddDeviceButton />);
+      const button = screen.getByRole("button", { name: /More devices/ });
+      expect(button).toBeEnabled();
+      await user.click(button);
+      const dialog = screen.getByRole("dialog");
+      expect(within(dialog).queryByRole("row", { name: /vd/ })).toBeNull();
+      await user.click(within(dialog).getByRole("tab", { name: "LVM" }));
+      within(dialog).getByRole("link", { name: /Define a new LVM/ });
     });
   });
 
@@ -218,10 +231,8 @@ describe("ConfigureDeviceMenu", () => {
     });
 
     it("allows adding an MD RAID device", async () => {
-      const { user } = installerRender(<ConfigureDeviceMenu />);
-      const toggler = screen.getByRole("button", { name: /More devices/ });
-      await user.click(toggler);
-      await user.click(screen.getByRole("menuitem", { name: "Add device menu" }));
+      const { user } = installerRender(<AddDeviceButton />);
+      await user.click(screen.getByRole("button", { name: /More devices/ }));
       const dialog = screen.getByRole("dialog");
       await user.click(within(dialog).getByRole("tab", { name: "RAID" }));
       await user.click(screen.getByRole("button", { name: /Add/ }));

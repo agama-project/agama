@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  1 15:12:48 UTC 2026 - José Iván López González <jlopez@suse.com>
+
+- Open the device selector directly from the "Add more devices"
+  button of the storage page and offer creating an LVM volume group
+  from the popup.
+
+-------------------------------------------------------------------
 Tue Sep 15 09:38:41 UTC 2026 - David Diaz <dgonzalez@suse.com>
 
 - Add a form field for selecting several values from a searchable

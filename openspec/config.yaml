@@ -1,0 +1,56 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+context: |
+  Agama is a Linux installer with three components that talk through JSON schemas and an HTTP API:
+  * rust/ directory: workspace, agama-* crates, OpenAPI.
+  * service/ directory: Ruby code, mainly for storage
+    * Vendored code at `service/YaST2/lib/y2storage`
+    * Uses libstorage-ng library.
+    * The storage JSON schema rust/share/storage.schema.json (and its examples) is consumed by the Ruby
+  service, so schema changes need matching changes in service/lib/agama/storage/config_conversions/.
+  * web/ directory: React + TypeScript UI.
+    * Web types in web/src/openapi/ are generated from the schemas, never edit them by hand.
+
+  Tests:
+    * rust: `cargo test --workspace` (agama-bootloader is not a workspace member, test it
+  separately)
+    * service: `bundle exec rspec -e "<description>"` (a file argument runs the whole suite,
+  which takes very long);
+  * web: `npm test`, `npm run check-types`, `npm run eslint`.
+
+  Lint/format: `cargo fmt`, rubocop (version 1.24.1), eslint with prettier.
+  Update the copyright year of every modified file. User-visible changes need an entry in the
+  component's package/*.changes file.
+  Designs and tasks must say which components are touched.
+  Untracked scratch plans live in <component>/.claude/plans/ and stay out of git.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

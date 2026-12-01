@@ -22,7 +22,7 @@
 
 import React from "react";
 import { Flex } from "@patternfly/react-core";
-import ConfigureDeviceMenu from "~/components/storage/ConfigureDeviceMenu";
+import AddDeviceButton from "~/components/storage/AddDeviceButton";
 import { _ } from "~/i18n";
 
 /**
@@ -32,7 +32,7 @@ import { _ } from "~/i18n";
 export default function GlobalActions() {
   return (
     <Flex>
-      <ConfigureDeviceMenu
+      <AddDeviceButton
         // TRANSLATORS: adds more disks to the installation
         label={_("Add more devices")}
       />
