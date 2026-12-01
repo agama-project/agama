@@ -23,7 +23,7 @@ use ratatui::{
     layout::{Constraint, Layout},
     prelude::{Buffer, Rect},
     text::Line,
-    widgets::{Block, List, ListItem, ListState, StatefulWidget, Widget},
+    widgets::{Block, List, ListItem, ListState, Paragraph, StatefulWidget, Widget},
 };
 
 use crate::api::ApiState;
@@ -31,7 +31,7 @@ use crate::api::ApiState;
 #[derive(Ord, Eq, PartialEq, PartialOrd)]
 struct Pattern {
     name: String,
-    description: String,
+    summary: String,
     auto: bool,
 }
 
@@ -74,15 +74,19 @@ impl OverviewPageState {
         let mut patterns: Vec<_> = proposal
             .patterns
             .iter()
-            .flat_map(|(name, selected)| {
-                if selected == &SelectedBy::None {
-                    return None;
+            .filter(|(_, selected)| matches!(selected, SelectedBy::User | SelectedBy::Auto))
+            .map(|(name, selected)| {
+                // Fall back to the name if the pattern is unknown to the system.
+                let summary = patterns
+                    .iter()
+                    .find(|p| &p.name == name)
+                    .map(|p| p.summary.clone())
+                    .unwrap_or_default();
+                Pattern {
+                    name: name.clone(),
+                    summary,
+                    auto: *selected == SelectedBy::Auto,
                 }
-                patterns.iter().find(|p| &p.name == name).map(|p| Pattern {
-                    name: p.name.clone(),
-                    description: p.description.clone(),
-                    auto: false,
-                })
             })
             .collect();
         patterns.sort();
@@ -102,14 +106,20 @@ impl StatefulWidget for OverviewPage {
         let software_layout = Layout::vertical([Constraint::Length(2), Constraint::Min(0)]);
         let [used_space_area, patterns_area] = software_layout.areas(software_area);
 
-        let block = Block::bordered().title(" Software ");
-        let list = List::new(&state.patterns).block(block);
-        StatefulWidget::render(list, patterns_area, buf, &mut ListState::default());
+        let block = Block::bordered().title(" Additional software patterns ");
+        if state.patterns.is_empty() && state.used_space.is_some() {
+            Paragraph::new("Default selection.")
+                .block(block)
+                .render(patterns_area, buf);
+        } else {
+            let list = List::new(&state.patterns).block(block);
+            StatefulWidget::render(list, patterns_area, buf, &mut ListState::default());
+        }
 
         let line = if let Some(used_space) = state.used_space {
             Line::from(format!(
                 "The installation will take {}",
-                used_space.to_string()
+                format_size(used_space)
             ))
         } else {
             Line::from("There is not software proposal yet.")
@@ -121,12 +131,42 @@ impl StatefulWidget for OverviewPage {
 
 impl From<&Pattern> for ListItem<'_> {
     fn from(value: &Pattern) -> Self {
-        let description = format!("- {}: {}", &value.name, &value.description);
-        let line = if value.auto {
-            format!("{} [auto]", description)
+        let mut line = if value.summary.is_empty() {
+            format!("- {}", &value.name)
         } else {
-            format!("{}", description)
+            format!("- {} ({})", &value.summary, &value.name)
         };
+        if value.auto {
+            line.push_str(" [auto]");
+        }
         ListItem::new(line)
+    }
+}
+
+/// Formats a size given in KiB using a human-readable unit.
+fn format_size(kib: i64) -> String {
+    const UNITS: [&str; 4] = ["KiB", "MiB", "GiB", "TiB"];
+    let mut size = kib as f64;
+    let mut unit = 0;
+    while size.abs() >= 1024.0 && unit < UNITS.len() - 1 {
+        size /= 1024.0;
+        unit += 1;
+    }
+    if unit == 0 {
+        format!("{} {}", kib, UNITS[0])
+    } else {
+        format!("{:.2} {}", size, UNITS[unit])
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::format_size;
+
+    #[test]
+    fn test_format_size() {
+        assert_eq!(format_size(512), "512 KiB");
+        assert_eq!(format_size(2048), "2.00 MiB");
+        assert_eq!(format_size(5 * 1024 * 1024 + 512 * 1024), "5.50 GiB");
     }
 }
