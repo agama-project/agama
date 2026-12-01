@@ -32,6 +32,8 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
+  Flex,
+  Label,
   Toolbar,
   ToolbarContent,
   ToolbarGroup,
@@ -43,7 +45,7 @@ import SelectableDataTable from "~/components/core/SelectableDataTable";
 import TextinputFilter from "~/components/storage/dasd/TextinputFilter";
 import SimpleSelector from "~/components/core/SimpleSelector";
 import { useConnectionMutation, useExtendedConfig } from "~/hooks/model/config/network";
-import { useDevices, useSystem } from "~/hooks/model/system/network";
+import { useDevices, useNetworkProblems, useSystem } from "~/hooks/model/system/network";
 import { sortCollection } from "~/utils";
 import {
   connectionType,
@@ -59,6 +61,7 @@ import {
   ConnectionStatus,
   ConnectionType,
   Device,
+  NetworkProblem,
   controllerConnection,
   flattenConnections,
 } from "~/types/network";
@@ -134,7 +137,33 @@ const controllerHint = (connection: Connection, connections: Connection[]) => {
   );
 };
 
-const createColumns = (devices: Device[], connections: Connection[]) => [
+/**
+ * Returns a compact label telling that applying the given connection failed,
+ * or `null` if there is no problem about it.
+ *
+ * The problems are listed in the alert above the table and in the connection
+ * details, where the reasons are told; the label only points out which rows
+ * they are about.
+ */
+const problemLabel = (connection: Connection, problems: NetworkProblem[]) => {
+  if (!problems.some((p) => p.connection === connection.id)) return null;
+
+  return (
+    <Label isCompact status="danger">
+      {
+        // TRANSLATORS: label in the "State" column of the network connections
+        // table for a connection that could not be applied (e.g., activated).
+        _("Failed")
+      }
+    </Label>
+  );
+};
+
+const createColumns = (
+  devices: Device[],
+  connections: Connection[],
+  problems: NetworkProblem[],
+) => [
   {
     name: _("Name"),
     value: (c: Connection) => {
@@ -158,7 +187,16 @@ const createColumns = (devices: Device[], connections: Connection[]) => [
   },
   {
     name: _("State"),
-    value: (c: Connection) => connectionStateLabel(c.state),
+    value: (c: Connection) => {
+      const label = problemLabel(c, problems);
+      if (!label) return connectionStateLabel(c.state);
+
+      return (
+        <Flex gap={{ default: "gapSm" }} alignItems={{ default: "alignItemsCenter" }}>
+          {connectionStateLabel(c.state)} {label}
+        </Flex>
+      );
+    },
     sortingKey: (c: Connection) => c.state,
     sortingId: "state",
   },
@@ -208,7 +246,8 @@ export default function ConnectionsTable() {
   const { mutateAsync: mutateConnection } = useConnectionMutation();
   const navigate = useNavigate();
 
-  const columns = createColumns(devices, connections);
+  const problems = useNetworkProblems();
+  const columns = createColumns(devices, connections, problems);
   const [sortedBy, updateSorting] = useSortedByParam(columns, {
     param: SORT,
     defaultValue: { index: 0, direction: "asc" },

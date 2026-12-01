@@ -24,7 +24,7 @@ import React from "react";
 import { screen } from "@testing-library/react";
 import { installerRender, mockParams } from "~/test-utils";
 import { useProgress } from "~/hooks/model/progress";
-import { BondMode, Connection, ConnectionState } from "~/types/network";
+import { BondMode, Connection, ConnectionState, NetworkProblem } from "~/types/network";
 import ConnectionPage from "~/components/network/ConnectionPage";
 
 jest.mock("~/hooks/model/progress", () => ({
@@ -50,6 +50,24 @@ jest.mock("~/components/network/NoPersistentConnectionsAlert", () => () => (
   <div>NoPersistentConnectionsAlert Mock</div>
 ));
 
+const mockProblems: NetworkProblem[] = [
+  {
+    class: "activationFailed",
+    description: "The connection Network 1 could not be activated",
+    connection: "Network 1",
+  },
+  {
+    class: "activationFailed",
+    description: "The connection Port 1 could not be activated",
+    connection: "Port 1",
+  },
+];
+
+jest.mock("~/hooks/model/system/network", () => ({
+  useNetworkProblems: (id?: string) =>
+    mockProblems.filter((p) => id === undefined || p.connection === id),
+}));
+
 jest.mock("~/hooks/model/proposal/network", () => ({
   useNetworkChanges: jest.fn(),
   // The hook includes the ports nested in bonds and bridges.
@@ -70,6 +88,12 @@ describe("<ConnectionPage />", () => {
     it("mounts component for rendering connection details", () => {
       installerRender(<ConnectionPage />);
       screen.getByText("ConnectionDetails Mock");
+    });
+
+    it("reports only the problems about that connection", () => {
+      installerRender(<ConnectionPage />);
+      screen.getByText("The connection Network 1 could not be activated");
+      expect(screen.queryByText(/Port 1 could not be activated/)).not.toBeInTheDocument();
     });
   });
 

@@ -35,6 +35,7 @@ import {
   ConnectionState,
   IPAddress,
   ConnectionMethod,
+  NetworkProblem,
   flattenConnections,
 } from "~/types/network";
 import { useInstallerClient } from "~/hooks/use-installer-client";
@@ -65,6 +66,20 @@ const useConnections = (): Connection[] => {
   const { connections } = useSystem();
 
   return flattenConnections(connections);
+};
+
+/**
+ * Returns the problems found while applying the network configuration.
+ *
+ * They do not block the installation, unlike Agama issues.
+ *
+ * @param connectionId - When given, only the problems about that connection.
+ */
+const useNetworkProblems = (connectionId?: string): NetworkProblem[] => {
+  const { problems } = useSystem();
+
+  if (connectionId === undefined) return problems;
+  return problems.filter((p) => p.connection === connectionId);
 };
 
 /**
@@ -383,6 +398,7 @@ export {
   useConnections,
   useDevices,
   useNetworkChanges,
+  useNetworkProblems,
   useNetworkStatus,
   useSystem,
   useIpAddresses,

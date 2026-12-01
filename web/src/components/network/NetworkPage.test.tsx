@@ -24,9 +24,10 @@ import React from "react";
 import { screen } from "@testing-library/react";
 import { installerRender } from "~/test-utils";
 import NetworkPage from "~/components/network/NetworkPage";
-import { ConnectivityState } from "~/types/network";
+import { ConnectivityState, NetworkProblem } from "~/types/network";
 
 const mockProgressFn = jest.fn();
+let mockProblems: NetworkProblem[] = [];
 const mockSystem = {
   connections: [],
   devices: [],
@@ -50,6 +51,7 @@ jest.mock("~/hooks/model/progress", () => ({
 
 jest.mock("~/hooks/model/system/network", () => ({
   useNetworkChanges: jest.fn(),
+  useNetworkProblems: () => mockProblems,
   useSystem: () => mockSystem,
 }));
 
@@ -61,6 +63,19 @@ jest.mock("~/hooks/model/config/network", () => ({
 describe("NetworkPage", () => {
   beforeEach(() => {
     mockProgressFn.mockReturnValue(undefined);
+    mockProblems = [];
+  });
+
+  it("reports the problems found while applying the configuration", () => {
+    mockProblems = [
+      {
+        class: "activationFailed",
+        description: "The connection eth0 could not be activated",
+        connection: "eth0",
+      },
+    ];
+    installerRender(<NetworkPage />);
+    screen.getByText("The connection eth0 could not be activated");
   });
 
   it("mounts alert for all connections status", () => {

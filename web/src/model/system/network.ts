@@ -20,13 +20,21 @@
  * find current contact information at www.suse.com.
  */
 
-import { APIConnection, APIAccessPoint, APIDevice, GeneralState } from "~/types/network";
+import {
+  APIConnection,
+  APIAccessPoint,
+  APIDevice,
+  GeneralState,
+  NetworkProblem,
+} from "~/types/network";
 
 type System = {
   connections: APIConnection[];
   state: GeneralState;
   devices: APIDevice[];
   accessPoints: APIAccessPoint[];
+  /** Problems found while applying the configuration, which do not block the installation. */
+  problems?: NetworkProblem[];
 };
 
 export type { System };
