@@ -119,7 +119,7 @@ impl WebSocketClient {
     /// It returns the message as an event. Ping/Pong frames are handled
     /// automatically and filtered out. If the connection breaks, this will
     /// return an error (thanks to TCP keepalive).
-    pub async fn receive(&mut self) -> Result<Event, WebSocketError> {
+    pub async fn receive_old_events(&mut self) -> Result<Event, WebSocketError> {
         loop {
             let msg = self.socket.next().await.ok_or(WebSocketError::Closed)??;
 
