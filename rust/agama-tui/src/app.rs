@@ -22,7 +22,7 @@ use std::sync::{Arc, Mutex};
 
 use ratatui::{
     crossterm::event::{KeyCode, KeyEvent, KeyEventKind},
-    layout::{Alignment, Constraint, Flex, Layout},
+    layout::{Alignment, Constraint, Layout},
     prelude::{Buffer, Rect},
     style::{
         palette::{
@@ -42,8 +42,6 @@ use crate::{
     message::Message,
     ui::{
         main_page::{MainPage, MainPageState},
-        network_page::{NetworkPage, NetworkPageState},
-        products_page::{ProductPage, ProductPageState},
         Command,
     },
     utils::popup_area,
@@ -75,12 +73,7 @@ impl App {
         messages_tx: mpsc::Sender<Message>,
         messages_rx: mpsc::Receiver<Message>,
     ) -> Self {
-        let product = {
-            let state = state.lock().unwrap();
-            ProductPageState::from_api(&state)
-        };
-
-        let product = ProductPageState::new(products);
+        let main_page = MainPageState::new(state.clone());
         Self {
             messages_tx,
             messages_rx,

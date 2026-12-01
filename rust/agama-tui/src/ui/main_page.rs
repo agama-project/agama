@@ -36,23 +36,28 @@ use crate::{
     message::Message,
     ui::{
         network_page::{NetworkPage, NetworkPageState},
-        overview_page::{OverviewPage, OverviewPageModel},
+        overview_page::{OverviewPage, OverviewPageState},
+        products_page::{ProductPage, ProductPageState},
+        progress::{ProgressState, ProgressWidget},
+        storage_page::{StoragePage, StoragePageState},
         Command,
     },
     utils::popup_area,
 };
 
-#[derive(Clone, Display)]
+#[derive(Clone, Copy, Display)]
 pub enum SelectedTab {
-    Overview(OverviewPageModel),
-    Network(NetworkPageState),
+    Overview,
+    Network,
+    Storage,
 }
 
 impl SelectedTab {
     fn index(&self) -> usize {
         match self {
-            Self::Overview(_) => 0,
-            Self::Network(_) => 1,
+            Self::Overview => 0,
+            Self::Network => 1,
+            Self::Storage => 2,
         }
     }
 }
@@ -61,6 +66,7 @@ pub struct MainPageState {
     selected_tab: SelectedTab,
     api: Arc<Mutex<ApiState>>,
     overview_state: OverviewPageState,
+    network_state: NetworkPageState,
     storage_state: StoragePageState,
     product_state: ProductPageState,
     progress_state: ProgressState,
@@ -73,43 +79,21 @@ impl MainPageState {
         let overview = OverviewPageState::from_api(&api_state);
         let storage = StoragePageState::from_api(&api_state);
         let product = ProductPageState::from_api(&api_state);
+        let progress = ProgressState::from_api(&api_state);
         let product_popup = api_state.selected_product().is_none();
         drop(api_state);
+
+        let network = NetworkPageState::new(api.clone());
 
         Self {
             api,
             selected_tab: SelectedTab::Overview,
             overview_state: overview,
-        }
-    }
-
-    pub async fn update(&mut self, message: Message, _messages_tx: mpsc::Sender<Message>) {
-        match message {
-            Message::Key(event) => {
-                if event.kind != KeyEventKind::Press {
-                    return;
-                }
-
-                match event.code {
-                    KeyCode::Char('o') => {
-                        self.selected_tab = SelectedTab::Overview;
-                    }
-                    KeyCode::Char('n') => self.selected_tab = SelectedTab::Network,
-                    _ => {} // TODO: delegate events to the selected tab
-                }
-            }
-            Message::ApiStateChanged => {
-                let api_state = self.api.lock().unwrap();
-                self.overview_state.update_from_api(&api_state);
-            }
-            KeyCode::Char('n') => {
-                let network = NetworkPageState::new(self.api.clone());
-                self.selected_tab = SelectedTab::Network(network)
-            }
-            _ => match &mut self.selected_tab {
-                SelectedTab::Overview(model) => {}
-                SelectedTab::Network(model) => model.update(message, _messages_tx).await,
-            },
+            network_state: network,
+            storage_state: storage,
+            product_state: product,
+            progress_state: progress,
+            product_popup,
         }
     }
 
@@ -146,11 +130,16 @@ impl MainPageState {
                 self.overview_state.update_from_api(&api_state);
                 self.storage_state.update_from_api(&api_state);
                 self.product_state.update_from_api(&api_state);
+                self.progress_state.update_from_api(&api_state);
             }
             _ => {}
         }
 
-        self.update_selected_tab(message, messages_tx);
+        // Keys typed while the product popup is open belong to the popup.
+        if self.product_popup && matches!(message, Message::Key(_)) {
+            return;
+        }
+        self.update_selected_tab(message, messages_tx).await;
     }
 
     fn handle_key_event(&mut self, event: KeyEvent) {
@@ -170,12 +159,15 @@ impl MainPageState {
         }
     }
 
-    fn update_selected_tab(&mut self, message: Message, messages_tx: mpsc::Sender<Message>) {
+    async fn update_selected_tab(&mut self, message: Message, messages_tx: mpsc::Sender<Message>) {
         match self.selected_tab {
+            SelectedTab::Network => {
+                self.network_state.update(message, messages_tx).await;
+            }
             SelectedTab::Storage => {
                 self.storage_state.update(message, messages_tx);
             }
-            _ => {}
+            SelectedTab::Overview => {}
         }
     }
 }
@@ -213,12 +205,15 @@ impl StatefulWidget for MainPage {
             .divider(" | ")
             .render(tab_area, buf);
 
-        match &mut state.selected_tab {
+        match state.selected_tab {
             SelectedTab::Overview => {
                 StatefulWidget::render(OverviewPage, main_area, buf, &mut state.overview_state)
             }
-            SelectedTab::Network(state) => {
-                StatefulWidget::render(&NetworkPage, main_area, buf, state)
+            SelectedTab::Network => {
+                StatefulWidget::render(&NetworkPage, main_area, buf, &mut state.network_state)
+            }
+            SelectedTab::Storage => {
+                StatefulWidget::render(StoragePage, main_area, buf, &mut state.storage_state)
             }
         }
 

@@ -18,7 +18,7 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
-use agama_utils::api::network::NetworkConnection;
+use agama_utils::api::network::{system_info::NetworkConnection, Ipv4Method};
 use ratatui::{
     buffer::Buffer,
     crossterm::event::{KeyCode, KeyEventKind},
@@ -94,17 +94,17 @@ const SELECTED_STYLE: Style = Style::new().add_modifier(Modifier::BOLD);
 fn details_for(connection: &NetworkConnection) -> Paragraph<'static> {
     let mut lines = vec![
         connection_title(connection),
-        persistent(connection),
+        state(connection),
         protocol(connection),
     ];
-    if let Some(protocol) = &connection.method4 {
-        if protocol != "auto" {
+    if let Some(protocol) = &connection.ip.method4 {
+        if *protocol != Ipv4Method::Auto {
             lines.push(addresses(connection));
             lines.push(nameservers(connection));
         }
     }
 
-    if connection.gateway4.is_some() {
+    if connection.ip.gateway4.is_some() {
         lines.push(gateway(connection));
     }
 
@@ -114,28 +114,22 @@ fn details_for(connection: &NetworkConnection) -> Paragraph<'static> {
 }
 
 fn connection_title(connection: &NetworkConnection) -> Line<'static> {
-    field("Name".to_string(), connection.id.clone())
+    field("Name".to_string(), connection.common.id.clone())
 }
 
-fn persistent(connection: &NetworkConnection) -> Line<'static> {
-    let persistent = if connection.persistent.unwrap_or(false) {
-        "True"
-    } else {
-        "False"
-    }
-    .to_string();
-
-    field("Persistent".to_string(), persistent)
+fn state(connection: &NetworkConnection) -> Line<'static> {
+    field("State".to_string(), connection.state.to_string())
 }
 
 fn addresses(connection: &NetworkConnection) -> Line<'static> {
-    let addresses: Vec<String> = connection.addresses.iter().map(|a| a.to_string()).collect();
+    let addresses: Vec<String> = connection.ip.addresses.iter().map(|a| a.to_string()).collect();
 
     field("Addresses".to_string(), addresses.join(", "))
 }
 
 fn nameservers(connection: &NetworkConnection) -> Line<'static> {
     let nameservers: Vec<String> = connection
+        .ip
         .nameservers
         .iter()
         .map(|a| a.to_string())
@@ -146,7 +140,7 @@ fn nameservers(connection: &NetworkConnection) -> Line<'static> {
 
 fn gateway(connection: &NetworkConnection) -> Line<'static> {
     let mut value = "none".to_string();
-    if let Some(gateway) = &connection.gateway4 {
+    if let Some(gateway) = &connection.ip.gateway4 {
         value = gateway.to_string()
     }
     field("Gateway".to_string(), value)
@@ -155,7 +149,7 @@ fn gateway(connection: &NetworkConnection) -> Line<'static> {
 fn protocol(connection: &NetworkConnection) -> Line<'static> {
     let mut value = "none".to_string();
 
-    if let Some(protocol) = &connection.method4 {
+    if let Some(protocol) = &connection.ip.method4 {
         value = protocol.to_string()
     }
 
@@ -182,7 +176,7 @@ impl StatefulWidget for &NetworkPage {
         let names: Vec<_> = state
             .connections
             .iter()
-            .map(|p| Line::from(p.id.as_str()))
+            .map(|p| Line::from(p.common.id.as_str()))
             .collect();
 
         let list = List::new(names).highlight_style(SELECTED_STYLE).block(

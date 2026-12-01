@@ -186,7 +186,7 @@ impl ApiMonitor {
                     | Event::SystemChanged { scope: _ } => {
                         self.update_from_api().await;
                     }
-                    Event::StateChanged
+                    Event::StageChanged { stage: _ }
                     | Event::ProgressChanged { progress: _ }
                     | Event::ProgressFinished { scope: _ } => {
                         self.update_progress().await;

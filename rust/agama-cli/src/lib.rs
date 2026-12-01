@@ -44,13 +44,14 @@ use tokio::time::sleep;
 use url::Url;
 
 use crate::{
-    auth::run as run_auth_cmd, auth_tokens_file::AuthTokensFile, commands::Format,
+    auth::run as run_auth_cmd, commands::Format,
     config::run as run_config_cmd, error::CliError, events::run as run_events_cmd,
     logs::run as run_logs_cmd, questions::run as run_questions_cmd,
 };
 
 mod auth;
 mod auth_tokens_file;
+pub use auth_tokens_file::AuthTokensFile;
 mod cli_input;
 mod cli_output;
 mod commands;
