@@ -80,11 +80,6 @@ pub struct NetworkState {
     pub devices: Vec<Device>,
     /// List of network connections (profiles).
     pub connections: Vec<Connection>,
-    /// Problems found while applying the configuration.
-    ///
-    /// They are not read from the system, so they survive the syncs with it (see
-    /// [Self::sync_from]).
-    pub problems: Vec<Problem>,
 }
 
 impl NetworkState {
@@ -109,7 +104,6 @@ impl NetworkState {
             access_points,
             devices,
             connections,
-            problems: vec![],
         }
     }
 
@@ -174,45 +168,12 @@ impl NetworkState {
     /// * `state`: The new network state to sync from.
     pub fn sync_from(&mut self, mut state: NetworkState) -> bool {
         state.user_config = self.user_config.clone();
-        state.problems = self.problems.clone();
         if *self != state {
             *self = state;
             true
         } else {
             false
         }
-    }
-
-    /// Replaces the problems found while applying the configuration.
-    ///
-    /// Returns whether they changed.
-    ///
-    /// * `problems`: the new problems.
-    pub fn set_problems(&mut self, problems: Vec<Problem>) -> bool {
-        if self.problems == problems {
-            return false;
-        }
-        self.problems = problems;
-        true
-    }
-
-    /// Merges the problems found by an attempt to apply the configuration with the ones that
-    /// are still present (see [crate::problems::merge]).
-    ///
-    /// Returns whether they changed.
-    ///
-    /// * `problems`: problems found by the attempt.
-    pub fn merge_problems(&mut self, problems: Vec<Problem>) -> bool {
-        let problems = crate::problems::merge(&self.problems, problems, self);
-        self.set_problems(problems)
-    }
-
-    /// Drops the problems that are no longer present, e.g. once a connection comes up.
-    ///
-    /// Returns whether there was any.
-    pub fn refresh_problems(&mut self) -> bool {
-        let problems = crate::problems::still_present(&self.problems, self);
-        self.set_problems(problems)
     }
 
     /// Returns the controller's connection for the given connection Uuid.
@@ -1797,7 +1758,7 @@ impl TryFrom<NetworkState> for SystemInfo {
             connections,
             devices: state.devices,
             state: state.general_state.try_into()?,
-            problems: state.problems,
+            problems: vec![],
         })
     }
 }

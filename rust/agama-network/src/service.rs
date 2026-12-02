@@ -102,6 +102,7 @@ impl Starter {
             progress: self.progress,
             state,
             adapter,
+            problems: vec![],
         };
         service.state.propose_default()?;
         service.apply().await?;
@@ -129,6 +130,11 @@ pub struct Service {
     progress: Handler<progress::Service>,
     state: NetworkState,
     adapter: Box<dyn Adapter + Send + 'static>,
+    /// Problems found while applying the configuration.
+    ///
+    /// They do not come from the system, so they are kept apart from the network state, which
+    /// is replaced by what the system reports.
+    problems: Vec<Problem>,
 }
 
 impl Service {
@@ -192,7 +198,7 @@ impl Service {
             }
         };
         // SystemChanged is sent below anyway.
-        self.state.merge_problems(problems);
+        self.merge_problems(problems);
 
         self.progress
             .call(progress::message::Finish::new(Scope::Network))
@@ -212,12 +218,35 @@ impl Service {
 }
 
 impl Service {
+    /// Replaces the problems, returning whether they changed.
+    fn set_problems(&mut self, problems: Vec<Problem>) -> bool {
+        if self.problems == problems {
+            return false;
+        }
+        self.problems = problems;
+        true
+    }
+
+    /// Merges the problems found by an attempt to apply the configuration with the ones that
+    /// are still present (see [problems::merge]), returning whether they changed.
+    fn merge_problems(&mut self, problems: Vec<Problem>) -> bool {
+        let problems = problems::merge(&self.problems, problems, &self.state);
+        self.set_problems(problems)
+    }
+
+    /// Drops the problems that are no longer present, e.g. once a connection comes up,
+    /// returning whether there was any.
+    fn refresh_problems(&mut self) -> bool {
+        let problems = problems::still_present(&self.problems, &self.state);
+        self.set_problems(problems)
+    }
+
     /// Adds the problems found by an attempt to apply the configuration, letting the clients
     /// know when they change.
     ///
     /// * `problems`: the new problems.
     fn add_problems(&mut self, problems: Vec<Problem>) -> Result<(), NetworkAdapterError> {
-        if self.state.merge_problems(problems) {
+        if self.merge_problems(problems) {
             self.events.send(Event::SystemChanged {
                 scope: (Scope::Network),
             })?;
@@ -250,10 +279,10 @@ impl MessageHandler<message::GetSystem> for Service {
         &mut self,
         _message: message::GetSystem,
     ) -> Result<SystemInfo, NetworkSystemError> {
-        let mut state = self.read().await?;
+        let mut system: SystemInfo = self.read().await?.try_into()?;
         // They come from applying the configuration, not from the system.
-        state.problems = self.state.problems.clone();
-        Ok(state.try_into()?)
+        system.problems = self.problems.clone();
+        Ok(system)
     }
 }
 
@@ -360,7 +389,7 @@ impl MessageHandler<message::ChangeConnectionState> for Service {
         }
 
         // A connection that comes up later, e.g. once the cable is plugged, is fine now.
-        if changed && self.state.refresh_problems() {
+        if changed && self.refresh_problems() {
             self.events.send(Event::SystemChanged {
                 scope: (Scope::Network),
             })?;
