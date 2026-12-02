@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-09 11:53+0000\n"
+"POT-Creation-Date: 2026-11-18 08:12+0000\n"
 "PO-Revision-Date: 2026-08-19 15:13+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -33,7 +33,7 @@ msgstr "ໂຫລດການຕັ້ງຄ່າຄືນໃໝ່"
 msgid "Skip and configure manually"
 msgstr "ຂ້າມ ແລະ ຕັ້ງຄ່າດ້ວຍຕົນເອງ"
 
-#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:371
+#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:372
 msgid "Found unsupported elements in the AutoYaST profile:"
 msgstr ""
 
@@ -311,9 +311,11 @@ msgstr "ກວດສອບຄວາມຖືກຕ້ອງຂອງໂປຣໄ
 
 #. TRANSLATORS: CLI help for: agama config validate (details)
 #: agama-cli/src/config.rs:115
+#, fuzzy
 msgid ""
-"Schema is available at /usr/share/agama/schema/profile.schema.json Note: "
-"validation is always done as part of all other \"agama config\" commands."
+"Schema is available at /usr/share/agama/openapi/nightly/schemas/"
+"config.schema.json Note: validation is always done as part of all other "
+"\"agama config\" commands."
 msgstr ""
 "Schema ມີໃຫ້ຢູ່ທີ່ /usr/share/agama/schema/profile.schema.json ໝາຍເຫດ: "
 "ການກວດສອບຄວາມຖືກຕ້ອງຈະຖືກເຮັດເປັນສ່ວນໜຶ່ງຂອງທຸກໆຄຳສັ່ງ \"agama config\" ອື່ນໆ."
@@ -394,7 +396,7 @@ msgstr "ຄຳສັ່ງຂອງໂປຣແກຣມແກ້ໄຂ (ລວ�
 msgid "It is not a valid JSON file"
 msgstr "ມັນບໍ່ແມ່ນໄຟລ໌ JSON ທີ່ຖືກຕ້ອງ"
 
-#: agama-cli/src/config.rs:434
+#: agama-cli/src/config.rs:435
 msgid "Ignoring the changes because the editor was closed with an error code."
 msgstr "ບໍ່ສົນໃຈການປ່ຽນແປງ ເພາະໂປຣແກຣມແກ້ໄຂຖືກປິດດ້ວຍລະຫັດຂໍ້ຜິດພາດ."
 
@@ -563,6 +565,11 @@ msgstr "ຄຳຖາມ"
 msgid "Security"
 msgstr "ຄວາມປອດໄພ"
 
+#. TRANSLATORS: fallback for a scope not known to this client version
+#: agama-cli/src/monitor/ui.rs:77 agama-cli/src/monitor/ui/summary.rs:106
+msgid "Unknown"
+msgstr ""
+
 #: agama-cli/src/monitor/ui/content.rs:64
 msgid "Installation complete."
 msgstr "ການຕິດຕັ້ງສຳເລັດແລ້ວ."
@@ -629,6 +636,12 @@ msgstr "ສະຖານທີ່"
 msgid "Value"
 msgstr "ຄ່າ"
 
+#: agama-cli/src/monitor/ui/question.rs:413
+msgid ""
+"This question needs a kind of answer this client version does not support. "
+"Choosing an action below might not answer it as intended."
+msgstr ""
+
 #: agama-cli/src/monitor/ui/summary.rs:47
 msgid "Host: "
 msgstr "ໂຮສທ໌: "
@@ -678,7 +691,7 @@ msgstr "ກຳລັງຕັ້ງຄ່າ"
 msgid "Finished"
 msgstr "ສຳເລັດແລ້ວ"
 
-#: agama-cli/src/monitor/ui/summary.rs:118
+#: agama-cli/src/monitor/ui/summary.rs:119
 msgid "Not selected yet"
 msgstr "ຍັງບໍ່ທັນໄດ້ເລືອກ"
 
@@ -776,12 +789,12 @@ msgstr ""
 "ສ່ວນຕິດຕໍ່ຜູ້ໃຊ້ທາງເວັບເພື່ອຕອບຄຳຖາມເຫຼົ່ານັ້ນ:"
 
 #. TRANSLATORS: %s is replaced by the script name.
-#: agama-files/src/service.rs:184
+#: agama-files/src/service.rs:183
 msgid "Failed to retrieve the script %s. Do you want to try again?"
 msgstr "ບໍ່ສາມາດດຶງຂໍ້ມູນສະຄຣິບ %s ໄດ້. ເຈົ້າຕ້ອງການລອງໃໝ່ບໍ່?"
 
 #. TRANSLATORS: %s is replaced by the script name.
-#: agama-files/src/service.rs:208
+#: agama-files/src/service.rs:207
 msgid "Failed to write the file %s. Do you want to try again?"
 msgstr "ບໍ່ສາມາດຂຽນໄຟລ໌ %s ໄດ້. ເຈົ້າຕ້ອງການລອງໃໝ່ບໍ່?"
 
@@ -809,108 +822,108 @@ msgstr "ກຳລັງລັນສະຄຣິບຫຼັງການແບ່
 msgid "Installing software"
 msgstr "ກຳລັງຕິດຕັ້ງຊອບແວ"
 
-#: agama-manager/src/actions.rs:174
+#: agama-manager/src/actions.rs:175
 msgid "Configuring the system"
 msgstr "ກຳລັງຕັ້ງຄ່າລະບົບ"
 
-#: agama-manager/src/actions.rs:242
+#: agama-manager/src/actions.rs:250
 msgid "Finishing installation"
 msgstr "ກຳລັງສຳເລັດການຕິດຕັ້ງ"
 
-#: agama-manager/src/actions.rs:271
+#: agama-manager/src/actions.rs:279
 msgid "Finalize installation"
 msgstr "ເຮັດໃຫ້ການຕິດຕັ້ງສຳເລັດຂັ້ນສຸດທ້າຍ"
 
-#: agama-manager/src/actions.rs:346
+#: agama-manager/src/actions.rs:354
 msgid "Storing questions settings"
 msgstr "ກຳລັງບັນທຶກການຕັ້ງຄ່າຄຳຖາມ"
 
-#: agama-manager/src/actions.rs:357
+#: agama-manager/src/actions.rs:365
 msgid "Importing user files and scripts"
 msgstr "ກຳລັງນຳເຂົ້າໄຟລ໌ ແລະ ສະຄຣິບຂອງຜູ້ໃຊ້"
 
-#: agama-manager/src/actions.rs:371
+#: agama-manager/src/actions.rs:379
 msgid "Running user pre-installation scripts"
 msgstr "ກຳລັງລັນສະຄຣິບກ່ອນການຕິດຕັ້ງຂອງຜູ້ໃຊ້"
 
-#: agama-manager/src/actions.rs:386
+#: agama-manager/src/actions.rs:394
 msgid "Storing security settings"
 msgstr "ກຳລັງບັນທຶກການຕັ້ງຄ່າຄວາມປອດໄພ"
 
-#: agama-manager/src/actions.rs:396
+#: agama-manager/src/actions.rs:404
 msgid "Configuring remote access"
 msgstr "ກຳລັງຕັ້ງຄ່າການເຂົ້າເຖິງທາງໄກ"
 
-#: agama-manager/src/actions.rs:406
+#: agama-manager/src/actions.rs:414
 msgid "Setting up the hostname"
 msgstr "ກຳລັງຕັ້ງຄ່າຊື່ເຄື່ອງ (hostname)"
 
-#: agama-manager/src/actions.rs:416
+#: agama-manager/src/actions.rs:425
 msgid "Setting up the network proxy"
 msgstr "ກຳລັງຕັ້ງຄ່າພຣັອກຊີເຄືອຂ່າຍ"
 
-#: agama-manager/src/actions.rs:427
+#: agama-manager/src/actions.rs:436
 msgid "Setting up NTP"
 msgstr "ກຳລັງຕັ້ງຄ່າ NTP"
 
-#: agama-manager/src/actions.rs:437
+#: agama-manager/src/actions.rs:446
 msgid "Storing localization settings"
 msgstr "ກຳລັງບັນທຶກການຕັ້ງຄ່າທ້ອງຖິ່ນ"
 
-#: agama-manager/src/actions.rs:447
+#: agama-manager/src/actions.rs:456
 msgid "Storing users settings"
 msgstr "ກຳລັງບັນທຶກການຕັ້ງຄ່າຜູ້ໃຊ້"
 
-#: agama-manager/src/actions.rs:557
+#: agama-manager/src/actions.rs:569
 msgid "Configuring iSCSI devices"
 msgstr "ກຳລັງຕັ້ງຄ່າອຸປະກອນ iSCSI"
 
-#: agama-manager/src/actions.rs:581
+#: agama-manager/src/actions.rs:594
 msgid "Configuring zFCP devices"
 msgstr "ກຳລັງຕັ້ງຄ່າອຸປະກອນ zFCP"
 
-#: agama-manager/src/actions.rs:606
+#: agama-manager/src/actions.rs:620
 msgid "Configuring DASD devices"
 msgstr "ກຳລັງຕັ້ງຄ່າອຸປະກອນ DASD"
 
-#: agama-manager/src/actions.rs:631
+#: agama-manager/src/actions.rs:646
 msgid "Setting up the network"
 msgstr "ກຳລັງຕັ້ງຄ່າເຄືອຂ່າຍ"
 
-#: agama-manager/src/actions.rs:661
+#: agama-manager/src/actions.rs:675
 msgid "Preparing the storage proposal"
 msgstr "ກຳລັງກະກຽມຂໍ້ສະເໜີໜ່ວຍຈັດເກັບຂໍ້ມູນ"
 
-#: agama-manager/src/actions.rs:690
+#: agama-manager/src/actions.rs:705
 msgid "Storing bootloader settings"
 msgstr "ກຳລັງບັນທຶກການຕັ້ງຄ່າບູດໂຫລດເດີ"
 
-#: agama-manager/src/actions.rs:723
+#: agama-manager/src/actions.rs:739
 msgid "Preparing the software proposal"
 msgstr "ກຳລັງກະກຽມຂໍ້ສະເໜີຊອບແວ"
 
-#: agama-manager/src/actions.rs:753
+#: agama-manager/src/actions.rs:769
 msgid "Configuring SELinux"
 msgstr "ກຳລັງຕັ້ງຄ່າ SELinux"
 
-#: agama-network/src/service.rs:511
+#: agama-network/src/service.rs:163
 msgid "Writing network configuration"
 msgstr "ກຳລັງຂຽນການຕັ້ງຄ່າເຄືອຂ່າຍ"
 
-#: agama-network/src/service.rs:512
+#: agama-network/src/service.rs:164
 msgid "Syncing the network service state"
 msgstr "ກຳລັງຊິງຄ໌ສະຖານະບໍລິການເຄືອຂ່າຍ"
 
-#: agama-security/src/service.rs:226
+#: agama-security/src/service.rs:227
 msgid "Reject"
 msgstr "ປະຕິເສດ"
 
-#: agama-security/src/service.rs:226
-#: agama-software/src/callbacks/security.rs:111
+#: agama-security/src/service.rs:227
+#: agama-software/src/callbacks/security.rs:119
 msgid "Trust"
 msgstr "ເຊື່ອຖື"
 
-#: agama-security/src/service.rs:227
+#: agama-security/src/service.rs:228
 msgid ""
 "Trying to import a self-signed certificate. Do you want to trust it and "
 "register the product?"
@@ -937,10 +950,6 @@ msgstr "ຄຳຮ້ອງຂໍໂປຣໄຟລ໌ບໍ່ຖືກຕ້ອ
 msgid "AutoYaST conversion failed"
 msgstr "ການແປງ AutoYaST ຫຼົ້ມເຫຼວ"
 
-#: agama-server/src/server/web.rs:86
-msgid "Missing Language Tag"
-msgstr "ແທັກພາສາ (Language Tag) ຂາດຫາຍ"
-
 #: agama-software/src/callbacks/commit_download.rs:47
 #: agama-software/src/callbacks/install.rs:56
 msgid "Ignore"
@@ -957,17 +966,17 @@ msgid "There was a problem running a package script."
 msgstr "ເກີດບັນຫາໃນການລັນສະຄຣິບຂອງແພັກເກດ."
 
 #. TRANSLATORS: substituting: key ID, (key name), fingerprint
-#: agama-software/src/callbacks/security.rs:104
+#: agama-software/src/callbacks/security.rs:112
 msgid ""
 "The key {0} ({1}) with fingerprint {2} is unknown. Do you want to trust this "
 "key?"
 msgstr "ຄີ {0} ({1}) ທີ່ມີ fingerprint {2} ແມ່ນບໍ່ຮູ້ຈັກ. ເຈົ້າຕ້ອງການເຊື່ອຖືຄີນີ້ບໍ່?"
 
-#: agama-software/src/callbacks/security.rs:111
+#: agama-software/src/callbacks/security.rs:119
 msgid "Skip"
 msgstr "ຂ້າມ"
 
-#: agama-software/src/service.rs:296
+#: agama-software/src/service.rs:297
 msgid ""
 "Due to an internal error, it was not possible to create a software proposal."
 msgstr "ເນື່ອງຈາກເກີດຂໍ້ຜິດພາດພາຍໃນ, ຈຶ່ງບໍ່ສາມາດສ້າງຂໍ້ສະເໜີຊອບແວໄດ້."
@@ -980,97 +989,101 @@ msgstr "ກຳລັງເລີ່ມຕົ້ນການຕິດຕັ້ງ
 msgid "Packages download and installation failed. Would you like to retry?"
 msgstr "ການດາວໂຫລດ ແລະ ຕິດຕັ້ງແພັກເກດຫຼົ້ມເຫຼວ. ເຈົ້າຕ້ອງການລອງໃໝ່ບໍ່?"
 
-#: agama-software/src/zypp_server.rs:367
+#: agama-software/src/zypp_server.rs:368
 msgid "Updating the list of repositories"
 msgstr "ກຳລັງອັບເດດລາຍຊື່ຄັງຊອບແວ"
 
-#: agama-software/src/zypp_server.rs:368
+#: agama-software/src/zypp_server.rs:369
 msgid "Refreshing metadata from the repositories"
 msgstr "ກຳລັງຣີເຟຣຊຂໍ້ມູນ (metadata) ຈາກຄັງຊອບແວ"
 
-#: agama-software/src/zypp_server.rs:369
+#: agama-software/src/zypp_server.rs:370
 msgid "Calculating the software proposal"
 msgstr "ກຳລັງຄຳນວນຂໍ້ສະເໜີຊອບແວ"
 
-#: agama-software/src/zypp_server.rs:372
+#: agama-software/src/zypp_server.rs:373
 msgid "Registering the system"
 msgstr "ກຳລັງລົງທະບຽນລະບົບ"
 
 #. TRANSLATORS: %s is the alias of the repository.
-#: agama-software/src/zypp_server.rs:445
+#: agama-software/src/zypp_server.rs:451
 msgid "Could not remove the repository %s"
 msgstr "ບໍ່ສາມາດລຶບຄັງຊອບແວ %s ອອກໄດ້"
 
-#: agama-software/src/zypp_server.rs:465
+#: agama-software/src/zypp_server.rs:472
 msgid "Could not read the repositories"
 msgstr "ບໍ່ສາມາດອ່ານຄັງຊອບແວໄດ້"
 
-#: agama-software/src/zypp_server.rs:501
+#: agama-software/src/zypp_server.rs:508
 msgid ""
 "Failed to find the product in the repositories. You might need to register "
 "the system."
 msgstr "ບໍ່ພົບຜະລິດຕະພັນໃນຄັງຊອບແວ. ເຈົ້າອາດຈະຕ້ອງໄດ້ລົງທະບຽນລະບົບກ່ອນ."
 
-#: agama-software/src/zypp_server.rs:504
+#: agama-software/src/zypp_server.rs:511
 msgid "Failed to find the product in the repositories."
 msgstr "ບໍ່ພົບຜະລິດຕະພັນໃນຄັງຊອບແວ."
 
-#: agama-software/src/zypp_server.rs:567
+#: agama-software/src/zypp_server.rs:574
 msgid "There are conflicts in the software selection"
 msgstr "ມີຂໍ້ຂັດແຍ່ງໃນການເລືອກຊອບແວ"
 
 #. TRANSLATORS: the first %s is the kind of resolvable (e.g., "package")
 #. and the second %s is the name of the resolvable.
-#: agama-software/src/zypp_server.rs:594
+#: agama-software/src/zypp_server.rs:601
 msgid "Could not select %s '%s' for installation"
 msgstr "ບໍ່ສາມາດເລືອກ %s '%s' ສຳລັບການຕິດຕັ້ງໄດ້"
 
-#: agama-software/src/zypp_server.rs:1012
+#: agama-software/src/zypp_server.rs:1019
 msgid "Failed to register the system"
 msgstr "ລົງທະບຽນລະບົບຫຼົ້ມເຫຼວ"
 
-#: agama-users/src/service.rs:178
+#: agama-users/src/service.rs:177
 msgid ""
 "Defining a user, setting the root password or a SSH public key is required"
 msgstr "ຈຳເປັນຕ້ອງໄດ້ກຳນົດຜູ້ໃຊ້, ຕັ້ງລະຫັດຜ່ານ root ຫຼື SSH public key"
 
-#: agama-users/src/service.rs:191
+#: agama-users/src/service.rs:190
 msgid "First user information is incomplete"
 msgstr "ຂໍ້ມູນຂອງຜູ້ໃຊ້ທຳອິດຍັງບໍ່ຄົບຖ້ວນ"
 
-#: agama-utils/src/api/problem_details.rs:120
+#: agama-utils/src/api/problem_details.rs:129
 msgid "Schema validation failed"
 msgstr "ການກວດສອບ Schema ຫຼົ້ມເຫຼວ"
 
-#: agama-utils/src/api/problem_details.rs:122
+#: agama-utils/src/api/problem_details.rs:131
 msgid "The provided configuration does not match the required schema"
 msgstr "ການຕັ້ງຄ່າທີ່ລະບຸບໍ່ກົງກັບ schema ທີ່ຕ້ອງການ"
 
-#: agama-utils/src/api/problem_details.rs:131
+#: agama-utils/src/api/problem_details.rs:140
 msgid "Invalid JSON"
 msgstr "JSON ບໍ່ຖືກຕ້ອງ"
 
-#: agama-utils/src/api/problem_details.rs:139
+#: agama-utils/src/api/problem_details.rs:148
 msgid "Internal server error"
 msgstr "ຂໍ້ຜິດພາດພາຍໃນເຊີບເວີ"
 
-#: agama-utils/src/api/problem_details.rs:147
+#: agama-utils/src/api/problem_details.rs:156
 msgid "Unauthorized"
 msgstr "ບໍ່ໄດ້ຮັບອະນຸຍາດ"
 
 #: agama-utils/src/api/problem_details.rs:205
+msgid "An error occurred that this client version doesn't recognize"
+msgstr ""
+
+#: agama-utils/src/api/problem_details.rs:221
 msgid "Error:"
 msgstr "ຂໍ້ຜິດພາດ:"
 
-#: agama-utils/src/api/problem_details.rs:208
+#: agama-utils/src/api/problem_details.rs:224
 msgid "Details:"
 msgstr "ລາຍລະອຽດ:"
 
-#: agama-utils/src/api/question.rs:342 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "ບໍ່"
 
-#: agama-utils/src/api/question.rs:342 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "ແມ່ນ"
 
@@ -1085,6 +1098,9 @@ msgstr "ແພັດເທີນ"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "ຜະລິດຕະພັນ"
+
+#~ msgid "Missing Language Tag"
+#~ msgstr "ແທັກພາສາ (Language Tag) ຂາດຫາຍ"
 
 #~ msgid "Profile error"
 #~ msgstr "ຂໍ້ຜິດພາດຂອງໂປຣໄຟລ໌"

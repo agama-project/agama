@@ -17,23 +17,56 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { useCallback, useRef, useState } from "react";
-import { Button, Card, CardBody, CardHeader, Flex, Title } from "@patternfly/react-core";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Button, CardBody, Content, Flex } from "@patternfly/react-core";
 import Icon from "~/components/layout/Icon";
 import Text from "~/components/core/Text";
-import SkipTo, { MAIN_CONTENT_ID } from "~/components/core/SkipTo";
 import VisualTooltip from "~/components/core/VisualTooltip";
+import TerminalShell, { TerminalCloseButton } from "~/components/core/TerminalShell";
 import TerminalUnavailable from "~/components/core/TerminalUnavailable";
-import { TERMINAL_HINT_ID, TERMINAL_INPUT_ID, useTerminal } from "~/context/terminal";
+import { TERMINAL_HINT_ID, TERMINAL_STOP_ID, useTerminal } from "~/context/terminal";
 import { useTerminalSession } from "~/hooks/use-terminal-session";
 import { _ } from "~/i18n";
-
-import textStyles from "@patternfly/react-styles/css/utilities/Text/text";
 
 const DEFAULT_FONT_SIZE = 14;
 const MIN_FONT_SIZE = 8;
 const MAX_FONT_SIZE = 28;
 const FONT_SIZE_STEP = 2;
+
+/** Id of the text describing the focus stop; see {@link TerminalStopHint}. */
+const STOP_HINT_ID = "terminal-stop-hint";
+
+/**
+ * Renders a sentence in which some words are keys the user has to press.
+ *
+ * `text` is a translatable pattern with positional placeholders (`%1$s`,
+ * `%2$s`, ...), each replaced by the key at that position in `keys` and
+ * wrapped in a `<kbd>`. Placeholders instead of splitting the sentence around
+ * the keys, so translators can move them wherever their language needs.
+ */
+const withKeys = (text: string, keys: string[]): React.ReactNode[] =>
+  text.split(/(%\d\$s)/).map((part, index) => {
+    const placeholder = /^%(\d)\$s$/.exec(part);
+    return placeholder ? <kbd key={index}>{keys[Number(placeholder[1]) - 1]}</kbd> : part;
+  });
+
+/**
+ * Names of the keys mentioned in the hints below, as labeled on the keyboard.
+ *
+ * Read on each render so that they follow a change of language.
+ */
+const keyNames = () => ({
+  // TRANSLATORS: the Control key, as labeled on the keyboard
+  ctrl: _("Ctrl"),
+  // TRANSLATORS: the Shift key, as labeled on the keyboard
+  shift: _("Shift"),
+  // TRANSLATORS: the Enter (or Return) key, as labeled on the keyboard
+  enter: _("Enter"),
+  // TRANSLATORS: the space bar, as labeled on the keyboard
+  space: _("Space"),
+  // TRANSLATORS: the tabulator key, as labeled on the keyboard
+  tab: _("Tab"),
+});
 
 type TerminalPaneProps = {
   /**
@@ -101,99 +134,112 @@ const TerminalToolbar = ({
  * arrival instead of only being there to be read.
  */
 const KeyboardHint = () => {
+  const { ctrl, shift } = keyNames();
   // TRANSLATORS: how to move the keyboard focus out of the terminal, where
   // every key press otherwise goes to the shell. %1$s, %2$s and %3$s are the
   // Ctrl, Shift and L keys, pressed together, and are shown as keys.
   const hint = _("%1$s+%2$s+%3$s to move focus out");
-  const keys: Record<string, string> = {
-    // TRANSLATORS: the Control key, as labeled on the keyboard
-    "%1$s": _("Ctrl"),
-    // TRANSLATORS: the Shift key, as labeled on the keyboard
-    "%2$s": _("Shift"),
-    "%3$s": "L",
-  };
 
   return (
     // A side note to the terminal it sits under, marked up (and read) as one
     // step quieter than the text around it.
     <Text id={TERMINAL_HINT_ID} component="small" textStyle={["textColorSubtle", "fontSizeXs"]}>
-      {hint
-        .split(/(%[123]\$s)/)
-        .map((part, index) => (keys[part] ? <kbd key={index}>{keys[part]}</kbd> : part))}
+      {withKeys(hint, [ctrl, shift, "L"])}
     </Text>
   );
 };
 
 /**
- * Card chrome shared by every terminal state: the title with its icon, an
- * optional description, the header actions, and the given body as children.
+ * What the focus stop offers, shown over the terminal surface.
  *
- * The region is focusable programmatically (but not with Tab) so that callers
- * can send the focus to it; see {@link TerminalPane}.
- *
- * It opens with the same skip links as the page header, so that reaching the
- * panel with the keyboard offers a way out (back to the installer content)
- * and a way in (straight to the terminal, past the panel controls) before
- * anything else.
+ * It doubles as the stop's accessible description, so both sentences are read
+ * on arrival: what pressing a key there does, and how to come back out. Kept
+ * short for that reason.
  */
-const TerminalShell = ({
-  regionRef,
-  hasTerminal = false,
-  minimized = false,
-  description,
-  actions,
-  children,
-}: React.PropsWithChildren<{
-  regionRef?: React.Ref<HTMLDivElement>;
-  hasTerminal?: boolean;
-  minimized?: boolean;
-  description?: React.ReactNode;
-  actions?: React.ReactNode;
-}>) => {
-  const { restore } = useTerminal();
-  // TRANSLATORS: accessible name of the terminal panel region
-  const regionLabel = _("Terminal");
+const TerminalStopHint = () => {
+  const { ctrl, shift, enter, space, tab } = keyNames();
+  // TRANSLATORS: shown over the terminal when it is reached with the keyboard,
+  // before entering the shell. %1$s and %2$s are the Enter and Space keys,
+  // either of which starts typing in the shell, and %3$s is the Tab key, which
+  // moves on to whatever comes after the terminal. All three are shown as keys.
+  const enterHint = _("Press %1$s or %2$s to type here, or %3$s to move on.");
+  // TRANSLATORS: shown right below the sentence above, as the way back out of
+  // the shell once inside. %1$s, %2$s and %3$s are the Ctrl, Shift and L keys,
+  // pressed together, and are shown as keys.
+  const leaveHint = _("Then %1$s+%2$s+%3$s to move out.");
 
   return (
-    <Card
-      ref={regionRef}
-      tabIndex={-1}
-      isFullHeight
-      isCompact
-      component="section"
-      aria-label={regionLabel}
-      className={minimized ? "agm-terminal agm-terminal--minimized" : "agm-terminal"}
+    <div id={STOP_HINT_ID} className="agm-terminal__overlay">
+      <Content component="p" className="agm-terminal__overlay-enter">
+        {withKeys(enterHint, [enter, space, tab])}
+      </Content>
+      <Content component="p" className="agm-terminal__overlay-leave">
+        {withKeys(leaveHint, [ctrl, shift, "L"])}
+      </Content>
+    </div>
+  );
+};
+
+/**
+ * The terminal surface, with a focus stop in front of the shell.
+ *
+ * Tab lands on the surface itself, not in the shell, which stays out of the
+ * tab order (see `useTerminalSession`). That way the terminal can be passed
+ * by, and entering it is a deliberate act: Enter or Space (or a click) starts
+ * typing in the shell, after a hint saying so and how to get back out.
+ * Otherwise Tab would drop the user straight into a shell that swallows every
+ * key, with nothing said first and no way past it.
+ *
+ * The same arrangement editors embedded in a page use (PatternFly's
+ * CodeEditor, Ace), and what the W3C grid pattern describes for a widget that
+ * handles its own keys: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
+ */
+const TerminalScreen = ({
+  stopRef,
+  containerRef,
+  onEnter,
+}: {
+  stopRef: React.Ref<HTMLDivElement>;
+  containerRef: React.Ref<HTMLDivElement>;
+  onEnter: () => void;
+}) => {
+  // TRANSLATORS: accessible name of the terminal surface, where the shell
+  // output is shown and typed into
+  const label = _("Terminal");
+
+  // The shell lives inside the stop, so its own key presses and clicks travel
+  // through here on their way up. Only what happens on the stop itself is the
+  // stop's business; once inside, everything belongs to the shell.
+  const isOwnEvent = (event: React.SyntheticEvent) => event.target === event.currentTarget;
+
+  const enterOnKey = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!isOwnEvent(event)) return;
+    if (event.key !== "Enter" && event.key !== " ") return;
+
+    // Space would otherwise scroll the panel away instead.
+    event.preventDefault();
+    onEnter();
+  };
+
+  const enterOnClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (isOwnEvent(event)) onEnter();
+  };
+
+  return (
+    <div
+      ref={stopRef}
+      id={TERMINAL_STOP_ID}
+      className="agm-terminal__screen"
+      role="group"
+      aria-label={label}
+      aria-describedby={STOP_HINT_ID}
+      tabIndex={0}
+      onKeyDown={enterOnKey}
+      onClick={enterOnClick}
     >
-      <SkipTo />
-      {hasTerminal && (
-        // Collapsed panels are expanded on the way, so the link always lands
-        // on a terminal ready to type in.
-        // TRANSLATORS: link that moves the focus into the terminal itself
-        <SkipTo contentId={TERMINAL_INPUT_ID} onSkip={restore} icon="terminal">
-          {_("Skip to terminal")}
-        </SkipTo>
-      )}
-      <CardHeader actions={{ actions, hasNoOffset: true }}>
-        <Flex
-          direction={{ default: "column" }}
-          alignItems={{ default: "alignItemsFlexStart" }}
-          gap={{ default: "gapXs" }}
-        >
-          <Flex
-            alignItems={{ default: "alignItemsCenter" }}
-            flexWrap={{ default: "nowrap" }}
-            gap={{ default: "gapSm" }}
-          >
-            <Icon name="terminal" size="lg" aria-hidden />
-            <Title headingLevel="h2" className={textStyles.fontSizeSm}>
-              {regionLabel}
-            </Title>
-          </Flex>
-          {description && <Text textStyle={["textColorSubtle", "fontSizeXs"]}>{description}</Text>}
-        </Flex>
-      </CardHeader>
-      {children}
-    </Card>
+      <div ref={containerRef} className="agm-terminal__container" />
+      <TerminalStopHint />
+    </div>
   );
 };
 
@@ -205,7 +251,8 @@ const TerminalShell = ({
  * explanatory message instead (see {@link TerminalUnavailable}).
  */
 export default function TerminalPane({ enoughSpace }: TerminalPaneProps) {
-  const { close, isMinimized, minimize, restore } = useTerminal();
+  const { close, isMinimized, minimize, restore, openFocusTarget } = useTerminal();
+  const startsAtStop = openFocusTarget === "stop";
   const [fontSize, setFontSize] = useState(DEFAULT_FONT_SIZE);
   // A state (rather than a plain ref) so `useTerminalSession` notices when
   // the container appears (e.g., once there is enough room for it) or
@@ -213,39 +260,38 @@ export default function TerminalPane({ enoughSpace }: TerminalPaneProps) {
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const containerRef = useCallback((node: HTMLDivElement | null) => setContainer(node), []);
   const regionRef = useRef<HTMLDivElement>(null);
-  // Where the focus lands when the user leaves the terminal with the keyboard
-  // (see `useTerminalSession`): the panel's "Skip to content" link, so Enter
-  // goes straight back to the installer content, Tab reaches the way back
-  // into the terminal, and Shift+Tab the rest of the interface. The panel
-  // itself takes the focus if the link is not there.
+  const stopRef = useRef<HTMLDivElement>(null);
+  // Where the focus goes when the user leaves the terminal with Ctrl+Shift+L
+  // (see `useTerminalSession`). It lands on the focus stop, the same element
+  // used to enter the shell, so leaving undoes entering. From there Tab moves
+  // past the terminal, and Shift+Tab reaches the panel controls and its skip
+  // links. With no terminal to step out of, the panel itself takes the focus.
   const leaveTerminal = useCallback(() => {
-    const region = regionRef.current;
-    const skipToContent = region?.querySelector<HTMLElement>(`a[href="#${MAIN_CONTENT_ID}"]`);
-    (skipToContent ?? region)?.focus();
+    (stopRef.current ?? regionRef.current)?.focus();
   }, []);
-  const { setFontSize: setSessionFontSize, clear } = useTerminalSession(container, {
+  const {
+    setFontSize: setSessionFontSize,
+    clear,
+    focus: enterTerminal,
+  } = useTerminalSession(container, {
+    autoFocus: !startsAtStop,
     onLeave: leaveTerminal,
     onGracefulExit: close,
   });
+
+  // Opening from the keyboard leaves the focus on the opener, nowhere near
+  // the panel that just appeared, so it is moved to the stop. The shell is
+  // then one keystroke away, once the stop has said what it takes over.
+  // `autoFocus` is off above because the session attaches after this runs,
+  // and would otherwise enter the shell right after.
+  useEffect(() => {
+    if (startsAtStop) stopRef.current?.focus();
+  }, [startsAtStop]);
 
   const changeFontSize = (size: number) => {
     setFontSize(size);
     setSessionFontSize(size);
   };
-
-  // TRANSLATORS: tooltip and accessible name for the button that ends the
-  // terminal session
-  const closeLabel = _("Close terminal");
-  const closeButton = (
-    <VisualTooltip content={closeLabel} position="top">
-      <Button
-        variant="plain"
-        aria-label={closeLabel}
-        icon={<Icon name="close" />}
-        onClick={close}
-      />
-    </VisualTooltip>
-  );
 
   // Not enough room for a usable terminal: just explain it. The message offers
   // its own Close action, so the header needs no actions here.
@@ -287,7 +333,7 @@ export default function TerminalPane({ enoughSpace }: TerminalPaneProps) {
           onClick={isMinimized ? restore : minimize}
         />
       </VisualTooltip>
-      {closeButton}
+      <TerminalCloseButton />
     </Flex>
   );
 
@@ -302,9 +348,7 @@ export default function TerminalPane({ enoughSpace }: TerminalPaneProps) {
       {/* The terminal stays mounted while collapsed, so the session and its
           output are kept; only the body is hidden. */}
       <CardBody isFilled className="agm-terminal__body">
-        <div className="agm-terminal__screen">
-          <div ref={containerRef} className="agm-terminal__container" />
-        </div>
+        <TerminalScreen stopRef={stopRef} containerRef={containerRef} onEnter={enterTerminal} />
         <KeyboardHint />
       </CardBody>
     </TerminalShell>

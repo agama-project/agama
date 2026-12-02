@@ -1,5 +1,5 @@
 /*
- * Copyright (c) [2022-2025] SUSE LLC
+ * Copyright (c) [2022-2026] SUSE LLC
  *
  * All Rights Reserved.
  *
@@ -79,6 +79,9 @@ export default function Questions(): React.ReactNode {
   if (questionClass === "loadConfigError") {
     QuestionComponent = LoadConfigRetryQuestion;
   }
+
+  // storageCommitError just needs the text and a technical details block,
+  // which GenericQuestion already provides via data.details
 
   return <QuestionComponent question={currentQuestion} answerCallback={answerQuestion} />;
 }

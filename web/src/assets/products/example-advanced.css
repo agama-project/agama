@@ -129,6 +129,13 @@
   --agm-t--side-panel--padding--block: 0.75rem;
   --agm-t--side-panel--padding--inline: 1.25rem;
 
+  /* Space between the buttons in a dialog footer, at every screen width.
+     Unset, it follows the PatternFly gap between actions, which alerts,
+     cards, empty states and toolbars share. Setting it changes dialogs only,
+     so their buttons no longer match those; do it only with strong reasons.
+     See components/_patternfly-overrides for the background. */
+  --agm-t--modal--actions--gap: 0.5rem;
+
   /* The terminal surface and the text drawn on it. Theme-independent on
      purpose: a console reads as a console in any theme, and these are the
      colors the shell and the programs running in it assume when they paint
@@ -164,6 +171,12 @@
   --agm-t--tooltip--background--color: #1d1d1d;
   --agm-t--tooltip--color: #fff;
 
+  /* Code blocks (e.g. technical details in dialogs): the code area and its
+     header bar. Unset, the area is a tint of the dialog surface and the bar a
+     slightly darker tint of the area. */
+  --agm-t--code-block--background--color: #f7f7f7;
+  --agm-t--code-block--header--background--color: #ececec;
+
   /* Alert / status variants (caution maps to PF "warning"). */
   --agm-t--status--info--color: #2453ff;
   --agm-t--status--caution--color: #9a6700;
@@ -195,6 +208,9 @@
   --agm-t--disabled--background--color: #2b2b2b;
   --agm-t--tooltip--background--color: #0f0f0f;
   --agm-t--tooltip--color: #efefef;
+
+  --agm-t--code-block--background--color: #242424;
+  --agm-t--code-block--header--background--color: #333;
 
   --agm-t--status--info--color: #81aefc;
   --agm-t--status--caution--color: #f0b429;

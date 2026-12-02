@@ -40,7 +40,6 @@ use agama_utils::{
     products::ProductSpec,
     progress, question,
 };
-use async_trait::async_trait;
 use gettextrs::gettext;
 use std::{path::PathBuf, process::Command, sync::Arc};
 use tokio::sync::{broadcast, Mutex, MutexGuard, RwLock};
@@ -247,12 +246,14 @@ impl Service {
                 state,
                 &predefined_repositories
             );
-            SoftwareState::build_from(
-                &product,
-                &state.config,
-                &self.selection,
-                predefined_repositories,
-            )
+            let config = state.config.clone();
+            // Drop read lock before async probing to prevent blocking writers and stalling readers.
+            // Even if we block writers here, it this won't prevent double write. If we really want
+            // to prevent double calculation of wanted state we would need to have some additional
+            // locking that do not block reading state as it is used for http api responses
+            drop(state);
+            SoftwareState::build_from(&product, &config, &self.selection, predefined_repositories)
+                .await
         };
 
         tracing::info!("Wanted software state: {new_state:?}");
@@ -395,7 +396,6 @@ impl Actor for Service {
     type Error = Error;
 }
 
-#[async_trait]
 impl MessageHandler<message::GetSystem> for Service {
     async fn handle(&mut self, _message: message::GetSystem) -> Result<SystemInfo, Error> {
         let state = self.state.read().await;
@@ -403,7 +403,6 @@ impl MessageHandler<message::GetSystem> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::GetConfig> for Service {
     async fn handle(&mut self, _message: message::GetConfig) -> Result<Config, Error> {
         let state = self.state.read().await;
@@ -411,7 +410,6 @@ impl MessageHandler<message::GetConfig> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::SetConfig<Config>> for Service {
     async fn handle(&mut self, message: message::SetConfig<Config>) -> Result<(), Error> {
         self.product = Some(message.product.clone());
@@ -433,7 +431,6 @@ impl MessageHandler<message::SetConfig<Config>> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::GetProposal> for Service {
     async fn handle(&mut self, _message: message::GetProposal) -> Result<Option<Proposal>, Error> {
         let state = self.state.read().await;
@@ -441,14 +438,12 @@ impl MessageHandler<message::GetProposal> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::Probe> for Service {
     async fn handle(&mut self, _message: message::Probe) -> Result<(), Error> {
         self.apply_config().await
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::Install> for Service {
     async fn handle(&mut self, _message: message::Install) -> Result<(), Error> {
         if !self.model.lock().await.install().await? {
@@ -458,7 +453,6 @@ impl MessageHandler<message::Install> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::Finish> for Service {
     async fn handle(&mut self, _message: message::Finish) -> Result<(), Error> {
         self.model.lock().await.finish().await?;
@@ -466,7 +460,6 @@ impl MessageHandler<message::Finish> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::SetResolvables> for Service {
     async fn handle(&mut self, message: message::SetResolvables) -> Result<(), Error> {
         self.selection.set(&message.id, message.resolvables);
@@ -475,7 +468,6 @@ impl MessageHandler<message::SetResolvables> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::SetLocale> for Service {
     async fn handle(&mut self, _message: message::SetLocale) -> Result<(), Error> {
         self.update_proposal().await?;
@@ -483,7 +475,6 @@ impl MessageHandler<message::SetLocale> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::IsPatternSelected> for Service {
     async fn handle(&mut self, message: message::IsPatternSelected) -> Result<bool, Error> {
         let state = self.state.read().await;
@@ -562,6 +553,8 @@ fn find_repository(dir: &PathBuf, name: &str) -> Option<Repository> {
         url: url.to_string(),
         enabled: true,
         predefined: true,
+        // Local installation media is static and never updated
+        autorefresh: false,
     })
 }
 
@@ -612,11 +605,13 @@ mod tests {
         assert_eq!(&install.alias, "Installation");
         assert!(install.url.contains(&format!("hd:/install")));
         assert!(install.predefined);
+        assert!(!install.autorefresh);
 
         let dud = repositories.last().unwrap();
         assert!(dud.url.contains(&format!("/{}", DUD_REPO_DIR)));
         assert_eq!(&dud.alias, "AgamaDriverUpdate");
         assert!(dud.predefined);
+        assert!(!dud.autorefresh);
         Ok(())
     }
 }

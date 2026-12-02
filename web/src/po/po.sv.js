@@ -50,9 +50,15 @@ export default {
   "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
     "%1$s kommer fortfarande att innehålla LVM-gruppen '%2$s' och eventuell partition som behövs för att starta systemet"
   ],
+  "%1$s+%2$s+%3$s to move focus out": [
+    "%1$s+%2$s+%3$s för att flytta fokus utåt"
+  ],
   "%1$s, %2$s and [%3$d more]": [
     "%1$s, %2$s och [%3$d mer]",
     "%1$s, %2$s och [%3$d mera]"
+  ],
+  "%d Mb/s": [
+    "%d Mb/s"
   ],
   "%d NTP server": [
     "%d NTP server",
@@ -80,6 +86,12 @@ export default {
   "%d entries added, %d invalid.": [
     "%d poster tillagda, %d ogiltiga."
   ],
+  "%d entries added, %d not available, %d duplicates skipped.": [
+    "%d poster tillagda, %d inte tillgängliga, %d dubbletter hoppade över."
+  ],
+  "%d entries added, %d not available.": [
+    "%d poster tillagda, %d inte tillgängliga."
+  ],
   "%d entries added.": [
     "%d poster tillagda."
   ],
@@ -93,6 +105,12 @@ export default {
   "%d mode available": [
     "%d läge tillgängligt",
     "%d lägen tillgängliga"
+  ],
+  "%d more": [
+    "%d mer"
+  ],
+  "%d options available.": [
+    "%d alternativ tillgängliga."
   ],
   "%d other mode available": [
     "%d annat läge tillgängligt",
@@ -110,6 +128,12 @@ export default {
   ],
   "%s - %s": [
     "%s - %s"
+  ],
+  "%s Gb/s": [
+    "%s Gb/s"
+  ],
+  "%s added but is invalid: %s. Select it to edit.": [
+    "%s tillagd men är ogiltig: %s. Välj det för att redigera."
   ],
   "%s added but is invalid: %s. Select to edit.": [
     "%s tillagd men är ogiltig: %s Välj för att redigera."
@@ -129,6 +153,9 @@ export default {
   "%s at portal %s does not exist or cannot be reached.": [
     "%s vid portal %s existerar inte eller kan inte nås."
   ],
+  "%s cannot be a port of itself": [
+    "%s kan inte vara en port till sig själv"
+  ],
   "%s disk": [
     "%s disk"
   ],
@@ -141,8 +168,14 @@ export default {
   "%s honors the browser and system preferences": [
     "%s respekterar webbläsar och systeminställningarna"
   ],
+  "%s is already selected.": [
+    "%s är redan valt."
+  ],
   "%s is invalid: %s": [
     "%s är ogiltig: %s"
+  ],
+  "%s is not available.": [
+    "%s är inte tillgängligt."
   ],
   "%s logo": [
     "%s logotyp"
@@ -150,8 +183,14 @@ export default {
   "%s moved to input for editing.": [
     "%s flyttad till inmatning för redigering."
   ],
+  "%s moved to the text box for editing.": [
+    "%s flyttad till textrutan för redigering."
+  ],
   "%s removed.": [
     "%s borttagen."
+  ],
+  "%s shown in the list of options.": [
+    "%s visas i listan över alternativ."
   ],
   "%s task active": [
     "%s uppgift aktiv",
@@ -193,26 +232,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "En %1$s av %2$s kommer att skapas för %3$s om möjligt"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "En %1$s på minst %2$s kommer att skapas för %3$s om möjligt"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "En %1$s med en storlek mellan %2$s och %3$s kommer att skapas för %4$s om möjligt"
-  ],
   "A file system will be used for the whole device": [
     "Ett filsystem kommer att användas för hela enheten"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "En generisk minimistorlek av%1$s kommer att användas för den nya %2$s"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "En generisk storlek av %1$s kommer att användas för den nya %2$s"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "Ett generiskt storleksintervall mellan %1$s och %2$s kommer att användas för den nya %3$s"
   ],
   "A logical volume may be deleted": [
     "En logisk volym kan tas bort"
@@ -242,6 +263,9 @@ export default {
   ],
   "Accept": [
     "Acceptera"
+  ],
+  "Accepted licenses": [
+    "Accepterade licenser"
   ],
   "Action": [
     "Åtgärd"
@@ -355,8 +379,8 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Alla tillgängliga zFCP-styrenheter är redan aktiverade."
   ],
-  "Allow growing": [
-    "Tillåt växande"
+  "All values removed.": [
+    "Alla värden har tagits bort."
   ],
   "Allow shrinking": [
     "Tillåt krympning"
@@ -453,20 +477,8 @@ export default {
   "Automatic contrast": [
     "Automatisk kontrast"
   ],
-  "Available devices: %s": [
-    "Tillgängliga enheter: %s"
-  ],
   "Back": [
     "Bakåt"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "Baserat på mängden RAM i systemet, kommer en %1$s av %2$s att planeras för %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "Baserat på mängden RAM i systemet, kommer en %1$s på minst %2$s att planeras för %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Baserat på mängden RAM i systemet, kommer en %1$s med en storlek mellan %2$s och %3$s att planeras för %4$s"
   ],
   "Based on the mount point": [
     "Baserat på monteringspunkt"
@@ -677,6 +689,9 @@ export default {
   "Choose a volume group to define logical volumes": [
     "Välj en volymgrupp för att definera dess logiska volymer"
   ],
+  "Choose devices or enter their names.": [
+    "Välj enheter eller ange deras namn."
+  ],
   "Choose whether to enable the root account.": [
     "Välj huruvida du vill aktivera root-kontot."
   ],
@@ -685,6 +700,9 @@ export default {
   ],
   "Chosen by name": [
     "Vald efter namn"
+  ],
+  "Clear all": [
+    "Rensa allt"
   ],
   "Clear all filters": [
     "Rensa alla filter"
@@ -709,6 +727,9 @@ export default {
   ],
   "Configuration from the network plus static addresses and gateway": [
     "Konfiguration från nätverket plus statiska adresser och gateway"
+  ],
+  "Configuration pre-scripts have been executed and may have modified your system. You can reboot or shut down, but any changes made by these scripts will not be undone.": [
+    "Förkonfigurationsskript har körts och kan ha ändrat ditt system. Du kan starta om eller stänga av datorn, men eventuella ändringar som gjorts av dessa skript kommer inte att återställas."
   ],
   "Configuration read from the iSCSI Boot Firmware Table (iBFT). Initiator cannot be changed.": [
     "Konfiguration läst från iSCSI Boot Firmware Table (iBFT). Initieraren kan inte ändras."
@@ -819,8 +840,8 @@ export default {
   "Copy to the clipboard": [
     "Kopiera till urklipp"
   ],
-  "Could not authenticate against the server.": [
-    "Kunde inte autentisera mot servern."
+  "Could not authenticate against the server": [
+    "Kunde inte autentisera mot servern"
   ],
   "Could not log in": [
     "Kunde inte logga in"
@@ -839,6 +860,9 @@ export default {
   ],
   "Create another LVM volume group on %s": [
     "Skapa LVM volymgrupp på %s"
+  ],
+  "Ctrl": [
+    "Ctrl"
   ],
   "Curated sets of packages for common use cases and features to extend the system.": [
     "Utvalda uppsättningar av paket för vanliga användningsområden och funktioner för att utöka systemet."
@@ -918,9 +942,6 @@ export default {
   "Default selection": [
     "Standard val"
   ],
-  "Define a custom size": [
-    "Definiera en anpassad storlek"
-  ],
   "Define a new LVM on the disk": [
     "Definiera en ny LVM på disken"
   ],
@@ -990,9 +1011,6 @@ export default {
   "Discard changes": [
     "Förkasta ändringar"
   ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Kassera den maximala storleken och fortsätt med förenklad konfiguration"
-  ],
   "Disconnect": [
     "Koppla ifrån"
   ],
@@ -1043,6 +1061,15 @@ export default {
   ],
   "Do not use": [
     "Använd inte"
+  ],
+  "Down arrow for options, Enter to add": [
+    "Nedåtpil för alternativ, Enter för att lägga till"
+  ],
+  "Down arrow for options, Enter to add, Delete to remove, arrow keys to navigate": [
+    "Nedåtpil för alternativ, Enter för att lägga till, Delete för att ta bort, piltangenter för att navigera"
+  ],
+  "Down arrow opens the list of options.": [
+    "Nedåtpil öppnar listan med alternativ."
   ],
   "Download configuration": [
     "Ladda ner konfiguration"
@@ -1146,6 +1173,9 @@ export default {
   "Encryption settings": [
     "Krypteringsinställningar"
   ],
+  "Enter": [
+    "Enter"
+  ],
   "Enter a hostname value.": [
     "Ange ett värdnamn värde."
   ],
@@ -1161,20 +1191,41 @@ export default {
   "Enter a server URL": [
     "Ange en server URL"
   ],
-  "Enter or Tab to add": [
-    "Enter eller Tabb för att lägga till"
+  "Enter removes every value, Left arrow goes back to the text box.": [
+    "Enter tar bort alla värden, vänsterpil går tillbaka till textrutan."
   ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Enter eller Tabb för att lägga till, Backspace eller Delete för att ta bort, piltangenterna för att navigera"
+  "Enter selects or deselects an option, Escape closes the list.": [
+    "Enter väljer eller avmarkerar ett alternativ, Escape stänger listan."
   ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Enter eller Tabb för att lägga till, Backspace eller Delete för att ta bort, piltangenter för att navigera i poster, Escape för att avsluta"
+  "Enter shows a chosen value in the list or takes a written one back to the text box, Delete removes it, arrow keys move between values.": [
+    "Enter visar ett valt värde i listan eller för tillbaka ett inskrivet värde till textrutan, Delete tar bort det och piltangenterna flyttar markören mellan värdena."
+  ],
+  "Enter shows a value in the list, Delete removes it, arrow keys move between values.": [
+    "Enter visar ett värde i listan, Delete tar bort det och piltangenterna flyttar markören mellan värdena."
+  ],
+  "Enter shows or hides the remaining values.": [
+    "Enter visar eller döljer de återstående värdena."
+  ],
+  "Enter takes a value back to the text box, Delete removes it, arrow keys move between values.": [
+    "Enter för tillbaka ett värde till textrutan, Delete tar bort det och piltangenterna flyttar markören mellan värdena."
+  ],
+  "Enter to add": [
+    "Enter för att lägga till"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate": [
+    "Enter för att lägga till, Backspace eller Delete för att ta bort, piltangenterna för att navigera"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
+    "Enter för att lägga till, Backspace eller Delete för att ta bort, piltangenter för att navigera i poster, Escape för att avsluta"
   ],
   "Ethernet": [
     "Ethernet"
   ],
   "ExFAT": [
     "ExFAT"
+  ],
+  "Exit installation": [
+    "Avsluta installation"
   ],
   "Expand if possible": [
     "Expandera om möjligt"
@@ -1338,9 +1389,6 @@ export default {
   "Hide technical details": [
     "Dölj tekniska detaljer"
   ],
-  "Hide terminal": [
-    "Dölj terminal"
-  ],
   "High": [
     "Hög"
   ],
@@ -1361,6 +1409,9 @@ export default {
   ],
   "Hostnames, IP addresses, or fully qualified domain names (FQDNs). E.g., pool.ntp.org": [
     "Värdnamn, IP-adresser eller fullständigt kvalificerade domännamn (FQDN). T.ex. pool.ntp.org"
+  ],
+  "I have read and accept the %s": [
+    "Jag har läst och accepterar %s"
   ],
   "I have read and accept the [license] for %s": [
     "Jag har läst och accepterar [licensen] för %s"
@@ -1615,8 +1666,8 @@ export default {
   "Language and region": [
     "Språk och region"
   ],
-  "Let the installer propose a sensible size": [
-    "Låt installationsprogrammet föreslå en vettig storlek"
+  "Left arrow reaches the %d values already added.": [
+    "Vänsterpil når de värden (%d) som redan har lagts till."
   ],
   "Let the installer set the size": [
     "Låt installationsprogrammet ställa in storleken"
@@ -1636,6 +1687,12 @@ export default {
   "Light color scheme": [
     "Ljust färgschema"
   ],
+  "Link": [
+    "Länk"
+  ],
+  "Link up": [
+    "Länk uppe"
+  ],
   "Linux command-line with administrative privileges on the installer system.": [
     "Linux-kommandorad med administratörsbehörigheter på installationssystemet."
   ],
@@ -1647,6 +1704,9 @@ export default {
   ],
   "Loading data...": [
     "Laddar data..."
+  ],
+  "Loading terminal": [
+    "Laddar terminal"
   ],
   "Loading the installation repositories...": [
     "Laddar installationsförråd..."
@@ -1774,6 +1834,9 @@ export default {
   "More": [
     "Mer"
   ],
+  "More actions": [
+    "Mer åtgärder"
+  ],
   "More devices": [
     "Mer enheter"
   ],
@@ -1884,6 +1947,9 @@ export default {
   "No DASD devices found in this machine.": [
     "Inga DASD-enheter hittades i den här maskinen."
   ],
+  "No IP configuration for this protocol": [
+    "Ingen IP konfiguration för detta protokoll"
+  ],
   "No LVM volume groups are available for selection.": [
     "Inga LVM-volymgrupper är tillgängliga för val."
   ],
@@ -1958,6 +2024,15 @@ export default {
   ],
   "No information available yet": [
     "Ingen information tillgänglig ännu"
+  ],
+  "No link": [
+    "Ingen länk"
+  ],
+  "No options match": [
+    "Inga alternativ matchar"
+  ],
+  "No options match.": [
+    "Inga alternativ matchar."
   ],
   "No partitions will be automatically configured for booting.": [
     "Inga partitioner kommer att konfigureras automatiskt för uppstart."
@@ -2195,6 +2270,9 @@ export default {
   ],
   "Potential data loss affecting at least %s": [
     "Potentiell dataförlust som påverkar minst %s"
+  ],
+  "Press %1$s or %2$s to type here, or %3$s to move on.": [
+    "Tryck på %1$s eller %2$s för att skriva här, eller %3$s för att gå vidare."
   ],
   "Priority": [
     "Prioritet"
@@ -2476,6 +2554,12 @@ export default {
   "Select at least one disk.": [
     "Välj åtminstone en disk."
   ],
+  "Select bond ports": [
+    "Välj bond portar"
+  ],
+  "Select bridge ports": [
+    "Välj brygg portar"
+  ],
   "Select device": [
     "Välj enhet"
   ],
@@ -2499,6 +2583,9 @@ export default {
   ],
   "Select the controllers to activate": [
     "Välj en styrenhet för att fortsätta"
+  ],
+  "Select the parent device": [
+    "Välj huvudenhet"
   ],
   "Select the zFCP controllers to activate:": [
     "Välj de zFCP-styrenheter som ska aktiveras:"
@@ -2563,6 +2650,9 @@ export default {
   "Several partitions will be deleted": [
     "Flera partitioner kommer att tas bort"
   ],
+  "Shift": [
+    "Shift"
+  ],
   "Show": [
     "Visa"
   ],
@@ -2582,11 +2672,17 @@ export default {
   "Show more": [
     "Visa mer"
   ],
+  "Show options": [
+    "Visa alternativ"
+  ],
   "Show technical details": [
     "Visa tekniska detaljer"
   ],
-  "Show terminal": [
-    "Visa terminal"
+  "Showing %d of %d values.": [
+    "Visar %d av %d värden."
+  ],
+  "Showing all %d values.": [
+    "Visar alla %d värden."
   ],
   "Shrink existing logical volumes": [
     "Krymp existerande logiska volymer"
@@ -2594,17 +2690,20 @@ export default {
   "Shrink existing partitions": [
     "Krymp existerande partitioner"
   ],
+  "Shut down": [
+    "Stäng av"
+  ],
   "Signal strength": [
     "Signalstyrka"
   ],
   "Size": [
     "Storlek"
   ],
-  "Size modes": [
-    "Storlekslägen"
-  ],
   "Skip to content": [
     "Hoppa till innehåll"
+  ],
+  "Skip to terminal": [
+    "Hoppa till terminal"
   ],
   "Software": [
     "Programvara"
@@ -2656,6 +2755,9 @@ export default {
   ],
   "Something went wrong": [
     "Något gick fel"
+  ],
+  "Space": [
+    "Mellanslag"
   ],
   "Spanning Tree Protocol (STP)": [
     "Spanning Tree-protokoll (STP)"
@@ -2738,6 +2840,9 @@ export default {
   "TPM sealing requires the new system to be booted directly.": [
     "TPM-försegling kräver att det nya systemet startas upp direkt."
   ],
+  "Tab": [
+    "Tabb"
+  ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "Ta en stund för att granska installationsinställningarna nedan och justera dem efter behov."
   ],
@@ -2786,15 +2891,6 @@ export default {
   ],
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "Den nuvarande konfigurationen kommer att kasseras för att tillämpa standardinställningarna för den nya produkten."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "Den nuvarande konfigurationen kommer att resultera i ett försök att skapa en %1$s på %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "Den nuvarande konfigurationen kommer att resultera i ett försök att skapa en %1$s på minst %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "Den nuvarande konfigurationen kommer att resultera i ett försök att skapa en %1$s med en storlek mellan %2$s och %3$s."
   ],
   "The current file system will be mounted at %s": [
     "Det nuvarande filsystemet kommer att monteras på %s"
@@ -2857,9 +2953,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "filen %s innehåller en registrering av installationsprogrammets aktivitet hittills, användbar för att diagnostisera installationsproblem."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "Den slutliga storleken kan bli större för att fylla det extra fria utrymmet."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Det sista steget för att konfigurera Trusted Platform Module (TPM) för att automatiskt öppna krypterade enheter kommer att ske under den första uppstarten av det nya systemet. För att det ska fungera måste maskinen startas direkt till den nya uppstartshanteraren."
   ],
@@ -2894,6 +2987,9 @@ export default {
     "Den logiska volymen kommer också att raderas",
     "Det logiska volymerna kommer också att raderas"
   ],
+  "The loopback device cannot be a port": [
+    "Loopback enhet kan inte vara en port"
+  ],
   "The modal selector offers a simplified interface designed for quick and straightforward use, without overwhelming the user.": [
     "Modalväljaren erbjuder ett förenklat gränssnitt utformat för snabb och enkel användning, utan att överväldiga användaren."
   ],
@@ -2909,42 +3005,6 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Produkten hittades inte i förrådet så det är inte möjligt att fortsätta med installationen."
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på mängden RAM i systemet och förekomsten av ett separat filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på mängden RAM i systemet och förekomsten av separata filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på mängden RAM i systemet, användningen av Btrfs-ögonblicksavbilder och förekomsten av ett separat filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på mängden RAM i systemet, användningen av Btrfs-ögonblicksavbilder och förekomsten av separata filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på närvaron av ett separat filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på närvaron av separata filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på användningen av Btrfs-ögonblicksavbilder och närvaron av ett separat filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på användningen av Btrfs-ögonblicksavbilder och förekomsten av separata filsystem för %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "Storleken för %s kommer att justeras dynamiskt baserat på mängden RAM i systemet och användningen av Btrfs-ögonblicksavbilder."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "Storleken för %s kommer att justeras dynamiskt baserat på användningen av Btrfs-ögonblicksavbilder."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "Storleken är konfigurerad som ett intervall mellan %s och %s, men det här gränssnittet kan inte hantera intervall med en given maxstorlek."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "Storleken måste vara ett tal följt av en enhet av formen GiB (potens 2) eller GB (potens 10)."
-  ],
   "The software selection could not be loaded.": [
     "Programvalet kunde inte laddas."
   ],
@@ -2957,6 +3017,9 @@ export default {
   "The system is rebooting": [
     "Systemet startar om"
   ],
+  "The system is shutting down": [
+    "Systemet stängs av"
+  ],
   "The system will boot to a command-line interface.": [
     "Systemet kommer att starta till ett kommandoradsgränssnitt."
   ],
@@ -2965,6 +3028,9 @@ export default {
   ],
   "The whole device will be used for %s": [
     "Hela enheten kommer att användas för %s"
+  ],
+  "Then %1$s+%2$s+%3$s to move out.": [
+    "Sedan %1$s+%2$s+%3$s för att flytta ut."
   ],
   "There are %s deactivated zFCP controllers.": [
     "Det finns %s inaktiverade zFCP-styrenheter."
@@ -3070,6 +3136,12 @@ export default {
   "Type": [
     "Typ"
   ],
+  "Type to filter the options, or to write a value of your own.": [
+    "Skriv för att filtrera alternativen eller för att ange ett eget värde."
+  ],
+  "Type to filter the options.": [
+    "Skriv för att filtrera alternativen."
+  ],
   "Unable to modify the settings": [
     "Det går inte att ändra inställningarna"
   ],
@@ -3080,7 +3152,7 @@ export default {
     "Oväntat fel"
   ],
   "Unknown": [
-    "Okänt"
+    "Okänd"
   ],
   "Unknown error": [
     "Okänt fel"
@@ -3106,8 +3178,8 @@ export default {
   "Update available disks and activate crypt devices": [
     "Uppdatera tillgängliga diskar och aktivera krypteringsenheter"
   ],
-  "Use %s": [
-    "Använd %s"
+  "Use \"%s\"": [
+    "Använd\" %s\""
   ],
   "Use LVM volume group %s": [
     "Använd LVM volymgrupp %s"
@@ -3244,6 +3316,9 @@ export default {
   "Use this to reproduce this installation later using the installer command-line interface or the unattended mode.": [
     "Använd detta för att reproducera installationen senare med hjälp av installationsprogrammets kommandoradsgränssnitt eller i obevakat läge."
   ],
+  "Used by": [
+    "Används av"
+  ],
   "User name": [
     "Användarnamn"
   ],
@@ -3274,9 +3349,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "Använder %s tangentbordslayout"
-  ],
-  "Using [%s] keyboard layout": [
-    "Använder [%s] tangentbordslayout"
   ],
   "Using a hashed password.": [
     "Använder ett hashat lösenord."
@@ -3380,6 +3452,9 @@ export default {
   "You can safely close this window.": [
     "Du kan säkert stänga det här fönstret."
   ],
+  "You can safely reboot or shut down the system. No changes have been made to your disks, and your current installation setup will be canceled.": [
+    "Du kan säkert starta om eller stänga av systemet. Inga ändringar har gjorts på dina diskar, och din nuvarande installationskonfiguration kommer att avbrytas."
+  ],
   "You may want to discard the current settings and start from scratch with a simple configuration.": [
     "Du kanske vill ignorera de nuvarande inställningarna och börja från början med en enkel konfiguration."
   ],
@@ -3394,9 +3469,6 @@ export default {
   ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] är på"
-  ],
-  "approx. %s": [
-    "cirka. %s"
   ],
   "at least %s": [
     "åtminstone %s"
@@ -3415,12 +3487,6 @@ export default {
   ],
   "immutable Btrfs": [
     "oföränderlig Btrfs"
-  ],
-  "logical volume": [
-    "logisk volym"
-  ],
-  "partition": [
-    "partition"
   ],
   "reset to defaults": [
     "återställ till standard"

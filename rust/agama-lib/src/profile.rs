@@ -35,7 +35,7 @@ use url::Url;
 pub mod http_client;
 pub use http_client::ProfileHTTPClient;
 
-pub const DEFAULT_SCHEMA_DIR: &str = "/usr/share/agama/schema";
+pub const DEFAULT_SCHEMA_DIR: &str = "/usr/share/agama/openapi/nightly/schemas";
 pub const DEFAULT_JSONNET_DIR: &str = "/usr/share/agama/jsonnet";
 
 #[derive(thiserror::Error, Debug)]
@@ -134,13 +134,13 @@ pub enum ValidationOutcome {
 
 /// Checks whether an autoinstallation profile is valid
 ///
-/// ```
+/// ```no_run
 /// # use agama_lib::profile::{ProfileValidator, ValidationOutcome};
 /// # use std::path::PathBuf;
 /// let mut path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
 ///
 /// path.pop();
-/// path.push("share/profile.schema.json");
+/// path.push("out/schemas/config.schema.json");
 ///
 /// let validator = ProfileValidator::new(&path)
 ///   .expect("the default validator");
@@ -167,14 +167,13 @@ pub struct ProfileValidator {
 
 impl ProfileValidator {
     pub fn default_schema() -> Result<Self, ProfileError> {
-        // profile.schema.json moved to from /rust/agama-lib/share to /rust/share/
-        let source_file_dir = Path::new(file!()).parent().unwrap_or(Path::new(""));
-        let relative_path = source_file_dir.join("../../share/profile.schema.json");
-        let path = if relative_path.exists() {
-            relative_path
+        let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        let dev_path = manifest_dir.join("../out/schemas/config.schema.json");
+        let path = if dev_path.exists() {
+            dev_path
         } else {
             let schema_dir = env::var("AGAMA_SCHEMA_DIR").unwrap_or(DEFAULT_SCHEMA_DIR.to_string());
-            PathBuf::from(schema_dir).join("profile.schema.json")
+            PathBuf::from(schema_dir).join("config.schema.json")
         };
         info!("Validation with path {:?}", path);
         Self::new(path)
@@ -195,7 +194,12 @@ impl ProfileValidator {
             .as_object_mut()
             .and_then(|s| s.insert("$id".to_string(), serde_json::json!(id)));
 
-        let validator = jsonschema::validator_for(&schema).expect("A valid schema");
+        Self::from_value(&schema)
+    }
+
+    /// Creates a [`ProfileValidator`] directly from an in-memory JSON schema value.
+    pub fn from_value(schema: &serde_json::Value) -> Result<Self, ProfileError> {
+        let validator = jsonschema::validator_for(schema).expect("A valid schema");
         Ok(Self { validator })
     }
 
@@ -285,5 +289,44 @@ impl ProfileEvaluator {
         file.write_all(&result.stdout)?;
         file.write_all(b"\n}")?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_profile_validator_with_inline_schema() {
+        let dir = tempfile::tempdir().unwrap();
+        let schema_path = dir.path().join("test.schema.json");
+        fs::write(
+            &schema_path,
+            r#"{
+                "type": "object",
+                "properties": {
+                    "product": { "type": "string" }
+                },
+                "required": ["product"],
+                "additionalProperties": false
+            }"#,
+        )
+        .unwrap();
+
+        let validator = ProfileValidator::new(&schema_path).expect("valid schema");
+        assert!(matches!(
+            validator
+                .validate_str(r#"{"product": "Tumbleweed"}"#)
+                .unwrap(),
+            ValidationOutcome::Valid
+        ));
+        assert!(matches!(
+            validator.validate_str(r#"{"product": 123}"#).unwrap(),
+            ValidationOutcome::NotValid(_)
+        ));
+        assert!(matches!(
+            validator.validate_str(r#"{"unknown": "val"}"#).unwrap(),
+            ValidationOutcome::NotValid(_)
+        ));
     }
 }
