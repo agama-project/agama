@@ -24,8 +24,8 @@ use crate::web::error::ProblemDetailsExt;
 use agama_lib::auth::TokenClaims;
 use agama_utils::api::{event, ProblemDetails};
 use aide::axum::ApiRouter;
-use axum::extract::State;
-use axum::http::HeaderValue;
+use axum::extract::{Query, State};
+use axum::http::{HeaderValue, Uri};
 use axum::middleware::Next;
 use axum::{
     body::Body,
@@ -170,6 +170,16 @@ impl MainServiceBuilder {
             .route_layer(middleware::from_fn(version_header))
             .layer(
                 TraceLayer::new_for_http()
+                    // Do not log the query if it contains the authentication token
+                    // (e.g., `/api/ws?token=...` or `/login?token=...`).
+                    .make_span_with(|request: &Request<Body>| {
+                        tracing::debug_span!(
+                            "request",
+                            method = %request.method(),
+                            uri = %loggable_uri(request.uri()),
+                            version = ?request.version(),
+                        )
+                    })
                     .on_request(|request: &Request<Body>, span: &Span| {
                         tracing::info!(
                             "request {}: {} {}",
@@ -225,6 +235,26 @@ async fn auth_middleware(claims: TokenClaims, mut request: Request, next: Next) 
     request.extensions_mut().insert(Arc::new(claims.client_id));
     let response = next.run(request).await;
     response
+}
+
+/// Returns the URI to log, omitting the query if it contains the authentication token.
+fn loggable_uri(uri: &Uri) -> &str {
+    if uri.query().is_none() {
+        return uri.path();
+    }
+
+    // decode the query the same way the authentication does (e.g., "%74oken" is "token");
+    // if it cannot be parsed, play it safe and omit it
+    let has_token = Query::<Vec<(String, String)>>::try_from_uri(uri)
+        .map_or(true, |Query(params)| {
+            params.iter().any(|(k, _)| k.eq_ignore_ascii_case("token"))
+        });
+
+    if has_token {
+        uri.path()
+    } else {
+        uri.path_and_query().map_or(uri.path(), |pq| pq.as_str())
+    }
 }
 
 async fn version_header(req: Request, next: Next) -> Response {

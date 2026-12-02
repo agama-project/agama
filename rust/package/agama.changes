@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  2 21:45:49 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Allow authenticating the WebSocket with the token passed as
+  a query parameter (GET /api/ws?token=<jwt>) as browsers cannot
+  set the Authorization header for WebSockets when running from
+  different origin.
+- Do not log URL queries containing the authentication token.
+
+-------------------------------------------------------------------
 Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
 - Support setting the bootloader type (grub2, systemd-boot, none)
