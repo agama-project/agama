@@ -20,10 +20,10 @@
 
 use super::License;
 use schemars::JsonSchema;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 /// Global information of the system where the installer is running.
-#[derive(Clone, Debug, Default, Serialize, JsonSchema)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize, JsonSchema)]
 #[schemars(rename = "manager.SystemInfo")]
 pub struct SystemInfo {
     /// List of known products.
@@ -35,7 +35,7 @@ pub struct SystemInfo {
 }
 
 /// Represents a software product
-#[derive(Clone, Default, Debug, Serialize, JsonSchema)]
+#[derive(Clone, Default, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Product {
     /// Product ID (eg., "SLES", "Tumbleweed", etc.)
@@ -60,14 +60,14 @@ pub struct Product {
 }
 
 /// Desktop selection mode for a product
-#[derive(Clone, Debug, Serialize, JsonSchema)]
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub enum DesktopSelection {
     Optional,
     Suggested,
 }
 
-#[derive(Clone, Default, Debug, Serialize, JsonSchema)]
+#[derive(Clone, Default, Debug, Serialize, Deserialize, JsonSchema)]
 pub struct ProductMode {
     pub id: String,
     pub name: String,
@@ -75,7 +75,7 @@ pub struct ProductMode {
 }
 
 /// Represents the hardware information of the underlying system.
-#[derive(Clone, Default, Debug, Serialize, JsonSchema)]
+#[derive(Clone, Default, Debug, Serialize, Deserialize, JsonSchema)]
 pub struct HardwareInfo {
     /// CPU description.
     #[serde(skip_serializing_if = "Option::is_none")]

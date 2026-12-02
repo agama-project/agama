@@ -21,13 +21,13 @@
 use agama_locale_data::{KeymapId, LocaleId, TimezoneId};
 use gettextrs::dgettext;
 use schemars::JsonSchema;
-use serde::ser::SerializeStruct;
 use serde::Serialize;
+use serde::{ser::SerializeStruct, Deserialize};
 use serde_with::{serde_as, DisplayFromStr};
 
 /// Localization-related information of the system where the installer is running.
 #[serde_as]
-#[derive(Clone, Default, Debug, Serialize, JsonSchema)]
+#[derive(Clone, Default, Debug, Serialize, Deserialize, JsonSchema)]
 #[schemars(rename = "l10n.SystemInfo")]
 pub struct SystemInfo {
     /// List of know locales.
@@ -52,7 +52,7 @@ pub struct SystemInfo {
 
 /// Represents a locale, including the localized language and territory.
 #[serde_as]
-#[derive(Debug, Serialize, Clone, JsonSchema, PartialEq, Eq)]
+#[derive(Debug, Serialize, Deserialize, Clone, JsonSchema, PartialEq, Eq)]
 pub struct LocaleEntry {
     /// The locale code (e.g., "es_ES.UTF-8").
     #[serde_as(as = "DisplayFromStr")]
@@ -84,9 +84,12 @@ impl PartialOrd for LocaleEntry {
 }
 
 /// Represents a timezone, including each part as localized.
-#[derive(Clone, Debug, Serialize, JsonSchema, PartialEq, Eq)]
+#[serde_as]
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, PartialEq, Eq)]
 pub struct TimezoneEntry {
     /// Timezone identifier (e.g. "Atlantic/Canary").
+    #[serde_as(as = "DisplayFromStr")]
+    #[schemars(with = "String")]
     pub id: TimezoneId,
     /// Localized parts (e.g., "Atlántico", "Canarias").
     pub parts: Vec<String>,
@@ -156,5 +159,22 @@ impl Serialize for Keymap {
         state.serialize_field("id", &self.id.to_string())?;
         state.serialize_field("description", &self.localized_description())?;
         state.end()
+    }
+}
+
+impl<'de> Deserialize<'de> for Keymap {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        #[derive(Deserialize)]
+        struct KeymapData {
+            id: String,
+            description: String,
+        }
+
+        let data = KeymapData::deserialize(deserializer)?;
+        let id = data.id.parse().map_err(serde::de::Error::custom)?;
+        Ok(Keymap::new(id, &data.description))
     }
 }
