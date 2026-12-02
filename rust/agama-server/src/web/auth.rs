@@ -25,8 +25,8 @@ use crate::web::error::ProblemDetailsExt;
 use agama_lib::auth::{AuthToken, AuthTokenError, TokenClaims};
 use agama_utils::api::ProblemDetails;
 use axum::{
-    extract::FromRequestParts,
-    http::request,
+    extract::{FromRequestParts, Query},
+    http::{header, request, Method},
     response::{IntoResponse, Response},
     RequestPartsExt,
 };
@@ -35,6 +35,7 @@ use axum_extra::{
     TypedHeader,
 };
 use pam::PamError;
+use serde::Deserialize;
 use thiserror::Error;
 
 /// Represents an authentication error.
@@ -68,9 +69,24 @@ impl IntoResponse for AuthError {
     }
 }
 
+/// Query parameters that may carry the authentication token.
+#[derive(Deserialize)]
+struct TokenQuery {
+    token: Option<String>,
+}
+
 impl FromRequestParts<ServiceState> for TokenClaims {
     type Rejection = AuthError;
 
+    /// Extracts the token claims from the request.
+    ///
+    /// The token is looked up in the following places (in order):
+    ///
+    /// 1. The `Authorization: Bearer <token>` header.
+    /// 2. The `token` query parameter, but only for WebSocket handshakes, because
+    ///    browsers cannot set custom headers when opening a WebSocket
+    ///    (e.g., `GET /api/ws?token=<jwt>`).
+    /// 3. The `agamaToken` cookie.
     async fn from_request_parts(
         parts: &mut request::Parts,
         state: &ServiceState,
@@ -80,19 +96,44 @@ impl FromRequestParts<ServiceState> for TokenClaims {
             .await
         {
             Ok(TypedHeader(headers::Authorization(bearer))) => bearer.token().to_owned(),
-            Err(_) => {
-                let cookie = parts
-                    .extract::<TypedHeader<headers::Cookie>>()
-                    .await
-                    .map_err(|_| AuthError::MissingToken)?;
-                cookie
-                    .get("agamaToken")
-                    .ok_or(AuthError::MissingToken)?
-                    .to_owned()
-            }
+            Err(_) => match query_token(parts) {
+                Some(token) => token,
+                None => {
+                    let cookie = parts
+                        .extract::<TypedHeader<headers::Cookie>>()
+                        .await
+                        .map_err(|_| AuthError::MissingToken)?;
+                    cookie
+                        .get("agamaToken")
+                        .ok_or(AuthError::MissingToken)?
+                        .to_owned()
+                }
+            },
         };
 
         let token = AuthToken::new(&token);
         Ok(token.claims(&state.config.jwt_secret)?)
     }
+}
+
+/// Returns the token from the `token` query parameter if the request is a WebSocket handshake.
+///
+/// Tokens in URLs are only accepted for WebSocket handshakes to limit their exposure.
+fn query_token(parts: &request::Parts) -> Option<String> {
+    if !is_websocket_handshake(parts) {
+        return None;
+    }
+
+    let Query(query) = Query::<TokenQuery>::try_from_uri(&parts.uri).ok()?;
+    query.token.filter(|t| !t.is_empty())
+}
+
+/// Determines whether the request is an (HTTP/1.1) WebSocket handshake.
+fn is_websocket_handshake(parts: &request::Parts) -> bool {
+    parts.method == Method::GET
+        && parts
+            .headers
+            .get(header::UPGRADE)
+            .and_then(|v| v.to_str().ok())
+            .is_some_and(|v| v.eq_ignore_ascii_case("websocket"))
 }
