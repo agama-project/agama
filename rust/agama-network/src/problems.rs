@@ -163,7 +163,7 @@ fn about(text: String, id: &str) -> String {
 /// The configuration was rejected, so the network keeps its previous state.
 pub fn config_rejected(error: &NetworkStateError) -> Problem {
     let problem = match error.connection_id() {
-        Some(id) => Problem::error(
+        Some(id) => Problem::new(
             ProblemClass::ConfigRejected,
             about(
                 // TRANSLATORS: {id} is replaced by a network connection ID, e.g. "eth0".
@@ -174,7 +174,7 @@ pub fn config_rejected(error: &NetworkStateError) -> Problem {
             ),
         )
         .with_connection(id, None),
-        None => Problem::error(
+        None => Problem::new(
             ProblemClass::ConfigRejected,
             gettext("The network configuration was not applied, as it is not valid"),
         ),
@@ -184,7 +184,7 @@ pub fn config_rejected(error: &NetworkStateError) -> Problem {
 
 /// The configuration could not be written, so the network keeps its previous state.
 pub fn config_not_applied(error: &NetworkAdapterError) -> Problem {
-    Problem::error(
+    Problem::new(
         ProblemClass::ConfigNotApplied,
         gettext("The network configuration could not be applied"),
     )
@@ -193,7 +193,7 @@ pub fn config_not_applied(error: &NetworkAdapterError) -> Problem {
 
 /// The connection could not be removed.
 pub fn remove_failed(conn: &Connection, error: impl ToString) -> Problem {
-    Problem::error(
+    Problem::new(
         ProblemClass::RemoveFailed,
         // TRANSLATORS: {id} is replaced by a network connection ID, e.g. "eth0".
         about(
@@ -207,7 +207,7 @@ pub fn remove_failed(conn: &Connection, error: impl ToString) -> Problem {
 
 /// The connection could not be activated.
 pub fn activation_failed(conn: &Connection, details: Option<String>) -> Problem {
-    let problem = Problem::error(
+    let problem = Problem::new(
         ProblemClass::ActivationFailed,
         // TRANSLATORS: {id} is replaced by a network connection ID, e.g. "eth0".
         about(
@@ -226,7 +226,7 @@ pub fn activation_failed(conn: &Connection, details: Option<String>) -> Problem 
 ///
 /// * `reason`: translated reason, e.g. "the cable is unplugged".
 fn activation_failed_because(conn: &Connection, reason: &str) -> Problem {
-    Problem::error(
+    Problem::new(
         ProblemClass::ActivationFailed,
         // TRANSLATORS: {id} is replaced by a network connection ID, e.g. "eth0", and {reason}
         // by the reason, e.g. "the cable is unplugged".
@@ -291,7 +291,7 @@ fn device_failure_reason(reason: u32) -> Option<String> {
 
 /// The connection did not come up in time.
 pub fn activation_timeout(conn: &Connection) -> Problem {
-    Problem::error(
+    Problem::new(
         ProblemClass::ActivationTimeout,
         // TRANSLATORS: {id} is replaced by a network connection ID, e.g. "eth0".
         about(
@@ -304,7 +304,7 @@ pub fn activation_timeout(conn: &Connection) -> Problem {
 
 /// The connection could not be deactivated.
 pub fn deactivation_failed(conn: &Connection, error: impl ToString) -> Problem {
-    Problem::error(
+    Problem::new(
         ProblemClass::DeactivationFailed,
         // TRANSLATORS: {id} is replaced by a network connection ID, e.g. "eth0".
         about(
@@ -356,7 +356,7 @@ mod tests {
         let old = vec![
             activation_failed(&eth0, None),
             activation_failed(&eth1, None),
-            Problem::error(ProblemClass::ConfigRejected, "rejected".to_string()),
+            Problem::new(ProblemClass::ConfigRejected, "rejected".to_string()),
         ];
         let state = state_with(vec![eth0, eth1]);
 
@@ -430,7 +430,7 @@ mod tests {
         let problems = vec![
             activation_failed(&eth0, None),
             deactivation_failed(&eth1, "busy"),
-            Problem::error(ProblemClass::ConfigRejected, "rejected".to_string()),
+            Problem::new(ProblemClass::ConfigRejected, "rejected".to_string()),
         ];
         let state = state_with(vec![eth0, eth1]);
 

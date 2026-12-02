@@ -26,17 +26,6 @@
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-/// How serious a problem is.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-#[schemars(rename = "network.ProblemSeverity")]
-pub enum ProblemSeverity {
-    /// Part of the configuration could not be applied.
-    Error,
-    /// The configuration was applied, but something may not work as expected.
-    Warning,
-}
-
 /// Kind of problem, for clients to tell them apart.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
@@ -61,8 +50,6 @@ pub enum ProblemClass {
 #[serde(rename_all = "camelCase")]
 #[schemars(rename = "network.Problem")]
 pub struct Problem {
-    /// How serious the problem is.
-    pub severity: ProblemSeverity,
     /// Kind of problem, for clients to tell them apart.
     pub class: ProblemClass,
     /// Translated description of the problem.
@@ -79,13 +66,12 @@ pub struct Problem {
 }
 
 impl Problem {
-    /// Returns an error problem.
+    /// Returns a problem.
     ///
     /// * `class`: kind of problem.
     /// * `description`: translated description.
-    pub fn error(class: ProblemClass, description: String) -> Self {
+    pub fn new(class: ProblemClass, description: String) -> Self {
         Self {
-            severity: ProblemSeverity::Error,
             class,
             description,
             details: None,

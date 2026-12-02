@@ -24,7 +24,7 @@
 pub mod config;
 pub use config::*;
 mod problem;
-pub use problem::{Problem, ProblemClass, ProblemSeverity};
+pub use problem::{Problem, ProblemClass};
 mod proposal;
 pub use proposal::Proposal;
 pub mod schema;
