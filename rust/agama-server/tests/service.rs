@@ -162,7 +162,10 @@ async fn test_cors_preflight() -> Result<(), Box<dyn Error>> {
     let headers = response.headers();
     assert_eq!(headers["access-control-allow-origin"], "*");
     assert_eq!(headers["access-control-allow-methods"], "*");
-    assert_eq!(headers["access-control-allow-headers"], "*");
+    assert_eq!(
+        headers["access-control-allow-headers"],
+        "authorization,content-type,accept-language"
+    );
     Ok(())
 }
 

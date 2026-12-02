@@ -38,7 +38,7 @@ use axum_extra::{
     headers::{self, authorization::Bearer},
     TypedHeader,
 };
-use hyper::header::CACHE_CONTROL;
+use hyper::header::{ACCEPT_LANGUAGE, AUTHORIZATION, CACHE_CONTROL, CONTENT_TYPE};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
@@ -217,7 +217,7 @@ impl MainServiceBuilder {
                 CorsLayer::new()
                     .allow_origin(allow_origin)
                     .allow_methods(Any)
-                    .allow_headers(Any),
+                    .allow_headers([AUTHORIZATION, CONTENT_TYPE, ACCEPT_LANGUAGE]),
             )
         } else {
             app
