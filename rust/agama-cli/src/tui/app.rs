@@ -40,6 +40,8 @@ use tokio::sync::mpsc;
 use super::{
     data::ScreenData,
     editor::EditOutcome,
+    l10n::{L10nOutcome, L10nScreen, L10nView},
+    languages::Language,
     screens::{self, IdleScreen},
     widgets::{action_for_key, Action, Dialog, Footer, Menu, Scroll},
     workflow::{decide, Decision, ScreenKind},
@@ -111,6 +113,15 @@ pub trait Backend {
     async fn install(&self) -> anyhow::Result<()>;
     /// Sends a new configuration.
     async fn patch_config(&self, config: serde_json::Value) -> anyhow::Result<()>;
+    /// Changes the locale and/or keymap of the installer.
+    async fn configure_l10n(
+        &self,
+        locale: Option<String>,
+        keymap: Option<String>,
+    ) -> anyhow::Result<()>;
+    /// Changes the language of the TUI texts. If the locale is not available on this machine,
+    /// the language does not change.
+    fn set_language(&self, locale: &str);
 }
 
 /// [Backend] using the HTTP API.
@@ -149,6 +160,25 @@ impl Backend for HttpBackend {
     async fn patch_config(&self, config: serde_json::Value) -> anyhow::Result<()> {
         crate::config::patch_config(&self.http, config).await
     }
+
+    async fn configure_l10n(
+        &self,
+        locale: Option<String>,
+        keymap: Option<String>,
+    ) -> anyhow::Result<()> {
+        let action =
+            agama_utils::api::Action::ConfigureL10n(agama_utils::api::l10n::SystemConfig {
+                locale,
+                keymap,
+            });
+        self.http.post_void("/action", &action).await?;
+        Ok(())
+    }
+
+    fn set_language(&self, locale: &str) {
+        // A failure (locale missing on this machine) keeps the current language.
+        let _ = gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, locale);
+    }
 }
 
 /// TUI application state.
@@ -164,6 +194,8 @@ pub struct App<B: Backend> {
     pending_operation: Option<u64>,
     next_operation: u64,
     page: u16,
+    l10n: L10nScreen,
+    l10n_configured: bool,
 }
 
 impl<B: Backend> App<B> {
@@ -173,11 +205,13 @@ impl<B: Backend> App<B> {
     /// * `sender`: channel to send messages to the event loop.
     /// * `status`: initial installation status.
     /// * `products`: known products.
+    /// * `settings`: connection and localization settings.
     pub fn new(
         backend: B,
         sender: mpsc::Sender<Message>,
         status: InstallationStatus,
         products: Products,
+        settings: AppSettings,
     ) -> Self {
         Self {
             backend,
@@ -191,6 +225,8 @@ impl<B: Backend> App<B> {
             pending_operation: None,
             next_operation: 0,
             page: 10,
+            l10n: L10nScreen::new(settings.language, settings.local),
+            l10n_configured: settings.l10n_configured,
         }
     }
 
@@ -223,7 +259,7 @@ impl<B: Backend> App<B> {
             return None;
         }
 
-        match decide(self.status(), Some(self.screen)) {
+        match decide(self.status(), Some(self.screen), self.l10n_configured) {
             Decision::Exit => Some(Exit::Finished(self.status().clone())),
             Decision::Show(kind) => {
                 self.set_screen(kind);
@@ -238,6 +274,9 @@ impl<B: Backend> App<B> {
         }
         self.screen = kind;
         self.scroll = Scroll::default();
+        if kind == ScreenKind::L10n {
+            self.l10n.reset();
+        }
         if kind == ScreenKind::Monitor && matches!(self.overlay, Some(Overlay::Configure { .. })) {
             self.overlay = None;
         }
@@ -257,6 +296,9 @@ impl<B: Backend> App<B> {
             Message::Data(result) => {
                 match *result {
                     Ok(data) => {
+                        // Once configured, it stays so: a late answer to an older request must
+                        // not bring the language screen back.
+                        self.l10n_configured |= data.user_config.has_l10n();
                         self.data = Some(data);
                         self.data_error = None;
                     }
@@ -333,6 +375,10 @@ impl<B: Backend> App<B> {
             };
         }
 
+        if self.screen == ScreenKind::L10n {
+            return self.handle_l10n_key(key).await;
+        }
+
         let available = screens::actions(self.screen, self.status());
         if let Some(action) = action_for_key(&key, &available) {
             return self.perform(action).await;
@@ -396,6 +442,58 @@ impl<B: Backend> App<B> {
         }
     }
 
+    async fn handle_l10n_key(&mut self, key: KeyEvent) -> Command {
+        let previous_language = self.l10n.language;
+        let previous_keymap = self.l10n.keymap.clone();
+        match self.l10n.handle_key(&key, self.data.as_ref()) {
+            L10nOutcome::None => {}
+            L10nOutcome::Language(language) => {
+                let locale = language.locale();
+                match self
+                    .backend
+                    .configure_l10n(Some(locale.clone()), None)
+                    .await
+                {
+                    Ok(()) => {
+                        self.backend.set_language(&locale);
+                        // Texts provided by the server follow the new language.
+                        self.fetch_data();
+                    }
+                    Err(error) => {
+                        self.l10n.language = previous_language;
+                        // TRANSLATORS: title of a TUI error message
+                        self.show_message(gettext("Could not change the language"), error);
+                    }
+                }
+            }
+            L10nOutcome::Keymap(keymap) => {
+                if let Err(error) = self.backend.configure_l10n(None, Some(keymap)).await {
+                    self.l10n.keymap = previous_keymap;
+                    // TRANSLATORS: title of a TUI error message
+                    self.show_message(gettext("Could not change the keyboard"), error);
+                }
+            }
+            L10nOutcome::Continue => return self.perform(Action::Continue).await,
+            L10nOutcome::Quit => return Command::Exit(Exit::Quit),
+        }
+        Command::None
+    }
+
+    /// Copies the localization settings to the system to install and goes on.
+    async fn apply_l10n(&mut self) {
+        let settings = self.l10n.system_settings(self.data.as_ref());
+        match self.backend.patch_config(settings).await {
+            Ok(()) => {
+                self.l10n_configured = true;
+                self.start_operation();
+            }
+            Err(error) => {
+                // TRANSLATORS: title of a TUI error message
+                self.show_message(gettext("Could not apply the configuration"), error);
+            }
+        }
+    }
+
     async fn perform(&mut self, action: Action) -> Command {
         match action {
             Action::Install => self.set_screen(ScreenKind::Install),
@@ -405,6 +503,8 @@ impl<B: Backend> App<B> {
             Action::Quit => return Command::Exit(Exit::Quit),
             Action::Confirm => self.start_installation().await,
             Action::EditJson => return Command::Edit(None),
+            Action::Language => self.set_screen(ScreenKind::L10n),
+            Action::Continue => self.apply_l10n().await,
             Action::EditAgain | Action::Discard | Action::Dismiss => {}
         }
         Command::None
@@ -497,7 +597,13 @@ impl<B: Backend> App<B> {
         self.page = area.height.saturating_sub(8).max(1);
         let product_name = self.monitor.product_name();
 
-        if self.screen == ScreenKind::Monitor {
+        if self.screen == ScreenKind::L10n {
+            let view = L10nView {
+                data: self.data.as_ref(),
+                product_name,
+            };
+            frame.render_stateful_widget(view, area, &mut self.l10n);
+        } else if self.screen == ScreenKind::Monitor {
             let layout = screens::layout(area, "");
             screens::render_title(product_name.as_deref(), layout.title, frame.buffer_mut());
             let [monitor_area] = Layout::vertical([Constraint::Fill(1)]).areas(layout.content);
@@ -544,6 +650,16 @@ impl<B: Backend> App<B> {
     }
 }
 
+/// Settings to create the [App].
+pub struct AppSettings {
+    /// Whether the TUI runs on the installation machine.
+    pub local: bool,
+    /// Whether the configuration has localization settings.
+    pub l10n_configured: bool,
+    /// Language of the TUI texts.
+    pub language: &'static Language,
+}
+
 /// Whether Agama is busy or waiting for an answer.
 fn is_busy(status: &InstallationStatus) -> bool {
     !status.is_idle() || status.questions.iter().any(|q| q.answer.is_none())
@@ -554,6 +670,8 @@ mod tests {
     use super::*;
     use crate::monitor::test_fixtures::*;
     use crate::tui::data::{StorageAction, StorageProposal};
+    use crate::tui::l10n::test_l10n_data as l10n_data;
+    use crate::tui::languages::language_for_locale;
     use std::sync::{Arc, Mutex};
 
     #[derive(Default)]
@@ -562,6 +680,8 @@ mod tests {
         answers: Vec<(u32, Answer)>,
         installs: usize,
         patches: Vec<serde_json::Value>,
+        l10n_actions: Vec<(Option<String>, Option<String>)>,
+        languages: Vec<String>,
     }
 
     #[derive(Clone)]
@@ -604,16 +724,75 @@ mod tests {
             self.calls.lock().unwrap().patches.push(config);
             Ok(())
         }
+
+        async fn configure_l10n(
+            &self,
+            locale: Option<String>,
+            keymap: Option<String>,
+        ) -> anyhow::Result<()> {
+            self.calls
+                .lock()
+                .unwrap()
+                .l10n_actions
+                .push((locale, keymap));
+            Ok(())
+        }
+
+        fn set_language(&self, locale: &str) {
+            self.calls
+                .lock()
+                .unwrap()
+                .languages
+                .push(locale.to_string());
+        }
+    }
+
+    fn settings(local: bool, l10n_configured: bool) -> AppSettings {
+        AppSettings {
+            local,
+            l10n_configured,
+            language: language_for_locale("en_US.UTF-8").unwrap(),
+        }
     }
 
     fn app_with(
         backend: FakeBackend,
         status: InstallationStatus,
     ) -> (App<FakeBackend>, mpsc::Receiver<Message>) {
+        app_with_settings(backend, status, settings(true, true))
+    }
+
+    fn app_with_settings(
+        backend: FakeBackend,
+        status: InstallationStatus,
+        settings: AppSettings,
+    ) -> (App<FakeBackend>, mpsc::Receiver<Message>) {
         let (tx, rx) = mpsc::channel(16);
-        let mut app = App::new(backend, tx, status, products());
+        let mut app = App::new(backend, tx, status, products(), settings);
         app.refresh_screen();
         (app, rx)
+    }
+
+    fn no_product_status() -> InstallationStatus {
+        let mut status = idle_status();
+        status.system_info.product_id = None;
+        status
+    }
+
+    /// App on the language screen with the l10n data loaded.
+    async fn l10n_app(
+        status: InstallationStatus,
+        local: bool,
+    ) -> (App<FakeBackend>, FakeBackend, mpsc::Receiver<Message>) {
+        let backend = FakeBackend::new();
+        let (mut app, rx) = app_with_settings(backend.clone(), status, settings(local, false));
+        app.update(Message::Data(Box::new(Ok(l10n_data())))).await;
+        if app.screen() != ScreenKind::L10n {
+            app.update(char('c')).await;
+            app.update(char('l')).await;
+        }
+        assert_eq!(app.screen(), ScreenKind::L10n);
+        (app, backend, rx)
     }
 
     fn app(status: InstallationStatus) -> App<FakeBackend> {
@@ -818,8 +997,126 @@ mod tests {
         assert_eq!(app.screen(), ScreenKind::Overview);
 
         app.update(char('c')).await;
+        app.update(key(KeyCode::Down)).await;
         assert_eq!(app.update(key(KeyCode::Enter)).await, Command::Edit(None));
         assert_eq!(app.overlay(), None);
+
+        app.update(char('c')).await;
+        app.update(key(KeyCode::Enter)).await;
+        assert_eq!(app.screen(), ScreenKind::L10n);
+    }
+
+    #[tokio::test]
+    async fn test_start_on_l10n_screen() {
+        let backend = FakeBackend::new();
+        let (app, _rx) =
+            app_with_settings(backend.clone(), no_product_status(), settings(true, false));
+        assert_eq!(app.screen(), ScreenKind::L10n);
+
+        let (app, _rx) =
+            app_with_settings(backend.clone(), no_product_status(), settings(true, true));
+        assert_eq!(app.screen(), ScreenKind::NoProduct);
+
+        let (app, _rx) = app_with_settings(backend, idle_status(), settings(true, false));
+        assert_eq!(app.screen(), ScreenKind::Overview);
+    }
+
+    #[tokio::test]
+    async fn test_pick_language() {
+        let (mut app, backend, _rx) = l10n_app(no_product_status(), true).await;
+        let fetches = backend.calls.lock().unwrap().fetches;
+
+        // Moving the selection sends nothing.
+        app.update(key(KeyCode::Right)).await;
+        assert!(backend.calls.lock().unwrap().l10n_actions.is_empty());
+
+        app.update(key(KeyCode::Enter)).await;
+        let calls = backend.calls.lock().unwrap();
+        assert_eq!(
+            calls.l10n_actions,
+            [(Some("es_ES.UTF-8".to_string()), None)]
+        );
+        assert_eq!(calls.languages, ["es_ES.UTF-8"]);
+        assert_eq!(calls.fetches, fetches + 1);
+        drop(calls);
+        assert_eq!(app.screen(), ScreenKind::L10n);
+    }
+
+    #[tokio::test]
+    async fn test_pick_keymap() {
+        let (mut app, backend, _rx) = l10n_app(no_product_status(), true).await;
+        app.update(key(KeyCode::Tab)).await;
+        app.update(key(KeyCode::Enter)).await;
+        for c in "spa".chars() {
+            app.update(char(c)).await;
+        }
+        app.update(key(KeyCode::Enter)).await;
+        assert_eq!(
+            backend.calls.lock().unwrap().l10n_actions,
+            [(None, Some("es".to_string()))]
+        );
+    }
+
+    #[tokio::test]
+    async fn test_keymap_read_only_remotely() {
+        let (mut app, backend, _rx) = l10n_app(no_product_status(), false).await;
+        app.update(key(KeyCode::Tab)).await;
+        app.update(key(KeyCode::Enter)).await;
+        // Enter picked the selected language, not a keymap.
+        let calls = backend.calls.lock().unwrap();
+        assert_eq!(
+            calls.l10n_actions,
+            [(Some("en_US.UTF-8".to_string()), None)]
+        );
+    }
+
+    #[tokio::test]
+    async fn test_l10n_screen_kept_while_idle() {
+        let (mut app, _backend, _rx) = l10n_app(idle_status(), true).await;
+        app.update(status(issues_status())).await;
+        assert_eq!(app.screen(), ScreenKind::L10n);
+        app.update(status(busy_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+    }
+
+    #[tokio::test]
+    async fn test_continue_without_product() {
+        let (mut app, backend, mut rx) = l10n_app(no_product_status(), true).await;
+        app.update(key(KeyCode::Right)).await;
+        app.update(key(KeyCode::Enter)).await;
+        app.update(char('c')).await;
+        assert_eq!(
+            backend.calls.lock().unwrap().patches,
+            [serde_json::json!({ "l10n": { "locale": "es_ES.UTF-8", "keymap": "us" } })]
+        );
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+
+        tokio::time::pause();
+        let message = loop {
+            let message = rx.recv().await.unwrap();
+            if matches!(message, Message::OperationTimeout(_)) {
+                break message;
+            }
+        };
+        app.update(message).await;
+        assert_eq!(app.screen(), ScreenKind::NoProduct);
+    }
+
+    #[tokio::test]
+    async fn test_continue_with_product_and_nothing_to_copy() {
+        let (mut app, backend, _rx) = l10n_app(idle_status(), false).await;
+        // German is not offered by the product and the connection is remote.
+        app.update(key(KeyCode::Left)).await;
+        app.update(key(KeyCode::Enter)).await;
+        app.update(char('c')).await;
+        assert_eq!(
+            backend.calls.lock().unwrap().patches,
+            [serde_json::json!({ "l10n": {} })]
+        );
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        app.update(status(busy_status())).await;
+        app.update(status(idle_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
     }
 
     #[tokio::test]
@@ -914,6 +1211,7 @@ mod tests {
         app.update(char('c')).await;
         terminal.draw(|f| app.draw(f)).unwrap();
         let text = buffer_lines(terminal.backend().buffer()).join("\n");
+        assert!(text.contains("Language and keyboard [L]"));
         assert!(text.contains("Edit JSON configuration [E]"));
         assert!(text.contains("Esc to close"));
     }

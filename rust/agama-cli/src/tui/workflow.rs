@@ -36,6 +36,8 @@ pub enum ScreenKind {
     Install,
     /// No product has been selected yet.
     NoProduct,
+    /// Language and keyboard.
+    L10n,
 }
 
 /// What the TUI must do according to Agama's state.
@@ -55,12 +57,19 @@ pub enum Decision {
 /// 2. Pending questions: monitor.
 /// 3. Installation finished or failed: exit.
 /// 4. Any stage other than configuring (e.g., installing): monitor.
-/// 5. No product selected: "no product" screen.
-/// 6. Product selected: the current idle screen if it is still valid, the overview otherwise.
+/// 5. The language and keyboard screen is kept while it is displayed (the user leaves it).
+/// 6. No product selected and no localization settings: language and keyboard screen.
+/// 7. No product selected: "no product" screen.
+/// 8. Product selected: the current idle screen if it is still valid, the overview otherwise.
 ///
 /// * `status`: current installation status.
 /// * `current`: screen currently displayed, if any.
-pub fn decide(status: &InstallationStatus, current: Option<ScreenKind>) -> Decision {
+/// * `l10n_configured`: whether the configuration has localization settings.
+pub fn decide(
+    status: &InstallationStatus,
+    current: Option<ScreenKind>,
+    l10n_configured: bool,
+) -> Decision {
     if !status.is_idle() {
         return Decision::Show(ScreenKind::Monitor);
     }
@@ -75,7 +84,14 @@ pub fn decide(status: &InstallationStatus, current: Option<ScreenKind>) -> Decis
         Stage::Installing | Stage::Unknown => return Decision::Show(ScreenKind::Monitor),
     }
 
+    if current == Some(ScreenKind::L10n) {
+        return Decision::Show(ScreenKind::L10n);
+    }
+
     if !status.has_product() {
+        if !l10n_configured {
+            return Decision::Show(ScreenKind::L10n);
+        }
         return Decision::Show(ScreenKind::NoProduct);
     }
 
@@ -100,9 +116,12 @@ mod tests {
 
     #[test]
     fn test_busy_with_progress() {
-        assert_eq!(decide(&busy_status(), None), show(ScreenKind::Monitor));
         assert_eq!(
-            decide(&busy_status(), Some(ScreenKind::Overview)),
+            decide(&busy_status(), None, true),
+            show(ScreenKind::Monitor)
+        );
+        assert_eq!(
+            decide(&busy_status(), Some(ScreenKind::Overview), true),
             show(ScreenKind::Monitor)
         );
     }
@@ -116,12 +135,15 @@ mod tests {
             description: "Probing".to_string(),
             scope: Scope::Storage,
         }];
-        assert_eq!(decide(&status, None), show(ScreenKind::Monitor));
+        assert_eq!(decide(&status, None, true), show(ScreenKind::Monitor));
     }
 
     #[test]
     fn test_pending_question() {
-        assert_eq!(decide(&question_status(), None), show(ScreenKind::Monitor));
+        assert_eq!(
+            decide(&question_status(), None, true),
+            show(ScreenKind::Monitor)
+        );
     }
 
     #[test]
@@ -130,7 +152,7 @@ mod tests {
         let mut question = yes_no_question(1);
         question.answer = Some(Answer::new("yes"));
         status.questions = vec![question];
-        assert_eq!(decide(&status, None), show(ScreenKind::Overview));
+        assert_eq!(decide(&status, None, true), show(ScreenKind::Overview));
     }
 
     #[test]
@@ -138,7 +160,10 @@ mod tests {
         for stage in [Stage::Finished, Stage::Failed] {
             let mut status = idle_status();
             status.status.stage = stage;
-            assert_eq!(decide(&status, Some(ScreenKind::Monitor)), Decision::Exit);
+            assert_eq!(
+                decide(&status, Some(ScreenKind::Monitor), true),
+                Decision::Exit
+            );
         }
     }
 
@@ -146,36 +171,71 @@ mod tests {
     fn test_finished_but_busy() {
         let mut status = busy_status();
         status.status.stage = Stage::Finished;
-        assert_eq!(decide(&status, None), show(ScreenKind::Monitor));
+        assert_eq!(decide(&status, None, true), show(ScreenKind::Monitor));
     }
 
     #[test]
     fn test_installing_without_progress() {
         let mut status = idle_status();
         status.status.stage = Stage::Installing;
-        assert_eq!(decide(&status, None), show(ScreenKind::Monitor));
+        assert_eq!(decide(&status, None, true), show(ScreenKind::Monitor));
     }
 
     #[test]
     fn test_no_product() {
         let mut status = idle_status();
         status.system_info.product_id = None;
-        assert_eq!(decide(&status, None), show(ScreenKind::NoProduct));
+        assert_eq!(decide(&status, None, true), show(ScreenKind::NoProduct));
         assert_eq!(
-            decide(&status, Some(ScreenKind::Overview)),
+            decide(&status, Some(ScreenKind::Overview), true),
             show(ScreenKind::NoProduct)
         );
     }
 
     #[test]
-    fn test_product_selected() {
-        assert_eq!(decide(&idle_status(), None), show(ScreenKind::Overview));
+    fn test_nothing_configured_yet() {
+        let mut status = idle_status();
+        status.system_info.product_id = None;
+        assert_eq!(decide(&status, None, false), show(ScreenKind::L10n));
         assert_eq!(
-            decide(&idle_status(), Some(ScreenKind::Monitor)),
+            decide(&status, Some(ScreenKind::Monitor), false),
+            show(ScreenKind::L10n)
+        );
+        // With a product, the localization settings do not matter.
+        assert_eq!(
+            decide(&idle_status(), None, false),
+            show(ScreenKind::Overview)
+        );
+    }
+
+    #[test]
+    fn test_keep_l10n_screen_while_idle() {
+        let mut no_product = idle_status();
+        no_product.system_info.product_id = None;
+        for status in [idle_status(), issues_status(), no_product] {
+            assert_eq!(
+                decide(&status, Some(ScreenKind::L10n), true),
+                show(ScreenKind::L10n)
+            );
+        }
+        assert_eq!(
+            decide(&busy_status(), Some(ScreenKind::L10n), true),
+            show(ScreenKind::Monitor)
+        );
+    }
+
+    #[test]
+    fn test_product_selected() {
+        assert_eq!(
+            decide(&idle_status(), None, true),
             show(ScreenKind::Overview)
         );
         assert_eq!(
-            decide(&idle_status(), Some(ScreenKind::NoProduct)),
+            decide(&idle_status(), Some(ScreenKind::Monitor), true),
+            show(ScreenKind::Overview)
+        );
+        assert_eq!(
+            decide(&idle_status(), Some(ScreenKind::NoProduct), true),
             show(ScreenKind::Overview)
         );
     }
@@ -183,11 +243,11 @@ mod tests {
     #[test]
     fn test_keep_issues_screen_while_there_are_issues() {
         assert_eq!(
-            decide(&issues_status(), Some(ScreenKind::Issues)),
+            decide(&issues_status(), Some(ScreenKind::Issues), true),
             show(ScreenKind::Issues)
         );
         assert_eq!(
-            decide(&idle_status(), Some(ScreenKind::Issues)),
+            decide(&idle_status(), Some(ScreenKind::Issues), true),
             show(ScreenKind::Overview)
         );
     }
@@ -195,11 +255,11 @@ mod tests {
     #[test]
     fn test_keep_install_screen_while_there_are_no_issues() {
         assert_eq!(
-            decide(&idle_status(), Some(ScreenKind::Install)),
+            decide(&idle_status(), Some(ScreenKind::Install), true),
             show(ScreenKind::Install)
         );
         assert_eq!(
-            decide(&issues_status(), Some(ScreenKind::Install)),
+            decide(&issues_status(), Some(ScreenKind::Install), true),
             show(ScreenKind::Overview)
         );
     }

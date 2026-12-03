@@ -47,13 +47,14 @@ pub fn actions(kind: ScreenKind, status: &InstallationStatus) -> Vec<Action> {
         ScreenKind::Issues => vec![Action::Back, Action::Configure, Action::Quit],
         ScreenKind::Install => vec![Action::Confirm, Action::Back],
         ScreenKind::NoProduct => vec![Action::EditJson, Action::Quit],
+        ScreenKind::L10n => super::l10n::ACTIONS.to_vec(),
         ScreenKind::Monitor => vec![],
     }
 }
 
 /// Items of the configure menu.
 pub fn configure_items() -> Vec<Action> {
-    vec![Action::EditJson]
+    vec![Action::Language, Action::EditJson]
 }
 
 /// Header of the overview screen.
@@ -99,7 +100,8 @@ impl IdleScreen<'_> {
             ),
             // TRANSLATORS: TUI header when no product is selected
             ScreenKind::NoProduct => gettext("No product is selected yet."),
-            ScreenKind::Monitor => String::new(),
+            // Rendered by their own widgets.
+            ScreenKind::Monitor | ScreenKind::L10n => String::new(),
         }
     }
 
@@ -109,7 +111,7 @@ impl IdleScreen<'_> {
             ScreenKind::Issues => self.issues_content(),
             ScreenKind::Install => self.install_content(),
             ScreenKind::NoProduct => no_product_content(),
-            ScreenKind::Monitor => vec![],
+            ScreenKind::Monitor | ScreenKind::L10n => vec![],
         }
     }
 

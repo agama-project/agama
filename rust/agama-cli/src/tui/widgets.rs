@@ -43,6 +43,8 @@ pub enum Action {
     Back,
     Confirm,
     EditJson,
+    Language,
+    Continue,
     EditAgain,
     Discard,
     Dismiss,
@@ -66,6 +68,10 @@ impl Action {
             Action::Confirm => gettext("Confirm"),
             // TRANSLATORS: TUI action, opens the configuration in a text editor
             Action::EditJson => gettext("Edit JSON configuration"),
+            // TRANSLATORS: TUI action, opens the language and keyboard screen
+            Action::Language => gettext("Language and keyboard"),
+            // TRANSLATORS: TUI action, applies the language and keyboard and goes on
+            Action::Continue => gettext("Continue"),
             // TRANSLATORS: TUI action, opens again the editor with the invalid configuration
             Action::EditAgain => gettext("Edit again"),
             // TRANSLATORS: TUI action, throws away the edited configuration
@@ -85,6 +91,8 @@ impl Action {
             Action::Back => KeyCode::Char('b'),
             Action::Confirm => KeyCode::Char('c'),
             Action::EditJson => KeyCode::Char('e'),
+            Action::Language => KeyCode::Char('l'),
+            Action::Continue => KeyCode::Char('c'),
             Action::EditAgain => KeyCode::Char('e'),
             Action::Discard => KeyCode::Char('d'),
             Action::Dismiss => KeyCode::Enter,

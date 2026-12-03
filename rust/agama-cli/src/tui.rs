@@ -27,6 +27,9 @@ mod app;
 mod data;
 mod editor;
 mod input;
+mod l10n;
+mod languages;
+mod pickers;
 mod screens;
 mod summary;
 mod terminal;
@@ -45,7 +48,8 @@ use crate::{
     monitor::fetch_products,
     status::StatusReport,
 };
-use app::{App, Command, Exit, HttpBackend, Message};
+use app::{App, AppSettings, Command, Exit, HttpBackend, Message};
+use data::UserConfig;
 use input::Input;
 pub use terminal::ensure_terminal;
 use terminal::Tui;
@@ -70,8 +74,16 @@ pub async fn run(http: BaseHTTPClient, ws: WebSocketClient) -> anyhow::Result<()
         }
     });
 
+    // The screen choice depends on whether the localization was configured.
+    let l10n_configured = UserConfig::fetch(&http).await?.has_l10n();
+    let settings = AppSettings {
+        local: is_local(&http.base_url),
+        l10n_configured,
+        language: languages::initial_language(),
+    };
+
     let backend = HttpBackend { http: http.clone() };
-    let mut app = App::new(backend, sender.clone(), status, products);
+    let mut app = App::new(backend, sender.clone(), status, products, settings);
     if let Some(exit) = app.refresh_screen() {
         return report(exit);
     }
@@ -147,6 +159,18 @@ async fn edit(
     Ok(app.apply_edit(outcome).await)
 }
 
+/// Whether the URL points to this machine (as the web UI does, plus IPv6 loopback).
+///
+/// The keyboard of the installer can only be changed in that case.
+fn is_local(url: &url::Url) -> bool {
+    match url.host() {
+        Some(url::Host::Domain(domain)) => domain == "localhost",
+        Some(url::Host::Ipv4(ip)) => ip.is_loopback(),
+        Some(url::Host::Ipv6(ip)) => ip.is_loopback(),
+        None => false,
+    }
+}
+
 /// Reports why the TUI finished.
 fn report(exit: Exit) -> anyhow::Result<()> {
     match exit {
@@ -162,5 +186,25 @@ fn report(exit: Exit) -> anyhow::Result<()> {
             crate::monitor::MonitorError::Disconnected,
             error
         )),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn local(url: &str) -> bool {
+        is_local(&url::Url::parse(url).unwrap())
+    }
+
+    #[test]
+    fn test_is_local() {
+        assert!(local("http://localhost/api/"));
+        assert!(local("https://127.0.0.1/api/"));
+        assert!(local("http://127.1.2.3:8080/api/"));
+        assert!(local("http://[::1]/api/"));
+        assert!(!local("https://192.168.1.10/api/"));
+        assert!(!local("https://agama.example.net/api/"));
+        assert!(!local("http://[fe80::1]/api/"));
     }
 }
