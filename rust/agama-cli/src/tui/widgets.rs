@@ -53,6 +53,16 @@ pub enum Action {
     EditAgain,
     Discard,
     Dismiss,
+    /// Opens the form to edit the selected network connection.
+    EditConnection,
+    /// Opens the form to connect to the selected Wi-Fi network (or connects from the form).
+    Connect,
+    /// Moves between the connections and the Wi-Fi networks.
+    SwitchList,
+    /// Accepts the values of a form.
+    Accept,
+    /// Closes a form without sending anything.
+    Cancel,
 }
 
 impl Action {
@@ -89,6 +99,17 @@ impl Action {
             Action::Discard => gettext("Discard"),
             // TRANSLATORS: TUI action, closes a message
             Action::Dismiss => gettext("Close"),
+            // TRANSLATORS: TUI action, edits the selected network connection
+            Action::EditConnection => gettext("Edit"),
+            // TRANSLATORS: TUI action, connects to the selected Wi-Fi network
+            Action::Connect => gettext("Connect"),
+            // TRANSLATORS: TUI action, moves between the network connections and the Wi-Fi
+            // networks
+            Action::SwitchList => gettext("Switch"),
+            // TRANSLATORS: TUI action, sends the values of a form
+            Action::Accept => gettext("Accept"),
+            // TRANSLATORS: TUI action, closes a form without changing anything
+            Action::Cancel => gettext("Cancel"),
         }
     }
 
@@ -109,6 +130,9 @@ impl Action {
             Action::EditAgain => KeyCode::Char('e'),
             Action::Discard => KeyCode::Char('d'),
             Action::Dismiss => KeyCode::Enter,
+            Action::EditConnection | Action::Connect | Action::Accept => KeyCode::Enter,
+            Action::SwitchList => KeyCode::Tab,
+            Action::Cancel => KeyCode::Esc,
         }
     }
 
@@ -118,6 +142,10 @@ impl Action {
             KeyCode::Char(c) => c.to_ascii_uppercase().to_string(),
             // TRANSLATORS: name of the Enter key, shown in the TUI footer
             KeyCode::Enter => gettext("Enter"),
+            // TRANSLATORS: name of the Tab key, shown in the TUI footer
+            KeyCode::Tab => gettext("Tab"),
+            // TRANSLATORS: name of the Escape key, shown in the TUI footer
+            KeyCode::Esc => gettext("Esc"),
             _ => String::new(),
         }
     }
@@ -126,16 +154,21 @@ impl Action {
 /// Finds the action triggered by a key among the available ones.
 ///
 /// Letters are case-insensitive. `Esc` triggers [Action::Back], [Action::Discard] or
-/// [Action::Dismiss] when available.
+/// [Action::Dismiss] or [Action::Cancel] when available.
 pub fn action_for_key(key: &KeyEvent, available: &[Action]) -> Option<Action> {
     if key.kind != KeyEventKind::Press {
         return None;
     }
 
     if key.code == KeyCode::Esc {
-        return [Action::Back, Action::Discard, Action::Dismiss]
-            .into_iter()
-            .find(|a| available.contains(a));
+        return [
+            Action::Back,
+            Action::Discard,
+            Action::Dismiss,
+            Action::Cancel,
+        ]
+        .into_iter()
+        .find(|a| available.contains(a));
     }
 
     let code = match key.code {

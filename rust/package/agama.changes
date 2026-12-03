@@ -22,6 +22,11 @@ Thu Dec  3 12:00:00 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.de>
   the language, quick setup and configure menu, showing the
   connections of the installer, the addresses in use and the
   visible Wi-Fi networks.
+- Allow changing the network from the "agama tui" network screen:
+  edit the IP settings of a connection (automatic or static
+  addresses, gateway and DNS) and connect to a visible Wi-Fi
+  network, asking for confirmation before changing the connection
+  a remote session uses.
 
 -------------------------------------------------------------------
 Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>

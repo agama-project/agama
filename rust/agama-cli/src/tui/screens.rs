@@ -47,9 +47,8 @@ pub fn actions(kind: ScreenKind, status: &InstallationStatus) -> Vec<Action> {
         ScreenKind::Issues => vec![Action::Back, Action::Configure, Action::Quit],
         ScreenKind::Install => vec![Action::Confirm, Action::Back],
         ScreenKind::L10n => super::l10n::ACTIONS.to_vec(),
-        // Own actions (see the quick setup state).
-        ScreenKind::QuickSetup | ScreenKind::Monitor => vec![],
-        ScreenKind::Network => super::network::ACTIONS.to_vec(),
+        // Own actions (see the quick setup and network states).
+        ScreenKind::QuickSetup | ScreenKind::Monitor | ScreenKind::Network => vec![],
     }
 }
 

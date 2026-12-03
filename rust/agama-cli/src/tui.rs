@@ -31,6 +31,8 @@ mod inputs;
 mod l10n;
 mod languages;
 mod network;
+mod network_config;
+mod network_form;
 mod pickers;
 mod quick_setup;
 mod screens;
@@ -79,10 +81,17 @@ pub async fn run(http: BaseHTTPClient, ws: WebSocketClient) -> anyhow::Result<()
 
     // The screen choice depends on whether the localization was configured.
     let l10n_configured = UserConfig::fetch(&http).await?.has_l10n();
+    let local = is_local(&http.base_url);
+    let remote_addresses = if local {
+        vec![]
+    } else {
+        host_addresses(&http.base_url).await
+    };
     let settings = AppSettings {
-        local: is_local(&http.base_url),
+        local,
         l10n_configured,
         language: languages::initial_language(),
+        remote_addresses,
     };
 
     let backend = HttpBackend { http: http.clone() };
@@ -174,6 +183,27 @@ fn is_local(url: &url::Url) -> bool {
     }
 }
 
+/// Addresses of the host of the URL (names are resolved; nothing if that fails).
+async fn host_addresses(url: &url::Url) -> Vec<std::net::IpAddr> {
+    let port = url.port_or_known_default().unwrap_or(443);
+    match url.host() {
+        Some(url::Host::Ipv4(ip)) => vec![ip.into()],
+        Some(url::Host::Ipv6(ip)) => vec![ip.into()],
+        Some(url::Host::Domain(domain)) => {
+            let lookup = tokio::net::lookup_host((domain, port));
+            match tokio::time::timeout(std::time::Duration::from_secs(3), lookup).await {
+                Ok(Ok(addresses)) => {
+                    let mut ips: Vec<std::net::IpAddr> = addresses.map(|a| a.ip()).collect();
+                    ips.dedup();
+                    ips
+                }
+                _ => vec![],
+            }
+        }
+        None => vec![],
+    }
+}
+
 /// Reports why the TUI finished.
 fn report(exit: Exit) -> anyhow::Result<()> {
     match exit {
@@ -198,6 +228,26 @@ mod tests {
 
     fn local(url: &str) -> bool {
         is_local(&url::Url::parse(url).unwrap())
+    }
+
+    #[tokio::test]
+    async fn test_host_addresses() {
+        let addresses = |url: &str| {
+            let url = url::Url::parse(url).unwrap();
+            async move { host_addresses(&url).await }
+        };
+        assert_eq!(
+            addresses("https://192.168.122.10/api/").await,
+            ["192.168.122.10".parse::<std::net::IpAddr>().unwrap()]
+        );
+        assert_eq!(
+            addresses("http://[fd00::10]:8080/api/").await,
+            ["fd00::10".parse::<std::net::IpAddr>().unwrap()]
+        );
+        assert!(addresses("http://localhost/api/")
+            .await
+            .iter()
+            .all(|ip| ip.is_loopback()));
     }
 
     #[test]
