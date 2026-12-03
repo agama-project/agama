@@ -39,7 +39,7 @@ use crate::{
     context::InstallationContext, show_progress, GlobalOpts,
 };
 
-const DEFAULT_EDITOR: &str = "/usr/bin/vi";
+pub(crate) const DEFAULT_EDITOR: &str = "/usr/bin/vi";
 
 pub fn build_config_cmd() -> Command {
     // TRANSLATORS: CLI help for: agama config
@@ -240,9 +240,7 @@ pub async fn run(sub_matches: &ArgMatches, opts: GlobalOpts) -> anyhow::Result<(
             let editor = matches.get_one::<String>("editor").cloned();
             let (http_client, ws) = build_clients(api_url, opts.insecure).await?;
             let response: serde_json::Value = http_client.get("/config").await?;
-            let editor = editor
-                .or_else(|| std::env::var("EDITOR").ok())
-                .unwrap_or(DEFAULT_EDITOR.to_string());
+            let editor = select_editor(editor);
             let result = edit(&http_client, &response, &editor).await?;
             patch_config(&http_client, result).await?;
             monitor_progress(http_client, ws).await?;
@@ -253,7 +251,7 @@ pub async fn run(sub_matches: &ArgMatches, opts: GlobalOpts) -> anyhow::Result<(
     Ok(())
 }
 
-async fn patch_config(
+pub(crate) async fn patch_config(
     http_client: &BaseHTTPClient,
     model: serde_json::Value,
 ) -> Result<(), anyhow::Error> {
@@ -403,6 +401,59 @@ async fn from_json_or_jsonnet(
     }
 }
 
+/// Returns the editor to use.
+///
+/// It uses the given editor, if any. Otherwise, it honors the EDITOR environment variable and,
+/// as a last resort, it falls back to [DEFAULT_EDITOR].
+///
+/// * `editor`: explicitly requested editor.
+pub(crate) fn select_editor(editor: Option<String>) -> String {
+    editor
+        .or_else(|| {
+            std::env::var("EDITOR")
+                .ok()
+                .filter(|e| !e.trim().is_empty())
+        })
+        .unwrap_or(DEFAULT_EDITOR.to_string())
+}
+
+/// Opens the given text in an external editor and returns the edited text.
+///
+/// Returns `Ok(None)` if the editor finished with an error code, and an error if the editor
+/// could not be started or the file could not be written or read.
+///
+/// * `text`: text to edit.
+/// * `editor`: editor command.
+pub(crate) fn edit_text(text: &str, editor: &str) -> anyhow::Result<Option<String>> {
+    let mut file = Builder::new().suffix(".json").tempfile()?;
+    let path = PathBuf::from(file.path());
+    write!(file, "{}", text)?;
+    file.flush()?;
+
+    let mut base_command = editor_command(editor);
+    let command = base_command.arg(path.as_os_str());
+    let status = command.status().context(format!("Running {:?}", command))?;
+    if !status.success() {
+        return Ok(None);
+    }
+
+    let updated =
+        std::fs::read_to_string(&path).context(format!("Reading from file {:?}", path))?;
+    Ok(Some(updated))
+}
+
+/// Validates an edited configuration and returns it as JSON.
+///
+/// * `http_client`: for invoking validation of the edited text.
+/// * `text`: edited configuration.
+pub(crate) async fn validate_text(
+    http_client: &BaseHTTPClient,
+    text: &str,
+) -> anyhow::Result<serde_json::Value> {
+    validate(http_client, CliInput::Full(text.to_string())).await?;
+    Ok(serde_json::from_str(text)?)
+}
+
 /// Edit the installation settings using an external editor.
 ///
 /// If the editor does not return a successful error code, it returns an error.
@@ -416,24 +467,13 @@ async fn edit(
     editor: &str,
 ) -> anyhow::Result<serde_json::Value> {
     let original = serde_json::to_string_pretty(model)?;
-    let mut file = Builder::new().suffix(".json").tempfile()?;
-    let path = PathBuf::from(file.path());
-    write!(file, "{}", original)?;
-
-    let mut base_command = editor_command(editor);
-    let command = base_command.arg(path.as_os_str());
-    let status = command.status().context(format!("Running {:?}", command))?;
     // TODO: do nothing if the content of the file is unchanged
-    if status.success() {
-        let updated =
-            std::fs::read_to_string(&path).context(format!("Reading from file {:?}", path))?;
-        validate(http_client, CliInput::Full(updated.clone())).await?;
-        return Ok(serde_json::from_str(&updated)?);
+    match edit_text(&original, editor)? {
+        Some(updated) => validate_text(http_client, &updated).await,
+        None => Err(anyhow!(gettext(
+            "Ignoring the changes because the editor was closed with an error code."
+        ))),
     }
-
-    Err(anyhow!(gettext(
-        "Ignoring the changes because the editor was closed with an error code."
-    )))
 }
 
 /// Return the Command to run the editor.
@@ -457,4 +497,36 @@ async fn monitor_progress(http: BaseHTTPClient, ws: WebSocketClient) -> anyhow::
     show_progress(http, ws, true).await?;
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_edit_text_returns_edited_text() {
+        let edited = edit_text("{\"a\": 1}", "sed -i s/1/2/").unwrap();
+        assert_eq!(edited.as_deref(), Some("{\"a\": 2}"));
+    }
+
+    #[test]
+    fn test_edit_text_unchanged() {
+        let edited = edit_text("{\"a\": 1}", "true").unwrap();
+        assert_eq!(edited.as_deref(), Some("{\"a\": 1}"));
+    }
+
+    #[test]
+    fn test_edit_text_editor_fails() {
+        assert_eq!(edit_text("{}", "false").unwrap(), None);
+    }
+
+    #[test]
+    fn test_edit_text_missing_editor() {
+        assert!(edit_text("{}", "/does/not/exist").is_err());
+    }
+
+    #[test]
+    fn test_select_editor() {
+        assert_eq!(select_editor(Some("nano".to_string())), "nano");
+    }
 }

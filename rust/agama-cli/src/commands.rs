@@ -136,6 +136,22 @@ pub fn build_monitor_cmd() -> Command {
     Command::new("monitor").about(about)
 }
 
+pub fn build_tui_cmd() -> Command {
+    // TRANSLATORS: CLI help for: agama tui
+    let about = gettext("Interactive terminal interface to configure and start the installation");
+    let long_about = make_long(
+        &about,
+        // TRANSLATORS: CLI help for: agama tui (details)
+        &gettext(
+            "\
+            It displays a summary of the installation settings, the list of issues and the actions \
+            to perform, and allows editing the configuration and starting the installation. \
+            While Agama is busy, it shows the progress and the questions to answer.",
+        ),
+    );
+    Command::new("tui").about(about).long_about(long_about)
+}
+
 pub fn build_status_cmd() -> Command {
     Command::new("status")
         // TRANSLATORS: CLI help for: agama status

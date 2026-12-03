@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Dec  3 12:00:00 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.de>
+
+- Add the "agama tui" command, a full-screen terminal interface to
+  review the installation settings and issues, edit the JSON
+  configuration and start the installation. It shows the monitor
+  whenever Agama is busy or asks a question.
+- Turn the monitor into a reusable screen, keeping the behavior of
+  "agama monitor", "agama install", "agama probe" and
+  "agama config edit".
+
+-------------------------------------------------------------------
 Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
 - Support setting the bootloader type (grub2, systemd-boot, none)
