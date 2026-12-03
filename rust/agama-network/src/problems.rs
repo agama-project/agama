@@ -75,10 +75,13 @@ fn holds(problem: &Problem, state: &NetworkState) -> bool {
         return false;
     };
     match problem.class {
-        ProblemClass::DeactivationFailed => conn.state != ConnectionState::Deactivated,
+        // A later configuration that asks for the opposite makes the problem moot.
+        ProblemClass::DeactivationFailed => {
+            !conn.is_up() && conn.state != ConnectionState::Deactivated
+        }
         ProblemClass::RemoveFailed => true,
         ProblemClass::ActivationFailed | ProblemClass::ActivationTimeout => {
-            conn.state != ConnectionState::Activated
+            !conn.is_down() && conn.state != ConnectionState::Activated
         }
         // Problems about the configuration are handled by `is_about_config`.
         ProblemClass::ConfigRejected | ProblemClass::ConfigNotApplied => false,
@@ -345,15 +348,15 @@ mod tests {
     #[test]
     fn test_merge_keeps_problems_of_other_operations() {
         let eth0 = ethernet("eth0", ConnectionState::Activated);
-        let old = vec![deactivation_failed(&eth0, "busy")];
+        let old = vec![remove_failed(&eth0, "busy")];
         let state = state_with(vec![eth0.clone()]);
 
-        // A new activation problem does not replace the deactivation one...
+        // A new activation problem does not replace the removal one...
         let problems = merge(&old, vec![activation_timeout(&eth0)], &state);
         assert_eq!(
             classes(&problems),
             [
-                (ProblemClass::DeactivationFailed, Some("eth0")),
+                (ProblemClass::RemoveFailed, Some("eth0")),
                 (ProblemClass::ActivationTimeout, Some("eth0"))
             ]
         );
@@ -372,9 +375,32 @@ mod tests {
     }
 
     #[test]
+    fn test_still_present_ignores_problems_the_configuration_no_longer_asks_for() {
+        let mut eth0 = ethernet("eth0", ConnectionState::Deactivated);
+        let mut eth1 = ethernet("eth1", ConnectionState::Activated);
+        let problems = vec![
+            activation_failed(&eth0, None),
+            deactivation_failed(&eth1, "busy"),
+        ];
+
+        // Both connections are still wanted as they were when the operation failed.
+        eth0.set_up();
+        eth1.set_down();
+        let state = state_with(vec![eth0.clone(), eth1.clone()]);
+        assert_eq!(still_present(&problems, &state).len(), 2);
+
+        // Now the configuration asks for the opposite, so the problems are moot.
+        eth0.set_down();
+        eth1.set_up();
+        let state = state_with(vec![eth0, eth1]);
+        assert!(still_present(&problems, &state).is_empty());
+    }
+
+    #[test]
     fn test_still_present() {
         let eth0 = ethernet("eth0", ConnectionState::Activated);
-        let eth1 = ethernet("eth1", ConnectionState::Activated);
+        let mut eth1 = ethernet("eth1", ConnectionState::Activated);
+        eth1.set_down();
         let problems = vec![
             activation_failed(&eth0, None),
             deactivation_failed(&eth1, "busy"),
