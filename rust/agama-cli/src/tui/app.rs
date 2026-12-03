@@ -139,6 +139,8 @@ pub trait Backend {
     async fn fetch_license(&self, id: &str) -> anyhow::Result<LicenseContent>;
     /// Reads the storage config in use (the one set or the one generated for the product).
     async fn fetch_storage_config(&self) -> anyhow::Result<Option<serde_json::Value>>;
+    /// Asks Agama to probe the storage devices (they are not known until a product is set).
+    async fn probe_storage(&self) -> anyhow::Result<()>;
 }
 
 /// [Backend] using the HTTP API.
@@ -210,6 +212,14 @@ impl Backend for HttpBackend {
         let config: serde_json::Value = self.http.get("/extended_config").await?;
         Ok(config.get("storage").filter(|s| !s.is_null()).cloned())
     }
+
+    async fn probe_storage(&self) -> anyhow::Result<()> {
+        let action = agama_utils::api::Action::Probe {
+            only: Some(vec![agama_utils::api::scope::Scope::Storage]),
+        };
+        self.http.post_void("/action", &action).await?;
+        Ok(())
+    }
 }
 
 /// TUI application state.
@@ -240,6 +250,8 @@ pub struct App<B: Backend> {
     /// an operation started by the TUI) while the user was on the language or quick setup
     /// screen. E.g., picking a language makes Agama adapt the proposal to it.
     resume_screen: Option<ScreenKind>,
+    /// Whether the storage probing was already requested for quick setup.
+    storage_probe_requested: bool,
 }
 
 impl<B: Backend> App<B> {
@@ -276,6 +288,7 @@ impl<B: Backend> App<B> {
             quick_setup_without_product: false,
             product_wait: None,
             resume_screen: None,
+            storage_probe_requested: false,
         }
     }
 
@@ -375,7 +388,32 @@ impl<B: Backend> App<B> {
         if command == Command::None && self.pending_storage.is_some() {
             return self.send_pending_storage().await;
         }
+        if command == Command::None {
+            self.probe_storage_if_needed().await;
+        }
         command
+    }
+
+    /// Without a product, Agama does not probe the storage devices, so quick setup could not
+    /// offer any disk: ask for it once. Agama gets busy for a moment (the monitor is displayed)
+    /// and quick setup comes back with the disks.
+    async fn probe_storage_if_needed(&mut self) {
+        let Some(data) = self.data.as_ref() else {
+            return;
+        };
+        if self.storage_probe_requested
+            || self.screen != ScreenKind::QuickSetup
+            || data.system.storage.probed
+            || self.status().has_product()
+            || is_busy(self.status())
+        {
+            return;
+        }
+        self.storage_probe_requested = true;
+        if let Err(error) = self.backend.probe_storage().await {
+            // TRANSLATORS: title of a TUI error message
+            self.show_message(gettext("Could not read the disks"), error);
+        }
     }
 
     async fn handle_message(&mut self, message: Message) -> Command {
@@ -389,6 +427,9 @@ impl<B: Backend> App<B> {
                         self.l10n_configured |= data.user_config.has_l10n();
                         if self.screen == ScreenKind::QuickSetup && self.quick_setup.is_none() {
                             self.quick_setup = Some(QuickSetup::new(&data));
+                        }
+                        if let Some(screen) = self.quick_setup.as_mut() {
+                            screen.data_updated(&data);
                         }
                         self.data = Some(data);
                         self.data_error = None;
@@ -959,6 +1000,7 @@ mod tests {
         languages: Vec<String>,
         puts: Vec<serde_json::Value>,
         licenses: Vec<String>,
+        storage_probes: usize,
     }
 
     #[derive(Clone)]
@@ -1049,6 +1091,11 @@ mod tests {
 
         async fn fetch_storage_config(&self) -> anyhow::Result<Option<serde_json::Value>> {
             Ok(self.storage.clone())
+        }
+
+        async fn probe_storage(&self) -> anyhow::Result<()> {
+            self.calls.lock().unwrap().storage_probes += 1;
+            Ok(())
         }
     }
 
@@ -1885,5 +1932,61 @@ mod tests {
             quick_setup_values(&app).product.as_deref(),
             Some("Tumbleweed")
         );
+    }
+    #[tokio::test]
+    async fn test_quick_setup_probes_the_storage_without_disks() {
+        let backend = FakeBackend::new();
+        let (mut app, _rx) =
+            app_with_settings(backend.clone(), no_product_status(), settings(true, true));
+        let mut data = quick_setup_data(serde_json::json!({ "l10n": {} }));
+        let probed = data.system.storage.clone();
+        data.system.storage = Default::default();
+        app.update(Message::Data(Box::new(Ok(data.clone())))).await;
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        assert_eq!(backend.calls.lock().unwrap().storage_probes, 1);
+
+        // Agama probes: monitor, then quick setup again with the disks.
+        let mut busy = busy_status();
+        busy.system_info.product_id = None;
+        app.update(status(busy)).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        app.update(status(no_product_status())).await;
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        // A single candidate disk is preselected once known.
+        let mut storage = probed;
+        storage.candidate_drives = vec![3];
+        data.system.storage = storage;
+        app.update(Message::Data(Box::new(Ok(data)))).await;
+        assert_eq!(quick_setup_values(&app).disk.as_deref(), Some("/dev/sdb"));
+        assert_eq!(backend.calls.lock().unwrap().storage_probes, 1);
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_probes_the_storage_only_once() {
+        let backend = FakeBackend::new();
+        let (mut app, _rx) =
+            app_with_settings(backend.clone(), no_product_status(), settings(true, true));
+        let mut data = quick_setup_data(serde_json::json!({ "l10n": {} }));
+        data.system.storage = Default::default();
+        app.update(Message::Data(Box::new(Ok(data.clone())))).await;
+        app.update(Message::Data(Box::new(Ok(data)))).await;
+        assert_eq!(backend.calls.lock().unwrap().storage_probes, 1);
+    }
+
+    #[tokio::test]
+    async fn test_no_storage_probe_with_a_product() {
+        let mut data = quick_setup_data(serde_json::json!({ "product": { "id": "Tumbleweed" } }));
+        data.system.storage = Default::default();
+        let backend = FakeBackend::new();
+        let (mut app, _rx) = app_with_settings(
+            backend.clone(),
+            with_product("Tumbleweed"),
+            settings(true, true),
+        );
+        app.update(Message::Data(Box::new(Ok(data)))).await;
+        app.update(char('c')).await;
+        app.update(char('s')).await;
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        assert_eq!(backend.calls.lock().unwrap().storage_probes, 0);
     }
 }
