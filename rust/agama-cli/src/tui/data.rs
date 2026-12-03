@@ -142,6 +142,15 @@ pub struct StorageSystem {
     pub devices: Vec<Device>,
     /// Devices (sids) where the system can be installed.
     pub candidate_drives: Vec<u64>,
+    /// Whether the storage devices were probed. The server leaves the storage section out of
+    /// `/system` until then (it probes them when a product is set or on a probe action).
+    #[serde(skip_deserializing, default = "probed")]
+    pub probed: bool,
+}
+
+/// Value of [StorageSystem::probed] when the section is present.
+fn probed() -> bool {
+    true
 }
 
 impl StorageSystem {
@@ -683,6 +692,14 @@ mod tests {
         assert!(config.has_l10n());
         let config: UserConfig = serde_json::from_value(json!({ "l10n": null })).unwrap();
         assert!(!config.has_l10n());
+    }
+
+    #[test]
+    fn test_storage_probed() {
+        let system: System = serde_json::from_value(json!({ "storage": {} })).unwrap();
+        assert!(system.storage.probed);
+        let system: System = serde_json::from_value(json!({ "products": [] })).unwrap();
+        assert!(!system.storage.probed);
     }
 
     #[test]

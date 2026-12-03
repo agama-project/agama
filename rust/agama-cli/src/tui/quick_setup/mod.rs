@@ -334,6 +334,16 @@ impl QuickSetup {
         fields
     }
 
+    /// Adapts the state to new data: a single candidate disk is preselected once the disks are
+    /// known (they may be read after the screen is displayed).
+    pub fn data_updated(&mut self, data: &ScreenData) {
+        if self.disk.is_none() && self.custom_storage.is_empty() {
+            if let [single] = data.system.storage.candidate_disks().as_slice() {
+                self.disk = Some(single.name.clone());
+            }
+        }
+    }
+
     /// Footer actions.
     pub fn actions(&self) -> Vec<Action> {
         let mut actions = vec![Action::Continue];
