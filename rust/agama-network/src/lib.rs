@@ -269,6 +269,33 @@ mod tests {
 
     #[test_context(Context)]
     #[tokio::test]
+    async fn test_keep_problems_when_applying_what_the_system_reports(
+        ctx: &mut Context,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        let eth0 = stacked_connections().remove(0);
+        ctx.adapter
+            .set_problems(vec![problems::activation_failed(&eth0, None)]);
+        ctx.handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await?;
+
+        // A client that changes something else sends back the configuration it got, in which
+        // the connections that are not active (e.g. the one that failed) are down.
+        let mut connections = stacked_connections();
+        connections.iter_mut().for_each(|c| c.set_down());
+        let state = NetworkState::new(None, GeneralState::default(), vec![], vec![], connections);
+        let config: Config = state.try_into().unwrap();
+        ctx.adapter.set_problems(vec![]);
+        ctx.handler.call(message::SetConfig::new(config)).await?;
+
+        let system = ctx.handler.call(message::GetSystem).await?;
+        let classes: Vec<_> = system.problems.iter().map(|p| p.class).collect();
+        assert_eq!(classes, [ProblemClass::ActivationFailed]);
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
     async fn test_report_rejected_config(
         ctx: &mut Context,
     ) -> Result<(), Box<dyn std::error::Error>> {

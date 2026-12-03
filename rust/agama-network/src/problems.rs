@@ -95,32 +95,6 @@ fn holds(problem: &Problem, state: &NetworkState) -> bool {
     }
 }
 
-/// Returns the problems that the configuration to apply no longer makes sense of, e.g. an
-/// activation problem about a connection that is now to be brought down.
-///
-/// It must be given the desired state, before it is replaced by what the system reports: from
-/// then on, the status of a connection only tells whether NetworkManager has it active.
-///
-/// * `problems`: current problems.
-/// * `state`: network state with the configuration to apply.
-pub fn drop_moot(problems: &[Problem], state: &NetworkState) -> Vec<Problem> {
-    let moot = |problem: &Problem| {
-        let Some(conn) = problem
-            .connection
-            .as_deref()
-            .and_then(|id| state.get_connection(id))
-        else {
-            return false;
-        };
-        match problem.class {
-            ProblemClass::ActivationFailed | ProblemClass::ActivationTimeout => conn.is_down(),
-            ProblemClass::DeactivationFailed => conn.is_up(),
-            _ => false,
-        }
-    };
-    problems.iter().filter(|p| !moot(p)).cloned().collect()
-}
-
 /// Returns the problems that are still present in the given state, e.g. after a connection came
 /// up.
 ///
@@ -424,28 +398,6 @@ mod tests {
         let state = state_with(vec![eth0, eth1]);
 
         assert_eq!(still_present(&problems, &state).len(), 2);
-    }
-
-    #[test]
-    fn test_drop_moot() {
-        let mut eth0 = ethernet("eth0", ConnectionState::Deactivated);
-        let mut eth1 = ethernet("eth1", ConnectionState::Activated);
-        let problems = vec![
-            activation_failed(&eth0, None),
-            deactivation_failed(&eth1, "busy"),
-        ];
-
-        // The configuration still asks for the same.
-        eth0.set_up();
-        eth1.set_down();
-        let state = state_with(vec![eth0.clone(), eth1.clone()]);
-        assert_eq!(drop_moot(&problems, &state).len(), 2);
-
-        // Now it asks for the opposite, so the problems are moot.
-        eth0.set_down();
-        eth1.set_up();
-        let state = state_with(vec![eth0, eth1]);
-        assert!(drop_moot(&problems, &state).is_empty());
     }
 
     #[test]
