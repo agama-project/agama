@@ -286,25 +286,28 @@ impl<'a> DropdownField<'a> {
     }
 }
 
+/// Line of a drop-down field: "[label        v]", at least 30 columns wide (limited by `width`).
+pub fn dropdown_line(label: &str, width: u16, focused: bool) -> Line<'static> {
+    let width = (Line::from(label).width() as u16 + 4).max(30).min(width);
+    let text = format!(
+        "[{:<pad$} v]",
+        label,
+        pad = (width as usize).saturating_sub(4)
+    );
+    let mut style = Style::default();
+    if focused {
+        style = style.add_modifier(Modifier::REVERSED);
+    }
+    Line::from(Span::styled(text, style))
+}
+
 impl Widget for DropdownField<'_> {
     fn render(self, area: Rect, buf: &mut Buffer) {
         if self.read_only {
             Paragraph::new(self.label).render(area, buf);
             return;
         }
-        let width = (Line::from(self.label).width() as u16 + 4)
-            .max(30)
-            .min(area.width);
-        let text = format!(
-            "[{:<pad$} v]",
-            self.label,
-            pad = (width as usize).saturating_sub(4)
-        );
-        let mut style = Style::default();
-        if self.focused {
-            style = style.add_modifier(Modifier::REVERSED);
-        }
-        Paragraph::new(Span::styled(text, style)).render(area, buf);
+        Paragraph::new(dropdown_line(self.label, area.width, self.focused)).render(area, buf);
     }
 }
 

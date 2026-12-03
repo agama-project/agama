@@ -70,7 +70,7 @@ applying the rules in the order given by the scenarios.
 #### Scenario: No product selected
 - **WHEN** Agama is idle, still configuring, no product is selected and the configuration has
   localization settings
-- **THEN** the "no product selected" screen is displayed
+- **THEN** the quick setup screen is displayed
 
 #### Scenario: Product selected
 - **WHEN** Agama is idle, still configuring and a product is selected

@@ -38,12 +38,19 @@ use ratatui::{
 use tokio::sync::mpsc;
 
 use super::{
-    data::ScreenData,
+    data::{LicenseContent, ScreenData},
     editor::EditOutcome,
     l10n::{L10nOutcome, L10nScreen, L10nView},
     languages::Language,
+    quick_setup::{
+        settings::{
+            changes_product, config_request, rewrite_storage, sends_storage, ConfigRequest,
+            ExistingContent, Values,
+        },
+        QuickSetup, QuickSetupOutcome, QuickSetupView,
+    },
     screens::{self, IdleScreen},
-    widgets::{action_for_key, Action, Dialog, Footer, Menu, Scroll},
+    widgets::{action_for_key, Action, Dialog, Footer, Menu, Scroll, TextPopup},
     workflow::{decide, Decision, ScreenKind},
 };
 use crate::monitor::{MonitorOutcome, MonitorScreen, Products};
@@ -97,6 +104,10 @@ pub enum Overlay {
     Message { title: String, text: String },
     /// The edited configuration is invalid.
     InvalidConfig { error: String, text: String },
+    /// Text of a license.
+    License { title: String, text: String },
+    /// Confirmation to change the product (it resets the configuration).
+    ConfirmProductChange(Box<Values>),
 }
 
 /// Operations against the server, abstracted to make the application testable.
@@ -122,6 +133,12 @@ pub trait Backend {
     /// Changes the language of the TUI texts. If the locale is not available on this machine,
     /// the language does not change.
     fn set_language(&self, locale: &str);
+    /// Replaces the configuration.
+    async fn put_config(&self, config: serde_json::Value) -> anyhow::Result<()>;
+    /// Reads the text of a license.
+    async fn fetch_license(&self, id: &str) -> anyhow::Result<LicenseContent>;
+    /// Reads the storage config in use (the one set or the one generated for the product).
+    async fn fetch_storage_config(&self) -> anyhow::Result<Option<serde_json::Value>>;
 }
 
 /// [Backend] using the HTTP API.
@@ -179,6 +196,20 @@ impl Backend for HttpBackend {
         // A failure (locale missing on this machine) keeps the current language.
         let _ = gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, locale);
     }
+
+    async fn put_config(&self, config: serde_json::Value) -> anyhow::Result<()> {
+        self.http.put_void("/config", &config).await?;
+        Ok(())
+    }
+
+    async fn fetch_license(&self, id: &str) -> anyhow::Result<LicenseContent> {
+        Ok(self.http.get(&format!("/licenses/{id}")).await?)
+    }
+
+    async fn fetch_storage_config(&self) -> anyhow::Result<Option<serde_json::Value>> {
+        let config: serde_json::Value = self.http.get("/extended_config").await?;
+        Ok(config.get("storage").filter(|s| !s.is_null()).cloned())
+    }
 }
 
 /// TUI application state.
@@ -196,6 +227,19 @@ pub struct App<B: Backend> {
     page: u16,
     l10n: L10nScreen,
     l10n_configured: bool,
+    quick_setup: Option<QuickSetup>,
+    /// Quick setup values whose storage must be sent once Agama reports the product.
+    pending_storage: Option<Box<Values>>,
+    /// Whether the quick setup screen was entered without a product (it gives way to the
+    /// overview once Agama reports one, e.g. set from the JSON editor or another client).
+    quick_setup_without_product: bool,
+    /// Timer started when Agama is idle but does not report the quick setup product yet (it
+    /// is refreshed a bit later than the end of the tasks).
+    product_wait: Option<u64>,
+    /// Screen to go back to after the monitor, when Agama got busy on its own (not because of
+    /// an operation started by the TUI) while the user was on the language or quick setup
+    /// screen. E.g., picking a language makes Agama adapt the proposal to it.
+    resume_screen: Option<ScreenKind>,
 }
 
 impl<B: Backend> App<B> {
@@ -227,6 +271,11 @@ impl<B: Backend> App<B> {
             page: 10,
             l10n: L10nScreen::new(settings.language, settings.local),
             l10n_configured: settings.l10n_configured,
+            quick_setup: None,
+            pending_storage: None,
+            quick_setup_without_product: false,
+            product_wait: None,
+            resume_screen: None,
         }
     }
 
@@ -254,15 +303,35 @@ impl<B: Backend> App<B> {
 
     /// Chooses the screen from Agama's state. Returns the reason to exit, if any.
     pub fn refresh_screen(&mut self) -> Option<Exit> {
-        if self.pending_operation.is_some() {
+        if self.pending_operation.is_some() || self.pending_storage.is_some() {
             self.set_screen(ScreenKind::Monitor);
             return None;
         }
 
-        match decide(self.status(), Some(self.screen), self.l10n_configured) {
+        let current = match self.resume_screen.unwrap_or(self.screen) {
+            ScreenKind::QuickSetup
+                if self.quick_setup_without_product && self.status().has_product() =>
+            {
+                None
+            }
+            screen => Some(screen),
+        };
+        match decide(self.status(), current, self.l10n_configured) {
             Decision::Exit => Some(Exit::Finished(self.status().clone())),
+            Decision::Show(ScreenKind::Monitor) => {
+                if matches!(self.screen, ScreenKind::L10n | ScreenKind::QuickSetup) {
+                    self.resume_screen = Some(self.screen);
+                }
+                self.set_screen(ScreenKind::Monitor);
+                None
+            }
             Decision::Show(kind) => {
-                self.set_screen(kind);
+                if self.resume_screen.take() == Some(kind) {
+                    // Back where the user was, with the choices made so far.
+                    self.screen = kind;
+                } else {
+                    self.set_screen(kind);
+                }
                 None
             }
         }
@@ -276,6 +345,17 @@ impl<B: Backend> App<B> {
         self.scroll = Scroll::default();
         if kind == ScreenKind::L10n {
             self.l10n.reset();
+        }
+        match kind {
+            // The values entered are kept while sending them (and when coming back on errors).
+            ScreenKind::Monitor => {}
+            ScreenKind::QuickSetup => {
+                self.quick_setup_without_product = !self.status().has_product();
+                if self.quick_setup.is_none() {
+                    self.quick_setup = self.data.as_ref().map(QuickSetup::new);
+                }
+            }
+            _ => self.quick_setup = None,
         }
         if kind == ScreenKind::Monitor && matches!(self.overlay, Some(Overlay::Configure { .. })) {
             self.overlay = None;
@@ -291,6 +371,14 @@ impl<B: Backend> App<B> {
 
     /// Handles a message.
     pub async fn update(&mut self, message: Message) -> Command {
+        let command = self.handle_message(message).await;
+        if command == Command::None && self.pending_storage.is_some() {
+            return self.send_pending_storage().await;
+        }
+        command
+    }
+
+    async fn handle_message(&mut self, message: Message) -> Command {
         match message {
             Message::Monitor(update) => self.handle_monitor_update(update),
             Message::Data(result) => {
@@ -299,10 +387,27 @@ impl<B: Backend> App<B> {
                         // Once configured, it stays so: a late answer to an older request must
                         // not bring the language screen back.
                         self.l10n_configured |= data.user_config.has_l10n();
+                        if self.screen == ScreenKind::QuickSetup && self.quick_setup.is_none() {
+                            self.quick_setup = Some(QuickSetup::new(&data));
+                        }
                         self.data = Some(data);
                         self.data_error = None;
                     }
                     Err(error) => self.data_error = Some(error),
+                }
+                Command::None
+            }
+            Message::OperationTimeout(id) if self.product_wait == Some(id) => {
+                self.product_wait = None;
+                if is_busy(self.status()) || self.pending_operation.is_some() {
+                    // Still working: wait again once it is idle.
+                    return Command::None;
+                }
+                if self.pending_storage.take().is_some() {
+                    return self.quick_setup_failed(gettext(
+                        // TRANSLATORS: TUI error message
+                        "The product could not be selected.",
+                    ));
                 }
                 Command::None
             }
@@ -379,6 +484,10 @@ impl<B: Backend> App<B> {
             return self.handle_l10n_key(key).await;
         }
 
+        if self.screen == ScreenKind::QuickSetup {
+            return self.handle_quick_setup_key(key).await;
+        }
+
         let available = screens::actions(self.screen, self.status());
         if let Some(action) = action_for_key(&key, &available) {
             return self.perform(action).await;
@@ -422,6 +531,25 @@ impl<B: Backend> App<B> {
                 if action_for_key(&key, &[Action::Dismiss]).is_some() {
                     self.overlay = None;
                     return Self::exit_or_none(self.refresh_screen());
+                }
+                Command::None
+            }
+            Some(Overlay::License { .. }) => {
+                if matches!(key.code, KeyCode::Esc | KeyCode::Enter | KeyCode::Char('q')) {
+                    self.overlay = None;
+                } else {
+                    self.scroll.handle_key(&key, self.page);
+                }
+                Command::None
+            }
+            Some(Overlay::ConfirmProductChange(values)) => {
+                match action_for_key(&key, &[Action::Confirm, Action::Back]) {
+                    Some(Action::Confirm) => {
+                        self.overlay = None;
+                        self.send_quick_setup(*values).await;
+                    }
+                    Some(Action::Back) => self.overlay = None,
+                    _ => {}
                 }
                 Command::None
             }
@@ -479,6 +607,119 @@ impl<B: Backend> App<B> {
         Command::None
     }
 
+    async fn handle_quick_setup_key(&mut self, key: KeyEvent) -> Command {
+        let (Some(screen), Some(data)) = (self.quick_setup.as_mut(), self.data.as_ref()) else {
+            // Still loading: only quitting is possible.
+            return match action_for_key(&key, &[Action::Quit]) {
+                Some(Action::Quit) => Command::Exit(Exit::Quit),
+                _ => Command::None,
+            };
+        };
+        match screen.handle_key(&key, data) {
+            QuickSetupOutcome::None => {}
+            QuickSetupOutcome::Continue(values) => {
+                if screen.reopened && changes_product(&values, &screen.current) {
+                    self.overlay = Some(Overlay::ConfirmProductChange(values));
+                } else {
+                    self.send_quick_setup(*values).await;
+                }
+            }
+            QuickSetupOutcome::ReadLicense(id) => match self.backend.fetch_license(&id).await {
+                Ok(license) => {
+                    self.scroll = Scroll::default();
+                    self.overlay = Some(Overlay::License {
+                        title: license.name,
+                        text: license.body,
+                    });
+                }
+                Err(error) => {
+                    // TRANSLATORS: title of a TUI error message
+                    self.show_message(gettext("Could not read the license"), error);
+                }
+            },
+            QuickSetupOutcome::EditJson => return Command::Edit(None),
+            QuickSetupOutcome::Back => {
+                self.set_screen(ScreenKind::Overview);
+                return Self::exit_or_none(self.refresh_screen());
+            }
+            QuickSetupOutcome::Quit => return Command::Exit(Exit::Quit),
+        }
+        Command::None
+    }
+
+    /// Sends the product, location and accounts of the quick setup; the storage follows once
+    /// Agama reports the product (see [Self::send_pending_storage]).
+    async fn send_quick_setup(&mut self, values: Values) {
+        let Some(screen) = self.quick_setup.as_ref() else {
+            return;
+        };
+        let request = config_request(&values, &screen.current);
+        let storage = sends_storage(&values, &screen.initial, &screen.current);
+        let result = match request {
+            ConfigRequest::Patch(update) => self.backend.patch_config(update).await,
+            ConfigRequest::Put(config) => self.backend.put_config(config).await,
+        };
+        match result {
+            Ok(()) => {
+                if storage {
+                    self.pending_storage = Some(Box::new(values));
+                }
+                self.start_operation();
+            }
+            Err(error) => {
+                // TRANSLATORS: title of a TUI error message
+                self.show_message(gettext("Could not apply the settings"), error);
+            }
+        }
+    }
+
+    /// Sends the storage of the quick setup when Agama is idle and reports the product.
+    async fn send_pending_storage(&mut self) -> Command {
+        if self.pending_operation.is_some() || is_busy(self.status()) {
+            return Command::None;
+        }
+        let Some(values) = self.pending_storage.take() else {
+            return Command::None;
+        };
+        if self.status().system_info.product_id != values.product {
+            // Agama reports the product a bit later; give up if it does not.
+            self.pending_storage = Some(values);
+            if self.product_wait.is_none() {
+                self.product_wait = Some(self.start_timer());
+            }
+            return Command::None;
+        }
+        self.product_wait = None;
+        let storage = match self.backend.fetch_storage_config().await {
+            Ok(storage) => storage,
+            Err(error) => return self.quick_setup_failed(format!("{error:#}")),
+        };
+        let disk = values.disk.clone().unwrap_or_default();
+        let existing = values.existing.unwrap_or(ExistingContent::Delete);
+        let Some(storage) = storage.and_then(|s| rewrite_storage(&s, &disk, existing)) else {
+            return self.quick_setup_failed(gettext(
+                // TRANSLATORS: TUI error message
+                "The product does not propose a storage setup to place on the disk.",
+            ));
+        };
+        let update = serde_json::json!({ "storage": storage });
+        match self.backend.patch_config(update).await {
+            Ok(()) => {
+                self.start_operation();
+                Command::None
+            }
+            Err(error) => self.quick_setup_failed(format!("{error:#}")),
+        }
+    }
+
+    /// Goes back to the quick setup screen (with the values entered) and shows the error.
+    fn quick_setup_failed(&mut self, error: String) -> Command {
+        self.set_screen(ScreenKind::QuickSetup);
+        // TRANSLATORS: title of a TUI error message
+        self.show_message(gettext("Could not set up the storage"), error);
+        Command::None
+    }
+
     /// Copies the localization settings to the system to install and goes on.
     async fn apply_l10n(&mut self) {
         let settings = self.l10n.system_settings(self.data.as_ref());
@@ -504,6 +745,10 @@ impl<B: Backend> App<B> {
             Action::Confirm => self.start_installation().await,
             Action::EditJson => return Command::Edit(None),
             Action::Language => self.set_screen(ScreenKind::L10n),
+            Action::QuickSetup => {
+                self.quick_setup = None;
+                self.set_screen(ScreenKind::QuickSetup);
+            }
             Action::Continue => self.apply_l10n().await,
             Action::EditAgain | Action::Discard | Action::Dismiss => {}
         }
@@ -534,16 +779,22 @@ impl<B: Backend> App<B> {
 
     /// Displays the monitor until Agama becomes busy (or a timeout expires).
     fn start_operation(&mut self) {
+        // The operation decides what comes next, not the screen it was started from.
+        self.resume_screen = None;
+        self.pending_operation = Some(self.start_timer());
+        self.set_screen(ScreenKind::Monitor);
+    }
+
+    /// Sends [Message::OperationTimeout] with the returned id after [OPERATION_TIMEOUT].
+    fn start_timer(&mut self) -> u64 {
         self.next_operation += 1;
         let id = self.next_operation;
-        self.pending_operation = Some(id);
-        self.set_screen(ScreenKind::Monitor);
-
         let sender = self.sender.clone();
         tokio::spawn(async move {
             tokio::time::sleep(OPERATION_TIMEOUT).await;
             let _ = sender.send(Message::OperationTimeout(id)).await;
         });
+        id
     }
 
     fn show_message(&mut self, title: String, error: impl std::fmt::Display) {
@@ -597,7 +848,14 @@ impl<B: Backend> App<B> {
         self.page = area.height.saturating_sub(8).max(1);
         let product_name = self.monitor.product_name();
 
-        if self.screen == ScreenKind::L10n {
+        if self.screen == ScreenKind::QuickSetup {
+            let view = QuickSetupView {
+                data: self.data.as_ref(),
+                data_error: self.data_error.as_deref(),
+                product_name,
+            };
+            frame.render_stateful_widget(view, area, &mut self.quick_setup);
+        } else if self.screen == ScreenKind::L10n {
             let view = L10nView {
                 data: self.data.as_ref(),
                 product_name,
@@ -625,7 +883,7 @@ impl<B: Backend> App<B> {
         self.draw_overlay(frame, area);
     }
 
-    fn draw_overlay(&self, frame: &mut Frame, area: Rect) {
+    fn draw_overlay(&mut self, frame: &mut Frame, area: Rect) {
         match &self.overlay {
             Some(Overlay::Configure { selected }) => {
                 let items = screens::configure_items();
@@ -642,6 +900,22 @@ impl<B: Backend> App<B> {
                 let title = gettext("Invalid configuration");
                 frame.render_widget(
                     Dialog::new(&title, error, &[Action::EditAgain, Action::Discard]),
+                    area,
+                );
+            }
+            Some(Overlay::License { title, text }) => {
+                frame.render_stateful_widget(TextPopup::new(title, text), area, &mut self.scroll);
+            }
+            Some(Overlay::ConfirmProductChange(_)) => {
+                // TRANSLATORS: title of the TUI dialog to confirm changing the product
+                let title = gettext("Change the product?");
+                let text = gettext(
+                    // TRANSLATORS: TUI dialog to confirm changing the product
+                    "Settings not set here, such as software or network, go back to the defaults \
+                     of the new product.",
+                );
+                frame.render_widget(
+                    Dialog::new(&title, &text, &[Action::Confirm, Action::Back]),
                     area,
                 );
             }
@@ -672,6 +946,7 @@ mod tests {
     use crate::tui::data::{StorageAction, StorageProposal};
     use crate::tui::l10n::test_l10n_data as l10n_data;
     use crate::tui::languages::language_for_locale;
+    use crate::tui::quick_setup::tests::quick_setup_data;
     use std::sync::{Arc, Mutex};
 
     #[derive(Default)]
@@ -682,6 +957,8 @@ mod tests {
         patches: Vec<serde_json::Value>,
         l10n_actions: Vec<(Option<String>, Option<String>)>,
         languages: Vec<String>,
+        puts: Vec<serde_json::Value>,
+        licenses: Vec<String>,
     }
 
     #[derive(Clone)]
@@ -689,6 +966,8 @@ mod tests {
         calls: Arc<Mutex<Calls>>,
         stage: Stage,
         has_issues: bool,
+        storage: Option<serde_json::Value>,
+        fail_patch: bool,
     }
 
     impl FakeBackend {
@@ -697,6 +976,11 @@ mod tests {
                 calls: Arc::new(Mutex::new(Calls::default())),
                 stage: Stage::Configuring,
                 has_issues: false,
+                storage: Some(serde_json::json!({ "drives": [{
+                    "search": "/dev/vda",
+                    "partitions": [{ "search": "*", "delete": true }, { "generate": "default" }]
+                }] })),
+                fail_patch: false,
             }
         }
     }
@@ -721,6 +1005,9 @@ mod tests {
         }
 
         async fn patch_config(&self, config: serde_json::Value) -> anyhow::Result<()> {
+            if self.fail_patch {
+                anyhow::bail!("rejected");
+            }
             self.calls.lock().unwrap().patches.push(config);
             Ok(())
         }
@@ -744,6 +1031,24 @@ mod tests {
                 .unwrap()
                 .languages
                 .push(locale.to_string());
+        }
+
+        async fn put_config(&self, config: serde_json::Value) -> anyhow::Result<()> {
+            self.calls.lock().unwrap().puts.push(config);
+            Ok(())
+        }
+
+        async fn fetch_license(&self, id: &str) -> anyhow::Result<LicenseContent> {
+            self.calls.lock().unwrap().licenses.push(id.to_string());
+            Ok(LicenseContent {
+                id: id.to_string(),
+                name: "SLES license".to_string(),
+                body: "You may use it.".to_string(),
+            })
+        }
+
+        async fn fetch_storage_config(&self) -> anyhow::Result<Option<serde_json::Value>> {
+            Ok(self.storage.clone())
         }
     }
 
@@ -818,7 +1123,7 @@ mod tests {
         assert_eq!(app(question_status()).screen(), ScreenKind::Monitor);
         let mut no_product = idle_status();
         no_product.system_info.product_id = None;
-        assert_eq!(app(no_product).screen(), ScreenKind::NoProduct);
+        assert_eq!(app(no_product).screen(), ScreenKind::QuickSetup);
     }
 
     #[tokio::test]
@@ -998,12 +1303,19 @@ mod tests {
 
         app.update(char('c')).await;
         app.update(key(KeyCode::Down)).await;
+        app.update(key(KeyCode::Down)).await;
         assert_eq!(app.update(key(KeyCode::Enter)).await, Command::Edit(None));
         assert_eq!(app.overlay(), None);
 
         app.update(char('c')).await;
+        app.update(key(KeyCode::Down)).await;
         app.update(key(KeyCode::Enter)).await;
         assert_eq!(app.screen(), ScreenKind::L10n);
+
+        let mut app = super::tests::app(idle_status());
+        app.update(char('c')).await;
+        app.update(char('s')).await;
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
     }
 
     #[tokio::test]
@@ -1015,7 +1327,7 @@ mod tests {
 
         let (app, _rx) =
             app_with_settings(backend.clone(), no_product_status(), settings(true, true));
-        assert_eq!(app.screen(), ScreenKind::NoProduct);
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
 
         let (app, _rx) = app_with_settings(backend, idle_status(), settings(true, false));
         assert_eq!(app.screen(), ScreenKind::Overview);
@@ -1099,7 +1411,7 @@ mod tests {
             }
         };
         app.update(message).await;
-        assert_eq!(app.screen(), ScreenKind::NoProduct);
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
     }
 
     #[tokio::test]
@@ -1120,10 +1432,9 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn test_edit_from_no_product_screen() {
-        let mut no_product = idle_status();
-        no_product.system_info.product_id = None;
-        let mut app = app(no_product);
+    async fn test_edit_from_quick_setup() {
+        let (mut app, _backend, _rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
         assert_eq!(app.update(char('e')).await, Command::Edit(None));
     }
 
@@ -1211,8 +1522,368 @@ mod tests {
         app.update(char('c')).await;
         terminal.draw(|f| app.draw(f)).unwrap();
         let text = buffer_lines(terminal.backend().buffer()).join("\n");
+        assert!(text.contains("Quick setup [S]"));
         assert!(text.contains("Language and keyboard [L]"));
         assert!(text.contains("Edit JSON configuration [E]"));
         assert!(text.contains("Esc to close"));
+    }
+
+    /// App on the quick setup screen with the quick setup data loaded.
+    async fn quick_setup_app(
+        status: InstallationStatus,
+        config: serde_json::Value,
+    ) -> (App<FakeBackend>, FakeBackend, mpsc::Receiver<Message>) {
+        quick_setup_app_with(FakeBackend::new(), status, config).await
+    }
+
+    async fn quick_setup_app_with(
+        backend: FakeBackend,
+        status: InstallationStatus,
+        config: serde_json::Value,
+    ) -> (App<FakeBackend>, FakeBackend, mpsc::Receiver<Message>) {
+        let (mut app, rx) = app_with_settings(backend.clone(), status, settings(true, true));
+        app.update(Message::Data(Box::new(Ok(quick_setup_data(config)))))
+            .await;
+        if app.screen() != ScreenKind::QuickSetup {
+            app.update(char('c')).await;
+            app.update(char('s')).await;
+        }
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        (app, backend, rx)
+    }
+
+    async fn keys(app: &mut App<FakeBackend>, codes: &[KeyCode]) {
+        for code in codes {
+            app.update(key(*code)).await;
+        }
+    }
+
+    async fn type_text(app: &mut App<FakeBackend>, text: &str) {
+        for c in text.chars() {
+            app.update(char(c)).await;
+        }
+    }
+
+    /// Fills the form for a new installation: Tumbleweed, sda with the given keys for its
+    /// content (Right: delete, Right Right: resize), root password "secret".
+    async fn fill_new_installation(app: &mut App<FakeBackend>, existing: &[KeyCode]) {
+        use KeyCode::*;
+        keys(app, &[Enter, Enter, Tab, Enter, Enter, Tab]).await;
+        keys(app, existing).await;
+        keys(app, &[Tab, Right, Right, Right, Tab]).await;
+        type_text(app, "secret").await;
+        keys(app, &[Tab]).await;
+        type_text(app, "secret").await;
+        keys(app, &[Tab]).await;
+    }
+
+    fn with_product(product: &str) -> InstallationStatus {
+        let mut status = idle_status();
+        status.system_info.product_id = Some(product.to_string());
+        status
+    }
+
+    fn quick_setup_values(app: &App<FakeBackend>) -> Values {
+        app.quick_setup
+            .as_ref()
+            .unwrap()
+            .values(app.data.as_ref().unwrap())
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_new_installation() {
+        let (mut app, backend, _rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
+        fill_new_installation(&mut app, &[KeyCode::Right]).await;
+        app.update(char('c')).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        assert_eq!(
+            backend.calls.lock().unwrap().patches,
+            [serde_json::json!({
+                "product": { "id": "Tumbleweed" },
+                "l10n": { "timezone": "Europe/Berlin" },
+                "root": { "password": "secret", "hashedPassword": false }
+            })]
+        );
+
+        // Agama works on it, then reports the product: the storage follows.
+        app.update(status(busy_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        app.update(status(with_product("Tumbleweed"))).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        assert_eq!(
+            backend.calls.lock().unwrap().patches[1],
+            serde_json::json!({ "storage": { "drives": [{
+                "search": "/dev/sda",
+                "partitions": [{ "search": "*", "delete": true }, { "generate": "default" }]
+            }] } })
+        );
+
+        app.update(status(busy_status())).await;
+        app.update(status(with_product("Tumbleweed"))).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
+        assert_eq!(backend.calls.lock().unwrap().patches.len(), 2);
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_keeping_existing_data() {
+        let (mut app, backend, _rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
+        fill_new_installation(&mut app, &[KeyCode::Right, KeyCode::Right]).await;
+        app.update(char('c')).await;
+        app.update(status(busy_status())).await;
+        app.update(status(with_product("Tumbleweed"))).await;
+        let patches = backend.calls.lock().unwrap().patches.clone();
+        assert_eq!(
+            patches[1]["storage"]["drives"][0]["partitions"][0],
+            serde_json::json!({ "search": "*", "size": { "min": 0, "max": "current" } })
+        );
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_missing_values_sends_nothing() {
+        let (mut app, backend, _rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
+        app.update(char('c')).await;
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        assert!(!app.quick_setup.as_ref().unwrap().problems.is_empty());
+        assert!(backend.calls.lock().unwrap().patches.is_empty());
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_failing_request() {
+        let mut backend = FakeBackend::new();
+        backend.fail_patch = true;
+        let (mut app, _backend, _rx) = quick_setup_app_with(
+            backend,
+            no_product_status(),
+            serde_json::json!({ "l10n": {} }),
+        )
+        .await;
+        fill_new_installation(&mut app, &[KeyCode::Right]).await;
+        app.update(char('c')).await;
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        assert!(matches!(
+            app.overlay(),
+            Some(Overlay::Message { text, .. }) if text.contains("rejected")
+        ));
+        // The values entered are still there.
+        assert_eq!(quick_setup_values(&app).root_password, "secret");
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_product_reported_later() {
+        let (mut app, backend, _rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
+        fill_new_installation(&mut app, &[KeyCode::Right]).await;
+        app.update(char('c')).await;
+        app.update(status(busy_status())).await;
+        // Idle, but the product is refreshed later (on IssuesChanged).
+        app.update(status(no_product_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        app.update(status(with_product("Tumbleweed"))).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        let patches = backend.calls.lock().unwrap().patches.clone();
+        assert_eq!(patches.len(), 2);
+        assert_eq!(patches[1]["storage"]["drives"][0]["search"], "/dev/sda");
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_product_not_reported() {
+        let (mut app, backend, mut rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
+        fill_new_installation(&mut app, &[KeyCode::Right]).await;
+        app.update(char('c')).await;
+        app.update(status(busy_status())).await;
+        app.update(status(no_product_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+
+        tokio::time::pause();
+        while app.screen() == ScreenKind::Monitor {
+            let message = rx.recv().await.unwrap();
+            if matches!(message, Message::OperationTimeout(_)) {
+                app.update(message).await;
+            }
+        }
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        assert!(matches!(app.overlay(), Some(Overlay::Message { .. })));
+        assert_eq!(backend.calls.lock().unwrap().patches.len(), 1);
+        assert_eq!(quick_setup_values(&app).root_password, "secret");
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_license() {
+        let (mut app, backend, _rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
+        use KeyCode::*;
+        // SLES, then the license line (after the mode).
+        keys(&mut app, &[Enter, Down, Enter, Tab, Tab, Enter]).await;
+        assert_eq!(backend.calls.lock().unwrap().licenses, ["license.sles"]);
+        assert_eq!(
+            app.overlay(),
+            Some(&Overlay::License {
+                title: "SLES license".to_string(),
+                text: "You may use it.".to_string()
+            })
+        );
+        keys(&mut app, &[Esc]).await;
+        assert_eq!(app.overlay(), None);
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_reopened_back() {
+        let config = serde_json::json!({ "product": { "id": "Tumbleweed" }, "l10n": {} });
+        let (mut app, backend, _rx) = quick_setup_app(with_product("Tumbleweed"), config).await;
+        assert!(app.quick_setup.as_ref().unwrap().reopened);
+        keys(&mut app, &[KeyCode::Esc]).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
+        assert!(backend.calls.lock().unwrap().patches.is_empty());
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_reopened_keeps_custom_settings() {
+        let config = serde_json::json!({
+            "product": { "id": "Tumbleweed" },
+            "root": { "password": "$6$x", "hashedPassword": true },
+            "storage": { "drives": [{ "search": "/dev/sda" }, { "search": "/dev/sdb" }] }
+        });
+        let (mut app, backend, _rx) = quick_setup_app(with_product("Tumbleweed"), config).await;
+        app.update(char('c')).await;
+        assert_eq!(
+            backend.calls.lock().unwrap().patches,
+            [serde_json::json!({ "l10n": { "timezone": "Europe/Berlin" } })]
+        );
+        // No storage step: the overview follows the monitor.
+        app.update(status(busy_status())).await;
+        app.update(status(with_product("Tumbleweed"))).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
+        assert_eq!(backend.calls.lock().unwrap().patches.len(), 1);
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_product_change_confirmation() {
+        let config = serde_json::json!({
+            "product": { "id": "Tumbleweed" },
+            "l10n": { "locale": "es_ES.UTF-8" },
+            "root": { "password": "secret" },
+            "storage": { "drives": [{
+                "search": "/dev/sda",
+                "partitions": [{ "search": "*", "delete": true }, { "generate": "default" }]
+            }] }
+        });
+        let (mut app, backend, _rx) = quick_setup_app(with_product("Tumbleweed"), config).await;
+        use KeyCode::*;
+        // SLES: choose a mode and accept its license.
+        keys(&mut app, &[Enter, Down, Enter, Tab, Right, Tab, Char(' ')]).await;
+        app.update(char('c')).await;
+        assert!(matches!(
+            app.overlay(),
+            Some(Overlay::ConfirmProductChange(_))
+        ));
+        // Back: nothing sent.
+        keys(&mut app, &[Esc]).await;
+        assert_eq!(app.overlay(), None);
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        assert!(backend.calls.lock().unwrap().puts.is_empty());
+
+        app.update(char('c')).await;
+        app.update(char('c')).await;
+        assert_eq!(
+            backend.calls.lock().unwrap().puts,
+            [serde_json::json!({
+                "product": { "id": "SLES", "mode": "standard" },
+                "l10n": { "locale": "es_ES.UTF-8", "timezone": "Europe/Berlin" },
+                "root": { "password": "secret", "hashedPassword": false }
+            })]
+        );
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        // The storage is placed again on the disk, for the new product.
+        app.update(status(busy_status())).await;
+        app.update(status(with_product("SLES"))).await;
+        assert_eq!(
+            backend.calls.lock().unwrap().patches[0]["storage"]["drives"][0]["search"],
+            "/dev/sda"
+        );
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_kept_while_issues_change() {
+        let (mut app, _backend, _rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
+        keys(&mut app, &[KeyCode::Enter, KeyCode::Enter]).await;
+        let mut issues = issues_status();
+        issues.system_info.product_id = None;
+        app.update(status(issues)).await;
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        assert_eq!(
+            quick_setup_values(&app).product.as_deref(),
+            Some("Tumbleweed")
+        );
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_shortcuts_in_text_inputs() {
+        let (mut app, _backend, _rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
+        use KeyCode::*;
+        // Product, disk, authentication ("Administrator user"), full name.
+        keys(&mut app, &[Tab, Tab, Right, Right, Tab]).await;
+        assert_eq!(app.update(char('q')).await, Command::None);
+        assert_eq!(app.update(char('e')).await, Command::None);
+        assert_eq!(app.update(char('c')).await, Command::None);
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        assert_eq!(quick_setup_values(&app).full_name, "qec");
+        let ctrl_c = Message::Terminal(Event::Key(KeyEvent::new(
+            KeyCode::Char('c'),
+            KeyModifiers::CONTROL,
+        )));
+        assert_eq!(app.update(ctrl_c).await, Command::Exit(Exit::Quit));
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_leaves_when_a_product_is_set_elsewhere() {
+        let (mut app, _backend, _rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
+        app.update(status(with_product("Tumbleweed"))).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
+    }
+
+    #[tokio::test]
+    async fn test_l10n_screen_kept_when_agama_gets_busy() {
+        // With a product, picking a language makes Agama busy (it adapts the proposal).
+        let (mut app, backend, _rx) = l10n_app(idle_status(), true).await;
+        app.update(key(KeyCode::Right)).await;
+        app.update(key(KeyCode::Enter)).await;
+        let language = app.l10n.language;
+        assert_eq!(backend.calls.lock().unwrap().l10n_actions.len(), 1);
+        app.update(status(busy_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        app.update(status(idle_status())).await;
+        assert_eq!(app.screen(), ScreenKind::L10n);
+        assert_eq!(app.l10n.language, language);
+
+        // Continue still goes on to the overview.
+        app.update(char('c')).await;
+        app.update(status(busy_status())).await;
+        app.update(status(idle_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_kept_when_agama_gets_busy() {
+        let (mut app, _backend, _rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
+        keys(&mut app, &[KeyCode::Enter, KeyCode::Enter]).await;
+        let mut busy = busy_status();
+        busy.system_info.product_id = None;
+        app.update(status(busy)).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        app.update(status(no_product_status())).await;
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        assert_eq!(
+            quick_setup_values(&app).product.as_deref(),
+            Some("Tumbleweed")
+        );
     }
 }

@@ -45,8 +45,9 @@ impl ScreenData {
             http_client.get::<System>("/system"),
             http_client.get::<Proposal>("/proposal"),
             http_client.get::<ExtendedConfig>("/extended_config"),
-            http_client.get::<UserConfig>("/config"),
+            http_client.get::<serde_json::Value>("/config"),
         )?;
+        let user_config = UserConfig::from_value(user_config);
         Ok(Self {
             system,
             proposal,
@@ -91,8 +92,10 @@ impl ScreenData {
 #[serde(default)]
 pub struct System {
     pub products: Vec<Product>,
+    pub licenses: Vec<LicenseInfo>,
     pub l10n: L10nSystem,
     pub software: SoftwareSystem,
+    pub storage: StorageSystem,
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -100,8 +103,126 @@ pub struct System {
 pub struct Product {
     pub id: String,
     pub name: String,
+    pub description: String,
     pub registration: bool,
     pub desktop_selection: Option<String>,
+    pub licenses: Vec<String>,
+    pub modes: Vec<ProductMode>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(default)]
+pub struct ProductMode {
+    pub id: String,
+    pub name: String,
+    pub description: String,
+}
+
+/// License of a product (the text is read with `/licenses/{id}`).
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(default)]
+pub struct LicenseInfo {
+    pub id: String,
+    pub name: String,
+}
+
+/// `/licenses/{id}`.
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(default)]
+pub struct LicenseContent {
+    pub id: String,
+    pub name: String,
+    pub body: String,
+}
+
+/// `/system` storage (only the relevant parts).
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct StorageSystem {
+    pub devices: Vec<Device>,
+    /// Devices (sids) where the system can be installed.
+    pub candidate_drives: Vec<u64>,
+}
+
+impl StorageSystem {
+    /// Candidate disks for the installation, in the server's order.
+    pub fn candidate_disks(&self) -> Vec<&Device> {
+        self.candidate_drives
+            .iter()
+            .filter_map(|sid| self.devices.iter().find(|d| d.sid == *sid))
+            .collect()
+    }
+
+    /// Finds a disk by name (e.g., "/dev/sda").
+    pub fn disk(&self, name: &str) -> Option<&Device> {
+        self.devices.iter().find(|d| d.name == name)
+    }
+}
+
+/// Storage device.
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Device {
+    pub sid: u64,
+    pub name: String,
+    pub description: String,
+    pub block: Option<Block>,
+    pub filesystem: Option<serde_json::Value>,
+    pub partitions: Vec<Device>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct Block {
+    pub size: u64,
+    pub systems: Vec<String>,
+}
+
+impl Device {
+    /// Size in bytes.
+    pub fn size(&self) -> u64 {
+        self.block.as_ref().map(|b| b.size).unwrap_or_default()
+    }
+
+    /// Systems found on the device and its partitions (e.g., "Windows 11"), without duplicates.
+    pub fn systems(&self) -> Vec<String> {
+        let mut systems: Vec<String> = vec![];
+        let own = self.block.iter().flat_map(|b| b.systems.iter());
+        let partitions = self
+            .partitions
+            .iter()
+            .flat_map(|p| p.block.iter().flat_map(|b| b.systems.iter()));
+        for system in own.chain(partitions) {
+            if !systems.contains(system) {
+                systems.push(system.clone());
+            }
+        }
+        systems
+    }
+
+    /// Whether the device holds nothing: no partitions, file system or systems.
+    pub fn is_empty(&self) -> bool {
+        self.partitions.is_empty() && self.filesystem.is_none() && self.systems().is_empty()
+    }
+
+    /// Short name without "/dev/" (e.g., "sda").
+    pub fn short_name(&self) -> &str {
+        self.name.strip_prefix("/dev/").unwrap_or(&self.name)
+    }
+
+    /// Label for selectors: "sda - 50 GiB, Windows 11".
+    pub fn label(&self) -> String {
+        let mut label = format!(
+            "{} - {}",
+            self.short_name(),
+            super::summary::format_size(self.size())
+        );
+        let systems = self.systems();
+        if !systems.is_empty() {
+            label.push_str(&format!(", {}", systems.join(", ")));
+        }
+        label
+    }
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -113,6 +234,34 @@ pub struct L10nSystem {
     pub locale: String,
     /// Keymap of the installer (e.g., "us").
     pub keymap: String,
+    pub timezones: Vec<Timezone>,
+    /// Time zone of the installer (e.g., "Europe/Berlin").
+    pub timezone: String,
+}
+
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(default)]
+pub struct Timezone {
+    /// Identifier (e.g., "Atlantic/Canary").
+    pub id: String,
+    /// Localized parts (e.g., ["Atlántico", "Canarias"]).
+    pub parts: Vec<String>,
+    pub country: Option<String>,
+}
+
+impl Timezone {
+    /// Label for selectors: "Atlantic / Canary (Spain)".
+    pub fn label(&self) -> String {
+        let name = if self.parts.is_empty() {
+            self.id.clone()
+        } else {
+            self.parts.join(" / ")
+        };
+        match &self.country {
+            Some(country) if !country.is_empty() => format!("{name} ({country})"),
+            _ => name,
+        }
+    }
 }
 
 impl L10nSystem {
@@ -291,6 +440,8 @@ pub struct FirstUser {
 #[serde(default)]
 pub struct ExtendedConfig {
     pub ntp: Option<Ntp>,
+    /// Storage config (the one set or, otherwise, the one generated for the product).
+    pub storage: Option<serde_json::Value>,
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -311,12 +462,34 @@ pub struct NtpSource {
 pub struct UserConfig {
     #[serde(alias = "localization")]
     pub l10n: Option<serde_json::Value>,
+    pub product: Option<ProductConfig>,
+    pub user: Option<serde_json::Value>,
+    pub root: Option<serde_json::Value>,
+    pub storage: Option<serde_json::Value>,
+    /// The whole configuration, to send it back when it must be replaced (`PUT /config`).
+    #[serde(skip)]
+    pub raw: serde_json::Value,
+}
+
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(default)]
+pub struct ProductConfig {
+    pub id: Option<String>,
+    pub mode: Option<String>,
 }
 
 impl UserConfig {
     /// Fetches the configuration from the server.
     pub async fn fetch(http_client: &BaseHTTPClient) -> anyhow::Result<Self> {
-        Ok(http_client.get::<UserConfig>("/config").await?)
+        let raw: serde_json::Value = http_client.get("/config").await?;
+        Ok(Self::from_value(raw))
+    }
+
+    /// Builds the configuration from its JSON (unknown or invalid parts are ignored).
+    pub fn from_value(raw: serde_json::Value) -> Self {
+        let mut config: Self = serde_json::from_value(raw.clone()).unwrap_or_default();
+        config.raw = raw;
+        config
     }
 
     /// Whether the user configured the localization (even with no values).
@@ -510,6 +683,82 @@ mod tests {
         assert!(config.has_l10n());
         let config: UserConfig = serde_json::from_value(json!({ "l10n": null })).unwrap();
         assert!(!config.has_l10n());
+    }
+
+    #[test]
+    fn test_quick_setup_system() {
+        let system: System = serde_json::from_value(json!({
+            "products": [{
+                "id": "SLES", "name": "SLES", "description": "Enterprise",
+                "licenses": ["license.sles"],
+                "modes": [{ "id": "standard", "name": "Standard", "description": "" }],
+                "newField": true
+            }],
+            "licenses": [{ "id": "license.sles", "name": "SLES license" }],
+            "l10n": {
+                "timezones": [
+                    { "id": "Atlantic/Canary", "parts": ["Atlantic", "Canary"], "country": "Spain" },
+                    { "id": "UTC", "parts": [] }
+                ]
+            },
+            "storage": {
+                "devices": [
+                    { "sid": 1, "name": "/dev/sda", "block": { "size": 53687091200u64, "systems": [] },
+                      "partitions": [
+                        { "sid": 2, "name": "/dev/sda1", "block": { "size": 1, "systems": ["Windows 11"] } },
+                        { "sid": 3, "name": "/dev/sda2", "block": { "size": 1, "systems": ["Windows 11"] } }
+                      ] },
+                    { "sid": 4, "name": "/dev/sdb", "block": { "size": 1073741824 } },
+                    { "sid": 5, "name": "/dev/sdc", "filesystem": { "sid": 6, "type": "ext4" } }
+                ],
+                "candidateDrives": [4, 1, 99],
+                "volumeTemplates": []
+            }
+        }))
+        .unwrap();
+
+        let product = &system.products[0];
+        assert_eq!(product.modes[0].name, "Standard");
+        assert_eq!(product.licenses, ["license.sles"]);
+        assert_eq!(system.licenses[0].name, "SLES license");
+        assert_eq!(
+            system.l10n.timezones[0].label(),
+            "Atlantic / Canary (Spain)"
+        );
+        assert_eq!(system.l10n.timezones[1].label(), "UTC");
+
+        let disks = system.storage.candidate_disks();
+        let names: Vec<_> = disks.iter().map(|d| d.name.as_str()).collect();
+        assert_eq!(names, ["/dev/sdb", "/dev/sda"]);
+        let sda = system.storage.disk("/dev/sda").unwrap();
+        assert_eq!(sda.systems(), ["Windows 11"]);
+        assert_eq!(sda.label(), "sda - 50 GiB, Windows 11");
+        assert!(!sda.is_empty());
+        assert!(system.storage.disk("/dev/sdb").unwrap().is_empty());
+        assert!(!system.storage.disk("/dev/sdc").unwrap().is_empty());
+    }
+
+    #[test]
+    fn test_user_config_quick_setup_fields() {
+        let raw = json!({
+            "product": { "id": "SLES", "mode": "standard" },
+            "root": { "password": "x", "hashedPassword": true },
+            "storage": { "drives": [] },
+            "network": { "connections": [] }
+        });
+        let config = UserConfig::from_value(raw.clone());
+        assert_eq!(
+            config.product.as_ref().unwrap().mode.as_deref(),
+            Some("standard")
+        );
+        assert!(config.root.is_some());
+        assert!(config.user.is_none());
+        assert!(config.storage.is_some());
+        assert_eq!(config.raw, raw);
+
+        // Invalid parts do not prevent reading the rest.
+        let config = UserConfig::from_value(json!({ "product": "wrong" }));
+        assert!(config.product.is_none());
     }
 
     #[test]

@@ -3,7 +3,8 @@
 ## Purpose
 
 Defines the idle screens of the terminal UI used to review the installation settings, inspect
-issues and start the installation: overview, issues, install and "no product selected".
+issues and start the installation: overview, issues and install. The quick setup screen is
+defined in tui-quick-setup.
 
 ## Requirements
 
@@ -80,12 +81,13 @@ are issues), Configure and Quit.
 - **THEN** the issues screen is displayed
 
 ### Requirement: Configure menu
-The Configure action SHALL open a menu with the configuration options available: "Language and
-keyboard" and "Edit JSON configuration". The menu SHALL be dismissable without choosing.
+The Configure action SHALL open a menu with the configuration options available: "Quick setup",
+"Language and keyboard" and "Edit JSON configuration". The menu SHALL be dismissable without choosing.
 
 #### Scenario: Opening the menu
 - **WHEN** the user selects Configure
-- **THEN** a menu with "Language and keyboard" and "Edit JSON configuration" is displayed
+- **THEN** a menu with "Quick setup", "Language and keyboard" and "Edit JSON configuration" is
+  displayed
 
 #### Scenario: Dismissing the menu
 - **WHEN** the configure menu is open and the user presses Esc
@@ -94,6 +96,10 @@ keyboard" and "Edit JSON configuration". The menu SHALL be dismissable without c
 #### Scenario: Opening the language screen
 - **WHEN** the user chooses "Language and keyboard" in the configure menu
 - **THEN** the language and keyboard screen is displayed
+
+#### Scenario: Opening quick setup
+- **WHEN** the user chooses "Quick setup" in the configure menu
+- **THEN** the quick setup screen is displayed, starting from the current settings
 
 ### Requirement: Issues screen
 The issues screen SHALL display, under a title stating that the issues must be fixed to install
@@ -137,15 +143,6 @@ If issues appeared since the screen was opened, the installation SHALL NOT start
 #### Scenario: Issues appeared
 - **WHEN** issues appear while the install screen is displayed
 - **THEN** the TUI returns to the overview screen without starting the installation
-
-### Requirement: No product selected screen
-When no product is selected, the TUI SHALL display a screen explaining that a product must be
-chosen by editing the JSON configuration or loading a profile with `agama config load`. Its
-footer SHALL offer "Edit JSON configuration" and Quit.
-
-#### Scenario: Fresh system
-- **WHEN** the TUI starts on an idle system with no product selected
-- **THEN** the explanation and the "Edit JSON configuration" and Quit actions are displayed
 
 ### Requirement: Quit
 The Quit action, and Ctrl+C on any screen, SHALL exit the TUI without changing Agama's

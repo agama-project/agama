@@ -46,15 +46,15 @@ pub fn actions(kind: ScreenKind, status: &InstallationStatus) -> Vec<Action> {
         ScreenKind::Overview => vec![Action::Install, Action::Configure, Action::Quit],
         ScreenKind::Issues => vec![Action::Back, Action::Configure, Action::Quit],
         ScreenKind::Install => vec![Action::Confirm, Action::Back],
-        ScreenKind::NoProduct => vec![Action::EditJson, Action::Quit],
         ScreenKind::L10n => super::l10n::ACTIONS.to_vec(),
-        ScreenKind::Monitor => vec![],
+        // Own actions (see the quick setup state).
+        ScreenKind::QuickSetup | ScreenKind::Monitor => vec![],
     }
 }
 
 /// Items of the configure menu.
 pub fn configure_items() -> Vec<Action> {
-    vec![Action::Language, Action::EditJson]
+    vec![Action::QuickSetup, Action::Language, Action::EditJson]
 }
 
 /// Header of the overview screen.
@@ -98,10 +98,8 @@ impl IdleScreen<'_> {
                 // TRANSLATORS: TUI install screen header
                 "Confirming starts the installation immediately with the defined settings.",
             ),
-            // TRANSLATORS: TUI header when no product is selected
-            ScreenKind::NoProduct => gettext("No product is selected yet."),
             // Rendered by their own widgets.
-            ScreenKind::Monitor | ScreenKind::L10n => String::new(),
+            ScreenKind::Monitor | ScreenKind::L10n | ScreenKind::QuickSetup => String::new(),
         }
     }
 
@@ -110,8 +108,7 @@ impl IdleScreen<'_> {
             ScreenKind::Overview => self.overview_content(),
             ScreenKind::Issues => self.issues_content(),
             ScreenKind::Install => self.install_content(),
-            ScreenKind::NoProduct => no_product_content(),
-            ScreenKind::Monitor | ScreenKind::L10n => vec![],
+            ScreenKind::Monitor | ScreenKind::L10n | ScreenKind::QuickSetup => vec![],
         }
     }
 
@@ -218,20 +215,6 @@ impl IdleScreen<'_> {
         }
         lines
     }
-}
-
-fn no_product_content() -> Vec<Line<'static>> {
-    vec![
-        Line::from(gettext(
-            // TRANSLATORS: TUI explanation when no product is selected
-            "A product must be selected before configuring the installation.",
-        )),
-        Line::default(),
-        Line::from(gettext(
-            // TRANSLATORS: TUI explanation when no product is selected
-            "Edit the JSON configuration to choose one, or load a profile with \"agama config load\".",
-        )),
-    ]
 }
 
 /// Common layout of the full-screen TUI.
@@ -346,10 +329,6 @@ mod tests {
         assert_eq!(
             actions(ScreenKind::Install, &idle_status()),
             [Action::Confirm, Action::Back]
-        );
-        assert_eq!(
-            actions(ScreenKind::NoProduct, &idle_status()),
-            [Action::EditJson, Action::Quit]
         );
     }
 
@@ -562,30 +541,5 @@ mod tests {
         assert_eq!(lines[8], " ! Delete logical volume /dev/system/swap");
         assert_eq!(lines[9], " - Create partition /dev/sda1");
         assert_eq!(buf[(1, 8)].fg, Color::Red);
-    }
-
-    #[test]
-    fn test_render_no_product() {
-        let mut status = idle_status();
-        status.system_info.product_id = None;
-        let lines = render(
-            IdleScreen {
-                kind: ScreenKind::NoProduct,
-                status: &status,
-                data: None,
-                data_error: None,
-                product_name: None,
-            },
-            80,
-            24,
-        );
-        assert_eq!(lines[2], " No product is selected yet.");
-        let text = lines
-            .join(" ")
-            .split_whitespace()
-            .collect::<Vec<_>>()
-            .join(" ");
-        assert!(text.contains("load a profile with \"agama config load\""));
-        assert_eq!(lines[23], " [E] Edit JSON configuration  [Q] Quit");
     }
 }

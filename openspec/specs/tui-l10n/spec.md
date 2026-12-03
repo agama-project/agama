@@ -90,8 +90,19 @@ state.
 
 #### Scenario: Next screen without a product
 - **WHEN** no product is selected and the user selects Continue
-- **THEN** the "no product selected" screen is displayed after the monitor
+- **THEN** the quick setup screen is displayed after the monitor
 
 #### Scenario: Next screen with a product
 - **WHEN** a product is selected and the user selects Continue
 - **THEN** the overview screen is displayed after the monitor
+
+### Requirement: Stay on the language screen until Continue
+Picking a language or a keyboard SHALL NOT leave the language and keyboard screen. When Agama
+gets busy while the screen is displayed (for example, adapting the proposal of the selected
+product to the new language), the TUI SHALL display the monitor and then return to the language
+and keyboard screen with the choices made. Only Continue and Quit SHALL leave it.
+
+#### Scenario: Picking a language with a product selected
+- **WHEN** a product is selected, the user picks a language and Agama gets busy adapting to it
+- **THEN** the monitor is displayed while Agama works, and then the language and keyboard screen
+  is displayed again with the picked language, instead of the overview

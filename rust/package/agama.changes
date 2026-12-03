@@ -13,6 +13,11 @@ Thu Dec  3 12:00:00 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.de>
   menu, offers the same languages as the web UI and copies the
   choices to the system to install (the keyboard only when running
   on the installation machine).
+- Add a quick setup screen to "agama tui", replacing the "no
+  product selected" one. It asks for the product (with its mode
+  and licenses), the installation disk, the authentication and the
+  time zone, and can be reopened from the configure menu keeping
+  the settings it cannot represent.
 
 -------------------------------------------------------------------
 Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
