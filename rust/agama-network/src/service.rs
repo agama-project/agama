@@ -176,6 +176,8 @@ impl Service {
             steps,
         ));
 
+        // It has to be done now, while the state still has the status the configuration asks for.
+        self.problems = problems::drop_moot(&self.problems, &self.state);
         let problems = match self.adapter.write(&self.state).await {
             Ok(problems) => problems,
             Err(e) => {

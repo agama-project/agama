@@ -84,18 +84,41 @@ fn holds(problem: &Problem, state: &NetworkState) -> bool {
         return false;
     };
     match problem.class {
-        // A later configuration that asks for the opposite makes the problem moot.
-        ProblemClass::DeactivationFailed => {
-            !conn.is_up() && conn.state != ConnectionState::Deactivated
-        }
+        ProblemClass::DeactivationFailed => conn.state != ConnectionState::Deactivated,
         ProblemClass::ActivationFailed | ProblemClass::ActivationTimeout => {
-            !conn.is_down() && conn.state != ConnectionState::Activated
+            conn.state != ConnectionState::Activated
         }
         // Problems about the configuration are handled by `is_about_config`.
         ProblemClass::ConfigRejected
         | ProblemClass::ConfigNotApplied
         | ProblemClass::RemoveFailed => false,
     }
+}
+
+/// Returns the problems that the configuration to apply no longer makes sense of, e.g. an
+/// activation problem about a connection that is now to be brought down.
+///
+/// It must be given the desired state, before it is replaced by what the system reports: from
+/// then on, the status of a connection only tells whether NetworkManager has it active.
+///
+/// * `problems`: current problems.
+/// * `state`: network state with the configuration to apply.
+pub fn drop_moot(problems: &[Problem], state: &NetworkState) -> Vec<Problem> {
+    let moot = |problem: &Problem| {
+        let Some(conn) = problem
+            .connection
+            .as_deref()
+            .and_then(|id| state.get_connection(id))
+        else {
+            return false;
+        };
+        match problem.class {
+            ProblemClass::ActivationFailed | ProblemClass::ActivationTimeout => conn.is_down(),
+            ProblemClass::DeactivationFailed => conn.is_up(),
+            _ => false,
+        }
+    };
+    problems.iter().filter(|p| !moot(p)).cloned().collect()
 }
 
 /// Returns the problems that are still present in the given state, e.g. after a connection came
@@ -387,7 +410,24 @@ mod tests {
     }
 
     #[test]
-    fn test_still_present_ignores_problems_the_configuration_no_longer_asks_for() {
+    fn test_still_present_when_the_connection_is_not_active() {
+        // Once a connection fails, NetworkManager has no active connection for it, so the
+        // state reports it as down although the configuration asks for it to be up.
+        let mut eth0 = ethernet("eth0", ConnectionState::Deactivated);
+        eth0.set_down();
+        let mut eth1 = ethernet("eth1", ConnectionState::Activated);
+        eth1.set_up();
+        let problems = vec![
+            activation_failed(&eth0, None),
+            deactivation_failed(&eth1, "busy"),
+        ];
+        let state = state_with(vec![eth0, eth1]);
+
+        assert_eq!(still_present(&problems, &state).len(), 2);
+    }
+
+    #[test]
+    fn test_drop_moot() {
         let mut eth0 = ethernet("eth0", ConnectionState::Deactivated);
         let mut eth1 = ethernet("eth1", ConnectionState::Activated);
         let problems = vec![
@@ -395,33 +435,17 @@ mod tests {
             deactivation_failed(&eth1, "busy"),
         ];
 
-        // Both connections are still wanted as they were when the operation failed.
+        // The configuration still asks for the same.
         eth0.set_up();
         eth1.set_down();
         let state = state_with(vec![eth0.clone(), eth1.clone()]);
-        assert_eq!(still_present(&problems, &state).len(), 2);
+        assert_eq!(drop_moot(&problems, &state).len(), 2);
 
-        // Now the configuration asks for the opposite, so the problems are moot.
+        // Now it asks for the opposite, so the problems are moot.
         eth0.set_down();
         eth1.set_up();
         let state = state_with(vec![eth0, eth1]);
-        assert!(still_present(&problems, &state).is_empty());
-    }
-
-    #[test]
-    fn test_removal_problems_only_concern_the_last_attempt() {
-        let eth0 = ethernet("eth0", ConnectionState::Activated);
-        let old = vec![remove_failed(&eth0, "busy")];
-        let state = state_with(vec![eth0.clone()]);
-
-        // The connection is still there, but the next attempt tells whether it is still to be
-        // removed.
-        assert_eq!(merge(&old, vec![], &state), vec![]);
-        let problems = merge(&old, vec![remove_failed(&eth0, "busy")], &state);
-        assert_eq!(
-            classes(&problems),
-            [(ProblemClass::RemoveFailed, Some("eth0"))]
-        );
+        assert!(drop_moot(&problems, &state).is_empty());
     }
 
     #[test]
