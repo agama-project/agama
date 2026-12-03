@@ -34,8 +34,8 @@ pub enum ScreenKind {
     Issues,
     /// Storage actions and installation confirmation.
     Install,
-    /// No product has been selected yet.
-    NoProduct,
+    /// Product, installation disk, authentication and location.
+    QuickSetup,
     /// Language and keyboard.
     L10n,
 }
@@ -57,9 +57,10 @@ pub enum Decision {
 /// 2. Pending questions: monitor.
 /// 3. Installation finished or failed: exit.
 /// 4. Any stage other than configuring (e.g., installing): monitor.
-/// 5. The language and keyboard screen is kept while it is displayed (the user leaves it).
+/// 5. The language and keyboard and the quick setup screens are kept while displayed (the user
+///    leaves them).
 /// 6. No product selected and no localization settings: language and keyboard screen.
-/// 7. No product selected: "no product" screen.
+/// 7. No product selected: quick setup.
 /// 8. Product selected: the current idle screen if it is still valid, the overview otherwise.
 ///
 /// * `status`: current installation status.
@@ -84,15 +85,15 @@ pub fn decide(
         Stage::Installing | Stage::Unknown => return Decision::Show(ScreenKind::Monitor),
     }
 
-    if current == Some(ScreenKind::L10n) {
-        return Decision::Show(ScreenKind::L10n);
+    if let Some(kind @ (ScreenKind::L10n | ScreenKind::QuickSetup)) = current {
+        return Decision::Show(kind);
     }
 
     if !status.has_product() {
         if !l10n_configured {
             return Decision::Show(ScreenKind::L10n);
         }
-        return Decision::Show(ScreenKind::NoProduct);
+        return Decision::Show(ScreenKind::QuickSetup);
     }
 
     let has_issues = !status.issues.is_empty();
@@ -185,10 +186,10 @@ mod tests {
     fn test_no_product() {
         let mut status = idle_status();
         status.system_info.product_id = None;
-        assert_eq!(decide(&status, None, true), show(ScreenKind::NoProduct));
+        assert_eq!(decide(&status, None, true), show(ScreenKind::QuickSetup));
         assert_eq!(
             decide(&status, Some(ScreenKind::Overview), true),
-            show(ScreenKind::NoProduct)
+            show(ScreenKind::QuickSetup)
         );
     }
 
@@ -225,6 +226,22 @@ mod tests {
     }
 
     #[test]
+    fn test_keep_quick_setup_while_idle() {
+        let mut no_product = idle_status();
+        no_product.system_info.product_id = None;
+        for status in [idle_status(), issues_status(), no_product] {
+            assert_eq!(
+                decide(&status, Some(ScreenKind::QuickSetup), true),
+                show(ScreenKind::QuickSetup)
+            );
+        }
+        assert_eq!(
+            decide(&busy_status(), Some(ScreenKind::QuickSetup), true),
+            show(ScreenKind::Monitor)
+        );
+    }
+
+    #[test]
     fn test_product_selected() {
         assert_eq!(
             decide(&idle_status(), None, true),
@@ -235,7 +252,7 @@ mod tests {
             show(ScreenKind::Overview)
         );
         assert_eq!(
-            decide(&idle_status(), Some(ScreenKind::NoProduct), true),
+            decide(&idle_status(), Some(ScreenKind::Monitor), true),
             show(ScreenKind::Overview)
         );
     }

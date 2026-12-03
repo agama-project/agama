@@ -43,6 +43,7 @@ pub enum Action {
     Back,
     Confirm,
     EditJson,
+    QuickSetup,
     Language,
     Continue,
     EditAgain,
@@ -68,6 +69,8 @@ impl Action {
             Action::Confirm => gettext("Confirm"),
             // TRANSLATORS: TUI action, opens the configuration in a text editor
             Action::EditJson => gettext("Edit JSON configuration"),
+            // TRANSLATORS: TUI action, opens the quick setup screen
+            Action::QuickSetup => gettext("Quick setup"),
             // TRANSLATORS: TUI action, opens the language and keyboard screen
             Action::Language => gettext("Language and keyboard"),
             // TRANSLATORS: TUI action, applies the language and keyboard and goes on
@@ -91,6 +94,7 @@ impl Action {
             Action::Back => KeyCode::Char('b'),
             Action::Confirm => KeyCode::Char('c'),
             Action::EditJson => KeyCode::Char('e'),
+            Action::QuickSetup => KeyCode::Char('s'),
             Action::Language => KeyCode::Char('l'),
             Action::Continue => KeyCode::Char('c'),
             Action::EditAgain => KeyCode::Char('e'),
@@ -372,6 +376,59 @@ impl Widget for Menu<'_> {
     }
 }
 
+/// Popup with a title and a long text that can be scrolled.
+pub struct TextPopup<'a> {
+    title: &'a str,
+    text: &'a str,
+}
+
+impl<'a> TextPopup<'a> {
+    pub fn new(title: &'a str, text: &'a str) -> Self {
+        Self { title, text }
+    }
+}
+
+impl StatefulWidget for TextPopup<'_> {
+    type State = Scroll;
+
+    fn render(self, area: Rect, buf: &mut Buffer, scroll: &mut Scroll) {
+        let popup = centered(
+            area,
+            area.width.saturating_sub(4).min(90),
+            area.height.saturating_sub(2),
+        );
+        Clear.render(popup, buf);
+        let block = Block::default()
+            .borders(Borders::ALL)
+            .border_type(BorderType::Rounded)
+            .title(Span::styled(
+                format!(" {} ", self.title),
+                Style::default().add_modifier(Modifier::BOLD),
+            ));
+        let inner = block.inner(popup);
+        block.render(popup, buf);
+        let inner = Rect {
+            x: inner.x + 1,
+            width: inner.width.saturating_sub(2),
+            ..inner
+        };
+        let [text_area, _, hint_area] = Layout::vertical([
+            Constraint::Fill(1),
+            Constraint::Length(1),
+            Constraint::Length(1),
+        ])
+        .areas(inner);
+        let lines: Vec<Line> = self.text.lines().map(Line::from).collect();
+        ScrollableText::new(lines).render(text_area, buf, scroll);
+        Paragraph::new(Span::styled(
+            // TRANSLATORS: hint at the bottom of a TUI popup with a long text
+            gettext("Arrows to scroll, Esc to close"),
+            Style::default().add_modifier(Modifier::DIM),
+        ))
+        .render(hint_area, buf);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -421,6 +478,21 @@ mod tests {
         ScrollableText::new(lines).render(buf.area, &mut buf, &mut scroll);
         assert_eq!(scroll.offset, 6);
         assert!(buffer_lines(&buf)[3].starts_with("line 9"));
+    }
+
+    #[test]
+    fn test_text_popup() {
+        let text = (0..30)
+            .map(|i| format!("line {i}"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let mut buf = Buffer::empty(Rect::new(0, 0, 40, 12));
+        let mut scroll = Scroll { offset: 100 };
+        TextPopup::new("License", &text).render(buf.area, &mut buf, &mut scroll);
+        let lines = buffer_lines(&buf);
+        assert!(lines[1].contains(" License "));
+        assert!(lines.iter().any(|l| l.contains("line 29")));
+        assert!(lines.iter().any(|l| l.contains("Esc to close")));
     }
 
     #[test]
