@@ -388,8 +388,9 @@ impl MessageHandler<message::ChangeConnectionState> for Service {
             }
         }
 
-        // A connection that comes up later, e.g. once the cable is plugged, is fine now.
-        if changed && self.refresh_problems() {
+        if changed {
+            // A connection that comes up later, e.g. once the cable is plugged, is fine now.
+            self.refresh_problems();
             self.events.send(Event::SystemChanged {
                 scope: (Scope::Network),
             })?;

@@ -20,7 +20,7 @@
 
 use crate::{
     adapter::Watcher,
-    model::{Connection, ConnectionConfig, NetworkState, StateConfig},
+    model::{Connection, NetworkState, StateConfig},
     nm::{
         model::NmDeviceState, proxies::StateChangedStream, NetworkManagerClient,
         NetworkManagerWatcher,
@@ -359,17 +359,12 @@ impl Adapter for NetworkManagerAdapter<'_> {
 /// * `state`: network state, including the existing devices.
 /// * `error`: error returned by NetworkManager.
 fn activation_problem(conn: &Connection, state: &NetworkState, error: impl ToString) -> Problem {
-    let physical = matches!(
-        conn.config,
-        ConnectionConfig::Ethernet | ConnectionConfig::Wireless(_)
-    );
-    match conn.interface.as_deref() {
-        Some(name)
-            if physical && !name.is_empty() && !state.devices.iter().any(|d| d.name == name) =>
-        {
-            problems::device_not_found(conn, name, error.to_string())
-        }
-        _ => problems::activation_failed(conn, Some(error.to_string())),
+    let missing_device = conn
+        .bound_interface()
+        .filter(|name| conn.is_physical() && state.get_device(name).is_none());
+    match missing_device {
+        Some(name) => problems::device_not_found(conn, name, error.to_string()),
+        None => problems::activation_failed(conn, Some(error.to_string())),
     }
 }
 
@@ -400,9 +395,9 @@ fn last_failure_reason(states: &mut [StateChangedStream]) -> Option<u32> {
     for stream in states {
         while let Some(Some(signal)) = stream.next().now_or_never() {
             let Ok(args) = signal.args() else { continue };
-            if u8::try_from(args.new_state).map(NmDeviceState::try_from)
-                == Ok(Ok(NmDeviceState::Failed))
-            {
+            let failed = u8::try_from(args.new_state).map(NmDeviceState::try_from)
+                == Ok(Ok(NmDeviceState::Failed));
+            if failed {
                 reason = Some(args.reason);
             }
         }

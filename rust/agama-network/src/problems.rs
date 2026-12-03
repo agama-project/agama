@@ -120,44 +120,9 @@ pub fn merge(old: &[Problem], new: Vec<Problem>, state: &NetworkState) -> Vec<Pr
     problems
 }
 
-/// Returns `text` with each `{name}` placeholder replaced by its value.
-///
-/// The text is scanned once, so a value that looks like a placeholder (e.g. a connection ID
-/// containing "{reason}") is left as it is, and translators can reorder the placeholders.
-///
-/// * `text`: translated text.
-/// * `values`: pairs of placeholder name and value.
-fn fill(text: String, values: &[(&str, &str)]) -> String {
-    let mut result = String::with_capacity(text.len());
-    let mut rest = text.as_str();
-    while let Some(start) = rest.find('{') {
-        result.push_str(&rest[..start]);
-        let tail = &rest[start..];
-        let known = tail.find('}').and_then(|end| {
-            let name = &tail[1..end];
-            values
-                .iter()
-                .find(|(n, _)| *n == name)
-                .map(|(_, v)| (end, *v))
-        });
-        match known {
-            Some((end, value)) => {
-                result.push_str(value);
-                rest = &tail[end + 1..];
-            }
-            None => {
-                result.push('{');
-                rest = &tail[1..];
-            }
-        }
-    }
-    result.push_str(rest);
-    result
-}
-
-/// Returns `text` with `{id}` replaced by the given connection ID.
+/// Returns `text` with `%s` replaced by the given connection ID.
 fn about(text: String, id: &str) -> String {
-    fill(text, &[("id", id)])
+    text.replace("%s", id)
 }
 
 /// The configuration was rejected, so the network keeps its previous state.
@@ -166,9 +131,9 @@ pub fn config_rejected(error: &NetworkStateError) -> Problem {
         Some(id) => Problem::new(
             ProblemClass::ConfigRejected,
             about(
-                // TRANSLATORS: {id} is replaced by a network connection ID, e.g. "eth0".
+                // TRANSLATORS: %s is replaced by a network connection ID, e.g. "eth0".
                 gettext(
-                    "The network configuration was not applied: the connection {id} is not valid",
+                    "The network configuration was not applied: the connection %s is not valid",
                 ),
                 id,
             ),
@@ -195,11 +160,8 @@ pub fn config_not_applied(error: &NetworkAdapterError) -> Problem {
 pub fn remove_failed(conn: &Connection, error: impl ToString) -> Problem {
     Problem::new(
         ProblemClass::RemoveFailed,
-        // TRANSLATORS: {id} is replaced by a network connection ID, e.g. "eth0".
-        about(
-            gettext("The connection {id} could not be removed"),
-            &conn.id,
-        ),
+        // TRANSLATORS: %s is replaced by a network connection ID, e.g. "eth0".
+        about(gettext("The connection %s could not be removed"), &conn.id),
     )
     .with_connection(&conn.id, conn.interface.as_deref())
     .with_details(error)
@@ -209,9 +171,9 @@ pub fn remove_failed(conn: &Connection, error: impl ToString) -> Problem {
 pub fn activation_failed(conn: &Connection, details: Option<String>) -> Problem {
     let problem = Problem::new(
         ProblemClass::ActivationFailed,
-        // TRANSLATORS: {id} is replaced by a network connection ID, e.g. "eth0".
+        // TRANSLATORS: %s is replaced by a network connection ID, e.g. "eth0".
         about(
-            gettext("The connection {id} could not be activated"),
+            gettext("The connection %s could not be activated"),
             &conn.id,
         ),
     )
@@ -228,12 +190,11 @@ pub fn activation_failed(conn: &Connection, details: Option<String>) -> Problem 
 fn activation_failed_because(conn: &Connection, reason: &str) -> Problem {
     Problem::new(
         ProblemClass::ActivationFailed,
-        // TRANSLATORS: {id} is replaced by a network connection ID, e.g. "eth0", and {reason}
-        // by the reason, e.g. "the cable is unplugged".
-        fill(
-            gettext("The connection {id} could not be activated: {reason}"),
-            &[("id", &conn.id), ("reason", reason)],
-        ),
+        // TRANSLATORS: the first %s is replaced by a network connection ID, e.g. "eth0", and the
+        // second one by the reason, e.g. "the cable is unplugged".
+        gettext("The connection %s could not be activated: %s")
+            .replacen("%s", &conn.id, 1)
+            .replacen("%s", reason, 1),
     )
 }
 
@@ -244,10 +205,7 @@ fn activation_failed_because(conn: &Connection, reason: &str) -> Problem {
 pub fn device_not_found(conn: &Connection, interface: &str, details: impl ToString) -> Problem {
     // TRANSLATORS: reason why a network connection could not be activated; %s is replaced by
     // a network device name, e.g. "eth1".
-    let reason = fill(
-        gettext("the device {device} was not found"),
-        &[("device", interface)],
-    );
+    let reason = about(gettext("the device %s was not found"), interface);
     activation_failed_because(conn, &reason)
         .with_connection(&conn.id, Some(interface))
         .with_details(details)
@@ -293,9 +251,9 @@ fn device_failure_reason(reason: u32) -> Option<String> {
 pub fn activation_timeout(conn: &Connection) -> Problem {
     Problem::new(
         ProblemClass::ActivationTimeout,
-        // TRANSLATORS: {id} is replaced by a network connection ID, e.g. "eth0".
+        // TRANSLATORS: %s is replaced by a network connection ID, e.g. "eth0".
         about(
-            gettext("The connection {id} did not come up in time"),
+            gettext("The connection %s did not come up in time"),
             &conn.id,
         ),
     )
@@ -306,9 +264,9 @@ pub fn activation_timeout(conn: &Connection) -> Problem {
 pub fn deactivation_failed(conn: &Connection, error: impl ToString) -> Problem {
     Problem::new(
         ProblemClass::DeactivationFailed,
-        // TRANSLATORS: {id} is replaced by a network connection ID, e.g. "eth0".
+        // TRANSLATORS: %s is replaced by a network connection ID, e.g. "eth0".
         about(
-            gettext("The connection {id} could not be deactivated"),
+            gettext("The connection %s could not be deactivated"),
             &conn.id,
         ),
     )
@@ -337,16 +295,6 @@ mod tests {
             .iter()
             .map(|p| (p.class, p.connection.as_deref()))
             .collect()
-    }
-
-    #[test]
-    fn test_fill() {
-        let text = "The connection {id} failed: {reason} ({unknown}".to_string();
-        let filled = fill(text, &[("id", "{reason}"), ("reason", "no cable")]);
-        assert_eq!(
-            filled,
-            "The connection {reason} failed: no cable ({unknown}"
-        );
     }
 
     #[test]

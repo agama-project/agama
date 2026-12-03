@@ -411,8 +411,9 @@ impl<'a> NetworkManagerClient<'a> {
             .path(path)?
             .build()
             .await?;
-        let mut streams = vec![];
-        for device_path in proxy.devices().await? {
+        let paths = proxy.devices().await?;
+        let mut streams = Vec::with_capacity(paths.len());
+        for device_path in paths {
             let device = DeviceProxy::builder(&self.connection)
                 .path(device_path)?
                 .build()
