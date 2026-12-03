@@ -162,7 +162,8 @@ impl TryFrom<u8> for NmDeviceState {
 ///
 /// It only includes the reasons the user can do something about (see
 /// <https://networkmanager.dev/docs/api/latest/nm-dbus-types.html#NMDeviceStateReason>).
-#[derive(Debug, PartialEq, Eq, Copy, Clone)]
+#[derive(Debug, PartialEq, Eq, Copy, Clone, strum::FromRepr)]
+#[repr(u32)]
 pub enum NmDeviceStateReason {
     ConfigFailed = 4,
     IpConfigUnavailable = 5,
@@ -186,21 +187,7 @@ impl TryFrom<u32> for NmDeviceStateReason {
     type Error = InvalidNmDeviceStateReason;
 
     fn try_from(value: u32) -> Result<Self, Self::Error> {
-        match value {
-            4 => Ok(Self::ConfigFailed),
-            5 => Ok(Self::IpConfigUnavailable),
-            7 => Ok(Self::NoSecrets),
-            8 => Ok(Self::SupplicantDisconnect),
-            9 => Ok(Self::SupplicantConfigFailed),
-            10 => Ok(Self::SupplicantFailed),
-            11 => Ok(Self::SupplicantTimeout),
-            15 => Ok(Self::DhcpStartFailed),
-            16 => Ok(Self::DhcpError),
-            17 => Ok(Self::DhcpFailed),
-            40 => Ok(Self::Carrier),
-            53 => Ok(Self::SsidNotFound),
-            _ => Err(InvalidNmDeviceStateReason(value)),
-        }
+        Self::from_repr(value).ok_or(InvalidNmDeviceStateReason(value))
     }
 }
 

@@ -262,6 +262,7 @@ dependencies = [
  "serde",
  "serde_json",
  "serde_with",
+ "strum",
  "test-context",
  "thiserror 2.0.18",
  "tokio",
