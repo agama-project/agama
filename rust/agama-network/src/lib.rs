@@ -321,6 +321,37 @@ mod tests {
 
     #[test_context(Context)]
     #[tokio::test]
+    async fn test_report_config_not_applied(
+        ctx: &mut Context,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        ctx.adapter.fail_writes(true);
+
+        let result = ctx
+            .handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await;
+        assert!(result.is_err());
+        assert_eq!(ctx.network_events(), ["SystemChanged"]);
+
+        let system = ctx.handler.call(message::GetSystem).await?;
+        let [problem] = system.problems.as_slice() else {
+            panic!("expected one problem, got {:?}", system.problems);
+        };
+        assert_eq!(problem.class, ProblemClass::ConfigNotApplied);
+        assert!(problem.details.is_some());
+
+        // The next attempt that works replaces it.
+        ctx.adapter.fail_writes(false);
+        ctx.handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await?;
+        let system = ctx.handler.call(message::GetSystem).await?;
+        assert!(system.problems.is_empty());
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
     async fn test_clear_problems_once_activated(
         ctx: &mut Context,
     ) -> Result<(), Box<dyn std::error::Error>> {

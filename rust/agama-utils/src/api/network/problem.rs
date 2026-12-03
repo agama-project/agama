@@ -46,7 +46,7 @@ pub enum ProblemClass {
 }
 
 /// A problem found while applying the network configuration.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 #[schemars(rename = "network.Problem")]
 pub struct Problem {

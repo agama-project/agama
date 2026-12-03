@@ -57,6 +57,7 @@ use crate::{
 pub struct TestAdapter {
     state: Arc<Mutex<NetworkState>>,
     problems: Arc<Mutex<Vec<Problem>>>,
+    fail_writes: Arc<Mutex<bool>>,
 }
 
 impl TestAdapter {
@@ -75,6 +76,11 @@ impl TestAdapter {
     pub fn set_problems(&self, problems: Vec<Problem>) {
         *self.problems.lock().unwrap() = problems;
     }
+
+    /// Makes the next writes fail, as NetworkManager not accepting the configuration would.
+    pub fn fail_writes(&self, fail: bool) {
+        *self.fail_writes.lock().unwrap() = fail;
+    }
 }
 
 #[async_trait]
@@ -84,6 +90,9 @@ impl Adapter for TestAdapter {
     }
 
     async fn write(&self, network: &NetworkState) -> Result<Vec<Problem>, NetworkAdapterError> {
+        if *self.fail_writes.lock().unwrap() {
+            return Err(NetworkAdapterError::Write(anyhow::anyhow!("write failed")));
+        }
         let mut state = network.clone();
         state.connections.retain(|c| !c.is_removed());
         *self.state.lock().unwrap() = state;
