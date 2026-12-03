@@ -42,6 +42,7 @@ use super::{
     editor::EditOutcome,
     l10n::{L10nOutcome, L10nScreen, L10nView},
     languages::Language,
+    network::{NetworkOutcome, NetworkScreen, NetworkView},
     quick_setup::{
         settings::{
             changes_product, config_request, rewrite_storage, sends_storage, ConfigRequest,
@@ -57,6 +58,9 @@ use crate::monitor::{MonitorOutcome, MonitorScreen, Products};
 
 /// Time to wait for Agama to become busy after sending changes.
 const OPERATION_TIMEOUT: Duration = Duration::from_secs(3);
+/// How often the data is read again while the network screen is displayed (Agama does not
+/// report network changes to the TUI).
+const NETWORK_REFRESH: Duration = Duration::from_secs(5);
 
 /// Messages processed by the application.
 #[derive(Debug)]
@@ -69,6 +73,8 @@ pub enum Message {
     Data(Box<Result<ScreenData, String>>),
     /// Agama did not become busy after an operation.
     OperationTimeout(u64),
+    /// Time to read the data again for the network screen.
+    NetworkRefresh(u64),
 }
 
 /// Why the application exits.
@@ -250,6 +256,11 @@ pub struct App<B: Backend> {
     /// an operation started by the TUI) while the user was on the language or quick setup
     /// screen. E.g., picking a language makes Agama adapt the proposal to it.
     resume_screen: Option<ScreenKind>,
+    network: NetworkScreen,
+    /// Screen the network screen was opened from (Back returns to it).
+    network_origin: ScreenKind,
+    /// Pending timer to refresh the network screen.
+    network_refresh: Option<u64>,
     /// Whether the storage probing was already requested for quick setup.
     storage_probe_requested: bool,
 }
@@ -288,6 +299,9 @@ impl<B: Backend> App<B> {
             quick_setup_without_product: false,
             product_wait: None,
             resume_screen: None,
+            network: NetworkScreen::default(),
+            network_origin: ScreenKind::Overview,
+            network_refresh: None,
             storage_probe_requested: false,
         }
     }
@@ -332,7 +346,10 @@ impl<B: Backend> App<B> {
         match decide(self.status(), current, self.l10n_configured) {
             Decision::Exit => Some(Exit::Finished(self.status().clone())),
             Decision::Show(ScreenKind::Monitor) => {
-                if matches!(self.screen, ScreenKind::L10n | ScreenKind::QuickSetup) {
+                if matches!(
+                    self.screen,
+                    ScreenKind::L10n | ScreenKind::QuickSetup | ScreenKind::Network
+                ) {
                     self.resume_screen = Some(self.screen);
                 }
                 self.set_screen(ScreenKind::Monitor);
@@ -360,8 +377,9 @@ impl<B: Backend> App<B> {
             self.l10n.reset();
         }
         match kind {
-            // The values entered are kept while sending them (and when coming back on errors).
-            ScreenKind::Monitor => {}
+            // The values entered are kept while sending them (and when coming back on errors),
+            // and while looking at the network.
+            ScreenKind::Monitor | ScreenKind::Network => {}
             ScreenKind::QuickSetup => {
                 self.quick_setup_without_product = !self.status().has_product();
                 if self.quick_setup.is_none() {
@@ -459,6 +477,21 @@ impl<B: Backend> App<B> {
                 }
                 Command::None
             }
+            Message::NetworkRefresh(id) => {
+                if self.network_refresh == Some(id) {
+                    self.network_refresh = None;
+                    let on_network = self.screen == ScreenKind::Network
+                        || self.resume_screen == Some(ScreenKind::Network);
+                    if on_network {
+                        // While busy, the data is read anyway once Agama is idle again.
+                        if !is_busy(self.status()) {
+                            self.fetch_data();
+                        }
+                        self.schedule_network_refresh();
+                    }
+                }
+                Command::None
+            }
             Message::Terminal(event) => self.handle_terminal_event(event).await,
         }
     }
@@ -527,6 +560,15 @@ impl<B: Backend> App<B> {
 
         if self.screen == ScreenKind::QuickSetup {
             return self.handle_quick_setup_key(key).await;
+        }
+
+        if self.screen == ScreenKind::Network {
+            return match self.network.handle_key(&key, self.data.as_ref()) {
+                NetworkOutcome::None => Command::None,
+                NetworkOutcome::Back => self.close_network(),
+                NetworkOutcome::EditJson => Command::Edit(None),
+                NetworkOutcome::Quit => Command::Exit(Exit::Quit),
+            };
         }
 
         let available = screens::actions(self.screen, self.status());
@@ -643,6 +685,7 @@ impl<B: Backend> App<B> {
                 }
             }
             L10nOutcome::Continue => return self.perform(Action::Continue).await,
+            L10nOutcome::Network => self.open_network(),
             L10nOutcome::Quit => return Command::Exit(Exit::Quit),
         }
         Command::None
@@ -650,8 +693,14 @@ impl<B: Backend> App<B> {
 
     async fn handle_quick_setup_key(&mut self, key: KeyEvent) -> Command {
         let (Some(screen), Some(data)) = (self.quick_setup.as_mut(), self.data.as_ref()) else {
-            // Still loading: only quitting is possible.
-            return match action_for_key(&key, &[Action::Quit]) {
+            // Still loading: only the actions that do not need the form.
+            let available = [Action::ConfigureNetwork, Action::EditJson, Action::Quit];
+            return match action_for_key(&key, &available) {
+                Some(Action::ConfigureNetwork) => {
+                    self.open_network();
+                    Command::None
+                }
+                Some(Action::EditJson) => Command::Edit(None),
                 Some(Action::Quit) => Command::Exit(Exit::Quit),
                 _ => Command::None,
             };
@@ -679,6 +728,7 @@ impl<B: Backend> App<B> {
                 }
             },
             QuickSetupOutcome::EditJson => return Command::Edit(None),
+            QuickSetupOutcome::Network => self.open_network(),
             QuickSetupOutcome::Back => {
                 self.set_screen(ScreenKind::Overview);
                 return Self::exit_or_none(self.refresh_screen());
@@ -786,6 +836,7 @@ impl<B: Backend> App<B> {
             Action::Confirm => self.start_installation().await,
             Action::EditJson => return Command::Edit(None),
             Action::Language => self.set_screen(ScreenKind::L10n),
+            Action::Network | Action::ConfigureNetwork => self.open_network(),
             Action::QuickSetup => {
                 self.quick_setup = None;
                 self.set_screen(ScreenKind::QuickSetup);
@@ -819,6 +870,37 @@ impl<B: Backend> App<B> {
     }
 
     /// Displays the monitor until Agama becomes busy (or a timeout expires).
+    /// Opens the network screen, remembering where to go back.
+    fn open_network(&mut self) {
+        if self.screen != ScreenKind::Network {
+            self.network_origin = self.screen;
+        }
+        self.set_screen(ScreenKind::Network);
+        if self.network_refresh.is_none() {
+            self.schedule_network_refresh();
+        }
+    }
+
+    /// Sends [Message::NetworkRefresh] after [NETWORK_REFRESH].
+    fn schedule_network_refresh(&mut self) {
+        self.next_operation += 1;
+        let id = self.next_operation;
+        self.network_refresh = Some(id);
+        let sender = self.sender.clone();
+        tokio::spawn(async move {
+            tokio::time::sleep(NETWORK_REFRESH).await;
+            let _ = sender.send(Message::NetworkRefresh(id)).await;
+        });
+    }
+
+    /// Goes back to the screen the network screen was opened from, as it was left.
+    fn close_network(&mut self) -> Command {
+        // Not through set_screen: it would reset the language screen.
+        self.screen = self.network_origin;
+        self.scroll = Scroll::default();
+        Self::exit_or_none(self.refresh_screen())
+    }
+
     fn start_operation(&mut self) {
         // The operation decides what comes next, not the screen it was started from.
         self.resume_screen = None;
@@ -896,6 +978,13 @@ impl<B: Backend> App<B> {
                 product_name,
             };
             frame.render_stateful_widget(view, area, &mut self.quick_setup);
+        } else if self.screen == ScreenKind::Network {
+            let view = NetworkView {
+                data: self.data.as_ref(),
+                data_error: self.data_error.as_deref(),
+                product_name,
+            };
+            frame.render_stateful_widget(view, area, &mut self.network);
         } else if self.screen == ScreenKind::L10n {
             let view = L10nView {
                 data: self.data.as_ref(),
@@ -987,6 +1076,7 @@ mod tests {
     use crate::tui::data::{StorageAction, StorageProposal};
     use crate::tui::l10n::test_l10n_data as l10n_data;
     use crate::tui::languages::language_for_locale;
+    use crate::tui::network::test_network_data;
     use crate::tui::quick_setup::tests::quick_setup_data;
     use std::sync::{Arc, Mutex};
 
@@ -1351,6 +1441,7 @@ mod tests {
         app.update(char('c')).await;
         app.update(key(KeyCode::Down)).await;
         app.update(key(KeyCode::Down)).await;
+        app.update(key(KeyCode::Down)).await;
         assert_eq!(app.update(key(KeyCode::Enter)).await, Command::Edit(None));
         assert_eq!(app.overlay(), None);
 
@@ -1571,6 +1662,7 @@ mod tests {
         let text = buffer_lines(terminal.backend().buffer()).join("\n");
         assert!(text.contains("Quick setup [S]"));
         assert!(text.contains("Language and keyboard [L]"));
+        assert!(text.contains("Network [N]"));
         assert!(text.contains("Edit JSON configuration [E]"));
         assert!(text.contains("Esc to close"));
     }
@@ -1933,6 +2025,102 @@ mod tests {
             Some("Tumbleweed")
         );
     }
+
+    #[tokio::test]
+    async fn test_network_from_the_configure_menu() {
+        let (mut app, _rx) = app_with(FakeBackend::new(), idle_status());
+        app.update(Message::Data(Box::new(Ok(test_network_data()))))
+            .await;
+        app.update(char('c')).await;
+        app.update(char('n')).await;
+        assert_eq!(app.screen(), ScreenKind::Network);
+        // Moving the selection does not leave the screen.
+        app.update(key(KeyCode::Down)).await;
+        assert_eq!(app.screen(), ScreenKind::Network);
+        assert_eq!(app.update(char('e')).await, Command::Edit(None));
+        app.update(key(KeyCode::Esc)).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
+    }
+
+    #[tokio::test]
+    async fn test_network_from_the_language_screen() {
+        let (mut app, backend, _rx) = l10n_app(no_product_status(), true).await;
+        app.update(key(KeyCode::Tab)).await;
+        assert_eq!(app.l10n.focus(), crate::tui::l10n::Focus::Keyboard);
+        app.update(char('n')).await;
+        assert_eq!(app.screen(), ScreenKind::Network);
+        app.update(key(KeyCode::Esc)).await;
+        assert_eq!(app.screen(), ScreenKind::L10n);
+        // Not reset: the focus is still on the keyboard.
+        assert_eq!(app.l10n.focus(), crate::tui::l10n::Focus::Keyboard);
+        assert!(backend.calls.lock().unwrap().patches.is_empty());
+    }
+
+    #[tokio::test]
+    async fn test_network_from_quick_setup_keeps_the_values() {
+        let (mut app, backend, _rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
+        keys(&mut app, &[KeyCode::Enter, KeyCode::Enter]).await;
+        app.update(char('n')).await;
+        assert_eq!(app.screen(), ScreenKind::Network);
+        app.update(key(KeyCode::Esc)).await;
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        assert_eq!(
+            quick_setup_values(&app).product.as_deref(),
+            Some("Tumbleweed")
+        );
+        assert!(backend.calls.lock().unwrap().patches.is_empty());
+    }
+
+    #[tokio::test]
+    async fn test_network_screen_kept_while_idle_and_after_the_monitor() {
+        let (mut app, _backend, _rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
+        keys(&mut app, &[KeyCode::Enter, KeyCode::Enter]).await;
+        app.update(char('n')).await;
+        let mut issues = issues_status();
+        issues.system_info.product_id = None;
+        app.update(status(issues)).await;
+        assert_eq!(app.screen(), ScreenKind::Network);
+
+        let mut busy = busy_status();
+        busy.system_info.product_id = None;
+        app.update(status(busy)).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        app.update(status(no_product_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Network);
+
+        // Back still returns to quick setup, with the values.
+        app.update(key(KeyCode::Esc)).await;
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        assert_eq!(
+            quick_setup_values(&app).product.as_deref(),
+            Some("Tumbleweed")
+        );
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_network_key_typed_in_text_inputs() {
+        let (mut app, _backend, _rx) =
+            quick_setup_app(no_product_status(), serde_json::json!({ "l10n": {} })).await;
+        use KeyCode::*;
+        keys(&mut app, &[Tab, Tab, Right, Right, Tab]).await;
+        app.update(char('n')).await;
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        assert_eq!(quick_setup_values(&app).full_name, "n");
+    }
+
+    #[tokio::test]
+    async fn test_quick_setup_actions_while_loading() {
+        let mut app = app(no_product_status());
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+        assert_eq!(app.update(char('e')).await, Command::Edit(None));
+        app.update(char('n')).await;
+        assert_eq!(app.screen(), ScreenKind::Network);
+        app.update(key(KeyCode::Esc)).await;
+        assert_eq!(app.screen(), ScreenKind::QuickSetup);
+    }
+
     #[tokio::test]
     async fn test_quick_setup_probes_the_storage_without_disks() {
         let backend = FakeBackend::new();
@@ -1988,5 +2176,40 @@ mod tests {
         app.update(char('s')).await;
         assert_eq!(app.screen(), ScreenKind::QuickSetup);
         assert_eq!(backend.calls.lock().unwrap().storage_probes, 0);
+    }
+
+    #[tokio::test]
+    async fn test_network_screen_refreshed_periodically() {
+        let backend = FakeBackend::new();
+        let (mut app, mut rx) = app_with(backend.clone(), idle_status());
+        app.update(Message::Data(Box::new(Ok(test_network_data()))))
+            .await;
+        app.update(char('c')).await;
+        app.update(char('n')).await;
+        let fetches = backend.calls.lock().unwrap().fetches;
+
+        tokio::time::pause();
+        for round in 1..=2 {
+            let message = loop {
+                let message = rx.recv().await.unwrap();
+                if matches!(message, Message::NetworkRefresh(_)) {
+                    break message;
+                }
+            };
+            app.update(message).await;
+            assert_eq!(backend.calls.lock().unwrap().fetches, fetches + round);
+        }
+
+        // Once left, the refresh stops.
+        app.update(key(KeyCode::Esc)).await;
+        let message = loop {
+            let message = rx.recv().await.unwrap();
+            if matches!(message, Message::NetworkRefresh(_)) {
+                break message;
+            }
+        };
+        app.update(message).await;
+        assert_eq!(backend.calls.lock().unwrap().fetches, fetches + 2);
+        assert!(app.network_refresh.is_none());
     }
 }

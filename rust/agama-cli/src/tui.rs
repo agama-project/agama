@@ -30,6 +30,7 @@ mod input;
 mod inputs;
 mod l10n;
 mod languages;
+mod network;
 mod pickers;
 mod quick_setup;
 mod screens;

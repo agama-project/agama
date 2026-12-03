@@ -41,7 +41,7 @@ use super::{
 };
 
 /// Actions of the language and keyboard screen.
-pub const ACTIONS: [Action; 2] = [Action::Continue, Action::Quit];
+pub const ACTIONS: [Action; 3] = [Action::Continue, Action::ConfigureNetwork, Action::Quit];
 
 /// Element with the focus.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -59,6 +59,8 @@ pub enum L10nOutcome {
     /// A keymap was picked (only on local connections).
     Keymap(String),
     Continue,
+    /// Open the network screen.
+    Network,
     Quit,
 }
 
@@ -164,6 +166,7 @@ impl L10nScreen {
 
         match action_for_key(key, &ACTIONS) {
             Some(Action::Continue) => L10nOutcome::Continue,
+            Some(Action::ConfigureNetwork) => L10nOutcome::Network,
             Some(Action::Quit) => L10nOutcome::Quit,
             _ => L10nOutcome::None,
         }
@@ -380,7 +383,10 @@ mod tests {
         assert!(text.contains("(*) English"));
         assert!(text.contains("( ) Español"));
         assert!(text.contains("[English (US)"));
-        assert_eq!(lines[23].trim_end(), " [C] Continue  [Q] Quit");
+        assert_eq!(
+            lines[23].trim_end(),
+            " [C] Continue  [N] Configure network  [Q] Quit"
+        );
         assert!(!text.contains("installation machine"));
     }
 

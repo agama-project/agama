@@ -18,7 +18,7 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
-//! Idle screens: overview, issues, install and "no product selected".
+//! Idle screens: overview, issues and install.
 
 use agama_lib::monitor::InstallationStatus;
 use gettextrs::gettext;
@@ -49,12 +49,18 @@ pub fn actions(kind: ScreenKind, status: &InstallationStatus) -> Vec<Action> {
         ScreenKind::L10n => super::l10n::ACTIONS.to_vec(),
         // Own actions (see the quick setup state).
         ScreenKind::QuickSetup | ScreenKind::Monitor => vec![],
+        ScreenKind::Network => super::network::ACTIONS.to_vec(),
     }
 }
 
 /// Items of the configure menu.
 pub fn configure_items() -> Vec<Action> {
-    vec![Action::QuickSetup, Action::Language, Action::EditJson]
+    vec![
+        Action::QuickSetup,
+        Action::Language,
+        Action::Network,
+        Action::EditJson,
+    ]
 }
 
 /// Header of the overview screen.
@@ -99,7 +105,10 @@ impl IdleScreen<'_> {
                 "Confirming starts the installation immediately with the defined settings.",
             ),
             // Rendered by their own widgets.
-            ScreenKind::Monitor | ScreenKind::L10n | ScreenKind::QuickSetup => String::new(),
+            ScreenKind::Monitor
+            | ScreenKind::L10n
+            | ScreenKind::QuickSetup
+            | ScreenKind::Network => String::new(),
         }
     }
 
@@ -108,7 +117,10 @@ impl IdleScreen<'_> {
             ScreenKind::Overview => self.overview_content(),
             ScreenKind::Issues => self.issues_content(),
             ScreenKind::Install => self.install_content(),
-            ScreenKind::Monitor | ScreenKind::L10n | ScreenKind::QuickSetup => vec![],
+            ScreenKind::Monitor
+            | ScreenKind::L10n
+            | ScreenKind::QuickSetup
+            | ScreenKind::Network => vec![],
         }
     }
 

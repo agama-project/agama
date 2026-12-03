@@ -18,6 +18,10 @@ Thu Dec  3 12:00:00 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.de>
   and licenses), the installation disk, the authentication and the
   time zone, and can be reopened from the configure menu keeping
   the settings it cannot represent.
+- Add a read-only network screen to "agama tui", reachable from
+  the language, quick setup and configure menu, showing the
+  connections of the installer, the addresses in use and the
+  visible Wi-Fi networks.
 
 -------------------------------------------------------------------
 Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>

@@ -157,7 +157,7 @@ fn test_render_new_installation() {
     assert!(text.contains("Location\n   [Europe / Berlin (Germany)"));
     assert_eq!(
         lines[23].trim_end(),
-        " [C] Continue  [E] Edit JSON configuration  [Q] Quit"
+        " [C] Continue  [N] Configure network  [E] Edit JSON configuration  [Q] Quit"
     );
 }
 
