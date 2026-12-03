@@ -96,6 +96,7 @@ pub struct System {
     pub l10n: L10nSystem,
     pub software: SoftwareSystem,
     pub storage: StorageSystem,
+    pub network: NetworkSystem,
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -133,6 +134,93 @@ pub struct LicenseContent {
     pub id: String,
     pub name: String,
     pub body: String,
+}
+
+/// `/system` network: how the installer is connected (only the relevant parts).
+///
+/// States, types and methods are kept as text, so unknown values do not break the data load.
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct NetworkSystem {
+    pub connections: Vec<NetworkConnection>,
+    pub devices: Vec<NetworkDevice>,
+    pub access_points: Vec<AccessPoint>,
+    pub state: NetworkState,
+}
+
+/// Network connection of the installer.
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(default, rename_all = "camelCase")]
+pub struct NetworkConnection {
+    pub id: String,
+    pub interface: Option<String>,
+    pub wireless: Option<WirelessConnection>,
+    pub bond: Option<serde_json::Value>,
+    pub bridge: Option<serde_json::Value>,
+    pub vlan: Option<serde_json::Value>,
+    pub method4: Option<String>,
+    pub method6: Option<String>,
+    pub gateway4: Option<String>,
+    pub gateway6: Option<String>,
+    /// Configured addresses (e.g., "192.168.1.10/24").
+    pub addresses: Vec<String>,
+    pub nameservers: Vec<String>,
+    /// "activated", "activating", "deactivating", "deactivated" or "unknown".
+    pub state: String,
+}
+
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(default)]
+pub struct WirelessConnection {
+    pub ssid: String,
+}
+
+/// Network device of the installer.
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(default, rename_all = "camelCase")]
+pub struct NetworkDevice {
+    pub name: String,
+    /// "ethernet", "wireless", "bond", "vlan", "bridge", "loopback" or "dummy".
+    #[serde(rename = "type")]
+    pub type_: String,
+    /// IP settings in use (including the ones obtained automatically).
+    pub ip_config: Option<IpConfig>,
+    /// Identifier of the connection using the device.
+    pub connection: Option<String>,
+    pub state: String,
+    /// Link speed in Mb/s.
+    pub speed: Option<u32>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(default, rename_all = "camelCase")]
+pub struct IpConfig {
+    pub method4: Option<String>,
+    pub method6: Option<String>,
+    pub addresses: Vec<String>,
+    pub nameservers: Vec<String>,
+    pub gateway4: Option<String>,
+    pub gateway6: Option<String>,
+}
+
+/// Wi-Fi access point seen by the installer.
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(default, rename_all = "camelCase")]
+pub struct AccessPoint {
+    pub device: String,
+    pub ssid: String,
+    /// Signal strength (0-100).
+    pub strength: u32,
+    pub flags: u32,
+    pub rsn_flags: u32,
+    pub wpa_flags: u32,
+}
+
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(default)]
+pub struct NetworkState {
+    /// "unknown", "none", "portal", "limited" or "full".
+    pub connectivity: Option<String>,
 }
 
 /// `/system` storage (only the relevant parts).
@@ -700,6 +788,56 @@ mod tests {
         assert!(system.storage.probed);
         let system: System = serde_json::from_value(json!({ "products": [] })).unwrap();
         assert!(!system.storage.probed);
+    }
+
+    #[test]
+    fn test_network_system() {
+        let system: System = serde_json::from_value(json!({
+            "network": {
+                "connections": [
+                    { "id": "eth0", "method4": "auto", "method6": "auto", "addresses": [],
+                      "nameservers": [], "ignoreAutoDns": false, "state": "activated",
+                      "status": "up", "persistent": true },
+                    { "id": "HomeNet", "wireless": { "ssid": "HomeNet", "security": "wpa-psk",
+                      "mode": "infrastructure" }, "state": "somethingNew" }
+                ],
+                "devices": [
+                    { "name": "enp1s0", "type": "ethernet", "macAddress": "52:54:00:12:34:56",
+                      "ipConfig": { "method4": "auto", "addresses": ["192.168.122.10/24"],
+                                    "gateway4": "192.168.122.1", "ignoreAutoDns": false },
+                      "connection": "eth0", "state": "connected", "speed": 1000 },
+                    { "name": "wlan0", "type": "newKind", "macAddress": "" }
+                ],
+                "accessPoints": [
+                    { "device": "wlan0", "ssid": "HomeNet", "hwAddress": "aa", "strength": 80,
+                      "flags": 1, "rsnFlags": 392, "wpaFlags": 0 }
+                ],
+                "state": { "connectivity": "full", "wirelessEnabled": true }
+            }
+        }))
+        .unwrap();
+        let network = system.network;
+        assert_eq!(network.connections.len(), 2);
+        assert_eq!(network.connections[0].method4.as_deref(), Some("auto"));
+        assert_eq!(
+            network.connections[1].wireless.as_ref().unwrap().ssid,
+            "HomeNet"
+        );
+        assert_eq!(network.connections[1].state, "somethingNew");
+        let device = &network.devices[0];
+        assert_eq!(device.connection.as_deref(), Some("eth0"));
+        assert_eq!(device.speed, Some(1000));
+        assert_eq!(
+            device.ip_config.as_ref().unwrap().addresses,
+            ["192.168.122.10/24"]
+        );
+        assert_eq!(network.devices[1].type_, "newKind");
+        assert_eq!(network.access_points[0].rsn_flags, 392);
+        assert_eq!(network.state.connectivity.as_deref(), Some("full"));
+
+        // Missing network section.
+        let system: System = serde_json::from_value(json!({})).unwrap();
+        assert!(system.network.connections.is_empty());
     }
 
     #[test]

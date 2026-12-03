@@ -89,6 +89,8 @@ pub enum QuickSetupOutcome {
     /// Read the license with the given id.
     ReadLicense(String),
     EditJson,
+    /// Open the network screen.
+    Network,
     Back,
     Quit,
 }
@@ -350,7 +352,7 @@ impl QuickSetup {
         if self.reopened {
             actions.push(Action::Back);
         }
-        actions.extend([Action::EditJson, Action::Quit]);
+        actions.extend([Action::ConfigureNetwork, Action::EditJson, Action::Quit]);
         actions
     }
 
@@ -524,6 +526,7 @@ impl QuickSetup {
             Some(Action::Continue) => self.submit(data),
             Some(Action::Back) => QuickSetupOutcome::Back,
             Some(Action::EditJson) => QuickSetupOutcome::EditJson,
+            Some(Action::ConfigureNetwork) => QuickSetupOutcome::Network,
             Some(Action::Quit) => QuickSetupOutcome::Quit,
             _ => QuickSetupOutcome::None,
         }

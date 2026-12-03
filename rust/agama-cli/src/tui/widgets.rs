@@ -45,6 +45,10 @@ pub enum Action {
     EditJson,
     QuickSetup,
     Language,
+    /// Opens the network screen (configure menu).
+    Network,
+    /// Opens the network screen (footers).
+    ConfigureNetwork,
     Continue,
     EditAgain,
     Discard,
@@ -73,6 +77,10 @@ impl Action {
             Action::QuickSetup => gettext("Quick setup"),
             // TRANSLATORS: TUI action, opens the language and keyboard screen
             Action::Language => gettext("Language and keyboard"),
+            // TRANSLATORS: TUI configure menu entry, opens the network screen
+            Action::Network => gettext("Network"),
+            // TRANSLATORS: TUI action, opens the network screen
+            Action::ConfigureNetwork => gettext("Configure network"),
             // TRANSLATORS: TUI action, applies the language and keyboard and goes on
             Action::Continue => gettext("Continue"),
             // TRANSLATORS: TUI action, opens again the editor with the invalid configuration
@@ -96,6 +104,7 @@ impl Action {
             Action::EditJson => KeyCode::Char('e'),
             Action::QuickSetup => KeyCode::Char('s'),
             Action::Language => KeyCode::Char('l'),
+            Action::Network | Action::ConfigureNetwork => KeyCode::Char('n'),
             Action::Continue => KeyCode::Char('c'),
             Action::EditAgain => KeyCode::Char('e'),
             Action::Discard => KeyCode::Char('d'),

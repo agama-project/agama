@@ -38,6 +38,8 @@ pub enum ScreenKind {
     QuickSetup,
     /// Language and keyboard.
     L10n,
+    /// Network of the installer (read-only).
+    Network,
 }
 
 /// What the TUI must do according to Agama's state.
@@ -57,8 +59,8 @@ pub enum Decision {
 /// 2. Pending questions: monitor.
 /// 3. Installation finished or failed: exit.
 /// 4. Any stage other than configuring (e.g., installing): monitor.
-/// 5. The language and keyboard and the quick setup screens are kept while displayed (the user
-///    leaves them).
+/// 5. The language and keyboard, quick setup and network screens are kept while displayed (the
+///    user leaves them).
 /// 6. No product selected and no localization settings: language and keyboard screen.
 /// 7. No product selected: quick setup.
 /// 8. Product selected: the current idle screen if it is still valid, the overview otherwise.
@@ -85,7 +87,8 @@ pub fn decide(
         Stage::Installing | Stage::Unknown => return Decision::Show(ScreenKind::Monitor),
     }
 
-    if let Some(kind @ (ScreenKind::L10n | ScreenKind::QuickSetup)) = current {
+    if let Some(kind @ (ScreenKind::L10n | ScreenKind::QuickSetup | ScreenKind::Network)) = current
+    {
         return Decision::Show(kind);
     }
 
@@ -237,6 +240,22 @@ mod tests {
         }
         assert_eq!(
             decide(&busy_status(), Some(ScreenKind::QuickSetup), true),
+            show(ScreenKind::Monitor)
+        );
+    }
+
+    #[test]
+    fn test_keep_network_screen_while_idle() {
+        let mut no_product = idle_status();
+        no_product.system_info.product_id = None;
+        for status in [idle_status(), issues_status(), no_product] {
+            assert_eq!(
+                decide(&status, Some(ScreenKind::Network), false),
+                show(ScreenKind::Network)
+            );
+        }
+        assert_eq!(
+            decide(&busy_status(), Some(ScreenKind::Network), true),
             show(ScreenKind::Monitor)
         );
     }
