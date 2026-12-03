@@ -292,35 +292,6 @@ mod tests {
 
     #[test_context(Context)]
     #[tokio::test]
-    async fn test_notify_connection_state_change(
-        ctx: &mut Context,
-    ) -> Result<(), Box<dyn std::error::Error>> {
-        ctx.handler
-            .call(message::SetConfig::new(stacked_config()))
-            .await?;
-        ctx.network_events();
-        let uuid = ctx
-            .adapter
-            .state()
-            .connections
-            .iter()
-            .find(|c| c.id == "eth0")
-            .map(|c| c.uuid)
-            .expect("eth0 was written");
-
-        // There are no problems, but the clients still need to know about the new state.
-        ctx.handler
-            .call(message::ChangeConnectionState {
-                uuid,
-                state: ConnectionState::Activated,
-            })
-            .await?;
-        assert_eq!(ctx.network_events(), ["SystemChanged"]);
-        Ok(())
-    }
-
-    #[test_context(Context)]
-    #[tokio::test]
     async fn test_clear_problems_once_activated(
         ctx: &mut Context,
     ) -> Result<(), Box<dyn std::error::Error>> {
