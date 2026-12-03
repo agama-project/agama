@@ -219,6 +219,9 @@ export default {
   "(optional)": [
     "(opcional)"
   ],
+  "(port of %s)": [
+    "(port de %s)"
+  ],
   "(step %s of %s)": [
     "(pas %s de %s)"
   ],
@@ -582,9 +585,6 @@ export default {
   "Cancel connection": [
     "Cancel·la la connexió"
   ],
-  "Cannot apply configuration": [
-    "No es pot aplicar la configuració."
-  ],
   "Cannot be changed in remote installation": [
     "No es pot canviar a la instal·lació remota."
   ],
@@ -683,14 +683,16 @@ export default {
     "Trieu-ne el mode"
   ],
   "Choose a product": [
-    "Trieu el producte",
-    "Trieu entre %d productes disponibles"
+    "Trieu un producte"
   ],
   "Choose a volume group to define logical volumes": [
     "Trieu un grup de volums per definir-ne els volums lògics"
   ],
   "Choose devices or enter their names.": [
     "Seleccioneu els dispositius o introduïu-ne els noms."
+  ],
+  "Choose from %d available products": [
+    "Trieu d'entre %d productes disponibles"
   ],
   "Choose whether to enable the root account.": [
     "Trieu si voleu habilitar el compte d'arrel."
@@ -836,6 +838,15 @@ export default {
   ],
   "Contrast": [
     "Contrast"
+  ],
+  "Controller": [
+    "Controlador"
+  ],
+  "Copied": [
+    "Copiat"
+  ],
+  "Copy to clipboard": [
+    "Copia-ho al porta-retalls"
   ],
   "Copy to the clipboard": [
     "Copia-ho al porta-retalls"
@@ -1152,14 +1163,8 @@ export default {
   "Encrypt the system": [
     "Encripta el sistema"
   ],
-  "Encrypted Device": [
-    "Dispositiu encriptat"
-  ],
   "Encryption": [
     "Encriptació"
-  ],
-  "Encryption Password": [
-    "Contrasenya d'encriptació"
   ],
   "Encryption is disabled": [
     "L'encriptació està inhabilitada"
@@ -1169,6 +1174,9 @@ export default {
   ],
   "Encryption is enabled using TPM unlocking": [
     "L'encriptació s'habilita amb el desblocatge de TPM"
+  ],
+  "Encryption password": [
+    "Contrasenya d'encriptació"
   ],
   "Encryption settings": [
     "Configuració de l'encriptació"
@@ -1411,7 +1419,7 @@ export default {
     "Noms d'amfitrió, adreces IP o noms de domini completament qualificats (FQDN). P. ex., pool.ntp.org"
   ],
   "I have read and accept the %s": [
-    "Ho he llegit i ho accepto: %s"
+    "He llegit i accepto la %s"
   ],
   "I have read and accept the [license] for %s": [
     "He llegit i accepto la [llicència] de %s"
@@ -1467,7 +1475,7 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Si no ho teniu clar, cancel·leu-ho i reviseu la configuració de l'[emmagatzematge]."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
     "Si voleu desactivar aquesta comprovació, especifiqueu «inst.ay_check=0» a la línia d'ordres del nucli."
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
@@ -1948,7 +1956,7 @@ export default {
     "No s'han trobat dispositius DASD en aquesta màquina."
   ],
   "No IP configuration for this protocol": [
-    "No hi ha configuració d'adreça IP per a aquest protocol."
+    "No hi ha configuració d'IP per a aquest protocol"
   ],
   "No LVM volume groups are available for selection.": [
     "No hi ha grups de volums d'LVM disponibles per a la selecció."
@@ -2154,8 +2162,8 @@ export default {
   "Options for partition %s": [
     "Opcions per a la partició %s"
   ],
-  "Package installation failed": [
-    "Ha fallat la instal·lació del paquet."
+  "Organization": [
+    "Organització"
   ],
   "Parent device": [
     "Dispositiu principal"
@@ -2211,9 +2219,6 @@ export default {
   "Password": [
     "Contrasenya"
   ],
-  "Password Required": [
-    "Cal una contrasenya."
-  ],
   "Password and SSH Public Key": [
     "Contrasenya i clau pública SSH"
   ],
@@ -2230,7 +2235,10 @@ export default {
     "La contrasenya està buida."
   ],
   "Password is required": [
-    "Cal una contrasenya."
+    "Cal una contrasenya"
+  ],
+  "Password needed": [
+    "Cal una contrasenya"
   ],
   "Password visibility button": [
     "Botó de visibilitat de la contrasenya"
@@ -2320,7 +2328,7 @@ export default {
     "Clau pública proporcionada per a tots dos"
   ],
   "Question": [
-    "Pregunta"
+    "Qüestió"
   ],
   "RAID": [
     "RAID"
@@ -2378,9 +2386,6 @@ export default {
   ],
   "Registration": [
     "Registre"
-  ],
-  "Registration certificate": [
-    "Certificat de registre"
   ],
   "Registration code": [
     "Codi de registre"
@@ -2852,6 +2857,9 @@ export default {
   "Target not found": [
     "Destinació no trobada"
   ],
+  "Technical details": [
+    "Detalls tècnics"
+  ],
   "Temporary name that may change after reboot or network changes": [
     "Nom temporal que pot canviar després d'un reinici o canvis de xarxa"
   ],
@@ -3165,9 +3173,6 @@ export default {
   ],
   "Unselect or activate them and try it again.": [
     "Desmarqueu-los o activeu-los i torneu-ho a provar."
-  ],
-  "Unsupported AutoYaST elements": [
-    "Elements d'AutoYaST no compatibles"
   ],
   "Unused space": [
     "Espai sense ús"

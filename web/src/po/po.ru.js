@@ -600,9 +600,6 @@ export default {
   "Cancel connection": [
     "Отменить подключение"
   ],
-  "Cannot apply configuration": [
-    "Не удаётся применить конфигурацию"
-  ],
   "Cannot be changed in remote installation": [
     "Нельзя изменить при удаленной установке"
   ],
@@ -700,11 +697,6 @@ export default {
   ],
   "Choose a mode": [
     "Выберите режим"
-  ],
-  "Choose a product": [
-    "Выберите продукт",
-    "Выберите из %d доступных продуктов",
-    "Выберите из %d доступных продуктов"
   ],
   "Choose a volume group to define logical volumes": [
     "Выберите группу томов для определения логических томов"
@@ -857,6 +849,9 @@ export default {
   ],
   "Contrast": [
     "Контрастность"
+  ],
+  "Copied": [
+    ""
   ],
   "Copy to the clipboard": [
     "Копировать в буфер обмена"
@@ -1173,14 +1168,8 @@ export default {
   "Encrypt the system": [
     "Зашифровать систему"
   ],
-  "Encrypted Device": [
-    "Зашифрованное устройство"
-  ],
   "Encryption": [
     "Шифрование"
-  ],
-  "Encryption Password": [
-    "Пароль шифрования"
   ],
   "Encryption is disabled": [
     "Шифрование отключено"
@@ -1490,9 +1479,6 @@ export default {
   ],
   "If unsure, cancel and review [storage] settings.": [
     "Если не уверены, отмените и проверьте настройки [хранилища]."
-  ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Если хотите отключить эту проверку, укажите «inst.ay_check=0» в командной строке ядра"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Включает %1$d дополнительный шаблон. Требуется %2$s",
@@ -2178,9 +2164,6 @@ export default {
   "Options for partition %s": [
     "Параметры для раздела %s"
   ],
-  "Package installation failed": [
-    "Не удалось установить пакет"
-  ],
   "Parent device": [
     "Родительское устройство"
   ],
@@ -2234,9 +2217,6 @@ export default {
   ],
   "Password": [
     "Пароль"
-  ],
-  "Password Required": [
-    "Необходим пароль"
   ],
   "Password and SSH Public Key": [
     "Пароль и открытый SSH-ключ"
@@ -2402,9 +2382,6 @@ export default {
   ],
   "Registration": [
     "Регистрация"
-  ],
-  "Registration certificate": [
-    "Регистрационный сертификат"
   ],
   "Registration code": [
     "Код регистрации"
@@ -3202,9 +3179,6 @@ export default {
   ],
   "Unselect or activate them and try it again.": [
     "Отмените выбор или активируйте их, а затем попробуйте снова."
-  ],
-  "Unsupported AutoYaST elements": [
-    "Неподдерживаемые элементы AutoYaST"
   ],
   "Unused space": [
     "Неиспользуемое пространство"
