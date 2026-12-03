@@ -24,14 +24,13 @@ use agama_lib::{
     questions::http_client::HTTPClient,
 };
 use anyhow::{anyhow, Result};
-use crossterm::event::{Event, EventStream, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
+use crossterm::event::{Event, EventStream};
 use futures_util::StreamExt;
-use ratatui::{backend::CrosstermBackend, buffer::Buffer, layout::Rect, widgets::Widget, Terminal};
-use serde::Deserialize;
-use std::{collections::HashMap, io};
+use ratatui::{backend::CrosstermBackend, Terminal};
+use std::io;
 use tokio::sync::mpsc;
 
-use super::ui::{self, QuestionUiState};
+use super::{fetch_products, MonitorOutcome, MonitorScreen};
 
 /// Application messages (internal).
 #[derive(Clone, Debug)]
@@ -65,32 +64,6 @@ pub enum MonitorError {
     Other(#[from] anyhow::Error),
 }
 
-// FIXME: find a better place
-/// Minimal struct to deserialize product information from /system
-#[derive(Debug, Deserialize)]
-struct ProductInfo {
-    name: String,
-    modes: HashMap<String, String>,
-}
-
-#[derive(Debug, Deserialize)]
-struct MinimalProduct {
-    id: String,
-    name: String,
-    modes: Vec<MinimalProductMode>,
-}
-
-#[derive(Debug, Deserialize)]
-struct MinimalProductMode {
-    id: String,
-    name: String,
-}
-
-#[derive(Debug, Deserialize)]
-struct MinimalSystemInfo {
-    products: Vec<MinimalProduct>,
-}
-
 pub struct MonitorAppBuilder {
     pub http_client: BaseHTTPClient,
     pub websocket_client: WebSocketClient,
@@ -113,7 +86,7 @@ impl MonitorAppBuilder {
     }
 
     pub async fn build(self) -> Result<MonitorApp> {
-        let products = self.get_products().await?;
+        let products = fetch_products(&self.http_client).await?;
         let (updates, status) =
             Monitor::connect(self.websocket_client, &self.http_client, self.stop_on_idle).await?;
 
@@ -121,57 +94,26 @@ impl MonitorAppBuilder {
 
         Ok(MonitorApp {
             updates: Some(updates),
-            status,
-            products,
+            screen: MonitorScreen::new(status, products),
             http_client,
-            question_ui: QuestionUiState::default(),
         })
-    }
-
-    async fn get_products(&self) -> Result<HashMap<String, ProductInfo>> {
-        let info: MinimalSystemInfo = self.http_client.get("/system").await?;
-        let products = info
-            .products
-            .into_iter()
-            .map(|p| {
-                let modes = p
-                    .modes
-                    .into_iter()
-                    .map(|m| (m.id.clone(), m.name.clone()))
-                    .collect();
-                (
-                    p.id.clone(),
-                    ProductInfo {
-                        name: p.name,
-                        modes,
-                    },
-                )
-            })
-            .collect();
-        Ok(products)
     }
 }
 
-/// Application state for the monitor TUI
+/// Inline monitor application.
+///
+/// It drives a [MonitorScreen] with its own event loop. It is used by the commands that
+/// display the progress below the command line (`agama monitor`, `agama install`, etc.).
 pub struct MonitorApp {
     /// Monitor updates receiver (taken when run() is called)
     updates: Option<mpsc::Receiver<MonitorUpdate>>,
-    /// Current installation status
-    status: InstallationStatus,
-    /// Products information
-    products: HashMap<String, ProductInfo>,
+    /// Monitor screen
+    screen: MonitorScreen,
     /// Client for answering questions
     http_client: HTTPClient,
-    /// UI state for question answering
-    question_ui: QuestionUiState,
 }
 
 impl MonitorApp {
-    /// Updates the installation status.
-    fn update_status(&mut self, new_status: InstallationStatus) {
-        self.status = new_status;
-    }
-
     /// Runs the monitor TUI event loop.
     ///
     /// This method spawns two tasks:
@@ -230,15 +172,15 @@ impl MonitorApp {
 
         // Main event loop
         loop {
-            terminal.draw(|f| f.render_widget(&mut *self, f.area()))?;
+            terminal.draw(|f| f.render_widget(&mut self.screen, f.area()))?;
 
             let message = rx.recv().await.ok_or(MonitorError::Disconnected)?;
 
             match message {
-                Message::StatusUpdate(status) => self.update_status(status),
+                Message::StatusUpdate(status) => self.screen.update_status(status),
                 Message::Finished => {
                     terminal_handle.abort();
-                    return Ok(self.status.clone());
+                    return Ok(self.screen.status().clone());
                 }
                 Message::Disconnected => {
                     terminal_handle.abort();
@@ -248,118 +190,20 @@ impl MonitorApp {
                     terminal_handle.abort();
                     return Err(MonitorError::MonitoringError(e));
                 }
-                Message::Terminal(event) => {
-                    // Always allow global exit keys (Ctrl-C)
-                    if let Event::Key(key_event) = event {
-                        if key_event.kind == KeyEventKind::Press
-                            && key_event.code == KeyCode::Char('c')
-                            && key_event.modifiers == KeyModifiers::CONTROL
-                        {
-                            terminal_handle.abort();
-                            return Ok(self.status.clone());
-                        }
+                Message::Terminal(event) => match self.screen.handle_event(event) {
+                    MonitorOutcome::None => {}
+                    MonitorOutcome::Answer {
+                        question_id,
+                        answer,
+                    } => {
+                        let _ = self.http_client.answer_question(question_id, answer).await;
                     }
-
-                    let mut handled = false;
-                    let pending_question = self
-                        .status
-                        .questions
-                        .iter()
-                        .find(|q| q.answer.is_none())
-                        .cloned();
-
-                    if let Some(q) = pending_question {
-                        // Ensure state matches the question
-                        if self.question_ui.question_id != Some(q.id) {
-                            self.question_ui.reset(&q);
-                        }
-
-                        if let Some(answer) = self.question_ui.handle_event(event.clone(), &q) {
-                            let _ = self.http_client.answer_question(q.id, answer).await;
-                            self.question_ui.question_id = None;
-                        }
-                        handled = true;
+                    MonitorOutcome::Quit => {
+                        terminal_handle.abort();
+                        return Ok(self.screen.status().clone());
                     }
-
-                    if !handled {
-                        if let Event::Key(key_event) = event {
-                            if self.handle_key_event(key_event) {
-                                terminal_handle.abort();
-                                return Ok(self.status.clone());
-                            }
-                        }
-                    }
-                }
+                },
             }
-        }
-    }
-
-    /// Handle terminal key events.
-    /// Returns true if the application should exit.
-    fn handle_key_event(&mut self, key_event: KeyEvent) -> bool {
-        if key_event.kind != KeyEventKind::Press {
-            return false;
-        }
-
-        matches!(
-            (key_event.code, key_event.modifiers),
-            (KeyCode::Char('q'), _)
-                | (KeyCode::Esc, _)
-                | (KeyCode::Char('c'), KeyModifiers::CONTROL)
-        )
-    }
-
-    fn get_product_name(&self, id: &Option<String>, mode: &Option<String>) -> Option<String> {
-        let Some(product_id) = id else {
-            return None;
-        };
-
-        match self.get_product_and_mode(product_id, mode) {
-            (Some(name), Some(mode)) => Some(format!("{} ({})", name, mode)),
-            (Some(name), None) => Some(name),
-            _ => None,
-        }
-    }
-
-    fn get_product_and_mode(
-        &self,
-        id: &str,
-        mode: &Option<String>,
-    ) -> (Option<String>, Option<String>) {
-        let Some(product) = self.products.get(id) else {
-            return (None, None);
-        };
-
-        let product_name = Some(product.name.clone());
-        match mode {
-            Some(mode_id) => (product_name, product.modes.get(mode_id).cloned()),
-            None => (product_name, None),
-        }
-    }
-}
-
-/// Implement the Widget trait for MonitorApp
-/// This allows rendering using ratatui's widget system
-impl Widget for &mut MonitorApp {
-    fn render(self, area: Rect, buf: &mut Buffer) {
-        let product_name = self.get_product_name(
-            &self.status.system_info.product_id,
-            &self.status.system_info.product_mode,
-        );
-
-        let summary = ui::Summary::new(&self.status, product_name);
-        let layout = ui::create_layout(area, summary.indentation);
-
-        summary.render(layout.summary, buf);
-
-        let pending_question = self.status.questions.iter().find(|q| q.answer.is_none());
-        if let Some(question) = pending_question {
-            if self.question_ui.question_id != Some(question.id) {
-                self.question_ui.reset(question);
-            }
-            ui::QuestionWidget::new(&self.question_ui, question).render(layout.content, buf);
-        } else {
-            ui::Content::new(&self.status).render(layout.content, buf);
         }
     }
 }

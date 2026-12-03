@@ -20,7 +20,7 @@ gettext-rs = { workspace = true }
 home = { workspace = true }
 i18n-format = { workspace = true }
 inquire = { version = "0.9.4", default-features = false, features = ["crossterm", "one-liners",] }
-ratatui = "0.30"
+ratatui = { version = "0.30", features = ["unstable-rendered-line-info"] }
 regex = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
@@ -28,6 +28,9 @@ tempfile = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true }
 url = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
 
 [[bin]]
 name = "agama"

@@ -62,6 +62,7 @@ mod logs;
 mod monitor;
 mod questions;
 mod status;
+mod tui;
 
 use context::InstallationContext;
 use status::StatusReport;
@@ -145,6 +146,7 @@ pub fn build_cli() -> Command {
         .subcommand(crate::commands::build_monitor_cmd())
         .subcommand(crate::commands::build_status_cmd())
         .subcommand(crate::commands::build_events_cmd())
+        .subcommand(crate::commands::build_tui_cmd())
 }
 
 async fn probe(http: BaseHTTPClient, ws: WebSocketClient) -> anyhow::Result<()> {
@@ -419,6 +421,11 @@ pub async fn run_command(matches: ArgMatches) -> anyhow::Result<()> {
             let format = sub_matches.get_one::<Format>("format").unwrap().clone();
             let client = build_http_client(api_url, opts.insecure, true).await?;
             print_status(&client, format).await?;
+        }
+        Some(("tui", _)) => {
+            tui::ensure_terminal()?;
+            let (http, ws) = build_clients(api_url, opts.insecure).await?;
+            tui::run(http, ws).await?;
         }
         Some(("events", sub_matches)) => {
             let pretty = sub_matches.get_flag("pretty");

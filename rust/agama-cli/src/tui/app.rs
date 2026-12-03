@@ -1,0 +1,920 @@
+// Copyright (c) [2026] SUSE LLC
+//
+// All Rights Reserved.
+//
+// This program is free software; you can redistribute it and/or modify it
+// under the terms of the GNU General Public License as published by the Free
+// Software Foundation; either version 2 of the License, or (at your option)
+// any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+// FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
+// more details.
+//
+// You should have received a copy of the GNU General Public License along
+// with this program; if not, contact SUSE LLC.
+//
+// To contact SUSE LLC about this file by physical or electronic mail, you may
+// find current contact information at www.suse.com.
+
+//! TUI application state and event handling.
+
+use std::time::Duration;
+
+use agama_lib::{
+    http::BaseHTTPClient,
+    manager::ManagerHTTPClient,
+    monitor::{InstallationStatus, MonitorUpdate},
+    questions::http_client::HTTPClient as QuestionsHTTPClient,
+};
+use agama_utils::api::{question::Answer, status::Stage};
+use crossterm::event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
+use gettextrs::gettext;
+use ratatui::{
+    layout::{Constraint, Layout, Rect},
+    Frame,
+};
+use tokio::sync::mpsc;
+
+use super::{
+    data::ScreenData,
+    editor::EditOutcome,
+    screens::{self, IdleScreen},
+    widgets::{action_for_key, Action, Dialog, Footer, Menu, Scroll},
+    workflow::{decide, Decision, ScreenKind},
+};
+use crate::monitor::{MonitorOutcome, MonitorScreen, Products};
+
+/// Time to wait for Agama to become busy after sending changes.
+const OPERATION_TIMEOUT: Duration = Duration::from_secs(3);
+
+/// Messages processed by the application.
+#[derive(Debug)]
+pub enum Message {
+    /// Terminal event.
+    Terminal(Event),
+    /// Update from the monitor.
+    Monitor(MonitorUpdate),
+    /// Data for the idle screens.
+    Data(Box<Result<ScreenData, String>>),
+    /// Agama did not become busy after an operation.
+    OperationTimeout(u64),
+}
+
+/// Why the application exits.
+#[derive(Debug, PartialEq)]
+pub enum Exit {
+    /// The user quit.
+    Quit,
+    /// The installation finished or failed.
+    Finished(InstallationStatus),
+    /// The connection was lost.
+    Disconnected,
+    /// The monitor failed.
+    Error(String),
+}
+
+/// What the event loop must do after handling a message.
+#[derive(Debug, PartialEq)]
+pub enum Command {
+    /// Nothing special.
+    None,
+    /// Exit the application.
+    Exit(Exit),
+    /// Edit the configuration, starting from the given text (or the current configuration).
+    Edit(Option<String>),
+}
+
+/// Popups displayed on top of the screens.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Overlay {
+    /// Configure menu.
+    Configure { selected: usize },
+    /// Message (e.g., an error).
+    Message { title: String, text: String },
+    /// The edited configuration is invalid.
+    InvalidConfig { error: String, text: String },
+}
+
+/// Operations against the server, abstracted to make the application testable.
+#[allow(async_fn_in_trait)]
+pub trait Backend {
+    /// Fetches the data for the idle screens in the background. The result must be sent as
+    /// [Message::Data].
+    fn fetch_data(&self, sender: mpsc::Sender<Message>);
+    /// Answers a question.
+    async fn answer_question(&self, id: u32, answer: Answer) -> anyhow::Result<()>;
+    /// Returns the current stage and whether there are issues.
+    async fn install_check(&self) -> anyhow::Result<(Stage, bool)>;
+    /// Starts the installation.
+    async fn install(&self) -> anyhow::Result<()>;
+    /// Sends a new configuration.
+    async fn patch_config(&self, config: serde_json::Value) -> anyhow::Result<()>;
+}
+
+/// [Backend] using the HTTP API.
+pub struct HttpBackend {
+    pub http: BaseHTTPClient,
+}
+
+impl Backend for HttpBackend {
+    fn fetch_data(&self, sender: mpsc::Sender<Message>) {
+        let http = self.http.clone();
+        tokio::spawn(async move {
+            let result = ScreenData::fetch(&http).await.map_err(|e| format!("{e:#}"));
+            let _ = sender.send(Message::Data(Box::new(result))).await;
+        });
+    }
+
+    async fn answer_question(&self, id: u32, answer: Answer) -> anyhow::Result<()> {
+        QuestionsHTTPClient::new(self.http.clone())
+            .answer_question(id, answer)
+            .await?;
+        Ok(())
+    }
+
+    async fn install_check(&self) -> anyhow::Result<(Stage, bool)> {
+        let manager = ManagerHTTPClient::new(self.http.clone());
+        let status = manager.status().await?;
+        let issues = manager.issues().await?;
+        Ok((status.stage, !issues.is_empty()))
+    }
+
+    async fn install(&self) -> anyhow::Result<()> {
+        ManagerHTTPClient::new(self.http.clone()).install().await?;
+        Ok(())
+    }
+
+    async fn patch_config(&self, config: serde_json::Value) -> anyhow::Result<()> {
+        crate::config::patch_config(&self.http, config).await
+    }
+}
+
+/// TUI application state.
+pub struct App<B: Backend> {
+    backend: B,
+    sender: mpsc::Sender<Message>,
+    monitor: MonitorScreen,
+    data: Option<ScreenData>,
+    data_error: Option<String>,
+    screen: ScreenKind,
+    scroll: Scroll,
+    overlay: Option<Overlay>,
+    pending_operation: Option<u64>,
+    next_operation: u64,
+    page: u16,
+}
+
+impl<B: Backend> App<B> {
+    /// Creates the application.
+    ///
+    /// * `backend`: server operations.
+    /// * `sender`: channel to send messages to the event loop.
+    /// * `status`: initial installation status.
+    /// * `products`: known products.
+    pub fn new(
+        backend: B,
+        sender: mpsc::Sender<Message>,
+        status: InstallationStatus,
+        products: Products,
+    ) -> Self {
+        Self {
+            backend,
+            sender,
+            monitor: MonitorScreen::new(status, products),
+            data: None,
+            data_error: None,
+            screen: ScreenKind::Monitor,
+            scroll: Scroll::default(),
+            overlay: None,
+            pending_operation: None,
+            next_operation: 0,
+            page: 10,
+        }
+    }
+
+    /// Current installation status.
+    pub fn status(&self) -> &InstallationStatus {
+        self.monitor.status()
+    }
+
+    /// Screen currently displayed.
+    #[cfg(test)]
+    pub fn screen(&self) -> ScreenKind {
+        self.screen
+    }
+
+    /// Popup currently displayed.
+    #[cfg(test)]
+    pub fn overlay(&self) -> Option<&Overlay> {
+        self.overlay.as_ref()
+    }
+
+    /// Requests the data for the idle screens.
+    pub fn fetch_data(&self) {
+        self.backend.fetch_data(self.sender.clone());
+    }
+
+    /// Chooses the screen from Agama's state. Returns the reason to exit, if any.
+    pub fn refresh_screen(&mut self) -> Option<Exit> {
+        if self.pending_operation.is_some() {
+            self.set_screen(ScreenKind::Monitor);
+            return None;
+        }
+
+        match decide(self.status(), Some(self.screen)) {
+            Decision::Exit => Some(Exit::Finished(self.status().clone())),
+            Decision::Show(kind) => {
+                self.set_screen(kind);
+                None
+            }
+        }
+    }
+
+    fn set_screen(&mut self, kind: ScreenKind) {
+        if kind == self.screen {
+            return;
+        }
+        self.screen = kind;
+        self.scroll = Scroll::default();
+        if kind == ScreenKind::Monitor && matches!(self.overlay, Some(Overlay::Configure { .. })) {
+            self.overlay = None;
+        }
+    }
+
+    fn exit_or_none(exit: Option<Exit>) -> Command {
+        match exit {
+            Some(exit) => Command::Exit(exit),
+            None => Command::None,
+        }
+    }
+
+    /// Handles a message.
+    pub async fn update(&mut self, message: Message) -> Command {
+        match message {
+            Message::Monitor(update) => self.handle_monitor_update(update),
+            Message::Data(result) => {
+                match *result {
+                    Ok(data) => {
+                        self.data = Some(data);
+                        self.data_error = None;
+                    }
+                    Err(error) => self.data_error = Some(error),
+                }
+                Command::None
+            }
+            Message::OperationTimeout(id) => {
+                if self.pending_operation == Some(id) {
+                    self.pending_operation = None;
+                    return Self::exit_or_none(self.refresh_screen());
+                }
+                Command::None
+            }
+            Message::Terminal(event) => self.handle_terminal_event(event).await,
+        }
+    }
+
+    fn handle_monitor_update(&mut self, update: MonitorUpdate) -> Command {
+        match update {
+            MonitorUpdate::Status(status) => {
+                let old = self.status();
+                let was_busy = is_busy(old);
+                let now_busy = is_busy(&status);
+                let issues_changed = old.issues != status.issues
+                    || old.system_info.product_id != status.system_info.product_id;
+
+                if !status.is_idle() || status.status.stage != Stage::Configuring {
+                    // Agama is working on the operation.
+                    self.pending_operation = None;
+                }
+                self.monitor.update_status(status);
+
+                if (was_busy && !now_busy) || issues_changed {
+                    self.fetch_data();
+                }
+                Self::exit_or_none(self.refresh_screen())
+            }
+            MonitorUpdate::Finished => Command::None,
+            MonitorUpdate::Disconnected => Command::Exit(Exit::Disconnected),
+            MonitorUpdate::Error(error) => Command::Exit(Exit::Error(error)),
+        }
+    }
+
+    async fn handle_terminal_event(&mut self, event: Event) -> Command {
+        let Event::Key(key) = event else {
+            return Command::None;
+        };
+        if key.kind != KeyEventKind::Press {
+            return Command::None;
+        }
+        if key.code == KeyCode::Char('c') && key.modifiers == KeyModifiers::CONTROL {
+            return Command::Exit(Exit::Quit);
+        }
+
+        if self.overlay.is_some() {
+            return self.handle_overlay_key(key).await;
+        }
+
+        if self.screen == ScreenKind::Monitor {
+            return match self.monitor.handle_event(event) {
+                MonitorOutcome::None => Command::None,
+                MonitorOutcome::Quit => Command::Exit(Exit::Quit),
+                MonitorOutcome::Answer {
+                    question_id,
+                    answer,
+                } => {
+                    if let Err(error) = self.backend.answer_question(question_id, answer).await {
+                        // TRANSLATORS: title of a TUI error message
+                        self.show_message(gettext("Could not answer the question"), error);
+                    }
+                    Command::None
+                }
+            };
+        }
+
+        let available = screens::actions(self.screen, self.status());
+        if let Some(action) = action_for_key(&key, &available) {
+            return self.perform(action).await;
+        }
+        self.scroll.handle_key(&key, self.page);
+        Command::None
+    }
+
+    async fn handle_overlay_key(&mut self, key: KeyEvent) -> Command {
+        match self.overlay.clone() {
+            Some(Overlay::Configure { selected }) => {
+                let items = screens::configure_items();
+                match key.code {
+                    KeyCode::Esc => self.overlay = None,
+                    KeyCode::Down => {
+                        self.overlay = Some(Overlay::Configure {
+                            selected: (selected + 1).min(items.len().saturating_sub(1)),
+                        })
+                    }
+                    KeyCode::Up => {
+                        self.overlay = Some(Overlay::Configure {
+                            selected: selected.saturating_sub(1),
+                        })
+                    }
+                    KeyCode::Enter => {
+                        if let Some(action) = items.get(selected).copied() {
+                            self.overlay = None;
+                            return self.perform(action).await;
+                        }
+                    }
+                    _ => {
+                        if let Some(action) = action_for_key(&key, &items) {
+                            self.overlay = None;
+                            return self.perform(action).await;
+                        }
+                    }
+                }
+                Command::None
+            }
+            Some(Overlay::Message { .. }) => {
+                if action_for_key(&key, &[Action::Dismiss]).is_some() {
+                    self.overlay = None;
+                    return Self::exit_or_none(self.refresh_screen());
+                }
+                Command::None
+            }
+            Some(Overlay::InvalidConfig { text, .. }) => {
+                match action_for_key(&key, &[Action::EditAgain, Action::Discard]) {
+                    Some(Action::EditAgain) => {
+                        self.overlay = None;
+                        Command::Edit(Some(text))
+                    }
+                    Some(Action::Discard) => {
+                        self.overlay = None;
+                        Self::exit_or_none(self.refresh_screen())
+                    }
+                    _ => Command::None,
+                }
+            }
+            None => Command::None,
+        }
+    }
+
+    async fn perform(&mut self, action: Action) -> Command {
+        match action {
+            Action::Install => self.set_screen(ScreenKind::Install),
+            Action::Issues => self.set_screen(ScreenKind::Issues),
+            Action::Back => self.set_screen(ScreenKind::Overview),
+            Action::Configure => self.overlay = Some(Overlay::Configure { selected: 0 }),
+            Action::Quit => return Command::Exit(Exit::Quit),
+            Action::Confirm => self.start_installation().await,
+            Action::EditJson => return Command::Edit(None),
+            Action::EditAgain | Action::Discard | Action::Dismiss => {}
+        }
+        Command::None
+    }
+
+    async fn start_installation(&mut self) {
+        match self.backend.install_check().await {
+            Ok((Stage::Configuring, false)) => {}
+            Ok(_) => {
+                self.set_screen(ScreenKind::Overview);
+                return;
+            }
+            Err(error) => {
+                // TRANSLATORS: title of a TUI error message
+                self.show_message(gettext("Could not start the installation"), error);
+                return;
+            }
+        }
+
+        match self.backend.install().await {
+            Ok(()) => self.start_operation(),
+            Err(error) => {
+                self.show_message(gettext("Could not start the installation"), error);
+            }
+        }
+    }
+
+    /// Displays the monitor until Agama becomes busy (or a timeout expires).
+    fn start_operation(&mut self) {
+        self.next_operation += 1;
+        let id = self.next_operation;
+        self.pending_operation = Some(id);
+        self.set_screen(ScreenKind::Monitor);
+
+        let sender = self.sender.clone();
+        tokio::spawn(async move {
+            tokio::time::sleep(OPERATION_TIMEOUT).await;
+            let _ = sender.send(Message::OperationTimeout(id)).await;
+        });
+    }
+
+    fn show_message(&mut self, title: String, error: impl std::fmt::Display) {
+        self.overlay = Some(Overlay::Message {
+            title,
+            text: format!("{error:#}"),
+        });
+    }
+
+    /// Displays an error that happened before running the editor.
+    pub fn show_edit_error(&mut self, error: impl std::fmt::Display) {
+        // TRANSLATORS: title of a TUI error message
+        self.show_message(gettext("Could not edit the configuration"), error);
+    }
+
+    /// Applies the result of editing the configuration.
+    pub async fn apply_edit(&mut self, outcome: EditOutcome) -> Command {
+        match outcome {
+            EditOutcome::CannotStart(error) => {
+                // TRANSLATORS: title of a TUI error message
+                self.show_message(gettext("Could not start the editor"), error);
+            }
+            EditOutcome::Failed => {
+                self.overlay = Some(Overlay::Message {
+                    // TRANSLATORS: title of a TUI message
+                    title: gettext("Changes ignored"),
+                    text: gettext(
+                        // TRANSLATORS: TUI message after closing the editor with an error
+                        "Ignoring the changes because the editor was closed with an error code.",
+                    ),
+                });
+            }
+            EditOutcome::Unchanged => return Self::exit_or_none(self.refresh_screen()),
+            EditOutcome::Invalid { error, text } => {
+                self.overlay = Some(Overlay::InvalidConfig { error, text });
+            }
+            EditOutcome::Valid(config) => match self.backend.patch_config(config).await {
+                Ok(()) => self.start_operation(),
+                Err(error) => {
+                    // TRANSLATORS: title of a TUI error message
+                    self.show_message(gettext("Could not apply the configuration"), error);
+                }
+            },
+        }
+        Command::None
+    }
+
+    /// Draws the application.
+    pub fn draw(&mut self, frame: &mut Frame) {
+        let area = frame.area();
+        self.page = area.height.saturating_sub(8).max(1);
+        let product_name = self.monitor.product_name();
+
+        if self.screen == ScreenKind::Monitor {
+            let layout = screens::layout(area, "");
+            screens::render_title(product_name.as_deref(), layout.title, frame.buffer_mut());
+            let [monitor_area] = Layout::vertical([Constraint::Fill(1)]).areas(layout.content);
+            frame.render_widget(&mut self.monitor, monitor_area);
+            if self.monitor.pending_question().is_none() {
+                frame.render_widget(Footer::new(&[Action::Quit]), layout.footer);
+            }
+        } else {
+            let screen = IdleScreen {
+                kind: self.screen,
+                status: self.monitor.status(),
+                data: self.data.as_ref(),
+                data_error: self.data_error.as_deref(),
+                product_name,
+            };
+            frame.render_stateful_widget(screen, area, &mut self.scroll);
+        }
+
+        self.draw_overlay(frame, area);
+    }
+
+    fn draw_overlay(&self, frame: &mut Frame, area: Rect) {
+        match &self.overlay {
+            Some(Overlay::Configure { selected }) => {
+                let items = screens::configure_items();
+                // TRANSLATORS: title of the TUI configure menu
+                let title = gettext("Configure");
+                frame.render_widget(Menu::new(&title, &items, *selected), area);
+            }
+            Some(Overlay::Message { title, text }) => {
+                frame.render_widget(Dialog::new(title, text, &[Action::Dismiss]), area);
+            }
+            Some(Overlay::InvalidConfig { error, .. }) => {
+                // TRANSLATORS: title of the TUI message shown when the edited configuration is
+                // not valid
+                let title = gettext("Invalid configuration");
+                frame.render_widget(
+                    Dialog::new(&title, error, &[Action::EditAgain, Action::Discard]),
+                    area,
+                );
+            }
+            None => {}
+        }
+    }
+}
+
+/// Whether Agama is busy or waiting for an answer.
+fn is_busy(status: &InstallationStatus) -> bool {
+    !status.is_idle() || status.questions.iter().any(|q| q.answer.is_none())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::monitor::test_fixtures::*;
+    use crate::tui::data::{StorageAction, StorageProposal};
+    use std::sync::{Arc, Mutex};
+
+    #[derive(Default)]
+    struct Calls {
+        fetches: usize,
+        answers: Vec<(u32, Answer)>,
+        installs: usize,
+        patches: Vec<serde_json::Value>,
+    }
+
+    #[derive(Clone)]
+    struct FakeBackend {
+        calls: Arc<Mutex<Calls>>,
+        stage: Stage,
+        has_issues: bool,
+    }
+
+    impl FakeBackend {
+        fn new() -> Self {
+            Self {
+                calls: Arc::new(Mutex::new(Calls::default())),
+                stage: Stage::Configuring,
+                has_issues: false,
+            }
+        }
+    }
+
+    impl Backend for FakeBackend {
+        fn fetch_data(&self, _sender: mpsc::Sender<Message>) {
+            self.calls.lock().unwrap().fetches += 1;
+        }
+
+        async fn answer_question(&self, id: u32, answer: Answer) -> anyhow::Result<()> {
+            self.calls.lock().unwrap().answers.push((id, answer));
+            Ok(())
+        }
+
+        async fn install_check(&self) -> anyhow::Result<(Stage, bool)> {
+            Ok((self.stage, self.has_issues))
+        }
+
+        async fn install(&self) -> anyhow::Result<()> {
+            self.calls.lock().unwrap().installs += 1;
+            Ok(())
+        }
+
+        async fn patch_config(&self, config: serde_json::Value) -> anyhow::Result<()> {
+            self.calls.lock().unwrap().patches.push(config);
+            Ok(())
+        }
+    }
+
+    fn app_with(
+        backend: FakeBackend,
+        status: InstallationStatus,
+    ) -> (App<FakeBackend>, mpsc::Receiver<Message>) {
+        let (tx, rx) = mpsc::channel(16);
+        let mut app = App::new(backend, tx, status, products());
+        app.refresh_screen();
+        (app, rx)
+    }
+
+    fn app(status: InstallationStatus) -> App<FakeBackend> {
+        app_with(FakeBackend::new(), status).0
+    }
+
+    fn key(code: KeyCode) -> Message {
+        Message::Terminal(Event::Key(KeyEvent::new(code, KeyModifiers::NONE)))
+    }
+
+    fn char(c: char) -> Message {
+        key(KeyCode::Char(c))
+    }
+
+    fn status(status: InstallationStatus) -> Message {
+        Message::Monitor(MonitorUpdate::Status(status))
+    }
+
+    #[tokio::test]
+    async fn test_initial_screens() {
+        assert_eq!(app(idle_status()).screen(), ScreenKind::Overview);
+        assert_eq!(app(busy_status()).screen(), ScreenKind::Monitor);
+        assert_eq!(app(question_status()).screen(), ScreenKind::Monitor);
+        let mut no_product = idle_status();
+        no_product.system_info.product_id = None;
+        assert_eq!(app(no_product).screen(), ScreenKind::NoProduct);
+    }
+
+    #[tokio::test]
+    async fn test_finished_exits_with_status() {
+        let mut finished = idle_status();
+        finished.status.stage = Stage::Finished;
+        let mut app = app(busy_status());
+        let command = app.update(status(finished.clone())).await;
+        assert_eq!(command, Command::Exit(Exit::Finished(finished)));
+    }
+
+    #[tokio::test]
+    async fn test_disconnected_and_error() {
+        let mut app = app(idle_status());
+        assert_eq!(
+            app.update(Message::Monitor(MonitorUpdate::Disconnected))
+                .await,
+            Command::Exit(Exit::Disconnected)
+        );
+        assert_eq!(
+            app.update(Message::Monitor(MonitorUpdate::Error("boom".to_string())))
+                .await,
+            Command::Exit(Exit::Error("boom".to_string()))
+        );
+    }
+
+    #[tokio::test]
+    async fn test_switch_to_monitor_and_back_on_external_changes() {
+        let backend = FakeBackend::new();
+        let (mut app, _rx) = app_with(backend.clone(), idle_status());
+        app.update(status(busy_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        app.update(status(idle_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
+        // Data is refreshed when Agama becomes idle.
+        assert_eq!(backend.calls.lock().unwrap().fetches, 1);
+    }
+
+    #[tokio::test]
+    async fn test_issues_change_refreshes_data() {
+        let backend = FakeBackend::new();
+        let (mut app, _rx) = app_with(backend.clone(), idle_status());
+        app.update(status(issues_status())).await;
+        assert_eq!(backend.calls.lock().unwrap().fetches, 1);
+        assert_eq!(
+            screens::actions(app.screen(), app.status()),
+            [Action::Issues, Action::Configure, Action::Quit]
+        );
+    }
+
+    #[tokio::test]
+    async fn test_answer_question() {
+        let backend = FakeBackend::new();
+        let mut question = idle_status();
+        question.questions = vec![yes_no_question(3)];
+        let (mut app, _rx) = app_with(backend.clone(), question);
+        app.update(key(KeyCode::Enter)).await;
+        assert_eq!(
+            backend.calls.lock().unwrap().answers,
+            [(3, Answer::new("yes"))]
+        );
+    }
+
+    #[tokio::test]
+    async fn test_quit_and_ctrl_c() {
+        let mut app = app(idle_status());
+        assert_eq!(app.update(char('q')).await, Command::Exit(Exit::Quit));
+
+        let mut app = super::tests::app(question_status());
+        let ctrl_c = Message::Terminal(Event::Key(KeyEvent::new(
+            KeyCode::Char('c'),
+            KeyModifiers::CONTROL,
+        )));
+        assert_eq!(app.update(ctrl_c).await, Command::Exit(Exit::Quit));
+    }
+
+    #[tokio::test]
+    async fn test_navigation() {
+        let mut app = app(issues_status());
+        app.update(char('i')).await;
+        assert_eq!(app.screen(), ScreenKind::Issues);
+        app.update(key(KeyCode::Esc)).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
+
+        let mut app = super::tests::app(idle_status());
+        app.update(char('i')).await;
+        assert_eq!(app.screen(), ScreenKind::Install);
+        app.update(char('b')).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
+    }
+
+    #[tokio::test]
+    async fn test_unavailable_action_does_nothing() {
+        let mut app = app(idle_status());
+        // "Back" is not available on the overview.
+        assert_eq!(app.update(char('b')).await, Command::None);
+        assert_eq!(app.screen(), ScreenKind::Overview);
+        // Confirm is only available on the install screen.
+        app.update(char('c')).await;
+        assert!(matches!(app.overlay(), Some(Overlay::Configure { .. })));
+    }
+
+    #[tokio::test]
+    async fn test_issues_screen_returns_to_overview_when_resolved() {
+        let mut app = app(issues_status());
+        app.update(char('i')).await;
+        app.update(status(idle_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
+    }
+
+    #[tokio::test]
+    async fn test_install_screen_returns_to_overview_when_issues_appear() {
+        let backend = FakeBackend::new();
+        let (mut app, _rx) = app_with(backend.clone(), idle_status());
+        app.update(char('i')).await;
+        app.update(status(issues_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
+        assert_eq!(backend.calls.lock().unwrap().installs, 0);
+    }
+
+    #[tokio::test]
+    async fn test_confirm_installation() {
+        let backend = FakeBackend::new();
+        let (mut app, _rx) = app_with(backend.clone(), idle_status());
+        app.update(char('i')).await;
+        app.update(char('c')).await;
+        assert_eq!(backend.calls.lock().unwrap().installs, 1);
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+
+        // It stays on the monitor even if the next status is still idle...
+        app.update(status(idle_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        // ...until Agama reports the installation.
+        let mut installing = busy_status();
+        installing.status.stage = Stage::Installing;
+        app.update(status(installing)).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+    }
+
+    #[tokio::test]
+    async fn test_confirm_blocked_by_new_issues() {
+        let mut backend = FakeBackend::new();
+        backend.has_issues = true;
+        let (mut app, _rx) = app_with(backend.clone(), idle_status());
+        app.update(char('i')).await;
+        app.update(char('c')).await;
+        assert_eq!(backend.calls.lock().unwrap().installs, 0);
+        assert_eq!(app.screen(), ScreenKind::Overview);
+    }
+
+    #[tokio::test]
+    async fn test_operation_timeout() {
+        let backend = FakeBackend::new();
+        let (mut app, mut rx) = app_with(backend.clone(), idle_status());
+        let command = app
+            .apply_edit(EditOutcome::Valid(serde_json::json!({ "a": 1 })))
+            .await;
+        assert_eq!(command, Command::None);
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        assert_eq!(backend.calls.lock().unwrap().patches.len(), 1);
+
+        tokio::time::pause();
+        let message = rx.recv().await.unwrap();
+        assert!(matches!(message, Message::OperationTimeout(1)));
+        app.update(message).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
+    }
+
+    #[tokio::test]
+    async fn test_configure_menu() {
+        let mut app = app(idle_status());
+        app.update(char('c')).await;
+        assert_eq!(app.overlay(), Some(&Overlay::Configure { selected: 0 }));
+        app.update(key(KeyCode::Esc)).await;
+        assert_eq!(app.overlay(), None);
+        assert_eq!(app.screen(), ScreenKind::Overview);
+
+        app.update(char('c')).await;
+        assert_eq!(app.update(key(KeyCode::Enter)).await, Command::Edit(None));
+        assert_eq!(app.overlay(), None);
+    }
+
+    #[tokio::test]
+    async fn test_edit_from_no_product_screen() {
+        let mut no_product = idle_status();
+        no_product.system_info.product_id = None;
+        let mut app = app(no_product);
+        assert_eq!(app.update(char('e')).await, Command::Edit(None));
+    }
+
+    #[tokio::test]
+    async fn test_edit_unchanged() {
+        let backend = FakeBackend::new();
+        let (mut app, _rx) = app_with(backend.clone(), idle_status());
+        assert_eq!(app.apply_edit(EditOutcome::Unchanged).await, Command::None);
+        assert_eq!(app.screen(), ScreenKind::Overview);
+        assert_eq!(app.overlay(), None);
+        assert!(backend.calls.lock().unwrap().patches.is_empty());
+    }
+
+    #[tokio::test]
+    async fn test_edit_failed_and_cannot_start() {
+        let mut app = app(idle_status());
+        app.apply_edit(EditOutcome::Failed).await;
+        assert!(
+            matches!(app.overlay(), Some(Overlay::Message { text, .. }) if text.contains("error code"))
+        );
+        app.update(key(KeyCode::Enter)).await;
+        assert_eq!(app.overlay(), None);
+
+        app.apply_edit(EditOutcome::CannotStart("No such file".to_string()))
+            .await;
+        assert!(matches!(
+            app.overlay(),
+            Some(Overlay::Message { title, text }) if title == "Could not start the editor" && text == "No such file"
+        ));
+    }
+
+    #[tokio::test]
+    async fn test_edit_invalid() {
+        let backend = FakeBackend::new();
+        let (mut app, _rx) = app_with(backend.clone(), idle_status());
+        app.apply_edit(EditOutcome::Invalid {
+            error: "invalid".to_string(),
+            text: "{ bad".to_string(),
+        })
+        .await;
+        assert_eq!(
+            app.update(char('e')).await,
+            Command::Edit(Some("{ bad".to_string()))
+        );
+
+        app.apply_edit(EditOutcome::Invalid {
+            error: "invalid".to_string(),
+            text: "{ bad".to_string(),
+        })
+        .await;
+        assert_eq!(app.update(key(KeyCode::Esc)).await, Command::None);
+        assert_eq!(app.overlay(), None);
+        assert!(backend.calls.lock().unwrap().patches.is_empty());
+    }
+
+    #[tokio::test]
+    async fn test_data_messages() {
+        let mut app = app(idle_status());
+        app.update(Message::Data(Box::new(Err("refused".to_string()))))
+            .await;
+        assert_eq!(app.data_error.as_deref(), Some("refused"));
+
+        let mut data = ScreenData::default();
+        data.proposal.storage = Some(StorageProposal {
+            actions: vec![StorageAction::default()],
+        });
+        app.update(Message::Data(Box::new(Ok(data)))).await;
+        assert!(app.data.is_some());
+        assert!(app.data_error.is_none());
+    }
+
+    #[tokio::test]
+    async fn test_draw_monitor_and_overlay() {
+        use ratatui::{backend::TestBackend, Terminal};
+
+        let mut app = app(busy_status());
+        let mut terminal = Terminal::new(TestBackend::new(80, 24)).unwrap();
+        terminal.draw(|f| app.draw(f)).unwrap();
+        let lines = buffer_lines(terminal.backend().buffer());
+        assert_eq!(lines[0], " Agama - openSUSE Tumbleweed");
+        assert!(lines.iter().any(|l| l.contains("Status: Busy")));
+        assert_eq!(lines[23], " [Q] Quit");
+
+        let mut app = super::tests::app(idle_status());
+        app.update(char('c')).await;
+        terminal.draw(|f| app.draw(f)).unwrap();
+        let text = buffer_lines(terminal.backend().buffer()).join("\n");
+        assert!(text.contains("Edit JSON configuration [E]"));
+        assert!(text.contains("Esc to close"));
+    }
+}
