@@ -18,7 +18,10 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
-//! Read-only network screen: how the installer is connected.
+//! Network screen: how the installer is connected, editing its connections and connecting to
+//! Wi-Fi networks.
+
+use std::net::IpAddr;
 
 use crossterm::event::{KeyCode, KeyEvent, KeyEventKind};
 use gettextrs::gettext;
@@ -33,12 +36,11 @@ use ratatui::{
 
 use super::{
     data::{NetworkConnection, NetworkDevice, NetworkSystem, ScreenData},
+    network_config::{editable_definition, NotEditable},
+    network_form::{ConnectionForm, FormOutcome, WifiForm},
     screens::{layout, render_title},
     widgets::{action_for_key, Action, Footer},
 };
-
-/// Actions of the network screen.
-pub const ACTIONS: [Action; 3] = [Action::Back, Action::EditJson, Action::Quit];
 
 /// Minimum width of the content to display the connections and the details side by side.
 const SIDE_BY_SIDE_WIDTH: u16 = 78;
@@ -137,6 +139,25 @@ pub fn device_of<'a>(
         .find(|d| d.connection.as_deref() == Some(connection.id.as_str()))
 }
 
+/// Whether a connection has (in use or configured) any of the given addresses.
+pub fn uses_address(network: &NetworkSystem, id: &str, addresses: &[IpAddr]) -> bool {
+    if addresses.is_empty() {
+        return false;
+    }
+    let Some(connection) = network.connections.iter().find(|c| c.id == id) else {
+        return false;
+    };
+    let in_use = device_of(network, connection)
+        .and_then(|d| d.ip_config.as_ref())
+        .map(|i| i.addresses.as_slice())
+        .unwrap_or_default();
+    in_use
+        .iter()
+        .chain(connection.addresses.iter())
+        .filter_map(|a| a.split('/').next()?.parse::<IpAddr>().ok())
+        .any(|ip| addresses.contains(&ip))
+}
+
 /// Details of a connection, ready to be displayed.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ConnectionDetails {
@@ -218,6 +239,8 @@ pub struct WifiNetwork {
     /// Signal strength (0-100).
     pub strength: u32,
     pub security: String,
+    /// Whether it offers WPA or WPA2.
+    pub protected: bool,
 }
 
 /// Security of an access point, from its NetworkManager flags (as the web UI does).
@@ -244,6 +267,7 @@ pub fn wifi_networks(network: &NetworkSystem) -> Vec<WifiNetwork> {
             ssid: ap.ssid.clone(),
             strength: ap.strength,
             security: security_label(ap.flags, ap.wpa_flags, ap.rsn_flags),
+            protected: ap.wpa_flags > 0 || ap.rsn_flags > 0,
         };
         match networks.iter_mut().find(|n| n.ssid == ap.ssid) {
             Some(known) if known.strength < ap.strength => *known = candidate,
@@ -255,13 +279,55 @@ pub fn wifi_networks(network: &NetworkSystem) -> Vec<WifiNetwork> {
     networks
 }
 
+/// Wi-Fi networks displayed (and that can be selected).
+fn displayed_wifi_networks(network: &NetworkSystem) -> Vec<WifiNetwork> {
+    let mut networks = wifi_networks(network);
+    networks.truncate(MAX_WIFI_NETWORKS);
+    networks
+}
+
 /// What the user did on the screen.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum NetworkOutcome {
     None,
+    /// The form was accepted: its values must be sent.
+    Submit,
+    /// The connection with the given id cannot be edited.
+    NotEditable(String, NotEditable),
     Back,
     EditJson,
     Quit,
+}
+
+/// List with the selection.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum NetworkList {
+    #[default]
+    Connections,
+    Wifi,
+}
+
+/// Form displayed instead of the lists.
+#[derive(Clone, Debug)]
+pub enum NetworkForm {
+    Connection(Box<ConnectionForm>),
+    Wifi(WifiForm),
+}
+
+impl NetworkForm {
+    fn actions(&self) -> Vec<Action> {
+        match self {
+            NetworkForm::Connection(form) => form.actions(),
+            NetworkForm::Wifi(form) => form.actions(),
+        }
+    }
+
+    fn header(&self) -> String {
+        match self {
+            NetworkForm::Connection(form) => form.header(),
+            NetworkForm::Wifi(form) => form.header(),
+        }
+    }
 }
 
 /// State of the network screen.
@@ -269,8 +335,14 @@ pub enum NetworkOutcome {
 pub struct NetworkScreen {
     /// Identifier of the selected connection (kept when the data is refreshed).
     selected: Option<String>,
+    /// Name of the selected Wi-Fi network.
+    selected_wifi: Option<String>,
+    /// List with the selection.
+    list: NetworkList,
     /// First connection displayed in the list.
     offset: usize,
+    /// Form being filled, if any.
+    pub form: Option<NetworkForm>,
 }
 
 impl NetworkScreen {
@@ -292,27 +364,153 @@ impl NetworkScreen {
             .and_then(|i| network.connections.get(i))
     }
 
+    /// Selects a connection in the connections list (e.g., the one just changed).
+    pub fn select_connection(&mut self, id: &str) {
+        self.selected = Some(id.to_string());
+        self.list = NetworkList::Connections;
+    }
+
+    /// List with the selection (the connections when there are no Wi-Fi networks anymore).
+    pub fn list(&self, network: &NetworkSystem) -> NetworkList {
+        if self.list == NetworkList::Wifi && displayed_wifi_networks(network).is_empty() {
+            NetworkList::Connections
+        } else {
+            self.list
+        }
+    }
+
+    /// Index of the selected Wi-Fi network (the first one when the selected one is gone).
+    fn selected_wifi_index(&self, networks: &[WifiNetwork]) -> Option<usize> {
+        if networks.is_empty() {
+            return None;
+        }
+        let index = self
+            .selected_wifi
+            .as_ref()
+            .and_then(|ssid| networks.iter().position(|n| &n.ssid == ssid));
+        Some(index.unwrap_or(0))
+    }
+
+    /// Selected Wi-Fi network.
+    pub fn selected_wifi(&self, network: &NetworkSystem) -> Option<WifiNetwork> {
+        let networks = displayed_wifi_networks(network);
+        self.selected_wifi_index(&networks)
+            .map(|i| networks[i].clone())
+    }
+
+    /// Footer actions.
+    pub fn actions(&self, data: Option<&ScreenData>) -> Vec<Action> {
+        if let Some(form) = &self.form {
+            return form.actions();
+        }
+        let mut actions = vec![];
+        if let Some(network) = data.map(|d| &d.system.network) {
+            match self.list(network) {
+                NetworkList::Connections if !network.connections.is_empty() => {
+                    actions.push(Action::EditConnection)
+                }
+                NetworkList::Wifi => actions.push(Action::Connect),
+                _ => {}
+            }
+            if !displayed_wifi_networks(network).is_empty() {
+                actions.push(Action::SwitchList);
+            }
+        }
+        actions.extend([Action::Back, Action::EditJson, Action::Quit]);
+        actions
+    }
+
+    /// Opens the form to edit the selected connection.
+    fn open_connection_form(&mut self, data: &ScreenData) -> NetworkOutcome {
+        let Some(connection) = self.selected(&data.system.network) else {
+            return NetworkOutcome::None;
+        };
+        let id = connection.id.clone();
+        let is_controller = connection.bond.is_some() || connection.bridge.is_some();
+        match editable_definition(data.config.network.as_ref(), &id) {
+            _ if is_controller => NetworkOutcome::NotEditable(id, NotEditable::Controller),
+            Ok(definition) => {
+                self.form = Some(NetworkForm::Connection(Box::new(ConnectionForm::new(
+                    &id, definition,
+                ))));
+                NetworkOutcome::None
+            }
+            Err(reason) => NetworkOutcome::NotEditable(id, reason),
+        }
+    }
+
+    /// Moves the selection in the active list. Returns whether the key was handled.
+    fn move_selection(&mut self, key: &KeyEvent, network: &NetworkSystem) -> bool {
+        let (index, len) = match self.list(network) {
+            NetworkList::Connections => (self.selected_index(network), network.connections.len()),
+            NetworkList::Wifi => {
+                let networks = displayed_wifi_networks(network);
+                (self.selected_wifi_index(&networks), networks.len())
+            }
+        };
+        let Some(index) = index else {
+            return false;
+        };
+        let last = len - 1;
+        let new_index = match key.code {
+            KeyCode::Down => (index + 1).min(last),
+            KeyCode::Up => index.saturating_sub(1),
+            KeyCode::Home => 0,
+            KeyCode::End => last,
+            _ => return false,
+        };
+        match self.list(network) {
+            NetworkList::Connections => {
+                self.selected = Some(network.connections[new_index].id.clone())
+            }
+            NetworkList::Wifi => {
+                self.selected_wifi = Some(displayed_wifi_networks(network)[new_index].ssid.clone())
+            }
+        }
+        true
+    }
+
     pub fn handle_key(&mut self, key: &KeyEvent, data: Option<&ScreenData>) -> NetworkOutcome {
         if key.kind != KeyEventKind::Press {
             return NetworkOutcome::None;
         }
-        if let Some(network) = data.map(|d| &d.system.network) {
-            if let Some(index) = self.selected_index(network) {
-                let last = network.connections.len() - 1;
-                let new_index = match key.code {
-                    KeyCode::Down => Some((index + 1).min(last)),
-                    KeyCode::Up => Some(index.saturating_sub(1)),
-                    KeyCode::Home => Some(0),
-                    KeyCode::End => Some(last),
-                    _ => None,
-                };
-                if let Some(new_index) = new_index {
-                    self.selected = Some(network.connections[new_index].id.clone());
-                    return NetworkOutcome::None;
+        if let Some(form) = self.form.as_mut() {
+            let outcome = match form {
+                NetworkForm::Connection(form) => form.handle_key(key),
+                NetworkForm::Wifi(form) => form.handle_key(key),
+            };
+            return match outcome {
+                FormOutcome::None => NetworkOutcome::None,
+                FormOutcome::Accept => NetworkOutcome::Submit,
+                FormOutcome::Cancel => {
+                    self.form = None;
+                    NetworkOutcome::None
                 }
+            };
+        }
+        if let Some(network) = data.map(|d| &d.system.network) {
+            if self.move_selection(key, network) {
+                return NetworkOutcome::None;
             }
         }
-        match action_for_key(key, &ACTIONS) {
+        match action_for_key(key, &self.actions(data)) {
+            Some(Action::EditConnection) => match data {
+                Some(data) => self.open_connection_form(data),
+                None => NetworkOutcome::None,
+            },
+            Some(Action::Connect) => {
+                if let Some(wifi) = data.and_then(|d| self.selected_wifi(&d.system.network)) {
+                    self.form = Some(NetworkForm::Wifi(WifiForm::new(&wifi.ssid, wifi.protected)));
+                }
+                NetworkOutcome::None
+            }
+            Some(Action::SwitchList) => {
+                self.list = match self.list {
+                    NetworkList::Connections => NetworkList::Wifi,
+                    NetworkList::Wifi => NetworkList::Connections,
+                };
+                NetworkOutcome::None
+            }
             Some(Action::Back) => NetworkOutcome::Back,
             Some(Action::EditJson) => NetworkOutcome::EditJson,
             Some(Action::Quit) => NetworkOutcome::Quit,
@@ -338,7 +536,11 @@ fn pad(text: &str, width: usize) -> String {
 }
 
 /// Lines of the connections list (without the title), the selected one marked.
-fn connection_lines(network: &NetworkSystem, selected: Option<usize>) -> Vec<Line<'static>> {
+fn connection_lines(
+    network: &NetworkSystem,
+    selected: Option<usize>,
+    active: bool,
+) -> Vec<Line<'static>> {
     let names: Vec<&str> = network.connections.iter().map(|c| c.id.as_str()).collect();
     let states: Vec<String> = network
         .connections
@@ -361,7 +563,7 @@ fn connection_lines(network: &NetworkSystem, selected: Option<usize>) -> Vec<Lin
         .enumerate()
         .map(|(index, connection)| {
             let is_selected = selected == Some(index);
-            let marker = if is_selected { "> " } else { "  " };
+            let marker = if is_selected && active { "> " } else { "  " };
             let text = format!(
                 "{}{}  {}  {}",
                 marker,
@@ -422,7 +624,9 @@ fn detail_lines(network: &NetworkSystem, connection: &NetworkConnection) -> Vec<
 }
 
 /// Lines of the Wi-Fi networks (without the title).
-fn wifi_lines(networks: &[WifiNetwork]) -> Vec<Line<'static>> {
+///
+/// * `selected`: index of the selected network, if the list is active.
+fn wifi_lines(networks: &[WifiNetwork], selected: Option<usize>) -> Vec<Line<'static>> {
     let width = networks
         .iter()
         .map(|n| Line::from(n.ssid.as_str()).width())
@@ -430,14 +634,21 @@ fn wifi_lines(networks: &[WifiNetwork]) -> Vec<Line<'static>> {
         .unwrap_or(0);
     networks
         .iter()
-        .take(MAX_WIFI_NETWORKS)
-        .map(|n| {
-            Line::from(format!(
-                "  {}  {:>4}  {}",
+        .enumerate()
+        .map(|(index, n)| {
+            let is_selected = selected == Some(index);
+            let text = format!(
+                "{}{}  {:>4}  {}",
+                if is_selected { "> " } else { "  " },
                 pad(&n.ssid, width),
                 format!("{}%", n.strength),
                 n.security
-            ))
+            );
+            if is_selected {
+                Line::from(bold(text))
+            } else {
+                Line::from(text)
+            }
         })
         .collect()
 }
@@ -470,17 +681,26 @@ impl StatefulWidget for NetworkView<'_> {
     type State = NetworkScreen;
 
     fn render(self, area: Rect, buf: &mut Buffer, state: &mut NetworkScreen) {
-        let header = gettext(
-            // TRANSLATORS: explanation at the top of the TUI network screen
-            "Network of the installer (read-only). To change it, edit the JSON configuration or \
-             use the web interface.",
-        );
+        let header = match &state.form {
+            Some(form) => form.header(),
+            None => gettext(
+                // TRANSLATORS: explanation at the top of the TUI network screen
+                "Network of the installer. Select a connection to change its IP settings or a \
+                 Wi-Fi network to connect to it.",
+            ),
+        };
         let screen = layout(area, &header);
         render_title(self.product_name.as_deref(), screen.title, buf);
         Paragraph::new(bold(header.clone()))
             .wrap(Wrap { trim: true })
             .render(screen.header, buf);
-        Footer::new(&ACTIONS).render(screen.footer, buf);
+        Footer::new(&state.actions(self.data)).render(screen.footer, buf);
+
+        match state.form.as_mut() {
+            Some(NetworkForm::Connection(form)) => return form.render(screen.content, buf),
+            Some(NetworkForm::Wifi(form)) => return form.render(screen.content, buf),
+            None => {}
+        }
 
         let Some(data) = self.data else {
             let text = match self.data_error {
@@ -517,12 +737,18 @@ impl StatefulWidget for NetworkView<'_> {
         .render(connectivity_area, buf);
 
         let selected = state.selected_index(network);
-        let list = connection_lines(network, selected);
+        let active = state.list(network);
+        let list = connection_lines(network, selected, active == NetworkList::Connections);
         let details = state
             .selected(network)
             .map(|c| detail_lines(network, c))
             .unwrap_or_default();
-        let wifi = wifi_lines(&wifi_networks(network));
+        let wifi_list = displayed_wifi_networks(network);
+        let wifi_selected = match active {
+            NetworkList::Wifi => state.selected_wifi_index(&wifi_list),
+            NetworkList::Connections => None,
+        };
+        let wifi = wifi_lines(&wifi_list, wifi_selected);
         let wifi_height = if wifi.is_empty() {
             0
         } else {
@@ -634,6 +860,18 @@ pub fn test_network_data() -> ScreenData {
             }
         }))
         .unwrap(),
+        config: serde_json::from_value(serde_json::json!({
+            "network": {
+                "connections": [
+                    { "id": "eth0", "interface": "enp1s0", "method4": "auto",
+                      "method6": "auto", "persistent": true },
+                    { "id": "static-lan", "method4": "manual", "method6": "disabled",
+                      "addresses": ["10.0.0.5/24"], "gateway4": "10.0.0.1",
+                      "nameservers": ["10.0.0.1"] }
+                ]
+            }
+        }))
+        .unwrap(),
         ..Default::default()
     }
 }
@@ -725,12 +963,14 @@ mod tests {
                 WifiNetwork {
                     ssid: "HomeNet".to_string(),
                     strength: 80,
-                    security: "WPA2".to_string()
+                    security: "WPA2".to_string(),
+                    protected: true,
                 },
                 WifiNetwork {
                     ssid: "Guest".to_string(),
                     strength: 35,
-                    security: "Open".to_string()
+                    security: "Open".to_string(),
+                    protected: false,
                 },
             ]
         );
@@ -742,7 +982,7 @@ mod tests {
         let mut state = NetworkScreen::default();
         let lines = render(Some(&data), &mut state, 80);
         let text = lines.join("\n");
-        assert!(lines[2].contains("Network of the installer (read-only)."));
+        assert!(lines[2].contains("Network of the installer. Select a connection"));
         assert!(text.contains("Connectivity: Full"));
         let eth0 = lines.iter().find(|l| l.contains("> eth0")).unwrap();
         assert!(eth0.contains("Connected") && eth0.contains("Auto"));
@@ -753,9 +993,11 @@ mod tests {
         assert!(text.contains("Device     enp1s0 - Ethernet, 1000 Mb/s"));
         assert!(text.contains("192.168.122.10/24"));
         assert!(text.contains("Wi-Fi networks"));
-        assert!(text.contains("HomeNet   80%  WPA2"));
-        assert!(text.contains("Guest     35%  Open"));
-        assert!(lines[23].contains("[B] Back  [E] Edit JSON configuration  [Q] Quit"));
+        assert!(text.contains("  HomeNet   80%  WPA2"));
+        assert!(text.contains("  Guest     35%  Open"));
+        assert!(lines[23].contains(
+            "[Enter] Edit  [Tab] Switch  [B] Back  [E] Edit JSON configuration  [Q] Quit"
+        ));
     }
 
     #[test]
@@ -776,10 +1018,13 @@ mod tests {
     fn test_render_without_connections_nor_wifi() {
         let data = ScreenData::default();
         let mut state = NetworkScreen::default();
-        let text = render(Some(&data), &mut state, 80).join("\n");
+        let lines = render(Some(&data), &mut state, 80);
+        let text = lines.join("\n");
         assert!(text.contains("There are no network connections."));
         assert!(!text.contains("Wi-Fi networks"));
         assert!(text.contains("Connectivity: Unknown"));
+        assert!(lines[23].contains(" [B] Back  [E] Edit JSON configuration  [Q] Quit"));
+        assert!(!text.contains("[Enter]") && !text.contains("[Tab]"));
     }
 
     #[test]
@@ -852,5 +1097,105 @@ mod tests {
         let text = render(Some(&data), &mut state, 80).join("\n");
         assert!(text.contains("> conn19"));
         assert!(!text.contains("> eth0"));
+    }
+
+    #[test]
+    fn test_select_a_wifi_network_and_connect() {
+        let data = test_network_data();
+        let network = &data.system.network;
+        let mut state = NetworkScreen::default();
+        state.handle_key(&key(KeyCode::Tab), Some(&data));
+        assert_eq!(state.list(network), NetworkList::Wifi);
+        assert_eq!(state.selected_wifi(network).unwrap().ssid, "HomeNet");
+        state.handle_key(&key(KeyCode::Down), Some(&data));
+        assert_eq!(state.selected_wifi(network).unwrap().ssid, "Guest");
+        state.handle_key(&key(KeyCode::Down), Some(&data));
+        assert_eq!(state.selected_wifi(network).unwrap().ssid, "Guest");
+        // The connection selection does not move.
+        assert_eq!(state.selected(network).unwrap().id, "eth0");
+        let lines = render(Some(&data), &mut state, 80);
+        let text = lines.join("\n");
+        assert!(text.contains("> Guest"));
+        assert!(!text.contains("> eth0"));
+        assert!(lines[23].contains("[Enter] Connect  [Tab] Switch"));
+
+        assert_eq!(
+            state.handle_key(&key(KeyCode::Enter), Some(&data)),
+            NetworkOutcome::None
+        );
+        let Some(NetworkForm::Wifi(form)) = &state.form else {
+            panic!("no Wi-Fi form");
+        };
+        assert_eq!(form.ssid, "Guest");
+        let lines = render(Some(&data), &mut state, 80);
+        assert!(lines[2].contains("Connect to the Wi-Fi network Guest."));
+        assert!(lines[23].contains("[Enter] Connect  [Esc] Cancel"));
+        // Esc closes the form, not the screen.
+        assert_eq!(
+            state.handle_key(&key(KeyCode::Esc), Some(&data)),
+            NetworkOutcome::None
+        );
+        assert!(state.form.is_none());
+        state.handle_key(&key(KeyCode::Tab), Some(&data));
+        assert_eq!(state.list(network), NetworkList::Connections);
+    }
+
+    #[test]
+    fn test_edit_a_connection() {
+        let data = test_network_data();
+        let mut state = NetworkScreen::default();
+        state.handle_key(&key(KeyCode::Enter), Some(&data));
+        let Some(NetworkForm::Connection(form)) = &state.form else {
+            panic!("no connection form");
+        };
+        assert_eq!(form.id, "eth0");
+        let lines = render(Some(&data), &mut state, 80);
+        let text = lines.join("\n");
+        assert!(lines[2].contains("IP settings of the connection eth0."));
+        assert!(text.contains("(*) Automatic  ( ) Automatic + manual"));
+        assert!(lines[23].contains("[Enter] Accept  [Esc] Cancel"));
+        // Letters go to the form, not to the screen actions.
+        assert_eq!(
+            state.handle_key(&key(KeyCode::Char('q')), Some(&data)),
+            NetworkOutcome::None
+        );
+        assert_eq!(
+            state.handle_key(&key(KeyCode::Enter), Some(&data)),
+            NetworkOutcome::Submit
+        );
+    }
+
+    #[test]
+    fn test_connections_that_cannot_be_edited() {
+        let mut data = test_network_data();
+        data.system.network.connections[1].bond = Some(serde_json::json!({}));
+        let mut state = NetworkScreen::default();
+        state.handle_key(&key(KeyCode::Down), Some(&data));
+        assert_eq!(
+            state.handle_key(&key(KeyCode::Enter), Some(&data)),
+            NetworkOutcome::NotEditable("static-lan".to_string(), NotEditable::Controller)
+        );
+        assert!(state.form.is_none());
+        // Not in the extended configuration.
+        data.config.network = None;
+        state.handle_key(&key(KeyCode::Up), Some(&data));
+        assert_eq!(
+            state.handle_key(&key(KeyCode::Enter), Some(&data)),
+            NetworkOutcome::NotEditable("eth0".to_string(), NotEditable::Unknown)
+        );
+    }
+
+    #[test]
+    fn test_wifi_list_gone() {
+        let mut data = test_network_data();
+        let mut state = NetworkScreen::default();
+        state.handle_key(&key(KeyCode::Tab), Some(&data));
+        data.system.network.access_points.clear();
+        assert_eq!(state.list(&data.system.network), NetworkList::Connections);
+        state.handle_key(&key(KeyCode::Down), Some(&data));
+        assert_eq!(
+            state.selected(&data.system.network).unwrap().id,
+            "static-lan"
+        );
     }
 }

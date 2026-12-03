@@ -539,6 +539,8 @@ pub struct ExtendedConfig {
     pub ntp: Option<Ntp>,
     /// Storage config (the one set or, otherwise, the one generated for the product).
     pub storage: Option<serde_json::Value>,
+    /// Network config, with every connection of the installer.
+    pub network: Option<serde_json::Value>,
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]

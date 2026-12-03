@@ -20,7 +20,7 @@
 
 //! TUI application state and event handling.
 
-use std::time::Duration;
+use std::{net::IpAddr, time::Duration};
 
 use agama_lib::{
     http::BaseHTTPClient,
@@ -31,6 +31,7 @@ use agama_lib::{
 use agama_utils::api::{question::Answer, status::Stage};
 use crossterm::event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 use gettextrs::gettext;
+use i18n_format::i18n_format;
 use ratatui::{
     layout::{Constraint, Layout, Rect},
     Frame,
@@ -42,7 +43,11 @@ use super::{
     editor::EditOutcome,
     l10n::{L10nOutcome, L10nScreen, L10nView},
     languages::Language,
-    network::{NetworkOutcome, NetworkScreen, NetworkView},
+    network::{uses_address, NetworkForm, NetworkOutcome, NetworkScreen, NetworkView},
+    network_config::{
+        apply_values, editable_definition, find_connection, network_update, wifi_definition,
+        NotEditable,
+    },
     quick_setup::{
         settings::{
             changes_product, config_request, rewrite_storage, sends_storage, ConfigRequest,
@@ -114,6 +119,18 @@ pub enum Overlay {
     License { title: String, text: String },
     /// Confirmation to change the product (it resets the configuration).
     ConfirmProductChange(Box<Values>),
+    /// Confirmation to change the connection the TUI uses (holds the configuration update and
+    /// the connection id).
+    ConfirmNetworkChange(Box<serde_json::Value>, String),
+}
+
+/// `network` sections of the configuration.
+#[derive(Clone, Debug, Default)]
+pub struct NetworkConfigs {
+    /// From `/extended_config`: every connection, with its complete definition.
+    pub extended: Option<serde_json::Value>,
+    /// From `/config`: what the user configured.
+    pub configured: Option<serde_json::Value>,
 }
 
 /// Operations against the server, abstracted to make the application testable.
@@ -147,6 +164,8 @@ pub trait Backend {
     async fn fetch_storage_config(&self) -> anyhow::Result<Option<serde_json::Value>>;
     /// Asks Agama to probe the storage devices (they are not known until a product is set).
     async fn probe_storage(&self) -> anyhow::Result<()>;
+    /// Reads the `network` sections of the configuration.
+    async fn fetch_network_configs(&self) -> anyhow::Result<NetworkConfigs>;
 }
 
 /// [Backend] using the HTTP API.
@@ -226,6 +245,18 @@ impl Backend for HttpBackend {
         self.http.post_void("/action", &action).await?;
         Ok(())
     }
+
+    async fn fetch_network_configs(&self) -> anyhow::Result<NetworkConfigs> {
+        let (extended, configured) = tokio::try_join!(
+            self.http.get::<serde_json::Value>("/extended_config"),
+            self.http.get::<serde_json::Value>("/config"),
+        )?;
+        let network = |config: serde_json::Value| config.get("network").cloned();
+        Ok(NetworkConfigs {
+            extended: network(extended),
+            configured: network(configured),
+        })
+    }
 }
 
 /// TUI application state.
@@ -263,6 +294,8 @@ pub struct App<B: Backend> {
     network_refresh: Option<u64>,
     /// Whether the storage probing was already requested for quick setup.
     storage_probe_requested: bool,
+    /// Addresses of the installer the TUI connects to (empty when it runs on it).
+    remote_addresses: Vec<IpAddr>,
 }
 
 impl<B: Backend> App<B> {
@@ -303,6 +336,7 @@ impl<B: Backend> App<B> {
             network_origin: ScreenKind::Overview,
             network_refresh: None,
             storage_probe_requested: false,
+            remote_addresses: settings.remote_addresses,
         }
     }
 
@@ -473,7 +507,12 @@ impl<B: Backend> App<B> {
             Message::OperationTimeout(id) => {
                 if self.pending_operation == Some(id) {
                     self.pending_operation = None;
-                    return Self::exit_or_none(self.refresh_screen());
+                    let exit = self.refresh_screen();
+                    if self.screen == ScreenKind::Network {
+                        // Agama may apply network changes without getting busy.
+                        self.fetch_data();
+                    }
+                    return Self::exit_or_none(exit);
                 }
                 Command::None
             }
@@ -563,12 +602,7 @@ impl<B: Backend> App<B> {
         }
 
         if self.screen == ScreenKind::Network {
-            return match self.network.handle_key(&key, self.data.as_ref()) {
-                NetworkOutcome::None => Command::None,
-                NetworkOutcome::Back => self.close_network(),
-                NetworkOutcome::EditJson => Command::Edit(None),
-                NetworkOutcome::Quit => Command::Exit(Exit::Quit),
-            };
+            return self.handle_network_key(key).await;
         }
 
         let available = screens::actions(self.screen, self.status());
@@ -630,6 +664,17 @@ impl<B: Backend> App<B> {
                     Some(Action::Confirm) => {
                         self.overlay = None;
                         self.send_quick_setup(*values).await;
+                    }
+                    Some(Action::Back) => self.overlay = None,
+                    _ => {}
+                }
+                Command::None
+            }
+            Some(Overlay::ConfirmNetworkChange(update, id)) => {
+                match action_for_key(&key, &[Action::Confirm, Action::Back]) {
+                    Some(Action::Confirm) => {
+                        self.overlay = None;
+                        self.send_network(*update, id).await;
                     }
                     Some(Action::Back) => self.overlay = None,
                     _ => {}
@@ -738,6 +783,97 @@ impl<B: Backend> App<B> {
         Command::None
     }
 
+    async fn handle_network_key(&mut self, key: KeyEvent) -> Command {
+        match self.network.handle_key(&key, self.data.as_ref()) {
+            NetworkOutcome::None => {}
+            NetworkOutcome::Submit => self.submit_network().await,
+            NetworkOutcome::NotEditable(id, reason) => {
+                let text = match reason {
+                    NotEditable::Controller => i18n_format!(
+                        // TRANSLATORS: TUI message, {0} is a network connection name
+                        "{0} is a bond or a bridge. Change it by editing the JSON configuration \
+                         or in the web interface.",
+                        &id
+                    ),
+                    NotEditable::Unknown => i18n_format!(
+                        // TRANSLATORS: TUI message, {0} is a network connection name
+                        "{0} cannot be edited here. Change it by editing the JSON configuration \
+                         or in the web interface.",
+                        &id
+                    ),
+                };
+                // TRANSLATORS: title of a TUI message
+                self.show_message(gettext("Connection not editable"), text);
+            }
+            NetworkOutcome::Back => return self.close_network(),
+            NetworkOutcome::EditJson => return Command::Edit(None),
+            NetworkOutcome::Quit => return Command::Exit(Exit::Quit),
+        }
+        Command::None
+    }
+
+    /// Builds the configuration update from the network form and sends it (asking first when
+    /// it may cut the connection of the TUI).
+    async fn submit_network(&mut self) {
+        // TRANSLATORS: title of a TUI error message
+        let title = gettext("Could not apply the network settings");
+        let configs = match self.backend.fetch_network_configs().await {
+            Ok(configs) => configs,
+            Err(error) => return self.show_message(title, error),
+        };
+        let (id, definition) = match &self.network.form {
+            Some(NetworkForm::Connection(form)) => {
+                match editable_definition(configs.extended.as_ref(), &form.id) {
+                    Ok(definition) => (form.id.clone(), apply_values(definition, &form.values())),
+                    Err(_) => {
+                        let text = i18n_format!(
+                            // TRANSLATORS: TUI error message, {0} is a network connection name
+                            "The connection {0} does not exist anymore.",
+                            &form.id
+                        );
+                        return self.show_message(title, text);
+                    }
+                }
+            }
+            Some(NetworkForm::Wifi(form)) => {
+                let existing = find_connection(configs.extended.as_ref(), &form.ssid);
+                let definition =
+                    wifi_definition(&form.ssid, form.security(), form.password(), existing);
+                (form.ssid.clone(), definition)
+            }
+            None => return,
+        };
+        let update = serde_json::json!({
+            "network": network_update(configs.configured.as_ref(), definition)
+        });
+        let in_use = self
+            .data
+            .as_ref()
+            .is_some_and(|d| uses_address(&d.system.network, &id, &self.remote_addresses));
+        if in_use {
+            self.overlay = Some(Overlay::ConfirmNetworkChange(Box::new(update), id));
+        } else {
+            self.send_network(update, id).await;
+        }
+    }
+
+    /// Sends a network update; the network screen is displayed again once it is applied, with
+    /// the changed connection (`id`) selected.
+    async fn send_network(&mut self, update: serde_json::Value, id: String) {
+        match self.backend.patch_config(update).await {
+            Ok(()) => {
+                self.network.form = None;
+                self.network.select_connection(&id);
+                self.start_operation();
+                self.resume_screen = Some(ScreenKind::Network);
+            }
+            Err(error) => {
+                // TRANSLATORS: title of a TUI error message
+                self.show_message(gettext("Could not apply the network settings"), error);
+            }
+        }
+    }
+
     /// Sends the product, location and accounts of the quick setup; the storage follows once
     /// Agama reports the product (see [Self::send_pending_storage]).
     async fn send_quick_setup(&mut self, values: Values) {
@@ -842,7 +978,14 @@ impl<B: Backend> App<B> {
                 self.set_screen(ScreenKind::QuickSetup);
             }
             Action::Continue => self.apply_l10n().await,
-            Action::EditAgain | Action::Discard | Action::Dismiss => {}
+            Action::EditAgain
+            | Action::Discard
+            | Action::Dismiss
+            | Action::EditConnection
+            | Action::Connect
+            | Action::SwitchList
+            | Action::Accept
+            | Action::Cancel => {}
         }
         Command::None
     }
@@ -869,7 +1012,6 @@ impl<B: Backend> App<B> {
         }
     }
 
-    /// Displays the monitor until Agama becomes busy (or a timeout expires).
     /// Opens the network screen, remembering where to go back.
     fn open_network(&mut self) {
         if self.screen != ScreenKind::Network {
@@ -901,6 +1043,7 @@ impl<B: Backend> App<B> {
         Self::exit_or_none(self.refresh_screen())
     }
 
+    /// Displays the monitor until Agama becomes busy (or a timeout expires).
     fn start_operation(&mut self) {
         // The operation decides what comes next, not the screen it was started from.
         self.resume_screen = None;
@@ -1036,6 +1179,19 @@ impl<B: Backend> App<B> {
             Some(Overlay::License { title, text }) => {
                 frame.render_stateful_widget(TextPopup::new(title, text), area, &mut self.scroll);
             }
+            Some(Overlay::ConfirmNetworkChange(..)) => {
+                // TRANSLATORS: title of the TUI dialog to confirm changing a network connection
+                let title = gettext("Change the connection in use?");
+                let text = gettext(
+                    // TRANSLATORS: TUI dialog to confirm changing a network connection
+                    "This program is connected to the installer through this connection. \
+                     Changing it may cut the session.",
+                );
+                frame.render_widget(
+                    Dialog::new(&title, &text, &[Action::Confirm, Action::Back]),
+                    area,
+                );
+            }
             Some(Overlay::ConfirmProductChange(_)) => {
                 // TRANSLATORS: title of the TUI dialog to confirm changing the product
                 let title = gettext("Change the product?");
@@ -1062,6 +1218,9 @@ pub struct AppSettings {
     pub l10n_configured: bool,
     /// Language of the TUI texts.
     pub language: &'static Language,
+    /// Addresses of the installer, when the TUI runs on another machine (changing the
+    /// connection that has one of them may cut the session).
+    pub remote_addresses: Vec<IpAddr>,
 }
 
 /// Whether Agama is busy or waiting for an answer.
@@ -1076,7 +1235,7 @@ mod tests {
     use crate::tui::data::{StorageAction, StorageProposal};
     use crate::tui::l10n::test_l10n_data as l10n_data;
     use crate::tui::languages::language_for_locale;
-    use crate::tui::network::test_network_data;
+    use crate::tui::network::{test_network_data, NetworkList};
     use crate::tui::quick_setup::tests::quick_setup_data;
     use std::sync::{Arc, Mutex};
 
@@ -1091,6 +1250,7 @@ mod tests {
         puts: Vec<serde_json::Value>,
         licenses: Vec<String>,
         storage_probes: usize,
+        network_fetches: usize,
     }
 
     #[derive(Clone)]
@@ -1100,6 +1260,7 @@ mod tests {
         has_issues: bool,
         storage: Option<serde_json::Value>,
         fail_patch: bool,
+        network: NetworkConfigs,
     }
 
     impl FakeBackend {
@@ -1113,6 +1274,12 @@ mod tests {
                     "partitions": [{ "search": "*", "delete": true }, { "generate": "default" }]
                 }] })),
                 fail_patch: false,
+                network: NetworkConfigs {
+                    extended: test_network_data().config.network,
+                    configured: Some(serde_json::json!({
+                        "connections": [{ "id": "other", "method4": "disabled" }]
+                    })),
+                },
             }
         }
     }
@@ -1187,6 +1354,11 @@ mod tests {
             self.calls.lock().unwrap().storage_probes += 1;
             Ok(())
         }
+
+        async fn fetch_network_configs(&self) -> anyhow::Result<NetworkConfigs> {
+            self.calls.lock().unwrap().network_fetches += 1;
+            Ok(self.network.clone())
+        }
     }
 
     fn settings(local: bool, l10n_configured: bool) -> AppSettings {
@@ -1194,6 +1366,7 @@ mod tests {
             local,
             l10n_configured,
             language: language_for_locale("en_US.UTF-8").unwrap(),
+            remote_addresses: vec![],
         }
     }
 
@@ -2211,5 +2384,211 @@ mod tests {
         app.update(message).await;
         assert_eq!(backend.calls.lock().unwrap().fetches, fetches + 2);
         assert!(app.network_refresh.is_none());
+    }
+
+    async fn network_app(
+        backend: FakeBackend,
+        remote_addresses: Vec<IpAddr>,
+    ) -> (App<FakeBackend>, mpsc::Receiver<Message>) {
+        let mut settings = settings(remote_addresses.is_empty(), true);
+        settings.remote_addresses = remote_addresses;
+        let (mut app, rx) = app_with_settings(backend, idle_status(), settings);
+        app.update(Message::Data(Box::new(Ok(test_network_data()))))
+            .await;
+        app.update(char('c')).await;
+        app.update(char('n')).await;
+        assert_eq!(app.screen(), ScreenKind::Network);
+        (app, rx)
+    }
+
+    /// Makes eth0 static (192.168.1.10, gateway 192.168.1.1) and accepts.
+    async fn make_eth0_static(app: &mut App<FakeBackend>) {
+        use KeyCode::*;
+        keys(app, &[Enter, Right, Right, Tab]).await;
+        type_text(app, "192.168.1.10").await;
+        keys(app, &[Tab]).await;
+        type_text(app, "192.168.1.1").await;
+        keys(app, &[Enter]).await;
+    }
+
+    #[tokio::test]
+    async fn test_network_edit_applied() {
+        let backend = FakeBackend::new();
+        let (mut app, mut rx) = network_app(backend.clone(), vec![]).await;
+        make_eth0_static(&mut app).await;
+        assert_eq!(backend.calls.lock().unwrap().network_fetches, 1);
+        assert_eq!(
+            backend.calls.lock().unwrap().patches,
+            [serde_json::json!({ "network": { "connections": [
+                { "id": "other", "method4": "disabled" },
+                { "id": "eth0", "interface": "enp1s0", "method4": "manual", "method6": "auto",
+                  "persistent": true, "addresses": ["192.168.1.10/24"],
+                  "gateway4": "192.168.1.1" }
+            ] } })]
+        );
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+
+        // Agama applies it and gets idle again: back to the network screen, without the form.
+        app.update(status(busy_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        app.update(status(idle_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Network);
+        assert!(app.network.form.is_none());
+        // Back still returns to the overview.
+        app.update(key(KeyCode::Esc)).await;
+        assert_eq!(app.screen(), ScreenKind::Overview);
+        drop(rx.try_recv());
+    }
+
+    #[tokio::test]
+    async fn test_network_back_after_the_timeout() {
+        let backend = FakeBackend::new();
+        let (mut app, mut rx) = network_app(backend.clone(), vec![]).await;
+        make_eth0_static(&mut app).await;
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        let fetches = backend.calls.lock().unwrap().fetches;
+        tokio::time::pause();
+        loop {
+            let message = rx.recv().await.unwrap();
+            if matches!(message, Message::OperationTimeout(_)) {
+                app.update(message).await;
+                break;
+            }
+        }
+        assert_eq!(app.screen(), ScreenKind::Network);
+        // The data is read again, as Agama may apply it without getting busy.
+        assert_eq!(backend.calls.lock().unwrap().fetches, fetches + 1);
+    }
+
+    #[tokio::test]
+    async fn test_network_join_wifi() {
+        let backend = FakeBackend::new();
+        let (mut app, _rx) = network_app(backend.clone(), vec![]).await;
+        keys(&mut app, &[KeyCode::Tab, KeyCode::Enter]).await;
+        type_text(&mut app, "s3cret").await;
+        keys(&mut app, &[KeyCode::Enter]).await;
+        assert_eq!(
+            backend.calls.lock().unwrap().patches,
+            [serde_json::json!({ "network": { "connections": [
+                { "id": "other", "method4": "disabled" },
+                { "id": "HomeNet", "method4": "auto", "method6": "auto",
+                  "wireless": { "ssid": "HomeNet", "security": "wpa-psk",
+                                "password": "s3cret", "mode": "infrastructure" } }
+            ] } })]
+        );
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+        // Back on the network screen, the new connection is selected.
+        let mut data = test_network_data();
+        let mut homenet = data.system.network.connections[0].clone();
+        homenet.id = "HomeNet".to_string();
+        data.system.network.connections.push(homenet);
+        app.update(Message::Data(Box::new(Ok(data.clone())))).await;
+        app.update(status(busy_status())).await;
+        app.update(status(idle_status())).await;
+        assert_eq!(app.screen(), ScreenKind::Network);
+        let network = &data.system.network;
+        assert_eq!(app.network.list(network), NetworkList::Connections);
+        assert_eq!(app.network.selected(network).unwrap().id, "HomeNet");
+    }
+
+    #[tokio::test]
+    async fn test_network_rejected_change_keeps_the_form() {
+        let mut backend = FakeBackend::new();
+        backend.fail_patch = true;
+        let (mut app, _rx) = network_app(backend.clone(), vec![]).await;
+        make_eth0_static(&mut app).await;
+        assert!(matches!(
+            app.overlay(),
+            Some(Overlay::Message { title, text })
+                if title == "Could not apply the network settings" && text == "rejected"
+        ));
+        app.update(key(KeyCode::Enter)).await;
+        assert_eq!(app.screen(), ScreenKind::Network);
+        let Some(NetworkForm::Connection(form)) = &app.network.form else {
+            panic!("the form is gone");
+        };
+        assert_eq!(form.values().ipv4.addresses, "192.168.1.10");
+    }
+
+    #[tokio::test]
+    async fn test_network_cancel_and_invalid_values_send_nothing() {
+        let backend = FakeBackend::new();
+        let (mut app, _rx) = network_app(backend.clone(), vec![]).await;
+        use KeyCode::*;
+        keys(&mut app, &[Enter, Right, Right, Tab]).await;
+        type_text(&mut app, "192.168.1.300").await;
+        keys(&mut app, &[Enter]).await;
+        assert!(app.network.form.is_some());
+        keys(&mut app, &[Esc]).await;
+        assert!(app.network.form.is_none());
+        assert_eq!(app.screen(), ScreenKind::Network);
+        let calls = backend.calls.lock().unwrap();
+        assert!(calls.patches.is_empty());
+        assert_eq!(calls.network_fetches, 0);
+    }
+
+    #[tokio::test]
+    async fn test_network_bond_is_not_editable() {
+        let (mut app, _rx) = network_app(FakeBackend::new(), vec![]).await;
+        let mut data = test_network_data();
+        data.system.network.connections[0].bond = Some(serde_json::json!({}));
+        app.update(Message::Data(Box::new(Ok(data)))).await;
+        app.update(key(KeyCode::Enter)).await;
+        assert!(app.network.form.is_none());
+        assert!(matches!(
+            app.overlay(),
+            Some(Overlay::Message { text, .. }) if text.starts_with("eth0 is a bond or a bridge.")
+        ));
+    }
+
+    #[tokio::test]
+    async fn test_network_confirm_changing_the_connection_in_use() {
+        let backend = FakeBackend::new();
+        let host: IpAddr = "192.168.122.10".parse().unwrap();
+        let (mut app, _rx) = network_app(backend.clone(), vec![host]).await;
+        make_eth0_static(&mut app).await;
+        assert!(matches!(
+            app.overlay(),
+            Some(Overlay::ConfirmNetworkChange(_, id)) if id == "eth0"
+        ));
+        assert!(backend.calls.lock().unwrap().patches.is_empty());
+        // Back: nothing sent, the form stays.
+        app.update(char('b')).await;
+        assert!(app.overlay().is_none());
+        assert!(app.network.form.is_some());
+        assert!(backend.calls.lock().unwrap().patches.is_empty());
+        // Confirm: sent.
+        app.update(key(KeyCode::Enter)).await;
+        assert!(matches!(
+            app.overlay(),
+            Some(Overlay::ConfirmNetworkChange(..))
+        ));
+        app.update(char('c')).await;
+        assert_eq!(backend.calls.lock().unwrap().patches.len(), 1);
+        assert_eq!(app.screen(), ScreenKind::Monitor);
+    }
+
+    #[tokio::test]
+    async fn test_network_no_confirmation_for_other_connections() {
+        let backend = FakeBackend::new();
+        let host: IpAddr = "192.168.122.10".parse().unwrap();
+        let (mut app, _rx) = network_app(backend.clone(), vec![host]).await;
+        // static-lan does not have the address of the installer.
+        keys(&mut app, &[KeyCode::Down, KeyCode::Enter, KeyCode::Enter]).await;
+        assert!(app.overlay().is_none());
+        assert_eq!(backend.calls.lock().unwrap().patches.len(), 1);
+    }
+
+    #[tokio::test]
+    async fn test_draw_network_confirmation() {
+        let host: IpAddr = "192.168.122.10".parse().unwrap();
+        let (mut app, _rx) = network_app(FakeBackend::new(), vec![host]).await;
+        make_eth0_static(&mut app).await;
+        let backend = ratatui::backend::TestBackend::new(80, 24);
+        let mut terminal = ratatui::Terminal::new(backend).unwrap();
+        terminal.draw(|frame| app.draw(frame)).unwrap();
+        let text = buffer_text(terminal.backend().buffer());
+        assert!(text.contains("Change the connection in use?"));
+        assert!(text.contains("[C] Confirm"));
     }
 }
