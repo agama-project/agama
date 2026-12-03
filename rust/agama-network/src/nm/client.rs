@@ -399,8 +399,8 @@ impl<'a> NetworkManagerClient<'a> {
 
     /// Subscribes to the state changes of the devices of an active connection.
     ///
-    /// They tell why the connection failed (see [NmDeviceStateReason]), which the active
-    /// connection itself does not.
+    /// They tell why the connection failed (see [crate::nm::model::NmDeviceStateReason]), which
+    /// the active connection itself does not.
     ///
     /// * `path`: D-Bus path of the active connection.
     pub async fn device_state_changes(

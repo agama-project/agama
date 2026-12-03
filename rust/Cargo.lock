@@ -253,6 +253,7 @@ dependencies = [
  "cidr",
  "futures-util",
  "gettext-rs",
+ "i18n-format",
  "jsonschema",
  "macaddr",
  "pin-project",

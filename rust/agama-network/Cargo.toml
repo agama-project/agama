@@ -11,6 +11,7 @@ async-trait = { workspace = true }
 cidr = { workspace = true }
 futures-util = { workspace = true }
 gettext-rs = { workspace = true }
+i18n-format = { workspace = true }
 macaddr = { workspace = true }
 pin-project = { workspace = true }
 schemars = { workspace = true }
