@@ -8,6 +8,11 @@ Thu Dec  3 12:00:00 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.de>
 - Turn the monitor into a reusable screen, keeping the behavior of
   "agama monitor", "agama install", "agama probe" and
   "agama config edit".
+- Add a language and keyboard screen to "agama tui". It is shown
+  first when nothing is configured yet and from the configure
+  menu, offers the same languages as the web UI and copies the
+  choices to the system to install (the keyboard only when running
+  on the installation machine).
 
 -------------------------------------------------------------------
 Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>

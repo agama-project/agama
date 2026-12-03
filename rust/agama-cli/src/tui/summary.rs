@@ -469,6 +469,7 @@ mod tests {
             }))
             .unwrap(),
             config: ExtendedConfig::default(),
+            user_config: UserConfig::default(),
         }
     }
 

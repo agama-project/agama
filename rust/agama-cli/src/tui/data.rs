@@ -35,20 +35,23 @@ pub struct ScreenData {
     pub system: System,
     pub proposal: Proposal,
     pub config: ExtendedConfig,
+    pub user_config: UserConfig,
 }
 
 impl ScreenData {
     /// Fetches the data from the server.
     pub async fn fetch(http_client: &BaseHTTPClient) -> anyhow::Result<Self> {
-        let (system, proposal, config) = tokio::try_join!(
+        let (system, proposal, config, user_config) = tokio::try_join!(
             http_client.get::<System>("/system"),
             http_client.get::<Proposal>("/proposal"),
             http_client.get::<ExtendedConfig>("/extended_config"),
+            http_client.get::<UserConfig>("/config"),
         )?;
         Ok(Self {
             system,
             proposal,
             config,
+            user_config,
         })
     }
 
@@ -106,6 +109,26 @@ pub struct Product {
 pub struct L10nSystem {
     pub locales: Vec<Locale>,
     pub keymaps: Vec<Keymap>,
+    /// Locale of the installer (e.g., "en_US.UTF-8").
+    pub locale: String,
+    /// Keymap of the installer (e.g., "us").
+    pub keymap: String,
+}
+
+impl L10nSystem {
+    /// Whether the list of locales of the system to install contains the given one.
+    pub fn has_locale(&self, id: &str) -> bool {
+        self.locales.iter().any(|l| l.id == id)
+    }
+
+    /// Description of the given keymap, or its id if it is unknown.
+    pub fn keymap_description<'a>(&'a self, id: &'a str) -> &'a str {
+        self.keymaps
+            .iter()
+            .find(|k| k.id == id)
+            .map(|k| k.description.as_str())
+            .unwrap_or(id)
+    }
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -282,6 +305,26 @@ pub struct NtpSource {
     pub address: String,
 }
 
+/// `/config`: the configuration set by the user (only the relevant parts).
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+pub struct UserConfig {
+    #[serde(alias = "localization")]
+    pub l10n: Option<serde_json::Value>,
+}
+
+impl UserConfig {
+    /// Fetches the configuration from the server.
+    pub async fn fetch(http_client: &BaseHTTPClient) -> anyhow::Result<Self> {
+        Ok(http_client.get::<UserConfig>("/config").await?)
+    }
+
+    /// Whether the user configured the localization (even with no values).
+    pub fn has_l10n(&self) -> bool {
+        matches!(self.l10n, Some(serde_json::Value::Object(_)))
+    }
+}
+
 /// Whether a JSON value holds something (non-null, non-empty string or list).
 pub fn is_present(value: &Option<serde_json::Value>) -> bool {
     match value {
@@ -431,6 +474,42 @@ mod tests {
             ]
         );
         assert_eq!(data.storage_actions_count(), 3);
+    }
+
+    #[test]
+    fn test_l10n_system() {
+        let system: System = serde_json::from_value(json!({
+            "l10n": {
+                "locales": [{ "id": "es_ES.UTF-8", "language": "Spanish", "territory": "Spain" }],
+                "keymaps": [{ "id": "es", "description": "Spanish" }],
+                "locale": "en_US.UTF-8",
+                "keymap": "us"
+            }
+        }))
+        .unwrap();
+        assert_eq!(system.l10n.locale, "en_US.UTF-8");
+        assert_eq!(system.l10n.keymap, "us");
+        assert!(system.l10n.has_locale("es_ES.UTF-8"));
+        assert!(!system.l10n.has_locale("de_DE.UTF-8"));
+        assert_eq!(system.l10n.keymap_description("es"), "Spanish");
+        assert_eq!(system.l10n.keymap_description("cz"), "cz");
+
+        let empty: System = serde_json::from_value(json!({ "l10n": {} })).unwrap();
+        assert!(empty.l10n.locale.is_empty());
+    }
+
+    #[test]
+    fn test_user_config_l10n() {
+        let config: UserConfig =
+            serde_json::from_value(json!({ "product": { "id": "Tumbleweed" } })).unwrap();
+        assert!(!config.has_l10n());
+        let config: UserConfig = serde_json::from_value(json!({ "l10n": {} })).unwrap();
+        assert!(config.has_l10n());
+        let config: UserConfig =
+            serde_json::from_value(json!({ "l10n": { "locale": "es_ES.UTF-8" } })).unwrap();
+        assert!(config.has_l10n());
+        let config: UserConfig = serde_json::from_value(json!({ "l10n": null })).unwrap();
+        assert!(!config.has_l10n());
     }
 
     #[test]

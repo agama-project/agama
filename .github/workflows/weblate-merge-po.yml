@@ -132,12 +132,14 @@ jobs:
 
           # update the list of supported languages, it is used by the PO->JS converter in the next step
           web/share/update-languages.py --po-directory ../agama-weblate/web > web/src/languages.json
+          # generated copy embedded by agama-cli ("agama tui"), keep it in sync with the web UI
+          cp web/src/languages.json rust/share/languages.json
 
           # rebuild the JS files
           (cd web/src/po && SRCDIR=../../../../agama-weblate/web ../../share/po/po-converter.js)
 
           # stage the changes
-          git add web/src/po/*.js web/src/languages.json
+          git add web/src/po/*.js web/src/languages.json rust/share/languages.json
 
       - name: Install NPM packages (products)
         if: matrix.component == 'products'
