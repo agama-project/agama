@@ -27,8 +27,9 @@ import Page from "~/components/layout/Page";
 import Text from "~/components/core/Text";
 import Icon from "~/components/layout/Icon";
 import NoPersistentConnectionsAlert from "~/components/network/NoPersistentConnectionsAlert";
+import NetworkProblemsAlert from "~/components/network/NetworkProblemsAlert";
 import ConnectionsTable from "~/components/network/ConnectionsTable";
-import { useNetworkChanges, useSystem } from "~/hooks/model/system/network";
+import { useNetworkChanges, useNetworkProblems, useSystem } from "~/hooks/model/system/network";
 import { NETWORK } from "~/routes/paths";
 import { _ } from "~/i18n";
 import { SYSTEM_QUERY_KEY } from "~/hooks/model/system";
@@ -39,6 +40,7 @@ import { SYSTEM_QUERY_KEY } from "~/hooks/model/system";
 export default function NetworkPage() {
   useNetworkChanges();
   const { state } = useSystem();
+  const problems = useNetworkProblems();
 
   return (
     <Page
@@ -46,6 +48,7 @@ export default function NetworkPage() {
       progress={{ scope: "network", awaitQueriesRefetch: [SYSTEM_QUERY_KEY] }}
     >
       <Page.Content>
+        <NetworkProblemsAlert problems={problems} isSummary />
         <NoPersistentConnectionsAlert />
         <Stack hasGutter>
           <Text textStyle="textColorSubtle">

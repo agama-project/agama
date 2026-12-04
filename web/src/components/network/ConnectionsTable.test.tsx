@@ -24,7 +24,13 @@ import React from "react";
 import { screen, within } from "@testing-library/react";
 import { installerRender, mockNavigateFn, mockRoutes } from "~/test-utils";
 import ConnectionsTable from "~/components/network/ConnectionsTable";
-import { BondMode, Connection, ConnectionState, ConnectionStatus } from "~/types/network";
+import {
+  BondMode,
+  Connection,
+  ConnectionState,
+  ConnectionStatus,
+  NetworkProblem,
+} from "~/types/network";
 
 const mockMutateAsync = jest.fn();
 const mockConnections = [
@@ -52,6 +58,7 @@ const mockConnections = [
 // The top-level connections the system reports, with the ports of bonds and
 // bridges nested in them.
 let mockRoots = mockConnections;
+let mockProblems: NetworkProblem[] = [];
 
 const mockBond = new Connection("Bond 1", {
   iface: "bond0",
@@ -88,6 +95,7 @@ jest.mock("~/hooks/model/config/network", () => ({
 jest.mock("~/hooks/model/system/network", () => ({
   useConnections: () => mockConnections,
   useDevices: () => mockDevices,
+  useNetworkProblems: () => mockProblems,
   useSystem: () => ({
     connections: mockRoots,
     devices: mockDevices,
@@ -98,6 +106,35 @@ jest.mock("~/hooks/model/system/network", () => ({
 describe("ConnectionsTable", () => {
   beforeEach(() => {
     mockMutateAsync.mockClear();
+    mockProblems = [];
+  });
+
+  it("marks the connections that could not be applied", () => {
+    mockProblems = [
+      {
+        class: "activationFailed",
+        description: "The connection Wifi1 could not be activated",
+        connection: "Wifi1",
+      },
+    ];
+    installerRender(<ConnectionsTable />);
+    const row = screen.getByRole("row", { name: /Wifi1/ });
+    within(row).getByText("Failed");
+    expect(screen.getAllByText("Failed")).toHaveLength(1);
+  });
+
+  it("does not open anything when clicking the label", async () => {
+    mockProblems = [
+      {
+        class: "activationFailed",
+        description: "The connection Wifi1 could not be activated",
+        connection: "Wifi1",
+      },
+    ];
+    const { user } = installerRender(<ConnectionsTable />);
+    expect(screen.queryByRole("button", { name: "Failed" })).not.toBeInTheDocument();
+    await user.click(screen.getByText("Failed"));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("renders the connections in the table", () => {

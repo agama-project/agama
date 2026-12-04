@@ -39,6 +39,8 @@ import ConnectionDetails from "~/components/network/ConnectionDetails";
 import { Icon } from "~/components/layout";
 import { NETWORK } from "~/routes/paths";
 import NoPersistentConnectionsAlert from "~/components/network/NoPersistentConnectionsAlert";
+import NetworkProblemsAlert from "~/components/network/NetworkProblemsAlert";
+import { useNetworkProblems } from "~/hooks/model/system/network";
 
 const ConnectionNotFound = ({ id }) => {
   // TRANSLATORS: %s will be replaced with connection id
@@ -74,6 +76,7 @@ export default function ConnectionPage() {
   const connection = connections.find((c) => c.id === id);
   // The connections include the ports nested in bonds and bridges.
   const controller = connection && controllerConnection(connections, connection);
+  const problems = useNetworkProblems(id);
 
   return (
     <Page
@@ -81,6 +84,7 @@ export default function ConnectionPage() {
       progress={{ scope: "network", awaitQueriesRefetch: [SYSTEM_QUERY_KEY] }}
     >
       <Page.Content>
+        <NetworkProblemsAlert problems={problems} />
         <NoPersistentConnectionsAlert />
         {connection ? (
           <ConnectionDetails connection={connection} controller={controller} />

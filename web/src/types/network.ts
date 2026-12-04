@@ -836,26 +836,29 @@ class NetworkSystem {
   accessPoints: AccessPoint[];
   devices: Device[];
   state: GeneralState;
+  problems: NetworkProblem[] = [];
 
   constructor(
     connections?: Connection[],
     accessPoints?: AccessPoint[],
     devices?: Device[],
     state?: GeneralState,
+    problems?: NetworkProblem[],
   ) {
     if (connections !== undefined) this.connections = connections;
     if (accessPoints !== undefined) this.accessPoints = accessPoints;
     if (devices !== undefined) this.devices = devices;
     if (state !== undefined) this.state = state;
+    if (problems !== undefined) this.problems = problems;
   }
 
   static fromApi(options: APISystem) {
-    const { connections: conns, accessPoints: aps, devices: devs, state } = options;
+    const { connections: conns, accessPoints: aps, devices: devs, state, problems } = options;
     const connections = conns.map(Connection.fromApi);
     const accessPoints = aps.map(AccessPoint.fromApi).sort((a, b) => b.strength - a.strength);
     const devices = devs.map(Device.fromApi);
 
-    return new NetworkSystem(connections, accessPoints, devices, state);
+    return new NetworkSystem(connections, accessPoints, devices, state, problems ?? []);
   }
 }
 
@@ -930,11 +933,44 @@ class NetworkProposal {
   }
 }
 
+/**
+ * Kind of network problem, as in `ProblemClass`
+ * (rust/agama-utils/src/api/network/problem.rs).
+ */
+type NetworkProblemClass =
+  | "configRejected"
+  | "configNotApplied"
+  | "removeFailed"
+  | "activationFailed"
+  | "activationTimeout"
+  | "deactivationFailed";
+
+/**
+ * A problem found while applying the network configuration.
+ *
+ * Unlike Agama issues, it does not block the installation: it lets the user
+ * know that part of the configuration could not be applied, e.g. a connection
+ * that does not come up.
+ */
+type NetworkProblem = {
+  /** Kind of problem (see network.ProblemClass in the Rust API). */
+  class: NetworkProblemClass;
+  /** Translated description. */
+  description: string;
+  /** Technical details, e.g. the error reported by NetworkManager. */
+  details?: string;
+  /** ID of the connection the problem is about. */
+  connection?: string;
+  /** Name of the device the problem is about. */
+  device?: string;
+};
+
 type APISystem = {
   connections: APIConnection[];
   accessPoints: APIAccessPoint[];
   devices: APIDevice[];
   state: GeneralState;
+  problems?: NetworkProblem[];
 };
 
 type APIProposal = {
@@ -1000,6 +1036,8 @@ export type {
   APIConfig,
   APIProposal,
   APISystem,
+  NetworkProblem,
+  NetworkProblemClass,
   GeneralState,
   Route,
   APIRoute,

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Nov 27 17:45:31 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Show the problems found when applying the network configuration in
+  the network page, the connections table and the connection details
+  (gh#agama-project/agama#4095).
+
+-------------------------------------------------------------------
 Thu Nov 26 08:28:30 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Stop highlighting the first option of a menu opened with a click
