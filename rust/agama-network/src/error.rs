@@ -104,6 +104,28 @@ pub enum NetworkStateError {
     IoError(String),
 }
 
+impl NetworkStateError {
+    /// Returns the ID of the connection the error is about, if any.
+    ///
+    /// For an error about a port, it is the port, which is where the configuration has to be
+    /// fixed.
+    pub fn connection_id(&self) -> Option<&str> {
+        match self {
+            Self::UnknownConnection(id)
+            | Self::CannotUpdateConnection(id)
+            | Self::ConnectionExists(id)
+            | Self::NotControllerConnection(id)
+            | Self::AmbiguousPort(id)
+            | Self::RemovedPort(id, _)
+            | Self::PortAlreadyClaimed(id, _, _)
+            | Self::ControllerCycle(id)
+            | Self::DuplicatedConnection(id)
+            | Self::MissingPortId(id) => Some(id),
+            _ => None,
+        }
+    }
+}
+
 impl From<NetworkStateError> for zbus::fdo::Error {
     fn from(value: NetworkStateError) -> zbus::fdo::Error {
         zbus::fdo::Error::Failed(format!("Network error: {value}"))

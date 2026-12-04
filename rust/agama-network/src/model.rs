@@ -633,6 +633,20 @@ impl Connection {
         self.status == Status::Removed
     }
 
+    /// Whether the connection is for a physical device (Ethernet or wireless), as opposed to a
+    /// virtual one (e.g. a bond or a bridge) that the connection itself creates.
+    pub fn is_physical(&self) -> bool {
+        matches!(
+            self.config,
+            ConnectionConfig::Ethernet | ConnectionConfig::Wireless(_)
+        )
+    }
+
+    /// Name of the interface the connection is bound to, if any.
+    pub fn bound_interface(&self) -> Option<&str> {
+        self.interface.as_deref().filter(|name| !name.is_empty())
+    }
+
     pub fn is_up(&self) -> bool {
         self.status == Status::Up
     }
@@ -1758,6 +1772,7 @@ impl TryFrom<NetworkState> for SystemInfo {
             connections,
             devices: state.devices,
             state: state.general_state.try_into()?,
+            problems: vec![],
         })
     }
 }
