@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec  4 16:09:25 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Add agama-netsetup, a dialog to configure the network in the initrd
+  similar to the one linuxrc had: configure DHCP or static addresses,
+  try a static configuration on several devices, test the connection,
+  set the proxy, activate the s390 network devices and show the boot
+  options that do the same.
+
+-------------------------------------------------------------------
 Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
 - Support setting the bootloader type (grub2, systemd-boot, none)

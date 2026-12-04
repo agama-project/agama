@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec  4 16:09:25 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Use agama-netsetup for the interactive network configuration in the
+  initrd (live.net_config_tui=1) when it is installed. The previous
+  dialog is still available with live.net_config_legacy=1 and is used
+  if the new one fails.
+
+-------------------------------------------------------------------
 Fri Nov 27 12:08:47 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
 
 - Fix 32 bits build (gh#agama-project/agama#4319):

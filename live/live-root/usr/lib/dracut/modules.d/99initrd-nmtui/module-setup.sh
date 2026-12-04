@@ -27,6 +27,10 @@ install() {
 
   # install the systemd service and the self-update script to the initramfs
   inst_multiple /etc/systemd/system/initrd-nmtui.service initrd-network-setup.sh dialog nmtui nmcli kill tput clear
+  # the dialog to configure the network, see agama-netsetup
+  inst_multiple -o agama-netsetup
+  # the tools to activate the network devices on s390 (the znet module only needs chzdev)
+  inst_multiple -o lszdev chzdev ping curl
 
   # enable the self-update service in the initramfs
   $SYSTEMCTL -q --root "$initdir" enable initrd-nmtui.service
