@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 08:12+0000\n"
+"POT-Creation-Date: 2026-12-03 21:00+0100\n"
 "PO-Revision-Date: 2026-09-22 14:51+0000\n"
 "Last-Translator: Victor hck <victorhck@opensuse.org>\n"
 "Language-Team: Spanish <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.9.1\n"
 
-#: agama-autoinstall/src/auto_loader.rs:142
+#: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
 "Configuration cannot be applied because it is invalid or could not be "
 "reached."
@@ -27,33 +27,46 @@ msgstr ""
 "La configuración no se puede aplicar porque no es válida o no se pudo "
 "acceder a ella."
 
-#: agama-autoinstall/src/questions.rs:47
+#: agama-autoinstall/src/auto_loader.rs:169
+msgid "Configuration error"
+msgstr "Error de configuración"
+
+#: agama-autoinstall/src/questions.rs:49
 msgid "Reload configuration"
 msgstr "Recargar la configuración"
 
-#: agama-autoinstall/src/questions.rs:48
+#: agama-autoinstall/src/questions.rs:50
 msgid "Skip and configure manually"
 msgstr "Saltar y configurar manualmente"
 
-#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:372
+#: agama-autoinstall/src/questions.rs:79 agama-cli/src/config.rs:370
 msgid "Found unsupported elements in the AutoYaST profile:"
 msgstr "Elementos no admitidos encontrados en el perfil de AutoYaST:"
 
-#: agama-autoinstall/src/questions.rs:92
-#: agama-software/src/callbacks/install.rs:81
-msgid "Continue"
-msgstr "Continuar"
+#: agama-autoinstall/src/questions.rs:94
+msgid "Load the profile"
+msgstr "Cargar el perfil"
 
-#: agama-autoinstall/src/questions.rs:93
-msgid "Abort"
-msgstr "Cancelar"
+#: agama-autoinstall/src/questions.rs:95
+#: agama-software/src/callbacks/security.rs:120
+msgid "Skip"
+msgstr "Saltar"
+
+#: agama-autoinstall/src/questions.rs:97
+msgid "Unsupported AutoYaST elements"
+msgstr "Elementos de AutoYaST no admitidos"
 
 #. TRANSLATORS: {0} is a URL
-#: agama-autoinstall/src/scripts.rs:135
+#: agama-autoinstall/src/scripts.rs:136
+#, rust-format
 msgid ""
 "It was not possible to load the script from {0}. Do you want to try again?"
 msgstr ""
 "No fue posible cargar el script desde {0}. ¿Quieres intentarlo de nuevo?"
+
+#: agama-autoinstall/src/scripts.rs:139
+msgid "Configuration script failed"
+msgstr "Ha fallado el script de configuración"
 
 #. TRANSLATORS: CLI help for: agama auth
 #: agama-cli/src/auth.rs:65
@@ -124,6 +137,7 @@ msgstr "Por favor, introduce la contraseña del usuario root:"
 
 #. TRANSLATORS: {0} is a host name
 #: agama-cli/src/auth.rs:179
+#, rust-format
 msgid "Not authenticated in {0}"
 msgstr "No autenticado en {0}"
 
@@ -237,8 +251,26 @@ msgstr ""
 msgid "Continuously monitors the Agama service until it finishes"
 msgstr "Monitoriza continuamente el servicio de Agama hasta que finaliza"
 
+#. TRANSLATORS: CLI help for: agama tui
+#: agama-cli/src/commands.rs:141
+msgid "Interactive terminal interface to configure and start the installation"
+msgstr ""
+"Interfaz interactiva de terminal para configurar e iniciar la instalación"
+
+#: agama-cli/src/commands.rs:146
+msgid ""
+"It displays a summary of the installation settings, the list of issues and "
+"the actions to perform, and allows editing the configuration and starting "
+"the installation. While Agama is busy, it shows the progress and the "
+"questions to answer."
+msgstr ""
+"Muestra un resumen de la configuración de la instalación, la lista de "
+"problemas y las acciones que se realizarán, y permite editar la "
+"configuración e iniciar la instalación. Mientras Agama está ocupado, muestra "
+"el progreso y las preguntas que se deben responder."
+
 #. TRANSLATORS: CLI help for: agama status
-#: agama-cli/src/commands.rs:142
+#: agama-cli/src/commands.rs:158
 msgid ""
 "Prints the current state of the installation (e.g., waiting, blocked, "
 "running, or finished)"
@@ -247,17 +279,17 @@ msgstr ""
 "bloqueada, en funcionamiento o terminada)"
 
 #. TRANSLATORS: CLI help for: agama status --format <FORMAT>
-#: agama-cli/src/commands.rs:150
+#: agama-cli/src/commands.rs:166
 msgid "Specify in which format status will be shown"
 msgstr "Especifica en qué formato se mostrará el estado"
 
 #. TRANSLATORS: CLI help for: agama events
-#: agama-cli/src/commands.rs:157
+#: agama-cli/src/commands.rs:173
 msgid "Display Agama events"
 msgstr "Mostrar eventos de Agama"
 
 #. TRANSLATORS: CLI help for: agama events --pretty
-#: agama-cli/src/commands.rs:164
+#: agama-cli/src/commands.rs:180
 msgid "Display the events in a more human-readable way"
 msgstr "Mostrar los eventos de una forma más legible para las personas"
 
@@ -324,15 +356,14 @@ msgstr "Validar un perfil usando el esquema JSON"
 
 #. TRANSLATORS: CLI help for: agama config validate (details)
 #: agama-cli/src/config.rs:115
-#, fuzzy
 msgid ""
 "Schema is available at /usr/share/agama/openapi/nightly/schemas/"
 "config.schema.json Note: validation is always done as part of all other "
 "\"agama config\" commands."
 msgstr ""
-"El esquema está disponible en /usr/share/agama/schema/profile.schema.json "
-"Nota: la validación siempre se realiza como parte de todos los demás "
-"comandos \"agama config\"."
+"El esquema está disponible en /usr/share/agama/openapi/nightly/schemas/"
+"config.schema.json Nota: la validación siempre se realiza como parte de "
+"todos los demás comandos \"agama config\"."
 
 #. TRANSLATORS: CLI help for: agama config validate <URL_OR_PATH>
 #: agama-cli/src/config.rs:129
@@ -414,17 +445,18 @@ msgstr "Comando editor (incluyendo argumentos adicionales si es necesario)"
 msgid "It is not a valid JSON file"
 msgstr "No es un archivo JSON válido"
 
-#: agama-cli/src/config.rs:435
+#. TRANSLATORS: TUI message after closing the editor with an error
+#: agama-cli/src/config.rs:474 agama-cli/src/tui/app.rs:1092
 msgid "Ignoring the changes because the editor was closed with an error code."
 msgstr "Ignorar los cambios porque el editor se cerró con un código de error."
 
 #. TRANSLATORS: CLI help for: agama
-#: agama-cli/src/lib.rs:92
+#: agama-cli/src/lib.rs:93
 msgid "Agama's command-line interface"
 msgstr "Interfaz de línea de comandos de Agama"
 
 #. TRANSLATORS: CLI help for: agama (details)
-#: agama-cli/src/lib.rs:97
+#: agama-cli/src/lib.rs:98
 msgid ""
 "This program allows inspecting or changing Agama's configuration, handling "
 "installation profiles, starting the installation, monitoring the process, "
@@ -439,7 +471,7 @@ msgstr ""
 "Por favor, usa el comando \"help\" para saber más."
 
 #. TRANSLATORS: CLI help for: agama --host <HOST>
-#: agama-cli/src/lib.rs:115
+#: agama-cli/src/lib.rs:116
 msgid ""
 "URI pointing to Agama's remote host.\n"
 "\n"
@@ -450,12 +482,12 @@ msgstr ""
 "Ejemplos: https://my-server.lan my-server.local localhost:10443"
 
 #. TRANSLATORS: CLI help for: agama --insecure
-#: agama-cli/src/lib.rs:127
+#: agama-cli/src/lib.rs:128
 msgid "Whether to accept invalid (self-signed, ...) certificates or not"
 msgstr "Si aceptar certificados inválidos (autofirmados,...) o no"
 
 #. TRANSLATORS: CLI help for: agama --local
-#: agama-cli/src/lib.rs:135
+#: agama-cli/src/lib.rs:136
 msgid ""
 "Some commands could be able to work even without connection to the agama "
 "server"
@@ -509,7 +541,10 @@ msgid "Manager"
 msgstr "Manager"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
-#: agama-cli/src/monitor/ui.rs:45
+#. TRANSLATORS: TUI configure menu entry, opens the network screen
+#. TRANSLATORS: overview section title
+#: agama-cli/src/monitor/ui.rs:45 agama-cli/src/tui/summary.rs:259
+#: agama-cli/src/tui/widgets.rs:91
 msgid "Network"
 msgstr "Red"
 
@@ -529,7 +564,9 @@ msgid "Localization"
 msgstr "Localización"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
-#: agama-cli/src/monitor/ui.rs:53
+#. TRANSLATORS: section of the TUI quick setup
+#: agama-cli/src/monitor/ui.rs:53 agama-cli/src/tui/quick_setup/view.rs:135
+#: agama-cli/src/tui/quick_setup/view.rs:425
 msgid "Product"
 msgstr "Producto"
 
@@ -539,12 +576,14 @@ msgid "Remote Access"
 msgstr "Acceso remoto"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
-#: agama-cli/src/monitor/ui.rs:57
+#. TRANSLATORS: overview section title
+#: agama-cli/src/monitor/ui.rs:57 agama-cli/src/tui/summary.rs:360
 msgid "Software"
 msgstr "Software"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
-#: agama-cli/src/monitor/ui.rs:59
+#. TRANSLATORS: overview section title
+#: agama-cli/src/monitor/ui.rs:59 agama-cli/src/tui/summary.rs:324
 msgid "Storage"
 msgstr "Almacenamiento"
 
@@ -584,14 +623,17 @@ msgid "Questions"
 msgstr "Preguntas"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
-#: agama-cli/src/monitor/ui.rs:75
+#. TRANSLATORS: TUI Wi-Fi form, label of the security options
+#: agama-cli/src/monitor/ui.rs:75 agama-cli/src/tui/network_form.rs:477
 msgid "Security"
 msgstr "Seguridad"
 
 #. TRANSLATORS: fallback for a scope not known to this client version
+#. TRANSLATORS: connectivity of the installer, not known
 #: agama-cli/src/monitor/ui.rs:77 agama-cli/src/monitor/ui/summary.rs:106
+#: agama-cli/src/tui/network.rs:127
 msgid "Unknown"
-msgstr ""
+msgstr "Desconocido"
 
 #: agama-cli/src/monitor/ui/content.rs:64
 msgid "Installation complete."
@@ -648,11 +690,18 @@ msgstr "Detalles técnicos"
 msgid "use PageUp/PageDown to scroll"
 msgstr "utilizar RePág/AvPág para desplazarse"
 
+#. TRANSLATORS: TUI Wi-Fi form, label of the password input
 #: agama-cli/src/monitor/ui/question.rs:371
+#: agama-cli/src/tui/network_form.rs:479
+#: agama-cli/src/tui/quick_setup/view.rs:265
+#: agama-cli/src/tui/quick_setup/view.rs:280
 msgid "Password"
 msgstr "Contraseña"
 
+#. TRANSLATORS: section of the TUI quick setup (the time zone)
 #: agama-cli/src/monitor/ui/question.rs:377
+#: agama-cli/src/tui/quick_setup/view.rs:320
+#: agama-cli/src/tui/quick_setup/view.rs:427
 msgid "Location"
 msgstr "Ubicación"
 
@@ -665,6 +714,9 @@ msgid ""
 "This question needs a kind of answer this client version does not support. "
 "Choosing an action below might not answer it as intended."
 msgstr ""
+"Esta pregunta necesita un tipo de respuesta que esta versión del cliente no "
+"admite. Es posible que elegir una de las acciones siguientes no la responda "
+"como se espera."
 
 #: agama-cli/src/monitor/ui/summary.rs:47
 msgid "Host: "
@@ -818,15 +870,1094 @@ msgstr ""
 "Hay preguntas sin responder. Use el comando \"agama monitor\" o la interfaz "
 "del usuario web para responderlas:"
 
+#. TRANSLATORS: title of a TUI error message
+#: agama-cli/src/tui/app.rs:467
+msgid "Could not read the disks"
+msgstr "No se han podido leer los discos"
+
+#. TRANSLATORS: TUI error message
+#: agama-cli/src/tui/app.rs:502
+msgid "The product could not be selected."
+msgstr "No se ha podido seleccionar el producto."
+
+#. TRANSLATORS: title of a TUI error message
+#: agama-cli/src/tui/app.rs:589
+msgid "Could not answer the question"
+msgstr "No se ha podido responder a la pregunta"
+
+#. TRANSLATORS: title of a TUI error message
+#: agama-cli/src/tui/app.rs:721
+msgid "Could not change the language"
+msgstr "No se ha podido cambiar el idioma"
+
+#. TRANSLATORS: title of a TUI error message
+#: agama-cli/src/tui/app.rs:729
+msgid "Could not change the keyboard"
+msgstr "No se ha podido cambiar el teclado"
+
+#. TRANSLATORS: title of a TUI error message
+#: agama-cli/src/tui/app.rs:772
+msgid "Could not read the license"
+msgstr "No se ha podido leer la licencia"
+
+#. TRANSLATORS: TUI message, {0} is a network connection name
+#: agama-cli/src/tui/app.rs:794
+#, rust-format
+msgid ""
+"{0} is a bond or a bridge. Change it by editing the JSON configuration or in "
+"the web interface."
+msgstr ""
+"{0} es un enlace (bond) o un puente. Cámbielo editando la configuración JSON "
+"o en la interfaz web."
+
+#. TRANSLATORS: TUI message, {0} is a network connection name
+#: agama-cli/src/tui/app.rs:800
+#, rust-format
+msgid ""
+"{0} cannot be edited here. Change it by editing the JSON configuration or in "
+"the web interface."
+msgstr ""
+"{0} no se puede editar aquí. Cámbielo editando la configuración JSON o en la "
+"interfaz web."
+
+#. TRANSLATORS: title of a TUI message
+#: agama-cli/src/tui/app.rs:806
+msgid "Connection not editable"
+msgstr "Conexión no editable"
+
+#. TRANSLATORS: title of a TUI error message
+#: agama-cli/src/tui/app.rs:819 agama-cli/src/tui/app.rs:872
+msgid "Could not apply the network settings"
+msgstr "No se ha podido aplicar la configuración de red"
+
+#. TRANSLATORS: TUI error message, {0} is a network connection name
+#: agama-cli/src/tui/app.rs:831
+#, rust-format
+msgid "The connection {0} does not exist anymore."
+msgstr "La conexión {0} ya no existe."
+
+#. TRANSLATORS: title of a TUI error message
+#: agama-cli/src/tui/app.rs:898
+msgid "Could not apply the settings"
+msgstr "No se ha podido aplicar la configuración"
+
+#. TRANSLATORS: TUI error message
+#: agama-cli/src/tui/app.rs:929
+msgid "The product does not propose a storage setup to place on the disk."
+msgstr ""
+"El producto no propone ninguna configuración de almacenamiento para ubicar "
+"en el disco."
+
+#. TRANSLATORS: title of a TUI error message
+#: agama-cli/src/tui/app.rs:946
+msgid "Could not set up the storage"
+msgstr "No se ha podido configurar el almacenamiento"
+
+#. TRANSLATORS: title of a TUI error message
+#: agama-cli/src/tui/app.rs:960 agama-cli/src/tui/app.rs:1104
+msgid "Could not apply the configuration"
+msgstr "No se ha podido aplicar la configuración"
+
+#. TRANSLATORS: title of a TUI error message
+#: agama-cli/src/tui/app.rs:1002 agama-cli/src/tui/app.rs:1010
+msgid "Could not start the installation"
+msgstr "No se ha podido iniciar la instalación"
+
+#. TRANSLATORS: title of a TUI error message
+#: agama-cli/src/tui/app.rs:1076
+msgid "Could not edit the configuration"
+msgstr "No se ha podido editar la configuración"
+
+#. TRANSLATORS: title of a TUI error message
+#: agama-cli/src/tui/app.rs:1084
+msgid "Could not start the editor"
+msgstr "No se ha podido iniciar el editor"
+
+#. TRANSLATORS: title of a TUI message
+#: agama-cli/src/tui/app.rs:1089
+msgid "Changes ignored"
+msgstr "Cambios ignorados"
+
+#. TRANSLATORS: title of the TUI configure menu
+#. TRANSLATORS: TUI action, opens the configuration menu
+#: agama-cli/src/tui/app.rs:1164 agama-cli/src/tui/widgets.rs:77
+msgid "Configure"
+msgstr "Configurar"
+
+#. TRANSLATORS: title of the TUI message shown when the edited configuration is
+#. not valid
+#: agama-cli/src/tui/app.rs:1173
+msgid "Invalid configuration"
+msgstr "Configuración no válida"
+
+#. TRANSLATORS: title of the TUI dialog to confirm changing a network connection
+#: agama-cli/src/tui/app.rs:1184
+msgid "Change the connection in use?"
+msgstr "¿Cambiar la conexión en uso?"
+
+#. TRANSLATORS: TUI dialog to confirm changing a network connection
+#: agama-cli/src/tui/app.rs:1187
+msgid ""
+"This program is connected to the installer through this connection. Changing "
+"it may cut the session."
+msgstr ""
+"Este programa está conectado al instalador a través de esta conexión. "
+"Cambiarla puede cortar la sesión."
+
+#. TRANSLATORS: title of the TUI dialog to confirm changing the product
+#: agama-cli/src/tui/app.rs:1197
+msgid "Change the product?"
+msgstr "¿Cambiar el producto?"
+
+#. TRANSLATORS: TUI dialog to confirm changing the product
+#: agama-cli/src/tui/app.rs:1200
+msgid ""
+"Settings not set here, such as software or network, go back to the defaults "
+"of the new product."
+msgstr ""
+"Los ajustes que no se definen aquí, como el software o la red, vuelven a los "
+"valores predeterminados del nuevo producto."
+
+#. TRANSLATORS: explanation at the top of the TUI language and keyboard screen
+#: agama-cli/src/tui/l10n.rs:233
+msgid ""
+"Choose the language and the keyboard layout. They are used by the installer "
+"right away and, when possible, also by the system to install."
+msgstr ""
+"Elija el idioma y la distribución del teclado. El instalador los usa de "
+"inmediato y, cuando es posible, también el sistema que se va a instalar."
+
+#. TRANSLATORS: TUI note when connected to a remote installer
+#: agama-cli/src/tui/l10n.rs:250
+msgid ""
+"The keyboard can only be changed when running on the installation machine."
+msgstr ""
+"El teclado solo se puede cambiar cuando se ejecuta en la máquina de "
+"instalación."
+
+#. TRANSLATORS: label of the language selector in the TUI
+#: agama-cli/src/tui/l10n.rs:279
+msgid "Language"
+msgstr "Idioma"
+
+#. TRANSLATORS: label of the keyboard selector in the TUI
+#: agama-cli/src/tui/l10n.rs:295
+msgid "Keyboard"
+msgstr "Teclado"
+
+#. TRANSLATORS: TUI message shown while reading data from the server
+#: agama-cli/src/tui/l10n.rs:307 agama-cli/src/tui/network.rs:714
+#: agama-cli/src/tui/quick_setup/view.rs:395 agama-cli/src/tui/screens.rs:138
+msgid "Loading..."
+msgstr "Cargando..."
+
+#. TRANSLATORS: state of a network connection in the TUI
+#: agama-cli/src/tui/network.rs:58
+msgid "Connected"
+msgstr "Conectada"
+
+#. TRANSLATORS: state of a network connection in the TUI
+#: agama-cli/src/tui/network.rs:60
+msgid "Connecting"
+msgstr "Conectando"
+
+#. TRANSLATORS: state of a network connection in the TUI
+#: agama-cli/src/tui/network.rs:62
+msgid "Disconnecting"
+msgstr "Desconectando"
+
+#. TRANSLATORS: state of a network connection in the TUI
+#: agama-cli/src/tui/network.rs:64
+msgid "Disconnected"
+msgstr "Desconectada"
+
+#. TRANSLATORS: short label of the automatic (DHCP) IP configuration, keep it short
+#. TRANSLATORS: network summary when using automatic configuration (DHCP)
+#: agama-cli/src/tui/network.rs:75 agama-cli/src/tui/summary.rs:279
+msgid "Auto"
+msgstr "Auto"
+
+#. TRANSLATORS: automatic IP configuration in the TUI network screen
+#: agama-cli/src/tui/network.rs:78
+msgid "Automatic (DHCP)"
+msgstr "Automática (DHCP)"
+
+#. TRANSLATORS: IP mode in the TUI connection form
+#. TRANSLATORS: manual (static) IP configuration in the TUI network screen
+#. TRANSLATORS: network summary when using manual/static IP configuration
+#: agama-cli/src/tui/network.rs:80 agama-cli/src/tui/network_config.rs:62
+#: agama-cli/src/tui/summary.rs:282
+msgid "Manual"
+msgstr "Manual"
+
+#. TRANSLATORS: IP mode in the TUI connection form
+#. TRANSLATORS: disabled IP configuration in the TUI network screen
+#: agama-cli/src/tui/network.rs:82 agama-cli/src/tui/network_config.rs:64
+msgid "Disabled"
+msgstr "Desactivada"
+
+#. TRANSLATORS: link-local IP configuration in the TUI network screen
+#: agama-cli/src/tui/network.rs:84
+msgid "Link-local"
+msgstr "Enlace local"
+
+#. TRANSLATORS: ignored IPv6 configuration in the TUI network screen
+#: agama-cli/src/tui/network.rs:86
+msgid "Ignored"
+msgstr "Ignorado"
+
+#. TRANSLATORS: IPv6 configuration through DHCPv6 in the TUI network screen
+#: agama-cli/src/tui/network.rs:88
+msgid "DHCP"
+msgstr "DHCP"
+
+#. TRANSLATORS: IP configuration method not set, TUI network screen
+#: agama-cli/src/tui/network.rs:92
+msgid "Not set"
+msgstr "Sin definir"
+
+#. TRANSLATORS: type of network device
+#: agama-cli/src/tui/network.rs:100
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#. TRANSLATORS: type of network device
+#: agama-cli/src/tui/network.rs:102
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#. TRANSLATORS: type of network device
+#: agama-cli/src/tui/network.rs:104
+msgid "Bond"
+msgstr "Enlace (bond)"
+
+#. TRANSLATORS: type of network device
+#: agama-cli/src/tui/network.rs:106
+msgid "Bridge"
+msgstr "Puente"
+
+#. TRANSLATORS: type of network device
+#: agama-cli/src/tui/network.rs:108
+msgid "VLAN"
+msgstr "VLAN"
+
+#. TRANSLATORS: type of network device
+#: agama-cli/src/tui/network.rs:110
+msgid "Loopback"
+msgstr "Bucle local"
+
+#. TRANSLATORS: connectivity of the installer, it reaches the Internet
+#: agama-cli/src/tui/network.rs:119
+msgid "Full"
+msgstr "Completa"
+
+#. TRANSLATORS: connectivity of the installer, it only reaches the local network
+#: agama-cli/src/tui/network.rs:121
+msgid "Limited"
+msgstr "Limitada"
+
+#. TRANSLATORS: connectivity of the installer, behind a login page
+#: agama-cli/src/tui/network.rs:123
+msgid "Captive portal"
+msgstr "Portal cautivo"
+
+#. TRANSLATORS: connectivity of the installer
+#: agama-cli/src/tui/network.rs:125
+msgid "Not connected"
+msgstr "Sin conexión"
+
+#. TRANSLATORS: link speed of a network device, {0} is a number
+#: agama-cli/src/tui/network.rs:185
+#, rust-format
+msgid "{0} Mb/s"
+msgstr "{0} Mb/s"
+
+#. TRANSLATORS: TUI network screen, the connection is not active on any device
+#: agama-cli/src/tui/network.rs:190
+msgid "Not in use"
+msgstr "Sin usar"
+
+#. TRANSLATORS: Wi-Fi network without security
+#: agama-cli/src/tui/network.rs:254
+msgid "Open"
+msgstr "Abierta"
+
+#. TRANSLATORS: Wi-Fi security in the TUI, no protection
+#. TRANSLATORS: TUI network screen, no addresses, gateways or DNS servers
+#: agama-cli/src/tui/network.rs:588 agama-cli/src/tui/network_config.rs:385
+msgid "None"
+msgstr "Ninguna"
+
+#. TRANSLATORS: label in the TUI network screen
+#: agama-cli/src/tui/network.rs:598
+msgid "Device"
+msgstr "Dispositivo"
+
+#. TRANSLATORS: label in the TUI network screen
+#: agama-cli/src/tui/network.rs:600 agama-cli/src/tui/network_form.rs:263
+msgid "IPv4"
+msgstr "IPv4"
+
+#. TRANSLATORS: label in the TUI network screen
+#: agama-cli/src/tui/network.rs:602 agama-cli/src/tui/network_form.rs:270
+msgid "IPv6"
+msgstr "IPv6"
+
+#. TRANSLATORS: label in the TUI network screen
+#. TRANSLATORS: TUI connection form, label of the addresses input
+#: agama-cli/src/tui/network.rs:604 agama-cli/src/tui/network_form.rs:242
+msgid "Addresses"
+msgstr "Direcciones"
+
+#. TRANSLATORS: label in the TUI network screen
+#. TRANSLATORS: TUI connection form, label of the gateway input
+#: agama-cli/src/tui/network.rs:606 agama-cli/src/tui/network_form.rs:244
+msgid "Gateway"
+msgstr "Puerta de enlace"
+
+#. TRANSLATORS: label in the TUI network screen, name servers
+#. TRANSLATORS: section of the TUI connection form (name servers)
+#: agama-cli/src/tui/network.rs:608 agama-cli/src/tui/network_form.rs:312
+msgid "DNS"
+msgstr "DNS"
+
+#. TRANSLATORS: explanation at the top of the TUI network screen
+#: agama-cli/src/tui/network.rs:688
+msgid ""
+"Network of the installer. Select a connection to change its IP settings or a "
+"Wi-Fi network to connect to it."
+msgstr ""
+"Red del instalador. Seleccione una conexión para cambiar su configuración IP "
+"o una red Wi-Fi para conectarse a ella."
+
+#. TRANSLATORS: TUI error message, followed by the technical details
+#: agama-cli/src/tui/network.rs:710 agama-cli/src/tui/quick_setup/view.rs:392
+#: agama-cli/src/tui/screens.rs:134
+msgid "Could not read the installation settings:"
+msgstr "No se ha podido leer la configuración de la instalación:"
+
+#. TRANSLATORS: label in the TUI network screen, followed by "Full", "Limited"...
+#: agama-cli/src/tui/network.rs:731
+msgid "Connectivity:"
+msgstr "Conectividad:"
+
+#. TRANSLATORS: title of the list of network connections in the TUI
+#: agama-cli/src/tui/network.rs:758
+msgid "Connections"
+msgstr "Conexiones"
+
+#. TRANSLATORS: title of the list of visible Wi-Fi networks in the TUI
+#: agama-cli/src/tui/network.rs:760
+msgid "Wi-Fi networks"
+msgstr "Redes Wi-Fi"
+
+#. TRANSLATORS: TUI network screen without connections
+#: agama-cli/src/tui/network.rs:782
+msgid "There are no network connections."
+msgstr "No hay conexiones de red."
+
+#. TRANSLATORS: IP mode in the TUI connection form
+#: agama-cli/src/tui/network_config.rs:57
+msgid "Automatic"
+msgstr "Automática"
+
+#. TRANSLATORS: IP mode in the TUI connection form, automatic plus addresses set by
+#. the user
+#: agama-cli/src/tui/network_config.rs:60
+msgid "Automatic + manual"
+msgstr "Automática + manual"
+
+#. TRANSLATORS: TUI connection form error, {0} is what the user entered
+#: agama-cli/src/tui/network_config.rs:276
+#, rust-format
+msgid "Invalid IPv4 address: {0}"
+msgstr "Dirección IPv4 no válida: {0}"
+
+#. TRANSLATORS: TUI connection form error, {0} is what the user entered
+#: agama-cli/src/tui/network_config.rs:278
+#, rust-format
+msgid "Invalid IPv6 address: {0}"
+msgstr "Dirección IPv6 no válida: {0}"
+
+#. TRANSLATORS: TUI connection form error
+#: agama-cli/src/tui/network_config.rs:283
+msgid "Enter at least one IPv4 address."
+msgstr "Introduzca al menos una dirección IPv4."
+
+#. TRANSLATORS: TUI connection form error
+#: agama-cli/src/tui/network_config.rs:285
+msgid "Enter at least one IPv6 address."
+msgstr "Introduzca al menos una dirección IPv6."
+
+#. TRANSLATORS: TUI connection form error, {0} is what the user entered
+#: agama-cli/src/tui/network_config.rs:292
+#, rust-format
+msgid "Invalid IPv4 gateway: {0}"
+msgstr "Puerta de enlace IPv4 no válida: {0}"
+
+#. TRANSLATORS: TUI connection form error, {0} is what the user entered
+#: agama-cli/src/tui/network_config.rs:294
+#, rust-format
+msgid "Invalid IPv6 gateway: {0}"
+msgstr "Puerta de enlace IPv6 no válida: {0}"
+
+#. TRANSLATORS: TUI connection form error, {0} is what the user entered
+#: agama-cli/src/tui/network_config.rs:304
+#, rust-format
+msgid "Invalid DNS server: {0}"
+msgstr "Servidor DNS no válido: {0}"
+
+#: agama-cli/src/tui/network_config.rs:313
+#, rust-format
+msgid "Invalid search domain: {0}"
+msgstr "Dominio de búsqueda no válido: {0}"
+
+#. TRANSLATORS: Wi-Fi security in the TUI
+#: agama-cli/src/tui/network_config.rs:387
+msgid "WPA & WPA2 Personal"
+msgstr "WPA y WPA2 Personal"
+
+#. TRANSLATORS: TUI Wi-Fi form error
+#: agama-cli/src/tui/network_config.rs:412
+msgid "Enter the password of the network."
+msgstr "Introduzca la contraseña de la red."
+
+#. TRANSLATORS: header of the TUI connection form, {0} is the connection name
+#: agama-cli/src/tui/network_form.rs:236
+#, rust-format
+msgid "IP settings of the connection {0}."
+msgstr "Configuración IP de la conexión {0}."
+
+#. TRANSLATORS: TUI connection form, label of the DNS servers input
+#: agama-cli/src/tui/network_form.rs:246
+msgid "DNS servers"
+msgstr "Servidores DNS"
+
+#. TRANSLATORS: TUI connection form, label of the DNS search domains input
+#: agama-cli/src/tui/network_form.rs:248
+msgid "Search domains"
+msgstr "Dominios de búsqueda"
+
+#. TRANSLATORS: TUI connection form, {0} is an IP method (e.g.,
+#. "Link-local")
+#: agama-cli/src/tui/network_form.rs:288
+#, rust-format
+msgid "It uses {0}, which is kept unless another mode is chosen."
+msgstr "Usa {0}, que se mantiene a menos que se elija otro modo."
+
+#. TRANSLATORS: hint in the TUI connection form
+#: agama-cli/src/tui/network_form.rs:331
+msgid ""
+"Separate several values with commas. Addresses without a prefix (e.g., /24) "
+"get the usual one."
+msgstr ""
+"Separe varios valores con comas. Las direcciones sin prefijo (p. ej., /24) "
+"reciben el habitual."
+
+#. TRANSLATORS: header of the TUI Wi-Fi form, {0} is the network name
+#: agama-cli/src/tui/network_form.rs:471
+#, rust-format
+msgid "Connect to the Wi-Fi network {0}."
+msgstr "Conectarse a la red Wi-Fi {0}."
+
+#. TRANSLATORS: TUI Wi-Fi form, warning for a network without encryption
+#: agama-cli/src/tui/network_form.rs:508
+msgid "Not protected network"
+msgstr "Red no protegida"
+
+#: agama-cli/src/tui/network_form.rs:511
+msgid ""
+"You will connect to a public network without encryption. Your data may not "
+"be secure."
+msgstr ""
+"Se conectará a una red pública sin cifrado. Es posible que sus datos no "
+"estén seguros."
+
+#. TRANSLATORS: label of the text typed to filter a list in the TUI
+#: agama-cli/src/tui/pickers.rs:355
+msgid "Filter:"
+msgstr "Filtro:"
+
+#. TRANSLATORS: TUI message when no item matches the typed filter
+#: agama-cli/src/tui/pickers.rs:373
+msgid "No matches."
+msgstr "Sin coincidencias."
+
+#. TRANSLATORS: hint at the bottom of a TUI list
+#: agama-cli/src/tui/pickers.rs:396
+msgid "Type to filter, Enter to select, Esc to cancel"
+msgstr "Escriba para filtrar, Intro para seleccionar, Esc para cancelar"
+
+#. TRANSLATORS: TUI quick setup header when it is opened again
+#: agama-cli/src/tui/quick_setup/mod.rs:552
+msgid "Change the product or adjust the basic settings."
+msgstr "Cambie el producto o ajuste la configuración básica."
+
+#. TRANSLATORS: TUI quick setup header for a new installation
+#: agama-cli/src/tui/quick_setup/mod.rs:555
+msgid ""
+"Choose what every installation needs. Everything else can be adjusted later."
+msgstr ""
+"Elija lo que necesita toda instalación. Todo lo demás se puede ajustar más "
+"tarde."
+
+#. TRANSLATORS: TUI quick setup, no product picked yet
+#: agama-cli/src/tui/quick_setup/settings.rs:408
+msgid "Choose the product."
+msgstr "Elija el producto."
+
+#. TRANSLATORS: TUI quick setup, the product offers several modes
+#: agama-cli/src/tui/quick_setup/settings.rs:413
+msgid "Choose the mode of the product."
+msgstr "Elija el modo del producto."
+
+#. TRANSLATORS: TUI quick setup message
+#: agama-cli/src/tui/quick_setup/settings.rs:421
+msgid "Choose the installation disk."
+msgstr "Elija el disco de instalación."
+
+#. TRANSLATORS: TUI quick setup message
+#: agama-cli/src/tui/quick_setup/settings.rs:425
+msgid "Choose what to do with the content of the installation disk."
+msgstr "Elija qué hacer con el contenido del disco de instalación."
+
+#. TRANSLATORS: TUI quick setup message
+#: agama-cli/src/tui/quick_setup/settings.rs:433
+msgid "Choose how to log in."
+msgstr "Elija cómo iniciar sesión."
+
+#. TRANSLATORS: TUI quick setup message
+#: agama-cli/src/tui/quick_setup/settings.rs:438
+msgid "Enter the full name and the username."
+msgstr "Introduzca el nombre completo y el nombre de usuario."
+
+#. TRANSLATORS: TUI quick setup message
+#: agama-cli/src/tui/quick_setup/settings.rs:456
+msgid "Choose the location."
+msgstr "Elija la ubicación."
+
+#. TRANSLATORS: TUI quick setup message
+#: agama-cli/src/tui/quick_setup/settings.rs:468
+msgid "Accept the license to continue."
+msgstr "Acepte la licencia para continuar."
+
+#. TRANSLATORS: TUI quick setup message
+#: agama-cli/src/tui/quick_setup/settings.rs:478
+msgid "Enter a password."
+msgstr "Introduzca una contraseña."
+
+#. TRANSLATORS: TUI quick setup message
+#: agama-cli/src/tui/quick_setup/settings.rs:481
+msgid "The passwords do not match."
+msgstr "Las contraseñas no coinciden."
+
+#. TRANSLATORS: placeholder of an empty selector in the TUI quick setup
+#: agama-cli/src/tui/quick_setup/view.rs:131
+msgid "Choose..."
+msgstr "Elegir..."
+
+#. TRANSLATORS: TUI quick setup, {0} is the license name
+#: agama-cli/src/tui/quick_setup/view.rs:160
+#, rust-format
+msgid "I accept the {0} (Enter to read it)"
+msgstr "Acepto la {0} (Intro para leerla)"
+
+#. TRANSLATORS: section of the TUI quick setup
+#: agama-cli/src/tui/quick_setup/view.rs:170
+#: agama-cli/src/tui/quick_setup/view.rs:426
+msgid "Installation disk"
+msgstr "Disco de instalación"
+
+#. TRANSLATORS: TUI quick setup, {0} is a list of disks (e.g., "sda, sdb")
+#: agama-cli/src/tui/quick_setup/view.rs:178
+#, rust-format
+msgid "Custom setup on {0} is kept."
+msgstr "Se mantiene la configuración personalizada en {0}."
+
+#: agama-cli/src/tui/quick_setup/view.rs:189
+#, rust-format
+msgid "{0} is empty, all of it is used."
+msgstr "{0} está vacío, se usa por completo."
+
+#. TRANSLATORS: TUI quick setup, what to do with the disk content
+#: agama-cli/src/tui/quick_setup/view.rs:195
+msgid "Use the whole disk"
+msgstr "Usar todo el disco"
+
+#. TRANSLATORS: TUI quick setup, what to do with the disk content
+#: agama-cli/src/tui/quick_setup/view.rs:197
+msgid "Keep existing data"
+msgstr "Mantener los datos existentes"
+
+#. TRANSLATORS: TUI quick setup, {0} is a disk name
+#: agama-cli/src/tui/quick_setup/view.rs:207
+#, rust-format
+msgid "Everything on {0} will be deleted."
+msgstr "Se borrará todo lo que hay en {0}."
+
+#. TRANSLATORS: TUI quick setup, {0} is a disk name and {1} a list
+#. of systems (e.g., "Windows 11")
+#: agama-cli/src/tui/quick_setup/view.rs:212
+#, rust-format
+msgid "Everything on {0} will be deleted, including {1}."
+msgstr "Se borrará todo lo que hay en {0}, incluido {1}."
+
+#. TRANSLATORS: TUI quick setup, {0} is a disk name
+#: agama-cli/src/tui/quick_setup/view.rs:218
+#, rust-format
+msgid ""
+"Partitions on {0} are shrunk as needed to make room; nothing is deleted."
+msgstr ""
+"Las particiones de {0} se reducen según sea necesario para hacer sitio; no "
+"se borra nada."
+
+#. TRANSLATORS: section of the TUI quick setup
+#. TRANSLATORS: overview section title for the users authentication
+#: agama-cli/src/tui/quick_setup/view.rs:232 agama-cli/src/tui/summary.rs:193
+msgid "Authentication"
+msgstr "Autenticación"
+
+#. TRANSLATORS: TUI quick setup, accounts set elsewhere (e.g., with hashed passwords)
+#: agama-cli/src/tui/quick_setup/view.rs:235
+msgid "The accounts already configured are kept."
+msgstr "Se mantienen las cuentas ya configuradas."
+
+#. TRANSLATORS: TUI quick setup, authentication option
+#: agama-cli/src/tui/quick_setup/view.rs:239
+msgid "Configure it later"
+msgstr "Configurarla más tarde"
+
+#. TRANSLATORS: TUI quick setup, authentication option
+#: agama-cli/src/tui/quick_setup/view.rs:241
+msgid "Administrator user"
+msgstr "Usuario administrador"
+
+#. TRANSLATORS: TUI quick setup, authentication option
+#: agama-cli/src/tui/quick_setup/view.rs:243
+msgid "Root password"
+msgstr "Contraseña de root"
+
+#: agama-cli/src/tui/quick_setup/view.rs:256
+msgid "Full name"
+msgstr "Nombre completo"
+
+#. TRANSLATORS: TUI quick setup input label
+#: agama-cli/src/tui/quick_setup/view.rs:261
+msgid "Username"
+msgstr "Nombre de usuario"
+
+#. TRANSLATORS: TUI quick setup input label
+#: agama-cli/src/tui/quick_setup/view.rs:272
+#: agama-cli/src/tui/quick_setup/view.rs:286
+msgid "Confirm password"
+msgstr "Confirmar la contraseña"
+
+#. TRANSLATORS: TUI quick setup, "Configure it later" chosen
+#: agama-cli/src/tui/quick_setup/view.rs:294
+msgid "The authentication must be set up before installing."
+msgstr "La autenticación debe configurarse antes de instalar."
+
+#. TRANSLATORS: TUI overview header
+#: agama-cli/src/tui/screens.rs:69 agama-cli/src/tui/screens.rs:94
+msgid "There are issues preventing installation."
+msgstr "Hay problemas que impiden la instalación."
+
+#. TRANSLATORS: TUI overview header
+#: agama-cli/src/tui/screens.rs:72
+msgid "Installation can be started with potential data loss."
+msgstr "Se puede iniciar la instalación con posible pérdida de datos."
+
+#. TRANSLATORS: TUI overview header
+#: agama-cli/src/tui/screens.rs:75
+msgid "Installation can be started with no expected data loss."
+msgstr "Se puede iniciar la instalación sin pérdida de datos prevista."
+
+#. TRANSLATORS: TUI issues screen header
+#: agama-cli/src/tui/screens.rs:100
+msgid "The following issues must be fixed in order to install the new system."
+msgstr ""
+"Se deben solucionar los siguientes problemas para instalar el nuevo sistema."
+
+#. TRANSLATORS: TUI install screen header
+#: agama-cli/src/tui/screens.rs:104
+msgid ""
+"Confirming starts the installation immediately with the defined settings."
+msgstr ""
+"Al confirmar, la instalación comienza inmediatamente con la configuración "
+"definida."
+
+#. TRANSLATORS: marker next to an overview section with issues
+#: agama-cli/src/tui/screens.rs:157
+msgid "issues"
+msgstr "problemas"
+
+#. TRANSLATORS: title of the list of storage actions in the TUI install screen
+#: agama-cli/src/tui/screens.rs:205
+msgid "The following actions will be performed during installation."
+msgstr "Durante la instalación se realizarán las siguientes acciones."
+
+#. TRANSLATORS: TUI install screen, there are no storage actions
+#: agama-cli/src/tui/screens.rs:213
+msgid "No storage actions."
+msgstr "No hay acciones de almacenamiento."
+
+#. TRANSLATORS: shown when using the product default NTP servers
+#: agama-cli/src/tui/summary.rs:95
+msgid "Default NTP"
+msgstr "NTP predeterminado"
+
+#. TRANSLATORS: {0} is the NTP server address
+#: agama-cli/src/tui/summary.rs:97
+#, rust-format
+msgid "Using {0} as NTP server"
+msgstr "Usando {0} como servidor NTP"
+
+#. TRANSLATORS: {0} is the number of NTP servers, {1} is the first server address
+#: agama-cli/src/tui/summary.rs:100
+#, rust-format
+msgid "Using {0} NTP servers, including {1}"
+msgstr "Usando {0} servidores NTP, incluido {1}"
+
+#. TRANSLATORS: overview section title
+#: agama-cli/src/tui/summary.rs:108
+msgid "System"
+msgstr "Sistema"
+
+#. TRANSLATORS: system hostname in the overview, {0} is the hostname
+#: agama-cli/src/tui/summary.rs:110
+#, rust-format
+msgid "Name {0}"
+msgstr "Nombre {0}"
+
+#. TRANSLATORS: overview section title
+#: agama-cli/src/tui/summary.rs:117
+msgid "Language and region"
+msgstr "Idioma y región"
+
+#. TRANSLATORS: overview section value when its settings are not valid
+#: agama-cli/src/tui/summary.rs:120 agama-cli/src/tui/summary.rs:327
+msgid "Invalid settings"
+msgstr "Configuración no válida"
+
+#. TRANSLATORS: shown when no user accounts are configured yet
+#: agama-cli/src/tui/summary.rs:124 agama-cli/src/tui/summary.rs:222
+msgid "Not configured yet"
+msgstr "Aún sin configurar"
+
+#. TRANSLATORS: {0} is the language name (e.g. "Spanish"), {1} is the territory
+#. (e.g. "Spain")
+#: agama-cli/src/tui/summary.rs:132
+#, rust-format
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#. TRANSLATORS: {0} is the keyboard layout name (e.g. "Spanish"), {1} is the time zone
+#. (e.g. "Atlantic/Canary")
+#: agama-cli/src/tui/summary.rs:151
+#, rust-format
+msgid "{0} keyboard - {1} timezone"
+msgstr "Teclado {0} - zona horaria {1}"
+
+#. TRANSLATORS: overview section title
+#: agama-cli/src/tui/summary.rs:166
+msgid "Registration"
+msgstr "Registro"
+
+#. TRANSLATORS: {0} is replaced with the last 4 digits of the registration
+#. code
+#: agama-cli/src/tui/summary.rs:175
+#, rust-format
+msgid "Using code ending in {0}"
+msgstr "Usando el código que termina en {0}"
+
+#. TRANSLATORS: registration summary in the overview
+#: agama-cli/src/tui/summary.rs:180
+msgid "Registered without a code"
+msgstr "Registrado sin código"
+
+#. TRANSLATORS: registration summary in the overview
+#: agama-cli/src/tui/summary.rs:183
+msgid "Registered"
+msgstr "Registrado"
+
+#. TRANSLATORS: registration summary in the overview
+#: agama-cli/src/tui/summary.rs:186
+msgid "Not registered yet"
+msgstr "Aún sin registrar"
+
+#. TRANSLATORS: {0} is either "root" or a username like 'jdoe'
+#: agama-cli/src/tui/summary.rs:224 agama-cli/src/tui/summary.rs:226
+#, rust-format
+msgid "Using {0} account"
+msgstr "Usando la cuenta {0}"
+
+#. TRANSLATORS: {0} is a username like 'jdoe', {1} is "root"
+#: agama-cli/src/tui/summary.rs:228
+#, rust-format
+msgid "Using {0} and {1} accounts"
+msgstr "Usando las cuentas {0} y {1}"
+
+#. TRANSLATORS: both user accounts have SSH public keys configured
+#: agama-cli/src/tui/summary.rs:235
+msgid "Public key provided for both"
+msgstr "Clave pública proporcionada para ambas"
+
+#. TRANSLATORS: SSH public key is configured for a single account
+#: agama-cli/src/tui/summary.rs:237 agama-cli/src/tui/summary.rs:242
+msgid "Public key provided"
+msgstr "Clave pública proporcionada"
+
+#. TRANSLATORS: {0} is either "root" or a username like 'jdoe'
+#: agama-cli/src/tui/summary.rs:240 agama-cli/src/tui/summary.rs:245
+#, rust-format
+msgid "Public key provided for {0}"
+msgstr "Clave pública proporcionada para {0}"
+
+#. TRANSLATORS: warning when the root account has no SSH public key configured
+#: agama-cli/src/tui/summary.rs:249
+msgid "No public key provided, SSH login might be restricted"
+msgstr ""
+"No se ha proporcionado ninguna clave pública; el inicio de sesión por SSH "
+"puede estar restringido"
+
+#. TRANSLATORS: network summary when no network has been configured
+#: agama-cli/src/tui/summary.rs:263
+msgid "Not configured"
+msgstr "Sin configurar"
+
+#. TRANSLATORS: network summary when using both automatic (DHCP) and manual configuration
+#: agama-cli/src/tui/summary.rs:285
+msgid "Auto and manual"
+msgstr "Automática y manual"
+
+#. TRANSLATORS: two IP addresses, e.g. "192.168.1.1 and 192.168.1.2"
+#: agama-cli/src/tui/summary.rs:292
+#, rust-format
+msgid "{0} and {1}"
+msgstr "{0} y {1}"
+
+#. TRANSLATORS: {0} is an IP address, {1} is the number of remaining addresses
+#: agama-cli/src/tui/summary.rs:295
+#, rust-format
+msgid "{0} and {1} others"
+msgstr "{0} y {1} más"
+
+#. TRANSLATORS: {0} is the number of connections, {1} is a list of IP addresses
+#: agama-cli/src/tui/summary.rs:305
+#, rust-format
+msgid "Using {0} connections with {1}"
+msgstr "Usando {0} conexiones con {1}"
+
+#. TRANSLATORS: {0} is replaced by the number of connections
+#: agama-cli/src/tui/summary.rs:312
+#, rust-format
+msgid "Configured with {0} connection"
+msgid_plural "Configured with {0} connections"
+msgstr[0] "Configurado con {0} conexión"
+msgstr[1] "Configurado con {0} conexiones"
+
+#. TRANSLATORS: storage summary in the overview
+#: agama-cli/src/tui/summary.rs:335
+msgid "Failed to calculate a storage layout"
+msgstr "No se ha podido calcular una distribución del almacenamiento"
+
+#. TRANSLATORS: storage summary in the overview
+#: agama-cli/src/tui/summary.rs:342
+msgid "Potential data loss"
+msgstr "Posible pérdida de datos"
+
+#. TRANSLATORS: storage summary in the overview
+#: agama-cli/src/tui/summary.rs:345
+msgid "No data loss is expected"
+msgstr "No se prevé pérdida de datos"
+
+#. TRANSLATORS: {0} is the number of storage actions
+#: agama-cli/src/tui/summary.rs:350
+#, rust-format
+msgid "{0} action will be performed"
+msgid_plural "{0} actions will be performed"
+msgstr[0] "Se realizará {0} acción"
+msgstr[1] "Se realizarán {0} acciones"
+
+#. TRANSLATORS: software summary in the overview
+#: agama-cli/src/tui/summary.rs:363
+msgid "Invalid software selection"
+msgstr "Selección de software no válida"
+
+#. TRANSLATORS: shown when nothing was picked on top of the default selection
+#: agama-cli/src/tui/summary.rs:367 agama-cli/src/tui/summary.rs:399
+msgid "Default selection"
+msgstr "Selección predeterminada"
+
+#. TRANSLATORS: shown in the software summary when no desktop is selected
+#: agama-cli/src/tui/summary.rs:386
+msgid "No desktop selected"
+msgstr "Ningún escritorio seleccionado"
+
+#. TRANSLATORS: {0} is the number of selected desktops
+#: agama-cli/src/tui/summary.rs:392
+#, rust-format
+msgid "{0} desktop selected"
+msgid_plural "{0} desktops selected"
+msgstr[0] "{0} escritorio seleccionado"
+msgstr[1] "{0} escritorios seleccionados"
+
+#. TRANSLATORS: {0} is the number of patterns selected on top of the default selection
+#: agama-cli/src/tui/summary.rs:403
+#, rust-format
+msgid "Using {0} additional pattern"
+msgid_plural "Using {0} additional patterns"
+msgstr[0] "Usando {0} patrón adicional"
+msgstr[1] "Usando {0} patrones adicionales"
+
+#. TRANSLATORS: total installation size, {0} is a disk size (e.g. "5.95 GiB")
+#: agama-cli/src/tui/summary.rs:412
+#, rust-format
+msgid "Requires {0}"
+msgstr "Requiere {0}"
+
+#. TRANSLATORS: error shown when "agama tui" is not run in a terminal
+#: agama-cli/src/tui/terminal.rs:55
+msgid "The \"agama tui\" command requires an interactive terminal."
+msgstr "El comando \"agama tui\" requiere un terminal interactivo."
+
+#. TRANSLATORS: TUI action, starts the installation process
+#: agama-cli/src/tui/widgets.rs:73
+msgid "Install"
+msgstr "Instalar"
+
+#. TRANSLATORS: TUI action, shows the list of issues
+#: agama-cli/src/tui/widgets.rs:75
+msgid "Issues"
+msgstr "Problemas"
+
+#. TRANSLATORS: TUI action, exits the program
+#: agama-cli/src/tui/widgets.rs:79
+msgid "Quit"
+msgstr "Salir"
+
+#. TRANSLATORS: TUI action, goes back to the previous screen
+#: agama-cli/src/tui/widgets.rs:81
+msgid "Back"
+msgstr "Atrás"
+
+#. TRANSLATORS: TUI action, confirms starting the installation
+#: agama-cli/src/tui/widgets.rs:83
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. TRANSLATORS: TUI action, opens the configuration in a text editor
+#: agama-cli/src/tui/widgets.rs:85
+msgid "Edit JSON configuration"
+msgstr "Editar JSON"
+
+#. TRANSLATORS: TUI action, opens the quick setup screen
+#: agama-cli/src/tui/widgets.rs:87
+msgid "Quick setup"
+msgstr "Configuración rápida"
+
+#. TRANSLATORS: TUI action, opens the language and keyboard screen
+#: agama-cli/src/tui/widgets.rs:89
+msgid "Language and keyboard"
+msgstr "Idioma y teclado"
+
+#. TRANSLATORS: TUI action, opens the network screen
+#: agama-cli/src/tui/widgets.rs:93
+msgid "Configure network"
+msgstr "Configurar red"
+
+#. TRANSLATORS: TUI action, applies the language and keyboard and goes on
+#: agama-cli/src/tui/widgets.rs:95
+msgid "Continue"
+msgstr "Continuar"
+
+#. TRANSLATORS: TUI action, opens again the editor with the invalid configuration
+#: agama-cli/src/tui/widgets.rs:97
+msgid "Edit again"
+msgstr "Editar de nuevo"
+
+#. TRANSLATORS: TUI action, throws away the edited configuration
+#: agama-cli/src/tui/widgets.rs:99
+msgid "Discard"
+msgstr "Descartar"
+
+#. TRANSLATORS: TUI action, closes a message
+#: agama-cli/src/tui/widgets.rs:101
+msgid "Close"
+msgstr "Cerrar"
+
+#. TRANSLATORS: TUI action, edits the selected network connection
+#: agama-cli/src/tui/widgets.rs:103
+msgid "Edit"
+msgstr "Editar"
+
+#. TRANSLATORS: TUI action, connects to the selected Wi-Fi network
+#: agama-cli/src/tui/widgets.rs:105
+msgid "Connect"
+msgstr "Conectar"
+
+#. TRANSLATORS: TUI action, moves between the network connections and the Wi-Fi
+#. networks
+#: agama-cli/src/tui/widgets.rs:108
+msgid "Switch"
+msgstr "Cambiar"
+
+#. TRANSLATORS: TUI action, sends the values of a form
+#: agama-cli/src/tui/widgets.rs:110
+msgid "Accept"
+msgstr "Aceptar"
+
+#. TRANSLATORS: TUI action, closes a form without changing anything
+#: agama-cli/src/tui/widgets.rs:112
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. TRANSLATORS: name of the Enter key, shown in the TUI footer
+#: agama-cli/src/tui/widgets.rs:144
+msgid "Enter"
+msgstr "Intro"
+
+#. TRANSLATORS: name of the Tab key, shown in the TUI footer
+#: agama-cli/src/tui/widgets.rs:146
+msgid "Tab"
+msgstr "Tab"
+
+#. TRANSLATORS: name of the Escape key, shown in the TUI footer
+#: agama-cli/src/tui/widgets.rs:148
+msgid "Esc"
+msgstr "Esc"
+
+#. TRANSLATORS: hint at the bottom of a TUI menu
+#: agama-cli/src/tui/widgets.rs:384
+msgid "Esc to close"
+msgstr "Esc para cerrar"
+
+#. TRANSLATORS: hint at the bottom of a TUI popup with a long text
+#: agama-cli/src/tui/widgets.rs:467
+msgid "Arrows to scroll, Esc to close"
+msgstr "Flechas para desplazarse, Esc para cerrar"
+
+#: agama-files/src/runner.rs:152
+msgid "Failed to run a script"
+msgstr "No se ha podido ejecutar un script"
+
 #. TRANSLATORS: %s is replaced by the script name.
 #: agama-files/src/service.rs:183
 msgid "Failed to retrieve the script %s. Do you want to try again?"
 msgstr "Error al recuperar el guion %s. ¿Desea intentarlo de nuevo?"
 
+#: agama-files/src/service.rs:186
+msgid "Script fetching error"
+msgstr "Error al obtener un script"
+
 #. TRANSLATORS: %s is replaced by the script name.
-#: agama-files/src/service.rs:207
+#: agama-files/src/service.rs:208
 msgid "Failed to write the file %s. Do you want to try again?"
 msgstr "Error al escribir el archivo %s. ¿Desea intentarlo de nuevo?"
+
+#: agama-files/src/service.rs:210
+msgid "File write error"
+msgstr "Error al escribir un archivo"
 
 #: agama-manager/src/actions.rs:78
 msgid "Prepare the system"
@@ -949,55 +2080,81 @@ msgid "Reject"
 msgstr "Rechazar"
 
 #: agama-security/src/service.rs:227
-#: agama-software/src/callbacks/security.rs:119
+#: agama-software/src/callbacks/security.rs:120
 msgid "Trust"
 msgstr "Confiar"
 
-#: agama-security/src/service.rs:228
+#: agama-security/src/service.rs:229
 msgid ""
-"Trying to import a self-signed certificate. Do you want to trust it and "
-"register the product?"
+"The registration server uses a self-signed certificate. Do you want to trust "
+"the certificate?"
 msgstr ""
-"Intentando importar un certificado autofirmado. ¿Desea confiar en él y "
-"registrar el producto?"
+"El servidor de registro usa un certificado autofirmado. ¿Desea confiar en el "
+"certificado?"
 
-#: agama-server/src/profile/web.rs:92
+#: agama-security/src/service.rs:234
+msgid "Self-signed certificate"
+msgstr "Certificado autofirmado"
+
+#: agama-server/src/profile/web.rs:97
 msgid "Profile validation failed"
 msgstr "Error al validar el perfil"
 
-#: agama-server/src/profile/web.rs:95
+#: agama-server/src/profile/web.rs:100
 msgid "Could not retrieve profile"
 msgstr "No se ha podido recuperar el perfil"
 
-#: agama-server/src/profile/web.rs:98
+#: agama-server/src/profile/web.rs:103
 msgid "Invalid profile encoding"
 msgstr "Codificación del perfil no válida"
 
-#: agama-server/src/profile/web.rs:103
+#: agama-server/src/profile/web.rs:108
 msgid "Invalid profile request"
 msgstr "Petición de perfil no válida"
 
-#: agama-server/src/profile/web.rs:106
+#: agama-server/src/profile/web.rs:111
 msgid "AutoYaST conversion failed"
 msgstr "Error de conversión de AutoYaST"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
+#: agama-software/src/callbacks/commit_download.rs:46
+msgid "Package download failed"
+msgstr "Ha fallado la descarga del paquete"
+
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:95
 msgid "Ignore"
 msgstr "Ignorar"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
-#: agama-software/src/callbacks/install.rs:81
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:93
 msgid "Retry"
 msgstr "Reintentar"
 
-#: agama-software/src/callbacks/install.rs:78
-msgid "There was a problem running a package script."
-msgstr "Problema al ejecutar un guion de paquete."
+#: agama-software/src/callbacks/install.rs:55
+msgid "Package installation error"
+msgstr "Error en la instalación de paquetes"
+
+#: agama-software/src/callbacks/install.rs:83
+msgid ""
+"There was a problem running a package script. You can try running the script "
+"again or ignore the error and continue."
+msgstr ""
+"Ha habido un problema al ejecutar un script de un paquete. Puede intentar "
+"ejecutar el script de nuevo o ignorar el error y continuar."
+
+#: agama-software/src/callbacks/install.rs:88
+msgid "Package script error"
+msgstr "Error en el script de un paquete"
+
+#: agama-software/src/callbacks/security.rs:68
+msgid "Unsigned file"
+msgstr "Archivo sin firmar"
 
 #. TRANSLATORS: substituting: key ID, (key name), fingerprint
-#: agama-software/src/callbacks/security.rs:112
+#: agama-software/src/callbacks/security.rs:113
+#, rust-format
 msgid ""
 "The key {0} ({1}) with fingerprint {2} is unknown. Do you want to trust this "
 "key?"
@@ -1006,8 +2163,25 @@ msgstr ""
 "en esta clave?"
 
 #: agama-software/src/callbacks/security.rs:119
-msgid "Skip"
-msgstr "Saltar"
+#: agama-software/src/callbacks/security.rs:160
+msgid "Unknown GPG key"
+msgstr "Clave GPG desconocida"
+
+#: agama-software/src/callbacks/security.rs:203
+msgid "Signature check failed"
+msgstr "Ha fallado la comprobación de la firma"
+
+#: agama-software/src/callbacks/security.rs:226
+msgid "Missing checksum"
+msgstr "Falta la suma de comprobación"
+
+#: agama-software/src/callbacks/security.rs:248
+msgid "Unknown checksum"
+msgstr "Suma de comprobación desconocida"
+
+#: agama-software/src/callbacks/security.rs:267
+msgid "Wrong checksum"
+msgstr "Suma de comprobación incorrecta"
 
 #: agama-software/src/service.rs:297
 msgid ""
@@ -1021,36 +2195,40 @@ msgid "Starting packages installation"
 msgstr "Iniciando instalación de paquetes"
 
 #: agama-software/src/zypp_server.rs:313
-msgid "Packages download and installation failed. Would you like to retry?"
+msgid "Packages download and installation failed. Would you like to try again?"
 msgstr ""
 "Error al descargar e instalar los paquetes. ¿Desea intentarlo de nuevo?"
 
-#: agama-software/src/zypp_server.rs:368
+#: agama-software/src/zypp_server.rs:315
+msgid "Packages installation failed"
+msgstr "Ha fallado la instalación de paquetes"
+
+#: agama-software/src/zypp_server.rs:373
 msgid "Updating the list of repositories"
 msgstr "Actualizando la lista de repositorios"
 
-#: agama-software/src/zypp_server.rs:369
+#: agama-software/src/zypp_server.rs:374
 msgid "Refreshing metadata from the repositories"
 msgstr "Actualizando los metadatos desde los repositorios"
 
-#: agama-software/src/zypp_server.rs:370
+#: agama-software/src/zypp_server.rs:375
 msgid "Calculating the software proposal"
 msgstr "Calculando la propuesta de software"
 
-#: agama-software/src/zypp_server.rs:373
+#: agama-software/src/zypp_server.rs:378
 msgid "Registering the system"
 msgstr "Registrando el sistema"
 
 #. TRANSLATORS: %s is the alias of the repository.
-#: agama-software/src/zypp_server.rs:451
+#: agama-software/src/zypp_server.rs:456
 msgid "Could not remove the repository %s"
 msgstr "No se ha podido eliminar el repositorio %s"
 
-#: agama-software/src/zypp_server.rs:472
+#: agama-software/src/zypp_server.rs:477
 msgid "Could not read the repositories"
 msgstr "No se han podido leer los repositorios"
 
-#: agama-software/src/zypp_server.rs:508
+#: agama-software/src/zypp_server.rs:513
 msgid ""
 "Failed to find the product in the repositories. You might need to register "
 "the system."
@@ -1058,21 +2236,21 @@ msgstr ""
 "Error al buscar el producto en los repositorios. Puede que tenga que "
 "registrar el sistema."
 
-#: agama-software/src/zypp_server.rs:511
+#: agama-software/src/zypp_server.rs:516
 msgid "Failed to find the product in the repositories."
 msgstr "Error al buscar el producto en los repositorios."
 
-#: agama-software/src/zypp_server.rs:574
+#: agama-software/src/zypp_server.rs:579
 msgid "There are conflicts in the software selection"
 msgstr "Hay conflictos en la selección de software"
 
 #. TRANSLATORS: the first %s is the kind of resolvable (e.g., "package")
 #. and the second %s is the name of the resolvable.
-#: agama-software/src/zypp_server.rs:601
+#: agama-software/src/zypp_server.rs:606
 msgid "Could not select %s '%s' for installation"
 msgstr "No se ha podido seleccionar el %s \"%s\" para la instalación"
 
-#: agama-software/src/zypp_server.rs:1019
+#: agama-software/src/zypp_server.rs:1024
 msgid "Failed to register the system"
 msgstr "Error al registrar el sistema"
 
@@ -1109,7 +2287,7 @@ msgstr "Sin autorización"
 
 #: agama-utils/src/api/problem_details.rs:205
 msgid "An error occurred that this client version doesn't recognize"
-msgstr ""
+msgstr "Se ha producido un error que esta versión del cliente no reconoce"
 
 #: agama-utils/src/api/problem_details.rs:221
 msgid "Error:"
@@ -1119,11 +2297,15 @@ msgstr "Error:"
 msgid "Details:"
 msgstr "Detalles:"
 
-#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:252
+msgid "Question"
+msgstr "Pregunta"
+
+#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "No"
 
-#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Sí"
 
@@ -1139,8 +2321,11 @@ msgstr "patrón"
 msgid "product"
 msgstr "producto"
 
+#~ msgid "Abort"
+#~ msgstr "Cancelar"
+
+#~ msgid "There was a problem running a package script."
+#~ msgstr "Problema al ejecutar un guion de paquete."
+
 #~ msgid "Missing Language Tag"
 #~ msgstr "Falta la etiqueta de idioma"
-
-#~ msgid "Profile error"
-#~ msgstr "Error del perfil"
