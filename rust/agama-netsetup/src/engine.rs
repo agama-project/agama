@@ -28,6 +28,7 @@ use crate::{
     bootparams::boot_params,
     checks::{Check, Outcome},
     settings::{Method, StaticConfig},
+    zdev::{lszdev_args, parse_devices, CcwDevice, CcwType, EnableRequest, Enabled},
 };
 use agama_network::{
     adapter::Adapter,
@@ -37,7 +38,7 @@ use agama_network::{
 };
 use anyhow::{anyhow, bail, Context};
 use cidr::IpInet;
-use std::net::IpAddr;
+use std::{net::IpAddr, process::Command, time::Duration};
 use tokio::runtime::Runtime;
 
 /// Summary of a network device for the user interfaces.
@@ -117,6 +118,19 @@ pub trait Backend {
     fn boot_params(&mut self, proxy: Option<&str>) -> anyhow::Result<Vec<String>>;
     /// Runs a connectivity check.
     fn run_check(&mut self, check: &Check) -> Outcome;
+
+    /// Whether the s390 tools to activate network devices are available.
+    fn ccw_available(&mut self) -> bool {
+        false
+    }
+    /// Returns the s390 network devices known to the system, online or not.
+    fn ccw_devices(&mut self) -> anyhow::Result<Vec<CcwDevice>> {
+        Ok(vec![])
+    }
+    /// Activates an s390 network device.
+    fn enable_ccw(&mut self, _request: &EnableRequest) -> anyhow::Result<Enabled> {
+        bail!("Activating s390 devices is not supported here")
+    }
 }
 
 /// [`Backend`] using NetworkManager.
@@ -203,6 +217,85 @@ impl Backend for NmBackend {
     fn run_check(&mut self, check: &Check) -> Outcome {
         self.runtime.block_on(check.run())
     }
+
+    fn ccw_available(&mut self) -> bool {
+        in_path("lszdev") && in_path("chzdev")
+    }
+
+    fn ccw_devices(&mut self) -> anyhow::Result<Vec<CcwDevice>> {
+        let mut devices = vec![];
+        for kind in CcwType::ALL {
+            let output = Command::new("lszdev")
+                .args(lszdev_args(kind))
+                .output()
+                .context("Cannot run lszdev")?;
+            if !output.status.success() {
+                bail!("lszdev failed: {}", command_output(&output));
+            }
+            devices.extend(parse_devices(
+                kind,
+                &String::from_utf8_lossy(&output.stdout),
+            ));
+        }
+        Ok(devices)
+    }
+
+    fn enable_ccw(&mut self, request: &EnableRequest) -> anyhow::Result<Enabled> {
+        let before = self.interface_names()?;
+        let output = Command::new("chzdev")
+            .args(request.chzdev_args())
+            .output()
+            .context("Cannot run chzdev")?;
+        let text = command_output(&output);
+        if !output.status.success() {
+            bail!("chzdev failed: {text}");
+        }
+
+        // The interface shows up when udev and NetworkManager have seen the device.
+        let mut interfaces = vec![];
+        for _ in 0..10 {
+            std::thread::sleep(Duration::from_secs(1));
+            interfaces = self
+                .interface_names()?
+                .into_iter()
+                .filter(|name| !before.contains(name))
+                .collect();
+            if !interfaces.is_empty() {
+                break;
+            }
+        }
+        Ok(Enabled {
+            output: text,
+            interfaces,
+        })
+    }
+}
+
+impl NmBackend {
+    fn interface_names(&mut self) -> anyhow::Result<Vec<String>> {
+        Ok(self.devices()?.into_iter().map(|d| d.name).collect())
+    }
+}
+
+/// Whether the program is in one of the directories of PATH.
+fn in_path(program: &str) -> bool {
+    std::env::var_os("PATH")
+        .map(|path| std::env::split_paths(&path).any(|dir| dir.join(program).is_file()))
+        .unwrap_or(false)
+}
+
+/// What a command printed, standard output and error together.
+fn command_output(output: &std::process::Output) -> String {
+    let mut text = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    let stderr = stderr.trim();
+    if !stderr.is_empty() {
+        if !text.is_empty() {
+            text.push('\n');
+        }
+        text.push_str(stderr);
+    }
+    text
 }
 
 /// Returns the connection to write for configuring the interface.

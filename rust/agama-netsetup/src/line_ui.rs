@@ -29,6 +29,7 @@ use crate::{
     engine::{Backend, DeviceInfo},
     proxy::{mask_password, ProxyStore},
     settings::{parse_address, parse_ip, split_list, Method, StaticConfig},
+    zdev::{parse_channel, CcwDevice, CcwType, EnableRequest},
 };
 use std::{
     fmt::Display,
@@ -52,6 +53,20 @@ pub struct LineUi<'a, R, W, B> {
     backend: B,
     proxy: &'a ProxyStore,
     test_url: String,
+    /// `rd.znet` parameters of the s390 devices activated so far.
+    activated: Vec<String>,
+}
+
+/// Entries of the main menu.
+#[derive(Clone, Copy)]
+enum Action {
+    Configure,
+    Try,
+    ActivateCcw,
+    Test,
+    Proxy,
+    BootParams,
+    Refresh,
 }
 
 impl<'a, R: BufRead, W: Write, B: Backend> LineUi<'a, R, W, B> {
@@ -62,6 +77,7 @@ impl<'a, R: BufRead, W: Write, B: Backend> LineUi<'a, R, W, B> {
             backend,
             proxy,
             test_url: test_url.to_string(),
+            activated: vec![],
         }
     }
 
@@ -79,25 +95,41 @@ impl<'a, R: BufRead, W: Write, B: Backend> LineUi<'a, R, W, B> {
     }
 
     fn main_menu(&mut self) -> io::Result<()> {
-        let items = [
-            "Configure a network device",
-            "Try a static configuration on the devices with a cable",
-            "Test the network connection",
-            "Configure the proxy",
-            "Show the boot options for this setup",
-            "Refresh the status",
+        let mut entries = vec![
+            ("Configure a network device", Action::Configure),
+            (
+                "Try a static configuration on the devices with a cable",
+                Action::Try,
+            ),
         ];
+        if self.backend.ccw_available() {
+            entries.push((
+                "Activate an s390 network device (OSA, HiperSockets, CTC)",
+                Action::ActivateCcw,
+            ));
+        }
+        entries.extend([
+            ("Test the network connection", Action::Test),
+            ("Configure the proxy", Action::Proxy),
+            ("Show the boot options for this setup", Action::BootParams),
+            ("Refresh the status", Action::Refresh),
+        ]);
+        let items: Vec<&str> = entries.iter().map(|(label, _)| *label).collect();
+
         loop {
             self.title("Network setup")?;
             self.status()?;
-            match self.menu(&items, "Continue the installation")? {
-                None => return Ok(()),
-                Some(0) => self.configure_device()?,
-                Some(1) => self.try_static()?,
-                Some(2) => self.test_connection()?,
-                Some(3) => self.configure_proxy()?,
-                Some(4) => self.show_boot_params()?,
-                _ => {}
+            let Some(index) = self.menu(&items, "Continue the installation")? else {
+                return Ok(());
+            };
+            match entries[index].1 {
+                Action::Configure => self.configure_device()?,
+                Action::Try => self.try_static()?,
+                Action::ActivateCcw => self.activate_ccw()?,
+                Action::Test => self.test_connection()?,
+                Action::Proxy => self.configure_proxy()?,
+                Action::BootParams => self.show_boot_params()?,
+                Action::Refresh => {}
             }
         }
     }
@@ -472,6 +504,137 @@ impl<'a, R: BufRead, W: Write, B: Backend> LineUi<'a, R, W, B> {
         self.pause()
     }
 
+    /// Activates an s390 network device: an existing one that is offline, or a new one given by
+    /// its channels.
+    fn activate_ccw(&mut self) -> io::Result<()> {
+        let devices = match self.backend.ccw_devices() {
+            Ok(devices) => devices,
+            Err(e) => return self.error(e),
+        };
+
+        self.title("Activate an s390 network device")?;
+        if devices.is_empty() {
+            self.say("There is no s390 network device configured yet.")?;
+        } else {
+            for device in &devices {
+                let state = if device.online { "online" } else { "offline" };
+                self.say(&format!(
+                    "  {:<5} {:<30} {:<8} {}",
+                    device.kind.name(),
+                    device.id,
+                    state,
+                    device.names
+                ))?;
+            }
+        }
+        self.say("")?;
+
+        let offline: Vec<&CcwDevice> = devices.iter().filter(|d| !d.online).collect();
+        let mut items: Vec<String> = offline
+            .iter()
+            .map(|d| format!("Set {} {} online", d.kind.name(), d.id))
+            .collect();
+        items.push("Add a device by its channels".to_string());
+        let Some(index) = self.menu(&items, "Back")? else {
+            return Ok(());
+        };
+        let request = if index < offline.len() {
+            EnableRequest::for_device(offline[index])
+        } else {
+            match self.ask_ccw_request()? {
+                Some(request) => request,
+                None => return Ok(()),
+            }
+        };
+
+        self.title("Summary")?;
+        self.say(&format!("Type:        {}", request.kind.name()))?;
+        self.say(&format!("Channels:    {}", request.id()))?;
+        match request.layer2 {
+            Some(true) => self.say("Layer 2:     yes")?,
+            Some(false) => self.say("Layer 2:     no")?,
+            None => {}
+        }
+        self.say("")?;
+        if self.menu(&["Activate"], "Cancel")?.is_none() {
+            return Ok(());
+        }
+
+        self.say("Activating the device, please wait...")?;
+        match self.backend.enable_ccw(&request) {
+            Ok(enabled) => {
+                if !enabled.output.is_empty() {
+                    self.say(&enabled.output)?;
+                }
+                if enabled.interfaces.is_empty() {
+                    self.say("The device is online, but no network interface showed up yet.")?;
+                    self.say("Refresh the status in a few seconds.")?;
+                } else {
+                    self.say(&format!(
+                        "New network interface: {}",
+                        enabled.interfaces.join(", ")
+                    ))?;
+                }
+                let param = request.boot_param();
+                if !self.activated.contains(&param) {
+                    self.activated.push(param);
+                }
+            }
+            Err(e) => return self.error(e),
+        }
+        self.pause()
+    }
+
+    /// Asks for the type, channels and settings of a new s390 device, `None` if the user goes
+    /// back.
+    fn ask_ccw_request(&mut self) -> io::Result<Option<EnableRequest>> {
+        self.title("Type of device")?;
+        let labels: Vec<&str> = CcwType::ALL.iter().map(|t| t.label()).collect();
+        let Some(index) = self.menu(&labels, "Back")? else {
+            return Ok(None);
+        };
+        let kind = CcwType::ALL[index];
+
+        self.title(&format!("Channels of the {} device", kind.name()))?;
+        self.say("A device number like 1200 or an ID like 0.0.1200. '<' goes back.")?;
+        let mut channels: Vec<String> = vec![];
+        for name in kind.channel_names() {
+            loop {
+                let value = match self.input(name, "")? {
+                    Input::Back => return Ok(None),
+                    Input::Value(value) => value,
+                };
+                match parse_channel(&value) {
+                    Ok(channel) if channels.contains(&channel) => {
+                        self.say(&format!("Error: {channel} is already used"))?
+                    }
+                    Ok(channel) => {
+                        channels.push(channel);
+                        break;
+                    }
+                    Err(e) => self.say(&format!("Error: {e}"))?,
+                }
+            }
+        }
+
+        let layer2 = if kind == CcwType::Qeth {
+            self.title("Layer")?;
+            match self.menu(&["Layer 2 (recommended)", "Layer 3"], "Back")? {
+                Some(0) => Some(true),
+                Some(_) => Some(false),
+                None => return Ok(None),
+            }
+        } else {
+            None
+        };
+
+        Ok(Some(EnableRequest {
+            kind,
+            channels,
+            layer2,
+        }))
+    }
+
     fn configure_proxy(&mut self) -> io::Result<()> {
         self.title("Proxy configuration")?;
         self.say(INPUT_HELP)?;
@@ -506,6 +669,10 @@ impl<'a, R: BufRead, W: Write, B: Backend> LineUi<'a, R, W, B> {
             Ok(params) => params,
             Err(e) => return self.error(e),
         };
+
+        // the devices go first, as the network needs them
+        let mut params: Vec<String> = self.activated.iter().cloned().chain(params).collect();
+        params.dedup();
 
         self.title("Boot options")?;
         if params.is_empty() {
@@ -631,16 +798,35 @@ mod tests {
         checks: Vec<Check>,
         /// Device configured last, the one the checks are about.
         last: String,
+        enabled: Vec<EnableRequest>,
     }
 
     struct FakeBackend {
         devices: Vec<DeviceInfo>,
         /// Devices where the checks fail.
         failing: Vec<String>,
+        /// s390 devices, `None` if the tools are not available.
+        ccw: Option<Vec<CcwDevice>>,
         calls: Rc<RefCell<Calls>>,
     }
 
     impl Backend for FakeBackend {
+        fn ccw_available(&mut self) -> bool {
+            self.ccw.is_some()
+        }
+
+        fn ccw_devices(&mut self) -> anyhow::Result<Vec<CcwDevice>> {
+            Ok(self.ccw.clone().unwrap_or_default())
+        }
+
+        fn enable_ccw(&mut self, request: &EnableRequest) -> anyhow::Result<crate::zdev::Enabled> {
+            self.calls.borrow_mut().enabled.push(request.clone());
+            Ok(crate::zdev::Enabled {
+                output: "QETH device 0.0.1200:0.0.1201:0.0.1202 configured".to_string(),
+                interfaces: vec!["encbdf0".to_string()],
+            })
+        }
+
         fn devices(&mut self) -> anyhow::Result<Vec<DeviceInfo>> {
             Ok(self.devices.clone())
         }
@@ -688,6 +874,8 @@ mod tests {
         failing: Vec<String>,
         /// Whether to add a second device with a cable.
         with_eth2: bool,
+        /// s390 devices, `None` if the tools are not available.
+        ccw: Option<Vec<CcwDevice>>,
     }
 
     impl Fixture {
@@ -700,6 +888,15 @@ mod tests {
                 calls: Default::default(),
                 failing: vec![],
                 with_eth2: false,
+                ccw: None,
+            }
+        }
+
+        /// A fixture on s390 with the given devices.
+        fn on_s390(ccw: Vec<CcwDevice>) -> Self {
+            Self {
+                ccw: Some(ccw),
+                ..Self::new()
             }
         }
 
@@ -742,6 +939,7 @@ mod tests {
             let backend = FakeBackend {
                 devices,
                 failing: self.failing.clone(),
+                ccw: self.ccw.clone(),
                 calls: self.calls.clone(),
             };
             let mut output = vec![];
@@ -897,6 +1095,89 @@ mod tests {
         let output = fixture.run("2\n<\n0\n");
         assert!(output.contains("  eth0"));
         assert!(fixture.calls.borrow().configured.is_empty());
+    }
+
+    fn offline_qeth() -> CcwDevice {
+        CcwDevice {
+            kind: CcwType::Qeth,
+            id: "0.0.1200:0.0.1201:0.0.1202".to_string(),
+            online: false,
+            names: String::new(),
+        }
+    }
+
+    #[test]
+    fn test_no_s390_entry_without_the_tools() {
+        let fixture = Fixture::new();
+        let output = fixture.run("0\n");
+        assert!(!output.contains("s390"));
+    }
+
+    #[test]
+    fn test_activate_an_offline_device() {
+        let fixture = Fixture::on_s390(vec![offline_qeth()]);
+        // activate (3rd entry), the offline device, activate, pause, boot options, pause, continue
+        let output = fixture.run("3\n1\n1\n\n6\n\n0\n");
+        assert!(output.contains("  qeth  0.0.1200:0.0.1201:0.0.1202"));
+        assert!(output.contains("offline"));
+        assert!(output.contains("New network interface: encbdf0"));
+
+        let calls = fixture.calls.borrow();
+        assert_eq!(calls.enabled.len(), 1);
+        assert_eq!(calls.enabled[0].id(), "0.0.1200:0.0.1201:0.0.1202");
+        assert_eq!(calls.enabled[0].layer2, None);
+        // the boot options tell how to do the same next time
+        assert!(output.contains("  rd.znet=qeth,0.0.1200,0.0.1201,0.0.1202"));
+    }
+
+    #[test]
+    fn test_add_a_qeth_device_by_its_channels() {
+        let fixture = Fixture::on_s390(vec![]);
+        let input = [
+            "3",    // activate
+            "1",    // add a device (there is no offline one)
+            "1",    // qeth
+            "xyz",  // not a channel
+            "1200", // read
+            "1200", // already used
+            "1201", // write
+            "0.0.1202", "1", // layer 2
+            "1", // activate
+            "",  // pause
+            "0", // continue
+        ]
+        .join("\n");
+        let output = fixture.run(&input);
+        assert!(output.contains("Error: 'xyz' is not a channel"));
+        assert!(output.contains("Error: 0.0.1200 is already used"));
+        assert!(output.contains("Layer 2:     yes"));
+
+        let calls = fixture.calls.borrow();
+        assert_eq!(calls.enabled[0].kind, CcwType::Qeth);
+        assert_eq!(
+            calls.enabled[0].channels,
+            ["0.0.1200", "0.0.1201", "0.0.1202"]
+        );
+        assert_eq!(calls.enabled[0].layer2, Some(true));
+    }
+
+    #[test]
+    fn test_add_a_ctc_device_has_two_channels_and_no_layer() {
+        let fixture = Fixture::on_s390(vec![]);
+        let output = fixture.run("3\n1\n2\n1300\n1301\n1\n\n0\n");
+        assert!(!output.contains("Layer"));
+        let calls = fixture.calls.borrow();
+        assert_eq!(calls.enabled[0].kind, CcwType::Ctc);
+        assert_eq!(calls.enabled[0].id(), "0.0.1300:0.0.1301");
+        assert_eq!(calls.enabled[0].layer2, None);
+    }
+
+    #[test]
+    fn test_activate_can_be_cancelled() {
+        let fixture = Fixture::on_s390(vec![]);
+        fixture.run("3\n1\n1\n<\n0\n");
+        fixture.run("3\n1\n1\n1200\n1201\n1202\n0\n0\n");
+        assert!(fixture.calls.borrow().enabled.is_empty());
     }
 
     #[test]

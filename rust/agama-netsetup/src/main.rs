@@ -31,6 +31,7 @@ mod engine;
 mod line_ui;
 mod proxy;
 mod settings;
+mod zdev;
 
 use clap::Parser;
 use console::{ConsoleInfo, UiMode};
