@@ -81,6 +81,7 @@ impl<'a, R: BufRead, W: Write, B: Backend> LineUi<'a, R, W, B> {
     fn main_menu(&mut self) -> io::Result<()> {
         let items = [
             "Configure a network device",
+            "Try a static configuration on the devices with a cable",
             "Test the network connection",
             "Configure the proxy",
             "Show the boot options for this setup",
@@ -92,9 +93,10 @@ impl<'a, R: BufRead, W: Write, B: Backend> LineUi<'a, R, W, B> {
             match self.menu(&items, "Continue the installation")? {
                 None => return Ok(()),
                 Some(0) => self.configure_device()?,
-                Some(1) => self.test_connection()?,
-                Some(2) => self.configure_proxy()?,
-                Some(3) => self.show_boot_params()?,
+                Some(1) => self.try_static()?,
+                Some(2) => self.test_connection()?,
+                Some(3) => self.configure_proxy()?,
+                Some(4) => self.show_boot_params()?,
                 _ => {}
             }
         }
@@ -181,7 +183,10 @@ impl<'a, R: BufRead, W: Write, B: Backend> LineUi<'a, R, W, B> {
         let methods = ["Automatic (DHCP)", "Static addresses"];
         let method = match self.menu(&methods, "Back")? {
             Some(0) => Method::Dhcp,
-            Some(1) => match self.static_form(device)? {
+            Some(1) => match self.static_form(
+                &format!("Static configuration of {}", device.name),
+                device.as_static(),
+            )? {
                 Some(config) => Method::Static(config),
                 None => return Ok(()),
             },
@@ -228,10 +233,16 @@ impl<'a, R: BufRead, W: Write, B: Backend> LineUi<'a, R, W, B> {
     }
 
     /// Asks for the static configuration, `None` if the user goes back.
-    fn static_form(&mut self, device: &DeviceInfo) -> io::Result<Option<StaticConfig>> {
-        self.title(&format!("Static configuration of {}", device.name))?;
+    ///
+    /// * `title`: title of the form.
+    /// * `current`: values to offer as defaults.
+    fn static_form(
+        &mut self,
+        title: &str,
+        current: StaticConfig,
+    ) -> io::Result<Option<StaticConfig>> {
+        self.title(title)?;
         self.say(INPUT_HELP)?;
-        let current = device.as_static();
         let mut config = StaticConfig::default();
 
         self.say("")?;
@@ -360,8 +371,24 @@ impl<'a, R: BufRead, W: Write, B: Backend> LineUi<'a, R, W, B> {
 
         self.title("Network connection test")?;
         self.say("Testing, this can take a while...")?;
+        let failed = self.run_checks(gateway, proxy.as_deref())?;
+
+        self.say("")?;
+        if failed {
+            self.say("The test failed. Check the network configuration and the proxy.")?;
+        } else {
+            self.say("The test succeeded.")?;
+        }
+        self.pause()
+    }
+
+    /// Runs the connectivity checks, reporting each result. Returns whether any of them failed.
+    ///
+    /// * `gateway`: default gateway to ping.
+    /// * `proxy`: proxy to use, if any.
+    fn run_checks(&mut self, gateway: Option<IpAddr>, proxy: Option<&str>) -> io::Result<bool> {
         let mut failed = false;
-        for check in Check::plan(gateway, &self.test_url, proxy.as_deref()) {
+        for check in Check::plan(gateway, &self.test_url, proxy) {
             let outcome = self.backend.run_check(&check);
             failed |= outcome.is_failed();
             let result = match outcome {
@@ -372,13 +399,76 @@ impl<'a, R: BufRead, W: Write, B: Backend> LineUi<'a, R, W, B> {
             };
             self.say(&format!("{}: {result}", check.label()))?;
         }
+        Ok(failed)
+    }
+
+    /// Tries the same static configuration on the Ethernet devices that may have a cable, one
+    /// after the other, and keeps it on the first one where the connectivity checks work.
+    ///
+    /// A device where it does not work is switched back to the automatic configuration, so
+    /// the same addresses are never in use on two devices.
+    fn try_static(&mut self) -> io::Result<()> {
+        let devices = match self.backend.devices() {
+            Ok(devices) => devices,
+            Err(e) => return self.error(e),
+        };
+        // An unknown carrier is tried too: not every driver reports it.
+        let candidates: Vec<DeviceInfo> = devices
+            .into_iter()
+            .filter(|d| d.kind == "ethernet" && d.carrier != Some(false))
+            .collect();
+        if candidates.is_empty() {
+            return self.say("No Ethernet device with a cable found.");
+        }
+
+        self.title("Try a static configuration")?;
+        self.say("The configuration is tried on these devices, one after the other:")?;
+        let names: Vec<&str> = candidates.iter().map(|d| d.name.as_str()).collect();
+        self.say(&format!("  {}", names.join(", ")))?;
+        self.say("It is kept on the first one where the network test works.")?;
+        let Some(config) =
+            self.static_form("Static configuration to try", StaticConfig::default())?
+        else {
+            return Ok(());
+        };
+        let method = Method::Static(config);
+
+        self.title("Summary")?;
+        self.say(&format!("Devices:     {}", names.join(", ")))?;
+        self.show_method(&method)?;
+        self.say("")?;
+        if self.menu(&["Start"], "Cancel")?.is_none() {
+            return Ok(());
+        }
+
+        let proxy = self.proxy.read();
+        for device in &candidates {
+            self.say("")?;
+            self.say(&format!("Trying it on {}, please wait...", device.name))?;
+            let result = match self.backend.configure(&device.name, &method) {
+                Ok(result) => result,
+                Err(e) => {
+                    self.say(&format!("{} could not be configured: {e}", device.name))?;
+                    continue;
+                }
+            };
+            let gateway = result.gateway4.or(result.gateway6);
+            if !self.run_checks(gateway, proxy.as_deref())? {
+                self.say(&format!("It works on {}, keeping it.", device.name))?;
+                return self.pause();
+            }
+
+            self.say(&format!(
+                "The test failed on {}, switching it back to automatic configuration.",
+                device.name
+            ))?;
+            if let Err(e) = self.backend.configure(&device.name, &Method::Dhcp) {
+                self.say(&format!("{} could not be restored: {e}", device.name))?;
+            }
+        }
 
         self.say("")?;
-        if failed {
-            self.say("The test failed. Check the network configuration and the proxy.")?;
-        } else {
-            self.say("The test succeeded.")?;
-        }
+        self.say("The configuration did not work on any device.")?;
         self.pause()
     }
 
@@ -539,10 +629,14 @@ mod tests {
     struct Calls {
         configured: Vec<(String, Method)>,
         checks: Vec<Check>,
+        /// Device configured last, the one the checks are about.
+        last: String,
     }
 
     struct FakeBackend {
         devices: Vec<DeviceInfo>,
+        /// Devices where the checks fail.
+        failing: Vec<String>,
         calls: Rc<RefCell<Calls>>,
     }
 
@@ -556,6 +650,7 @@ mod tests {
                 .borrow_mut()
                 .configured
                 .push((interface.to_string(), method.clone()));
+            self.calls.borrow_mut().last = interface.to_string();
             let mut device = self
                 .devices
                 .iter()
@@ -575,8 +670,13 @@ mod tests {
         }
 
         fn run_check(&mut self, check: &Check) -> Outcome {
-            self.calls.borrow_mut().checks.push(check.clone());
-            Outcome::Ok(String::new())
+            let mut calls = self.calls.borrow_mut();
+            calls.checks.push(check.clone());
+            if self.failing.contains(&calls.last) {
+                Outcome::Failed("unreachable".to_string())
+            } else {
+                Outcome::Ok(String::new())
+            }
         }
     }
 
@@ -584,6 +684,10 @@ mod tests {
         _dir: tempfile::TempDir,
         proxy: ProxyStore,
         calls: Rc<RefCell<Calls>>,
+        /// Devices where the checks fail.
+        failing: Vec<String>,
+        /// Whether to add a second device with a cable.
+        with_eth2: bool,
     }
 
     impl Fixture {
@@ -594,28 +698,50 @@ mod tests {
                 proxy: ProxyStore::new(vec![target.clone()], target),
                 _dir: dir,
                 calls: Default::default(),
+                failing: vec![],
+                with_eth2: false,
+            }
+        }
+
+        /// A fixture with a second device with a cable, where the checks fail on the given ones.
+        fn with_cables(failing: &[&str]) -> Self {
+            Self {
+                failing: failing.iter().map(ToString::to_string).collect(),
+                with_eth2: true,
+                ..Self::new()
             }
         }
 
         fn run(&self, input: &str) -> String {
+            let mut devices = vec![
+                DeviceInfo {
+                    name: "eth0".to_string(),
+                    kind: "ethernet".to_string(),
+                    state: "disconnected".to_string(),
+                    carrier: Some(true),
+                    addresses: vec![parse_address("10.0.0.9/24").unwrap()],
+                    ..Default::default()
+                },
+                DeviceInfo {
+                    name: "eth1".to_string(),
+                    kind: "ethernet".to_string(),
+                    state: "unavailable".to_string(),
+                    carrier: Some(false),
+                    ..Default::default()
+                },
+            ];
+            if self.with_eth2 {
+                devices.push(DeviceInfo {
+                    name: "eth2".to_string(),
+                    kind: "ethernet".to_string(),
+                    state: "disconnected".to_string(),
+                    carrier: Some(true),
+                    ..Default::default()
+                });
+            }
             let backend = FakeBackend {
-                devices: vec![
-                    DeviceInfo {
-                        name: "eth0".to_string(),
-                        kind: "ethernet".to_string(),
-                        state: "disconnected".to_string(),
-                        carrier: Some(true),
-                        addresses: vec![parse_address("10.0.0.9/24").unwrap()],
-                        ..Default::default()
-                    },
-                    DeviceInfo {
-                        name: "eth1".to_string(),
-                        kind: "ethernet".to_string(),
-                        state: "unavailable".to_string(),
-                        carrier: Some(false),
-                        ..Default::default()
-                    },
-                ],
+                devices,
+                failing: self.failing.clone(),
                 calls: self.calls.clone(),
             };
             let mut output = vec![];
@@ -706,11 +832,78 @@ mod tests {
         assert!(fixture.calls.borrow().configured.is_empty());
     }
 
+    /// Input for the form of the static configuration to try: address, gateway, DNS, no search.
+    const TRY_FORM: &str = "10.0.0.5/24\n10.0.0.1\n10.0.0.2\n\n";
+
+    #[test]
+    fn test_try_keeps_the_first_device_that_works() {
+        let fixture = Fixture::with_cables(&[]);
+        // try, form, start, pause, continue
+        let output = fixture.run(&format!("2\n{TRY_FORM}1\n\n0\n"));
+        assert!(output.contains("  eth0, eth2"));
+        assert!(output.contains("It works on eth0, keeping it."));
+
+        // eth1 has no cable and eth2 is not tried once eth0 works
+        let names: Vec<String> = fixture
+            .calls
+            .borrow()
+            .configured
+            .iter()
+            .map(|(name, _)| name.clone())
+            .collect();
+        assert_eq!(names, ["eth0"]);
+    }
+
+    #[test]
+    fn test_try_goes_on_and_restores_the_devices_that_fail() {
+        let fixture = Fixture::with_cables(&["eth0"]);
+        let output = fixture.run(&format!("2\n{TRY_FORM}1\n\n0\n"));
+        assert!(output.contains("The test failed on eth0, switching it back"));
+        assert!(output.contains("It works on eth2, keeping it."));
+
+        let calls = fixture.calls.borrow();
+        let configured: Vec<(&str, bool)> = calls
+            .configured
+            .iter()
+            .map(|(name, method)| (name.as_str(), matches!(method, Method::Static(_))))
+            .collect();
+        // eth0 is tried with the static configuration and then set back to automatic
+        assert_eq!(
+            configured,
+            [("eth0", true), ("eth0", false), ("eth2", true)]
+        );
+    }
+
+    #[test]
+    fn test_try_reports_when_it_works_nowhere() {
+        let fixture = Fixture::with_cables(&["eth0", "eth2"]);
+        let output = fixture.run(&format!("2\n{TRY_FORM}1\n\n0\n"));
+        assert!(output.contains("The configuration did not work on any device."));
+        assert!(!output.contains("keeping it"));
+        // both devices are back to automatic
+        let calls = fixture.calls.borrow();
+        let restored = calls
+            .configured
+            .iter()
+            .filter(|(_, method)| *method == Method::Dhcp)
+            .count();
+        assert_eq!(restored, 2);
+    }
+
+    #[test]
+    fn test_try_can_be_cancelled() {
+        let fixture = Fixture::new();
+        // the static form can be left with '<'
+        let output = fixture.run("2\n<\n0\n");
+        assert!(output.contains("  eth0"));
+        assert!(fixture.calls.borrow().configured.is_empty());
+    }
+
     #[test]
     fn test_proxy_and_boot_params() {
         let fixture = Fixture::new();
         // invalid proxy, valid proxy, show boot options, pause, continue
-        let output = fixture.run("3\nproxy:3128\nhttp://u:pw@proxy:3128\n4\n\n0\n");
+        let output = fixture.run("4\nproxy:3128\nhttp://u:pw@proxy:3128\n5\n\n0\n");
         assert!(output.contains("Error: the URL must start with"));
         assert!(output.contains("Proxy:       http://*****@proxy:3128"));
         assert!(output.contains("  proxy=http://u:pw@proxy:3128"));
@@ -720,7 +913,7 @@ mod tests {
         );
 
         // remove it again
-        fixture.run("3\n-\n0\n");
+        fixture.run("4\n-\n0\n");
         assert_eq!(fixture.proxy.read(), None);
     }
 }
