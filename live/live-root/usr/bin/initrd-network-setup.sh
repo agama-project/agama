@@ -1,5 +1,12 @@
 #! /bin/bash
 
+# Use the dialog from the agama-netsetup tool if it is installed, unless the legacy one is
+# requested with live.net_config_legacy=1. Fall back to the legacy dialog below if it fails.
+if command -v agama-netsetup > /dev/null && ! grep -qw "live.net_config_legacy=1" /proc/cmdline; then
+  agama-netsetup && exit 0
+  echo "agama-netsetup failed, using the legacy network dialog"
+fi
+
 BACK_TITLE="System installation - network configuration"
 # plain http is enough, we only check that the server is reachable via HEAD request
 TEST_URL="http://www.suse.com"

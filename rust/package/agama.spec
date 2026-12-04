@@ -249,6 +249,7 @@ echo $PATH
 %{_bindir}/agama-journal
 %{_bindir}/agama-zypp-journal
 %{_bindir}/agama-proxy-setup
+%{_bindir}/agama-netsetup
 %{_pam_vendordir}/agama
 %{_unitdir}/agama-web-server.service
 %{_unitdir}/agama-proxy-setup.service

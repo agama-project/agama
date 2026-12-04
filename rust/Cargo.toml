@@ -12,6 +12,7 @@ members = [
     "agama-manager",
     "agama-mcp",
     "agama-proxy",
+    "agama-netsetup",
     "agama-network",
     "agama-ntp",
     "agama-access",
