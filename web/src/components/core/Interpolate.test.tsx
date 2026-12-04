@@ -108,12 +108,16 @@ describe("Interpolate", () => {
       expect(strongs[1]).toHaveTextContent("two");
     });
 
-    it("throws when placeholder count does not match render functions", () => {
-      expect(() =>
-        plainRender(
-          <Interpolate sentence="First %s and second %d">{() => <strong>X</strong>}</Interpolate>,
-        ),
-      ).toThrow("Interpolate: found 2 placeholder(s) but received 1 render function(s).");
+    it("logs an error and renders a bold ??? for missing render functions", () => {
+      const errorSpy = jest.spyOn(console, "error").mockImplementation();
+      const { container } = plainRender(
+        <Interpolate sentence="First %s and second %d">{() => <strong>X</strong>}</Interpolate>,
+      );
+
+      expect(errorSpy).toHaveBeenCalled();
+      expect(container.textContent).toBe("First X and second ???");
+      expect(container.querySelectorAll("strong")[1]).toHaveTextContent("???");
+      errorSpy.mockRestore();
     });
   });
 
@@ -190,14 +194,18 @@ describe("Interpolate", () => {
       expect(container.querySelector("em")).toHaveTextContent("root");
     });
 
-    it("throws when placeholder count does not match render functions", () => {
-      expect(() =>
-        plainRender(
-          <Interpolate sentence="[first] and [second]">
-            {(text) => <strong>{text}</strong>}
-          </Interpolate>,
-        ),
-      ).toThrow("Interpolate: found 2 placeholder(s) but received 1 render function(s).");
+    it("logs an error and renders a bold ??? for missing render functions", () => {
+      const errorSpy = jest.spyOn(console, "error").mockImplementation();
+      const { container } = plainRender(
+        <Interpolate sentence="[first] and [second]">
+          {(text) => <strong>{text}</strong>}
+        </Interpolate>,
+      );
+
+      expect(errorSpy).toHaveBeenCalled();
+      expect(container.textContent).toBe("first and ???");
+      expect(container.querySelectorAll("strong")[1]).toHaveTextContent("???");
+      errorSpy.mockRestore();
     });
 
     it("treats unmatched brackets as plain text", () => {
@@ -210,15 +218,152 @@ describe("Interpolate", () => {
     });
   });
 
+  describe("with an escaped percent", () => {
+    it("renders %% as a single % in a sentence without placeholders", () => {
+      const { container } = plainRender(
+        <Interpolate sentence="100%% done">{() => <strong>X</strong>}</Interpolate>,
+      );
+
+      expect(container.textContent).toBe("100% done");
+      expect(container.querySelector("strong")).toBeNull();
+    });
+
+    it("renders %% next to a printf placeholder", () => {
+      const { container } = plainRender(
+        <Interpolate sentence="%s is 100%% sure">{() => <strong>It</strong>}</Interpolate>,
+      );
+
+      expect(container.textContent).toBe("It is 100% sure");
+      expect(container.querySelectorAll("strong")).toHaveLength(1);
+    });
+
+    it("does not take the specifier after %% for a placeholder", () => {
+      const errorSpy = jest.spyOn(console, "error").mockImplementation();
+      const { container } = plainRender(
+        <Interpolate sentence="Write %%s for a string, %s here">
+          {() => <strong>this</strong>}
+        </Interpolate>,
+      );
+
+      expect(container.textContent).toBe("Write %s for a string, this here");
+      expect(errorSpy).not.toHaveBeenCalled();
+      errorSpy.mockRestore();
+    });
+
+    it("does not count %% as a placeholder for the render functions", () => {
+      const errorSpy = jest.spyOn(console, "error").mockImplementation();
+      const warnSpy = jest.spyOn(console, "warn").mockImplementation();
+      plainRender(<Interpolate sentence="50%% of %s">{() => <strong>x</strong>}</Interpolate>);
+
+      expect(errorSpy).not.toHaveBeenCalled();
+      expect(warnSpy).not.toHaveBeenCalled();
+      errorSpy.mockRestore();
+      warnSpy.mockRestore();
+    });
+
+    it("reads %%%s as an escaped percent followed by a placeholder", () => {
+      const { container } = plainRender(
+        <Interpolate sentence="%%%s">{() => <strong>5</strong>}</Interpolate>,
+      );
+
+      expect(container.textContent).toBe("%5");
+      expect(container.querySelector("strong")).toHaveTextContent("5");
+    });
+
+    it("reduces several %% in the same sentence", () => {
+      const { container } = plainRender(
+        <Interpolate sentence="%% and %% and %s">{() => <strong>%</strong>}</Interpolate>,
+      );
+
+      expect(container.textContent).toBe("% and % and %");
+    });
+
+    it("renders %% next to numbered placeholders", () => {
+      const { container } = plainRender(
+        <Interpolate sentence="%2$s is 100%% of %1$s">
+          {[() => <strong>system</strong>, () => <em>vdd</em>]}
+        </Interpolate>,
+      );
+
+      expect(container.textContent).toBe("vdd is 100% of system");
+    });
+
+    it("renders %% in the text around a [marker]", () => {
+      const { container } = plainRender(
+        <Interpolate sentence="100%% of [this]">{(text) => <strong>{text}</strong>}</Interpolate>,
+      );
+
+      expect(container.textContent).toBe("100% of this");
+      expect(container.querySelector("strong")).toHaveTextContent("this");
+    });
+
+    it("renders %% inside a [marker]", () => {
+      const { container } = plainRender(
+        <Interpolate sentence="Use [100%%] of it">{(text) => <strong>{text}</strong>}</Interpolate>,
+      );
+
+      expect(container.textContent).toBe("Use 100% of it");
+    });
+
+    it("does not report %% as mixed with a [marker]", () => {
+      const errorSpy = jest.spyOn(console, "error").mockImplementation();
+      plainRender(
+        <Interpolate sentence="100%% [done]">{(text) => <strong>{text}</strong>}</Interpolate>,
+      );
+
+      expect(errorSpy).not.toHaveBeenCalled();
+      errorSpy.mockRestore();
+    });
+
+    it("keeps a lone % as plain text", () => {
+      const { container } = plainRender(
+        <Interpolate sentence="50% of %s">{() => <strong>it</strong>}</Interpolate>,
+      );
+
+      expect(container.textContent).toBe("50% of it");
+    });
+  });
+
   describe("mixed placeholder styles", () => {
-    it("throws when mixing printf and marker placeholders", () => {
-      expect(() =>
-        plainRender(
-          <Interpolate sentence="Hello %s [world]">
-            {[() => <strong>A</strong>, () => <strong>B</strong>]}
-          </Interpolate>,
-        ),
-      ).toThrow("Interpolate: cannot mix printf and [marker] placeholders.");
+    let errorSpy: jest.SpyInstance;
+
+    beforeEach(() => {
+      errorSpy = jest.spyOn(console, "error").mockImplementation();
+    });
+
+    afterEach(() => {
+      errorSpy.mockRestore();
+    });
+
+    it("logs an error and uses the markers when the render function accepts an argument", () => {
+      const { container } = plainRender(
+        <Interpolate sentence="Hello %s [world]">{(text) => <strong>{text}</strong>}</Interpolate>,
+      );
+
+      expect(errorSpy).toHaveBeenCalled();
+      expect(container.textContent).toBe("Hello %s world");
+      expect(container.querySelector("strong")).toHaveTextContent("world");
+    });
+
+    it("logs an error and uses printf style when the render function takes no argument", () => {
+      const { container } = plainRender(
+        <Interpolate sentence="Hello [%s]">{() => <strong>world</strong>}</Interpolate>,
+      );
+
+      expect(errorSpy).toHaveBeenCalled();
+      expect(container.textContent).toBe("Hello [world]");
+    });
+
+    it("ignores extra render functions", () => {
+      const warnSpy = jest.spyOn(console, "warn").mockImplementation();
+      const { container } = plainRender(
+        <Interpolate sentence="Hello %s [world]">
+          {[() => <strong>A</strong>, () => <strong>B</strong>]}
+        </Interpolate>,
+      );
+
+      expect(container.textContent).toBe("Hello A [world]");
+      warnSpy.mockRestore();
     });
   });
 
@@ -285,16 +430,22 @@ describe("Interpolate", () => {
       expect(container.querySelectorAll("strong")).toHaveLength(2);
     });
 
-    it("complains about a number with no render function behind it", () => {
-      expect(() => plainRender(sentence("Create %3$s on top of %1$s"))).toThrow(
-        /no render function/,
-      );
+    it("logs an error and renders a bold ??? for a number with no render function", () => {
+      const errorSpy = jest.spyOn(console, "error").mockImplementation();
+      const { container } = plainRender(sentence("Create %3$s on top of %1$s"));
+
+      expect(container.textContent).toBe("Create ??? on top of system");
+      expect(errorSpy).toHaveBeenCalled();
+      errorSpy.mockRestore();
     });
 
-    it("complains when only some of the placeholders are numbered", () => {
-      expect(() => plainRender(sentence("Create %1$s on top of %s"))).toThrow(
-        "Interpolate: number all printf placeholders or none of them.",
-      );
+    it("logs an error and takes them in order when only some are numbered", () => {
+      const errorSpy = jest.spyOn(console, "error").mockImplementation();
+      const { container } = plainRender(sentence("Create %1$s on top of %s"));
+
+      expect(container.textContent).toBe("Create system on top of vdd");
+      expect(errorSpy).toHaveBeenCalled();
+      errorSpy.mockRestore();
     });
   });
 

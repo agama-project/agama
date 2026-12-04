@@ -31,9 +31,11 @@ serde_yaml = { workspace = true }
 strum = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true }
+tokio-stream = { workspace = true }
 tracing = { workspace = true }
 tracing-journald = "0.3.2"
 tracing-subscriber = { workspace = true }
+trait-variant = { workspace = true }
 url = { workspace = true }
 uuid = { workspace = true }
 zbus = { workspace = true }

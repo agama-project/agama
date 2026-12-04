@@ -107,6 +107,8 @@ import VisibilityOff from "@icons/visibility_off.svg?component";
 import Warning from "@icons/warning.svg?component";
 import Wifi from "@icons/wifi.svg?component";
 import WifiOff from "@icons/wifi_off.svg?component";
+import PowerSettingsNew from "@icons/power_settings_new.svg?component";
+import PowerSettingsCircle from "@icons/power_settings_circle.svg?component";
 
 const icons = {
   add: Add,
@@ -191,6 +193,8 @@ const icons = {
   task_alt: TaskAlt,
   hourglass_disabled: HourglassDisabled,
   pending: Pending,
+  power_settings_new: PowerSettingsNew,
+  power_settings_circle: PowerSettingsCircle,
 };
 
 /**

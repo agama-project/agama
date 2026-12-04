@@ -81,8 +81,11 @@ module Agama
       # Installs bootloader.
       #
       # It writes the bootloader configuration to the system.
+      #
+      # This replicates the relevant logic from yast2-bootloader's inst_bootloader client.
       def install
-        Yast::WFM.CallFunction("inst_bootloader", [])
+        bl_current = ::Bootloader::BootloaderFactory.current
+        bl_current.write_sysconfig(prewrite: true)
       end
 
       # Required packages.
@@ -90,6 +93,18 @@ module Agama
       # @return [Array<String>]
       def packages
         ::Bootloader::BootloaderFactory.current.packages
+      end
+
+      # Proposes bootloader configuration.
+      #
+      # @param product_config [Agama::Config]
+      # @return [Hash, nil]
+      def proposal(product_config)
+        solved = @config.copy
+        BootloaderConfigSolver.new(product_config).solve(solved)
+        return nil unless solved.type
+
+        { type: solved.type.value }
       end
 
     private

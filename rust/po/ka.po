@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-09 11:53+0000\n"
-"PO-Revision-Date: 2026-09-08 02:13+0000\n"
+"POT-Creation-Date: 2026-11-18 08:12+0000\n"
+"PO-Revision-Date: 2026-11-22 21:14+0000\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/ka/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.9\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: agama-autoinstall/src/auto_loader.rs:142
 msgid ""
@@ -35,7 +35,7 @@ msgstr "კონფიგურაციის თავიდან ჩატ�
 msgid "Skip and configure manually"
 msgstr "გამოტოვება და ხელით მორგება"
 
-#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:371
+#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:372
 msgid "Found unsupported elements in the AutoYaST profile:"
 msgstr "აღმოჩენილია მხარდაუჭერელი ელემენტები AutoYast-ის პროფილში:"
 
@@ -268,8 +268,9 @@ msgstr "პროფილის გადამოწმება JSON სქ�
 #. TRANSLATORS: CLI help for: agama config validate (details)
 #: agama-cli/src/config.rs:115
 msgid ""
-"Schema is available at /usr/share/agama/schema/profile.schema.json Note: "
-"validation is always done as part of all other \"agama config\" commands."
+"Schema is available at /usr/share/agama/openapi/nightly/schemas/"
+"config.schema.json Note: validation is always done as part of all other "
+"\"agama config\" commands."
 msgstr ""
 
 #. TRANSLATORS: CLI help for: agama config validate <URL_OR_PATH>
@@ -331,7 +332,7 @@ msgstr "რედაქტორის ბრძანება (დამატ
 msgid "It is not a valid JSON file"
 msgstr "ეს სწორი JSON ფაილი არაა"
 
-#: agama-cli/src/config.rs:434
+#: agama-cli/src/config.rs:435
 msgid "Ignoring the changes because the editor was closed with an error code."
 msgstr ""
 
@@ -490,6 +491,11 @@ msgstr "კითხვები"
 msgid "Security"
 msgstr "უსაფრთხოება"
 
+#. TRANSLATORS: fallback for a scope not known to this client version
+#: agama-cli/src/monitor/ui.rs:77 agama-cli/src/monitor/ui/summary.rs:106
+msgid "Unknown"
+msgstr "უცნობი"
+
 #: agama-cli/src/monitor/ui/content.rs:64
 msgid "Installation complete."
 msgstr "დაყენება დასრულდა."
@@ -556,6 +562,12 @@ msgstr "მდებარეობა"
 msgid "Value"
 msgstr "მნიშვნელობა"
 
+#: agama-cli/src/monitor/ui/question.rs:413
+msgid ""
+"This question needs a kind of answer this client version does not support. "
+"Choosing an action below might not answer it as intended."
+msgstr ""
+
 #: agama-cli/src/monitor/ui/summary.rs:47
 msgid "Host: "
 msgstr "ჰოსტი: "
@@ -605,7 +617,7 @@ msgstr "მორგება"
 msgid "Finished"
 msgstr "დასრულებულია"
 
-#: agama-cli/src/monitor/ui/summary.rs:118
+#: agama-cli/src/monitor/ui/summary.rs:119
 msgid "Not selected yet"
 msgstr "ჯერ არჩეული არაა"
 
@@ -690,12 +702,12 @@ msgstr ""
 "ბრძანება 'agama monitor':"
 
 #. TRANSLATORS: %s is replaced by the script name.
-#: agama-files/src/service.rs:184
+#: agama-files/src/service.rs:183
 msgid "Failed to retrieve the script %s. Do you want to try again?"
 msgstr "სკრიპტის %s მიღება ჩავარდა. გნებავთ, თავიდან ვცადო?"
 
 #. TRANSLATORS: %s is replaced by the script name.
-#: agama-files/src/service.rs:208
+#: agama-files/src/service.rs:207
 msgid "Failed to write the file %s. Do you want to try again?"
 msgstr "ფაილის %s ჩაწერა ჩავარდა. გნებავთ, თავიდან ვცადო?"
 
@@ -723,108 +735,108 @@ msgstr "გაშვებულია დისკის დაყოფის 
 msgid "Installing software"
 msgstr "მიმდინარეობს პროგრამების დაყენება"
 
-#: agama-manager/src/actions.rs:174
+#: agama-manager/src/actions.rs:175
 msgid "Configuring the system"
 msgstr "მიმდინარეობს სისტემის მორგება"
 
-#: agama-manager/src/actions.rs:242
+#: agama-manager/src/actions.rs:250
 msgid "Finishing installation"
 msgstr "დაყენება სრულდება"
 
-#: agama-manager/src/actions.rs:271
+#: agama-manager/src/actions.rs:279
 msgid "Finalize installation"
 msgstr "დაყენების დასრულება"
 
-#: agama-manager/src/actions.rs:346
+#: agama-manager/src/actions.rs:354
 msgid "Storing questions settings"
 msgstr "კითხვის პარამეტრების დამახსოვრება"
 
-#: agama-manager/src/actions.rs:357
+#: agama-manager/src/actions.rs:365
 msgid "Importing user files and scripts"
 msgstr "მომხმარებლის ფაილებისა და სკრიპტების შემოტანა"
 
-#: agama-manager/src/actions.rs:371
+#: agama-manager/src/actions.rs:379
 msgid "Running user pre-installation scripts"
 msgstr "მომხმარებლის დაყენებისწინა სკრიპტების გაშვება"
 
-#: agama-manager/src/actions.rs:386
+#: agama-manager/src/actions.rs:394
 msgid "Storing security settings"
 msgstr "უსაფრთხოების პარამეტრების დამახსოვრება"
 
-#: agama-manager/src/actions.rs:396
+#: agama-manager/src/actions.rs:404
 msgid "Configuring remote access"
 msgstr "დაშორებული წვდომის მორგება"
 
-#: agama-manager/src/actions.rs:406
+#: agama-manager/src/actions.rs:414
 msgid "Setting up the hostname"
 msgstr "ჰოსტის სახელის დაყენება"
 
-#: agama-manager/src/actions.rs:416
+#: agama-manager/src/actions.rs:425
 msgid "Setting up the network proxy"
 msgstr "ქსელური პროქსის მორგება"
 
-#: agama-manager/src/actions.rs:427
+#: agama-manager/src/actions.rs:436
 msgid "Setting up NTP"
 msgstr "NTP-ის მორგება"
 
-#: agama-manager/src/actions.rs:437
+#: agama-manager/src/actions.rs:446
 msgid "Storing localization settings"
 msgstr "ლოკალიზაიის პარამეტრების დამახსოვრება"
 
-#: agama-manager/src/actions.rs:447
+#: agama-manager/src/actions.rs:456
 msgid "Storing users settings"
 msgstr "მომხმარებლის პარამეტრების დამახსოვრება"
 
-#: agama-manager/src/actions.rs:557
+#: agama-manager/src/actions.rs:569
 msgid "Configuring iSCSI devices"
 msgstr "iSCSI მოწყობილობების დამახსოვრება"
 
-#: agama-manager/src/actions.rs:581
+#: agama-manager/src/actions.rs:594
 msgid "Configuring zFCP devices"
 msgstr "iSCSI მოწყობილობების მორგება"
 
-#: agama-manager/src/actions.rs:606
+#: agama-manager/src/actions.rs:620
 msgid "Configuring DASD devices"
 msgstr "DASD მოწყობილობების მორგება"
 
-#: agama-manager/src/actions.rs:631
+#: agama-manager/src/actions.rs:646
 msgid "Setting up the network"
 msgstr "ქსელის მორგება"
 
-#: agama-manager/src/actions.rs:661
+#: agama-manager/src/actions.rs:675
 msgid "Preparing the storage proposal"
 msgstr "საცავის შეთავაზების მომზადება"
 
-#: agama-manager/src/actions.rs:690
+#: agama-manager/src/actions.rs:705
 msgid "Storing bootloader settings"
 msgstr "ჩამტვირთავის პარამეტრების დამახსოვრება"
 
-#: agama-manager/src/actions.rs:723
+#: agama-manager/src/actions.rs:739
 msgid "Preparing the software proposal"
 msgstr "პროგრამების შეთავაზების მომზადება"
 
-#: agama-manager/src/actions.rs:753
+#: agama-manager/src/actions.rs:769
 msgid "Configuring SELinux"
 msgstr "SELinux-ის მორგება"
 
-#: agama-network/src/service.rs:511
+#: agama-network/src/service.rs:163
 msgid "Writing network configuration"
 msgstr "ქსელის კონფიგურაციის ჩაწერა"
 
-#: agama-network/src/service.rs:512
+#: agama-network/src/service.rs:164
 msgid "Syncing the network service state"
 msgstr "ქსელის სერვისის მდგომარეობის სინქრონიზაცია"
 
-#: agama-security/src/service.rs:226
+#: agama-security/src/service.rs:227
 msgid "Reject"
 msgstr "უარყოფა"
 
-#: agama-security/src/service.rs:226
-#: agama-software/src/callbacks/security.rs:111
+#: agama-security/src/service.rs:227
+#: agama-software/src/callbacks/security.rs:119
 msgid "Trust"
 msgstr "ნდობა"
 
-#: agama-security/src/service.rs:227
+#: agama-security/src/service.rs:228
 msgid ""
 "Trying to import a self-signed certificate. Do you want to trust it and "
 "register the product?"
@@ -852,10 +864,6 @@ msgstr "არასწორი პროფილის მოთხოვნ�
 msgid "AutoYaST conversion failed"
 msgstr "AutoYaST-ის გადაყვანა ჩავარდა"
 
-#: agama-server/src/server/web.rs:86
-msgid "Missing Language Tag"
-msgstr "აკლია ენის ჭდე"
-
 #: agama-software/src/callbacks/commit_download.rs:47
 #: agama-software/src/callbacks/install.rs:56
 msgid "Ignore"
@@ -872,17 +880,17 @@ msgid "There was a problem running a package script."
 msgstr "პრობლემა პაჯეტის სკრიპტის შესრულებისას."
 
 #. TRANSLATORS: substituting: key ID, (key name), fingerprint
-#: agama-software/src/callbacks/security.rs:104
+#: agama-software/src/callbacks/security.rs:112
 msgid ""
 "The key {0} ({1}) with fingerprint {2} is unknown. Do you want to trust this "
 "key?"
 msgstr "გასაღები {0} ({1}) ანაბეჭდით {2} უცნობია. გნებავთ, ენდოთ ამ გასაღებს?"
 
-#: agama-software/src/callbacks/security.rs:111
+#: agama-software/src/callbacks/security.rs:119
 msgid "Skip"
 msgstr "გამოტოვება"
 
-#: agama-software/src/service.rs:296
+#: agama-software/src/service.rs:297
 msgid ""
 "Due to an internal error, it was not possible to create a software proposal."
 msgstr "შიდა შეცდომის გამო პროგრამების შეთავაზების შექმნა შეუძლებელია."
@@ -895,32 +903,32 @@ msgstr "პაკეტების დაყენების დაწყე�
 msgid "Packages download and installation failed. Would you like to retry?"
 msgstr "პაკეტების გადმოწერა და დაყენება ჩავარდა. გნებავთ, თავიდან ვცადო?"
 
-#: agama-software/src/zypp_server.rs:367
+#: agama-software/src/zypp_server.rs:368
 msgid "Updating the list of repositories"
 msgstr "რეპოზიტორიების სიის განახლება"
 
-#: agama-software/src/zypp_server.rs:368
+#: agama-software/src/zypp_server.rs:369
 msgid "Refreshing metadata from the repositories"
 msgstr "რეპოზიტორიების მეტამონაცემთა განახლება"
 
-#: agama-software/src/zypp_server.rs:369
+#: agama-software/src/zypp_server.rs:370
 msgid "Calculating the software proposal"
 msgstr "პროგრამების შეთავაზების გამოთვლა"
 
-#: agama-software/src/zypp_server.rs:372
+#: agama-software/src/zypp_server.rs:373
 msgid "Registering the system"
 msgstr "სისტემის რეგიტრაცია"
 
 #. TRANSLATORS: %s is the alias of the repository.
-#: agama-software/src/zypp_server.rs:445
+#: agama-software/src/zypp_server.rs:451
 msgid "Could not remove the repository %s"
 msgstr "რეპოზიტორიის %s წაშლა შეუძლებელია"
 
-#: agama-software/src/zypp_server.rs:465
+#: agama-software/src/zypp_server.rs:472
 msgid "Could not read the repositories"
 msgstr "რეპოზიტორიების წაკითხვა შეუძლებელია"
 
-#: agama-software/src/zypp_server.rs:501
+#: agama-software/src/zypp_server.rs:508
 msgid ""
 "Failed to find the product in the repositories. You might need to register "
 "the system."
@@ -928,67 +936,71 @@ msgstr ""
 "რეპოზიტორიებში პროდუქტის პოვნა შეუძლებელია. შეიძლება, სისტემის რეგისტრაციაა "
 "საჭირო."
 
-#: agama-software/src/zypp_server.rs:504
+#: agama-software/src/zypp_server.rs:511
 msgid "Failed to find the product in the repositories."
 msgstr "რეპოზიტორიებში პროდუქტის მოძებნა ჩავარდა."
 
-#: agama-software/src/zypp_server.rs:567
+#: agama-software/src/zypp_server.rs:574
 msgid "There are conflicts in the software selection"
 msgstr "პროგრამების არჩევანში კონფლიქტებია"
 
 #. TRANSLATORS: the first %s is the kind of resolvable (e.g., "package")
 #. and the second %s is the name of the resolvable.
-#: agama-software/src/zypp_server.rs:594
+#: agama-software/src/zypp_server.rs:601
 msgid "Could not select %s '%s' for installation"
 msgstr "დაყენებისთვის %s-ის '%s' არჩევა შეუძლებელია"
 
-#: agama-software/src/zypp_server.rs:1012
+#: agama-software/src/zypp_server.rs:1019
 msgid "Failed to register the system"
 msgstr "სისტემის რეგისტრაცია ჩავარდა"
 
-#: agama-users/src/service.rs:178
+#: agama-users/src/service.rs:177
 msgid ""
 "Defining a user, setting the root password or a SSH public key is required"
 msgstr ""
 "მომხმარებლის აღწერა, root პაროლის დაყენება და SSH საჯარო გასაღები აუცილებელია"
 
-#: agama-users/src/service.rs:191
+#: agama-users/src/service.rs:190
 msgid "First user information is incomplete"
 msgstr "პირველი მომხმარებლის ინფორმაცია დაუსრულებელია"
 
-#: agama-utils/src/api/problem_details.rs:120
+#: agama-utils/src/api/problem_details.rs:129
 msgid "Schema validation failed"
 msgstr "სქემის გადამოწმება ჩავარდა"
 
-#: agama-utils/src/api/problem_details.rs:122
+#: agama-utils/src/api/problem_details.rs:131
 msgid "The provided configuration does not match the required schema"
 msgstr "მოწოდებული კონფიგურაცია აუცილებელ სქემას არ ემთხვევა"
 
-#: agama-utils/src/api/problem_details.rs:131
+#: agama-utils/src/api/problem_details.rs:140
 msgid "Invalid JSON"
 msgstr "არასწორი JSON"
 
-#: agama-utils/src/api/problem_details.rs:139
+#: agama-utils/src/api/problem_details.rs:148
 msgid "Internal server error"
 msgstr "სერვერის შიდა შეცდომა"
 
-#: agama-utils/src/api/problem_details.rs:147
+#: agama-utils/src/api/problem_details.rs:156
 msgid "Unauthorized"
 msgstr "არაავტორიზებული"
 
 #: agama-utils/src/api/problem_details.rs:205
+msgid "An error occurred that this client version doesn't recognize"
+msgstr ""
+
+#: agama-utils/src/api/problem_details.rs:221
 msgid "Error:"
 msgstr "შეცდომა:"
 
-#: agama-utils/src/api/problem_details.rs:208
+#: agama-utils/src/api/problem_details.rs:224
 msgid "Details:"
 msgstr "დეტალები:"
 
-#: agama-utils/src/api/question.rs:342 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "არა"
 
-#: agama-utils/src/api/question.rs:342 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "დიახ"
 
@@ -1003,6 +1015,9 @@ msgstr "ნიმუში"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "პროდუქტი"
+
+#~ msgid "Missing Language Tag"
+#~ msgstr "აკლია ენის ჭდე"
 
 #~ msgid "Profile error"
 #~ msgstr "პროფილის შეცდომა"

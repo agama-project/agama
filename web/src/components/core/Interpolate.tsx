@@ -21,6 +21,7 @@
  */
 
 import React from "react";
+import textStyles from "@patternfly/react-styles/css/utilities/Text/text";
 
 type RenderFunction = (text: string) => React.ReactNode;
 
@@ -28,9 +29,16 @@ type RenderFunction = (text: string) => React.ReactNode;
    put the second value first, and says so by numbering the placeholders.
 
    Both are read with matchAll, which works on a copy and so never moves the
-   lastIndex of the expression it is given. */
-const PRINTF_PLACEHOLDER = /%(?:(\d+)\$)?[sdfi]/g;
+   lastIndex of the expression it is given.
+
+   The escaped percent, %%, is matched too, so that the "%s" in "%%s" is not
+   taken for a placeholder; such matches are then left out. */
+const PRINTF_PLACEHOLDER = /%(?:%|(?:(\d+)\$)?[sdfi])/g;
+const ESCAPED_PERCENT = /%%/g;
 const MARKER_PLACEHOLDER = /\[([^[\]]*)\]/g;
+
+/* Reduces each escaped percent, %%, to a single %, as printf does. */
+const unescape = (text: string) => text.replace(ESCAPED_PERCENT, "%");
 
 export type InterpolateProps = {
   /**
@@ -41,11 +49,14 @@ export type InterpolateProps = {
   /**
    * Render prop(s) called with the text extracted from the placeholder(s).
    *
-   * For printf placeholders (`%s`, `%d`, `%f`, `%i`) the render function
-   * always receives an empty string.
+   * For printf placeholders (`%s`, `%d`, `%f`, `%i`) the render function always
+   * receives an empty string.
    *
    * For `[marker]` placeholders the extracted marker text is passed to the
    * render function.
+   *
+   * A literal percent sign is written `%%`, as in C printf(), and rendered as
+   * `%`.
    *
    * Pass a single function for one placeholder, or an array of functions for
    * several. Placeholders take the functions in the order they appear, unless
@@ -53,6 +64,20 @@ export type InterpolateProps = {
    */
   children: RenderFunction | RenderFunction[];
 };
+
+/**
+ * The text of a sentence with `[marker]` placeholders, as it reads once
+ * rendered: each marker's text kept, its brackets gone. For where the sentence
+ * is needed as plain text too, such as for an announcement, so the two never
+ * read the marks differently.
+ *
+ * @example
+ * markerText(_("[3 partitions]: all will be deleted."));
+ * // "3 partitions: all will be deleted."
+ */
+export function markerText(sentence: string): string {
+  return sentence.replace(MARKER_PLACEHOLDER, "$1");
+}
 
 /**
  * Renders a translated sentence containing one or more placeholders, replacing
@@ -79,10 +104,16 @@ export type InterpolateProps = {
  *
  * Unnumbered placeholders take the render functions in the order they appear.
  *
+ * As in C printf(), `%%` stands for a literal `%` and is rendered as one, so
+ * "100%% of %s" is a sentence with a single placeholder. It is reduced in the
+ * plain text, and in the text of a `[marker]`, whichever style is used.
+ *
  * Malformed or unmatched bracket placeholders are treated as plain text. A
- * sentence with no placeholder is rendered unchanged. A sentence asking for a
- * different number of values than there are render functions is a mistake, and
- * throws rather than rendering something half right.
+ * sentence with no placeholder is rendered unchanged. A broken translation,
+ * such as one mixing both styles, numbering only some placeholders or asking
+ * for a value no render function gives, is logged and rendered as well as it
+ * can be, with a bold "???" where a value is missing, rather than breaking the
+ * page.
  *
  * @example
  * // %d: caller supplies the full content; text argument is always "".
@@ -124,57 +155,68 @@ export type InterpolateProps = {
  *   )}
  * </Interpolate>
  */
-/**
- * The text of a sentence with `[marker]` placeholders, as it reads once
- * rendered: each marker's text kept, its brackets gone. For where the sentence
- * is needed as plain text too, such as for an announcement, so the two never
- * read the marks differently.
- *
- * @example
- * markerText(_("[3 partitions]: all will be deleted."));
- * // "3 partitions: all will be deleted."
- */
-export function markerText(sentence: string): string {
-  return sentence.replace(MARKER_PLACEHOLDER, "$1");
-}
-
 export default function Interpolate({ sentence, children }: InterpolateProps) {
-  const renderers = Array.isArray(children) ? children : [children];
+  // copy the array, it might be extended with dummy renderers below
+  const renderers = Array.isArray(children) ? [...children] : [children];
 
-  const printfMatches = [...sentence.matchAll(PRINTF_PLACEHOLDER)];
+  // %% is an escaped percent, not a placeholder
+  const printfMatches = [...sentence.matchAll(PRINTF_PLACEHOLDER)].filter(
+    (match) => match[0] !== "%%",
+  );
   const markerMatches = [...sentence.matchAll(MARKER_PLACEHOLDER)];
 
+  let useMarkers = markerMatches.length > 0;
+
   if (printfMatches.length > 0 && markerMatches.length > 0) {
-    throw new Error("Interpolate: cannot mix printf and [marker] placeholders.");
+    console.error("<Interpolate>: Cannot mix printf and [marker] placeholders in: ", sentence);
+
+    // try to guess which placeholder style to actually use: if the render functions accept an
+    // argument use the markers, otherwise use the printf style
+    useMarkers = renderers.every((render) => render.length > 0);
+    console.warn("Automatically using the", useMarkers ? "markers" : "printf", "style");
   }
 
-  const isPrintf = printfMatches.length > 0;
-  const matches = isPrintf ? printfMatches : markerMatches;
+  const matches = useMarkers ? markerMatches : printfMatches;
 
   if (matches.length === 0) {
-    return <>{sentence}</>;
+    return <>{unescape(sentence)}</>;
   }
 
   /* A numbered placeholder names the render function that fills it, which is
      what lets a translation reorder the values without swapping what they are:
      "%2$s on %1$s" still puts the device where the device belongs. Half of them
-     numbered is not a sentence we can read, since the rest would silently take
-     whatever position they happen to sit in; gettext rejects it too. */
-  const numbered = printfMatches.filter((match) => match[1] !== undefined);
-  const isNumbered = numbered.length > 0;
+     numbered cannot be read for sure, as gettext also says; they are then taken
+     in the order they appear. */
+  const numbered = useMarkers ? [] : matches.filter((match) => match[1] !== undefined);
+  let isNumbered = numbered.length > 0;
 
-  if (isNumbered && numbered.length < printfMatches.length) {
-    throw new Error("Interpolate: number all printf placeholders or none of them.");
+  if (isNumbered && numbered.length < matches.length) {
+    console.error(
+      "<Interpolate>: Number all printf placeholders or none of them, taking them in order in: ",
+      sentence,
+    );
+    isNumbered = false;
   }
 
-  /* How many values the sentence asks for. A number used twice asks for the
-     same value twice, not for two. */
-  const slots = isNumbered ? new Set(numbered.map((match) => match[1])).size : matches.length;
+  /* How many values the sentence asks for: up to its highest number, or one per
+     placeholder. A number used twice asks for the same value twice. */
+  const needed = isNumbered
+    ? Math.max(...numbered.map((match) => Number(match[1])))
+    : matches.length;
 
-  if (slots !== renderers.length) {
-    throw new Error(
-      `Interpolate: found ${slots} placeholder(s) but received ${renderers.length} render function(s).`,
+  if (needed < renderers.length) {
+    console.warn(
+      `<Interpolate>: Specified more renderers (${renderers.length}) than the matches (${needed}) for text: ${sentence}`,
     );
+  } else if (needed > renderers.length) {
+    console.error(
+      `<Interpolate>: Found ${needed} placeholder(s) but received ${renderers.length} render function(s) for text: ${sentence}`,
+    );
+
+    // pad with dummy renderers so the missing content is visible in the UI
+    while (renderers.length < needed) {
+      renderers.push(() => <strong className={textStyles.textColorStatusDanger}>???</strong>);
+    }
   }
 
   const result: React.ReactNode[] = [];
@@ -182,29 +224,26 @@ export default function Interpolate({ sentence, children }: InterpolateProps) {
   let lastIndex = 0;
 
   matches.forEach((match, index) => {
-    const placeholder = match[0];
-    /* The marker expression captures the text inside the brackets; the printf
-       one captures the number, when the placeholder carries one. */
-    const captured = match[1];
+    const matchText = match[0];
+    const matchIndex = match.index ?? 0;
 
-    // Text before the placeholder.
-    result.push(sentence.slice(lastIndex, match.index));
+    // Text before placeholder
+    result.push(unescape(sentence.slice(lastIndex, matchIndex)));
 
-    // The caller supplies the whole content of a printf placeholder.
-    const content = isPrintf ? "" : captured;
-    const at = isNumbered ? Number(captured) - 1 : index;
+    // Marker text for [text], empty string for printf
+    const content = useMarkers ? unescape(match[1] ?? "") : "";
+    // The number says which render function fills it; %0$s names none
+    const at = isNumbered ? Number(match[1]) - 1 : index;
+    const render =
+      renderers[at] ?? (() => <strong className={textStyles.textColorStatusDanger}>???</strong>);
 
-    if (at < 0 || at >= renderers.length) {
-      throw new Error(`Interpolate: placeholder ${placeholder} has no render function to fill it.`);
-    }
+    result.push(<React.Fragment key={index}>{render(content)}</React.Fragment>);
 
-    result.push(<React.Fragment key={index}>{renderers[at](content)}</React.Fragment>);
-
-    lastIndex = match.index + placeholder.length;
+    lastIndex = matchIndex + matchText.length;
   });
 
-  // Trailing text.
-  result.push(sentence.slice(lastIndex));
+  // Trailing text
+  result.push(unescape(sentence.slice(lastIndex)));
 
   return <>{result}</>;
 }

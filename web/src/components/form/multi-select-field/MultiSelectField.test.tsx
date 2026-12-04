@@ -38,7 +38,6 @@ type TestFormProps = {
   defaultValues?: string[];
   options?: MultiSelectOption[];
   allowCustomEntries?: boolean;
-  tabKeepsFocus?: boolean;
   autoHighlight?: boolean;
   showNoResults?: boolean;
   entriesThreshold?: number;
@@ -60,7 +59,6 @@ function TestForm({
   defaultValues = [],
   options = OPTIONS,
   allowCustomEntries,
-  tabKeepsFocus,
   autoHighlight,
   showNoResults,
   entriesThreshold,
@@ -100,7 +98,6 @@ function TestForm({
               label={_("Bond ports")}
               options={options}
               allowCustomEntries={allowCustomEntries}
-              tabKeepsFocus={tabKeepsFocus}
               autoHighlight={autoHighlight}
               showNoResults={showNoResults}
               entriesThreshold={entriesThreshold}
@@ -159,6 +156,12 @@ describe("MultiSelectField", () => {
       const instructions = screen.getByText("Down arrow opens the list of options.");
       const instructionsId = instructions.closest("[id]")?.id;
       expect(combobox().getAttribute("aria-describedby")).toContain(instructionsId);
+    });
+
+    it("tells screen readers the arrow button opens a list of options", () => {
+      installerRender(<TestForm />);
+      const arrow = screen.getByRole("button", { name: "Show options" });
+      expect(arrow).toHaveAttribute("aria-haspopup", "listbox");
     });
 
     it("does not show the list until it is asked for", () => {
@@ -356,14 +359,14 @@ describe("MultiSelectField", () => {
   });
 
   describe("Tab", () => {
-    it("commits the picked out option and keeps focus in the field", async () => {
+    it("commits the picked out option and moves on", async () => {
       const { user } = installerRender(<TestForm />);
       await user.click(combobox());
       await user.keyboard("{ArrowDown}");
       await user.tab();
 
       within(entries()).getByRole("option", { name: "Ethernet 0" });
-      expect(combobox()).toHaveFocus();
+      expect(combobox()).not.toHaveFocus();
     });
 
     it("keeps a value the field already holds, instead of taking it back out", async () => {
@@ -375,8 +378,8 @@ describe("MultiSelectField", () => {
       expect(announcement()).toContain("Ethernet 0 is already selected.");
     });
 
-    it("commits the text and moves on when the field does not hold focus", async () => {
-      const { user } = installerRender(<TestForm tabKeepsFocus={false} />);
+    it("commits the text and moves on", async () => {
+      const { user } = installerRender(<TestForm />);
       await user.type(combobox(), "eth1");
       await user.tab();
 
@@ -788,6 +791,23 @@ describe("MultiSelectField", () => {
       screen.getByText("Must not start with x");
     });
 
+    // A value the user wrote out is drawn outlined, which says the field cannot
+    // offer it again. Being wrong is the louder news, and it looks the same
+    // here as it does in a field where every value is drawn the same way.
+    it("draws a value in error like any other, whether or not the field offers it", () => {
+      installerRender(
+        <TestForm
+          defaultValues={["eth0", "xbad"]}
+          allowCustomEntries
+          validateOnChange={(value) => (value === "xbad" ? "Must not start with x" : undefined)}
+        />,
+      );
+
+      const marked = within(entries()).getByRole("option", { name: /invalid/ });
+      expect(marked).toHaveClass("pf-m-red", "pf-m-filled");
+      expect(marked).not.toHaveClass("pf-m-outline");
+    });
+
     it("stays quiet until the form is submitted when the caller asks for it", async () => {
       const { user } = installerRender(
         <TestForm
@@ -801,6 +821,66 @@ describe("MultiSelectField", () => {
 
       await user.click(screen.getByRole("button", { name: "Submit" }));
       await within(entries()).findByRole("option", { name: /invalid/ });
+    });
+
+    // The rule refusing the form and the mark on the value that broke it are
+    // often worded the same, and the field is what puts the two together.
+    it("says a message the field and a value share only once", async () => {
+      const { user } = installerRender(
+        <TestForm
+          defaultValues={["xbad"]}
+          allowCustomEntries
+          validateOnSubmit={validateOnChange}
+          fieldError="Must not start with x"
+        />,
+      );
+      await user.click(screen.getByRole("button", { name: "Submit" }));
+      await within(entries()).findByRole("option", { name: /invalid/ });
+
+      expect(screen.getAllByText("Must not start with x")).toHaveLength(1);
+    });
+
+    it("takes out every marked value at once when asked", async () => {
+      const onChange = jest.fn();
+      const { user } = installerRender(
+        <TestForm
+          defaultValues={["eth0", "xbad", "xworse"]}
+          allowCustomEntries
+          validateOnChange={validateOnChange}
+          onChange={onChange}
+        />,
+      );
+      await user.click(screen.getByRole("button", { name: /remove all invalid entries/i }));
+
+      expect(onChange).toHaveBeenLastCalledWith(["eth0"]);
+    });
+
+    it("offers to take them out only while some value is marked", () => {
+      installerRender(
+        <TestForm
+          defaultValues={["eth0"]}
+          allowCustomEntries
+          validateOnChange={validateOnChange}
+        />,
+      );
+
+      expect(screen.queryByText(/remove all invalid entries/i)).toBeNull();
+    });
+
+    // A rule refusing the whole field says nothing about which value to take
+    // out, so there is nothing to offer until the values are marked themselves.
+    it("says nothing about invalid values when only the field is in error", async () => {
+      const { user } = installerRender(
+        <TestForm
+          defaultValues={["eth0"]}
+          allowCustomEntries
+          fieldError="At least two values are required"
+        />,
+      );
+      await user.click(screen.getByRole("button", { name: "Submit" }));
+
+      await screen.findByText("At least two values are required");
+      expect(screen.queryByText(/remove all invalid entries/i)).toBeNull();
     });
   });
 
