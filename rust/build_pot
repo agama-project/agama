@@ -40,7 +40,8 @@ call_xgettext() {
     --language=Rust \
     --keyword=gettext \
     --keyword=gettext_noop \
-    --keyword=i18n_format!
+    --keyword=i18n_format! \
+    --keyword=i18n_nformat!:1,2
 }
 
 find . \

@@ -25,7 +25,17 @@
 //! When no terminal is available, it falls back to a simple text-based monitor.
 
 mod app;
-mod ui;
+mod products;
+mod screen;
+#[cfg(test)]
+pub(crate) mod test_fixtures;
+pub(crate) mod ui;
+
+pub use app::MonitorError;
+#[cfg(test)]
+pub use products::ProductInfo;
+pub use products::{fetch_products, Products};
+pub use screen::{MonitorOutcome, MonitorScreen};
 
 use agama_lib::{
     http::{BaseHTTPClient, WebSocketClient},
