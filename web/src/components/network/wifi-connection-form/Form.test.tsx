@@ -1,5 +1,5 @@
 /*
- * Copyright (c) [2022-2025] SUSE LLC
+ * Copyright (c) [2022-2026] SUSE LLC
  *
  * All Rights Reserved.
  *
@@ -21,10 +21,12 @@
  */
 
 import React from "react";
-import { screen, waitFor } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { getAnnouncements, installerRender, mockNavigateFn } from "~/test-utils";
-import WifiConnectionForm from "./WifiConnectionForm";
 import { WifiNetworkStatus } from "~/types/network";
+import WifiConnectionForm from "./Form";
+
+import type { UserEvent } from "@testing-library/user-event";
 
 const mockUpdateConnection = jest.fn();
 const mockUseWifiNetworks = jest.fn();
@@ -70,6 +72,12 @@ const mixedNetwork = {
   security: ["WPA2", "PSK", "802.1X"],
 };
 
+/** Opens the dropdown with the given label and chooses the given option. */
+const choose = async (user: UserEvent, label: string, option: string) => {
+  await user.click(screen.getByLabelText(label));
+  await user.click(screen.getByRole("option", { name: option }));
+};
+
 describe("WifiConnectionForm", () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -88,62 +96,58 @@ describe("WifiConnectionForm", () => {
     screen.getByText("No Wi-Fi networks were found");
   });
 
-  it("renders the network selector", () => {
+  it("pre-selects the first network", () => {
     installerRender(<WifiConnectionForm />);
-    screen.getByRole("combobox", { name: "Network" });
+    expect(screen.getByLabelText("Network")).toHaveTextContent("Visible Network");
+  });
+
+  it("lists the connected and configured networks first", async () => {
+    mockUseWifiNetworks.mockReturnValue([
+      { ...visibleNetwork, strength: 90 },
+      { ...mixedNetwork, status: WifiNetworkStatus.CONFIGURED },
+      { ...enterpriseNetwork, status: WifiNetworkStatus.CONNECTED },
+    ]);
+    const { user } = installerRender(<WifiConnectionForm />);
+    await user.click(screen.getByLabelText("Network"));
+    expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual([
+      "Enterprise Network",
+      "Mixed Network",
+      "Visible Network",
+    ]);
   });
 
   describe("when a public network is selected", () => {
     it("warns the user about connecting to an unprotected network", async () => {
       const { user } = installerRender(<WifiConnectionForm />);
-      await user.selectOptions(screen.getByRole("combobox", { name: "Network" }), "Public Network");
+      await choose(user, "Network", "Public Network");
       screen.getByText("Warning alert:");
       screen.getByText("Not protected network");
     });
 
     it("does not render the security selector", async () => {
       const { user } = installerRender(<WifiConnectionForm />);
-      await user.selectOptions(screen.getByRole("combobox", { name: "Network" }), "Public Network");
-      expect(screen.queryByRole("combobox", { name: "Security" })).toBeNull();
+      await choose(user, "Network", "Public Network");
+      expect(screen.queryByLabelText("Security")).toBeNull();
     });
   });
 
   describe("when a protected network is selected", () => {
-    it("renders the security selector", async () => {
-      const { user } = installerRender(<WifiConnectionForm />);
-      await user.selectOptions(
-        screen.getByRole("combobox", { name: "Network" }),
-        "Visible Network",
-      );
-      screen.getByRole("combobox", { name: "Security" });
-    });
-
-    it("pre-selects the security based on network supported protocols", async () => {
-      const { user } = installerRender(<WifiConnectionForm />);
-      await user.selectOptions(
-        screen.getByRole("combobox", { name: "Network" }),
-        "Visible Network",
-      );
-      await waitFor(() => {
-        expect(screen.getByRole("combobox", { name: "Security" })).toHaveValue("wpa-psk");
-      });
+    it("pre-selects the security based on network supported protocols", () => {
+      installerRender(<WifiConnectionForm />);
+      expect(screen.getByLabelText("Security")).toHaveTextContent("WPA & WPA2 Personal");
+      screen.getByLabelText("WPA Password");
     });
 
     it("pre-selects WPA & WPA2 Personal when the network supports Enterprise too", async () => {
       const { user } = installerRender(<WifiConnectionForm />);
-      await user.selectOptions(screen.getByRole("combobox", { name: "Network" }), "Mixed Network");
-      expect(screen.getByRole("combobox", { name: "Security" })).toHaveValue("wpa-psk");
+      await choose(user, "Network", "Mixed Network");
+      expect(screen.getByLabelText("Security")).toHaveTextContent("WPA & WPA2 Personal");
     });
 
-    it("announces the warning of Enterprise once the security selector is left", async () => {
+    it("announces the warning of Enterprise when it is chosen", async () => {
       const { user } = installerRender(<WifiConnectionForm />);
-      await user.selectOptions(
-        screen.getByRole("combobox", { name: "Network" }),
-        "Visible Network",
-      );
-      await user.selectOptions(screen.getByRole("combobox", { name: "Security" }), "wpa-eap");
       expect(getAnnouncements()).toEqual([]);
-      await user.tab();
+      await choose(user, "Security", "WPA & WPA2 Enterprise");
       expect(getAnnouncements()).toContain(
         "The identity of the network cannot be verified. Connect only if you trust it.",
       );
@@ -153,66 +157,48 @@ describe("WifiConnectionForm", () => {
   describe("when an enterprise network is selected", () => {
     it("pre-selects WPA & WPA2 Enterprise and renders its fields", async () => {
       const { user } = installerRender(<WifiConnectionForm />);
-      await user.selectOptions(
-        screen.getByRole("combobox", { name: "Network" }),
-        "Enterprise Network",
-      );
-      await waitFor(() => {
-        expect(screen.getByRole("combobox", { name: "Security" })).toHaveValue("wpa-eap");
-      });
-      screen.getByRole("combobox", { name: "Authentication" });
+      await choose(user, "Network", "Enterprise Network");
+      expect(screen.getByLabelText("Security")).toHaveTextContent("WPA & WPA2 Enterprise");
+      screen.getByLabelText("Authentication");
       expect(screen.queryByLabelText("WPA Password")).toBeNull();
     });
 
     it("warns that the identity of the network cannot be verified", async () => {
+      const hint = "The identity of the network cannot be verified. Connect only if you trust it.";
       const { user } = installerRender(<WifiConnectionForm />);
-      await user.selectOptions(
-        screen.getByRole("combobox", { name: "Network" }),
-        "Enterprise Network",
-      );
-      expect(screen.getByRole("combobox", { name: "Security" })).toHaveAccessibleDescription(
-        expect.stringContaining(
-          "The identity of the network cannot be verified. Connect only if you trust it.",
-        ),
-      );
+      await choose(user, "Network", "Enterprise Network");
+      screen.getByText(hint, { ignore: "[aria-live]" });
+      expect(getAnnouncements()).toContain(hint);
     });
 
     it("submits the 802.1X settings", async () => {
       const { user } = installerRender(<WifiConnectionForm />);
-      await user.selectOptions(
-        screen.getByRole("combobox", { name: "Network" }),
-        "Enterprise Network",
-      );
+      await choose(user, "Network", "Enterprise Network");
       await user.type(screen.getByLabelText("User name"), "alice");
       await user.type(screen.getByLabelText("Password"), "secret");
       await user.click(screen.getByRole("button", { name: "Connect" }));
-      await waitFor(() => {
-        expect(mockUpdateConnection).toHaveBeenCalledWith(
-          expect.objectContaining({
-            wireless: expect.objectContaining({ ssid: "Enterprise Network", security: "wpa-eap" }),
-            ieee8021x: {
-              eap: ["peap"],
-              phase2Auth: "mschapv2",
-              identity: "alice",
-              password: "secret",
-            },
-          }),
-        );
-      });
+      expect(mockUpdateConnection).toHaveBeenCalledWith(
+        expect.objectContaining({
+          wireless: expect.objectContaining({ ssid: "Enterprise Network", security: "wpa-eap" }),
+          ieee8021x: {
+            eap: ["peap"],
+            phase2Auth: "mschapv2",
+            identity: "alice",
+            password: "secret",
+          },
+        }),
+      );
       const [connection] = mockUpdateConnection.mock.calls[0];
       expect(connection.wireless.password).toBeUndefined();
     });
 
     it("requires the user name and the password", async () => {
       const { user } = installerRender(<WifiConnectionForm />);
-      await user.selectOptions(
-        screen.getByRole("combobox", { name: "Network" }),
-        "Enterprise Network",
-      );
+      await choose(user, "Network", "Enterprise Network");
       await user.type(screen.getByLabelText("User name"), "alice");
       await user.click(screen.getByRole("button", { name: "Connect" }));
-      screen.getByText("Password is required.");
-      expect(screen.queryByText("User name is required.")).not.toBeInTheDocument();
+      screen.getByText("Password is required");
+      expect(screen.queryByText("User name is required")).not.toBeInTheDocument();
       expect(mockUpdateConnection).not.toHaveBeenCalled();
     });
   });
@@ -220,28 +206,27 @@ describe("WifiConnectionForm", () => {
   describe("when the form is submitted", () => {
     it("triggers a mutation and navigates to the network page", async () => {
       const { user } = installerRender(<WifiConnectionForm />);
-      await user.selectOptions(
-        screen.getByRole("combobox", { name: "Network" }),
-        "Visible Network",
-      );
-      await waitFor(() => {
-        expect(screen.getByRole("combobox", { name: "Security" })).toHaveValue("wpa-psk");
-      });
-      const passwordInput = screen.getByLabelText("WPA Password");
-      await user.type(passwordInput, "wifi-password");
+      await user.type(screen.getByLabelText("WPA Password"), "wifi-password");
       await user.click(screen.getByRole("button", { name: "Connect" }));
-      await waitFor(() => {
-        expect(mockUpdateConnection).toHaveBeenCalledWith(
-          expect.objectContaining({
-            wireless: expect.objectContaining({
-              ssid: "Visible Network",
-              security: "wpa-psk",
-              password: "wifi-password",
-            }),
+      expect(mockUpdateConnection).toHaveBeenCalledWith(
+        expect.objectContaining({
+          wireless: expect.objectContaining({
+            ssid: "Visible Network",
+            security: "wpa-psk",
+            password: "wifi-password",
           }),
-        );
-      });
+        }),
+      );
       expect(mockNavigateFn).toHaveBeenCalledWith("/network");
+    });
+
+    it("does not send the WPA password when the security no longer needs it", async () => {
+      const { user } = installerRender(<WifiConnectionForm />);
+      await user.type(screen.getByLabelText("WPA Password"), "wifi-password");
+      await choose(user, "Security", "None");
+      await user.click(screen.getByRole("button", { name: "Connect" }));
+      const [connection] = mockUpdateConnection.mock.calls[0];
+      expect(connection.wireless.password).toBeUndefined();
     });
   });
 });
