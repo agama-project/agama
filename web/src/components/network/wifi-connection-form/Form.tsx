@@ -88,7 +88,10 @@ const PublicNetworkAlert = () => {
  * Wraps this component so it receives frozen initial data as props.
  *
  * ### useFormSubmit (see use-form-submit.tsx)
- * Encapsulates the submit lifecycle for forms that navigate away.
+ * Encapsulates the submit lifecycle for forms that navigate away:
+ * - Validation error alerts via refs + Subscribe (no extra re-renders)
+ * - Server error handling
+ * - Clean error state management
  *
  * ### Field validation
  * Stays in useAppForm's validators.onSubmitAsync where TanStack Form expects
@@ -109,9 +112,13 @@ function WifiConnectionFormContent({ initialNetwork }: WifiConnectionFormContent
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit<FormValues>({
     scrollOnSuccess: false,
     onSubmit: async (values) => {
-      updateConnection(buildPayload(values));
-      navigate(NETWORK.root);
-      return { patched: true as const };
+      try {
+        await updateConnection(buildPayload(values));
+        navigate(NETWORK.root);
+        return { patched: true as const };
+      } catch (e) {
+        return { error: e.message };
+      }
     },
   });
 
@@ -133,6 +140,25 @@ function WifiConnectionFormContent({ initialNetwork }: WifiConnectionFormContent
   return (
     <form.AppForm>
       <Form onSubmit={formSubmitHandler(form)}>
+        {/* Server error alert */}
+        <form.Subscribe selector={(s) => s.errorMap.onSubmit?.form}>
+          {(serverError) =>
+            serverError && (
+              <Alert
+                isInline
+                title={
+                  // TRANSLATORS: title of an error for a failed network connection save.
+                  // Do not end with a period.
+                  _("The connection could not be saved")
+                }
+                variant="danger"
+              >
+                {serverError}
+              </Alert>
+            )
+          }
+        </form.Subscribe>
+
         {/* Validation error alert — managed by useFormSubmit */}
         <AlertSubscribe form={form} />
 
@@ -260,6 +286,16 @@ function NoNetworksFound() {
  * Owns the breadcrumbs and the guard for when no networks are found.
  * Delegates the actual form to {@link FrozenWifiConnectionFormContent}, which
  * is protected from refetches.
+ *
+ * Server errors are reported via TanStack Form's `validators.onSubmitAsync`.
+ * This is the recommended pattern for forms where the server acts as the
+ * validator: the call lives in the async validator, which returns `{ form:
+ * message }` on failure. TanStack then exposes the message via
+ * `state.errorMap.onSubmit.form` without throwing, keeping the button
+ * re-enabled for a retry.
+ *
+ * @see https://tanstack.com/form/latest/docs/framework/react/guides/validation
+ * @see https://github.com/TanStack/form/discussions/623#discussioncomment-13026699
  */
 export default function WifiConnectionForm() {
   const networks = useWifiNetworks();

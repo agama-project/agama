@@ -220,6 +220,15 @@ describe("WifiConnectionForm", () => {
       expect(mockNavigateFn).toHaveBeenCalledWith("/network");
     });
 
+    it("shows the error returned by server when the mutation fails", async () => {
+      mockUpdateConnection.mockRejectedValueOnce(new Error("Connection failed"));
+      const { user } = installerRender(<WifiConnectionForm />);
+      await user.type(screen.getByLabelText("WPA Password"), "wifi-password");
+      await user.click(screen.getByRole("button", { name: "Connect" }));
+      await screen.findByText("Connection failed");
+      expect(mockNavigateFn).not.toHaveBeenCalled();
+    });
+
     it("does not send the WPA password when the security no longer needs it", async () => {
       const { user } = installerRender(<WifiConnectionForm />);
       await user.type(screen.getByLabelText("WPA Password"), "wifi-password");
