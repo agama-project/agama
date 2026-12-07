@@ -76,7 +76,8 @@ describe("driveUsedFor", () => {
   it("says when the disk holds the system and boots it", () => {
     const device = drive({ partitions: [partition({ mountPath: "/" })] });
     expect(lines(driveUsedFor(device, [], true, false))).toEqual([
-      "Installing the system", "Setting up the system boot",
+      "Installing the system",
+      "Setting up the system boot",
     ]);
   });
 

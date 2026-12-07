@@ -144,14 +144,10 @@ describe("CurrentContentSection", () => {
       </>,
     );
 
-    await user.click(
-      screen.getByRole("button", { name: "Show details of existing partitions" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Show details of existing partitions" }));
     expect(screen.getByRole("status").textContent).toBe("expanded=content");
 
-    await user.click(
-      screen.getByRole("button", { name: "Hide details of existing partitions" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Hide details of existing partitions" }));
     expect(screen.getByRole("status").textContent).toBe("");
   });
 
@@ -368,10 +364,7 @@ describe("CurrentContentSection", () => {
 
     options();
 
-    await user.click(
-      screen.getByRole("button", { name: "Show details of existing partitions" }),
-    );
-
+    await user.click(screen.getByRole("button", { name: "Show details of existing partitions" }));
     expect(screen.getByRole("table")).not.toContainElement(options());
   });
 
