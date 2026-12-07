@@ -36,7 +36,7 @@ const POLICIES: ConfigModel.SpacePolicy[] = ["delete", "resize"];
 
 /** The title of each item. */
 function label(policy: ConfigModel.SpacePolicy): TranslatedString {
-  return policy === "delete" ? _("Remove all data") : _("Keep the current data");
+  return policy === "delete" ? _("Remove all data") : _("Keep current data");
 }
 
 function meaning(policy: ConfigModel.SpacePolicy, isVg: boolean): TranslatedString {

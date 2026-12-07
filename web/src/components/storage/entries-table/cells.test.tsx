@@ -76,13 +76,14 @@ describe("driveUsedFor", () => {
   it("says when the disk holds the system and boots it", () => {
     const device = drive({ partitions: [partition({ mountPath: "/" })] });
     expect(lines(driveUsedFor(device, [], true, false))).toEqual([
-      "Installing and booting the system",
+      "Installing the system",
+      "Setting up the system boot",
     ]);
   });
 
   it("says when the disk only boots the system", () => {
     expect(lines(driveUsedFor(drive({ partitions: [] }), [], true, false))).toEqual([
-      "Booting the system",
+      "Setting up the system boot",
     ]);
   });
 
@@ -210,8 +211,8 @@ describe("ExistingDataCell", () => {
       ],
     });
     expect(cell(config, device)).toEqual([
-      "An existing partition will be formatted",
-      "An existing partition may be shrunk",
+      "1 partition will be formatted",
+      "1 partition may be shrunk",
     ]);
   });
 

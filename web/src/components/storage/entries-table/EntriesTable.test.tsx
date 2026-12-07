@@ -175,7 +175,8 @@ describe("EntriesTable", () => {
       );
       installerRender(<EntriesTable />);
 
-      expect(row("sda")).toHaveTextContent("Installing and booting the system");
+      expect(row("sda")).toHaveTextContent("Installing the system");
+      expect(row("sda")).toHaveTextContent("Setting up the system boot");
     });
 
     it("reads quieter when nothing is planned on it yet", () => {
