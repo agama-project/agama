@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec  7 14:37:14 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Fixed a typo in the Avahi service configuration (the correct
+  HTTPS port is 443)
+
+-------------------------------------------------------------------
 Fri Nov 27 12:08:47 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
 
 - Fix 32 bits build (gh#agama-project/agama#4319):
