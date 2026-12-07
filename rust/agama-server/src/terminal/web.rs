@@ -43,7 +43,7 @@
 use aide::axum::ApiRouter;
 use axum::{
     extract::ws::{Message, WebSocket, WebSocketUpgrade},
-    http::{header, HeaderMap, StatusCode},
+    http::{header, HeaderMap, HeaderValue, StatusCode},
     response::{IntoResponse, Response},
     routing::get,
 };
@@ -95,21 +95,37 @@ enum ServerMessage {
 }
 
 /// Returns the axum service exposing the terminal WebSocket at `/ws`.
-pub fn terminal_service() -> ApiRouter {
-    ApiRouter::new().route("/ws", get(ws_handler))
+///
+/// * `cors_origin`: extra origin allowed to open the terminal, besides the
+///   server's own (the value given to `--enable-cors`). A wildcard (`*`) is ignored:
+///   the terminal never accepts arbitrary origins.
+pub fn terminal_service(cors_origin: Option<HeaderValue>) -> ApiRouter {
+    let allowed_origin = cors_origin.filter(|origin| origin != "*");
+    ApiRouter::new().route(
+        "/ws",
+        // A closure is used because axum handlers can only take extractors as arguments.
+        get(move |headers: HeaderMap, ws: WebSocketUpgrade| async move {
+            ws_handler(headers, ws, allowed_origin.as_ref()).await
+        }),
+    )
 }
 
-async fn ws_handler(headers: HeaderMap, ws: WebSocketUpgrade) -> Response {
+async fn ws_handler(
+    headers: HeaderMap,
+    ws: WebSocketUpgrade,
+    allowed_origin: Option<&HeaderValue>,
+) -> Response {
     // Browsers do not apply the same-origin policy to WebSocket handshakes, so
     // reject cross-origin ones (Cross-Site WebSocket Hijacking).
-    if !origin_allowed(&headers) {
+    if !origin_allowed(&headers, allowed_origin) {
         tracing::warn!("terminal: rejecting a cross-origin WebSocket connection");
         return StatusCode::FORBIDDEN.into_response();
     }
     ws.on_upgrade(handle_socket)
 }
 
-/// Checks that the request comes from the same origin as the server.
+/// Checks that the request comes from the same origin as the server, or from
+/// the explicitly allowed one (`--enable-cors`).
 ///
 /// Browsers always send `Origin` on WebSocket handshakes. Non-browser clients
 /// (e.g., the CLI) do not, and authenticate with a bearer token instead, so a
@@ -119,10 +135,13 @@ async fn ws_handler(headers: HeaderMap, ws: WebSocketUpgrade) -> Response {
 /// required by the WebSocket specification (RFC 6455), and on page scripts not
 /// being able to remove or forge it. A non-compliant browser omitting it would
 /// bypass this check.
-fn origin_allowed(headers: &HeaderMap) -> bool {
+fn origin_allowed(headers: &HeaderMap, allowed_origin: Option<&HeaderValue>) -> bool {
     let Some(origin) = headers.get(header::ORIGIN) else {
         return true;
     };
+    if allowed_origin == Some(origin) {
+        return true;
+    }
     let origin_authority = origin
         .to_str()
         .ok()

@@ -44,13 +44,18 @@ fn public_dir() -> PathBuf {
 /// Starts the web service (with the terminal route mounted) on a random,
 /// local port and returns the base "ws://..." URL for the terminal endpoint.
 async fn start_server() -> String {
+    start_server_with_cors(None).await
+}
+
+/// Same as [`start_server`], allowing the given origin (as `--enable-cors` does).
+async fn start_server_with_cors(cors_origin: Option<&str>) -> String {
     let config = ServiceConfig {
         jwt_secret: JWT_SECRET.to_string(),
         mcp_token: None,
     };
     let (events_tx, _) = channel(16);
     let router = MainServiceBuilder::new(events_tx, public_dir())
-        .add_service("/terminal", terminal_service())
+        .add_service("/terminal", terminal_service(cors_origin.map(|o| o.parse().unwrap())))
         .with_config(config)
         .build();
     // `axum::serve` needs a plain `axum::Router` rather than `aide`'s wrapper.
@@ -100,6 +105,24 @@ async fn test_rejects_cross_origin_connections() {
     let token = AuthToken::generate(JWT_SECRET).unwrap();
     let result = connect_with_origin(&url, &token.to_string(), "http://evil.example").await;
     assert!(result.is_err(), "a cross-origin connection was accepted");
+}
+
+#[tokio::test]
+async fn test_accepts_the_cors_origin() {
+    let url = start_server_with_cors(Some("http://allowed.example")).await;
+    let token = AuthToken::generate(JWT_SECRET).unwrap().to_string();
+    let allowed = connect_with_origin(&url, &token, "http://allowed.example").await;
+    assert!(allowed.is_ok(), "the --enable-cors origin was rejected");
+    let other = connect_with_origin(&url, &token, "http://evil.example").await;
+    assert!(other.is_err(), "another origin was accepted");
+}
+
+#[tokio::test]
+async fn test_ignores_the_wildcard_cors_origin() {
+    let url = start_server_with_cors(Some("*")).await;
+    let token = AuthToken::generate(JWT_SECRET).unwrap().to_string();
+    let result = connect_with_origin(&url, &token, "http://evil.example").await;
+    assert!(result.is_err(), "a wildcard --enable-cors let any origin in");
 }
 
 #[tokio::test]
