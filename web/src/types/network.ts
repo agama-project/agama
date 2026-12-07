@@ -378,6 +378,8 @@ type IEEE8021X = {
   identity?: string;
   password?: string;
   anonymousIdentity?: string;
+  peapVersion?: string;
+  peapLabel?: boolean;
 };
 
 type ConnectionOptions = {

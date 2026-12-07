@@ -73,11 +73,15 @@ export function toFormValues(network: WifiNetwork): Partial<FormValues> {
 /**
  * Builds a {@link Connection} from the validated form values.
  *
- * Only the values meaningful for the selected security are included.
+ * Only the values meaningful for the selected security are included. They are
+ * set on top of the network's existing connection, if any, so the settings the
+ * form does not show (e.g., the IP settings or the PEAP version) are kept.
  */
-export function buildPayload(formValues: FormValues): Connection {
-  return new Connection(formValues.ssid, {
+export function buildPayload(formValues: FormValues, connection?: Connection): Connection {
+  return new Connection(connection?.id ?? formValues.ssid, {
+    ...connection,
     wireless: new Wireless({
+      ...connection?.wireless,
       ssid: formValues.ssid,
       security: formValues.security,
       password: formValues.security === "wpa-psk" ? formValues.password : undefined,
@@ -86,6 +90,7 @@ export function buildPayload(formValues: FormValues): Connection {
     ieee8021x:
       formValues.security === "wpa-eap"
         ? {
+            ...connection?.ieee8021x,
             eap: [formValues.eapMethod],
             phase2Auth: formValues.eapPhase2Auth,
             identity: formValues.eapIdentity,

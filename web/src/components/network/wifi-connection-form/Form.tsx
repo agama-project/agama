@@ -104,9 +104,9 @@ function WifiConnectionFormContent({ initialNetwork }: WifiConnectionFormContent
   const { mutateAsync: updateConnection } = useConnectionMutation();
   const announce = useAnnounce();
 
+  const findNetwork = (ssid: string) => networks.find((n) => n.ssid === ssid);
   // Securities supported by the network with the given SSID, none for a public one.
-  const supportedSecurities = (ssid: string) =>
-    networks.find((n) => n.ssid === ssid)?.security ?? [];
+  const supportedSecurities = (ssid: string) => findNetwork(ssid)?.security ?? [];
 
   // useFormSubmit is initialized before useAppForm so we can pass onSubmitAsync
   // directly into the validators option — no mutation, no two-phase wiring.
@@ -114,7 +114,7 @@ function WifiConnectionFormContent({ initialNetwork }: WifiConnectionFormContent
     scrollOnSuccess: false,
     onSubmit: async (values) => {
       try {
-        await updateConnection(buildPayload(values));
+        await updateConnection(buildPayload(values, findNetwork(values.ssid)?.settings));
         navigate(NETWORK.root);
         return { patched: true as const };
       } catch (e) {

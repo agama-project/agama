@@ -23,7 +23,7 @@
 import React from "react";
 import { screen } from "@testing-library/react";
 import { getAnnouncements, installerRender, mockNavigateFn } from "~/test-utils";
-import { WifiNetworkStatus } from "~/types/network";
+import { Connection, ConnectionMethod, WifiNetworkStatus, Wireless } from "~/types/network";
 import WifiConnectionForm from "./Form";
 
 import type { UserEvent } from "@testing-library/user-event";
@@ -227,6 +227,38 @@ describe("WifiConnectionForm", () => {
       await user.click(screen.getByRole("button", { name: "Connect" }));
       await screen.findByText("Connection failed");
       expect(mockNavigateFn).not.toHaveBeenCalled();
+    });
+
+    it("keeps the settings of the existing connection that the form does not show", async () => {
+      mockUseWifiNetworks.mockReturnValue([
+        {
+          ...enterpriseNetwork,
+          status: WifiNetworkStatus.CONFIGURED,
+          settings: new Connection("Office", {
+            method4: ConnectionMethod.MANUAL,
+            wireless: new Wireless({ ssid: "Enterprise Network", security: "wpa-eap" }),
+            ieee8021x: { eap: ["peap"], identity: "bob", peapVersion: "1", peapLabel: true },
+          }),
+        },
+      ]);
+      const { user } = installerRender(<WifiConnectionForm />);
+      await user.type(screen.getByLabelText("User name"), "alice");
+      await user.type(screen.getByLabelText("Password"), "secret");
+      await user.click(screen.getByRole("button", { name: "Connect" }));
+      expect(mockUpdateConnection).toHaveBeenCalledWith(
+        expect.objectContaining({
+          id: "Office",
+          method4: ConnectionMethod.MANUAL,
+          ieee8021x: {
+            eap: ["peap"],
+            phase2Auth: "mschapv2",
+            identity: "alice",
+            password: "secret",
+            peapVersion: "1",
+            peapLabel: true,
+          },
+        }),
+      );
     });
 
     it("does not send the WPA password when the security no longer needs it", async () => {
