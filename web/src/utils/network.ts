@@ -36,6 +36,7 @@ import {
   IPAddress,
   Route,
   SecurityProtocols,
+  WirelessSecurity,
   portName,
 } from "~/types/network";
 import { _, N_, formatNumber } from "~/i18n";
@@ -72,6 +73,25 @@ const CONNECTION_STATE_LABELS: Record<ConnectionState, MarkedString> = {
  */
 const connectionStateLabel = (state: ConnectionState): TranslatedString =>
   _(CONNECTION_STATE_LABELS[state]);
+
+/**
+ * Translatable labels for Wi-Fi security protocols.
+ */
+const WIFI_SECURITY_LABELS: Partial<Record<WirelessSecurity, MarkedString>> = {
+  // TRANSLATORS: WiFi authentication mode
+  none: N_("None"),
+  // TRANSLATORS: WiFi authentication mode
+  "wpa-psk": N_("WPA & WPA2 Personal"),
+  // TRANSLATORS: WiFi authentication mode
+  "wpa-eap": N_("WPA & WPA2 Enterprise"),
+};
+
+/**
+ * Returns the translated label for a Wi-Fi security protocol, or the protocol itself when it
+ * has no label.
+ */
+const wifiSecurityLabel = (security: WirelessSecurity): string =>
+  WIFI_SECURITY_LABELS[security] ? _(WIFI_SECURITY_LABELS[security]) : security;
 
 /**
  * Translatable labels for device states.
@@ -395,6 +415,9 @@ const securityFromFlags = (
   if (rsnFlags > 0) {
     security.push(SecurityProtocols.RSN);
   }
+  if (wpaFlags & ApSecurityFlags.KEY_MGMT_PSK || rsnFlags & ApSecurityFlags.KEY_MGMT_PSK) {
+    security.push(SecurityProtocols.PSK);
+  }
   if (wpaFlags & ApSecurityFlags.KEY_MGMT_8021_X || rsnFlags & ApSecurityFlags.KEY_MGMT_8021_X) {
     security.push(SecurityProtocols._8021X);
   }
@@ -582,4 +605,5 @@ export {
   isValidIpPrefix,
   securityFromFlags,
   stringToIPInt,
+  wifiSecurityLabel,
 };

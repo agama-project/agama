@@ -23,7 +23,7 @@
 import React from "react";
 import ConnectionForm from "~/components/network/connection-form/Form";
 import NetworkPage from "~/components/network/NetworkPage";
-import WifiConnectionForm from "~/components/network/WifiConnectionForm";
+import WifiConnectionForm from "~/components/network/wifi-connection-form/Form";
 import ConnectionPage from "~/components/network/ConnectionPage";
 import { Route } from "~/types/routes";
 import { NETWORK as PATHS } from "~/routes/paths";

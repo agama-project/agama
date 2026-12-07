@@ -74,6 +74,19 @@ enum ApSecurityFlags {
  */
 type ConnectionBindingMode = "none" | "iface" | "mac";
 
+/**
+ * The security of a wireless connection, as named by NetworkManager
+ *  - "none":                No encryption or WEP.
+ *  - "owe":                 Opportunistic Wireless Encryption.
+ *  - "ieee8021x":           Dynamic WEP.
+ *  - "wpa-psk":             WPA2 + WPA3 Personal.
+ *  - "sae":                 WPA3 Personal only.
+ *  - "wpa-eap":             WPA2 + WPA3 Enterprise.
+ *  - "wpa-eap-suite-b-192": WPA3 Enterprise only.
+ */
+type WirelessSecurity =
+  "none" | "owe" | "ieee8021x" | "wpa-psk" | "sae" | "wpa-eap" | "wpa-eap-suite-b-192";
+
 enum BondMode {
   BALANCE_ROUND_ROBIN = "balance-rr",
   ACTIVE_BACKUP = "active-backup",
@@ -156,6 +169,7 @@ enum SecurityProtocols {
   WEP = "WEP",
   WPA = "WPA1",
   RSN = "WPA2",
+  PSK = "PSK",
   _8021X = "802.1X",
 }
 
@@ -356,6 +370,7 @@ type APIConnection = {
   method4?: string;
   method6?: string;
   wireless?: Wireless;
+  ieee8021x?: IEEE8021X;
   status: ConnectionStatus;
   state?: ConnectionState;
   persistent: boolean;
@@ -364,7 +379,7 @@ type APIConnection = {
 type WirelessOptions = {
   ssid?: string;
   password?: string;
-  security?: string;
+  security?: WirelessSecurity;
   hidden?: boolean;
   mode?: string;
 };
@@ -372,7 +387,7 @@ type WirelessOptions = {
 class Wireless {
   ssid: string;
   password?: string;
-  security?: string;
+  security?: WirelessSecurity;
   hidden?: boolean = false;
   mode: string = "infrastructure";
 
@@ -425,6 +440,16 @@ type Vlan = {
   flags?: VlanFlag[];
 };
 
+type IEEE8021X = {
+  eap: string[];
+  phase2Auth?: string;
+  identity?: string;
+  password?: string;
+  anonymousIdentity?: string;
+  peapVersion?: string;
+  peapLabel?: boolean;
+};
+
 type ConnectionOptions = {
   iface?: string;
   macAddress?: string;
@@ -436,6 +461,7 @@ type ConnectionOptions = {
   method4?: ConnectionMethod;
   method6?: ConnectionMethod;
   wireless?: Wireless;
+  ieee8021x?: IEEE8021X;
   bond?: Bond;
   bridge?: Bridge;
   vlan?: Vlan;
@@ -474,6 +500,7 @@ class Connection {
   vlan?: Vlan;
   port?: PortSettings;
   wireless?: Wireless;
+  ieee8021x?: IEEE8021X;
   persistent: boolean;
 
   constructor(id: string, options?: ConnectionOptions) {
@@ -993,6 +1020,7 @@ export type {
   PortSettings,
   Bridge,
   Vlan,
+  IEEE8021X,
   ConnectionBindingMode,
   ConnectionOptions,
   APIDevice,
@@ -1004,4 +1032,5 @@ export type {
   Route,
   APIRoute,
   WifiNetwork,
+  WirelessSecurity,
 };
