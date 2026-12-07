@@ -103,6 +103,11 @@ translations:
       MicroOS poskytuje transakčné (atomické) aktualizácie na koreňovom
       súborovom systéme btrfs, ktorý je len na čítanie. Ako distribúcia s
       rolujúcim vydaním je softvér vždy aktuálny.
+    su: Distribusi anu gancang sarta ringkes, dirancang husus pikeun ngajalankeun
+      beban gawé kontainer kalawan administrasi jeung patching otomatis.
+      openSUSE MicroOS nyayogikeun apdet transaksional (atomik) dina sistem
+      berkas root btrfs anu sipatna read-only (ngan bisa dibaca). Salaku
+      distribusi rolling release, parangkat lunakna bakal salawasna panganyarna.
     sv: En snabb, liten distribution utformad för att vara värd för
       arbetsbelastningar i behållare med automatiserad administration och
       patchning. openSUSE MicroOS tillhandahåller transaktionella (atomära)

@@ -82,6 +82,10 @@ translations:
     sk: Experimentálne a trochu pomalšie rolujúce vydanie openSUSE navrhnuté tak,
       aby sa aktualizovalo menej často ako Tumbleweed, ale častejšie ako Leap,
       bez nútenia používateľov vyberať si medzi "stabilnými" a novšími balíkmi.
+    su: Vérsi rolling release openSUSE anu sipatna ékspériméntal sarta rada langkung
+      laun, dirancang sangkan apdetna langkung jarang batan Tumbleweed tapi
+      langkung sering batan Leap—tanpa maksa pamaké milih antara pakét anu
+      "stabil" jeung pakét anu langkung anyar.
     sv: En experimentell och något långsammare rullande utgåva av openSUSE utformad
       för att få nya paketuppdateringar mer sällan än Tumbleweed men oftare än
       Leap utan att tvinga användarna att välja mellan "stabila" eller nyare
