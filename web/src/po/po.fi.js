@@ -6,11 +6,8 @@ export default {
   " Timezone selection": [
     " Aikavyöhykkeen valinta"
   ],
-  "\"%s\"": [
-    "\"%s\""
-  ],
   "\"%s\" does not exist or is no longer available.": [
-    "”%s” ei ole enää olemassa tai saatavilla."
+    "\"%s\" ei ole olemassa tai se ei ole enää käytettävissä."
   ],
   "%1$s (%2$s)": [
     "%1$s (koko %2$s)"
@@ -26,7 +23,7 @@ export default {
     "%1$s luodaan osioina levylle %2$s"
   ],
   "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
-    "%1$s sisältää edelleen LVM-ryhmän ”%2$s” sekä käynnistämiseen tarvittavat osiot"
+    "%1$s sisältää edelleen LVM-ryhmän \"%2$s\" sekä käynnistykseen tarvittavat osiot"
   ],
   "%d of %d": [
     "%d / %d"
@@ -44,7 +41,7 @@ export default {
     "%s on rekisteröity alla olevilla tiedoilla."
   ],
   "%s is an immutable system with atomic updates. It uses a read-only Btrfs file system updated via snapshots.": [
-    "%s on muuttumaton, atomisilla päivityksillä varustettu järjestelmä. Se käyttää kirjoitussuojattua, tilannevedoksilla päivitettävää Btrfs-tiedostojärjestelmää."
+    "%s on muuttumaton järjestelmä, jossa on atomiset päivitykset. Se käyttää kirjoitussuojattua tilannekuvilla päivitettävää Btrfs-tiedostojärjestelmää."
   ],
   "%s logo": [
     "%s -logo"
@@ -54,7 +51,7 @@ export default {
     "%s luodaan loogisina taltioina"
   ],
   "%s will still contain the configured LVM groups and any partition needed to boot": [
-    "%s sisältää edelleen määritellyt LVM-ryhmät sekä käynnistämiseen tarvittavat osiot"
+    "%s sisältää edelleen määritetyt LVM-ryhmät sekä käynnistykseen tarvittavat osiot"
   ],
   "%s with %d partitions": [
     "%s-osiotaulu, %d osiota"
@@ -69,7 +66,7 @@ export default {
     "%1$s kooltaan välillä %2$s - %3$s tullaan luomeelle kohteelle %4$s jos mahdollista"
   ],
   "A file system will be used for the whole device": [
-    "Tiedostojärjestelmää tullaan käyttämään koko laitteelle"
+    "Tiedostojärjestelmää käytetään koko laitteelle"
   ],
   "A generic minimum size of %1$s will be used for the new %2$s": [
     "Yleistä minimikokoa %1$s tullaan käyttämään uudelle laitteelle %2$s"
@@ -167,16 +164,16 @@ export default {
     "Osoitteiden tietoluettelo"
   ],
   "Adjust the settings below to make the new system fit into the available space.": [
-    "Muuta alla olevia asetuksia mahdollistaaksesi riittävän tilan löytymisen uudelle järjestelmälle."
+    "Säädä alla olevia asetuksia, jotta uusi järjestelmä mahtuu käytettävissä olevaan tilaan."
   ],
   "All conflicts have been resolved, or none were detected. You can safely continue with your setup.": [
-    "Kaikki konfliktit on ratkaistu, tai yhtään ei havaittu. Asennusta voidaan jatkaa turvallisesti."
+    "Kaikki ristiriidat on ratkaistu, tai yhtään ei havaittu. Asennusta voidaan jatkaa turvallisesti."
   ],
   "All content not configured to be mounted will be deleted": [
-    "Kaikki sisältö, joita ei ole asetettu liitettäväksi, tullaan poistamaan"
+    "Poistetaan kaikki sisältö, jota ei ole asetettu liitettäväksi"
   ],
   "All content will be deleted": [
-    "Kaikki sisältö tullaan poistamaan"
+    "Kaikki sisältö poistetaan"
   ],
   "All fields are required": [
     "Kaikki kentät vaaditaan"
@@ -186,6 +183,9 @@ export default {
   ],
   "Allow growing": [
     "Salli suureneminen"
+  ],
+  "Allow shrinking": [
+    "Salli pienentäminen"
   ],
   "Alongside defining the first user, authentication methods for the root user can be configured.": [
     "Ensimmäisen käyttäjän lisäksi on mahdollista määrittää pääkäyttäjän (root) tunnistautumistavat."
@@ -201,10 +201,10 @@ export default {
     "Olemassa olevia osioita käytetään kohteelle %s"
   ],
   "Any existing partition will be removed and all data in the disk will be lost.": [
-    "Kaikki olemassa olevat osiot tullaan poistamaan ja levyn tiedot menetetään."
+    "Kaikki olemassa olevat osiot poistetaan ja levyn tiedot menetetään."
   ],
   "Any partition needed to boot will be configured.": [
-    "Kaikkien käynnistämiseen käytettävien osioiden asetukset tehdään."
+    "Kaikki käynnistykseen tarvittavat osiot määritetään."
   ],
   "Apply selected solution": [
     "Toteuta valittu ratkaisu"
@@ -283,7 +283,7 @@ export default {
     "Ennen asennuksen käynnistämistä sinun tulee ratkaista seuraavat ongelmat:"
   ],
   "Below %s devices are offline and cannot be formatted.": [
-    "Alla olevat %s laitteet eivät ole kytketty ja niitä ei voi alustaa."
+    "Alla olevia %s-laitteita ei ole kytketty, eikä niitä voi alustaa."
   ],
   "Beta": [
     "Beta"
@@ -310,13 +310,13 @@ export default {
     "Btrfs"
   ],
   "Btrfs with snapshots": [
-    "Btrfs tilannevedoksilla"
+    "Btrfs tilannekuvilla"
   ],
   "Cancel": [
-    "Peru"
+    "Peruuta"
   ],
   "Cannot be changed in remote installation": [
-    "Ei voi muuttaa etäasennuksessa"
+    "Ei voida muuttaa etäasennuksessa"
   ],
   "Cannot connect to Agama server": [
     "Agama-palvelimeen ei yhteyttä"
@@ -331,7 +331,7 @@ export default {
     "Muuta"
   ],
   "Change Language": [
-    "Vaihda kieltä"
+    "Vaihda Kieltä"
   ],
   "Change boot options": [
     "Muuta käynnistysvalintoja"
@@ -361,13 +361,13 @@ export default {
     "Muuta valintoja"
   ],
   "Change the file system or mount point": [
-    "Vaihda tiedostojärjestelmää tai liitoskohtaa"
+    "Muuta tiedostojärjestelmää tai liitospistettä"
   ],
   "Channel ID": [
     "Kanavatunniste"
   ],
   "Check the %d planned actions": [
-    "Tarkista %d suunniteltua toimintoa"
+    "Tarkista %d suunniteltua toimenpidettä"
   ],
   "Check the authentication parameters.": [
     "Tarkista tunnistautumisasetukset."
@@ -397,13 +397,13 @@ export default {
     "Tyhjennä syöte"
   ],
   "Clear selected mount point": [
-    "Tyhjennä valittu liitoskohta"
+    "Tyhjennä valittu liitospiste"
   ],
   "Close": [
     "Sulje"
   ],
   "Collapse the list of planned actions": [
-    "Supista suunniteltujen toimintojen luettelo"
+    "Supista suunniteltujen toimenpiteiden luettelo"
   ],
   "Configuration out of sync": [
     "Asetukset eivät ajan tasalla"
@@ -415,7 +415,7 @@ export default {
     "Asetuksia ei voida ladata tai ne eivät ole kelvollisia"
   ],
   "Configure DASD": [
-    "Tee DASD-asetukset"
+    "Määritä DASD"
   ],
   "Configure LVM Volume Group": [
     "Tee LVM-taltioryhmän asetukset"
@@ -430,13 +430,13 @@ export default {
     "Laitteen asetusvalikko"
   ],
   "Configure iSCSI": [
-    "Tee iSCSI-asetukset"
+    "Määritä iSCSI"
   ],
   "Configure partition at %s": [
     "Teen osion %s asetukset"
   ],
   "Configure zFCP": [
-    "Tee zFCP-asetukset"
+    "Määritä zFCP"
   ],
   "Configured for installation only": [
     "Asetukset tehty vain asennuksen ajaksi"
@@ -487,7 +487,7 @@ export default {
     "Yhteyden tiedot"
   ],
   "Connection is available to all devices.": [
-    "Yhteys on saatavilla kaikille laitteille."
+    "Yhteys on käytettävissä kaikille laitteille."
   ],
   "Connection is bound to MAC address %s.": [
     "Yhteys on sidottu MAC-osoitteseen %s."
@@ -496,7 +496,7 @@ export default {
     "Yhteys on sidottu laitteeseen %s."
   ],
   "Connection not found or lost": [
-    "Yhetyttä ei ole tai se on väinnyt"
+    "Yhetyttä ei löytynyt tai se on kadonnut"
   ],
   "Content": [
     "Sisältö"
@@ -523,10 +523,10 @@ export default {
     "Luo LVM-taltioryhmä %s"
   ],
   "Create LVM volume group on %s": [
-    "Luo LVM-taltioryhmä kohteelle %s"
+    "Luo LVM-taltioryhmä levylle %s"
   ],
   "Create another LVM volume group on %s": [
-    "Luo ylimääräinen LVM-taltioryhmä kohteelle %s"
+    "Luo toinen LVM-taltioryhmä levylle %s"
   ],
   "Create user": [
     "Luo käyttäjä"
@@ -595,7 +595,7 @@ export default {
     "Määritelty (piilotettu)"
   ],
   "Delete": [
-    "Poisto"
+    "Poista"
   ],
   "Delete current content": [
     "Poista nykyinen sisältö"
@@ -661,7 +661,7 @@ export default {
     "Levyt"
   ],
   "Do not configure": [
-    "Älä tee asetuksia"
+    "Älä määritä"
   ],
   "Do not format %s and keep the data": [
     "Älä alusta kohdetta %s ja säilytä tiedot"
@@ -673,7 +673,7 @@ export default {
     "Lataa lokit"
   ],
   "During installation, several actions will be performed to setup the layout shown at the table below.": [
-    "Useita toimintoja tullaan suorittamaan asennuksen aikana alla olevan taulukon mukaisesti."
+    "Useita toimenpiteirä tullaan suorittamaan asennuksen aikana alla olevan taulukon mukaisesti."
   ],
   "Edit": [
     "Muokkaa"
@@ -733,7 +733,7 @@ export default {
     "Syötä nimi"
   ],
   "Enter a name for the volume group.": [
-    "Syötä taltioryhmän nimi."
+    "Anna taltioryhmälle nimi."
   ],
   "ExFAT": [
     "ExFAT"
@@ -745,10 +745,10 @@ export default {
     "Erinomainen signaali"
   ],
   "Expiration date": [
-    "Vanhentumispäivä"
+    "Vanhentumispäivämäärä"
   ],
   "Ext2": [
-    "Ext2"
+    ""
   ],
   "Ext3": [
     "Ext3"
@@ -774,7 +774,7 @@ export default {
     "FAT"
   ],
   "Failed to calculate a storage layout": [
-    "Tallennustilan määritysten laskeminen ei onnistunut"
+    "Tallennustila-asetelman laskeminen epäonnistui"
   ],
   "File system": [
     "Tiedostojärjestelmä"
@@ -786,7 +786,7 @@ export default {
     "Tiedostojärjestelmät"
   ],
   "Filter by description or keymap code": [
-    "Suodata kuvauksen tai näppäinkartan koodilla"
+    "Suodata kuvauksen tai näppäinasettelukoodin perusteella"
   ],
   "Filter by language, territory or locale code": [
     "Suodata kielen, alueen tai lokaalikoodin mukaan"
@@ -795,13 +795,13 @@ export default {
     "Suodata ohjelmistoryhmän nimen tai kuvauksen perusteella"
   ],
   "Filter by territory, time zone code or UTC offset": [
-    "Suodata alueen, aikavyöhykoodin tai UTC-aikaeron mukaan"
+    "Suodata alueen, aikavyöhykekoodin tai UTC-aikaeron mukaan"
   ],
   "Find space": [
     "Vapauta tilaa"
   ],
   "Find space in %s": [
-    "Vapauta tilaa kohteessa %s"
+    "Etsi tilaa kohteessa %s"
   ],
   "Finish": [
     "Valmis"
@@ -813,7 +813,7 @@ export default {
     "Ensimmäinen käyttäjä"
   ],
   "For more advanced needs, users can switch to this full-page, dedicated path version that provides more space for detailed views, additional columns, filters, and extended functionality.": [
-    "Edistyneempiin tarpeisiin voidaan vaihtaa koko sivun kokoinen versio käyttöön, joka tarjoaa enemmän tilaa tiedoille, lisäsarakkeita, suodattimia ja lisätoimintoja."
+    "Vaativampia tarpeita varten käyttäjät voivat siirtyä tähän koko sivun kattavaan, erilliseen näkymään, joka tarjoaa enemmän tilaa yksityiskohtaisille näkymille, lisäsarakkeille, suodattimille ja laajennetuille toiminnoille."
   ],
   "Format": [
     "Alusta"
@@ -852,7 +852,7 @@ export default {
     "Alustetaan DASD-laitteita"
   ],
   "Full Disk Encryption (FDE) allows to protect the information stored at the new file systems, including data, programs, and system files.": [
-    "Koko levyn salaus (FDE) mahdollistaa uusien tiedostojärjestelmien tietojen, kuten datan, ohjelmistojen ja järjestelmätiedostojen, turvaamisen."
+    "Koko levyn salaus (Full Disk Encryption, FDE) mahdollistaa uusissa tiedostojärjestelmissä säilytettävien tietojen – mukaan lukien datan, ohjelmien ja järjestelmätiedostojen – suojaamisen."
   ],
   "Full name": [
     "Koko nimi"
@@ -883,7 +883,7 @@ export default {
     "Piilota yksityiskohdat"
   ],
   "Hostname": [
-    "Verkkonimi"
+    "Isäntänimi"
   ],
   "Hostname could not be updated": [
     "Verkkonimeä ei voi päivittää"
@@ -892,7 +892,7 @@ export default {
     "Verkkonimi päivitetty"
   ],
   "I have read and accept the [license] for %s": [
-    "Olen lukenut ja hyväksyn [lisenssin] tuotteelle %s"
+    "Olen lukenut ja hyväksyn [käyttöoikeussopimuksen] tuotteelle %s"
   ],
   "IP Address": [
     "IP-osoite"
@@ -922,7 +922,7 @@ export default {
     "Jos jatkat, kiintolevyn osioita muokataan asennusasetusten mukaisesti."
   ],
   "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
-    "Jos haluat poistaa tämän tarkistuksen, määritä \"inst.ay_check=0\" Linux-ytimen komentoriville"
+    "Jos haluat poistaa tämän tarkistuksen käytöstä, määritä ytimen komentorivillä ”inst.ay_check=0”"
   ],
   "In progress": [
     "Käynnissä"
@@ -991,7 +991,7 @@ export default {
     "Asennus vie tilaa %s."
   ],
   "Installed system may not have network connections": [
-    "Asennetussa järjestelmässä ei välttämättä ole verkkoyhteyttä"
+    "Asennetussa järjestelmässä ei välttämättä ole verkkoyhteyksiä"
   ],
   "Installing a broken package affects system stability and is a big security risk!": [
     "Rikkinäisen paketin asentaminen vaikuttaa järjestelmän vakauteen ja on iso tietoturvariski!"
@@ -1000,7 +1000,7 @@ export default {
     "Asennetaan järjestelmää, ole hyvä ja odota..."
   ],
   "Interface": [
-    "Käyttöliittymä"
+    "Liitäntä"
   ],
   "Invalid storage settings": [
     "Virheelliset tallennustilan asetukset"
@@ -1009,40 +1009,40 @@ export default {
     "IP-etuliite tai verkkomaski"
   ],
   "Issue date": [
-    "Myöntämispäivä"
+    "Myöntämispäivämäärä"
   ],
   "Issuer": [
     "Myöntäjä"
   ],
   "It doesn't exist or can't be reached.": [
-    "Se ei joko ole olemassa tai saavutettavissa."
+    "Sitä ei ole olemassa tai sitä ei voi tavoittaa."
   ],
   "It is chosen for booting": [
-    "Se on valittu käynnistämiseen"
+    "Se on valittu käynnistykseen"
   ],
   "It is chosen for booting and for some LVM groups": [
-    "Se on valittu käynnistämiseenja joitain LVM-ryhmiä varten"
+    "Se on valittu käynnistykseen ja joillekin LVM-ryhmille"
   ],
   "It is chosen for booting and for the LVM group '%s'": [
-    "Se on valittu käynnistämiseenja LVM-ryhmää ”%s” varten"
+    "Se on valittu käynnistykseen ja LVM-ryhmälle '%s'"
   ],
   "It is chosen for some LVM groups": [
-    "Se on valittu LVM-ryhmiä varten"
+    "Se on valittu joillekin LVM-ryhmille"
   ],
   "It is chosen for the LVM group '%s'": [
-    "Se on LVM-ryhmää ”%s” varten"
+    "Se on valittu LVM-ryhmälle '%s'"
   ],
   "It is not possible to allocate space for %s.": [
-    "Kohteelle %s ei ole mahdollista varata tilaa."
+    "Liitospisteelle %s ei ole mahdollista varata tilaa."
   ],
   "It is not possible to allocate space for the boot partition and for %s.": [
-    "Käynnistysosiolle ja kohteelle %s ei ole mahdollista varata tilaa."
+    "Käynnistysosiolle ja liitospisteelle %s ei ole mahdollista varata tilaa."
   ],
   "It is not possible to install the system with the current configuration. Adjust the settings below.": [
-    "Järjestelmää ei voi asentaa nykyisillä asetuksilla. Muuta asetuksia alta."
+    "Järjestelmää ei voi asentaa nykyisillä määrityksillä. Muuta alla olevia asetuksia."
   ],
   "It is offline and must be activated before formatting it.": [
-    "Se ei ole kytketty ja tulee aktivoida ennen alustusta."
+    "Sitä ei ole kytketty ja se tulee aktivoida ennen alustusta."
   ],
   "It may take some time.": [
     "Odota hetki."
@@ -1054,7 +1054,7 @@ export default {
     "Näppäimistö"
   ],
   "Keyboard layout": [
-    "Näppäimistön asettelu"
+    "Näppäimistöasettelu"
   ],
   "Keyboard selection": [
     "Näppäimistön valinta"
@@ -1111,7 +1111,7 @@ export default {
     "Kirjautuminen %s"
   ],
   "Login form": [
-    "Kirjautuminen"
+    "Kirjautumislomake"
   ],
   "Logout": [
     "Kirjaudu ulos"
@@ -1138,7 +1138,7 @@ export default {
     "Minimikanava"
   ],
   "Mode": [
-    "Tapa"
+    "Toimintatila"
   ],
   "Modify settings and physical volumes": [
     "Muuta asetuksia ja fyysisiä taltioita"
@@ -1170,28 +1170,28 @@ export default {
     "Lisäksi seuravat osiot luodaan tai liitetään"
   ],
   "Mount Point": [
-    "Liitoskohta"
+    "Liitospiste"
   ],
   "Mount RAID %s": [
-    "Liitäs RAID %s"
+    "Liitä RAID %s"
   ],
   "Mount disk %s": [
     "Liitä levy %s"
   ],
   "Mount point": [
-    "Liitoskohta"
+    "Liitospiste"
   ],
   "Mount point mode": [
-    "Liitoskohdan tilavalinta"
+    "Liitospisteen toimintatila"
   ],
   "Mount point options": [
     "Liitoskohdan valinnat"
   ],
   "Mount point toggle": [
-    "Liitoskohdan tila"
+    "Liitospisteen kytkin"
   ],
   "Move mount points": [
-    "Siirrä liitoskohtia"
+    "Siirrä liitospisteitä"
   ],
   "Move the mount points currently configured at the selected disks to logical                   volumes of this volume group.": [
     "Siirrä nykyisten valittujen levyjen asetettuja liitoskohtia tämän                   taltioryhmän loogisille taltioille."
@@ -1230,10 +1230,10 @@ export default {
     "Ei"
   ],
   "No DASD devices were found in this machine.": [
-    "DASD-laitteita ei löydy tältä koneelta."
+    "DASD-laitteita ei löytynyt tältä koneelta."
   ],
   "No Wi-Fi networks were found": [
-    "Wi-Fi-verkkoja ei löydy"
+    "Wi-Fi-verkkoja ei löytynyt"
   ],
   "No additional partitions will be created": [
     "Ylimääräisiä osioita ei luoda"
@@ -1254,13 +1254,13 @@ export default {
     "Laitetta ei ole vielä valittu"
   ],
   "No devices available": [
-    "Laitteita ei saatavilla"
+    "Ei laitteita saatavilla"
   ],
   "No devices configured yet": [
-    "Laitteiden asetuksia ei ole tehty"
+    "Laitteita ei ole vielä määritetty"
   ],
   "No devices found": [
-    "Laitteita ei löydy"
+    "Laitteita ei löytynyt"
   ],
   "No iSCSI Boot Firmware Table (iBFT) found. The initiator can be configured manually.": [
     "iSCSI Boot Firmware Table (iBFT):tä ei löydy. Alullepanija (initiator) voidaan määrittää käsin."
@@ -1272,7 +1272,7 @@ export default {
     "Loogisia taltioita ei ole vielä määritetty"
   ],
   "No partitions will be automatically configured for booting. Use with caution.": [
-    "Käynnistämiseen käytettäviä osioita ei ole automaattisesti otettu käyttöön. Käytä tällaisia asetuksia varoen."
+    "Käynnistystä varten ei määritetä automaattisesti mitään osioita. Käytä varoen."
   ],
   "No support is planned.": [
     "Tukea ei ole suunniteltu."
@@ -1281,7 +1281,7 @@ export default {
     "Käyttäjää ei ole vielä määritetty."
   ],
   "No wired connections were found": [
-    "Kiinteitä yhteyksiä ei löydy"
+    "Kiinteitä yhteyksiä ei löytynyt"
   ],
   "No zFCP controllers found.": [
     "zFCP-ohjaimia ei löydy."
@@ -1293,16 +1293,16 @@ export default {
     "Ei mitään"
   ],
   "None of the keymaps match the filter.": [
-    "Yksikään näppäinkartta ei täsmää suodattimeen."
+    "Yksikään näppäinasettelu ei vastaa suodatinta."
   ],
   "None of the locales match the filter.": [
-    "Yksikään lokaaleista ei täsmää suodattimeen."
+    "Yksikään lokaaleista ei vastaa suodatinta."
   ],
   "None of the patterns match the filter.": [
     "Yksikään ohjelmistoryhmä ei vastaa suodatinta."
   ],
   "None of the time zones match the filter.": [
-    "Yksikään aikavyöhykkeistä ei täsmää suodattimeen."
+    "Yksikään aikavyöhykkeistä ei vastaa suodatinta."
   ],
   "None set": [
     "Ei asetettu"
@@ -1311,7 +1311,7 @@ export default {
     "Ei saatavilla"
   ],
   "Not configured yet": [
-    "Asetuksia ei ole vielä tehty"
+    "Ei vielä määritetty"
   ],
   "Not defined": [
     "Ei määritelty"
@@ -1323,10 +1323,10 @@ export default {
     "Tämä ei ole mahdollista tällä kokoonpanolla. Napsauta oppiaksesi lisää aiheesta."
   ],
   "Not protected network": [
-    "Ei suojattu verkko"
+    "Suojaamaton verkko"
   ],
   "Not selected yet": [
-    "Ei valittu vielä"
+    "Ei vielä valittu"
   ],
   "Not supported (%s)": [
     "Ei tuettu (%s)"
@@ -1338,10 +1338,10 @@ export default {
     "Käytettävissä vain kohteen mukaan tunnistautumisen kanssa"
   ],
   "Only reused partitions and space not assigned to any partition will be used.": [
-    "Vain uudelleenkäytettyjä osioita sekä varaamatonta tilaa tullaan käyttämään."
+    "Käytetään vain uudelleenkäytettyjä osioita sekä tilaa, jota ei ole varattu millekään osiolle."
   ],
   "Only reused partitions will be used.": [
-    "Vain uudelleenkäytettyjä osioita tullaan käyttämään."
+    "Käytetään vain uudelleenkäytettyjä osioita."
   ],
   "Options toggle": [
     "Valinnat-tila"
@@ -1359,37 +1359,37 @@ export default {
     "Paketin asennus epäonnistui"
   ],
   "Partition Info": [
-    "Osion tiedot"
+    "Osion Tiedot"
   ],
   "Partitions needed for booting will also be adapted": [
-    "Myös käynnistämiseen tarvittavia osioita mukautetaan"
+    "Myös käynnistykseen tarvittavia osioita mukautetaan"
   ],
   "Partitions needed for booting will remain at %s": [
-    "Käynnistämiseen tarvittavat osiot säilyvät levyllä %s"
+    "Käynnistykseen tarvittavat osiot säilyvät levyllä %s"
   ],
   "Partitions that are not reused will be removed and that data will be lost.": [
-    "Osiot, joita ei uudelleenkäytetä, tullaan poistamaan ja niiden tiedot menetetään."
+    "Osiot, joita ei uudelleenkäytetä, poistetaan ja niiden tiedot menetetään."
   ],
   "Partitions that are not reused will be resized as needed.": [
-    "Osioiden, joita ei uudelleenkäytetä, kokoja tullaan muuttamaan tarpeen mukaan."
+    "Osioiden, joita ei uudelleenkäytetä, kokoja muutetaan tarvittaessa."
   ],
   "Partitions that are not reused would be resized if needed.": [
-    "Osioiden, joita ei uudelleenkäytetä, kokoja muutetaan tarpeen mukaan."
+    "Osioiden, joita ei uudelleenkäytetä, kokoja muutettaisiin tarvittaessa."
   ],
   "Partitions to boot will be allocated at the following device.": [
-    "Käynnistämiseen tarvittavat osiot otetaan käyttöön seuraavalta laitteelta."
+    "Käynnistykseen tarvittavat osiot varataan seuraavalta laitteelta."
   ],
   "Partitions to boot will be allocated at the installation disk %s.": [
-    "Käynnistämiseen tarvittavat osiot otetaan käyttöön asennuslevyltä %s."
+    "Käynnistykseen tarvittavat osiot varataan asennuslevylle. %s."
   ],
   "Partitions to boot will be allocated at the installation disk.": [
-    "Käynnistämiseen tarvittavat osiot otetaan käyttöön asennuslevyltä."
+    "Käynnistykseen tarvittavat osiot varataan asennuslevylle."
   ],
   "Partitions to host \"system\" will be created if needed.": [
-    "Järjestelmätiedostojen tarvitsemat osiot luodaan tarvittaessa."
+    "Tarvittaessa luodaan ”järjestelmän” isännöintiin tarvittavat osiot."
   ],
   "Partitions will be used and created for %s": [
-    "Osioita tullaan luomaan ja käyttämään liitoskohdalle %s"
+    "Luodaan ja käytetään osioita liitospisteille %s"
   ],
   "Password": [
     "Salasana"
@@ -1422,7 +1422,7 @@ export default {
     "Tarkista onko se käynnissä."
   ],
   "Please, perform an iSCSI discovery in order to find available iSCSI targets.": [
-    "Käytä iSCSI-havaitsemistoimintoa saatavilla olevien iSCSI-kohteiden löytämiseksi."
+    "Suorita iSCSI-etsintä löytääksesi käytettävissä olevat iSCSI-kohteet."
   ],
   "Please, provide its password to log in to the system.": [
     "Kirjoita salasana jota käytetään järjestelmään kirjautumiseen."
@@ -1482,10 +1482,10 @@ export default {
     "Rekisteröi"
   ],
   "Register using SUSE server": [
-    "Rekisteröi SUSE-palvelinta käyttämällä"
+    "Rekisteröi käyttämällä SUSE-palvelinta"
   ],
   "Register using a custom registration server": [
-    "Rekisteröi käyttäen mukautettua rekisteröintipalvelinta"
+    "Rekisteröi käyttämällä mukautettua rekisteröintipalvelinta"
   ],
   "Registration": [
     "Rekisteröinti"
@@ -1518,13 +1518,13 @@ export default {
     "Poista"
   ],
   "Remove the configuration for this disk": [
-    "Poista tämän levyn asetukset"
+    "Poista tämän levyn määritykset"
   ],
   "Repository load failed": [
     "Asennuslähteen lataaminen epäonnistui"
   ],
   "Rescan devices": [
-    "Tutki laitteet uudelleen"
+    "Hae laitteet uudelleen"
   ],
   "Reset to defaults": [
     "Palauta oletuksiin"
@@ -1533,13 +1533,13 @@ export default {
     "Palauta oletusasetukset"
   ],
   "Resource not found or lost": [
-    "Resrussia ei löydy tai se on menetetty"
+    "Resurssia ei löytynyt, tai se on kadonnut"
   ],
   "Result": [
     "Tulos"
   ],
   "Reused partitions will not be shrunk": [
-    "Uudelleenkäytettyjä osioita ei tulla pienentämään"
+    "Uudelleenkäytettyjä osioita ei pienennetä"
   ],
   "Review and fix": [
     "Tutki ja korjaa"
@@ -1602,13 +1602,13 @@ export default {
     "Valitse levy jonka asetukset tehdään"
   ],
   "Select a disk to create %s": [
-    "Valitse levy jolle luodaan liitoskohta %s"
+    "Valitse levy liitospisteen %s luomista varten"
   ],
   "Select a disk to define partitions or to mount": [
     "Valitse levy osioiden määrittämiseen tai liittämiseen"
   ],
   "Select a disk to format as %s": [
-    "Valitse levy joka alustetaan liitoskohtaan %s"
+    "Valitse levy alustettavaksi liitospisteeseen %s"
   ],
   "Select a disk to install the system": [
     "Valitse levy jolle järjestelmä asennetaan"
@@ -1629,16 +1629,16 @@ export default {
     "Valitse vähintään yksi levy."
   ],
   "Select devices to enable bulk actions.": [
-    "Valitse laitteita massatoimintojen toteuttamiseen."
+    "Valitse laitteita ottaaksesi joukkotoiminnot käyttöön."
   ],
   "Select or enter a mount point": [
-    "Valitse tai syötä liitoskohta"
+    "Valitse tai syötä liitospiste"
   ],
   "Select or enter a mount point that is not already assigned to another device": [
-    "Valitse tai syötä kelvollinen liitoskohtaa joka ei ole jo toisen laitteen käytössä"
+    "Valitse tai syötä liitospiste, jota ei ole vielä määritetty toiselle laitteelle"
   ],
   "Select or enter a valid mount point": [
-    "Valitse tai syötä kelvollinen liitoskohtaa"
+    "Valitse tai syötä kelvollinen liitospiste"
   ],
   "Select the disk to configure partitions for booting": [
     "Valitse levy käynnistysosioiden määrittämiseksi"
@@ -1699,7 +1699,7 @@ export default {
     "Näytä enemmän toimintoja"
   ],
   "Shrink existing partitions": [
-    "Pienennä olevmassa olevia osioita"
+    "Pienennä olemassa olevia osioita"
   ],
   "Signal strength": [
     "Signaalin voimakkuus"
@@ -1729,7 +1729,7 @@ export default {
     "Siirry edelliseen"
   ],
   "Software": [
-    "Ohjelmistot"
+    "Ohjelmisto"
   ],
   "Software %s": [
     "Ohjelmisto-%s"
@@ -1741,13 +1741,13 @@ export default {
     "Ohjelmistojen valinta"
   ],
   "Some existing partitions may be shrunk": [
-    "Joitain olemassa olevia osioita tullaan pienentämään"
+    "Joitain olemassa olevia osioita saatetaan pienentää"
   ],
   "Some installation repositories could not be loaded. The system cannot be installed without them.": [
     "Joitain asennuslähteitä ei voi ladata. Järjestelmää ei voi asentaa ilman niitä."
   ],
   "Some of the elements in your AutoYaST profile are not supported.": [
-    "Joitain AutoYaST-profiilin elementeistä ei ole tuettu."
+    "Jotkin AutoYaST-profiilisi osat eivät ole tuettuja."
   ],
   "Some partitions may be deleted": [
     "Osioita saatetaan poistaa"
@@ -1756,13 +1756,13 @@ export default {
     "Joitain osioita saatetaan pienentää"
   ],
   "Something went wrong": [
-    "Tapahtui virhe"
+    "Jokin meni pieleen"
   ],
   "Start configuring a basic installation": [
-    "Ala perusasennuksen asetusten teko"
+    "Aloita perusasennuksen määrittäminen"
   ],
   "Start from scratch with the default configuration": [
-    "Lähde liikkeelle tyhjältä pöydältä oletusetuksilla"
+    "Aloita alusta oletusasetuksilla"
   ],
   "Startup": [
     "Käynnistystapa"
@@ -1777,10 +1777,10 @@ export default {
     "Tallennustila"
   ],
   "Structure of the new system, including disks to use and additional devices like LVM volume groups.": [
-    "Uuden järjestelmän rakenne, mukaan lukien käytettävät levyt ja lisälaitteet kuten LVM-taltioryhmät."
+    "Uuden järjestelmän rakenne, mukaan lukien käytettävät levyt ja lisälaitteet, kuten LVM-taltioryhmät."
   ],
   "Suggested mount points": [
-    "Ehdotetut liitoskohdat"
+    "Ehdotetut liitospisteet"
   ],
   "Swap": [
     "Sivutustila"
@@ -1801,11 +1801,11 @@ export default {
     "Asetuksia on muutettu ulkoisesti."
   ],
   "The configuration must be adapted to address the following issue:": [
-    "Asetuksia tulee muuttaa seuraavan ongelman ratkaisemiseksi:",
-    "Asetuksia tulee muuttaa seuraavien ongelmien ratkaisemiseksi:"
+    "Määritystä on mukautettava seuraavan ongelman ratkaisemiseksi:",
+    "Määritystä on mukautettava seuraavien ongelmien ratkaisemiseksi:"
   ],
   "The configured LVM groups will remain at %s": [
-    "Määritellyt LVM-ryhmät säilyvät levyllä %s"
+    "Määritetyt LVM-ryhmät säilyvät levyllä %s"
   ],
   "The connection can be used by any available device.": [
     "Mikään saatavilla oleva laite ei voi käyttää yhteyttä."
@@ -1826,17 +1826,17 @@ export default {
     "Nykyisillä asetuksilla %1$s kooltaan väliltä %2$s - %3$s tullaan yrittämään luoda."
   ],
   "The current file system will be mounted at %s": [
-    "Nykyinen tiedostojärjestelmä liitetään kohteeseen %s"
+    "Nykyinen tiedostojärjestelmä liitetään liitospisteeseen %s"
   ],
   "The current storage configuration has the following issue:": [
     "Nykyisissä tallennustilan asetuksissa on seuraava ongelma:",
     "Nykyisissä tallennustilan asetuksissa on seuraavat ongelmat:"
   ],
   "The data is kept, but the current partitions will be resized as needed.": [
-    "Tiedot säilytetään, mutta nykyisten osioiden kokoa tullaan muuttamaan tarpeen mukaan."
+    "Tiedot säilytetään, mutta nykyisten osioiden kokoja muutetaan tarvittaessa."
   ],
   "The data is kept. Only the space not assigned to any partition will be used.": [
-    "Tiedot säilytetään. Vain varaamaton tila, jota mikään osio ei käytä, otetaan käyttöön."
+    "Tiedot säilytetään. Käytetään vain tilaa, jota ei ole varattu millekään osiolle."
   ],
   "The device cannot be shrunk:": [
     "Laitetta ei voi pienentää:"
@@ -1845,13 +1845,13 @@ export default {
     "Laite alustetaan"
   ],
   "The device will be formatted as %1$s and mounted at %2$s": [
-    "Laite alustetaan tiedostojärjestelmällä %1$s ja liitetään kohteeseen %2$s"
+    "Laite alustetaan %1$s-tiedostojärjestelmällä ja liitetään liitospisteeseen %2$s"
   ],
   "The device will be mounted": [
     "Laite liitetään"
   ],
   "The device will be mounted at %s.": [
-    "Laite tullaan liittämään liitoskohtaan %s."
+    "Laite liitetään liitospisteeseen %s."
   ],
   "The device will be used by the new system.": [
     "Uusi järjestelmä käyttää tätä laitetta."
@@ -1860,10 +1860,10 @@ export default {
     "Tätä levyä käytetään LVM:ään"
   ],
   "The disk is used for LVM and boot": [
-    "Tätä levyä käytetään LVM:ään ja käynnistämiseen"
+    "Tätä levyä käytetään LVM:ään ja käynnistykseen"
   ],
   "The disk is used for booting": [
-    "Tätä levyä käytetään käynnistämiseen"
+    "Tätä levyä käytetään käynnistykseen"
   ],
   "The encryption password did not work": [
     "Salauksen salasana ei toiminut"
@@ -1878,14 +1878,14 @@ export default {
     "Lopullinen koko voi olla isompi, jotta ylimääräinen tyhjä tila täytetään."
   ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
-    "Viimeinen kohta on tehdä Trusted Platform Module (TPM) -asetukset, jotta salattujen laitteiden aukaisu automaattisesti tapahtuu uuteen järjestelmään ensimmäistä kertaa käytettäessä. Jotta tämä toimisi, laite tulee käynnistää suoraan uudeen käynnistyslataimeen."
+    "Viimeinen vaihe Trusted Platform Module (TPM) -moduulin määrittämisessä salattujen laitteiden automaattista avaamista varten tapahtuu uuden järjestelmän ensimmäisen käynnistyksen yhteydessä. Jotta tämä toimisi, laitteen on käynnistyttävä suoraan uuteen käynnistyslataajaan."
   ],
   "The following logical volume will be created": [
     "Seuraava looginen taltio luodaan",
     "Seuraavat loogiset taltiot luodaan"
   ],
   "The following partition will be created.": [
-    "Seuraavat osio luodaan.",
+    "Seuraava osio luodaan.",
     "Seuraavat osiot luodaan."
   ],
   "The following partition will be mounted.": [
@@ -1917,8 +1917,8 @@ export default {
     "Asennusohjelma vaatii [root]-käyttäjäoikeudet."
   ],
   "The logical volume will also be deleted": [
-    "Looginen taltio myös poistetaan",
-    "Loogiset taltiot myös poistetaan"
+    "Myös looginen taltio poistetaan",
+    "Myös loogiset taltiot poistetaan"
   ],
   "The maximum must be a number followed by a unit like GiB or GB": [
     "Maksimimäärän tulee olla luku jota seuraa yksikkö kuten GiB tai GB"
@@ -1945,40 +1945,40 @@ export default {
     "Salasana on heikko"
   ],
   "The password will not be needed to boot and access the data if the TPM can verify the integrity of the system. TPM sealing requires the new system to be booted directly on its first run.": [
-    "Salasanaa ei tarvita käynnistämiseen ja tietoihin pääsyyn, jos TPM onnistuu varmistamaan järjestelmän eheyden. TPM-sinetöinti vaatii, että uuteen järjestelmään käynnistetään suoraan ensimmäisellä kerralla."
+    "Salasanaa ei tarvita käynnistykseen ja tietoihin pääsyyn, jos TPM onnistuu varmistamaan järjestelmän eheyden. TPM-sinetöinti vaatii, että uuteen järjestelmään käynnistetään suoraan ensimmäisellä kerralla."
   ],
   "The product will be registered with \"%s\" hostname": [
     "Tuote rekisteröidään isäntänimellä ”%s”"
   ],
   "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "Kohteen %1$s koko määritellään dynaamisesti järjestelmä RAM-muistin ja kohteen %2$s erillisen tiedostojärjestelmän olemassa olon perusteella."
+    "Kohteen %1$s kokoa säädetään dynaamisesti järjestelmän RAM-muistin määrän ja kohteen %2$s erillisen tiedostojärjestelmän olemassaolon perusteella."
   ],
   "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "Kohteen %1$s koko määritellään dynaamisesti järjestelmä RAM-muistin ja kohteen %2$s erillisten tiedostojärjestelmien olemassa olon perusteella."
+    "Kohteen %1$s kokoa säädetään dynaamisesti järjestelmän RAM-muistin määrän ja kohteen %2$s erillisten tiedostojärjestelmien olemassaolon perusteella."
   ],
   "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Kohteen %1$s koko määritellään dynaamisesti järjestelmä RAM-muistin, Btrfs-vedosten käytön ja kohteen %2$s erillisen tiedostojärjestelmän olemassa olon perusteella."
+    "Kohteen %1$s kokoa säädetään dynaamisesti järjestelmän RAM-muistin määrän, Btrfs-tilannekuvien käytön ja kohteen %2$s erillisen tiedostojärjestelmän olemassaolon perusteella."
   ],
   "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Kohteen %1$s koko määritellään dynaamisesti järjestelmä RAM-muistin, Btrfs-vedosten käytön ja kohteen %2$s erillisten tiedostojärjestelmien olemassa olon perusteella."
+    "Kohteen %1$s kokoa säädetään dynaamisesti järjestelmän RAM-muistin määrän, Btrfs-tilannekuvien käytön ja kohteen %2$s erillisten tiedostojärjestelmien olemassaolon perusteella."
   ],
   "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "Kohteen %1$s koko määritellään dynaamisesti kohteen %2$s erillisen tiedostojärjestelmän olemassa olon perusteella."
+    "Kohteen %1$s kokoa säädetään dynaamisesti kohteen %2$s erillisen tiedostojärjestelmän olemassaolon perusteella."
   ],
   "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "Kohteen %1$s koko määritellään dynaamisesti kohteen %2$s erillisten tiedostojärjestelmien olemassa olon perusteella."
+    "Kohteen %1$s kokoa säädetään dynaamisesti kohteen %2$s erillisten tiedostojärjestelmien olemassaolon perusteella."
   ],
   "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Kohteen %1$s koko määritellään dynaamisesti Btrfs-vedosten käytön ja kohteen %2$s erillisen tiedostojärjestelmän olemassa olon perusteella."
+    "Kohteen %1$s kokoa säädetään dynaamisesti Btrfs-tilannekuvien käytön ja kohteen %2$s erillisen tiedostojärjestelmän olemassaolon perusteella."
   ],
   "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Kohteen %1$s koko määritellään dynaamisesti Btrfs-vedosten käytön ja kohteen %2$s erillisten tiedostojärjestelmien olemassa olon perusteella."
+    "Kohteen %1$s kokoa säädetään dynaamisesti Btrfs-tilannekuvien käytön ja kohteen %2$s erillisten tiedostojärjestelmien olemassaolon perusteella."
   ],
   "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "Kohteen %s koko määritellään dynaamisesti järjestelmä RAM-muistinja Btrfs-vedosten käytön perusteella."
+    "Kohteen %s kokoa säädetään dynaamisesti järjestelmän RAM-muistin määrän ja Btrfs-tilannekuvien käytön perusteella."
   ],
   "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "Kohteen %s koko määritellään dynaamisesti Btrfs-vedosten käytön perusteella."
+    "Kohteen %s kokoa säädetään dynaamisesti Btrfs-tilannekuvien käytön perusteella."
   ],
   "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
     "Koko on määritetty olemaan välillä %s ja %s, mutta tämä liitäntä ei voi käsitellä kokoalueita annetulla maksimikoolla."
@@ -1987,10 +1987,10 @@ export default {
     "Koon tulee olla luku, jota seuraa yksikkö kuten GiB (toisen potenssi) tai GB (kymmenen potenssi)."
   ],
   "The storage configuration is valid (see result below) but uses elements not supported by this interface.": [
-    "Tallennustilan asetukset ovat kelvolliset (katso alla) mutta ne käyttävät elementtejä, joita tämä liitäntä ei tue."
+    "Tallennustilan määritys on kelvollinen (katso tulos alta), mutta se käyttää elementtejä, joita tämä liitäntä ei tue."
   ],
   "The storage configuration uses elements not supported by this interface.": [
-    "Tämä liitäntä ei tue tallennustilan käyttämäiä elementtejä."
+    "Tämä liitäntä ei tue tallennustilan käyttämiä elementtejä."
   ],
   "The system does not support Wi-Fi connections, probably because of missing or disabled hardware.": [
     "Järjestelmä ei tue Wi-Fi-yhteyksiä, luultavasti puuttuvan tai käytöstä poistetun laitteiston takia."
@@ -1999,7 +1999,7 @@ export default {
     "Järjestelmä käyttää kieltä %s oletuskielenä."
   ],
   "The whole device will be used for %s": [
-    "Koko laitetta tullaan käyttämään kohteelle %s"
+    "Koko laitetta käytetään kohteelle %s"
   ],
   "The zFCP disk was not activated.": [
     "zFCP-levyä ei aktivoitu."
@@ -2008,18 +2008,18 @@ export default {
     "Asennusta varten ei ole saatavilla levyjä."
   ],
   "There are not disks available for the installation. You may need to configure some device.": [
-    "Asennukseen ei ole käytettävissä levyjä. Jonkin laitteen asetukset tulee tehdä."
+    "Asennukseen ei ole käytettävissä levyjä. Saatat joutua määrittämään jonkin laitteen asetukset."
   ],
   "There are not usable partitions": [
     "Käytettävissä olevia osioita ei ole"
   ],
   "There is %d destructive action planned": [
-    "%d tietoja tuhoava toiminto suunniteltu",
-    "%d tietoja tuhoavaa toimintoa suunniteltu"
+    "%d tietoja tuhoava toimenpide suunniteltu",
+    "%d tietoja tuhoavaa toimenpidettä suunniteltu"
   ],
   "There is %d destructive action planned affecting %s": [
-    "%d tietoja tuhoava toiminto suunniteltu kohteeseen %s",
-    "%d tietoja tuhoavaa toimintoa suunniteltu kohteeseen %s"
+    "%d tietoja tuhoava toimenpide suunniteltu kohteeseen %s",
+    "%d tietoja tuhoavaa toimenpidettä suunniteltu kohteeseen %s"
   ],
   "These are the most relevant installation settings. Feel free to browse the sections in the menu for further details.": [
     "Nämä ovat oleellisimmat asennuksen asetukset. Tutki valikon muita osioita vapaasti."
@@ -2031,19 +2031,19 @@ export default {
     "Nämä ovat asennettavan tuotteen asetukset. Asennusohjelman kieltä voi muuttaa yläpalkin [asetuspaneelista]."
   ],
   "This action could destroy any data stored on the device.": [
-    "Tämä toiminto voi tuhota kaikki laitteelle tallennetut tiedot."
+    "Tämä toimenpide voi tuhota kaikki laitteelle tallennetut tiedot."
   ],
   "This action could destroy any data stored on the devices listed below.": [
-    "Tämä toiminto voi tuhota kaikki alla luetelluille laitteille tallennetut tiedot."
+    "Tämä toimenpide voi tuhota kaikki alla luetelluille laitteille tallennetut tiedot."
   ],
   "This extension is not available on the server. Ask the server administrator to mirror the extension.": [
     "Tämä laajennus ei ole saatavilla palvelimella. Pyydä palvelimen ylläpitoa peilaamaan laajennus."
   ],
   "This hostname is dynamic and may change after a reboot or network update, as configured by the local network administrator.": [
-    "Isäntänimi on dynaaminen ja voi muuttua uudelleenkäynnistyksen tai verkkopäivityksen myötä, siten kuten paikallinen verkkoylläpitäjä on määritellyt."
+    "Tämä isäntänimi on dynaaminen ja voi muuttua uudelleenkäynnistyksen tai verkkopäivityksen jälkeen paikallisen verkon järjestelmänvalvojan määrittämien asetusten mukaisesti."
   ],
   "This license is not available in %s.": [
-    "Lisenssiä ei ole saatavilla tuotteelle %s."
+    "Tätä lisenssiä ei ole saatavilla kielellä %s."
   ],
   "This may take a moment while updates complete.": [
     "Päivitysten valmistuminen vie jonkin verran aikaa."
@@ -2052,7 +2052,7 @@ export default {
     "Tämä viesti sulkeutuu automaattisesti kun kaikki on valmista."
   ],
   "This pattern strikes a balance between clarity and efficiency: the modal keeps things lightweight for simple selections, while the full view supports deeper exploration and more complex actions, specially for users with tons of devices.": [
-    "Tämä valinta on selkeyden ja tehokkuuden väliltä: yksinkertaiset valinnat on helppo tehdä, kun taas täysi näkymä tukee syvempää paneutumista valintoihin ja monimutkaisempia toimintoja erityisesti runsaiden laitemäärien käyttäjille."
+    "Tämä ohjelmistoryhmä tarjoaa tasapainon selkeyden ja tehokkuuden välillä: modaalinäkymä pitää käyttöliittymän kevyenä yksinkertaisia valintoja varten, kun taas täysi näkymä mahdollistaa syvemmän tarkastelun ja monimutkaisemmat toiminnot – erityisesti käyttäjille, joilla on käytössään suuri määrä laitteita."
   ],
   "This product does not allow to select software patterns during installation. However, you can add additional software once the installation is finished.": [
     "Tämä tuote ei salli ohjelmistoryhmien valitsemista asennuksen aikana. On kuitenkin mahdollista valita lisäohjelmistoja asennuksen jälkeen."
@@ -2076,7 +2076,7 @@ export default {
     "Tmpfs"
   ],
   "To ensure the new system is able to boot, the installer may need to create or configure some partitions in the appropriate disk.": [
-    "Jotta järjestelmä käynnistyisi, asennusohjelman saattaa täytyä luoda tai tehdä osioiden asetusmuutoksia soveltuvalla levyllä."
+    "Jotta uusi järjestelmä pystyy käynnistymään, asennusohjelman on ehkä luotava tai määritettävä joitakin osioita kyseiselle levylle."
   ],
   "Transactional root file system": [
     "Transaktionaalinen juuritiedostojärjestelmä"
@@ -2100,7 +2100,7 @@ export default {
     "Poista valinta"
   ],
   "Unselect or activate them and try it again.": [
-    "Poista valintoja tai aktivoi laitteita, yritä sitten uudelleen."
+    "Poista valintoja tai aktivoi laitteita. Yritä sitten uudelleen."
   ],
   "Unsupported AutoYaST elements": [
     "Tukemattomia AutoYaST-elementtejä"
@@ -2112,7 +2112,7 @@ export default {
     "Enimmillään %s voidaan vapauttaa pienentämällä laitetta."
   ],
   "Update available disks and activate crypt devices": [
-    "Päivitä saatavilla olevia laitteita ja aktivoi salatut laitteet"
+    "Päivitä käytettävissä olevat levyt ja aktivoi salatut laitteet"
   ],
   "Updating the hostname now or later will not change the currently registered hostname.": [
     "Isäntänimen päivittäminen nyt tai myöhemmin ei muuta tällä hetkellä rekisteröityä isäntänimeä."
@@ -2130,43 +2130,43 @@ export default {
     "Käytä"
   ],
   "Use RAID %s": [
-    "Käytä kohdetta RAID %s"
+    "Käytä RAID %s-laitetta"
   ],
   "Use RAID %s for LVM and additional partitions": [
-    "Käytä kohdetta RAID %s LVM-taltioihin ja lisäosioihin"
+    "Käytä RAID %s-laitetta LVM-taltioihin ja lisäosioihin"
   ],
   "Use RAID %s for LVM, additional partitions and booting": [
-    "Käytä kohdetta RAID %s asennukseen, lisäosioihin ja käynnistämiseen"
+    "Käytä RAID %s -laitetta asennukseen, lisäosioihin ja käynnistykseen"
   ],
   "Use RAID %s for additional partitions": [
-    "Käytä kohdetta RAID %s lisäosioihin"
+    "Käytä RAID %s-laitetta lisäosioihin"
   ],
   "Use RAID %s for additional partitions and booting": [
-    "Käytä kohdetta RAID %s lisäosioihin ja käynnistämiseen"
+    "Käytä RAID %s-laitetta lisäosioihin ja käynnistykseen"
   ],
   "Use RAID %s to configure boot partitions": [
-    "Käytä kohdetta RAID %s käynnistysosioiden asettamiseen"
+    "Käytä RAID %s-laitetta käynnistysosioiden määrittämiseen"
   ],
   "Use RAID %s to host LVM": [
-    "Käytä kohdetta RAID %s LVM-taltioihin"
+    "Käytä RAID %s-laitetta LVM:n isännöintiin"
   ],
   "Use RAID %s to host LVM and boot": [
-    "Käytä kohdetta RAID %s LVM-taltioihin ja käynnistämiseen"
+    "Käytä RAID %s-laitetta LVM:n isännöintiin ja käynnistykseen"
   ],
   "Use RAID %s to install": [
-    "Käytä kohdetta RAID %s asennukseen"
+    "Käytä RAID %s-laitetta asennukseen"
   ],
   "Use RAID %s to install and boot": [
-    "Käytä RAID-kohdetta %s asennukseen ja käynnistämiseen"
+    "Käytä RAID %s-laitetta asennukseen ja käynnistykseen"
   ],
   "Use RAID %s to install and host LVM": [
-    "Käytä kohdetta RAID %s asennukseen ja LVM-taltioihin"
+    "Käytä RAID %s-laitetta asennukseen ja LVM:n isännöintiin"
   ],
   "Use RAID %s to install, host LVM and boot": [
-    "Käytä kohdetta RAID %s asennukseen, LVM-taltioihin ja käynnistämiseen"
+    "Käytä RAID %s-laitetta asennukseen, LVM:n isännöintiin ja käynnistykseen"
   ],
   "Use actions below to set up your devices or click %s to start from scratch with the default configuration.": [
-    "Käytä alle olevia toimintoja laitteiden asetusten tekemiseen tai napsauta %s lähteäksesi liikkeelle tyhjältä pöydältä oletuasetuksilla."
+    "Käytä alla olevia toimintoja laitteiden määrittämiseen tai napsauta %s, jos haluat aloittaa alusta oletusasetuksilla."
   ],
   "Use available space": [
     "Käytä käytettävissä olevaa tilaa"
@@ -2184,28 +2184,28 @@ export default {
     "Käytä levyä %s llisäosioihin"
   ],
   "Use disk %s for additional partitions and booting": [
-    "Käytä levyä %s lisäosioihin ja käynnistymiseen"
+    "Käytä levyä %s lisäosioihin ja käynnistykseen"
   ],
   "Use disk %s to configure boot partitions": [
-    "Käytä levyä %s käynnistymisosioiden määrittämiseen"
+    "Käytä levyä %s käynnistysosioiden määrittämiseen"
   ],
   "Use disk %s to host LVM": [
     "Käytä levyä %s LVM:n käyttöön"
   ],
   "Use disk %s to host LVM and boot": [
-    "Käytä levyä %s LVM:n käyttöön ja käynnistymiseen"
+    "Käytä levyä %s LVM:n käyttöön ja käynnistykseen"
   ],
   "Use disk %s to install": [
     "Käytä levyä %s asennukseen"
   ],
   "Use disk %s to install and boot": [
-    "Käytä levyä %s asennukseen ja käynnistämiseen"
+    "Käytä levyä %s asennukseen ja käynnistykseen"
   ],
   "Use disk %s to install and host LVM": [
     "Käytä levyä %s asennukseen ja LVM:n käyttöön"
   ],
   "Use disk %s to install, host LVM and boot": [
-    "Käytä levyä %s asennukseen, LVM:n käyttöön ja käynnistymiseen"
+    "Käytä levyä %s asennukseen, LVM:n käyttöön ja käynnistykseen"
   ],
   "Use for installation only": [
     "Käytä vain asentamiseen"
@@ -2229,7 +2229,7 @@ export default {
     "Käytä RAIDia ilman osioita"
   ],
   "Use the Trusted Platform Module (TPM) to decrypt automatically on each boot": [
-    "Käytä Trusted Platform Module (TPM) -ominaisuutta salauksen purkamiseen automaattisesti jokaisessa käynnistyksessä"
+    "Käytä Trusted Platform Module (TPM) -moduulia salauksen purkamiseen automaattisesti jokaisen käynnistyksen yhteydessä"
   ],
   "Use the disk without partitions": [
     "Käytä levyä ilman osioita"
@@ -2265,7 +2265,7 @@ export default {
     "Käytetään tilapäistä verkkonimeä: %s"
   ],
   "Volume group '%s' already exists. Enter a different name.": [
-    "Taltioryhmä ”%s” on jo olemassa, syötä toinen nimi."
+    "Taltioryhmä ”%s” on jo olemassa. Anna toinen nimi."
   ],
   "WPA & WPA2 Personal": [
     "WPA & WPA2 henkilökohtainen"
@@ -2277,10 +2277,10 @@ export default {
     "WWPN"
   ],
   "Waiting for a mount point": [
-    "Odotetaan liitoskohtaa"
+    "Odotetaan liitospistettä"
   ],
   "Waiting for information about storage configuration": [
-    "Odotetaan tietoja tallennustilan asetuksista"
+    "Odotetaan tietoja tallennustilan määrityksistä"
   ],
   "Weak signal": [
     "Heikko signaali"
@@ -2307,16 +2307,16 @@ export default {
     "Kyllä"
   ],
   "You can proceed to install with the current settings or you may want to discard the configuration and start from scratch with a simple one.": [
-    "Voit jatkaa asennusta nykyisillä asetuksilla tai saatat haluta hylätä asetukset ja aloittaa alusta yksinkertaisilla asetuksilla."
+    "Voit jatkaa asennusta nykyisillä asetuksilla, tai saatat haluta hylätä määritykset ja aloittaa alusta yksinkertaisilla asetuksilla."
   ],
   "You cannot change it later. Go to the %s section if you want to modify it before proceeding with registration.": [
     "Et voi muuttaa sitä myöhemmin. Mene %s-osioon, jos haluat muokata sitä ennen rekisteröinnin jatkamista."
   ],
   "You may want to discard the current settings and start from scratch with a simple configuration.": [
-    "Saatat haluta hylätä nykyiset asetukset ja aloittaa tyhjältä pöydältä yksinkertaisilla asetuksilla."
+    "Saatat haluta hylätä nykyiset asetukset ja aloittaa alusta yksinkertaisilla asetuksilla."
   ],
   "You may want to discard those settings and start from scratch with a simple configuration.": [
-    "Saatat haluta hylätä nykyiset asetukset ja aloittaa alusta yksinkertaisilla asetuksilla."
+    "Saatat haluta hylätä nuo asetukset ja aloittaa alusta yksinkertaisilla asetuksilla."
   ],
   "You will connect to a public network without encryption. Your data may not be secure.": [
     "Yhdistetään julkiseen verkkoon ilman salausta. Tietosi eivät välttämättä ole turvassa."

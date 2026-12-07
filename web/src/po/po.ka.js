@@ -934,7 +934,7 @@ export default {
     ""
   ],
   "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
-    "თუ გნებავთ, გამორთოთ ეს შემოწმება, ბირთვის ბრძანების სტრიქონში მიუთითეთ \"inst.ay_check=0\""
+    "თუ გნებავთ, გამორთოთ ეს შემოწმება, მიუთითეთ ბირთვის ბრძანების სტრიქონში \"inst.ay_check=0\""
   ],
   "In progress": [
     "მიმდინარეობს"
@@ -2115,7 +2115,7 @@ export default {
     "მოხსენით მონიშვნა, ან გაააქტიურეთ ისინი და თავიდან სცადეთ."
   ],
   "Unsupported AutoYaST elements": [
-    "მხარდაუჭერელი AutoYaST-ის ელემენტები"
+    "AutoYaST-ის მხარდაუჭერელი ელემენტები"
   ],
   "Unused space": [
     "გამოუყენებელი ადგილი"

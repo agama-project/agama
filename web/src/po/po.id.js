@@ -925,7 +925,7 @@ export default {
     "Jika Anda melanjutkan, partisi pada hard disk Anda akan dimodifikasi sesuai dengan pengaturan instalasi yang disediakan."
   ],
   "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
-    "Jika anda ingin menonaktifkan check ini, harap masukkan \"inst.ay_check=0\" di command-line kernel"
+    "Jika anda ingin menonaktifkan pemeriksaan ini, harap masukkan \"inst.ay_check=0\" di command-line kernel"
   ],
   "In progress": [
     "Dalam proses"
@@ -1393,7 +1393,7 @@ export default {
     "Partisi akan digunakan dan dibuat untuk %s"
   ],
   "Password": [
-    "Kata sandi"
+    "kata sandi"
   ],
   "Password Required": [
     "Diperlukan Kata Sandi"
