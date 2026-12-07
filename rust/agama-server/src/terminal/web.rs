@@ -43,7 +43,8 @@
 use aide::axum::ApiRouter;
 use axum::{
     extract::ws::{Message, WebSocket, WebSocketUpgrade},
-    response::IntoResponse,
+    http::{header, HeaderMap, StatusCode},
+    response::{IntoResponse, Response},
     routing::get,
 };
 use pty_process::{OwnedReadPty, OwnedWritePty};
@@ -98,8 +99,40 @@ pub fn terminal_service() -> ApiRouter {
     ApiRouter::new().route("/ws", get(ws_handler))
 }
 
-async fn ws_handler(ws: WebSocketUpgrade) -> impl IntoResponse {
+async fn ws_handler(headers: HeaderMap, ws: WebSocketUpgrade) -> Response {
+    // Browsers do not apply the same-origin policy to WebSocket handshakes, so
+    // reject cross-origin ones (Cross-Site WebSocket Hijacking).
+    if !origin_allowed(&headers) {
+        tracing::warn!("terminal: rejecting a cross-origin WebSocket connection");
+        return StatusCode::FORBIDDEN.into_response();
+    }
     ws.on_upgrade(handle_socket)
+}
+
+/// Checks that the request comes from the same origin as the server.
+///
+/// Browsers always send `Origin` on WebSocket handshakes. Non-browser clients
+/// (e.g., the CLI) do not, and authenticate with a bearer token instead, so a
+/// missing `Origin` is accepted.
+///
+/// This relies on browsers setting `Origin` on WebSocket handshakes, as
+/// required by the WebSocket specification (RFC 6455), and on page scripts not
+/// being able to remove or forge it. A non-compliant browser omitting it would
+/// bypass this check.
+fn origin_allowed(headers: &HeaderMap) -> bool {
+    let Some(origin) = headers.get(header::ORIGIN) else {
+        return true;
+    };
+    let origin_authority = origin
+        .to_str()
+        .ok()
+        .and_then(|o| o.split_once("://"))
+        .map(|(_, authority)| authority);
+    let host = headers.get(header::HOST).and_then(|h| h.to_str().ok());
+    matches!(
+        (origin_authority, host),
+        (Some(origin), Some(host)) if origin.eq_ignore_ascii_case(host)
+    )
 }
 
 /// Starts a shell attached to a new pty.

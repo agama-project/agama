@@ -79,6 +79,38 @@ async fn connect(url: &str, token: Option<&str>) -> Result<TerminalSocket, Box<d
     Ok(socket)
 }
 
+/// Connects sending the given `Origin` header, as a browser would.
+async fn connect_with_origin(
+    url: &str,
+    token: &str,
+    origin: &str,
+) -> Result<TerminalSocket, Box<dyn Error>> {
+    let uri: Uri = url.parse()?;
+    let request = ClientRequestBuilder::new(uri)
+        .with_header("Authorization", format!("Bearer {token}"))
+        .with_header("Origin", origin)
+        .into_client_request()?;
+    let (socket, _response) = connect_async(request).await?;
+    Ok(socket)
+}
+
+#[tokio::test]
+async fn test_rejects_cross_origin_connections() {
+    let url = start_server().await;
+    let token = AuthToken::generate(JWT_SECRET).unwrap();
+    let result = connect_with_origin(&url, &token.to_string(), "http://evil.example").await;
+    assert!(result.is_err(), "a cross-origin connection was accepted");
+}
+
+#[tokio::test]
+async fn test_accepts_same_origin_connections() {
+    let url = start_server().await;
+    let host = url.trim_start_matches("ws://").split('/').next().unwrap();
+    let token = AuthToken::generate(JWT_SECRET).unwrap();
+    let result = connect_with_origin(&url, &token.to_string(), &format!("http://{host}")).await;
+    assert!(result.is_ok(), "a same-origin connection was rejected");
+}
+
 /// Sends a resize control message.
 async fn send_resize(socket: &mut TerminalSocket, cols: u16, rows: u16) {
     let json = format!(r#"{{"type":"resize","cols":{cols},"rows":{rows}}}"#);
