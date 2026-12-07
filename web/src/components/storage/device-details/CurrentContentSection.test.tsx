@@ -88,7 +88,7 @@ const options = () => screen.queryByRole("button", { name: "Actions for all part
 const summary = () =>
   document.getElementById(
     screen
-      .getByRole("button", { name: /^(Show|Hide) details of the existing partitions?$/ })
+      .getByRole("button", { name: /^(Show|Hide) details of existing partitions?$/ })
       .getAttribute("aria-describedby"),
   );
 
@@ -100,7 +100,7 @@ const cellsOf = (name: string) =>
 const renderShown = async (ui: React.ReactElement) => {
   const rendered = installerRender(ui);
   await rendered.user.click(
-    screen.getByRole("button", { name: "Show details of the existing partitions" }),
+    screen.getByRole("button", { name: "Show details of existing partitions" }),
   );
   return rendered;
 };
@@ -145,12 +145,12 @@ describe("CurrentContentSection", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Show details of the existing partitions" }),
+      screen.getByRole("button", { name: "Show details of existing partitions" }),
     );
     expect(screen.getByRole("status").textContent).toBe("expanded=content");
 
     await user.click(
-      screen.getByRole("button", { name: "Hide details of the existing partitions" }),
+      screen.getByRole("button", { name: "Hide details of existing partitions" }),
     );
     expect(screen.getByRole("status").textContent).toBe("");
   });
@@ -178,7 +178,7 @@ describe("CurrentContentSection", () => {
       <CurrentContentSection entry={group} subject={{ collection: "volumeGroups", index: 0 }} />,
     );
     await user.click(
-      screen.getByRole("button", { name: "Show details of the existing logical volume" }),
+      screen.getByRole("button", { name: "Show details of existing logical volume" }),
     );
 
     screen.getByRole("columnheader", { name: "Logical volume" });
@@ -209,7 +209,7 @@ describe("CurrentContentSection", () => {
     const showLogicalVolumes = async (ui: React.ReactElement) => {
       const rendered = installerRender(ui);
       await rendered.user.click(
-        screen.getByRole("button", { name: "Show details of the existing logical volumes" }),
+        screen.getByRole("button", { name: "Show details of existing logical volumes" }),
       );
       return rendered;
     };
@@ -341,7 +341,7 @@ describe("CurrentContentSection", () => {
       <CurrentContentSection entry={entry("delete", [], [partition(1)])} subject={subject} />,
     );
 
-    screen.getByRole("button", { name: "Show details of the existing partition" });
+    screen.getByRole("button", { name: "Show details of existing partition" });
   });
 
   it("keeps the partitions out of sight until asked for", async () => {
@@ -350,14 +350,14 @@ describe("CurrentContentSection", () => {
     );
 
     expect(screen.queryByRole("table")).toBeNull();
-    const toggle = screen.getByRole("button", { name: "Show details of the existing partitions" });
+    const toggle = screen.getByRole("button", { name: "Show details of existing partitions" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
 
     await user.click(toggle);
 
     screen.getByRole("table", { name: "Current content" });
     expect(
-      screen.getByRole("button", { name: "Hide details of the existing partitions" }),
+      screen.getByRole("button", { name: "Hide details of existing partitions" }),
     ).toHaveAttribute("aria-expanded", "true");
   });
 
@@ -369,7 +369,7 @@ describe("CurrentContentSection", () => {
     options();
 
     await user.click(
-      screen.getByRole("button", { name: "Show details of the existing partitions" }),
+      screen.getByRole("button", { name: "Show details of existing partitions" }),
     );
 
     expect(screen.getByRole("table")).not.toContainElement(options());
@@ -395,7 +395,7 @@ describe("CurrentContentSection", () => {
   it("describes the toggle with the summary", () => {
     installerRender(<CurrentContentSection entry={entry("delete")} subject={subject} />);
 
-    const toggle = screen.getByRole("button", { name: "Show details of the existing partitions" });
+    const toggle = screen.getByRole("button", { name: "Show details of existing partitions" });
 
     const description = document.getElementById(toggle.getAttribute("aria-describedby"));
 

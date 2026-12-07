@@ -368,24 +368,20 @@ function disclosureLabel(isVolumeGroup: boolean, expanded: boolean, count: numbe
   if (isVolumeGroup) {
     return expanded
       ? n_(
-          "Hide details of the existing logical volume",
-          "Hide details of the existing logical volumes",
+          "Hide details of existing logical volume",
+          "Hide details of existing logical volumes",
           count,
         )
       : n_(
-          "Show details of the existing logical volume",
-          "Show details of the existing logical volumes",
+          "Show details of existing logical volume",
+          "Show details of existing logical volumes",
           count,
         );
   }
 
   return expanded
-    ? n_("Hide details of the existing partition", "Hide details of the existing partitions", count)
-    : n_(
-        "Show details of the existing partition",
-        "Show details of the existing partitions",
-        count,
-      );
+    ? n_("Hide details of existing partition", "Hide details of existing partitions", count)
+    : n_("Show details of existing partition", "Show details of existing partitions", count);
 }
 
 export type CurrentContentSectionProps = {

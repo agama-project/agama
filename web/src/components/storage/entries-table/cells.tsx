@@ -83,13 +83,10 @@ function driveUsedFor(
   const paths = mountPathsOf(partitions);
 
   if (paths.includes("/")) {
-    if (boots) {
-      lines.push(_("Installing and booting the system"));
-    } else {
-      lines.push(_("Installing the system"));
-    }
-  } else if (boots) {
-    lines.push(_("Booting the system"));
+    lines.push(_("Installing the system"));
+  }
+  if (boots) {
+    lines.push(_("Setting up the system boot"));
   }
 
   if (groups.length && groups.length <= NAMES_PER_LINE) {
@@ -264,7 +261,7 @@ const existingVgActions = (
   if (formatLvs.length) {
     lines.push(
       n_(
-        "An existing logical volume will be formatted",
+        "%d existing logical volume will be formatted",
         "%d existing logical volumes will be formatted",
         formatLvs.length,
       ),
@@ -332,20 +329,20 @@ const existingDriveActions = (
 
   if (formatParts.length) {
     lines.push(
-      n_(
-        "An existing partition will be formatted",
-        "%d existing partitions will be formatted",
+      sprintf(
+        n_("%d partition will be formatted", "%d partitions will be formatted", formatParts.length),
         formatParts.length,
       ),
     );
   }
 
-  if (canShrink === 1) {
-    lines.push(_("An existing partition may be shrunk"));
-  }
-
-  if (canShrink > 1) {
-    lines.push(_("Some existing partitions may be shrunk"));
+  if (canShrink) {
+    lines.push(
+      sprintf(
+        n_("%d partition may be shrunk", "Up to %d partitions may be shrunk", canShrink),
+        canShrink,
+      ),
+    );
   }
 
   if (deleted === total) {
