@@ -22,6 +22,7 @@
 
 import React from "react";
 import { listify } from "radashi";
+import { Flex } from "@patternfly/react-core";
 import LabelText from "~/components/form/LabelText";
 import { EAP_METHODS, defaultOptions } from "./fields";
 import { withForm } from "~/hooks/form";
@@ -45,62 +46,66 @@ const EapFields = withForm({
   render: function Render({ form }) {
     return (
       <>
-        <form.AppField
-          name="eapMethod"
-          listeners={{
-            onChange: ({ value }) =>
-              form.setFieldValue("eapPhase2Auth", EAP_METHODS[value].phase2Auth[0].value),
-          }}
-        >
-          {(field) => (
-            <field.DropdownField
-              label={
-                // TRANSLATORS: label for the EAP method of a WPA Enterprise Wi-Fi network (e.g., PEAP).
-                _("Authentication")
-              }
-              options={eapMethodOptions()}
-            />
-          )}
-        </form.AppField>
+        <Flex alignItems={{ default: "alignItemsFlexStart" }} gap={{ default: "gapMd" }}>
+          <form.AppField
+            name="eapMethod"
+            listeners={{
+              onChange: ({ value }) =>
+                form.setFieldValue("eapPhase2Auth", EAP_METHODS[value].phase2Auth[0].value),
+            }}
+          >
+            {(field) => (
+              <field.DropdownField
+                label={
+                  // TRANSLATORS: label for the EAP method of a WPA Enterprise Wi-Fi network (e.g., PEAP).
+                  _("Authentication")
+                }
+                options={eapMethodOptions()}
+              />
+            )}
+          </form.AppField>
 
-        <form.Subscribe selector={(s) => s.values.eapMethod}>
-          {(eapMethod) => (
-            <form.AppField name="eapPhase2Auth">
-              {(field) => (
-                <field.DropdownField
-                  label={
-                    // TRANSLATORS: label for the inner (phase 2) authentication method of a
-                    // WPA Enterprise Wi-Fi network.
-                    _("Inner authentication")
-                  }
-                  options={EAP_METHODS[eapMethod].phase2Auth}
-                />
-              )}
-            </form.AppField>
-          )}
-        </form.Subscribe>
+          <form.Subscribe selector={(s) => s.values.eapMethod}>
+            {(eapMethod) => (
+              <form.AppField name="eapPhase2Auth">
+                {(field) => (
+                  <field.DropdownField
+                    label={
+                      // TRANSLATORS: label for the inner (phase 2) authentication method of a
+                      // WPA Enterprise Wi-Fi network.
+                      _("Inner authentication")
+                    }
+                    options={EAP_METHODS[eapMethod].phase2Auth}
+                  />
+                )}
+              </form.AppField>
+            )}
+          </form.Subscribe>
+        </Flex>
 
-        <form.AppField name="eapIdentity">
-          {(field) => (
-            <field.TextField
-              label={
-                // TRANSLATORS: label for the user name of a WPA Enterprise Wi-Fi network.
-                _("User name")
-              }
-            />
-          )}
-        </form.AppField>
+        <Flex alignItems={{ default: "alignItemsFlexStart" }} gap={{ default: "gapMd" }}>
+          <form.AppField name="eapIdentity">
+            {(field) => (
+              <field.TextField
+                label={
+                  // TRANSLATORS: label for the user name of a WPA Enterprise Wi-Fi network.
+                  _("User name")
+                }
+              />
+            )}
+          </form.AppField>
 
-        <form.AppField name="eapPassword">
-          {(field) => (
-            <field.MaskedField
-              label={
-                // TRANSLATORS: label for the password of a WPA Enterprise Wi-Fi network.
-                _("Password")
-              }
-            />
-          )}
-        </form.AppField>
+          <form.AppField name="eapPassword">
+            {(field) => (
+              <field.MaskedField
+                label={
+                  // TRANSLATORS: label for the password of a WPA Enterprise Wi-Fi network.
+                  _("Password")
+                }
+              />
+            )}
+          </form.AppField>
+        </Flex>
 
         <form.AppField name="eapAnonymousIdentity">
           {(field) => (

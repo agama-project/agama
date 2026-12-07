@@ -34,6 +34,7 @@ import {
 } from "@patternfly/react-core";
 import Icon from "~/components/layout/Icon";
 import Page from "~/components/layout/Page";
+import NestedContent from "~/components/core/NestedContent";
 import FieldNestedContent from "~/components/form/FieldNestedContent";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { useAnnounce } from "~/context/announcer";
@@ -225,23 +226,25 @@ function WifiConnectionFormContent({ initialNetwork }: WifiConnectionFormContent
         </form.Subscribe>
 
         <form.Subscribe selector={(s) => s.values.security}>
-          {(security) => (
-            <>
-              {security === "wpa-psk" && (
-                <form.AppField name="password">
-                  {(field) => (
-                    <field.MaskedField
-                      label={
-                        // TRANSLATORS: label for the password of a WPA Personal Wi-Fi network.
-                        _("WPA Password")
-                      }
-                    />
-                  )}
-                </form.AppField>
-              )}
-              {security === "wpa-eap" && <EapFields form={form} />}
-            </>
-          )}
+          {(security) =>
+            security !== "none" && (
+              <NestedContent margin="mxLg">
+                {security === "wpa-psk" && (
+                  <form.AppField name="password">
+                    {(field) => (
+                      <field.MaskedField
+                        label={
+                          // TRANSLATORS: label for the password of a WPA Personal Wi-Fi network.
+                          _("WPA Password")
+                        }
+                      />
+                    )}
+                  </form.AppField>
+                )}
+                {security === "wpa-eap" && <EapFields form={form} />}
+              </NestedContent>
+            )
+          }
         </form.Subscribe>
 
         <ActionGroup>
