@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec  8 20:13:46 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- properly handle malformed AuthTokens.json file
+- properly handle write error for agama-transfer
+
+-------------------------------------------------------------------
 Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
 - Support setting the bootloader type (grub2, systemd-boot, none)
@@ -11,7 +17,7 @@ Wed Nov 25 15:36:17 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
 - Export deprecated aliases for question answers and IEEE 802.1X
   in OpenAPI schema (gh#agama-project/agama#4235, bsc#1290384).
-  
+
 -------------------------------------------------------------------
 Wed Nov 25 15:36:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
