@@ -59,7 +59,8 @@ impl AuthTokensFile {
     /// Reads the tokens file from the given path.
     pub fn read_from_path<P: AsRef<Path>>(path: P) -> io::Result<Self> {
         let content = fs::read_to_string(&path)?;
-        let tokens: HashMap<String, String> = serde_json::from_str(&content).unwrap();
+        let tokens: HashMap<String, String> =
+            serde_json::from_str(&content).map_err(io::Error::other)?;
         Ok(Self { tokens })
     }
 
@@ -155,5 +156,13 @@ mod tests {
         file.write_to_path(&path2).unwrap();
 
         assert!(AuthTokensFile::read_from_path(path2).is_ok());
+    }
+
+    #[test]
+    fn test_read_corrupted_file() {
+        let temp_file = tempfile::NamedTempFile::new().unwrap();
+        std::fs::write(temp_file.path(), "corrupted json").unwrap();
+
+        assert!(AuthTokensFile::read_from_path(temp_file.path()).is_err());
     }
 }

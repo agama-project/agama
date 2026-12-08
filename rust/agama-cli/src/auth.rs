@@ -149,7 +149,11 @@ async fn login(client: AuthHTTPClient, password: String) -> anyhow::Result<()> {
     // 1) ask web server for JWT
     let res = client.authenticate(password).await?;
     let token = AuthToken::new(&res);
-    let mut hosts_config = AuthTokensFile::read().unwrap_or_default();
+    let mut hosts_config = match AuthTokensFile::read() {
+        Ok(file) => file,
+        Err(e) if e.kind() == io::ErrorKind::NotFound => AuthTokensFile::default(),
+        Err(e) => return Err(e.into()),
+    };
     let hostname = client.api.base_url.host_str().unwrap_or("localhost");
     hosts_config.update_token(hostname, &token);
     Ok(hosts_config.write()?)
