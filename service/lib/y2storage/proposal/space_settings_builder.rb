@@ -25,6 +25,8 @@ module Y2Storage
   module Proposal
     # Class to encapsulate the conversion from Agama config to ProposalSpaceSettings
     class SpaceSettingsBuilder
+      include Yast::Logger
+
       # @param config [Agama::Storage::Config]
       def initialize(config)
         @config = config
@@ -85,9 +87,31 @@ module Y2Storage
       # @return [Array<Y2Storage::SpaceActions::Resize>]
       def resize_actions(config)
         configs = config_devices(config).select(&:found_device).select(&:size)
+        # Nothing is gained by resizing an empty device, and it is not known what it is used for
+        # (e.g., raw data or a format unknown to libstorage-ng)
+        configs = configs.reject do |c|
+          next false if content?(c.found_device)
+
+          log.info "Skip resizing #{c.found_device.name}: no content"
+          true
+        end
         # Resize actions contain information that is potentially useful for the SpaceMaker even
         # when they are only about growing and not shrinking
         configs.map { |c| resize_action(c) }.compact
+      end
+
+      # Whether the device has some content.
+      #
+      # If the device only contains an encryption layer, then the device is considered as empty.
+      #
+      # FIXME: This duplicates Agama::Storage::DeviceShrinking#content?. Both should be unified
+      # once the reasons for growing partitions are added.
+      #
+      # @param device [Y2Storage::BlkDevice]
+      # @return [Boolean]
+      def content?(device)
+        device = device.encryption || device
+        device.descendants.any?
       end
 
       # @see #resize_actions

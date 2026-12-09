@@ -1506,10 +1506,18 @@ describe Y2Storage::AgamaProposal do
         end
       end
 
-      context "if the partition with content cannot be shrunk" do
+      context "if the only partition that can be shrunk is empty" do
+        let(:resizable) { ["/dev/vda2"] }
+
+        it "does not shrink the empty partition and the proposal fails for lack of space" do
+          expect { proposal.propose }.to raise_error(Y2Storage::NoDiskSpaceError)
+        end
+      end
+
+      context "if no partition can be shrunk" do
         let(:resizable) { [] }
 
-        it "does not shrink the partition and the proposal fails for lack of space" do
+        it "does not shrink any partition and the proposal fails for lack of space" do
           expect { proposal.propose }.to raise_error(Y2Storage::NoDiskSpaceError)
         end
       end
