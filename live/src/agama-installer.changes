@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  9 13:12:49 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Remove the tty workaround, it should not be needed after
+  refactoring the boot services. As a side effect it starts Agama
+  at tty3 instead of the usual tty2.
+
+-------------------------------------------------------------------
 Mon Dec  7 14:37:14 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
 
 - Fixed a typo in the Avahi service configuration (the correct
