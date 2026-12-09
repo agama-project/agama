@@ -322,3 +322,53 @@ async fn test_api_token_cannot_access_mcp() -> Result<(), Box<dyn Error>> {
     assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
     Ok(())
 }
+
+// the authentication cookie must not be sent on cross-site requests
+#[test]
+async fn test_login_from_query_sets_a_strict_cookie() -> Result<(), Box<dyn Error>> {
+    let config = ServiceConfig {
+        jwt_secret: "nots3cr3t".to_string(),
+        mcp_token: None,
+    };
+    let token = AuthToken::generate(&config.jwt_secret)?;
+    let (events_tx, _) = channel(16);
+    let web_service = MainServiceBuilder::new(events_tx, public_dir())
+        .with_config(config)
+        .build();
+
+    let request = Request::builder()
+        .uri(format!("/login?token={token}"))
+        .body(Body::empty())?;
+    let response = web_service.oneshot(request).await.unwrap();
+    assert_eq!(response.status(), StatusCode::TEMPORARY_REDIRECT);
+    assert_eq!(
+        response.headers()["set-cookie"].to_str()?,
+        format!("agamaToken={token}; HttpOnly; SameSite=Strict")
+    );
+    Ok(())
+}
+
+#[test]
+async fn test_logout_clears_a_strict_cookie() -> Result<(), Box<dyn Error>> {
+    let config = ServiceConfig {
+        jwt_secret: "nots3cr3t".to_string(),
+        mcp_token: None,
+    };
+    let token = AuthToken::generate(&config.jwt_secret)?;
+    let (events_tx, _) = channel(16);
+    let web_service = MainServiceBuilder::new(events_tx, public_dir())
+        .with_config(config)
+        .build();
+
+    let request = Request::builder()
+        .method(Method::DELETE)
+        .uri("/api/auth")
+        .header("Authorization", format!("Bearer {token}"))
+        .body(Body::empty())?;
+    let response = web_service.oneshot(request).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let cookie = response.headers()["set-cookie"].to_str()?;
+    assert!(cookie.starts_with("agamaToken=deleted;"));
+    assert!(cookie.contains("SameSite=Strict"));
+    Ok(())
+}
