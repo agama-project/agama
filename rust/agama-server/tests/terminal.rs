@@ -118,7 +118,7 @@ async fn test_accepts_the_cors_origin() {
 }
 
 #[tokio::test]
-async fn test_ignores_the_wildcard_cors_origin() {
+async fn test_wildcard_cors_origin_does_not_match() {
     let url = start_server_with_cors(Some("*")).await;
     let token = AuthToken::generate(JWT_SECRET).unwrap().to_string();
     let result = connect_with_origin(&url, &token, "http://evil.example").await;

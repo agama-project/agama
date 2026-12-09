@@ -96,11 +96,11 @@ enum ServerMessage {
 
 /// Returns the axum service exposing the terminal WebSocket at `/ws`.
 ///
-/// * `cors_origin`: extra origin allowed to open the terminal, besides the
-///   server's own (the value given to `--enable-cors`). A wildcard (`*`) is ignored:
-///   the terminal never accepts arbitrary origins.
-pub fn terminal_service(cors_origin: Option<HeaderValue>) -> ApiRouter {
-    let allowed_origin = cors_origin.filter(|origin| origin != "*");
+/// * `allowed_origin`: extra origin allowed to open the terminal, besides the
+///   server's own (the value given to `--enable-cors`). It is compared as is
+///   with the `Origin` header, so it must be an exact origin: patterns, including
+///   the wildcard (`*`), never match.
+pub fn terminal_service(allowed_origin: Option<HeaderValue>) -> ApiRouter {
     ApiRouter::new().route(
         "/ws",
         // A closure is used because axum handlers can only take extractors as arguments.
@@ -142,16 +142,20 @@ fn origin_allowed(headers: &HeaderMap, allowed_origin: Option<&HeaderValue>) -> 
     if allowed_origin == Some(origin) {
         return true;
     }
-    let origin_authority = origin
+    // Same origin: the authority of the `Origin` ("example.com:3000" in
+    // "http://example.com:3000") is the one in the `Host` header.
+    let Some(origin_authority) = origin
         .to_str()
         .ok()
         .and_then(|o| o.split_once("://"))
-        .map(|(_, authority)| authority);
-    let host = headers.get(header::HOST).and_then(|h| h.to_str().ok());
-    matches!(
-        (origin_authority, host),
-        (Some(origin), Some(host)) if origin.eq_ignore_ascii_case(host)
-    )
+        .map(|(_, authority)| authority)
+    else {
+        return false;
+    };
+    let Some(host) = headers.get(header::HOST).and_then(|h| h.to_str().ok()) else {
+        return false;
+    };
+    origin_authority.eq_ignore_ascii_case(host)
 }
 
 /// Starts a shell attached to a new pty.
