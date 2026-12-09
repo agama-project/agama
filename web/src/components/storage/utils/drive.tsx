@@ -21,18 +21,11 @@
  */
 
 import { _, n_, formatList } from "~/i18n";
-import { baseName, formattedPath } from "~/components/storage/utils";
+import { formattedPath } from "~/components/storage/utils";
 import { useConfigModel } from "~/hooks/model/storage/config-model";
 import configModel from "~/model/storage/config-model";
 import { sprintf } from "sprintf-js";
 import type { ConfigModel } from "~/model/storage/config-model";
-
-/**
- * String to identify the drive.
- */
-const label = (drive: ConfigModel.Drive): string => {
-  return baseName(drive.name);
-};
 
 const deleteTextFor = (partitions) => {
   const mandatory = partitions.filter((p) => p.delete).length;
@@ -205,7 +198,6 @@ const contentDescription = (drive: ConfigModel.Drive): string => {
 };
 
 export {
-  label,
   contentActionsSummary,
   ContentActionsDescription as contentActionsDescription,
   contentDescription,

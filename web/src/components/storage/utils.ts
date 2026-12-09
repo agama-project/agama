@@ -46,14 +46,6 @@ export type SizeObject = {
 
 export type SizeMethod = "auto" | "fixed" | "range";
 
-const SIZE_METHODS = Object.freeze({
-  AUTO: "auto",
-  MANUAL: "fixed",
-  RANGE: "range",
-});
-
-const DEFAULT_SIZE_UNIT = "GiB";
-
 /**
  * Returns the translated label for a partitionable device space policy.
  *
@@ -312,12 +304,6 @@ const hasSnapshots = (volume: System.Volume): boolean => {
 };
 
 /**
- * Generates a label for the given volume.
- */
-const volumeLabel = (volume: System.Volume): string =>
-  volume.mountPath === "/" ? "root" : volume.mountPath;
-
-/**
  * Generates a translated label for the given filesystem type.
  *
  * @param fstype - Filesystem type from ConfigModel
@@ -437,8 +423,6 @@ function findPartitionableDevice(
 }
 
 export {
-  DEFAULT_SIZE_UNIT,
-  SIZE_METHODS,
   partitionableSpacePolicyLabel,
   volumeGroupSpacePolicyLabel,
   baseName,
@@ -455,7 +439,6 @@ export {
   sizeDescription,
   hasFS,
   hasSnapshots,
-  volumeLabel,
   createPartitionableLocation,
   findPartitionableDevice,
 };

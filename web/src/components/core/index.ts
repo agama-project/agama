@@ -20,14 +20,11 @@
  * find current contact information at www.suse.com.
  */
 
-export { default as ChangeProductOption } from "./ChangeProductOption";
 export { default as FormValidationError } from "./FormValidationError";
 export { default as InstallationFinished } from "./InstallationFinished";
 export { default as InstallationProgress } from "./InstallationProgress";
-export { default as InstallationExit } from "./TeardownDialog";
 export { default as InstallerL10nOptions } from "./InstallerL10nOptions";
 export { default as IssuesAlert } from "./IssuesAlert";
-export { default as LoginPage } from "./LoginPage";
 export { default as PasswordAndConfirmationInput } from "./PasswordAndConfirmationInput";
 export { default as Popup } from "./Popup";
 export { default as ProgressReport } from "./ProgressReport";
@@ -37,6 +34,5 @@ export { default as Link } from "./Link";
 export { default as NestedContent } from "./NestedContent";
 export { default as SubtleContent } from "./SubtleContent";
 export { default as SkipTo } from "./SkipTo";
-export { default as Annotation } from "./Annotation";
 export { default as SwitchEnhanced } from "./SwitchEnhanced";
 export { default as SelectableDataTable } from "./SelectableDataTable";
