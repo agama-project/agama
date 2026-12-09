@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 08:12+0000\n"
-"PO-Revision-Date: 2026-11-09 18:13+0000\n"
+"POT-Creation-Date: 2026-11-27 13:05+0000\n"
+"PO-Revision-Date: 2026-11-27 17:17+0000\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/sk/>\n"
@@ -17,41 +17,53 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.11.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
-#: agama-autoinstall/src/auto_loader.rs:142
+#: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
 "Configuration cannot be applied because it is invalid or could not be "
 "reached."
 msgstr ""
 "Konfiguráciu nie je možné použiť, pretože je neplatná alebo nie je dostupná."
 
-#: agama-autoinstall/src/questions.rs:47
+#: agama-autoinstall/src/auto_loader.rs:169
+msgid "Configuration error"
+msgstr "Chyba konfigurácie"
+
+#: agama-autoinstall/src/questions.rs:49
 msgid "Reload configuration"
 msgstr "Opätovne načítať konfiguráciu"
 
-#: agama-autoinstall/src/questions.rs:48
+#: agama-autoinstall/src/questions.rs:50
 msgid "Skip and configure manually"
 msgstr "Preskočiť a konfigurovať ručne"
 
-#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:372
+#: agama-autoinstall/src/questions.rs:79 agama-cli/src/config.rs:372
 msgid "Found unsupported elements in the AutoYaST profile:"
 msgstr "V profile AutoYaST boli nájdené nepodporované prvky:"
 
-#: agama-autoinstall/src/questions.rs:92
-#: agama-software/src/callbacks/install.rs:81
-msgid "Continue"
-msgstr "Pokračovať"
+#: agama-autoinstall/src/questions.rs:94
+msgid "Load the profile"
+msgstr "Načítať profil"
 
-#: agama-autoinstall/src/questions.rs:93
-msgid "Abort"
-msgstr "Prerušiť"
+#: agama-autoinstall/src/questions.rs:95
+#: agama-software/src/callbacks/security.rs:120
+msgid "Skip"
+msgstr "Preskočiť"
+
+#: agama-autoinstall/src/questions.rs:97
+msgid "Unsupported AutoYaST elements"
+msgstr "Nepodporované prvky AutoYaST"
 
 #. TRANSLATORS: {0} is a URL
-#: agama-autoinstall/src/scripts.rs:135
+#: agama-autoinstall/src/scripts.rs:136
 msgid ""
 "It was not possible to load the script from {0}. Do you want to try again?"
 msgstr "Nebolo možné načítať skript z {0}. Chcete to skúsiť znova?"
+
+#: agama-autoinstall/src/scripts.rs:139
+msgid "Configuration script failed"
+msgstr "Konfiguračný skript zlyhal"
 
 #. TRANSLATORS: CLI help for: agama auth
 #: agama-cli/src/auth.rs:65
@@ -806,15 +818,27 @@ msgstr ""
 "Existujú nezodpovedané otázky. Na ich zodpovedanie použite príkaz \"agama "
 "monitor\" alebo webové rozhranie:"
 
+#: agama-files/src/runner.rs:152
+msgid "Failed to run a script"
+msgstr "Nepodarilo sa spustiť skript"
+
 #. TRANSLATORS: %s is replaced by the script name.
 #: agama-files/src/service.rs:183
 msgid "Failed to retrieve the script %s. Do you want to try again?"
 msgstr "Nepodarilo sa získavať skript %s. Chcete to skúsiť znova?"
 
+#: agama-files/src/service.rs:186
+msgid "Script fetching error"
+msgstr "Chyba načítania skriptu"
+
 #. TRANSLATORS: %s is replaced by the script name.
-#: agama-files/src/service.rs:207
+#: agama-files/src/service.rs:208
 msgid "Failed to write the file %s. Do you want to try again?"
 msgstr "Nepodarilo sa zapísať súbor %s. Chcete to skúsiť znova?"
+
+#: agama-files/src/service.rs:210
+msgid "File write error"
+msgstr "Chyba zápisu súboru"
 
 #: agama-manager/src/actions.rs:78
 msgid "Prepare the system"
@@ -937,55 +961,80 @@ msgid "Reject"
 msgstr "Zamietnuť"
 
 #: agama-security/src/service.rs:227
-#: agama-software/src/callbacks/security.rs:119
+#: agama-software/src/callbacks/security.rs:120
 msgid "Trust"
 msgstr "Dôverovať"
 
-#: agama-security/src/service.rs:228
+#: agama-security/src/service.rs:229
 msgid ""
-"Trying to import a self-signed certificate. Do you want to trust it and "
-"register the product?"
+"The registration server uses a self-signed certificate. Do you want to trust "
+"the certificate?"
 msgstr ""
-"Snaha o import certifikátu s vlastným podpisom. Chcete mu dôverovať a "
-"zaregistrovať produkt?"
+"Registračný server používa certifikát podpísaný samým sebou. Chcete "
+"certifikátu dôverovať?"
 
-#: agama-server/src/profile/web.rs:92
+#: agama-security/src/service.rs:234
+msgid "Self-signed certificate"
+msgstr "Certifikát podpísaný samým sebou"
+
+#: agama-server/src/profile/web.rs:97
 msgid "Profile validation failed"
 msgstr "Overenie profilu zlyhalo"
 
-#: agama-server/src/profile/web.rs:95
+#: agama-server/src/profile/web.rs:100
 msgid "Could not retrieve profile"
 msgstr "Profil sa nepodarilo načítať"
 
-#: agama-server/src/profile/web.rs:98
+#: agama-server/src/profile/web.rs:103
 msgid "Invalid profile encoding"
 msgstr "Neplatné kódovanie profilu"
 
-#: agama-server/src/profile/web.rs:103
+#: agama-server/src/profile/web.rs:108
 msgid "Invalid profile request"
 msgstr "Neplatná žiadosť profilu"
 
-#: agama-server/src/profile/web.rs:106
+#: agama-server/src/profile/web.rs:111
 msgid "AutoYaST conversion failed"
 msgstr "Konverzia AutoYaST zlyhala"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
+#: agama-software/src/callbacks/commit_download.rs:46
+msgid "Package download failed"
+msgstr "Stiahnutie balíka sa nepodarilo"
+
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:95
 msgid "Ignore"
 msgstr "Ignorovať"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
-#: agama-software/src/callbacks/install.rs:81
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:93
 msgid "Retry"
 msgstr "Znovu"
 
-#: agama-software/src/callbacks/install.rs:78
-msgid "There was a problem running a package script."
-msgstr "Pri spúšťaní skriptu balíka nastal problém."
+#: agama-software/src/callbacks/install.rs:55
+msgid "Package installation error"
+msgstr "Chyba inštalácie balíkov"
+
+#: agama-software/src/callbacks/install.rs:83
+msgid ""
+"There was a problem running a package script. You can try running the script "
+"again or ignore the error and continue."
+msgstr ""
+"Pri spúšťaní skriptu balíka nastal problém. Môžete skúsiť spustiť skript "
+"znovu alebo chybu ignorovať a pokračovať ďalej."
+
+#: agama-software/src/callbacks/install.rs:88
+msgid "Package script error"
+msgstr "Chyba skriptu balíka"
+
+#: agama-software/src/callbacks/security.rs:68
+msgid "Unsigned file"
+msgstr "Nepodpísaný súbor"
 
 #. TRANSLATORS: substituting: key ID, (key name), fingerprint
-#: agama-software/src/callbacks/security.rs:112
+#: agama-software/src/callbacks/security.rs:113
 msgid ""
 "The key {0} ({1}) with fingerprint {2} is unknown. Do you want to trust this "
 "key?"
@@ -993,8 +1042,25 @@ msgstr ""
 "Kľúč {0} ({1}) s odtlačkom {2} nie je známy. Chcete tomuto kľúču dôverovať?"
 
 #: agama-software/src/callbacks/security.rs:119
-msgid "Skip"
-msgstr "Preskočiť"
+#: agama-software/src/callbacks/security.rs:160
+msgid "Unknown GPG key"
+msgstr "Neznámy kľúč GPG"
+
+#: agama-software/src/callbacks/security.rs:203
+msgid "Signature check failed"
+msgstr "Overenie podpisu zlyhalo"
+
+#: agama-software/src/callbacks/security.rs:226
+msgid "Missing checksum"
+msgstr "Chýbajúci kontrolný súčet"
+
+#: agama-software/src/callbacks/security.rs:248
+msgid "Unknown checksum"
+msgstr "Neznámy kontrolný súčet"
+
+#: agama-software/src/callbacks/security.rs:267
+msgid "Wrong checksum"
+msgstr "Nesprávny kontrolný súčet"
 
 #: agama-software/src/service.rs:297
 msgid ""
@@ -1006,35 +1072,39 @@ msgid "Starting packages installation"
 msgstr "Spustenie inštalácie balíkov"
 
 #: agama-software/src/zypp_server.rs:313
-msgid "Packages download and installation failed. Would you like to retry?"
+msgid "Packages download and installation failed. Would you like to try again?"
 msgstr "Zlyhalo stiahnutie a inštalácia balíkov. Chcete to skúsiť znova?"
 
-#: agama-software/src/zypp_server.rs:368
+#: agama-software/src/zypp_server.rs:315
+msgid "Packages installation failed"
+msgstr "Inštalácia balíkov zlyhala"
+
+#: agama-software/src/zypp_server.rs:373
 msgid "Updating the list of repositories"
 msgstr "Aktualizovanie zoznamu repozitárov"
 
-#: agama-software/src/zypp_server.rs:369
+#: agama-software/src/zypp_server.rs:374
 msgid "Refreshing metadata from the repositories"
 msgstr "Obnovovanie metadát z repozitárov"
 
-#: agama-software/src/zypp_server.rs:370
+#: agama-software/src/zypp_server.rs:375
 msgid "Calculating the software proposal"
 msgstr "Kalkulácia softvérového návrhu"
 
-#: agama-software/src/zypp_server.rs:373
+#: agama-software/src/zypp_server.rs:378
 msgid "Registering the system"
 msgstr "Registrovanie systému"
 
 #. TRANSLATORS: %s is the alias of the repository.
-#: agama-software/src/zypp_server.rs:451
+#: agama-software/src/zypp_server.rs:456
 msgid "Could not remove the repository %s"
 msgstr "Nepodarilo sa odstrániť repozitár %s"
 
-#: agama-software/src/zypp_server.rs:472
+#: agama-software/src/zypp_server.rs:477
 msgid "Could not read the repositories"
 msgstr "Nepodarilo sa prečítať repozitáre"
 
-#: agama-software/src/zypp_server.rs:508
+#: agama-software/src/zypp_server.rs:513
 msgid ""
 "Failed to find the product in the repositories. You might need to register "
 "the system."
@@ -1042,21 +1112,21 @@ msgstr ""
 "Zlyhalo vyhľadanie produktu v repozitároch. Možno bude potrebné "
 "zaregistrovať systém."
 
-#: agama-software/src/zypp_server.rs:511
+#: agama-software/src/zypp_server.rs:516
 msgid "Failed to find the product in the repositories."
 msgstr "Zlyhalo vyhľadanie produktu v repozitároch."
 
-#: agama-software/src/zypp_server.rs:574
+#: agama-software/src/zypp_server.rs:579
 msgid "There are conflicts in the software selection"
 msgstr "Pri výbere softvéru dochádza ku konfliktom"
 
 #. TRANSLATORS: the first %s is the kind of resolvable (e.g., "package")
 #. and the second %s is the name of the resolvable.
-#: agama-software/src/zypp_server.rs:601
+#: agama-software/src/zypp_server.rs:606
 msgid "Could not select %s '%s' for installation"
 msgstr "Nepodarilo sa vybrať %s '%s' pre inštaláciu"
 
-#: agama-software/src/zypp_server.rs:1019
+#: agama-software/src/zypp_server.rs:1024
 msgid "Failed to register the system"
 msgstr "Zlyhala registrácia systému"
 
@@ -1103,11 +1173,15 @@ msgstr "Chyba:"
 msgid "Details:"
 msgstr "Podrobnosti:"
 
-#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:252
+msgid "Question"
+msgstr "Otázka"
+
+#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Nie"
 
-#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Áno"
 
@@ -1123,11 +1197,17 @@ msgstr "šablóna"
 msgid "product"
 msgstr "produkt"
 
+#~ msgid "Continue"
+#~ msgstr "Pokračovať"
+
+#~ msgid "Abort"
+#~ msgstr "Prerušiť"
+
+#~ msgid "There was a problem running a package script."
+#~ msgstr "Pri spúšťaní skriptu balíka nastal problém."
+
 #~ msgid "Missing Language Tag"
 #~ msgstr "Chýbajúca značka jazyka"
-
-#~ msgid "Profile error"
-#~ msgstr "Chyba profilu"
 
 #~ msgid "Waiting for these to be resolved."
 #~ msgstr "Čakanie na vyriešenie týchto nedostatkov."

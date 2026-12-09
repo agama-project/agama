@@ -471,14 +471,9 @@ label.pf-m-disabled + .pf-v6-c-check__description {
 
 // Highlight table rows on interaction, covering three cases:
 // 1. Mouse hover.
-// 2. Keyboard navigation via :focus-within, which is intentionally broad and
-//    covers all focusable elements including checkboxes. This way, keyboard
-//    users always know which row they are on. The downside: if a mouse user
-//    clicks a checkbox and moves away, the row stays highlighted until focus
-//    moves elsewhere. This is an acceptable edge case since most users will
-//    naturally move on after checking a box and in any case the benefit for
-//    keyboard users outweighs the minor annoyance for mouse users.
-// 3. Action menu open via aria-expanded attribute.
+// 2. Keyboard focus inside the row. Only visible focus counts: PatternFly makes
+//    every cell focusable, so any focus would keep a clicked row highlighted.
+// 3. An open row action menu.
 //
 // Note: PF's isClickable prop on Tr would provide the hover highlight out of
 // the box, but it also adds a pointer cursor and implies the row is clickable,
@@ -487,7 +482,7 @@ label.pf-m-disabled + .pf-v6-c-check__description {
 //
 // Group title rows (agm-table-group__title-row) never light up.
 .pf-v6-c-table tbody tr:not(.agm-table-group__title-row):hover,
-.pf-v6-c-table tbody tr:not(.agm-table-group__title-row):focus-within,
+.pf-v6-c-table tbody tr:not(.agm-table-group__title-row):has(:focus-visible),
 .pf-v6-c-table
   tbody
   tr:not(.agm-table-group__title-row):has(.pf-v6-c-menu-toggle[aria-expanded="true"]) {
