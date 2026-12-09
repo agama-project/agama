@@ -934,7 +934,7 @@ export default {
     "Si continueu, les particions del disc dur es modificaran segons la configuració d'instal·lació proporcionada."
   ],
   "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
-    "Si voleu desactivar aquesta comprovació, especifiqueu \"inst.ay_check=0\" a la línia d'ordres del nucli."
+    "Si voleu desactivar aquesta comprovació, especifiqueu «inst.ay_check=0» a la línia d'ordres del nucli."
   ],
   "In progress": [
     "En curs"
@@ -1257,7 +1257,7 @@ export default {
     "No hi ha conflictes per abordar"
   ],
   "No content found": [
-    "No s'ha trobat contingut."
+    "No s'ha trobat el contingut."
   ],
   "No device is currently using this connection.": [
     "Cap dispositiu usa actualment aquesta connexió."
@@ -1407,7 +1407,7 @@ export default {
     "Contrasenya"
   ],
   "Password Required": [
-    "Cal una contrasenya."
+    "Cal una contrasenya"
   ],
   "Password confirmation": [
     "Confirmació de la contrasenya"
@@ -1479,7 +1479,7 @@ export default {
     "Xarxa pública"
   ],
   "Question": [
-    "Pregunta"
+    "Qüestió"
   ],
   "Read zFCP devices": [
     "Llegeix els dispositius zFCP"
@@ -2115,7 +2115,7 @@ export default {
     "Desmarqueu-los o activeu-los i torneu-ho a provar."
   ],
   "Unsupported AutoYaST elements": [
-    "Elements d'AutoYaST no compatibles"
+    "Elements de l'AutoYaST no admesos"
   ],
   "Unused space": [
     "Espai sense ús"
