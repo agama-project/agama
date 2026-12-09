@@ -154,5 +154,6 @@ pub async fn session(_claims: TokenClaims) -> Result<(), AuthError> {
 ///
 /// * `token`: authentication token.
 fn auth_cookie_from_token(token: &AuthToken) -> String {
+    // Do not set "Secure" because Agama uses HTTP for local connections.
     format!("agamaToken={}; HttpOnly; SameSite=Strict", token)
 }
