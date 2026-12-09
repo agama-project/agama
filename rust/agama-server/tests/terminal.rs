@@ -28,7 +28,11 @@ use std::{error::Error, path::PathBuf, time::Duration};
 use tokio::{net::TcpListener, sync::broadcast::channel, time::timeout};
 use tokio_tungstenite::{
     connect_async,
-    tungstenite::{client::IntoClientRequest, http::Uri, ClientRequestBuilder, Message},
+    tungstenite::{
+        client::IntoClientRequest,
+        http::{StatusCode, Uri},
+        ClientRequestBuilder, Error as WsError, Message,
+    },
     MaybeTlsStream, WebSocketStream,
 };
 
@@ -57,6 +61,7 @@ async fn start_server_with_cors(cors_origin: Option<&str>) -> String {
     let router = MainServiceBuilder::new(events_tx, public_dir())
         .add_service(
             "/terminal",
+            // unwrap OK: the origins are literals written in the tests.
             terminal_service(cors_origin.map(|o| o.parse().unwrap())),
         )
         .with_config(config)
@@ -92,8 +97,9 @@ async fn connect_with_origin(
     url: &str,
     token: &str,
     origin: &str,
-) -> Result<TerminalSocket, Box<dyn Error>> {
-    let uri: Uri = url.parse()?;
+) -> Result<TerminalSocket, WsError> {
+    // unwrap OK: the URL is built by `start_server`, so it is always valid.
+    let uri: Uri = url.parse().unwrap();
     let request = ClientRequestBuilder::new(uri)
         .with_header("Authorization", format!("Bearer {token}"))
         .with_header("Origin", origin)
@@ -102,12 +108,23 @@ async fn connect_with_origin(
     Ok(socket)
 }
 
+/// Asserts that the handshake was refused with a "403 Forbidden" response.
+fn assert_forbidden(result: Result<TerminalSocket, WsError>, message: &str) {
+    match result {
+        Err(WsError::Http(response)) => {
+            assert_eq!(response.status(), StatusCode::FORBIDDEN, "{message}")
+        }
+        Err(error) => panic!("{message}: unexpected error: {error}"),
+        Ok(_) => panic!("{message}: the connection was accepted"),
+    }
+}
+
 #[tokio::test]
 async fn test_rejects_cross_origin_connections() {
     let url = start_server().await;
     let token = AuthToken::generate(JWT_SECRET).unwrap();
     let result = connect_with_origin(&url, &token.to_string(), "http://evil.example").await;
-    assert!(result.is_err(), "a cross-origin connection was accepted");
+    assert_forbidden(result, "a cross-origin connection");
 }
 
 #[tokio::test]
@@ -117,7 +134,7 @@ async fn test_accepts_the_cors_origin() {
     let allowed = connect_with_origin(&url, &token, "http://allowed.example").await;
     assert!(allowed.is_ok(), "the --enable-cors origin was rejected");
     let other = connect_with_origin(&url, &token, "http://evil.example").await;
-    assert!(other.is_err(), "another origin was accepted");
+    assert_forbidden(other, "another origin");
 }
 
 #[tokio::test]
@@ -125,15 +142,13 @@ async fn test_wildcard_cors_origin_does_not_match() {
     let url = start_server_with_cors(Some("*")).await;
     let token = AuthToken::generate(JWT_SECRET).unwrap().to_string();
     let result = connect_with_origin(&url, &token, "http://evil.example").await;
-    assert!(
-        result.is_err(),
-        "a wildcard --enable-cors let any origin in"
-    );
+    assert_forbidden(result, "a wildcard --enable-cors");
 }
 
 #[tokio::test]
 async fn test_accepts_same_origin_connections() {
     let url = start_server().await;
+    // unwrap OK: `split` always returns at least one item.
     let host = url.trim_start_matches("ws://").split('/').next().unwrap();
     let token = AuthToken::generate(JWT_SECRET).unwrap();
     let result = connect_with_origin(&url, &token.to_string(), &format!("http://{host}")).await;
