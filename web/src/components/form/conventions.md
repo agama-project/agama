@@ -524,6 +524,13 @@ waits for the submit like any other field, and counts only for the mount point
 it was chosen for. On submit without it, the field shows "Already assigned to
 another device".
 
+An aid gives enough information for the user to decide without leaving the
+form to look for it somewhere else, and only information that is likely to
+help. The taken mount point notice does not list how the other device is set
+up: users often reach it because of default settings, such as the "/home" the
+installer proposes, which do not matter when they want to reuse a "/home" they
+already have.
+
 Do not turn checks of the value itself, such as a required field or a wrong
 format, into aids: those are validation and wait for submit.
 
