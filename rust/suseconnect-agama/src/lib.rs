@@ -3,7 +3,7 @@
 
 use std::{
     ffi::{CString, IntoStringError},
-    fmt::Display,
+    fmt::{self, Display},
     os::raw::c_char,
 };
 
@@ -20,7 +20,7 @@ pub(crate) unsafe fn string_from_ptr(c_ptr: *mut c_char) -> Result<String, IntoS
 /// parameters for SUSE Connect calls.
 ///
 /// Based on https://github.com/SUSE/connect-ng/blob/e5ca95a10faa118f04aa5d3292632592d9f02cdc/internal/connect/config.go#L45
-#[derive(serde::Serialize, Default, Debug, Clone)]
+#[derive(serde::Serialize, Default, Clone)]
 pub struct ConnectParams {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
@@ -30,6 +30,17 @@ pub struct ConnectParams {
     pub token: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub email: Option<String>,
+}
+
+impl fmt::Debug for ConnectParams {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("ConnectParams")
+            .field("language", &self.language)
+            .field("url", &self.url)
+            .field("token", &self.token.as_ref().map(|_| "[FILTERED]"))
+            .field("email", &self.email)
+            .finish()
+    }
 }
 
 /// Represents a product to be registered.
@@ -290,10 +301,26 @@ fn check_error(response: &Value) -> Result<(), Error> {
 /// SCC/System credentails
 ///
 /// Data returned from announce call at https://github.com/SUSE/connect-ng/blob/main/third_party/yast/lib/suse/connect/yast.rb#L57
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct Credentials {
     pub login: String,
     pub password: String,
+}
+
+impl fmt::Debug for Credentials {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Credentials")
+            .field("login", &self.login)
+            .field(
+                "password",
+                &if self.password.is_empty() {
+                    ""
+                } else {
+                    "[FILTERED]"
+                },
+            )
+            .finish()
+    }
 }
 
 impl TryFrom<Value> for Credentials {
@@ -796,5 +823,39 @@ mod tests {
         let value = json!({ "version": "15-SP4" });
         let result = Product::try_from(value);
         assert!(matches!(result, Err(Error::UnexpectedResponse(_))));
+    }
+
+    #[test]
+    fn test_connect_params_debug() {
+        let params = ConnectParams {
+            token: Some("secret_reg_token".to_string()),
+            email: Some("user@example.com".to_string()),
+            ..Default::default()
+        };
+        let debug_output = format!("{:?}", params);
+        assert!(debug_output.contains("token: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("secret_reg_token"));
+
+        let empty_params = ConnectParams::default();
+        let empty_debug = format!("{:?}", empty_params);
+        assert!(empty_debug.contains("token: None"));
+    }
+
+    #[test]
+    fn test_credentials_debug() {
+        let creds = Credentials {
+            login: "system_user".to_string(),
+            password: "super_secret_password".to_string(),
+        };
+        let debug_output = format!("{:?}", creds);
+        assert!(debug_output.contains("password: \"[FILTERED]\""));
+        assert!(!debug_output.contains("super_secret_password"));
+
+        let empty_creds = Credentials {
+            login: "system_user".to_string(),
+            password: "".to_string(),
+        };
+        let empty_debug = format!("{:?}", empty_creds);
+        assert!(empty_debug.contains("password: \"\""));
     }
 }

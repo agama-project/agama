@@ -443,7 +443,7 @@ impl Action {
 ///
 /// It includes the action and, optionally, and additional value which depends
 /// on the question field.
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, JsonSchema)]
+#[derive(Clone, Serialize, Deserialize, PartialEq, JsonSchema)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 #[schemars(rename = "questions.Answer", title = "Predefined question action")]
 pub struct Answer {
@@ -453,6 +453,17 @@ pub struct Answer {
     /// Value to use for the question (e.g. password or string input, depending on the question type).
     #[serde(alias = "password", skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+
+/// Custom [fmt::Debug] implementation to avoid leaking sensitive data (such as
+/// LUKS disk decryption passwords or AutoYaST passwords entered as answers) into logs.
+impl fmt::Debug for Answer {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Answer")
+            .field("action", &self.action)
+            .field("value", &self.value.as_ref().map(|_| "[FILTERED]"))
+            .finish()
+    }
 }
 
 impl Answer {
@@ -881,5 +892,31 @@ mod tests {
             updated3.answers.as_ref().unwrap()[0].answer.action,
             "no".to_string()
         );
+    }
+
+    #[test]
+    fn test_answer_debug() {
+        let answer = Answer::new("ok").with_value("luks_password_secret");
+        let debug_output = format!("{:?}", answer);
+        assert!(debug_output.contains("value: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("action: \"ok\""));
+        assert!(!debug_output.contains("luks_password_secret"));
+
+        let empty_answer = Answer::new("cancel");
+        let empty_debug = format!("{:?}", empty_answer);
+        assert!(empty_debug.contains("value: None"));
+    }
+
+    #[test]
+    fn test_answer_rule_debug() {
+        let rule = AnswerRule {
+            class: Some("storage.luks_activation".to_string()),
+            text: None,
+            data: None,
+            answer: Answer::new("ok").with_value("luks_password_secret"),
+        };
+        let debug_output = format!("{:?}", rule);
+        assert!(debug_output.contains("value: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("luks_password_secret"));
     }
 }

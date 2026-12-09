@@ -75,7 +75,7 @@ pub struct GetLogsArgs {
 }
 
 /// Arguments for the `answer_question` tool.
-#[derive(Debug, Clone, Deserialize, JsonSchema)]
+#[derive(Clone, Deserialize, JsonSchema)]
 pub struct AnswerQuestionArgs {
     /// ID of the question to answer.
     pub id: u32,
@@ -83,6 +83,16 @@ pub struct AnswerQuestionArgs {
     pub action: String,
     /// Optional value if the question expects input (e.g. password for disk decryption).
     pub value: Option<String>,
+}
+
+impl std::fmt::Debug for AnswerQuestionArgs {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("AnswerQuestionArgs")
+            .field("id", &self.id)
+            .field("action", &self.action)
+            .field("value", &self.value.as_ref().map(|_| "[FILTERED]"))
+            .finish()
+    }
 }
 
 /// Arguments for the `wait_progress` tool.
@@ -423,5 +433,25 @@ mod tests {
         });
         let res = get_schema_for_section(&valid_schema, Some("invalid"));
         assert!(matches!(res, Err(SchemaError::SectionNotFound { .. })));
+    }
+
+    #[test]
+    fn test_answer_question_args_debug() {
+        let args = AnswerQuestionArgs {
+            id: 1,
+            action: "ok".to_string(),
+            value: Some("disk_password".to_string()),
+        };
+        let debug_output = format!("{:?}", args);
+        assert!(debug_output.contains("value: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("disk_password"));
+
+        let empty_args = AnswerQuestionArgs {
+            id: 1,
+            action: "cancel".to_string(),
+            value: None,
+        };
+        let empty_debug = format!("{:?}", empty_args);
+        assert!(empty_debug.contains("value: None"));
     }
 }

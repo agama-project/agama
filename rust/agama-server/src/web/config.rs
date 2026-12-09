@@ -30,18 +30,29 @@
 //! All the settings are merged into a single configuration. The values in the latter locations
 //! take precedence.
 
+use std::fmt;
+
 use config::{Config, ConfigError, File};
 use rand::distr::{Alphanumeric, SampleString};
 use serde::Deserialize;
 
 /// Web service configuration.
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Deserialize)]
 pub struct ServiceConfig {
     /// Key to sign the JSON Web Tokens.
     pub jwt_secret: String,
     /// Dedicated token for MCP server authentication.
     #[serde(default)]
     pub mcp_token: Option<String>,
+}
+
+impl fmt::Debug for ServiceConfig {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("ServiceConfig")
+            .field("jwt_secret", &"[FILTERED]")
+            .field("mcp_token", &self.mcp_token.as_ref().map(|_| "[FILTERED]"))
+            .finish()
+    }
 }
 
 impl ServiceConfig {
@@ -65,5 +76,27 @@ impl Default for ServiceConfig {
             jwt_secret: "".to_string(),
             mcp_token: None,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ServiceConfig;
+
+    #[test]
+    fn test_service_config_debug() {
+        let config = ServiceConfig {
+            jwt_secret: "secret_jwt_key".to_string(),
+            mcp_token: Some("secret_mcp_token".to_string()),
+        };
+        let debug_output = format!("{:?}", config);
+        assert!(debug_output.contains("jwt_secret: \"[FILTERED]\""));
+        assert!(debug_output.contains("mcp_token: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("secret_jwt_key"));
+        assert!(!debug_output.contains("secret_mcp_token"));
+
+        let empty_config = ServiceConfig::default();
+        let empty_debug = format!("{:?}", empty_config);
+        assert!(empty_debug.contains("mcp_token: None"));
     }
 }
