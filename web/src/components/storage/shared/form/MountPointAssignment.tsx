@@ -20,17 +20,16 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { useEffect } from "react";
-import { Alert, Checkbox, Flex } from "@patternfly/react-core";
+import React from "react";
+import { Checkbox } from "@patternfly/react-core";
 import { sift } from "radashi";
 import Text from "~/components/core/Text";
-import { useAnnounce } from "~/context/announcer";
+import FieldNotice from "~/components/form/FieldNotice";
 import { withForm } from "~/hooks/form";
 import { useDevice } from "~/hooks/model/system/storage";
 import { sharedDefaultOptions } from "./fields";
 import { holderBasics, holderExtras, holderTitle } from "./mount-point-holder";
 
-import type { TranslatedString } from "~/i18n";
 import type { ReleasableHolder } from "./mount-point-holder";
 
 /**
@@ -57,18 +56,6 @@ function HolderSettings({ holder }: { holder: ReleasableHolder }) {
   );
 }
 
-/**
- * Says the notice once when it appears, so screen reader users learn about it
- * without reading on.
- */
-function Announce({ text }: { text: TranslatedString }) {
-  const announce = useAnnounce();
-  useEffect(() => {
-    announce(text);
-  }, [announce, text]);
-  return null;
-}
-
 type MountPointAssignmentProps = {
   /** The mount point the user finished entering. */
   mountPoint: string;
@@ -90,8 +77,8 @@ type MountPointAssignmentProps = {
  * form configures. Like any other field, the choice applies only when the form
  * is accepted, and only for the mount point it was made for.
  *
- * It is a user aid, not a validation error: the mount point field keeps its
- * own error, shown on submit as usual.
+ * It is a {@link FieldNotice}, not a validation error: the mount point field
+ * keeps its own error, shown on submit as usual.
  */
 const MountPointAssignment = withForm({
   ...sharedDefaultOptions,
@@ -100,26 +87,21 @@ const MountPointAssignment = withForm({
     const title = holderTitle(mountPoint, holder);
 
     return (
-      <Flex>
-        <Alert isInline variant="info" component="p" title={title}>
-          <Announce text={title} />
-          <Flex direction={{ default: "column" }} gap={{ default: "gapMd" }}>
-            <HolderSettings holder={holder} />
-            <form.AppField name="reassignedMountPoint">
-              {/* Not CheckboxField: the field holds the mount point the
-                  choice is made for, not a yes or no. */}
-              {(field) => (
-                <Checkbox
-                  id={field.name}
-                  label={label}
-                  isChecked={field.state.value === mountPoint}
-                  onChange={(_event, checked) => field.handleChange(checked ? mountPoint : "")}
-                />
-              )}
-            </form.AppField>
-          </Flex>
-        </Alert>
-      </Flex>
+      <FieldNotice title={title}>
+        <HolderSettings holder={holder} />
+        <form.AppField name="reassignedMountPoint">
+          {/* Not CheckboxField: the field holds the mount point the
+              choice is made for, not a yes or no. */}
+          {(field) => (
+            <Checkbox
+              id={field.name}
+              label={label}
+              isChecked={field.state.value === mountPoint}
+              onChange={(_event, checked) => field.handleChange(checked ? mountPoint : "")}
+            />
+          )}
+        </form.AppField>
+      </FieldNotice>
     );
   },
 });
