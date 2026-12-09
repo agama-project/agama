@@ -43,13 +43,14 @@
 use aide::axum::ApiRouter;
 use axum::{
     extract::ws::{Message, WebSocket, WebSocketUpgrade},
-    http::{header, HeaderMap, HeaderValue, StatusCode, Uri},
+    http::{header, uri::Authority, HeaderMap, HeaderValue, StatusCode, Uri},
     response::{IntoResponse, Response},
     routing::get,
 };
 use pty_process::{OwnedReadPty, OwnedWritePty};
 use serde::{Deserialize, Serialize};
 use std::os::unix::process::ExitStatusExt;
+use std::str::FromStr;
 use tokio::io::AsyncWriteExt;
 use tokio::process::Child;
 use tokio_stream::StreamExt;
@@ -130,7 +131,8 @@ async fn ws_handler(
 /// Origins are compared by scheme, host and port, filling in the default port
 /// of the scheme when missing, so `https://example.com` and
 /// `https://example.com:443` are the same origin. The server's own origin is
-/// built from the `Host` header and the scheme of the `Origin`.
+/// built from the `Host` header and the scheme of the `Origin` (see
+/// [`Origin::from_host`]).
 ///
 /// Browsers always send `Origin` on WebSocket handshakes. Non-browser clients
 /// (e.g., the CLI) do not, and authenticate with a bearer token instead, so a
@@ -144,25 +146,32 @@ fn origin_allowed(headers: &HeaderMap, allowed_origin: Option<&HeaderValue>) -> 
     let Some(origin) = headers.get(header::ORIGIN) else {
         return true;
     };
-    let Some(origin) = origin.to_str().ok().and_then(parse_origin) else {
+    let Ok(origin) = Origin::try_from(origin) else {
         return false;
     };
 
-    let allowed = allowed_origin
-        .and_then(|o| o.to_str().ok())
-        .and_then(parse_origin);
-    if allowed.as_ref() == Some(&origin) {
+    let is_allowed = allowed_origin
+        .and_then(|allowed| Origin::try_from(allowed).ok())
+        .is_some_and(|allowed| allowed == origin);
+    if is_allowed {
         return true;
     }
 
-    let server = headers
+    headers
         .get(header::HOST)
-        .and_then(|h| h.to_str().ok())
-        .and_then(|host| parse_origin(&format!("{}://{host}", origin.scheme)));
-    server.as_ref() == Some(&origin)
+        .and_then(|host| host.to_str().ok())
+        .and_then(|host| Origin::from_host(&origin.scheme, host).ok())
+        .is_some_and(|server| server == origin)
 }
 
+/// Error returned when a value is not a valid origin.
+#[derive(Debug, PartialEq, Eq)]
+struct InvalidOrigin;
+
 /// Scheme, host and port of an origin.
+///
+/// The scheme is `http` or `https`, and the port is always set: when it is
+/// missing, it is the default one of the scheme.
 #[derive(Debug, PartialEq, Eq)]
 struct Origin {
     scheme: String,
@@ -170,28 +179,57 @@ struct Origin {
     port: u16,
 }
 
-/// Parses an origin (e.g., `https://example.com:8443`).
-///
-/// The scheme must be `http` or `https`, and the port defaults to the one of
-/// the scheme. Anything else than scheme, host and port (user info, a path,
-/// a query) makes it invalid, as does a pattern like `*.example.com`.
-fn parse_origin(value: &str) -> Option<Origin> {
-    let uri: Uri = value.parse().ok()?;
-    let scheme = uri.scheme_str()?.to_ascii_lowercase();
-    let default_port = match scheme.as_str() {
-        "http" => 80,
-        "https" => 443,
-        _ => return None,
-    };
-    let authority = uri.authority()?;
-    if authority.as_str().contains('@') || uri.path() != "/" || uri.query().is_some() {
-        return None;
+impl Origin {
+    /// Builds the origin of a server from the scheme and the authority (host
+    /// and optional port) it is reached at, as found in the `Host` header.
+    fn from_host(scheme: &str, host: &str) -> Result<Self, InvalidOrigin> {
+        let authority: Authority = host.parse().map_err(|_| InvalidOrigin)?;
+        Self::new(scheme, &authority)
     }
-    Some(Origin {
-        host: authority.host().to_ascii_lowercase(),
-        port: authority.port_u16().unwrap_or(default_port),
-        scheme,
-    })
+
+    fn new(scheme: &str, authority: &Authority) -> Result<Self, InvalidOrigin> {
+        let scheme = scheme.to_ascii_lowercase();
+        let default_port = match scheme.as_str() {
+            "http" => 80,
+            "https" => 443,
+            _ => return Err(InvalidOrigin),
+        };
+        if authority.as_str().contains('@') {
+            return Err(InvalidOrigin);
+        }
+        Ok(Self {
+            host: authority.host().to_ascii_lowercase(),
+            port: authority.port_u16().unwrap_or(default_port),
+            scheme,
+        })
+    }
+}
+
+impl FromStr for Origin {
+    type Err = InvalidOrigin;
+
+    /// Parses an origin (e.g., `https://example.com:8443`).
+    ///
+    /// Anything else than scheme, host and port (user info, a path, a query)
+    /// makes it invalid, as does a pattern like `*.example.com`.
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        let uri: Uri = value.parse().map_err(|_| InvalidOrigin)?;
+        if uri.path() != "/" || uri.query().is_some() {
+            return Err(InvalidOrigin);
+        }
+        match (uri.scheme_str(), uri.authority()) {
+            (Some(scheme), Some(authority)) => Self::new(scheme, authority),
+            _ => Err(InvalidOrigin),
+        }
+    }
+}
+
+impl TryFrom<&HeaderValue> for Origin {
+    type Error = InvalidOrigin;
+
+    fn try_from(value: &HeaderValue) -> Result<Self, Self::Error> {
+        value.to_str().map_err(|_| InvalidOrigin)?.parse()
+    }
 }
 
 /// Starts a shell attached to a new pty.
@@ -406,6 +444,22 @@ mod tests {
         assert!(!allowed("file://example.com", "example.com", None));
         assert!(!allowed("http://user@example.com", "example.com", None));
         assert!(!allowed("http://example.com/path", "example.com", None));
+    }
+
+    #[test]
+    fn test_ipv6_origin() {
+        assert!(allowed("http://[::1]:3000", "[::1]:3000", None));
+        assert!(!allowed("http://[::1]:8080", "[::1]:3000", None));
+    }
+
+    #[test]
+    fn test_from_host() {
+        let origin = Origin::from_host("HTTPS", "Example.com").unwrap();
+        assert_eq!("https://example.com:443".parse(), Ok(origin));
+        assert!(Origin::from_host("ws", "example.com").is_err());
+        assert!(Origin::from_host("http", "example.com/path").is_err());
+        assert!(Origin::from_host("http", "user@example.com").is_err());
+        assert!(Origin::from_host("http", "").is_err());
     }
 
     #[test]
