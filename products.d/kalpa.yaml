@@ -77,6 +77,9 @@ translations:
     sk: Nemenný desktopový produkt s rolujúcim vydaním, využívajúci Plasma Desktop,
       technológiu Flatpak na distribúciu aplikácií, so základom len na čítanie a
       automatickými a atomickými aktualizáciami vášho systému
+    su: Produk desktop immutable (rolling release) anu ngagunakeun Plasma Desktop,
+      ngamangpaatkeun Flatpak pikeun ngirimkeun aplikasi, dasar sistem Read-Only
+      (ngan bisa dibaca), sarta apdet sistem anu otomatis jeung atomik.
     sv: En rullande utgåva med en oföränderlig skrivbordsprodukt, som använder
       Plasma skrivbordet, utnyttjar Flatpak för programleverans, en skrivskyddad
       bas och automatiska och atomära uppdateringar av ditt system
