@@ -28,6 +28,7 @@ import {
   deviceSize,
   filesystemLabel,
   filesystemType,
+  formattedPath,
   sizeDescription,
 } from "~/components/storage/utils";
 import { _, formatList } from "~/i18n";
@@ -83,21 +84,21 @@ export function holderTitle(mountPoint: string, holder: ReleasableHolder) {
       return sprintf(
         // TRANSLATORS: %1$s is a mount point, %2$s a disk (e.g. "sda").
         _("%1$s is already assigned to a new partition on %2$s"),
-        mountPoint,
+        formattedPath(mountPoint),
         baseName(holder.deviceName),
       );
     case "existingPartition":
       return sprintf(
         // TRANSLATORS: %1$s is a mount point, %2$s a partition (e.g. "sda2").
         _("%1$s is already assigned to %2$s"),
-        mountPoint,
+        formattedPath(mountPoint),
         baseName(holder.partitionName),
       );
     case "logicalVolume":
       return sprintf(
         // TRANSLATORS: %1$s is a mount point, %2$s a volume group (e.g. "system").
         _("%1$s is already assigned to a logical volume in %2$s"),
-        mountPoint,
+        formattedPath(mountPoint),
         holder.deviceName,
       );
   }

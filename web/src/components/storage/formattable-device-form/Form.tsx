@@ -41,7 +41,7 @@ import {
   mountPointHolder,
 } from "~/components/storage/shared/form/mount-point-holder";
 import configModel from "~/model/storage/config-model";
-import { baseName, createPartitionableLocation } from "~/components/storage/utils";
+import { baseName, createPartitionableLocation, formattedPath } from "~/components/storage/utils";
 import { STORAGE } from "~/routes/paths";
 import { _ } from "~/i18n";
 
@@ -69,13 +69,13 @@ function assignLabel(mountPoint: string, collection: string, deviceName: string)
     ? sprintf(
         // TRANSLATORS: %1$s is a mount point, %2$s a RAID device (e.g. "md0").
         _("Discard the current settings and assign %1$s to the RAID %2$s"),
-        mountPoint,
+        formattedPath(mountPoint),
         baseName(deviceName),
       )
     : sprintf(
         // TRANSLATORS: %1$s is a mount point, %2$s a disk (e.g. "sdb").
         _("Discard the current settings and assign %1$s to the disk %2$s"),
-        mountPoint,
+        formattedPath(mountPoint),
         baseName(deviceName),
       );
 }

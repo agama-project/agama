@@ -37,7 +37,7 @@ import {
   useMoveMountPathToLogicalVolume,
 } from "~/hooks/model/storage/config-model";
 import configModel from "~/model/storage/config-model";
-import { baseName } from "~/components/storage/utils";
+import { baseName, formattedPath } from "~/components/storage/utils";
 import { STORAGE } from "~/routes/paths";
 import { _ } from "~/i18n";
 
@@ -84,14 +84,14 @@ function assignLabel(mountPoint: string, target: string) {
     ? sprintf(
         // TRANSLATORS: %1$s is a mount point, %2$s a logical volume (e.g. "data").
         _("Discard the current settings and assign %1$s to the logical volume %2$s"),
-        mountPoint,
+        formattedPath(mountPoint),
         baseName(target),
       )
     : sprintf(
         // TRANSLATORS: %s is a mount point. "this" tells the logical volume
         // being configured apart from what the mount point is assigned to now.
         _("Discard the current settings and assign %s to this new logical volume"),
-        mountPoint,
+        formattedPath(mountPoint),
       );
 }
 

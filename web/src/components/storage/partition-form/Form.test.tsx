@@ -553,7 +553,7 @@ describe("PartitionForm", () => {
       const { user } = installerRender(<PartitionForm />);
       await enterData(user);
       screen.getByText(
-        "/data is already assigned to a logical volume in system",
+        '"/data" is already assigned to a logical volume in system',
         outsideLiveRegions,
       );
       screen.getByText("Currently set up as Btrfs, at least 5 GiB");
@@ -563,7 +563,7 @@ describe("PartitionForm", () => {
     it("says it once for screen readers when it appears", async () => {
       const { user } = installerRender(<PartitionForm />);
       await enterData(user);
-      screen.getByText("/data is already assigned to a logical volume in system", {
+      screen.getByText('"/data" is already assigned to a logical volume in system', {
         selector: "[aria-live]",
       });
     });
@@ -572,14 +572,14 @@ describe("PartitionForm", () => {
       const { user } = installerRender(<PartitionForm />);
       await enterData(user);
       const checkbox = screen.getByRole("checkbox", {
-        name: "Discard the current settings and assign /data to this new partition",
+        name: 'Discard the current settings and assign "/data" to this new partition',
       });
       expect(checkbox).not.toBeChecked();
 
       await user.click(screen.getByLabelText("Partition"));
       await user.click(screen.getByRole("option", { name: /vdd1/ }));
       screen.getByRole("checkbox", {
-        name: "Discard the current settings and assign /data to vdd1",
+        name: 'Discard the current settings and assign "/data" to vdd1',
       });
     });
 
@@ -589,7 +589,7 @@ describe("PartitionForm", () => {
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await screen.findByText("Already assigned to another device");
       screen.getByText(
-        "/data is already assigned to a logical volume in system",
+        '"/data" is already assigned to a logical volume in system',
         outsideLiveRegions,
       );
       expect(mockAddPartition).not.toHaveBeenCalled();

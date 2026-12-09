@@ -78,12 +78,12 @@ describe("mountPointHolder", () => {
 describe("holderTitle", () => {
   it("names each kind of holder", () => {
     expect(holderTitle("/home", newPartition({}))).toBe(
-      "/home is already assigned to a new partition on vda",
+      '"/home" is already assigned to a new partition on vda',
     );
-    expect(holderTitle("/home", reusedPartition({}))).toBe("/home is already assigned to vda2");
+    expect(holderTitle("/home", reusedPartition({}))).toBe('"/home" is already assigned to vda2');
     expect(
       holderTitle("/home", { kind: "logicalVolume", index: 0, deviceName: "system", entry: {} }),
-    ).toBe("/home is already assigned to a logical volume in system");
+    ).toBe('"/home" is already assigned to a logical volume in system');
   });
 });
 

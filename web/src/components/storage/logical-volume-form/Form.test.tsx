@@ -253,7 +253,7 @@ describe("LogicalVolumeForm", () => {
     it("tells what holds it and how, once the mount point is entered", async () => {
       const { user } = installerRender(<LogicalVolumeForm />);
       await enterData(user);
-      screen.getByText("/data is already assigned to a new partition on vda", outsideLiveRegions);
+      screen.getByText('"/data" is already assigned to a new partition on vda', outsideLiveRegions);
       screen.getByText("Currently set up as XFS, at least 5 GiB");
     });
 
@@ -261,13 +261,13 @@ describe("LogicalVolumeForm", () => {
       const { user } = installerRender(<LogicalVolumeForm />);
       await enterData(user);
       screen.getByRole("checkbox", {
-        name: "Discard the current settings and assign /data to this new logical volume",
+        name: 'Discard the current settings and assign "/data" to this new logical volume',
       });
 
       await user.click(screen.getByLabelText("Logical volume"));
       await user.click(screen.getByRole("option", { name: /data/ }));
       screen.getByRole("checkbox", {
-        name: "Discard the current settings and assign /data to the logical volume data",
+        name: 'Discard the current settings and assign "/data" to the logical volume data',
       });
     });
 

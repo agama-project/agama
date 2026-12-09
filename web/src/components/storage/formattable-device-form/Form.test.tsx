@@ -140,13 +140,13 @@ describe("FormattableDeviceForm", () => {
       const { user } = installerRender(<FormattableDeviceForm />);
       await enter(user, "/srv");
       screen.getByText(
-        "/srv is already assigned to a logical volume in system",
+        '"/srv" is already assigned to a logical volume in system',
         outsideLiveRegions,
       );
       screen.getByText("Currently set up as Btrfs, at least 5 GiB");
       const [takeOver, defineMore] = screen.getAllByRole("checkbox");
       expect(takeOver).toHaveAccessibleName(
-        "Discard the current settings and assign /srv to the disk vdd",
+        'Discard the current settings and assign "/srv" to the disk vdd',
       );
       expect(defineMore).toHaveAccessibleName(/Define more file system settings/);
     });
