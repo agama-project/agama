@@ -546,7 +546,7 @@ const getAnnouncements = (): string[] =>
  *
  * @example
  * ```ts
- * screen.getByText("/home is already assigned to vda2", outsideLiveRegions);
+ * screen.getByText('"/home" is already assigned to vda2', outsideLiveRegions);
  * ```
  */
 const outsideLiveRegions = { ignore: "[aria-live], script, style" };
