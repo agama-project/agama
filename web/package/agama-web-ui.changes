@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 9 09:14:24 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Stop table rows staying highlighted after a click, and tell when
+  a row actions menu is open (gh#agama-project/agama#4360).
+
+-------------------------------------------------------------------
 Thu Nov 26 10:06:56 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Let translations reorder the values of a sentence with numbered

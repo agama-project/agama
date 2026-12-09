@@ -614,10 +614,11 @@ export default function SelectableDataTable({
               ) : (
                 <ActionsColumn
                   items={actions}
-                  actionsToggle={({ toggleRef, onToggle }) => (
+                  actionsToggle={({ toggleRef, onToggle, isOpen }) => (
                     <MenuToggle
                       ref={toggleRef}
                       onClick={onToggle}
+                      isExpanded={isOpen}
                       variant="plain"
                       aria-label={label}
                     >

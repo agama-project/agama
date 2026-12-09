@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 08:12+0000\n"
-"PO-Revision-Date: 2026-11-10 14:13+0000\n"
+"POT-Creation-Date: 2026-11-27 13:05+0000\n"
+"PO-Revision-Date: 2026-11-26 07:14+0000\n"
 "Last-Translator: Luna  Jernberg <bittin@opensuse.org>\n"
 "Language-Team: Swedish <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/sv/>\n"
@@ -17,9 +17,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
-#: agama-autoinstall/src/auto_loader.rs:142
+#: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
 "Configuration cannot be applied because it is invalid or could not be "
 "reached."
@@ -27,32 +27,44 @@ msgstr ""
 "Konfiguration kan inte tillämpas eftersom den är ogiltig eller inte kunde "
 "nås."
 
-#: agama-autoinstall/src/questions.rs:47
+#: agama-autoinstall/src/auto_loader.rs:169
+msgid "Configuration error"
+msgstr "Konfigurationsfel"
+
+#: agama-autoinstall/src/questions.rs:49
 msgid "Reload configuration"
 msgstr "Ladda om konfiguration"
 
-#: agama-autoinstall/src/questions.rs:48
+#: agama-autoinstall/src/questions.rs:50
 msgid "Skip and configure manually"
 msgstr "Hoppa över och konfigurera manuellt"
 
-#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:372
+#: agama-autoinstall/src/questions.rs:79 agama-cli/src/config.rs:372
 msgid "Found unsupported elements in the AutoYaST profile:"
 msgstr "Hittade element som inte stöds i AutoYaST-profil:"
 
-#: agama-autoinstall/src/questions.rs:92
-#: agama-software/src/callbacks/install.rs:81
-msgid "Continue"
-msgstr "Fortsätt"
+#: agama-autoinstall/src/questions.rs:94
+msgid "Load the profile"
+msgstr "Ladda profil"
 
-#: agama-autoinstall/src/questions.rs:93
-msgid "Abort"
-msgstr "Avbryt"
+#: agama-autoinstall/src/questions.rs:95
+#: agama-software/src/callbacks/security.rs:120
+msgid "Skip"
+msgstr "Hoppa över"
+
+#: agama-autoinstall/src/questions.rs:97
+msgid "Unsupported AutoYaST elements"
+msgstr "AutoYaST element som inte stöds"
 
 #. TRANSLATORS: {0} is a URL
-#: agama-autoinstall/src/scripts.rs:135
+#: agama-autoinstall/src/scripts.rs:136
 msgid ""
 "It was not possible to load the script from {0}. Do you want to try again?"
 msgstr "Det gick inte att läsa in skriptet från {0}. Vill du försöka igen?"
+
+#: agama-autoinstall/src/scripts.rs:139
+msgid "Configuration script failed"
+msgstr "Konfigurationsskript misslyckades"
 
 #. TRANSLATORS: CLI help for: agama auth
 #: agama-cli/src/auth.rs:65
@@ -662,8 +674,8 @@ msgid ""
 "This question needs a kind of answer this client version does not support. "
 "Choosing an action below might not answer it as intended."
 msgstr ""
-"Denna fråga kräver en typ av svar som den här klientversionen inte stöder. "
-"Att välja en åtgärd nedan kanske inte besvarar frågan på avsett sätt."
+"Den här frågan behöver ett slags svar som den här klientversionen inte "
+"stöder. Att välja en åtgärd nedan kanske inte ger det avsedda svaret."
 
 #: agama-cli/src/monitor/ui/summary.rs:47
 msgid "Host: "
@@ -814,15 +826,27 @@ msgstr ""
 "Det finns obesvarade frågor. Vänligen använd `agama monitor` kommandot eller "
 "webbgränssnittet för att besvara dem:"
 
+#: agama-files/src/runner.rs:152
+msgid "Failed to run a script"
+msgstr "Misslyckades med att köra skript"
+
 #. TRANSLATORS: %s is replaced by the script name.
 #: agama-files/src/service.rs:183
 msgid "Failed to retrieve the script %s. Do you want to try again?"
 msgstr "Misslyckades med att hämta skriptet %s. Vill du försöka igen?"
 
+#: agama-files/src/service.rs:186
+msgid "Script fetching error"
+msgstr "Skripthämtnings fel"
+
 #. TRANSLATORS: %s is replaced by the script name.
-#: agama-files/src/service.rs:207
+#: agama-files/src/service.rs:208
 msgid "Failed to write the file %s. Do you want to try again?"
 msgstr "Misslyckades med att skriva filen %s. Vill du försöka igen?"
+
+#: agama-files/src/service.rs:210
+msgid "File write error"
+msgstr "Fel vid filskrivning"
 
 #: agama-manager/src/actions.rs:78
 msgid "Prepare the system"
@@ -945,55 +969,80 @@ msgid "Reject"
 msgstr "Avslå"
 
 #: agama-security/src/service.rs:227
-#: agama-software/src/callbacks/security.rs:119
+#: agama-software/src/callbacks/security.rs:120
 msgid "Trust"
 msgstr "Lita på"
 
-#: agama-security/src/service.rs:228
+#: agama-security/src/service.rs:229
 msgid ""
-"Trying to import a self-signed certificate. Do you want to trust it and "
-"register the product?"
+"The registration server uses a self-signed certificate. Do you want to trust "
+"the certificate?"
 msgstr ""
-"Försöker importera ett självsignerat certifikat. Vill du lita på det och "
-"registrera produkten?"
+"Registreringsservern använder ett självsignerat certifikat. Vill du lita på "
+"certifikatet?"
 
-#: agama-server/src/profile/web.rs:92
+#: agama-security/src/service.rs:234
+msgid "Self-signed certificate"
+msgstr "Självsignerat certifikat"
+
+#: agama-server/src/profile/web.rs:97
 msgid "Profile validation failed"
 msgstr "Profilvalidering misslyckades"
 
-#: agama-server/src/profile/web.rs:95
+#: agama-server/src/profile/web.rs:100
 msgid "Could not retrieve profile"
 msgstr "Kunde inte hämta profil"
 
-#: agama-server/src/profile/web.rs:98
+#: agama-server/src/profile/web.rs:103
 msgid "Invalid profile encoding"
 msgstr "Ogiltig profilkodning"
 
-#: agama-server/src/profile/web.rs:103
+#: agama-server/src/profile/web.rs:108
 msgid "Invalid profile request"
 msgstr "Ogiltig profilförfrågan"
 
-#: agama-server/src/profile/web.rs:106
+#: agama-server/src/profile/web.rs:111
 msgid "AutoYaST conversion failed"
 msgstr "AutoYaST konvertering misslyckades"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
+#: agama-software/src/callbacks/commit_download.rs:46
+msgid "Package download failed"
+msgstr "Paketnedladdningen misslyckades"
+
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:95
 msgid "Ignore"
 msgstr "Ignorera"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
-#: agama-software/src/callbacks/install.rs:81
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:93
 msgid "Retry"
 msgstr "Försök igen"
 
-#: agama-software/src/callbacks/install.rs:78
-msgid "There was a problem running a package script."
-msgstr "Det uppstod ett problem när ett paketskript kördes."
+#: agama-software/src/callbacks/install.rs:55
+msgid "Package installation error"
+msgstr "Paketinstallationsfel"
+
+#: agama-software/src/callbacks/install.rs:83
+msgid ""
+"There was a problem running a package script. You can try running the script "
+"again or ignore the error and continue."
+msgstr ""
+"Ett problem uppstod vid körning av ett paketskript. Du kan försöka köra "
+"skriptet igen eller ignorera felet och fortsätta."
+
+#: agama-software/src/callbacks/install.rs:88
+msgid "Package script error"
+msgstr "Paketskript fel"
+
+#: agama-software/src/callbacks/security.rs:68
+msgid "Unsigned file"
+msgstr "Osignerad fil"
 
 #. TRANSLATORS: substituting: key ID, (key name), fingerprint
-#: agama-software/src/callbacks/security.rs:112
+#: agama-software/src/callbacks/security.rs:113
 msgid ""
 "The key {0} ({1}) with fingerprint {2} is unknown. Do you want to trust this "
 "key?"
@@ -1002,8 +1051,25 @@ msgstr ""
 "nyckeln?"
 
 #: agama-software/src/callbacks/security.rs:119
-msgid "Skip"
-msgstr "Hoppa över"
+#: agama-software/src/callbacks/security.rs:160
+msgid "Unknown GPG key"
+msgstr "Okänd GPG nyckel"
+
+#: agama-software/src/callbacks/security.rs:203
+msgid "Signature check failed"
+msgstr "Kontroll av signatur misslyckades"
+
+#: agama-software/src/callbacks/security.rs:226
+msgid "Missing checksum"
+msgstr "Saknar kontrollsumma"
+
+#: agama-software/src/callbacks/security.rs:248
+msgid "Unknown checksum"
+msgstr "Okänd kontrollsumma"
+
+#: agama-software/src/callbacks/security.rs:267
+msgid "Wrong checksum"
+msgstr "Fel kontrollsumma"
 
 #: agama-software/src/service.rs:297
 msgid ""
@@ -1016,57 +1082,61 @@ msgid "Starting packages installation"
 msgstr "Startar installation av paket"
 
 #: agama-software/src/zypp_server.rs:313
-msgid "Packages download and installation failed. Would you like to retry?"
+msgid "Packages download and installation failed. Would you like to try again?"
 msgstr ""
 "Nedladdning och installation av paket misslyckades. Vill du försöka igen?"
 
-#: agama-software/src/zypp_server.rs:368
+#: agama-software/src/zypp_server.rs:315
+msgid "Packages installation failed"
+msgstr "Paketinstallation misslyckades"
+
+#: agama-software/src/zypp_server.rs:373
 msgid "Updating the list of repositories"
 msgstr "Uppdaterar listan över förråd"
 
-#: agama-software/src/zypp_server.rs:369
+#: agama-software/src/zypp_server.rs:374
 msgid "Refreshing metadata from the repositories"
 msgstr "Uppdaterar metadata från förråd"
 
-#: agama-software/src/zypp_server.rs:370
+#: agama-software/src/zypp_server.rs:375
 msgid "Calculating the software proposal"
 msgstr "Beräknar programvaruförslag"
 
-#: agama-software/src/zypp_server.rs:373
+#: agama-software/src/zypp_server.rs:378
 msgid "Registering the system"
 msgstr "Registrerar systemet"
 
 #. TRANSLATORS: %s is the alias of the repository.
-#: agama-software/src/zypp_server.rs:451
+#: agama-software/src/zypp_server.rs:456
 msgid "Could not remove the repository %s"
 msgstr "Kunde ta bort förråd %s"
 
-#: agama-software/src/zypp_server.rs:472
+#: agama-software/src/zypp_server.rs:477
 msgid "Could not read the repositories"
 msgstr "Kunde inte läsa från förråd"
 
-#: agama-software/src/zypp_server.rs:508
+#: agama-software/src/zypp_server.rs:513
 msgid ""
 "Failed to find the product in the repositories. You might need to register "
 "the system."
 msgstr ""
 "Misslyckades att hitta produkt i förråd. Du kan behöva registrera systemet."
 
-#: agama-software/src/zypp_server.rs:511
+#: agama-software/src/zypp_server.rs:516
 msgid "Failed to find the product in the repositories."
 msgstr "Misslyckades att hitta produkt i förråd."
 
-#: agama-software/src/zypp_server.rs:574
+#: agama-software/src/zypp_server.rs:579
 msgid "There are conflicts in the software selection"
 msgstr "Det finns konflikter i programvaruval"
 
 #. TRANSLATORS: the first %s is the kind of resolvable (e.g., "package")
 #. and the second %s is the name of the resolvable.
-#: agama-software/src/zypp_server.rs:601
+#: agama-software/src/zypp_server.rs:606
 msgid "Could not select %s '%s' for installation"
 msgstr "Kunde inte välja %s '%s' för installation"
 
-#: agama-software/src/zypp_server.rs:1019
+#: agama-software/src/zypp_server.rs:1024
 msgid "Failed to register the system"
 msgstr "Misslyckades att registrera systemet"
 
@@ -1113,11 +1183,15 @@ msgstr "Fel:"
 msgid "Details:"
 msgstr "Detaljer:"
 
-#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:252
+msgid "Question"
+msgstr "Fråga"
+
+#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Nej"
 
-#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Ja"
 
@@ -1133,11 +1207,17 @@ msgstr "mönster"
 msgid "product"
 msgstr "produkt"
 
+#~ msgid "Continue"
+#~ msgstr "Fortsätt"
+
+#~ msgid "Abort"
+#~ msgstr "Avbryt"
+
+#~ msgid "There was a problem running a package script."
+#~ msgstr "Det uppstod ett problem när ett paketskript kördes."
+
 #~ msgid "Missing Language Tag"
 #~ msgstr "Saknar språk tagg"
-
-#~ msgid "Profile error"
-#~ msgstr "Profil fel"
 
 #~ msgid "Additional data"
 #~ msgstr "Ytterligare data"
