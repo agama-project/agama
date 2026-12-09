@@ -250,11 +250,10 @@ describe("LogicalVolumeForm", () => {
       await user.tab();
     };
 
-    it("tells what holds it and how, once the mount point is entered", async () => {
+    it("tells what holds it, once the mount point is entered", async () => {
       const { user } = installerRender(<LogicalVolumeForm />);
       await enterData(user);
       screen.getByText('"/data" is already assigned to a new partition on vda', outsideLiveRegions);
-      screen.getByText("Currently set up as XFS, at least 5 GiB");
     });
 
     it("offers to assign it to the logical volume being configured", async () => {

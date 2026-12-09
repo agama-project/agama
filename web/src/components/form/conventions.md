@@ -518,9 +518,8 @@ is the aid's job.
 
 Example: the partition form. Once the user enters a mount point that is
 already assigned to another partition or a logical volume, a notice after the
-partition field names what holds it and how that is set up, and offers a
-checkbox to discard those settings and assign the mount point to the chosen
-partition. The checkbox
+partition field names what holds it and offers a checkbox to discard its
+settings and assign the mount point to the chosen partition. The checkbox
 waits for the submit like any other field, and counts only for the mount point
 it was chosen for. On submit without it, the field shows "Already assigned to
 another device".

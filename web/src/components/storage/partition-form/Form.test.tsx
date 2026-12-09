@@ -549,15 +549,13 @@ describe("PartitionForm", () => {
       expect(screen.queryByText(/already assigned to/, outsideLiveRegions)).toBeNull();
     });
 
-    it("tells what holds it and how, once the mount point is entered", async () => {
+    it("tells what holds it, once the mount point is entered", async () => {
       const { user } = installerRender(<PartitionForm />);
       await enterData(user);
       screen.getByText(
         '"/data" is already assigned to a logical volume in system',
         outsideLiveRegions,
       );
-      screen.getByText("Currently set up as Btrfs, at least 5 GiB");
-      screen.getByText('Label "data"');
     });
 
     it("says it once for screen readers when it appears", async () => {

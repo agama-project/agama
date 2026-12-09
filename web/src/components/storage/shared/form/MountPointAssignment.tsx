@@ -22,39 +22,12 @@
 
 import React from "react";
 import { Checkbox } from "@patternfly/react-core";
-import { sift } from "radashi";
-import Text from "~/components/core/Text";
 import FieldNotice from "~/components/form/FieldNotice";
 import { withForm } from "~/hooks/form";
-import { useDevice } from "~/hooks/model/system/storage";
 import { sharedDefaultOptions } from "./fields";
-import { holderBasics, holderExtras, holderTitle } from "./mount-point-holder";
+import { holderTitle } from "./mount-point-holder";
 
 import type { ReleasableHolder } from "./mount-point-holder";
-
-/**
- * How the holder is set up now, in small dimmed lines: file system and size
- * first, then any other settings it has. Reads an existing partition from the
- * machine.
- */
-function HolderSettings({ holder }: { holder: ReleasableHolder }) {
-  const device = useDevice(holder.kind === "existingPartition" ? holder.deviceName : "");
-  const partition =
-    holder.kind === "existingPartition"
-      ? device?.partitions?.find((p) => p.name === holder.partitionName)
-      : undefined;
-  const lines = sift([holderBasics(holder, partition), holderExtras(holder, partition)]);
-
-  return (
-    <div>
-      {lines.map((line) => (
-        <p key={line}>
-          <Text textStyle={["fontSizeXs", "fontFamilyMonospace", "textColorSubtle"]}>{line}</Text>
-        </p>
-      ))}
-    </div>
-  );
-}
 
 type MountPointAssignmentProps = {
   /** The mount point the user finished entering. */
@@ -72,9 +45,8 @@ type MountPointAssignmentProps = {
  * Notice for a mount point already assigned elsewhere in the configuration,
  * to a partition or a logical volume.
  *
- * It names what holds the mount point, tells how that is set up now, and
- * offers to discard those settings and assign the mount point to what the
- * form configures. Like any other field, the choice applies only when the form
+ * It names what holds the mount point and offers to discard its settings
+ * and assign the mount point to what the form configures. Like any other field, the choice applies only when the form
  * is accepted, and only for the mount point it was made for.
  *
  * It is a {@link FieldNotice}, not a validation error: the mount point field
@@ -88,7 +60,6 @@ const MountPointAssignment = withForm({
 
     return (
       <FieldNotice title={title}>
-        <HolderSettings holder={holder} />
         <form.AppField name="reassignedMountPoint">
           {/* Not CheckboxField: the field holds the mount point the
               choice is made for, not a yes or no. */}
