@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  9 18:59:42 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Do not set "YAST_SKIP_XML_VALIDATION", it has been removed
+  (related to gh#agama-project/agama#4266)
+
+-------------------------------------------------------------------
 Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
 - Support setting the bootloader type (grub2, systemd-boot, none)
