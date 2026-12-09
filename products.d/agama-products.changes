@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  9 14:24:03 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
+
+- Configure Tumbleweed and Slowroll to resize existing partitions
+  by default instead of deleting (gh#agama-project/agama#4361).
+
+-------------------------------------------------------------------
 Thu Nov 12 14:33:50 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
 
 - Fix the URL of the openSUSE Tumbleweed update repository for ppc,
