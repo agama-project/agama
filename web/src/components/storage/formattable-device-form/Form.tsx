@@ -68,13 +68,13 @@ function assignLabel(mountPoint: string, collection: string, deviceName: string)
   return collection === "mdRaids"
     ? sprintf(
         // TRANSLATORS: %1$s is a mount point, %2$s a RAID device (e.g. "md0").
-        _("Discard the current settings and assign %1$s to the RAID %2$s"),
+        _("Assign %1$s to the RAID %2$s instead"),
         formattedPath(mountPoint),
         baseName(deviceName),
       )
     : sprintf(
         // TRANSLATORS: %1$s is a mount point, %2$s a disk (e.g. "sdb").
-        _("Discard the current settings and assign %1$s to the disk %2$s"),
+        _("Assign %1$s to the disk %2$s instead"),
         formattedPath(mountPoint),
         baseName(deviceName),
       );

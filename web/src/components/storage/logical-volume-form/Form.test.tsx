@@ -260,13 +260,13 @@ describe("LogicalVolumeForm", () => {
       const { user } = installerRender(<LogicalVolumeForm />);
       await enterData(user);
       screen.getByRole("checkbox", {
-        name: 'Discard the current settings and assign "/data" to this new logical volume',
+        name: 'Assign "/data" to this new logical volume instead',
       });
 
       await user.click(screen.getByLabelText("Logical volume"));
       await user.click(screen.getByRole("option", { name: /data/ }));
       screen.getByRole("checkbox", {
-        name: 'Discard the current settings and assign "/data" to the logical volume data',
+        name: 'Assign "/data" to the logical volume data instead',
       });
     });
 
@@ -285,14 +285,14 @@ describe("LogicalVolumeForm", () => {
       const { user } = installerRender(<LogicalVolumeForm />);
       await enterData(user);
       const name = screen.getByRole("textbox", { name: /Name/ });
-      const takeOver = screen.getByRole("checkbox", { name: /Discard the current settings/ });
+      const takeOver = screen.getByRole("checkbox", { name: / instead$/ });
       expect(name.compareDocumentPosition(takeOver)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     });
 
     it("assigns it here when accepted with the choice", async () => {
       const { user } = installerRender(<LogicalVolumeForm />);
       await enterData(user);
-      await user.click(screen.getByRole("checkbox", { name: /Discard the current settings/ }));
+      await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await waitFor(() => {
         expect(mockMoveMountPath).toHaveBeenCalledWith(

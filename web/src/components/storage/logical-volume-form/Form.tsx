@@ -83,14 +83,14 @@ function assignLabel(mountPoint: string, target: string) {
   return isReusingLogicalVolume(target)
     ? sprintf(
         // TRANSLATORS: %1$s is a mount point, %2$s a logical volume (e.g. "data").
-        _("Discard the current settings and assign %1$s to the logical volume %2$s"),
+        _("Assign %1$s to the logical volume %2$s instead"),
         formattedPath(mountPoint),
         baseName(target),
       )
     : sprintf(
         // TRANSLATORS: %s is a mount point. "this" tells the logical volume
         // being configured apart from what the mount point is assigned to now.
-        _("Discard the current settings and assign %s to this new logical volume"),
+        _("Assign %s to this new logical volume instead"),
         formattedPath(mountPoint),
       );
 }

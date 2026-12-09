@@ -570,14 +570,14 @@ describe("PartitionForm", () => {
       const { user } = installerRender(<PartitionForm />);
       await enterData(user);
       const checkbox = screen.getByRole("checkbox", {
-        name: 'Discard the current settings and assign "/data" to this new partition',
+        name: 'Assign "/data" to this new partition instead',
       });
       expect(checkbox).not.toBeChecked();
 
       await user.click(screen.getByLabelText("Partition"));
       await user.click(screen.getByRole("option", { name: /vdd1/ }));
       screen.getByRole("checkbox", {
-        name: 'Discard the current settings and assign "/data" to vdd1',
+        name: 'Assign "/data" to vdd1 instead',
       });
     });
 
@@ -597,7 +597,7 @@ describe("PartitionForm", () => {
     it("assigns it here when accepted with the choice", async () => {
       const { user } = installerRender(<PartitionForm />);
       await enterData(user);
-      await user.click(screen.getByRole("checkbox", { name: /Discard the current settings/ }));
+      await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await waitFor(() => {
         expect(mockMoveMountPath).toHaveBeenCalledWith(
@@ -613,7 +613,7 @@ describe("PartitionForm", () => {
     it("does not apply the choice to another mount point", async () => {
       const { user } = installerRender(<PartitionForm />);
       await enterData(user);
-      await user.click(screen.getByRole("checkbox", { name: /Discard the current settings/ }));
+      await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
       const input = screen.getByLabelText("Mount point");
       await user.clear(input);
       await user.type(input, "/srv");
@@ -634,7 +634,7 @@ describe("PartitionForm", () => {
     it("keeps the choice made for a mount point when coming back to it", async () => {
       const { user } = installerRender(<PartitionForm />);
       await enterData(user);
-      await user.click(screen.getByRole("checkbox", { name: /Discard the current settings/ }));
+      await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
       const input = screen.getByLabelText("Mount point");
       await user.clear(input);
       await user.type(input, "/srv");
@@ -642,7 +642,7 @@ describe("PartitionForm", () => {
       await user.clear(input);
       await user.type(input, "/data");
       await user.tab();
-      expect(screen.getByRole("checkbox", { name: /Discard the current settings/ })).toBeChecked();
+      expect(screen.getByRole("checkbox", { name: / instead$/ })).toBeChecked();
     });
   });
 

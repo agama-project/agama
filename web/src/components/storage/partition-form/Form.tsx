@@ -77,14 +77,14 @@ function assignLabel(mountPoint: string, partitionName: string) {
   return isReusingPartition(partitionName)
     ? sprintf(
         // TRANSLATORS: %1$s is a mount point, %2$s a partition (e.g. "sda3").
-        _("Discard the current settings and assign %1$s to %2$s"),
+        _("Assign %1$s to %2$s instead"),
         formattedPath(mountPoint),
         baseName(partitionName),
       )
     : sprintf(
         // TRANSLATORS: %s is a mount point. "this" tells the partition being
         // configured apart from the one the mount point is assigned to now.
-        _("Discard the current settings and assign %s to this new partition"),
+        _("Assign %s to this new partition instead"),
         formattedPath(mountPoint),
       );
 }

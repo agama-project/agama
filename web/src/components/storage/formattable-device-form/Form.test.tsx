@@ -144,9 +144,7 @@ describe("FormattableDeviceForm", () => {
         outsideLiveRegions,
       );
       const [takeOver, defineMore] = screen.getAllByRole("checkbox");
-      expect(takeOver).toHaveAccessibleName(
-        'Discard the current settings and assign "/srv" to the disk vdd',
-      );
+      expect(takeOver).toHaveAccessibleName('Assign "/srv" to the disk vdd instead');
       expect(defineMore).toHaveAccessibleName(/Define more file system settings/);
     });
 
@@ -168,7 +166,7 @@ describe("FormattableDeviceForm", () => {
     it("assigns it to the device when accepted with the choice", async () => {
       const { user } = installerRender(<FormattableDeviceForm />);
       await enter(user, "/srv");
-      await user.click(screen.getByRole("checkbox", { name: /Discard the current settings/ }));
+      await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await waitFor(() => {
         expect(mockMoveMountPath).toHaveBeenCalledWith(
