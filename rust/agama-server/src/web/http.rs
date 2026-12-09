@@ -149,11 +149,13 @@ pub async fn session(_claims: TokenClaims) -> Result<(), AuthError> {
 /// It is a session token (no expiration date) so it should be gone
 /// when the browser is closed.
 ///
+/// Do not set the "Secure" attribute because Agama does not encrypt
+/// connections to localhost.
+///
 /// See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie
 /// for further information.
 ///
 /// * `token`: authentication token.
 fn auth_cookie_from_token(token: &AuthToken) -> String {
-    // Do not set "Secure" because Agama uses HTTP for local connections.
     format!("agamaToken={}; HttpOnly; SameSite=Strict", token)
 }
