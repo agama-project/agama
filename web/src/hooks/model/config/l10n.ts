@@ -21,28 +21,11 @@
  */
 
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { configQuery, extendedConfigQuery } from "~/hooks/model/config";
+import { extendedConfigQuery } from "~/hooks/model/config";
 import type { Config } from "~/model/config";
 import type * as L10n from "~/model/config/l10n";
 
 const selectL10n = (data: Config | null): L10n.Config | null => data?.l10n;
-
-/**
- * Returns the localization settings the user set, through the UI or an
- * installation profile.
- *
- * Locale, keymap and timezone can each be missing, and on a fresh boot all
- * three usually are. That does not mean Agama has no value for them: it always
- * resolves one. Use this hook to know what the user chose. To know what will be
- * installed, or to show a value on screen, use {@link useExtendedL10n}.
- */
-function useL10n(): L10n.Config | null {
-  const { data } = useSuspenseQuery({
-    ...configQuery,
-    select: selectL10n,
-  });
-  return data;
-}
 
 /**
  * Returns the localization settings Agama will install: what the user set, on
@@ -65,4 +48,4 @@ function useExtendedL10n(): L10n.Config | null {
   return data;
 }
 
-export { useL10n, useExtendedL10n };
+export { useExtendedL10n };

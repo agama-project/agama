@@ -50,62 +50,6 @@ function selectDeviceGroups(data: System | null, groups: DeviceGroup[]): Storage
   return findDevices(data.storage, sids);
 }
 
-const selectAvailableDrives = (data: System | null): Storage.Device[] =>
-  selectDeviceGroups(data, [DeviceGroup.AvailableDrives]);
-
-/**
- * Hook that returns the list of available drives for installation.
- */
-function useAvailableDrives(): Storage.Device[] {
-  const { data } = useSuspenseQuery({
-    ...systemQuery,
-    select: selectAvailableDrives,
-  });
-  return data;
-}
-
-const selectCandidateDrives = (data: System | null): Storage.Device[] =>
-  selectDeviceGroups(data, [DeviceGroup.CandidateDrives]);
-
-/**
- * Hook that returns the list of candidate drives for installation.
- */
-function useCandidateDrives(): Storage.Device[] {
-  const { data } = useSuspenseQuery({
-    ...systemQuery,
-    select: selectCandidateDrives,
-  });
-  return data;
-}
-
-const selectAvailableMdRaids = (data: System | null): Storage.Device[] =>
-  selectDeviceGroups(data, [DeviceGroup.AvailableMdRaids]);
-
-/**
- * Hook that returns the list of available MD RAIDs for installation.
- */
-function useAvailableMdRaids(): Storage.Device[] {
-  const { data } = useSuspenseQuery({
-    ...systemQuery,
-    select: selectAvailableMdRaids,
-  });
-  return data;
-}
-
-const selectCandidateMdRaids = (data: System | null): Storage.Device[] =>
-  selectDeviceGroups(data, [DeviceGroup.CandidateMdRaids]);
-
-/**
- * Hook that returns the list of available MD RAIDs for installation.
- */
-function useCandidateMdRaids(): Storage.Device[] {
-  const { data } = useSuspenseQuery({
-    ...systemQuery,
-    select: selectCandidateMdRaids,
-  });
-  return data;
-}
-
 const selectAvailableDevices = (data: System | null): Storage.Device[] =>
   selectDeviceGroups(data, [
     DeviceGroup.AvailableDrives,
@@ -197,22 +141,8 @@ function useVolumeTemplate(mountPath: string): Storage.Volume | null {
   return data;
 }
 
-const selectIssues = (data: System | null): Storage.Issue[] => data?.storage?.issues || [];
-
-function useIssues() {
-  const { data } = useSuspenseQuery({
-    ...systemQuery,
-    select: selectIssues,
-  });
-  return data;
-}
-
 export {
   useSystem,
-  useAvailableDrives,
-  useCandidateDrives,
-  useAvailableMdRaids,
-  useCandidateMdRaids,
   useAvailableDevices,
   useCandidateDevices,
   useDevices,
@@ -220,5 +150,4 @@ export {
   useDevice,
   useVolumeTemplates,
   useVolumeTemplate,
-  useIssues,
 };
