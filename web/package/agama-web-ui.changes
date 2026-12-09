@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 9 17:37:39 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let products color highlighted table rows, and highlight rows
+  in high contrast themes (gh#agama-project/agama#4366).
+
+-------------------------------------------------------------------
 Wed Dec  9 14:30:21 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
 
 - Revamp the interface of the storage section (bsc#1291148,
