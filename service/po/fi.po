@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-10 11:22+0000\n"
-"PO-Revision-Date: 2026-01-26 20:04+0000\n"
-"Last-Translator: Timo Jyrinki <tjyrinki@suse.com>\n"
+"POT-Creation-Date: 2026-11-10 09:47+0000\n"
+"PO-Revision-Date: 2026-12-05 17:13+0000\n"
+"Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/agama/agama-"
 "service-sle-16/fi/>\n"
 "Language: fi\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #. Reports the problems and decide whether to continue or not.
 #.
@@ -51,7 +51,7 @@ msgstr "Asenna ohjelmistoja"
 
 #: service/lib/agama/manager.rb:120
 msgid "Configure the system"
-msgstr "Tee järjestelmän asetukset"
+msgstr "Määritä järjestelmän asetukset"
 
 #. rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 #: service/lib/agama/manager.rb:161
@@ -90,7 +90,7 @@ msgstr "Keskeytä asennus"
 #. TRANSLATORS: button label, skip the error
 #: service/lib/agama/software/callbacks/base.rb:66
 msgid "Skip"
-msgstr "Ohita tämä kohta"
+msgstr "Ohita"
 
 #. TRANSLATORS: button label
 #: service/lib/agama/software/callbacks/base.rb:72
@@ -113,8 +113,8 @@ msgid ""
 "that although the file is part of the signed repository, the list of "
 "checksums does not mention this file. Use it anyway?"
 msgstr ""
-"Tarkistussummaa tiedostolle %{file} ei löydy ohjelmalähteestä. Tämä "
-"tarkoittaa että vaikka tiedosto on osa allekirjoitettua ohjelmalähdettä, "
+"Tarkistussummaa tiedostolle %{file} ei löytynyt asennuslähteestä. Tämä "
+"tarkoittaa, että vaikka tiedosto on osa allekirjoitettua asennuslähdettä, "
 "tarkistussummien luettelossa ei ole mainintaa tästä tiedostosta. Käytetäänkö "
 "sitä tästä huolimatta?"
 
@@ -557,13 +557,13 @@ msgstr "Salaustapa ”%{method}” ei ole sopiva fyysisten taltioiden salaamisee
 #: service/lib/agama/storage/config_checkers/search.rb:74
 #, c-format
 msgid "Mandatory device %s not found"
-msgstr "Vaadittua laitetta %s ei löydy"
+msgstr "Pakollista laitetta %s ei löytynyt"
 
 #. TRANSLATORS: %s is replaced by a device type (e.g., "drive").
 #: service/lib/agama/storage/config_checkers/search.rb:77
 #, c-format
 msgid "Mandatory %s not found"
-msgstr "Vaadittua %s ei löydy"
+msgstr "Pakollista %s ei löytynyt"
 
 #. @return [String]
 #: service/lib/agama/storage/config_checkers/search.rb:85
@@ -671,7 +671,7 @@ msgstr "Määritetään iSCSI-asetuksia"
 #. Step to configure the file-system snapshots
 #: service/lib/agama/storage/finisher.rb:236
 msgid "Configuring file systems snapshots"
-msgstr "Tehdään tiedostojärjestelmien tilannevedosten asetuksia"
+msgstr "Määritetään tiedostojärjestelmän tilannekuvia"
 
 #. Step to copy the installation logs
 #: service/lib/agama/storage/finisher.rb:254
@@ -783,15 +783,16 @@ msgstr "Asennukselle ei ole valittu laitetta"
 msgid "The following selected device is not found in the system: %{devices}"
 msgid_plural ""
 "The following selected devices are not found in the system: %{devices}"
-msgstr[0] "Seuraava valittu laite ei löydy järjestelmästä: %{devices}"
-msgstr[1] "Seuraavat valitut laitteet eivät löydy järjestelmästä: %{devices}"
+msgstr[0] "Seuraavaa valittua laitetta ei löydy järjestelmästä: %{devices}"
+msgstr[1] "Seuraavia valittuja laitteita ei löydy järjestelmästä: %{devices}"
 
 #. Recalculates the list of issues
 #: service/lib/agama/users.rb:154
 msgid ""
 "Defining a user, setting the root password or a SSH public key is required"
 msgstr ""
-"Määritetään käyttäjää, pääkäyttäjän salasana tai julkinen SSH-avain vaaditaan"
+"Käyttäjän määrittäminen, pääkäyttäjän salasanan tai SSH-julkisen avaimen "
+"asettaminen vaaditaan"
 
 #~ msgid "Selecting Linux Security Modules"
 #~ msgstr "Valitaan Linuxin tietoturvamoduuleita (LSM)"

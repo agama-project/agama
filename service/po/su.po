@@ -7,15 +7,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-10 11:22+0000\n"
-"PO-Revision-Date: 2025-09-16 09:47+0000\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"POT-Creation-Date: 2026-11-10 09:47+0000\n"
+"PO-Revision-Date: 2026-12-04 03:13+0000\n"
+"Last-Translator: nur hayati <nurhayati-@student.plai.ac.id>\n"
+"Language-Team: Sundanese <https://l10n.opensuse.org/projects/agama/agama-"
+"service-sle-16/su/>\n"
 "Language: su\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.12\n"
 
 #. Reports the problems and decide whether to continue or not.
 #.
@@ -23,7 +25,7 @@ msgstr ""
 #: service/lib/agama/autoyast/profile_reporter.rb:51
 #, perl-brace-format
 msgid "Found unsupported elements in the AutoYaST profile: %{keys}."
-msgstr ""
+msgstr "Kapanggih unsur anu teu dirojong dina profil AutoYaST: %{keys}."
 
 #. Runs the config phase
 #.
@@ -31,34 +33,34 @@ msgstr ""
 #. @param data [Hash] Extra data provided to the D-Bus calls.
 #: service/lib/agama/manager.rb:99
 msgid "Analyze disks"
-msgstr ""
+msgstr "Analisis Disk"
 
 #: service/lib/agama/manager.rb:99
 msgid "Configure software"
-msgstr ""
+msgstr "Atur Parangkat Lunak"
 
 #. Runs the install phase
 #. rubocop:disable Metrics/AbcSize, Metrics/MethodLength
 #: service/lib/agama/manager.rb:118
 msgid "Prepare disks"
-msgstr ""
+msgstr "Nyiapkeun Disk"
 
 #: service/lib/agama/manager.rb:119
 msgid "Install software"
-msgstr ""
+msgstr "Pasang Parangkat Lunak"
 
 #: service/lib/agama/manager.rb:120
 msgid "Configure the system"
-msgstr ""
+msgstr "Atur Sistem"
 
 #. rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 #: service/lib/agama/manager.rb:161
 msgid "Load software translations"
-msgstr ""
+msgstr "Muat Tarjamahan Parangkat Lunak"
 
 #: service/lib/agama/manager.rb:162
 msgid "Load storage translations"
-msgstr ""
+msgstr "Muat Tarjamahan Panyimpenan"
 
 #. @param certificate [Agama::SSL::Certificate]
 #. @return [Agama::Question]
@@ -67,36 +69,38 @@ msgid ""
 "Trying to import a self signed certificate. Do you want to trust it and "
 "register the product?"
 msgstr ""
+"Nyobian ngimpor sertipikat anu ditandatanganan ku sorangan. Naha anjeun "
+"hoyong percanten kana sertipikat ieu sareng ngadaptarkeun produk?"
 
 #. TRANSLATORS: button label, try downloading the failed package again
 #: service/lib/agama/software/callbacks/base.rb:48
 msgid "Try again"
-msgstr ""
+msgstr "Coba Deui"
 
 #. TRANSLATORS: button label, ignore the failed download, skip package installation
 #: service/lib/agama/software/callbacks/base.rb:54
 msgid "Continue anyway"
-msgstr ""
+msgstr "Teruskeun waé"
 
 #. TRANSLATORS: button label, abort the installation completely after an error
 #: service/lib/agama/software/callbacks/base.rb:60
 msgid "Abort installation"
-msgstr ""
+msgstr "Bolaykeun Pamasangan"
 
 #. TRANSLATORS: button label, skip the error
 #: service/lib/agama/software/callbacks/base.rb:66
 msgid "Skip"
-msgstr ""
+msgstr "Langkahan"
 
 #. TRANSLATORS: button label
 #: service/lib/agama/software/callbacks/base.rb:72
 msgid "Yes"
-msgstr ""
+msgstr "Enya"
 
 #. TRANSLATORS: button label
 #: service/lib/agama/software/callbacks/base.rb:78
 msgid "No"
-msgstr ""
+msgstr "Henteu"
 
 #. Callback to accept a file without a checksum
 #.
@@ -109,6 +113,9 @@ msgid ""
 "that although the file is part of the signed repository, the list of "
 "checksums does not mention this file. Use it anyway?"
 msgstr ""
+"Teu kapanggih checksum pikeun berkas %{file} dina repositori. Ieu hartosna "
+"sanajan berkas mangrupa bagian tina repositori anu ditandatanganan, daptar "
+"checksum teu nyebatkeun ieu berkas. Tetep dianggo?"
 
 #. Callback to accept an unknown digest
 #.
@@ -122,6 +129,9 @@ msgid ""
 "is unknown. This means that the origin and integrity of the file cannot be "
 "verified. Use it anyway?"
 msgstr ""
+"Checksum berkas %{file} nyaéta \"%{digest}\", tapi checksum anu dipiharep "
+"teu dipikanyaho. Ieu hartosna asal-usul sareng integritas berkas teu tiasa "
+"diverifikasi. Tetep dianggo?"
 
 #. Callback to accept wrong digest
 #.
@@ -136,6 +146,9 @@ msgid ""
 "be \"%{expected}\". The file has changed by accident or by an attacker since "
 "the creater signed it. Use it anyway?"
 msgstr ""
+"Checksum anu dipiharep pikeun berkas %{file} nyaéta \"%{found}\", tapi "
+"kuduna \"%{expected}\". Berkas ieu parantos robih kusabab teu kahaja atanapi "
+"ku panyerang saprak panyiptana nandatangananana. Tetep dianggo?"
 
 #. DoneProvide callback
 #.
@@ -144,7 +157,7 @@ msgstr ""
 #. @see https://github.com/yast/yast-yast2/blob/19180445ab935a25edd4ae0243aa7a3bcd09c9de/library/packages/src/modules/PackageCallbacks.rb#L620
 #: service/lib/agama/software/callbacks/script.rb:50
 msgid "There was a problem running a package script."
-msgstr ""
+msgstr "Aya masalah nalika ngajalankeun skrip pakét."
 
 #. Callback to handle unsigned files
 #.
@@ -156,6 +169,8 @@ msgid ""
 "The file %{filename} from %{repo_url} is not digitally signed. The origin "
 "and integrity of the file cannot be verified. Use it anyway?"
 msgstr ""
+"Berkas %{filename} ti %{repo_url} teu ditandatanganan sacara digital. Asal-"
+"usul sareng integritas berkas teu tiasa diverifikasi. Tetep dianggo?"
 
 #: service/lib/agama/software/callbacks/signature.rb:72
 #, perl-brace-format
@@ -163,6 +178,8 @@ msgid ""
 "The file %{filename} is not digitally signed. The origin and integrity of "
 "the file cannot be verified. Use it anyway?"
 msgstr ""
+"Berkas %{filename} teu ditandatanganan sacara digital. Asal-usul sareng "
+"integritas berkas teu tiasa diverifikasi. Tetep dianggo?"
 
 #. Callback to handle signature verification failures
 #.
@@ -174,6 +191,8 @@ msgid ""
 "The key %{id} (%{name}) with fingerprint %{fingerprint} is unknown. Do you "
 "want to trust this key?"
 msgstr ""
+"Konci %{id} (%{name}) kalayan sidik jari %{fingerprint} teu dipikanyaho. "
+"Naha anjeun hoyong mercanten kana ieu konci?"
 
 #. Callback to handle unknown GPG keys
 #.
@@ -186,6 +205,8 @@ msgid ""
 "The file %{filename} from %{repo_url} is digitally signed with the following "
 "unknown GnuPG key: %{key_id}. Use it anyway?"
 msgstr ""
+"Berkas %{filename} ti %{repo_url} ditandatanganan sacara digital nganggo "
+"konci GnuPG anu teu dipikanyaho ieu: %{key_id}. Tetep dianggo?"
 
 #: service/lib/agama/software/callbacks/signature.rb:137
 #, perl-brace-format
@@ -193,6 +214,8 @@ msgid ""
 "The file %{filename} is digitally signed with the following unknown GnuPG "
 "key: %{key_id}. Use it anyway?"
 msgstr ""
+"Berkas %{filename} ditandatanganan sacara digital nganggo konci GnuPG anu "
+"teu dipikanyaho ieu: %{key_id}. Tetep dianggo?"
 
 #. Callback to handle file verification failures
 #.
@@ -206,6 +229,9 @@ msgid ""
 "GnuPG key, but the integrity check failed: %{key_id} (%{key_name}). Use it "
 "anyway?"
 msgstr ""
+"Berkas %{filename} ti %{repo_url} ditandatanganan sacara digital nganggo "
+"konci GnuPG ieu, tapi pamariksaan integritasna gagal: %{key_id} (%{key_name})"
+". Tetep dianggo?"
 
 #: service/lib/agama/software/callbacks/signature.rb:175
 #, perl-brace-format
@@ -213,20 +239,22 @@ msgid ""
 "The file %{filename} is digitally signed with the following GnuPG key, but "
 "the integrity check failed: %{key_id} (%{key_name}). Use it anyway?"
 msgstr ""
+"Berkas %{filename} ditandatanganan sacara digital nganggo konci GnuPG ieu, "
+"tapi pamariksaan integritasna gagal: %{key_id} (%{key_name}). Tetep dianggo?"
 
 #. TRANSLATORS: button label, trust the GPG key or the signature
 #: service/lib/agama/software/callbacks/signature.rb:199
 msgid "Trust"
-msgstr ""
+msgstr "Percanten"
 
 #. Should an error be raised?
 #: service/lib/agama/software/manager.rb:178
 msgid "Refreshing repositories metadata"
-msgstr ""
+msgstr "Nuju nyegerkeun metadata repositori"
 
 #: service/lib/agama/software/manager.rb:179
 msgid "Calculating the software proposal"
-msgstr ""
+msgstr "Nuju ngitung usulan parangkat lunak"
 
 #: service/lib/agama/software/manager.rb:183
 msgid "Initializing sources"

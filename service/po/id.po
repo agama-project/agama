@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-10 11:22+0000\n"
-"PO-Revision-Date: 2026-04-20 10:04+0000\n"
-"Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
+"POT-Creation-Date: 2026-11-10 09:47+0000\n"
+"PO-Revision-Date: 2026-12-03 09:13+0000\n"
+"Last-Translator: quratul aini <ummiqurratul@gmail.com>\n"
 "Language-Team: Indonesian <https://l10n.opensuse.org/projects/agama/agama-"
 "service-sle-16/id/>\n"
 "Language: id\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.12\n"
 
 #. Reports the problems and decide whether to continue or not.
 #.
@@ -442,7 +442,7 @@ msgstr ""
 #: service/lib/agama/storage/config_checkers/filesystem.rb:79
 #, c-format
 msgid "Missing file system type for '%s'"
-msgstr "Tidak ada tipe sistem berkas untuk '%s'"
+msgstr "tipe sistem berkas hilang untuk '%s'"
 
 #. TRANSLATORS: %{filesystem} is replaced by a file system type (e.g., "Btrfs") and
 #. %{path} is replaced by a mount path (e.g., "/home").
@@ -468,7 +468,7 @@ msgstr "Tidak ada perangkat member MD RAID dengan alias '%s'"
 #. @return [Issue, nil]
 #: service/lib/agama/storage/config_checkers/md_raid.rb:110
 msgid "There is a MD RAID without level"
-msgstr "Ada MD RAID tanpa tingkat"
+msgstr "ada MD RAID tanpa level"
 
 #. Issue if the MD RAID does not contain enough member devices.
 #.
@@ -654,7 +654,7 @@ msgstr ""
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
 #: service/lib/agama/storage/device_shrinking.rb:162
 msgid "Shrinking is not supported by this device"
-msgstr "Penyusutan tidak didukung oleh perangkat ini"
+msgstr "pengecilan tidak didukung oleh perangkat ini"
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
 #: service/lib/agama/storage/finisher.rb:145
