@@ -164,7 +164,11 @@ ensure the screen is readable in all devices and conditions. Check the
 Naming these upfront saves an afternoon of trying:
 
 - **High contrast.** It is an accessibility mode, fully governed by PatternFly.
-  A product may brand the accent there and nothing else.
+  A product may brand the accent there and nothing else. The light and dark
+  blocks of a stylesheet also match high contrast, but surfaces, text, borders
+  and the row highlight keep PatternFly's values there anyway: people who turn
+  high contrast on need its colors exactly as PatternFly designed and tested
+  them, and a brand palette would undo that.
 - **The font family in some locales.** Cyrillic, Georgian, Chinese, Japanese and
   Korean get their family assigned per language for script coverage, and that
   takes precedence over the product roles. A product's typeface does not apply
