@@ -337,7 +337,7 @@ async fn test_login_from_query_sets_a_strict_cookie() -> Result<(), Box<dyn Erro
         .build();
 
     let request = Request::builder()
-        .uri(format!("/api/login?token={token}"))
+        .uri(format!("/login?token={token}"))
         .body(Body::empty())?;
     let response = web_service.oneshot(request).await.unwrap();
     assert_eq!(response.status(), StatusCode::TEMPORARY_REDIRECT);

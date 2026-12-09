@@ -55,7 +55,10 @@ async fn start_server_with_cors(cors_origin: Option<&str>) -> String {
     };
     let (events_tx, _) = channel(16);
     let router = MainServiceBuilder::new(events_tx, public_dir())
-        .add_service("/terminal", terminal_service(cors_origin.map(|o| o.parse().unwrap())))
+        .add_service(
+            "/terminal",
+            terminal_service(cors_origin.map(|o| o.parse().unwrap())),
+        )
         .with_config(config)
         .build();
     // `axum::serve` needs a plain `axum::Router` rather than `aide`'s wrapper.
@@ -122,7 +125,10 @@ async fn test_wildcard_cors_origin_does_not_match() {
     let url = start_server_with_cors(Some("*")).await;
     let token = AuthToken::generate(JWT_SECRET).unwrap().to_string();
     let result = connect_with_origin(&url, &token, "http://evil.example").await;
-    assert!(result.is_err(), "a wildcard --enable-cors let any origin in");
+    assert!(
+        result.is_err(),
+        "a wildcard --enable-cors let any origin in"
+    );
 }
 
 #[tokio::test]

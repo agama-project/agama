@@ -129,7 +129,9 @@ pub async fn login_from_query(
 
 pub async fn logout(_claims: TokenClaims) -> Result<impl IntoResponse, AuthError> {
     let mut headers = HeaderMap::new();
-    let cookie = "agamaToken=deleted; HttpOnly; SameSite=Strict; Expires=Thu, 01 Jan 1970 00:00:00 GMT".to_string();
+    let cookie =
+        "agamaToken=deleted; HttpOnly; SameSite=Strict; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+            .to_string();
     headers.insert(
         header::SET_COOKIE,
         cookie.parse().expect("could not build a valid cookie"),

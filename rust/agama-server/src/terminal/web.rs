@@ -43,7 +43,7 @@
 use aide::axum::ApiRouter;
 use axum::{
     extract::ws::{Message, WebSocket, WebSocketUpgrade},
-    http::{header, HeaderMap, HeaderValue, StatusCode},
+    http::{header, HeaderMap, HeaderValue, StatusCode, Uri},
     response::{IntoResponse, Response},
     routing::get,
 };
@@ -97,9 +97,9 @@ enum ServerMessage {
 /// Returns the axum service exposing the terminal WebSocket at `/ws`.
 ///
 /// * `allowed_origin`: extra origin allowed to open the terminal, besides the
-///   server's own (the value given to `--enable-cors`). It is compared as is
-///   with the `Origin` header, so it must be an exact origin: patterns, including
-///   the wildcard (`*`), never match.
+///   server's own (the value given to `--enable-cors`). It must be an origin
+///   (scheme, host and optional port): patterns, including the wildcard (`*`),
+///   never match.
 pub fn terminal_service(allowed_origin: Option<HeaderValue>) -> ApiRouter {
     ApiRouter::new().route(
         "/ws",
@@ -127,6 +127,11 @@ async fn ws_handler(
 /// Checks that the request comes from the same origin as the server, or from
 /// the explicitly allowed one (`--enable-cors`).
 ///
+/// Origins are compared by scheme, host and port, filling in the default port
+/// of the scheme when missing, so `https://example.com` and
+/// `https://example.com:443` are the same origin. The server's own origin is
+/// built from the `Host` header and the scheme of the `Origin`.
+///
 /// Browsers always send `Origin` on WebSocket handshakes. Non-browser clients
 /// (e.g., the CLI) do not, and authenticate with a bearer token instead, so a
 /// missing `Origin` is accepted.
@@ -139,23 +144,54 @@ fn origin_allowed(headers: &HeaderMap, allowed_origin: Option<&HeaderValue>) -> 
     let Some(origin) = headers.get(header::ORIGIN) else {
         return true;
     };
-    if allowed_origin == Some(origin) {
+    let Some(origin) = origin.to_str().ok().and_then(parse_origin) else {
+        return false;
+    };
+
+    let allowed = allowed_origin
+        .and_then(|o| o.to_str().ok())
+        .and_then(parse_origin);
+    if allowed.as_ref() == Some(&origin) {
         return true;
     }
-    // Same origin: the authority of the `Origin` ("example.com:3000" in
-    // "http://example.com:3000") is the one in the `Host` header.
-    let Some(origin_authority) = origin
-        .to_str()
-        .ok()
-        .and_then(|o| o.split_once("://"))
-        .map(|(_, authority)| authority)
-    else {
-        return false;
+
+    let server = headers
+        .get(header::HOST)
+        .and_then(|h| h.to_str().ok())
+        .and_then(|host| parse_origin(&format!("{}://{host}", origin.scheme)));
+    server.as_ref() == Some(&origin)
+}
+
+/// Scheme, host and port of an origin.
+#[derive(Debug, PartialEq, Eq)]
+struct Origin {
+    scheme: String,
+    host: String,
+    port: u16,
+}
+
+/// Parses an origin (e.g., `https://example.com:8443`).
+///
+/// The scheme must be `http` or `https`, and the port defaults to the one of
+/// the scheme. Anything else than scheme, host and port (user info, a path,
+/// a query) makes it invalid, as does a pattern like `*.example.com`.
+fn parse_origin(value: &str) -> Option<Origin> {
+    let uri: Uri = value.parse().ok()?;
+    let scheme = uri.scheme_str()?.to_ascii_lowercase();
+    let default_port = match scheme.as_str() {
+        "http" => 80,
+        "https" => 443,
+        _ => return None,
     };
-    let Some(host) = headers.get(header::HOST).and_then(|h| h.to_str().ok()) else {
-        return false;
-    };
-    origin_authority.eq_ignore_ascii_case(host)
+    let authority = uri.authority()?;
+    if authority.as_str().contains('@') || uri.path() != "/" || uri.query().is_some() {
+        return None;
+    }
+    Some(Origin {
+        host: authority.host().to_ascii_lowercase(),
+        port: authority.port_u16().unwrap_or(default_port),
+        scheme,
+    })
 }
 
 /// Starts a shell attached to a new pty.
@@ -308,6 +344,93 @@ fn handle_control_message(text: &str, pty_write: &OwnedWritePty) {
         }
         Err(error) => {
             tracing::warn!("terminal: ignoring an invalid control message: {error}");
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn headers(origin: Option<&str>, host: Option<&str>) -> HeaderMap {
+        let mut headers = HeaderMap::new();
+        if let Some(origin) = origin {
+            headers.insert(header::ORIGIN, origin.parse().unwrap());
+        }
+        if let Some(host) = host {
+            headers.insert(header::HOST, host.parse().unwrap());
+        }
+        headers
+    }
+
+    fn allowed(origin: &str, host: &str, cors: Option<&str>) -> bool {
+        let cors = cors.map(|c| HeaderValue::from_str(c).unwrap());
+        origin_allowed(&headers(Some(origin), Some(host)), cors.as_ref())
+    }
+
+    #[test]
+    fn test_no_origin_is_allowed() {
+        assert!(origin_allowed(&headers(None, Some("localhost:3000")), None));
+    }
+
+    #[test]
+    fn test_same_origin() {
+        assert!(allowed("http://localhost:3000", "localhost:3000", None));
+        assert!(allowed("http://LocalHost:3000", "localhost:3000", None));
+    }
+
+    #[test]
+    fn test_same_origin_with_default_ports() {
+        assert!(allowed("https://example.com", "example.com", None));
+        assert!(allowed("https://example.com:443", "example.com", None));
+        assert!(allowed("https://example.com", "example.com:443", None));
+        assert!(allowed("http://example.com:80", "example.com", None));
+    }
+
+    #[test]
+    fn test_different_port() {
+        assert!(!allowed("http://localhost:8080", "localhost:3000", None));
+        assert!(!allowed("http://example.com", "example.com:3000", None));
+        assert!(!allowed("https://example.com", "example.com:80", None));
+    }
+
+    #[test]
+    fn test_different_scheme_or_host() {
+        assert!(!allowed("http://example.com:443", "example.com", None));
+        assert!(!allowed("http://evil.example", "example.com", None));
+    }
+
+    #[test]
+    fn test_invalid_origin() {
+        assert!(!allowed("null", "example.com", None));
+        assert!(!allowed("file://example.com", "example.com", None));
+        assert!(!allowed("http://user@example.com", "example.com", None));
+        assert!(!allowed("http://example.com/path", "example.com", None));
+    }
+
+    #[test]
+    fn test_allowed_origin() {
+        let cors = Some("https://app.example.net");
+        assert!(allowed("https://app.example.net", "agama:3000", cors));
+        assert!(allowed("https://app.example.net:443", "agama:3000", cors));
+        assert!(!allowed("https://app.example.net:8443", "agama:3000", cors));
+        assert!(!allowed("https://other.example.net", "agama:3000", cors));
+    }
+
+    #[test]
+    fn test_allowed_origin_normalization() {
+        let cors = Some("https://app.example.net:443");
+        assert!(allowed("https://app.example.net", "agama:3000", cors));
+    }
+
+    #[test]
+    fn test_allowed_origin_patterns_do_not_match() {
+        for pattern in ["*", "*.example.net", "https://*.example.net"] {
+            assert!(!allowed(
+                "https://app.example.net",
+                "agama:3000",
+                Some(pattern)
+            ));
         }
     }
 }
