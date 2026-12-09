@@ -43,5 +43,5 @@ it("renders nothing when message is not defined", () => {
 it("renders a PatternFly error with given message", () => {
   installerRender(<FormValidationError message="Invalid input" />);
   const node = screen.getByText("Invalid input");
-  expect(node.parentNode.classList.contains("pf-m-error")).toBe(true);
+  expect(node.parentElement?.classList.contains("pf-m-error")).toBe(true);
 });

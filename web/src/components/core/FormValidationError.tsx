@@ -1,5 +1,5 @@
 /*
- * Copyright (c) [2023] SUSE LLC
+ * Copyright (c) [2023-2026] SUSE LLC
  *
  * All Rights Reserved.
  *
@@ -20,10 +20,12 @@
  * find current contact information at www.suse.com.
  */
 
-// @ts-check
-
 import React from "react";
 import { FormHelperText, HelperText, HelperTextItem } from "@patternfly/react-core";
+
+type FormValidationErrorProps = {
+  message?: React.ReactNode;
+};
 
 /**
  * Helper component for displaying error messages in a PF/FormGroup
@@ -33,8 +35,8 @@ import { FormHelperText, HelperText, HelperTextItem } from "@patternfly/react-co
  * @param {object} props - component props
  * @param {React.ReactNode} [props.message] - text to be shown as error
  */
-export default function FormValidationError({ message }) {
-  if (!message) return;
+export default function FormValidationError({ message }: FormValidationErrorProps) {
+  if (!message) return null;
 
   return (
     <FormHelperText>
