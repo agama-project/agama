@@ -5,8 +5,11 @@ DefaultDependencies=no
 # see https://man7.org/linux/man-pages/man7/dracut.bootup.7.html
 # for the dependency order of the dracut services
 
-# after NetworkManager is started and network configured
-After=network-online.target
+# after NetworkManager is running (nm-initrd.service is Type=dbus, it is started when the
+# NetworkManager D-Bus name is available), but do not wait for the network to be online: the
+# dialog is needed precisely when the network does not work
+After=dbus.service nm-initrd.service
+Wants=dbus.service
 # after the console is initialized
 After=systemd-vconsole-setup.service
 # before running the pre-pivot dracut hooks (before the driver update),

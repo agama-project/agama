@@ -133,10 +133,17 @@ pub trait Backend {
     }
 }
 
+/// Number of attempts to connect to NetworkManager before giving up.
+const CONNECT_RETRIES: u32 = 30;
+/// Seconds to wait for the devices that are connecting before showing the status.
+const DEVICES_RETRIES: u32 = 10;
+/// Delay between the attempts to connect to NetworkManager.
+const CONNECT_DELAY: std::time::Duration = std::time::Duration::from_secs(1);
+
 /// [`Backend`] using NetworkManager.
 pub struct NmBackend {
     runtime: Runtime,
-    adapter: NetworkManagerAdapter<'static>,
+    adapter: Option<NetworkManagerAdapter<'static>>,
     persistent: bool,
 }
 
@@ -150,14 +157,70 @@ impl NmBackend {
             .worker_threads(2)
             .enable_all()
             .build()?;
-        let adapter = runtime
-            .block_on(NetworkManagerAdapter::from_system())
-            .map_err(|e| anyhow!("Cannot connect to NetworkManager: {e}"))?;
-        Ok(Self {
+        let mut backend = Self {
             runtime,
-            adapter,
+            adapter: None,
             persistent,
-        })
+        };
+        backend.wait_for_network_manager()?;
+        backend.wait_for_devices();
+        Ok(backend)
+    }
+
+    /// Waits until NetworkManager answers on D-Bus.
+    ///
+    /// In the initrd D-Bus or NetworkManager might not be ready yet. Connecting to the bus can
+    /// succeed while the NetworkManager name is still missing, so the first read is retried too.
+    fn wait_for_network_manager(&mut self) -> anyhow::Result<()> {
+        let mut attempt = 0;
+        loop {
+            let result = self.connect_and_read();
+            match result {
+                Ok(()) => return Ok(()),
+                Err(e) if attempt >= CONNECT_RETRIES => {
+                    return Err(anyhow!("Cannot connect to NetworkManager: {e:#}"));
+                }
+                Err(e) => {
+                    attempt += 1;
+                    tracing::info!("Waiting for NetworkManager ({attempt}): {e:#}");
+                    std::thread::sleep(CONNECT_DELAY);
+                }
+            }
+        }
+    }
+
+    /// Waits a few seconds for the devices that are connecting (e.g. DHCP in progress), so the
+    /// first status is not mostly "connecting". It does not fail, the status can be refreshed.
+    fn wait_for_devices(&self) {
+        for attempt in 0..DEVICES_RETRIES {
+            let connecting = self.read().is_ok_and(|state| {
+                state
+                    .devices
+                    .iter()
+                    .any(|d| d.type_ != DeviceType::Loopback && d.state == DeviceState::Connecting)
+            });
+            if !connecting {
+                return;
+            }
+            if attempt == 0 {
+                println!("Waiting for the network devices...");
+            }
+            std::thread::sleep(CONNECT_DELAY);
+        }
+        tracing::info!("Some devices are still connecting, showing the current status");
+    }
+
+    fn connect_and_read(&mut self) -> anyhow::Result<()> {
+        if self.adapter.is_none() {
+            self.adapter = Some(self.runtime.block_on(NetworkManagerAdapter::from_system())?);
+        }
+        self.read().map(|_| ())
+    }
+
+    fn adapter(&self) -> anyhow::Result<&NetworkManagerAdapter<'static>> {
+        self.adapter
+            .as_ref()
+            .ok_or_else(|| anyhow!("Not connected to NetworkManager"))
     }
 
     fn read(&self) -> anyhow::Result<NetworkState> {
@@ -165,7 +228,7 @@ impl NmBackend {
             access_points: false,
             ..Default::default()
         };
-        Ok(self.runtime.block_on(self.adapter.read(config))?)
+        Ok(self.runtime.block_on(self.adapter()?.read(config))?)
     }
 }
 
@@ -190,7 +253,7 @@ impl Backend for NmBackend {
         }
 
         self.runtime
-            .block_on(self.adapter.write(&state))
+            .block_on(self.adapter()?.write(&state))
             .context("Could not apply the configuration")?;
 
         let state = self.read()?;
