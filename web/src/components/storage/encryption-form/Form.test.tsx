@@ -171,42 +171,43 @@ describe("EncryptionForm", () => {
   });
 
   describe("help under the encryption selector", () => {
-    it("says what Disabled means", () => {
+    it("says what Disabled does", () => {
       installerRender(<EncryptionForm />);
       screen.getByText("Keep the new file systems unencrypted");
     });
 
-    it("shows nothing for LUKS2, which the password fields explain", () => {
+    it("says what LUKS2 does", () => {
       mockUseConfigModel.mockReturnValue(luks2Config);
       installerRender(<EncryptionForm />);
-      expect(screen.queryByText(/TPM/)).toBeNull();
+      screen.getByText("Encrypt and ask for the password on every boot");
     });
 
-    it("explains the TPM, asking to boot directly with GRUB", () => {
+    it("says what LUKS2 with TPM does, noting the first boot with GRUB", () => {
       mockUseConfigModel.mockReturnValue({
         ...tpmConfig,
         boot: { configure: true, bootloader: "grub2" },
       });
       installerRender(<EncryptionForm />);
-      screen.getByText(/password will not be needed to boot/);
-      screen.getByText(/booted directly on its first run/);
+      screen.getByText("Encrypt and unlock with the TPM, using the password only as a fallback");
+      screen.getByText("On its first run, the new system must boot directly from its disk.");
     });
 
-    it("explains the TPM without asking to boot directly with a BLS bootloader", () => {
+    it("does not note the first boot with a BLS bootloader", () => {
       mockUseConfigModel.mockReturnValue({
         ...tpmConfig,
         boot: { configure: true, bootloader: "systemd-boot" },
       });
       installerRender(<EncryptionForm />);
-      screen.getByText(/password will not be needed to boot/);
-      expect(screen.queryByText(/booted directly on its first run/)).toBeNull();
+      screen.getByText("Encrypt and unlock with the TPM, using the password only as a fallback");
+      expect(screen.queryByText(/On its first run/)).toBeNull();
     });
 
     it("says why when the TPM is used but not available", () => {
       mockUseConfigModel.mockReturnValue(tpmConfig);
       mockUseIsTpmAvailable.mockReturnValue(false);
       installerRender(<EncryptionForm />);
-      screen.getByText("The TPM is not available, so the password will be needed on every boot.");
+      screen.getByText("Encrypt and ask for the password on every boot");
+      screen.getByText("The settings used the TPM, which is not available on this system.");
     });
   });
 });

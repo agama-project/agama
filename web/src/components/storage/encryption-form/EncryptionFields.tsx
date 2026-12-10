@@ -21,6 +21,7 @@
  */
 
 import React from "react";
+import { HelperText, HelperTextItem } from "@patternfly/react-core";
 import NestedContent from "~/components/core/NestedContent";
 import Text from "~/components/core/Text";
 import FieldNestedContent from "~/components/form/FieldNestedContent";
@@ -28,7 +29,7 @@ import PasswordCheck from "~/components/users/PasswordCheck";
 import { withForm } from "~/hooks/form";
 import configModel from "~/model/storage/config-model";
 import bootloaderSystem from "~/model/system/bootloader";
-import { _, N_ } from "~/i18n";
+import { _ } from "~/i18n";
 import { ENCRYPTION_MODE, defaultOptions, isEncrypting } from "./fields";
 import { isTpmLost } from "./transformations";
 
@@ -43,54 +44,80 @@ type EncryptionFieldsProps = {
   isTpmAvailable: boolean;
 };
 
-// TRANSLATORS: description of the option for not encrypting the new file systems
-const DISABLED_DESCRIPTION = N_("Keep the new file systems unencrypted");
-
-const TPM_EXPLANATION = N_(
-  "The password will not be needed to boot and access the data if the TPM can verify the \
-integrity of the system.",
-);
-
-// TRANSLATORS: The word 'directly' is key here. For example, booting to the installer media and
-// then choosing 'Boot from Hard Disk' from there will not work. Keep it short (this is a hint in a
-// form) but keep it clear.
-const TPM_FDE_INSTRUCTIONS = N_(
-  "TPM sealing requires the new system to be booted directly on its first run.",
-);
-
-/**
- * What unlocking with the TPM means for the given config.
- *
- * Booting directly on the first run is needed unless the bootloader follows
- * the Boot Loader Specification (BLS).
- */
-function tpmExplanation(config: ConfigModel.Config | null): string {
-  const bootloader = config ? configModel.getBootloader(config) : null;
-
-  if (bootloader && bootloaderSystem.isBls(bootloader)) return _(TPM_EXPLANATION);
-
-  return [_(TPM_EXPLANATION), _(TPM_FDE_INSTRUCTIONS)].join(" ");
+/** What the given mode does, short enough to compare the options at a glance. */
+function modeDescription(mode: EncryptionMode): string {
+  switch (mode) {
+    case ENCRYPTION_MODE.DISABLED:
+      // TRANSLATORS: description for disabled encryption mode
+      return _("Keep the new file systems unencrypted");
+    case ENCRYPTION_MODE.LUKS2:
+      // TRANSLATORS: description for LUKS2 encryption mode
+      return _("Encrypt and ask for the password on every boot");
+    case ENCRYPTION_MODE.LUKS2_TPM:
+      // TRANSLATORS: description for LUKS2 with TPM encryption mode
+      return _("Encrypt and unlock with the TPM, using the password only as a fallback");
+  }
 }
 
 /**
- * The help shown under the mode selector, if any.
- *
- * - Disabled: what it means, since nothing else follows.
- * - LUKS2: only when the config used the TPM but no TPM is available anymore.
- * - LUKS2 with TPM: what unlocking with the TPM means.
+ * Whether the TPM needs the new system to boot directly on its first run,
+ * which is the case unless the bootloader follows BLS.
  */
-function modeHelp(mode: EncryptionMode, { config, isTpmAvailable }: EncryptionFieldsProps) {
-  switch (mode) {
-    case ENCRYPTION_MODE.DISABLED:
-      return _(DISABLED_DESCRIPTION);
-    case ENCRYPTION_MODE.LUKS2:
-      if (!isTpmLost(config?.encryption, isTpmAvailable)) return null;
-      // TRANSLATORS: shown when the settings used the TPM to unlock the encryption, but this
-      // system has no TPM that can do it
-      return _("The TPM is not available, so the password will be needed on every boot.");
-    case ENCRYPTION_MODE.LUKS2_TPM:
-      return tpmExplanation(config);
-  }
+function needsDirectBoot(config: ConfigModel.Config | null): boolean {
+  const bootloader = config ? configModel.getBootloader(config) : null;
+
+  return !bootloader || !bootloaderSystem.isBls(bootloader);
+}
+
+/**
+ * Why the TPM is not used, when the config used it but no TPM is available
+ * anymore.
+ */
+function tpmLostNote(mode: EncryptionMode, { config, isTpmAvailable }: EncryptionFieldsProps) {
+  if (mode !== ENCRYPTION_MODE.LUKS2 || !isTpmLost(config?.encryption, isTpmAvailable)) return null;
+
+  // TRANSLATORS: shown when the settings used the TPM to unlock the encryption, but this system
+  // has no TPM that can do it
+  return _("The settings used the TPM, which is not available on this system.");
+}
+
+/** What the TPM needs from the first boot, if anything. */
+function firstBootNotice(mode: EncryptionMode, config: ConfigModel.Config | null) {
+  if (mode !== ENCRYPTION_MODE.LUKS2_TPM || !needsDirectBoot(config)) return null;
+
+  // TRANSLATORS: The word 'directly' is key here. For example, booting to the installer media and
+  // then choosing 'Boot from Hard Disk' from there will not work. Keep it short (this is a hint in a
+  // form) but keep it clear.
+  return _("On its first run, the new system must boot directly from its disk.");
+}
+
+type ModeHelpProps = {
+  /** What the chosen mode does. */
+  explanation: string;
+  /** More about the chosen mode, if any. */
+  note: string | null;
+  /** Something the user has to do for the chosen mode to work, if any. */
+  notice: string | null;
+};
+
+/**
+ * The help under the mode selector: what the chosen mode does, followed by
+ * its note and its notice, if any.
+ */
+function ModeHelp({ explanation, note, notice }: ModeHelpProps) {
+  return (
+    <FieldNestedContent>
+      <Text isBold textStyle="textColorSubtle">
+        {explanation}
+      </Text>
+      {note && <Text textStyle={["fontSizeSm", "textColorSubtle"]}>{note}</Text>}
+      {notice && (
+        <HelperText>
+          <HelperTextItem variant="warning">{notice}</HelperTextItem>
+        </HelperText>
+      )}
+    </FieldNestedContent>
+  );
 }
 
 /** Options for the mode selector, LUKS2 with TPM only when a TPM is available. */
@@ -100,14 +127,13 @@ function modeOptions(isTpmAvailable: boolean): DropdownOption<EncryptionMode>[] 
       value: ENCRYPTION_MODE.DISABLED,
       // TRANSLATORS: encryption mode option
       label: _("Disabled"),
-      description: _(DISABLED_DESCRIPTION),
+      description: modeDescription(ENCRYPTION_MODE.DISABLED),
     },
     {
       value: ENCRYPTION_MODE.LUKS2,
       // TRANSLATORS: encryption mode option, LUKS2 is an encryption format
       label: _("LUKS2"),
-      // TRANSLATORS: description of the option for encrypting with a password
-      description: _("Encrypt and ask for the password on every boot"),
+      description: modeDescription(ENCRYPTION_MODE.LUKS2),
     },
   ];
 
@@ -119,16 +145,12 @@ function modeOptions(isTpmAvailable: boolean): DropdownOption<EncryptionMode>[] 
       value: ENCRYPTION_MODE.LUKS2_TPM,
       // TRANSLATORS: encryption mode option, TPM is a security chip (Trusted Platform Module)
       label: _("LUKS2 with TPM"),
-      // TRANSLATORS: description of the option for encrypting with a password and the TPM
-      description: _("Encrypt and unlock with the TPM, using the password only as a fallback"),
+      description: modeDescription(ENCRYPTION_MODE.LUKS2_TPM),
     },
   ];
 }
 
-/**
- * The encryption mode selector, with help about the chosen mode, and the
- * password fields when the mode encrypts.
- */
+/** The mode selector with its help, and the password fields when the mode encrypts. */
 const EncryptionFields = withForm({
   ...defaultOptions,
   props: { config: null, isTpmAvailable: false } as EncryptionFieldsProps,
@@ -148,16 +170,13 @@ const EncryptionFields = withForm({
               label={_("Encryption")}
               options={modeOptions(isTpmAvailable)}
             >
-              {(mode) => {
-                const help = modeHelp(mode, { config, isTpmAvailable });
-                if (!help) return null;
-
-                return (
-                  <FieldNestedContent>
-                    <Text textStyle="textColorSubtle">{help}</Text>
-                  </FieldNestedContent>
-                );
-              }}
+              {(mode) => (
+                <ModeHelp
+                  explanation={modeDescription(mode)}
+                  note={tpmLostNote(mode, { config, isTpmAvailable })}
+                  notice={firstBootNotice(mode, config)}
+                />
+              )}
             </field.DropdownField>
           )}
         </form.AppField>
