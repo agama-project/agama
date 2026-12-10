@@ -28,7 +28,11 @@ use std::{error::Error, path::PathBuf, time::Duration};
 use tokio::{net::TcpListener, sync::broadcast::channel, time::timeout};
 use tokio_tungstenite::{
     connect_async,
-    tungstenite::{client::IntoClientRequest, http::Uri, ClientRequestBuilder, Message},
+    tungstenite::{
+        client::IntoClientRequest,
+        http::{StatusCode, Uri},
+        ClientRequestBuilder, Error as WsError, Message,
+    },
     MaybeTlsStream, WebSocketStream,
 };
 
@@ -44,13 +48,22 @@ fn public_dir() -> PathBuf {
 /// Starts the web service (with the terminal route mounted) on a random,
 /// local port and returns the base "ws://..." URL for the terminal endpoint.
 async fn start_server() -> String {
+    start_server_with_cors(None).await
+}
+
+/// Same as [`start_server`], allowing the given origin (as `--enable-cors` does).
+async fn start_server_with_cors(cors_origin: Option<&str>) -> String {
     let config = ServiceConfig {
         jwt_secret: JWT_SECRET.to_string(),
         mcp_token: None,
     };
     let (events_tx, _) = channel(16);
     let router = MainServiceBuilder::new(events_tx, public_dir())
-        .add_service("/terminal", terminal_service())
+        .add_service(
+            "/terminal",
+            // unwrap OK: the origins are literals written in the tests.
+            terminal_service(cors_origin.map(|o| o.parse().unwrap())),
+        )
         .with_config(config)
         .build();
     // `axum::serve` needs a plain `axum::Router` rather than `aide`'s wrapper.
@@ -77,6 +90,69 @@ async fn connect(url: &str, token: Option<&str>) -> Result<TerminalSocket, Box<d
     let request = builder.into_client_request()?;
     let (socket, _response) = connect_async(request).await?;
     Ok(socket)
+}
+
+/// Connects sending the given `Origin` header, as a browser would.
+async fn connect_with_origin(
+    url: &str,
+    token: &str,
+    origin: &str,
+) -> Result<TerminalSocket, WsError> {
+    // unwrap OK: the URL is built by `start_server`, so it is always valid.
+    let uri: Uri = url.parse().unwrap();
+    let request = ClientRequestBuilder::new(uri)
+        .with_header("Authorization", format!("Bearer {token}"))
+        .with_header("Origin", origin)
+        .into_client_request()?;
+    let (socket, _response) = connect_async(request).await?;
+    Ok(socket)
+}
+
+/// Asserts that the handshake was refused with a "403 Forbidden" response.
+fn assert_forbidden(result: Result<TerminalSocket, WsError>, message: &str) {
+    match result {
+        Err(WsError::Http(response)) => {
+            assert_eq!(response.status(), StatusCode::FORBIDDEN, "{message}")
+        }
+        Err(error) => panic!("{message}: unexpected error: {error}"),
+        Ok(_) => panic!("{message}: the connection was accepted"),
+    }
+}
+
+#[tokio::test]
+async fn test_rejects_cross_origin_connections() {
+    let url = start_server().await;
+    let token = AuthToken::generate(JWT_SECRET).unwrap();
+    let result = connect_with_origin(&url, &token.to_string(), "http://evil.example").await;
+    assert_forbidden(result, "a cross-origin connection");
+}
+
+#[tokio::test]
+async fn test_accepts_the_cors_origin() {
+    let url = start_server_with_cors(Some("http://allowed.example")).await;
+    let token = AuthToken::generate(JWT_SECRET).unwrap().to_string();
+    let allowed = connect_with_origin(&url, &token, "http://allowed.example").await;
+    assert!(allowed.is_ok(), "the --enable-cors origin was rejected");
+    let other = connect_with_origin(&url, &token, "http://evil.example").await;
+    assert_forbidden(other, "another origin");
+}
+
+#[tokio::test]
+async fn test_wildcard_cors_origin_does_not_match() {
+    let url = start_server_with_cors(Some("*")).await;
+    let token = AuthToken::generate(JWT_SECRET).unwrap().to_string();
+    let result = connect_with_origin(&url, &token, "http://evil.example").await;
+    assert_forbidden(result, "a wildcard --enable-cors");
+}
+
+#[tokio::test]
+async fn test_accepts_same_origin_connections() {
+    let url = start_server().await;
+    // unwrap OK: `split` always returns at least one item.
+    let host = url.trim_start_matches("ws://").split('/').next().unwrap();
+    let token = AuthToken::generate(JWT_SECRET).unwrap();
+    let result = connect_with_origin(&url, &token.to_string(), &format!("http://{host}")).await;
+    assert!(result.is_ok(), "a same-origin connection was rejected");
 }
 
 /// Sends a resize control message.

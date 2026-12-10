@@ -80,9 +80,9 @@ const STORAGE = {
   root: "/storage",
   editBootDevice: "/storage/boot-device/edit",
   editEncryption: "/storage/encryption/edit",
-  editSpacePolicy: "/storage/:collection/:index/space-policy/edit",
   formatDevice: "/storage/:collection/:index/format",
   addPartition: "/storage/:collection/:index/partitions/add",
+  reusePartition: "/storage/:collection/:index/partitions/:deviceName/use",
   editPartition: "/storage/:collection/:index/partitions/:partitionId/edit",
   selectDevice: "/storage/devices/select",
   volumeGroup: {
@@ -90,6 +90,7 @@ const STORAGE = {
     edit: "/storage/volume-groups/:id/edit",
     logicalVolume: {
       add: "/storage/volume-groups/:id/logical-volumes/add",
+      reuse: "/storage/volume-groups/:id/logical-volumes/:deviceName/use",
       edit: "/storage/volume-groups/:id/logical-volumes/:logicalVolumeId/edit",
     },
   },

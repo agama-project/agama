@@ -55,44 +55,6 @@ const SIZE_METHODS = Object.freeze({
 const DEFAULT_SIZE_UNIT = "GiB";
 
 /**
- * Returns the translated label for a partitionable device space policy.
- *
- * @param policy - Space policy identifier
- * @returns Translated policy label
- */
-const partitionableSpacePolicyLabel = (policy: ConfigModel.SpacePolicy): TranslatedString => {
-  switch (policy) {
-    case "delete":
-      return _("Delete current content");
-    case "resize":
-      return _("Shrink existing partitions");
-    case "keep":
-      return _("Use available space");
-    case "custom":
-      return _("Custom");
-  }
-};
-
-/**
- * Returns the translated label for a volume group space policy.
- *
- * @param policy - Space policy identifier
- * @returns Translated policy label
- */
-const volumeGroupSpacePolicyLabel = (policy: ConfigModel.SpacePolicy): TranslatedString => {
-  switch (policy) {
-    case "delete":
-      return _("Delete current content");
-    case "resize":
-      return _("Shrink existing logical volumes");
-    case "keep":
-      return _("Use available space");
-    case "custom":
-      return _("Custom");
-  }
-};
-
-/**
  * Returns the equivalent in bytes resulting from parsing given input
  *
  * @example
@@ -371,6 +333,36 @@ const filesystemLabel = (fstype: ConfigModel.FilesystemType): TranslatedString =
 };
 
 /**
+ * The translated purpose of a partition requested by id rather than by mount
+ * point, such as "bios_boot", in one place so the wording stays consistent.
+ *
+ * @param id - Partition id from ConfigModel
+ * @returns Translated name for what the partition is for
+ */
+const partitionIdLabel = (id: ConfigModel.PartitionId): TranslatedString => {
+  switch (id) {
+    case "bios_boot":
+      return _("BIOS boot partition");
+    case "esp":
+      return _("EFI system partition");
+    case "linux":
+      return _("Linux partition");
+    case "lvm":
+      return _("LVM physical volume");
+    case "prep":
+      return _("PReP boot partition");
+    case "raid":
+      return _("RAID member");
+    case "swap":
+      return _("Swap partition");
+    default:
+      /* An unknown id: a generic label, since the id itself means nothing to users. */
+      // TRANSLATORS: a partition with an unknown purpose
+      return _("Partition");
+  }
+};
+
+/**
  * String to represent the filesystem type
  *
  * @returns undefined if there is not enough information
@@ -436,11 +428,22 @@ function findPartitionableDevice(
   return configModel.partitionable.find(config, collection, Number(index));
 }
 
+/**
+ * Whether a partition was likely created to boot a system (not necessarily the
+ * system being installed or even a system of the same architecture).
+ */
+function isExistingBootPartition(partition: System.Device): boolean {
+  return (
+    partition.partition?.efi === true ||
+    partition.partition?.id === "bios_boot" ||
+    partition.partition?.id === "prep" ||
+    partition.partition?.id === "xbootldr"
+  );
+}
+
 export {
   DEFAULT_SIZE_UNIT,
   SIZE_METHODS,
-  partitionableSpacePolicyLabel,
-  volumeGroupSpacePolicyLabel,
   baseName,
   deviceBaseName,
   deviceLabel,
@@ -448,6 +451,7 @@ export {
   deviceSize,
   filesystemLabel,
   filesystemType,
+  partitionIdLabel,
   formattedPath,
   gib,
   parseToBytes,
@@ -458,4 +462,5 @@ export {
   volumeLabel,
   createPartitionableLocation,
   findPartitionableDevice,
+  isExistingBootPartition,
 };

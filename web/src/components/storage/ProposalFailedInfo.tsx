@@ -21,13 +21,156 @@
  */
 
 import React from "react";
-import { Alert, Content } from "@patternfly/react-core";
+import { Content, List, ListItem } from "@patternfly/react-core";
+import AlertWithDetailsPopup from "~/components/core/AlertWithDetailsPopup";
 import { useConfigModel } from "~/hooks/model/storage/config-model";
+import { useAvailableDevices, useVolumeTemplates } from "~/hooks/model/system/storage";
 import * as partitionUtils from "~/components/storage/utils/partition";
-import { _, formatList } from "~/i18n";
+import { _, n_, formatList } from "~/i18n";
+import { formattedPath } from "~/components/storage/utils";
 import { sprintf } from "sprintf-js";
+import type { TranslatedString } from "~/i18n";
 
-const Description = () => {
+function snapshotsRelevant(volumes, partitions) {
+  const rootOutline = volumes.find((v) => v.mountPath === "/")?.outline;
+  if (!rootOutline) return false;
+
+  const snapshotsConfigurable = rootOutline.fsTypes.filter((t) => t.startsWith("btrfs")).length > 1;
+  if (!rootOutline.snapshotsAffectSizes || !snapshotsConfigurable) return false;
+
+  const rootPartition = partitions.find((p) => p.mountPath === "/");
+  if (!rootPartition) return false;
+
+  const fsType = rootPartition.filesystem.type;
+  const withSnapshots = fsType.startsWith("btrfs") && fsType !== "btrfs";
+  return withSnapshots && rootPartition.size.default;
+}
+
+function ramAffectedPaths(volumes, partitions) {
+  const volumePaths = volumes.filter((v) => v.outline?.adjustByRam).map((v) => v.mountPath);
+  if (!volumePaths.length) return [];
+
+  const ramParts = partitions.filter((p) => volumePaths.includes(p.mountPath) && p.size.default);
+  return ramParts.map((p) => p.mountPath);
+}
+
+function SizeExplanations() {
+  const volumes = useVolumeTemplates();
+  const model = useConfigModel();
+  const partitions = model.drives.flatMap((d) => d.partitions || []);
+
+  const snapshots = snapshotsRelevant(volumes, partitions);
+  const ramPaths = ramAffectedPaths(volumes, partitions);
+
+  if (!snapshots && !ramPaths.length) return;
+
+  if (snapshots && ramPaths.length === 1 && ramPaths[0] === "/") {
+    return (
+      <Content component="p">
+        {sprintf(
+          _(
+            // TRANSLATORS: %s is the root mount point, '"/"'
+            "Bear in mind the automatically calculated sizes of the partition for %s is influenced by the usage of Btrfs snapshots and the amount of RAM in the system.",
+          ),
+          formattedPath("/"),
+        )}
+      </Content>
+    );
+  }
+
+  if (snapshots && ramPaths.length) {
+    return (
+      <Content component="p">
+        {sprintf(
+          _(
+            // TRANSLATORS: %s is the root mount point, '"/"'
+            "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system and, in the case of %s, by the usage of Btrfs snapshots.",
+          ),
+          formattedPath("/"),
+        )}
+      </Content>
+    );
+  }
+
+  if (snapshots) {
+    return (
+      <Content component="p">
+        {sprintf(
+          _(
+            // TRANSLATORS: %s is the root mount point, '"/"'
+            "Bear in mind that using Btrfs snapshots results in a bigger auto-calculated size of the partition for %s.",
+          ),
+          formattedPath("/"),
+        )}
+      </Content>
+    );
+  }
+
+  return (
+    <Content component="p">
+      {sprintf(
+        n_(
+          // TRANSLATORS: %s, only in the singular, is a mount point like "/home"
+          "Bear in mind the automatically calculated sizes of the partition for '%s' is influenced by the amount of RAM in the system",
+          "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system",
+          ramPaths.length,
+        ),
+        formattedPath(ramPaths[0]),
+      )}
+    </Content>
+  );
+}
+
+function PossibleActions() {
+  // Some logic that may be needed to calculate the conditions below
+  const model = useConfigModel();
+  const drives = model.drives;
+  const drivesNames = drives.map((d) => d.name);
+  const disks = useAvailableDevices();
+  const diskPartitions = disks
+    .filter((d) => drivesNames.includes(d.name))
+    .flatMap((d) => d.partitions || []);
+  const drivePartitions = drives.flatMap((d) => d.partitions || []);
+  const deletedDrivePartitions = drivePartitions.filter(
+    (p) => p.name && (p.delete || p.deleteIfNeeded),
+  );
+
+  const actions = [];
+  if (deletedDrivePartitions.length < diskPartitions.length) {
+    actions.push(
+      _("Trying to find more space by configuring more partitions to be deleted or shrunk."),
+    );
+  }
+  if (drives.length === 1 && disks.length > 1) {
+    actions.push(
+      _("Installing into another disk or distributing the partitions over several disks."),
+    );
+  }
+  if (drives.length > 1) {
+    actions.push(_("Changing the way the partitions are distributed on the different disks."));
+  }
+
+  if (actions.length) {
+    actions.push(_("Changing the partitions or adjusting its size limits."));
+
+    return (
+      <>
+        <Content component="p">
+          {_("Consider adjusting one or several of the following aspects.")}
+        </Content>
+        <List>
+          {actions.map((action, i) => (
+            <ListItem key={i}>{action}</ListItem>
+          ))}
+        </List>
+      </>
+    );
+  }
+
+  return <Content component="p">{_("Change the partitions or adjust its size limits.")}</Content>;
+}
+
+const Intro = () => {
   const model = useConfigModel();
   const partitions = model.drives.flatMap((d) => d.partitions || []);
   const logicalVolumes = model.volumeGroups.flatMap((vg) => vg.logicalVolumes || []);
@@ -37,45 +180,64 @@ const Description = () => {
     .flat()
     .map((d) => partitionUtils.pathWithSize(d));
 
-  if (mountPaths.length === 0) {
-    return (
-      <Content component="p">
-        {_(
-          "It is not possible to install the system with the current configuration. Adjust the settings below.",
-        )}
-      </Content>
-    );
-  }
+  return (
+    <Content component="p">
+      {sprintf(
+        isBootConfigured
+          ? // TRANSLATORS: %s is a list of mount points and sizes, like '"/" (at least 10 GiB) and
+            // "swap" (2 GiB)'
+            _("Applying the configuration implies allocating the boot partition and also %s.")
+          : // TRANSLATORS: %s is a list of mount points and sizes, like '"/" (at least 10 GiB) and
+            // "swap" (2 GiB)'
+            _("Applying the configuration implies allocating %s."),
+        formatList(mountPaths),
+      )}
+    </Content>
+  );
+};
 
+const Description = () => {
   return (
     <>
-      <Content component="p">
-        {sprintf(
-          isBootConfigured
-            ? // TRANSLATORS: %s is a list of formatted mount points with a partition size like
-              // '"/" (at least 10 GiB), "/var" (20 GiB) and "swap" (2 GiB)'
-              _("It is not possible to allocate space for the boot partition and for %s.")
-            : // TRANSLATORS: %s is a list of formatted mount points with a partition size like
-              // '"/" (at least 10 GiB), "/var" (20 GiB) and "swap" (2 GiB)'
-              _("It is not possible to allocate space for %s."),
-          formatList(mountPaths),
-        )}
-      </Content>
-      <Content component="p">
-        {_("Adjust the settings below to make the new system fit into the available space.")}
-      </Content>
+      <Intro />
+      <PossibleActions />
+      <SizeExplanations />
     </>
   );
 };
 
+/** The one line saying that no layout could be worked out. */
+function proposalFailedTitle(): TranslatedString {
+  // TRANSLATORS: shown when no storage layout can be calculated
+  return _("The configuration cannot be applied");
+}
+
 /**
  * Displays information to help users understand why a storage proposal
  * could not be generated with the current configuration.
+ *
+ * The line says only what the problem is. What does not fit, and what to do
+ * about it, is one action away.
+ *
+ * TODO: the whole component needs to be revisited. Right now is reusing code
+ * and strings from an old experiment.
  */
 export default function ProposalFailedInfo() {
   return (
-    <Alert isInline variant="warning" title={_("Failed to calculate a storage layout")}>
+    <AlertWithDetailsPopup
+      variant="warning"
+      title={proposalFailedTitle()}
+      // TRANSLATORS: opens a dialog explaining why no layout can be calculated. Keep the ellipsis:
+      // it signals a dialog.
+      actionLabel={_("Show details…")}
+      // TRANSLATORS: screen reader name of "Show details…". It must start with the same words.
+      actionAriaLabel={_("Show details about the failed storage calculation.")}
+      // TRANSLATORS: title of the dialog explaining why no layout can be calculated
+      popupTitle={_("Failed to plan storage changes")}
+    >
       <Description />
-    </Alert>
+    </AlertWithDetailsPopup>
   );
 }
+
+export { proposalFailedTitle };
