@@ -80,7 +80,7 @@ where
 
     let mut builder = MainServiceBuilder::new(events.clone(), web_ui_dir)
         .add_service("/", server)
-        .add_service("/terminal", terminal_service())
+        .add_service("/terminal", terminal_service(cors_origin.clone()))
         .with_config(config)
         .with_cors(cors_origin);
 

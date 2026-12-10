@@ -27,6 +27,7 @@
  */
 
 import agama from "~/agama";
+import type { ListPart } from "~/agama";
 import type { Tagged } from "type-fest";
 
 // translated text (_() or n_())
@@ -163,6 +164,18 @@ const formatList = <T extends string | TranslatedString>(list: T[], options: obj
   agama.formatList(list, options) as T;
 
 /**
+ * The same list, with its separators and its items kept apart, for a caller
+ * that has to wrap each item in something of its own.
+ *
+ * @example
+ * formatListToParts(["sda", "sdb"]).map((part) =>
+ *   part.type === "element" ? <Link key={part.value}>{part.value}</Link> : part.value,
+ * );
+ */
+const formatListToParts = (list: string[], options: object = {}): ListPart[] =>
+  agama.formatListToParts(list, options);
+
+/**
  * Wrapper around Intl.NumberFormat to write a number the way the language
  * currently selected for the Agama UI writes it.
  *
@@ -185,4 +198,4 @@ const formatNumber = (value: number, options: Intl.NumberFormatOptions = {}): st
   }
 };
 
-export { _, n_, N_, Nn_, formatList, formatNumber };
+export { _, n_, N_, Nn_, formatList, formatListToParts, formatNumber };
