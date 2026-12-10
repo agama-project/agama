@@ -20,10 +20,10 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import MenuButton, { MenuButtonItem } from "~/components/core/MenuButton";
-import { Divider, Flex, MenuItemProps } from "@patternfly/react-core";
+import { Divider, MenuItemProps } from "@patternfly/react-core";
 import { useAvailableDevices } from "~/hooks/model/system/storage";
 import {
   useConfigModel,
@@ -38,7 +38,10 @@ import DeviceSelectorModal from "./DeviceSelectorModal";
 import { isDrive, isMd, isVolumeGroup } from "~/model/storage/device";
 import configModel from "~/model/storage/config-model";
 import { Icon } from "../layout";
+import { useDeviceDetails } from "~/components/storage/shared/use-device-details";
+import type { DetailsCollection } from "~/components/storage/shared/use-device-details";
 import type { Storage } from "~/model/system";
+import type { TranslatedString } from "~/i18n";
 
 type AddDeviceMenuItemProps = {
   /** Whether some of the available devices is an MD RAID */
@@ -123,16 +126,25 @@ const AddDeviceMenuItem = ({
   );
 };
 
-/**
- * Menu that provides options for users to configure storage drives
- *
- */
-export default function ConfigureDeviceMenu(): React.ReactNode {
+/** An existing device just picked, until the configuration holds it. */
+type Picked = { collection: DetailsCollection; name: string };
+
+export type ConfigureDeviceMenuProps = {
+  /** The toggle label. */
+  label?: TranslatedString;
+};
+
+/** Menu that provides options for users to configure storage drives. */
+export default function ConfigureDeviceMenu({
+  label = _("More devices"),
+}: ConfigureDeviceMenuProps): React.ReactNode {
   const [deviceSelectorOpen, setDeviceSelectorOpen] = useState(false);
   const openDeviceSelector = () => setDeviceSelectorOpen(true);
   const closeDeviceSelector = () => setDeviceSelectorOpen(false);
 
   const navigate = useNavigate();
+  const { openDetails } = useDeviceDetails();
+  const [picked, setPicked] = useState<Picked | null>(null);
 
   const config = useConfigModel();
   const addDrive = useAddDrive();
@@ -150,12 +162,33 @@ export default function ConfigureDeviceMenu(): React.ReactNode {
   const withLvm = !!allDevices.filter((d) => isVolumeGroup(d)).length;
 
   const addDevice = (device: Storage.Device) => {
-    if (isDrive(device)) addDrive({ name: device.name, spacePolicy: "keep" });
+    if (isDrive(device)) {
+      addDrive({ name: device.name, spacePolicy: "keep" });
+      setPicked({ collection: "drives", name: device.name });
+    }
 
-    if (isMd(device)) addMdRaid({ name: device.name, spacePolicy: "keep" });
+    if (isMd(device)) {
+      addMdRaid({ name: device.name, spacePolicy: "keep" });
+      setPicked({ collection: "mdRaids", name: device.name });
+    }
 
-    if (isVolumeGroup(device)) addVolumeGroup({ name: device.name, spacePolicy: "keep" }, false);
+    if (isVolumeGroup(device)) {
+      addVolumeGroup({ name: device.name, spacePolicy: "keep" }, false);
+      setPicked({ collection: "volumeGroups", name: device.name });
+    }
   };
+
+  /* Opens the panel on a picked device, once the configuration holds it:
+     before that, the address would be dropped as stale. */
+  useEffect(() => {
+    if (!picked) return;
+
+    const index = (config?.[picked.collection] || []).findIndex((e) => e.name === picked.name);
+    if (index < 0) return;
+
+    setPicked(null);
+    openDetails({ collection: picked.collection, index });
+  }, [picked, config, openDetails]);
 
   const lvmDescription = allDevices.length
     ? _("Define a new LVM on top of one or several disks")
@@ -166,11 +199,10 @@ export default function ConfigureDeviceMenu(): React.ReactNode {
       <MenuButton
         menuProps={{
           "aria-label": _("Configure device menu"),
-          popperProps: {
-            position: "left",
-          },
+          popperProps: { position: "left" },
         }}
-        toggleProps={{ variant: "plain" }}
+        /* Bordered, so it does not look like a link to another page. */
+        toggleProps={{ variant: "default", icon: <Icon name="add_circle" /> }}
         items={[
           <AddDeviceMenuItem
             key="select-disk-option"
@@ -190,9 +222,7 @@ export default function ConfigureDeviceMenu(): React.ReactNode {
           </MenuButtonItem>,
         ]}
       >
-        <Flex alignItems={{ default: "alignItemsCenter" }} gap={{ default: "gapSm" }}>
-          <Icon name="add_circle" /> {_("More devices")}
-        </Flex>
+        {label}
       </MenuButton>
       {deviceSelectorOpen && (
         <DeviceSelectorModal

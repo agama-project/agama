@@ -250,8 +250,64 @@ describe("PartitionForm", () => {
     });
   });
 
+  describe("when arriving to reuse a partition already on the device", () => {
+    beforeEach(() => {
+      mockParams({ collection: "drives", index: "0", deviceName: "vdd1" });
+    });
+
+    it("starts with that partition chosen, rather than asking for it again", () => {
+      installerRender(<PartitionForm />);
+
+      expect(screen.getByLabelText("Partition")).toHaveTextContent(/vdd1/);
+      expect(screen.getByLabelText("File system")).toHaveTextContent(/Current/);
+    });
+
+    it("starts with a new partition when the one named cannot be reused", () => {
+      mockParams({ collection: "drives", index: "0", deviceName: "vdd9" });
+      installerRender(<PartitionForm />);
+
+      expect(screen.getByLabelText("Partition")).toHaveTextContent(/New partition/);
+    });
+
+    it("reuses it when accepted", async () => {
+      const { user } = installerRender(<PartitionForm />);
+      await user.type(screen.getByLabelText("Mount point"), "/data");
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+
+      await waitFor(() =>
+        expect(mockAddPartition).toHaveBeenCalledWith(
+          "drives",
+          0,
+          expect.objectContaining({ name: "vdd1", mountPath: "/data" }),
+        ),
+      );
+    });
+  });
+
   describe("partition selection", () => {
     it("lists available partitions for reuse", async () => {
+      const { user } = installerRender(<PartitionForm />);
+      await user.click(screen.getByLabelText("Partition"));
+      screen.getByRole("option", { name: /vdd1/ });
+      screen.getByRole("option", { name: /vdd2/ });
+    });
+
+    it("does not list partitions already reused by the configuration", async () => {
+      mockPartitionable.partitions = [
+        { name: "vdd1", mountPath: "/data", filesystem: { reuse: true } },
+      ];
+      const { user } = installerRender(<PartitionForm />);
+      await user.click(screen.getByLabelText("Partition"));
+      expect(screen.queryByRole("option", { name: /vdd1/ })).not.toBeInTheDocument();
+      screen.getByRole("option", { name: /vdd2/ });
+    });
+
+    it.each([
+      ["deleted", { delete: true }],
+      ["deleted if needed", { deleteIfNeeded: true }],
+      ["resized if needed", { resizeIfNeeded: true }],
+    ])("lists partitions configured to be %s but not reused yet", async (_, config) => {
+      mockPartitionable.partitions = [{ name: "vdd1", ...config }];
       const { user } = installerRender(<PartitionForm />);
       await user.click(screen.getByLabelText("Partition"));
       screen.getByRole("option", { name: /vdd1/ });

@@ -219,6 +219,9 @@ export default {
   "(optional)": [
     "(არასავალდებულო)"
   ],
+  "(port of %s)": [
+    "(%s-ის პორტი)"
+  ],
   "(step %s of %s)": [
     "(ნაბიჯი %s %s-დან)"
   ],
@@ -582,9 +585,6 @@ export default {
   "Cancel connection": [
     "დაკავშირების გაუქმება"
   ],
-  "Cannot apply configuration": [
-    "კონფიგურაციის გადატარება შეუძლებელია"
-  ],
   "Cannot be changed in remote installation": [
     "ვერ შეიცვლება დაშორებული დაყენებისას"
   ],
@@ -683,14 +683,16 @@ export default {
     "რეჟიმის არჩევა"
   ],
   "Choose a product": [
-    "პროდუქტის არჩევა",
-    "არჩევა %d ხელმისაწვდომი პროდუქტიდან"
+    "პროდუქტის არჩევა"
   ],
   "Choose a volume group to define logical volumes": [
     "აირჩიეთ ტომების ჯგუფი ლოგიკური ტომების აღსაწერად"
   ],
   "Choose devices or enter their names.": [
     "აირჩიეთ მოწყობილობები, ან შეიყვანეთ მათ სახელები."
+  ],
+  "Choose from %d available products": [
+    "აირჩიეთ %d ხელმისაწვდომი პროდუქტიდან"
   ],
   "Choose whether to enable the root account.": [
     "აირჩიეთ, იქნება ჩართული root-ის ანგარიში, თუ არა."
@@ -836,6 +838,15 @@ export default {
   ],
   "Contrast": [
     "კონტრასტი"
+  ],
+  "Controller": [
+    "კონტროლერი"
+  ],
+  "Copied": [
+    ""
+  ],
+  "Copy to clipboard": [
+    "ბუფერში კოპირება"
   ],
   "Copy to the clipboard": [
     "ბუფერში კოპირება"
@@ -1152,14 +1163,8 @@ export default {
   "Encrypt the system": [
     "სისტემის დაშიფვრა"
   ],
-  "Encrypted Device": [
-    "დაშიფრული მოწყობილობა"
-  ],
   "Encryption": [
     "დაშიფვრა"
-  ],
-  "Encryption Password": [
-    "დაშიფვრის პაროლი"
   ],
   "Encryption is disabled": [
     "დაშიფვრა გათიშულია"
@@ -1169,6 +1174,9 @@ export default {
   ],
   "Encryption is enabled using TPM unlocking": [
     "დაშიფვრა ჩართულია TPM განბლოკვის გამოყენებით"
+  ],
+  "Encryption password": [
+    "დაშიფვრის პაროლი"
   ],
   "Encryption settings": [
     "დაშიფვრის პარამეტრები"
@@ -1411,7 +1419,7 @@ export default {
     "ჰოსტის სახელები, IP მისამართები, ან სრულად შედგენილი დომენის სახელები (FQDN). მაგ: pool.ntp.org"
   ],
   "I have read and accept the %s": [
-    "მე წავიკითხე და დავეთანხმე %s-ს"
+    "მე წავიკითხე და ვეთანხმები %s-ს"
   ],
   "I have read and accept the [license] for %s": [
     "მე წავიკითხე და დავეთანხმე ლიცენზიას %s-სთვის"
@@ -1467,8 +1475,8 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "თუ დარწმუნებული არ ბრძანდებით, გააუქმეთ და გადახედეთ [საცავის] პარამეტრებს."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "თუ გნებავთ, გამორთოთ ეს შემოწმება, მიუთითეთ ბირთვის ბრძანების სტრიქონში \"inst_ay_check=0\""
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
+    "თუ გნებავთ, გამორთოთ ეს შემოწმება, მიუთითეთ ბირთვის ბრძანების სტრიქონში \"inst.ay_check=0\""
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "შეიცავს %1$d დამატებით ნიმუშს. სჭირდება %2$s",
@@ -1948,7 +1956,7 @@ export default {
     "ამ მანქანაში DASD მოწყობილობები აღმოჩენილი არაა."
   ],
   "No IP configuration for this protocol": [
-    "ამ პროტოკოლს IP კონფიგურაცია არ აქვს"
+    "ამ პროტოკოლს IP-ის კონფიგურაცია არ აქვს"
   ],
   "No LVM volume groups are available for selection.": [
     "მოსანიშნად LVM ტომის ჯგუფები ხელმისაწვდომი არაა."
@@ -2154,8 +2162,8 @@ export default {
   "Options for partition %s": [
     "პარამეტრები დანაყოფისთვის %s"
   ],
-  "Package installation failed": [
-    "პაკეტის დაყენება ჩავარდა"
+  "Organization": [
+    "ორგანიზაცია"
   ],
   "Parent device": [
     "მშობელი მოწყობილობა"
@@ -2211,9 +2219,6 @@ export default {
   "Password": [
     "პაროლი"
   ],
-  "Password Required": [
-    "პაროლი აუცილებელია"
-  ],
   "Password and SSH Public Key": [
     "პაროლით და SSH საჯარო გასაღებით"
   ],
@@ -2231,6 +2236,9 @@ export default {
   ],
   "Password is required": [
     "პაროლი აუცილებელია"
+  ],
+  "Password needed": [
+    "საჭიროა პაროლი"
   ],
   "Password visibility button": [
     "პაროლის ხილვადობის ღილაკი"
@@ -2378,9 +2386,6 @@ export default {
   ],
   "Registration": [
     "რეგისტრაცია"
-  ],
-  "Registration certificate": [
-    "რეგისტრაციის სერტიფიკატი"
   ],
   "Registration code": [
     "რეგისტრაციის კოდი"
@@ -2852,6 +2857,9 @@ export default {
   "Target not found": [
     "სამიზნე აღმოჩენილი არაა"
   ],
+  "Technical details": [
+    "ტექნიკური დეტალები"
+  ],
   "Temporary name that may change after reboot or network changes": [
     "დროებითი სახელი, რომელიც შეიძლება, შეიცვალოს გადატვირთვის, ან ქსელის ცვლილების შემდეგ"
   ],
@@ -3165,9 +3173,6 @@ export default {
   ],
   "Unselect or activate them and try it again.": [
     "მოხსენით მონიშვნა, ან გაააქტიურეთ ისინი და თავიდან სცადეთ."
-  ],
-  "Unsupported AutoYaST elements": [
-    "მხარდაუჭერელი AutoYaST-ის ელემენტები"
   ],
   "Unused space": [
     "გამოუყენებელი ადგილი"

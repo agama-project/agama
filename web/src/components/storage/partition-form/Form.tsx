@@ -40,10 +40,10 @@ import configModel from "~/model/storage/config-model";
 import { STORAGE } from "~/routes/paths";
 import { _ } from "~/i18n";
 
-import MountPointField from "~/components/storage/shared/MountPointField";
-import SizeFields from "~/components/storage/shared/SizeFields";
+import MountPointField from "~/components/storage/shared/form/MountPointField";
+import SizeFields from "~/components/storage/shared/form/SizeFields";
 import PartitionFields from "./PartitionFields";
-import FilesystemAdditionalFields from "~/components/storage/shared/FilesystemAdditionalFields";
+import FilesystemAdditionalFields from "~/components/storage/shared/form/FilesystemAdditionalFields";
 import FilesystemFields from "./FilesystemFields";
 import {
   useDeviceModelFromParams,
@@ -130,7 +130,7 @@ function PartitionFormContent({
 }: PartitionFormContentQuery) {
   // Route params and mutations are not frozen: they don't feed defaultValues
   // and must always reflect the current state.
-  const { collection, index } = useParams();
+  const { collection, index, deviceName } = useParams();
   const navigate = useNavigate();
   const addPartition = useAddPartition();
   const editPartition = useEditPartition();
@@ -178,7 +178,16 @@ function PartitionFormContent({
   });
 
   const form = useAppForm({
-    ...mergeFormDefaults(defaultOptions, toFormValues(initialPartition)),
+    /* Arriving to reuse a partition that is already on the device starts the
+       form with that partition chosen, rather than asking the reader to find
+       again the one they just picked. Editing keeps what is stored, and a name
+       that cannot be reused is ignored. */
+    ...mergeFormDefaults(defaultOptions, {
+      ...toFormValues(initialPartition),
+      ...(!initialPartition && availablePartitions.some((p) => p.name === deviceName)
+        ? { name: deviceName }
+        : {}),
+    }),
     validators: {
       onSubmitAsync: async (ctx) => {
         // Field validation runs first. If it fails, TanStack Form surfaces

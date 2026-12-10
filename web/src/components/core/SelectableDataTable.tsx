@@ -37,6 +37,7 @@ import {
   IAction,
   ActionsColumn,
 } from "@patternfly/react-table";
+import { css } from "@patternfly/react-styles";
 import { isEmpty, isFunction } from "radashi";
 import Icon from "~/components/layout/Icon";
 import { _, TranslatedString } from "~/i18n";
@@ -282,6 +283,12 @@ export type SelectableDataTableProps<T = any> = {
    * (including selection and action columns, if enabled).
    */
   emptyState?: React.ReactNode;
+
+  /**
+   * Whether row cells are centered vertically instead of top aligned, for rows
+   * where some cells span several lines. Defaults to false.
+   */
+  hasVerticallyCenteredRows?: boolean;
 } & TableProps;
 
 /**
@@ -413,7 +420,7 @@ const TableHeader = ({
         {
           // TODO: replace with itemActionsMap in SharedData to avoid calling itemActions
           // twice per item and to correctly hide the actions column when no items have actions.
-          itemActions && <Th aria-label={_("Row actions")} />
+          itemActions && <Th screenReaderText={_("Row actions")} />
         }
       </Tr>
     </Thead>
@@ -495,6 +502,8 @@ export default function SelectableDataTable({
   itemActionsLabel,
   itemActionsComponent,
   emptyState,
+  hasVerticallyCenteredRows = false,
+  className,
   ...tableProps
 }: SelectableDataTableProps) {
   const [expandedItemsKeys, setExpandedItemsKeys] = useState(initialExpandedKeys);
@@ -622,7 +631,7 @@ export default function SelectableDataTable({
                       variant="plain"
                       aria-label={label}
                     >
-                      <Icon name="more_horiz" />
+                      <Icon name="more_vert" />
                     </MenuToggle>
                   )}
                 />
@@ -657,7 +666,11 @@ export default function SelectableDataTable({
   }
 
   return (
-    <Table data-type="agama/expandable-selector" {...tableProps}>
+    <Table
+      data-type="agama/expandable-selector"
+      className={css(className, hasVerticallyCenteredRows && "agm-table--vertically-centered-rows")}
+      {...tableProps}
+    >
       <TableHeader columns={columns} sharedData={sharedData} />
       {items?.map((item) => renderItem(item, sharedData))}
     </Table>

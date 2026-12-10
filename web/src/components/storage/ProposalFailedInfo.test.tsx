@@ -21,7 +21,7 @@
  */
 
 import React from "react";
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { installerRender } from "~/test-utils";
 import type { ConfigModel } from "~/model/storage/config-model";
 import ProposalFailedInfo from "./ProposalFailedInfo";
@@ -126,22 +126,6 @@ const mockFullConfigModel: ConfigModel.Config = {
   ],
 };
 
-const mockCreateNothingConfigModel: ConfigModel.Config = {
-  boot: { configure: false },
-  drives: [
-    {
-      name: "/dev/vdb",
-      partitions: [
-        {
-          name: "/dev/vdb1", // Has name, so it's not new
-          size: { default: false, min: 6430916608 },
-        },
-      ],
-    },
-  ],
-  volumeGroups: [],
-};
-
 const mockUseConfigModel = jest.fn();
 
 jest.mock("~/hooks/model/storage/config-model", () => ({
@@ -149,64 +133,75 @@ jest.mock("~/hooks/model/storage/config-model", () => ({
   useConfigModel: () => mockUseConfigModel(),
 }));
 
+jest.mock("~/hooks/model/system/storage", () => ({
+  ...jest.requireActual("~/hooks/model/system/storage"),
+  useAvailableDevices: () => [],
+  useVolumeTemplates: () => [],
+}));
+
+const showDetails = () =>
+  screen.getByRole("button", { name: "Show details about the failed storage calculation." });
+const popup = () => screen.getByRole("dialog", { name: "Failed to plan storage changes" });
+
+const renderOpen = async () => {
+  const { user } = installerRender(<ProposalFailedInfo />);
+  await user.click(showDetails());
+};
+
 describe("ProposalFailedInfo", () => {
   beforeEach(() => {
     mockUseConfigModel.mockReturnValue(mockFullConfigModel);
   });
 
-  describe("when there are no new partitions or logical volumes", () => {
+  it("says in one line that the configuration cannot be applied, with a way to learn more", () => {
+    installerRender(<ProposalFailedInfo />);
+
+    screen.getByText("Warning alert:");
+    screen.getByText("The configuration cannot be applied");
+    expect(showDetails()).toHaveTextContent("Show details…");
+  });
+
+  it("keeps the explanation out of the page until it is asked for", () => {
+    installerRender(<ProposalFailedInfo />);
+
+    expect(screen.queryByText(/Applying the configuration implies/)).not.toBeInTheDocument();
+  });
+
+  describe("when boot is configured", () => {
+    it("says the boot partition has to fit too, with the new mount paths and their sizes", async () => {
+      await renderOpen();
+
+      const intro = within(popup()).getByText(
+        /Applying the configuration implies allocating the boot partition and also/,
+      );
+      expect(intro).toHaveTextContent("/documents");
+      expect(intro).toHaveTextContent("swap");
+    });
+  });
+
+  describe("when boot is not configured", () => {
     beforeEach(() => {
-      mockUseConfigModel.mockReturnValue(mockCreateNothingConfigModel);
+      mockUseConfigModel.mockReturnValue({ ...mockFullConfigModel, boot: { configure: false } });
     });
 
-    it("renders a generic warning message", () => {
-      installerRender(<ProposalFailedInfo />);
-      screen.getByText("Warning alert:");
-      screen.getByText("Failed to calculate a storage layout");
-      screen.getByText(/It is not possible to install the system with the current configuration/);
-    });
-  });
+    it("does not mention the boot partition", async () => {
+      await renderOpen();
 
-  describe("when there are new partitions or logical volumes", () => {
-    describe("and boot is configured", () => {
-      it("renders a warning mentioning boot partition", () => {
-        installerRender(<ProposalFailedInfo />);
-        screen.getByText("Warning alert:");
-        screen.getByText("Failed to calculate a storage layout");
-        screen.getByText(/It is not possible to allocate space for the boot partition and for/);
-      });
-
-      it("displays the mount paths with sizes", () => {
-        installerRender(<ProposalFailedInfo />);
-        // Should show mount paths for new partitions and logical volumes
-        expect(screen.getByText(/\/documents/)).toBeInTheDocument();
-        expect(screen.getByText(/\//)).toBeInTheDocument();
-        expect(screen.getByText(/swap/)).toBeInTheDocument();
-      });
-    });
-
-    describe("and boot is not configured", () => {
-      beforeEach(() => {
-        mockUseConfigModel.mockReturnValue({
-          ...mockFullConfigModel,
-          boot: { configure: false },
-        });
-      });
-
-      it("renders a warning without mentioning boot partition", () => {
-        installerRender(<ProposalFailedInfo />);
-        screen.getByText("Warning alert:");
-        screen.getByText("Failed to calculate a storage layout");
-        screen.getByText(/It is not possible to allocate space for/);
-        expect(screen.queryByText(/boot partition/)).not.toBeInTheDocument();
-      });
+      within(popup()).getByText(/Applying the configuration implies allocating/);
+      expect(within(popup()).queryByText(/boot partition/)).not.toBeInTheDocument();
     });
   });
 
-  describe("helper text", () => {
-    it("always shows adjustment guidance", () => {
-      installerRender(<ProposalFailedInfo />);
-      screen.getByText(/Adjust the settings below/);
-    });
+  it("suggests what to adjust, ending with the partitions and their sizes", async () => {
+    await renderOpen();
+
+    within(popup()).getByText("Consider adjusting one or several of the following aspects.");
+    const items = within(popup())
+      .getAllByRole("listitem")
+      .map((item) => item.textContent);
+    expect(items).toEqual([
+      "Changing the way the partitions are distributed on the different disks.",
+      "Changing the partitions or adjusting its size limits.",
+    ]);
   });
 });
