@@ -169,12 +169,23 @@ describe("SelectableDataTable", () => {
     const table = screen.getByRole("grid");
     expect(table).toHaveClass("custom");
     expect(table).not.toHaveClass("agm-table--vertically-centered-rows");
+    expect(table).not.toHaveClass("agm-table--vertically-centered-selection");
   });
 
   it("centers rows' cells vertically when asked to, keeping the given class names", () => {
-    plainRender(<SelectableDataTable {...props} className="custom" hasVerticallyCenteredRows />);
+    plainRender(<SelectableDataTable {...props} className="custom" contentAlignment="center" />);
     const table = screen.getByRole("grid");
     expect(table).toHaveClass("custom", "agm-table--vertically-centered-rows");
+    expect(table).not.toHaveClass("agm-table--vertically-centered-selection");
+  });
+
+  it("centers only the selection control when asked to, keeping the given class names", () => {
+    plainRender(
+      <SelectableDataTable {...props} className="custom" contentAlignment="centerSelection" />,
+    );
+    const table = screen.getByRole("grid");
+    expect(table).toHaveClass("custom", "agm-table--vertically-centered-selection");
+    expect(table).not.toHaveClass("agm-table--vertically-centered-rows");
   });
 
   it("renders the table headers", () => {

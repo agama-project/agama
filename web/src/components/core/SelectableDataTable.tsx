@@ -285,10 +285,18 @@ export type SelectableDataTableProps<T = any> = {
   emptyState?: React.ReactNode;
 
   /**
-   * Whether row cells are centered vertically instead of top aligned, for rows
-   * where some cells span several lines. Defaults to false.
+   * Where the content of each row sits vertically. Matters for rows where some
+   * cells span several lines:
+   *
+   * - `"top"`: every cell at the top of the row.
+   * - `"center"`: every cell centered.
+   * - `"centerSelection"`: only the radio or checkbox centered, the other
+   *   cells at the top. Useful when a cell has a main line followed by
+   *   details, so the main lines stay aligned across the row.
+   *
+   * Defaults to `"top"`.
    */
-  hasVerticallyCenteredRows?: boolean;
+  contentAlignment?: "top" | "center" | "centerSelection";
 } & TableProps;
 
 /**
@@ -502,7 +510,7 @@ export default function SelectableDataTable({
   itemActionsLabel,
   itemActionsComponent,
   emptyState,
-  hasVerticallyCenteredRows = false,
+  contentAlignment = "top",
   className,
   ...tableProps
 }: SelectableDataTableProps) {
@@ -677,7 +685,11 @@ export default function SelectableDataTable({
   return (
     <Table
       data-type="agama/expandable-selector"
-      className={css(className, hasVerticallyCenteredRows && "agm-table--vertically-centered-rows")}
+      className={css(
+        className,
+        contentAlignment === "center" && "agm-table--vertically-centered-rows",
+        contentAlignment === "centerSelection" && "agm-table--vertically-centered-selection",
+      )}
       {...tableProps}
     >
       <TableHeader columns={columns} sharedData={sharedData} />

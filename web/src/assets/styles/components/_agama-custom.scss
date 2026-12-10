@@ -306,7 +306,14 @@ nav.agm-breadcrumb > ol > li > a {
 }
 
 // Vertically centered row cells, for rows where some cells span several lines.
-.agm-table--vertically-centered-rows > .pf-v6-c-table__tbody {
+// PatternFly pins the radio or checkbox cell to the top, so it is centered too.
+.agm-table--vertically-centered-rows > .pf-v6-c-table__tbody,
+.agm-table--vertically-centered-rows > .pf-v6-c-table__tbody .pf-v6-c-table__check {
+  vertical-align: middle;
+}
+
+// Only the radio or checkbox centered, the other cells stay at the top.
+.agm-table--vertically-centered-selection > .pf-v6-c-table__tbody .pf-v6-c-table__check {
   vertical-align: middle;
 }
 
