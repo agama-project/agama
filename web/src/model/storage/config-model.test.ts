@@ -88,7 +88,11 @@ describe("configModel", () => {
       ],
       mdRaids: [{ name: "/dev/md0", partitions: [{ mountPath: "/data" }] }],
       volumeGroups: [
-        { vgName: "system", targetDevices: [], logicalVolumes: [{ mountPath: "/var" }] },
+        {
+          vgName: "system",
+          targetDevices: [],
+          logicalVolumes: [{ mountPath: "/var" }, { name: "/dev/system/opt", mountPath: "/opt" }],
+        },
       ],
     };
 
@@ -126,16 +130,24 @@ describe("configModel", () => {
       });
     });
 
-    it("finds a logical volume", () => {
+    it("finds a new logical volume", () => {
       expect(configModel.findMountPathHolder(config, "/var")).toMatchObject({
-        kind: "logicalVolume",
+        kind: "newLogicalVolume",
         index: 0,
         deviceName: "system",
       });
     });
 
+    it("finds a reused logical volume by its name", () => {
+      expect(configModel.findMountPathHolder(config, "/opt")).toMatchObject({
+        kind: "existingLogicalVolume",
+        deviceName: "system",
+        logicalVolumeName: "/dev/system/opt",
+      });
+    });
+
     it("returns null when nothing holds the mount path", () => {
-      expect(configModel.findMountPathHolder(config, "/opt")).toBeNull();
+      expect(configModel.findMountPathHolder(config, "/tmp")).toBeNull();
     });
   });
 
@@ -172,7 +184,11 @@ describe("configModel", () => {
         { name: "/dev/sdb", mountPath: "/srv" },
       ],
       volumeGroups: [
-        { vgName: "system", targetDevices: [], logicalVolumes: [{ mountPath: "/var" }] },
+        {
+          vgName: "system",
+          targetDevices: [],
+          logicalVolumes: [{ mountPath: "/var" }, { name: "/dev/system/opt", mountPath: "/opt" }],
+        },
       ],
     };
 
@@ -186,9 +202,14 @@ describe("configModel", () => {
       expect(released.drives[0].partitions.map((p) => p.mountPath)).toEqual(["/"]);
     });
 
-    it("drops a logical volume", () => {
+    it("drops a new logical volume", () => {
       const released = configModel.releaseMountPath(config, "/var");
-      expect(released.volumeGroups[0].logicalVolumes).toEqual([]);
+      expect(released.volumeGroups[0].logicalVolumes.map((l) => l.mountPath)).toEqual(["/opt"]);
+    });
+
+    it("stops using a reused logical volume", () => {
+      const released = configModel.releaseMountPath(config, "/opt");
+      expect(released.volumeGroups[0].logicalVolumes.map((l) => l.mountPath)).toEqual(["/var"]);
     });
 
     it("leaves a whole formatted device as it is", () => {

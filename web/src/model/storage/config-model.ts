@@ -61,7 +61,10 @@ function usedMountPaths(config: ConfigModel.Config): string[] {
  *
  * - "newPartition": a partition to be created on the device `deviceName`.
  * - "existingPartition": the partition `partitionName`, reused on `deviceName`.
- * - "logicalVolume": a logical volume in the volume group `deviceName`.
+ * - "newLogicalVolume": a logical volume to be created in the volume group
+ *   `deviceName`.
+ * - "existingLogicalVolume": the logical volume `logicalVolumeName`, reused in
+ *   the volume group `deviceName`.
  * - "device": the whole drive or RAID `deviceName`, formatted with it.
  *
  * Partitions and logical volumes also carry their `entry` in the config, to
@@ -84,9 +87,16 @@ type MountPathHolder =
       entry: ConfigModel.Partition;
     }
   | {
-      kind: "logicalVolume";
+      kind: "newLogicalVolume";
       index: number;
       deviceName: string;
+      entry: ConfigModel.LogicalVolume;
+    }
+  | {
+      kind: "existingLogicalVolume";
+      index: number;
+      deviceName: string;
+      logicalVolumeName: string;
       entry: ConfigModel.LogicalVolume;
     }
   | {
@@ -117,7 +127,11 @@ function findMountPathHolder(
 
   for (const [index, group] of (config.volumeGroups || []).entries()) {
     const held = (group.logicalVolumes || []).find((l) => l.mountPath === mountPath);
-    if (held) return { kind: "logicalVolume", index, deviceName: group.vgName, entry: held };
+    if (!held) continue;
+    const at = { index, deviceName: group.vgName, entry: held };
+    return held.name
+      ? { kind: "existingLogicalVolume", ...at, logicalVolumeName: held.name }
+      : { kind: "newLogicalVolume", ...at };
   }
 
   return null;
@@ -144,7 +158,7 @@ function releaseMountPath(config: ConfigModel.Config, mountPath: string): Config
   const holder = findMountPathHolder(config, mountPath);
   if (!canReleaseMountPath(holder)) return config;
 
-  if (holder.kind === "logicalVolume") {
+  if (holder.kind === "newLogicalVolume" || holder.kind === "existingLogicalVolume") {
     return logicalVolume.remove(config, holder.deviceName, mountPath);
   }
 

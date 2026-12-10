@@ -73,7 +73,16 @@ describe("holderTitle", () => {
     );
     expect(holderTitle("/home", reusedPartition({}))).toBe('"/home" is already assigned to vda2');
     expect(
-      holderTitle("/home", { kind: "logicalVolume", index: 0, deviceName: "system", entry: {} }),
-    ).toBe('"/home" is already assigned to a logical volume in system');
+      holderTitle("/home", { kind: "newLogicalVolume", index: 0, deviceName: "system", entry: {} }),
+    ).toBe('"/home" is already assigned to a new logical volume in system');
+    expect(
+      holderTitle("/home", {
+        kind: "existingLogicalVolume",
+        index: 0,
+        deviceName: "system",
+        logicalVolumeName: "/dev/system/home",
+        entry: {},
+      }),
+    ).toBe('"/home" is already assigned to the logical volume home in system');
   });
 });

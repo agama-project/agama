@@ -85,11 +85,20 @@ export function holderTitle(mountPoint: string, holder: ReleasableHolder) {
         formattedPath(mountPoint),
         baseName(holder.partitionName),
       );
-    case "logicalVolume":
+    case "newLogicalVolume":
       return sprintf(
         // TRANSLATORS: %1$s is a mount point, %2$s a volume group (e.g. "system").
-        _("%1$s is already assigned to a logical volume in %2$s"),
+        _("%1$s is already assigned to a new logical volume in %2$s"),
         formattedPath(mountPoint),
+        holder.deviceName,
+      );
+    case "existingLogicalVolume":
+      return sprintf(
+        // TRANSLATORS: %1$s is a mount point, %2$s a logical volume (e.g. "home"), %3$s its
+        // volume group (e.g. "system").
+        _("%1$s is already assigned to the logical volume %2$s in %3$s"),
+        formattedPath(mountPoint),
+        baseName(holder.logicalVolumeName),
         holder.deviceName,
       );
   }
