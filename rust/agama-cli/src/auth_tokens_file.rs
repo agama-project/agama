@@ -58,8 +58,14 @@ impl AuthTokensFile {
 
     /// Reads the tokens file from the given path.
     pub fn read_from_path<P: AsRef<Path>>(path: P) -> io::Result<Self> {
-        let content = fs::read_to_string(&path)?;
-        let tokens: HashMap<String, String> = serde_json::from_str(&content).unwrap();
+        let path = path.as_ref();
+        let content = fs::read_to_string(path)?;
+        let tokens: HashMap<String, String> = serde_json::from_str(&content).map_err(|e| {
+            io::Error::new(
+                io::ErrorKind::InvalidData,
+                format!("{}: {e}", path.display()),
+            )
+        })?;
         Ok(Self { tokens })
     }
 
@@ -114,6 +120,7 @@ mod tests {
     use agama_lib::auth::AuthToken;
 
     use super::AuthTokensFile;
+    use std::io;
     use std::path::Path;
 
     #[test]
@@ -155,5 +162,15 @@ mod tests {
         file.write_to_path(&path2).unwrap();
 
         assert!(AuthTokensFile::read_from_path(path2).is_ok());
+    }
+
+    #[test]
+    fn test_read_corrupted_file() {
+        let temp_file = tempfile::NamedTempFile::new().unwrap();
+        std::fs::write(temp_file.path(), "corrupted json").unwrap();
+
+        let err = AuthTokensFile::read_from_path(temp_file.path()).unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::InvalidData);
+        assert!(err.to_string().contains(temp_file.path().to_str().unwrap()));
     }
 }

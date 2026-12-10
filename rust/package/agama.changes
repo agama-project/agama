@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  9 20:13:46 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Properly handle malformed authorization token files.
+- Handle write error in agama-transfer.
+  (gh#agama-project/agama#4358)
+
+-------------------------------------------------------------------
 Wed Dec  9 18:59:42 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
 
 - Do not set "YAST_SKIP_XML_VALIDATION", it has been removed
@@ -25,7 +32,7 @@ Wed Nov 25 15:36:17 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
 - Export deprecated aliases for question answers and IEEE 802.1X
   in OpenAPI schema (gh#agama-project/agama#4235, bsc#1290384).
-  
+
 -------------------------------------------------------------------
 Wed Nov 25 15:36:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
