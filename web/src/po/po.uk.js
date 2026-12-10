@@ -600,9 +600,6 @@ export default {
   "Cancel connection": [
     "Скасувати з'єднання"
   ],
-  "Cannot apply configuration": [
-    "Неможливо застосувати конфігурацію"
-  ],
   "Cannot be changed in remote installation": [
     "Неможливо змінити під час віддаленого встановлення"
   ],
@@ -700,11 +697,6 @@ export default {
   ],
   "Choose a mode": [
     "Виберіть режим"
-  ],
-  "Choose a product": [
-    "Виберіть %d продукт",
-    "Виберіть із %d доступних продуктів",
-    "Виберіть із %d доступних продуктів"
   ],
   "Choose a volume group to define logical volumes": [
     "Виберіть групу томів, щоб задати логічні томи"
@@ -857,6 +849,9 @@ export default {
   ],
   "Contrast": [
     "Контраст"
+  ],
+  "Copied": [
+    ""
   ],
   "Copy to the clipboard": [
     "Скопіювати в буфер обміну"
@@ -1173,14 +1168,8 @@ export default {
   "Encrypt the system": [
     "Зашифрувати систему"
   ],
-  "Encrypted Device": [
-    "Зашифрований пристрій"
-  ],
   "Encryption": [
     "Шифрування"
-  ],
-  "Encryption Password": [
-    "Пароль шифрування"
   ],
   "Encryption is disabled": [
     "Шифрування вимкнено"
@@ -1490,9 +1479,6 @@ export default {
   ],
   "If unsure, cancel and review [storage] settings.": [
     "Якщо Ви не впевнені, скасуйте та перегляньте налаштування [storage]."
-  ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Якщо Ви хочете вимкнути цю перевірку, вкажіть \"inst.ay_check=0\" у командному рядку ядра"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Містить %1$d додатковий шаблон. Потрібно %2$s",
@@ -2181,9 +2167,6 @@ export default {
   "Options for partition %s": [
     "Параметри розділу %s"
   ],
-  "Package installation failed": [
-    "Не вдалося встановити пакунок"
-  ],
   "Parent device": [
     "Базовий пристрій"
   ],
@@ -2237,9 +2220,6 @@ export default {
   ],
   "Password": [
     "Пароль"
-  ],
-  "Password Required": [
-    "Потрібен пароль"
   ],
   "Password and SSH Public Key": [
     "Пароль та відкритий ключ SSH"
@@ -2405,9 +2385,6 @@ export default {
   ],
   "Registration": [
     "Реєстрація"
-  ],
-  "Registration certificate": [
-    "Реєстраційний сертифікат"
   ],
   "Registration code": [
     "Код реєстрації"
@@ -3205,9 +3182,6 @@ export default {
   ],
   "Unselect or activate them and try it again.": [
     "Скасуйте вибір або активуйте їх, а потім спробуйте знову."
-  ],
-  "Unsupported AutoYaST elements": [
-    "Непідтримувані елементи AutoYaST"
   ],
   "Unused space": [
     "Невикористаний простір"

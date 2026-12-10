@@ -549,9 +549,6 @@ export default {
   "Cancel connection": [
     "Cancelar conexão"
   ],
-  "Cannot apply configuration": [
-    "Não é possível aplicar configuração"
-  ],
   "Cannot be changed in remote installation": [
     "Não pode ser alterado na instalação remota"
   ],
@@ -648,10 +645,6 @@ export default {
   ],
   "Choose a mode": [
     "Escolher modo"
-  ],
-  "Choose a product": [
-    "Escolher um produto",
-    "Escolher entre %d produtos disponíveis"
   ],
   "Choose a volume group to define logical volumes": [
     "Escolher um grupo de volumes para definir volumes lógicos"
@@ -797,6 +790,9 @@ export default {
   ],
   "Contrast": [
     "Contraste"
+  ],
+  "Copied": [
+    ""
   ],
   "Copy to the clipboard": [
     "Copiar para a área de transferência"
@@ -1104,14 +1100,8 @@ export default {
   "Encrypt the system": [
     "Criptografar o sistema"
   ],
-  "Encrypted Device": [
-    "Dispositivo criptografado"
-  ],
   "Encryption": [
     "Criptografia"
-  ],
-  "Encryption Password": [
-    "Senha de criptografia"
   ],
   "Encryption is disabled": [
     "Criptografia está desabilitada"
@@ -1400,9 +1390,6 @@ export default {
   ],
   "If unsure, cancel and review [storage] settings.": [
     "Em caso de dúvida, cancele e revise as configurações de [armazenamento]."
-  ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Se você deseja desabilitar esta verificação, especifique \"inst.ay_check=0\" na linha de comando do kernel"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Inclui %1$d padrão adicional. Requer %2$s",
@@ -2073,9 +2060,6 @@ export default {
   "Options for partition %s": [
     "Opções para a partição %s"
   ],
-  "Package installation failed": [
-    "Falha na instalação do pacote"
-  ],
   "Parent device": [
     "Dispositivo pai"
   ],
@@ -2129,9 +2113,6 @@ export default {
   ],
   "Password": [
     "Senha"
-  ],
-  "Password Required": [
-    "Senha Requisitada"
   ],
   "Password and SSH Public Key": [
     "Senha e chave pública SSH"
@@ -2297,9 +2278,6 @@ export default {
   ],
   "Registration": [
     "Cadastro"
-  ],
-  "Registration certificate": [
-    "Certificado de registro"
   ],
   "Registration code": [
     "Código de registro"
@@ -2742,7 +2720,7 @@ export default {
     "A vedação TPM exige que o novo sistema seja inicializado diretamente."
   ],
   "Tab": [
-    ""
+    "Tab"
   ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "Dedique um momento para revisar as configurações de instalação abaixo e ajustá-las conforme necessário."
@@ -3040,6 +3018,9 @@ export default {
   "Unable to modify the settings": [
     "Impossível modificar as configurações"
   ],
+  "Unavailable": [
+    "Não disponível"
+  ],
   "Unexpected error": [
     "Erro inesperado"
   ],
@@ -3057,9 +3038,6 @@ export default {
   ],
   "Unselect or activate them and try it again.": [
     "Desmarque ou ative-os e tente novamente."
-  ],
-  "Unsupported AutoYaST elements": [
-    "Elementos do AutoYaST não suportados"
   ],
   "Unused space": [
     "Espaço não utilizado"
