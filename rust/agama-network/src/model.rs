@@ -2082,10 +2082,7 @@ impl fmt::Debug for IEEE8021XConfig {
                 "client_cert_password",
                 &client_cert_password.as_ref().map(|_| "[FILTERED]"),
             )
-            .field(
-                "private_key",
-                &private_key.as_ref().map(|_| "[FILTERED]"),
-            )
+            .field("private_key", &private_key.as_ref().map(|_| "[FILTERED]"))
             .field(
                 "private_key_password",
                 &private_key_password.as_ref().map(|_| "[FILTERED]"),
