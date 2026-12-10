@@ -10,7 +10,8 @@ check() {
 
 # called by dracut
 depends() {
-  echo network
+  # it needs NetworkManager (nmcli, nmtui, D-Bus API), it does not work with other network handlers
+  echo network-manager
   return 0
 }
 

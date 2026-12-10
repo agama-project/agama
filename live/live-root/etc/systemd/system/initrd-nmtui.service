@@ -20,6 +20,7 @@ Before=dracut-pre-pivot.service live-self-update.service
 # the root file system until the network has been configured by the user
 Before=dracut-initqueue.service initrd-root-fs.target sysroot.mount
 
+ConditionPathExists=/etc/initrd-release
 ConditionKernelCommandLine=live.net_config_tui=1
 
 # like the dracut services (dracut-initqueue.service, hcn-init-initrd.service): stop when going to
