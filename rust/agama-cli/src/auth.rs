@@ -162,9 +162,13 @@ async fn login(client: AuthHTTPClient, password: String) -> anyhow::Result<()> {
 /// Releases JWT
 fn logout(client: AuthHTTPClient) -> anyhow::Result<()> {
     let hostname = client.api.base_url.host_str().unwrap_or("localhost");
-    if let Ok(mut file) = AuthTokensFile::read() {
-        file.remove_host(hostname);
-        file.write()?;
+    match AuthTokensFile::read() {
+        Ok(mut file) => {
+            file.remove_host(hostname);
+            file.write()?;
+        }
+        Err(e) if e.kind() == io::ErrorKind::NotFound => {}
+        Err(e) => return Err(e.into()),
     }
     Ok(())
 }
@@ -172,11 +176,15 @@ fn logout(client: AuthHTTPClient) -> anyhow::Result<()> {
 /// Shows stored JWT on stdout
 fn show(url: &Url) -> anyhow::Result<()> {
     let hostname = url.host_str().unwrap_or("localhost");
-    if let Ok(file) = AuthTokensFile::read() {
-        if let Some(token) = file.get_token(hostname) {
-            println!("{}", token.as_str());
-            return Ok(());
+    match AuthTokensFile::read() {
+        Ok(file) => {
+            if let Some(token) = file.get_token(hostname) {
+                println!("{}", token.as_str());
+                return Ok(());
+            }
         }
+        Err(e) if e.kind() == io::ErrorKind::NotFound => {}
+        Err(e) => eprintln!("Warning: failed to read tokens file: {e}"),
     }
 
     // TRANSLATORS: {0} is a host name

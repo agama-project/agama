@@ -62,8 +62,7 @@ impl GenericHandler {
             write_err
                 .map(Error::IO)
                 .unwrap_or_else(|| Error::CurlTransferError(url.to_string(), e))
-        })?;
-        Ok(())
+        })
     }
 }
 
