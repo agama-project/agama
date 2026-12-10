@@ -89,11 +89,11 @@ module Y2Storage
         configs = config_devices(config).select(&:found_device).select(&:size)
         # Nothing is gained by resizing an empty device, and it is not known what it is used for
         # (e.g., raw data or a format unknown to libstorage-ng)
-        configs = configs.reject do |c|
-          next false if content?(c.found_device)
+        configs = configs.select do |c|
+          next true if content?(c.found_device)
 
           log.info "Skip resizing #{c.found_device.name}: no content"
-          true
+          false
         end
         # Resize actions contain information that is potentially useful for the SpaceMaker even
         # when they are only about growing and not shrinking
