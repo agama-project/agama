@@ -50,9 +50,15 @@ export default {
   "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
     "%1$s wird weiterhin die LVM-Gruppe ‚%2$s‘ und alle zum Booten benötigten Partitionen enthalten"
   ],
+  "%1$s+%2$s+%3$s to move focus out": [
+    "%1$s+%2$s+%3$s, um den Fokus zu verlagern"
+  ],
   "%1$s, %2$s and [%3$d more]": [
     "%1$s, %2$s und [%3$d weiteres]",
     "%1$s, %2$s und [%3$d weitere]"
+  ],
+  "%d Mb/s": [
+    "%d Mb/s"
   ],
   "%d NTP server": [
     "%d NTP-Server",
@@ -80,6 +86,12 @@ export default {
   "%d entries added, %d invalid.": [
     "%d Einträge hinzugefügt, %d ungültig."
   ],
+  "%d entries added, %d not available, %d duplicates skipped.": [
+    "%d Einträge hinzugefügt, %d nicht verfügbar, %d Duplikate übersprungen."
+  ],
+  "%d entries added, %d not available.": [
+    "%d Einträge hinzugefügt, %d nicht verfügbar."
+  ],
   "%d entries added.": [
     "%d Einträge hinzugefügt."
   ],
@@ -93,6 +105,12 @@ export default {
   "%d mode available": [
     "%d Modus verfügbar",
     "%d Modi verfügbar"
+  ],
+  "%d more": [
+    "%d weitere"
+  ],
+  "%d options available.": [
+    "%d Optionen verfügbar."
   ],
   "%d other mode available": [
     "%d weiterer Modus verfügbar",
@@ -110,6 +128,12 @@ export default {
   ],
   "%s - %s": [
     "%s - %s"
+  ],
+  "%s Gb/s": [
+    "%s Gb/s"
+  ],
+  "%s added but is invalid: %s. Select it to edit.": [
+    "%s hinzugefügt, ist jedoch ungültig: %s. Zum Bearbeiten auswählen."
   ],
   "%s added but is invalid: %s. Select to edit.": [
     "%s hinzugefügt, ist jedoch ungültig: %s. Zum Bearbeiten auswählen."
@@ -129,6 +153,9 @@ export default {
   "%s at portal %s does not exist or cannot be reached.": [
     "%s auf dem Portal %s existiert nicht oder kann nicht erreicht werden."
   ],
+  "%s cannot be a port of itself": [
+    "%s kann kein Port seiner selbst sein"
+  ],
   "%s disk": [
     "Festplatte %s"
   ],
@@ -141,8 +168,14 @@ export default {
   "%s honors the browser and system preferences": [
     "%s berücksichtigt die Einstellungen des Browsers und des Systems"
   ],
+  "%s is already selected.": [
+    "%s ist bereits ausgewählt."
+  ],
   "%s is invalid: %s": [
     "%s ist ungültig: %s"
+  ],
+  "%s is not available.": [
+    "%s ist nicht verfügbar."
   ],
   "%s logo": [
     "%s-Logo"
@@ -150,8 +183,14 @@ export default {
   "%s moved to input for editing.": [
     "%s wurde zur Bearbeitung in das Eingabefeld verschoben."
   ],
+  "%s moved to the text box for editing.": [
+    "%s wurde zur Bearbeitung in das Textfeld verschoben."
+  ],
   "%s removed.": [
     "%s entfernt."
+  ],
+  "%s shown in the list of options.": [
+    "%s wird in der Liste der Optionen angezeigt."
   ],
   "%s task active": [
     "%s Aufgabe aktiv",
@@ -180,6 +219,9 @@ export default {
   "(optional)": [
     "(optional)"
   ],
+  "(port of %s)": [
+    "(Port von %s)"
+  ],
   "(step %s of %s)": [
     "(Schritt %s von %s)"
   ],
@@ -193,26 +235,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "Eine %1$s mit %2$s wird nach Möglichkeit für %3$s erstellt"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "Eine %1$s mit mindestens %2$s wird nach Möglichkeit für %3$s erstellt"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "Ein %1$s mit einer Größe zwischen %2$s und %3$s wird nach Möglichkeit für %4$s erstellt"
-  ],
   "A file system will be used for the whole device": [
     "Es wird ein Dateisystem für das gesamte Gerät verwendet"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "Eine generische Mindestgröße von %1$s wird für die neue %2$s verwendet"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "Für die neue %2$s wird eine generische Größe von %1$s verwendet"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "Ein generischer Größenbereich zwischen %1$s und %2$s wird für die neue %3$s verwendet"
   ],
   "A logical volume may be deleted": [
     "Ein logisches Volume wird möglicherweise gelöscht"
@@ -242,6 +266,9 @@ export default {
   ],
   "Accept": [
     "Annehmen"
+  ],
+  "Accepted licenses": [
+    "Angenommene Lizenzen"
   ],
   "Action": [
     "Aktion"
@@ -355,8 +382,8 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Alle verfügbaren zFCP-Controller sind bereits aktiviert."
   ],
-  "Allow growing": [
-    "Wachstum erlauben"
+  "All values removed.": [
+    "Alle Werte entfernt."
   ],
   "Allow shrinking": [
     "Verkleinern erlauben"
@@ -453,20 +480,8 @@ export default {
   "Automatic contrast": [
     "Automatischer Kontrast"
   ],
-  "Available devices: %s": [
-    "Verfügbare Geräte: %s"
-  ],
   "Back": [
     "Zurück"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "Basierend auf der Menge an RAM im System wird ein %1$s von %2$s für %3$s geplant"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "Basierend auf der Menge an RAM im System wird ein %1$s mit mindestens %2$s für %3$s geplant"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Basierend auf der Menge an RAM im System wird ein %1$s mit einer Größe zwischen %2$s und %3$s für %4$s geplant"
   ],
   "Based on the mount point": [
     "Auf Einhängepunkt basierend"
@@ -570,9 +585,6 @@ export default {
   "Cancel connection": [
     "Verbindung abbrechen"
   ],
-  "Cannot apply configuration": [
-    "Konfiguration kann nicht angewendet werden"
-  ],
   "Cannot be changed in remote installation": [
     "Kann bei der Ferninstallation nicht geändert werden"
   ],
@@ -671,11 +683,16 @@ export default {
     "Wählen Sie einen Modus aus"
   ],
   "Choose a product": [
-    "Wählen Sie ein Produkt aus",
-    "Wählen Sie aus %d verfügbaren Produkten aus"
+    "Wählen Sie ein Produkt aus"
   ],
   "Choose a volume group to define logical volumes": [
     "Wählen Sie eine Volume-Gruppe aus, um logische Volumes zu definieren"
+  ],
+  "Choose devices or enter their names.": [
+    "Geräte auswählen oder deren Namen eingeben."
+  ],
+  "Choose from %d available products": [
+    "Wählen Sie aus %d verfügbaren Produkten aus"
   ],
   "Choose whether to enable the root account.": [
     "Auswählen, ob das root-Konto aktiviert werden soll."
@@ -685,6 +702,9 @@ export default {
   ],
   "Chosen by name": [
     "Nach Namen ausgewählt"
+  ],
+  "Clear all": [
+    "Alles leeren"
   ],
   "Clear all filters": [
     "Alle Filter löschen"
@@ -709,6 +729,9 @@ export default {
   ],
   "Configuration from the network plus static addresses and gateway": [
     "Konfiguration über das Netzwerk sowie statische Adressen und Gateway"
+  ],
+  "Configuration pre-scripts have been executed and may have modified your system. You can reboot or shut down, but any changes made by these scripts will not be undone.": [
+    "Die Konfigurations-Präskripte wurden ausgeführt und haben möglicherweise Änderungen an Ihrem System vorgenommen. Sie können den Computer neu starten oder herunterfahren, jedoch werden die durch diese Skripte vorgenommenen Änderungen nicht rückgängig gemacht."
   ],
   "Configuration read from the iSCSI Boot Firmware Table (iBFT). Initiator cannot be changed.": [
     "Konfiguration aus der iSCSI-Boot-Firmware-Tabelle (iBFT) gelesen. Initiator kann nicht geändert werden."
@@ -816,11 +839,20 @@ export default {
   "Contrast": [
     "Kontrast"
   ],
+  "Controller": [
+    "Controller"
+  ],
+  "Copied": [
+    "Kopiert"
+  ],
+  "Copy to clipboard": [
+    "In die Zwischenablage kopieren"
+  ],
   "Copy to the clipboard": [
     "In die Zwischenablage kopieren"
   ],
-  "Could not authenticate against the server.": [
-    "Die Authentifizierung beim Server war nicht möglich."
+  "Could not authenticate against the server": [
+    "Die Authentifizierung beim Server war nicht möglich"
   ],
   "Could not log in": [
     "Anmeldung nicht möglich"
@@ -839,6 +871,9 @@ export default {
   ],
   "Create another LVM volume group on %s": [
     "Weitere LVM-Volume-Gruppe auf %s erstellen"
+  ],
+  "Ctrl": [
+    "Strg"
   ],
   "Curated sets of packages for common use cases and features to extend the system.": [
     "Sorgfältig zusammengestellte Paketsammlungen für gängige Anwendungsfälle und Funktionen zur Erweiterung des Systems."
@@ -918,9 +953,6 @@ export default {
   "Default selection": [
     "Standardauswahl"
   ],
-  "Define a custom size": [
-    "Benutzerdefinierte Größe definieren"
-  ],
   "Define a new LVM on the disk": [
     "Einen neuen LVM auf der Festplatte definieren"
   ],
@@ -990,9 +1022,6 @@ export default {
   "Discard changes": [
     "Änderungen verwerfen"
   ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Die maximale Größe verwerfen und mit der vereinfachten Konfiguration fortfahren"
-  ],
   "Disconnect": [
     "Trennen"
   ],
@@ -1043,6 +1072,15 @@ export default {
   ],
   "Do not use": [
     "Nicht verwenden"
+  ],
+  "Down arrow for options, Enter to add": [
+    "Pfeil nach unten für Optionen, Eingabetaste zum Hinzufügen"
+  ],
+  "Down arrow for options, Enter to add, Delete to remove, arrow keys to navigate": [
+    "Pfeil nach unten für Optionen, Eingabetaste zum Hinzufügen, Entf-Taste zum Entfernen, Pfeiltasten zum Navigieren"
+  ],
+  "Down arrow opens the list of options.": [
+    "Mit dem Pfeil nach unten wird die Liste der Optionen geöffnet."
   ],
   "Download configuration": [
     "Konfiguration herunterladen"
@@ -1125,14 +1163,8 @@ export default {
   "Encrypt the system": [
     "System verschlüsseln"
   ],
-  "Encrypted Device": [
-    "Verschlüsseltes Gerät"
-  ],
   "Encryption": [
     "Verschlüsselung"
-  ],
-  "Encryption Password": [
-    "Verschlüsselungspasswort"
   ],
   "Encryption is disabled": [
     "Verschlüsselung ist deaktiviert"
@@ -1143,8 +1175,14 @@ export default {
   "Encryption is enabled using TPM unlocking": [
     "Verschlüsselung ist aktiviert unter Verwendung der TPM-Entsperrung"
   ],
+  "Encryption password": [
+    "Verschlüsselungspasswort"
+  ],
   "Encryption settings": [
     "Verschlüsselungseinstellungen"
+  ],
+  "Enter": [
+    "Eingabetaste"
   ],
   "Enter a hostname value.": [
     "Geben Sie einen Hostnamenwert ein."
@@ -1161,20 +1199,41 @@ export default {
   "Enter a server URL": [
     "Server-URL eingeben"
   ],
-  "Enter or Tab to add": [
-    "Eingabe oder Tab zum Hinzufügen"
+  "Enter removes every value, Left arrow goes back to the text box.": [
+    "Mit der Eingabetaste werden alle Werte gelöscht, mit dem Pfeil nach links gelangt man zum Textfeld zurück."
   ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Eingabe oder Tab zum Hinzufügen, Rücktaste oder Entf zum Löschen, Pfeiltasten zum Navigieren"
+  "Enter selects or deselects an option, Escape closes the list.": [
+    "Mit der Eingabetaste wird eine Option ausgewählt oder abgewählt, mit der Escape-Taste wird die Liste geschlossen."
   ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Eingabe oder Tab zum Hinzufügen, Rücktaste oder Entf zum Löschen, Pfeiltasten zum Navigieren zwischen den Einträgen, Esc zum Beenden"
+  "Enter shows a chosen value in the list or takes a written one back to the text box, Delete removes it, arrow keys move between values.": [
+    "Mit der Eingabetaste wird ein ausgewählter Wert aus der Liste übernommen oder ein eingegebener Wert in das Textfeld übernommen, mit der Entf-Taste wird er gelöscht, mit den Pfeiltasten kann man zwischen den Werten wechseln."
+  ],
+  "Enter shows a value in the list, Delete removes it, arrow keys move between values.": [
+    "Mit der Eingabetaste wird ein Wert in der Liste ausgewählt, mit der Entf-Taste wird er entfernt, mit den Pfeiltasten kann man zwischen den Werten wechseln."
+  ],
+  "Enter shows or hides the remaining values.": [
+    "Mit der Eingabetaste werden die verbleibenden Werte ein- oder ausgeblendet."
+  ],
+  "Enter takes a value back to the text box, Delete removes it, arrow keys move between values.": [
+    "Mit der Eingabetaste wird ein Wert in das Textfeld übernommen, mit der Entf-Taste wird er gelöscht, mit den Pfeiltasten kann man zwischen den Werten wechseln."
+  ],
+  "Enter to add": [
+    "Eingabe zum Hinzufügen"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate": [
+    "Eingabe zum Hinzufügen, Rücktaste oder Entf zum Entfernen, Pfeiltasten zum Navigieren"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
+    "Eingabe zum Hinzufügen, Rücktaste oder Entf zum Entfernen, Pfeiltasten zum Navigieren zwischen den Einträgen, Esc zum Beenden"
   ],
   "Ethernet": [
     "Ethernet"
   ],
   "ExFAT": [
     "ExFAT"
+  ],
+  "Exit installation": [
+    "Installation beenden"
   ],
   "Expand if possible": [
     "Wenn möglich erweitern"
@@ -1338,9 +1397,6 @@ export default {
   "Hide technical details": [
     "Technische Details ausblenden"
   ],
-  "Hide terminal": [
-    "Terminal ausblenden"
-  ],
   "High": [
     "Hoch"
   ],
@@ -1361,6 +1417,9 @@ export default {
   ],
   "Hostnames, IP addresses, or fully qualified domain names (FQDNs). E.g., pool.ntp.org": [
     "Hostnamen, IP-Adressen oder vollqualifizierte Domänennamen (FQDNs). Z. B. pool.ntp.org"
+  ],
+  "I have read and accept the %s": [
+    "Ich habe %s gelesen und nehme es an"
   ],
   "I have read and accept the [license] for %s": [
     "Ich habe die [Lizenz] für %s gelesen und akzeptiere sie"
@@ -1416,7 +1475,7 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Wenn Sie sich nicht sicher sind, brechen Sie den Vorgang ab und überprüfen Sie die [Speicher]einstellungen."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
     "Wenn Sie diese Überprüfung deaktivieren möchten, geben Sie bitte „inst.ay_check=0” in der Befehlszeile des Kernels an"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
@@ -1615,8 +1674,8 @@ export default {
   "Language and region": [
     "Sprache und Region"
   ],
-  "Let the installer propose a sensible size": [
-    "Eine vernünftige Größe durch das Installationsprogramm vorschlagen lassen"
+  "Left arrow reaches the %d values already added.": [
+    "Mit dem Pfeil nach links gelangt man zu den bereits hinzugefügten %d Werten."
   ],
   "Let the installer set the size": [
     "Größe durch das Installationsprogramm festlegen lassen"
@@ -1636,6 +1695,12 @@ export default {
   "Light color scheme": [
     "Helles Farbschema"
   ],
+  "Link": [
+    "Link"
+  ],
+  "Link up": [
+    "Anschließen"
+  ],
   "Linux command-line with administrative privileges on the installer system.": [
     "Linux-Befehlszeile mit Administratorrechten auf dem Installationssystem."
   ],
@@ -1647,6 +1712,9 @@ export default {
   ],
   "Loading data...": [
     "Daten werden gelesen ..."
+  ],
+  "Loading terminal": [
+    "Terminal wird geladen"
   ],
   "Loading the installation repositories...": [
     "Installations-Repositorien werden geladen ..."
@@ -1774,6 +1842,9 @@ export default {
   "More": [
     "Mehr"
   ],
+  "More actions": [
+    "Weitere Aktionen"
+  ],
   "More devices": [
     "Weitere Geräte"
   ],
@@ -1884,6 +1955,9 @@ export default {
   "No DASD devices found in this machine.": [
     "In dieser Maschine wurden keine DASD-Geräte gefunden."
   ],
+  "No IP configuration for this protocol": [
+    "Keine IP-Konfiguration für dieses Protokoll"
+  ],
   "No LVM volume groups are available for selection.": [
     "Es stehen keine LVM-Volume-Gruppen zur Auswahl."
   ],
@@ -1958,6 +2032,15 @@ export default {
   ],
   "No information available yet": [
     "Noch keine Informationen verfügbar"
+  ],
+  "No link": [
+    "Kein Link"
+  ],
+  "No options match": [
+    "Keine Optionen passen"
+  ],
+  "No options match.": [
+    "Keine Optionen passen."
   ],
   "No partitions will be automatically configured for booting.": [
     "Es werden keine Partitionen automatisch für das Booten konfiguriert."
@@ -2079,8 +2162,8 @@ export default {
   "Options for partition %s": [
     "Optionen für Partition %s"
   ],
-  "Package installation failed": [
-    "Paketinstallation fehlgeschlagen"
+  "Organization": [
+    "Organisation"
   ],
   "Parent device": [
     "Übergeordnetes Gerät"
@@ -2136,9 +2219,6 @@ export default {
   "Password": [
     "Passwort"
   ],
-  "Password Required": [
-    "Passwort erforderlich"
-  ],
   "Password and SSH Public Key": [
     "Passwort und öffentlicher SSH-Schlüssel"
   ],
@@ -2156,6 +2236,9 @@ export default {
   ],
   "Password is required": [
     "Passwort ist erforderlich"
+  ],
+  "Password needed": [
+    "Passwort erforderlich"
   ],
   "Password visibility button": [
     "Schaltfläche für die Sichtbarkeit des Passworts"
@@ -2195,6 +2278,9 @@ export default {
   ],
   "Potential data loss affecting at least %s": [
     "Potenzieller Datenverlust, von dem mindestens %s betroffen sind"
+  ],
+  "Press %1$s or %2$s to type here, or %3$s to move on.": [
+    "Drücken Sie %1$s oder %2$s, um hier zu tippen, oder %3$s, um weiterzumachen."
   ],
   "Priority": [
     "Priorität"
@@ -2300,9 +2386,6 @@ export default {
   ],
   "Registration": [
     "Registrierung"
-  ],
-  "Registration certificate": [
-    "Registrierungszertifikat"
   ],
   "Registration code": [
     "Registrierungscode"
@@ -2476,6 +2559,12 @@ export default {
   "Select at least one disk.": [
     "Wählen Sie mindestens eine Festplatte aus."
   ],
+  "Select bond ports": [
+    "Bündelungsports auswählen"
+  ],
+  "Select bridge ports": [
+    "Brückenports auswählen"
+  ],
   "Select device": [
     "Gerät auswählen"
   ],
@@ -2499,6 +2588,9 @@ export default {
   ],
   "Select the controllers to activate": [
     "Wählen Sie die zu aktivierenden Controller aus"
+  ],
+  "Select the parent device": [
+    "Übergeordnetes Gerät auswählen"
   ],
   "Select the zFCP controllers to activate:": [
     "Wählen Sie die zu aktivierenden zFCP-Controller aus:"
@@ -2563,6 +2655,9 @@ export default {
   "Several partitions will be deleted": [
     "Mehrere Partitionen werden gelöscht"
   ],
+  "Shift": [
+    "Umschalt"
+  ],
   "Show": [
     "Anzeigen"
   ],
@@ -2582,11 +2677,17 @@ export default {
   "Show more": [
     "Mehr anzeigen"
   ],
+  "Show options": [
+    "Optionen anzeigen"
+  ],
   "Show technical details": [
     "Technische Details anzeigen"
   ],
-  "Show terminal": [
-    "Terminal anzeigen"
+  "Showing %d of %d values.": [
+    "%d von %d Werten werden angezeigt."
+  ],
+  "Showing all %d values.": [
+    "Alle %d Werte werden angezeigt."
   ],
   "Shrink existing logical volumes": [
     "Vorhandene logische Volumes verkleinern"
@@ -2594,17 +2695,20 @@ export default {
   "Shrink existing partitions": [
     "Vorhandene Partitionen verkleinern"
   ],
+  "Shut down": [
+    "Herunterfahren"
+  ],
   "Signal strength": [
     "Signalstärke"
   ],
   "Size": [
     "Größe"
   ],
-  "Size modes": [
-    "Größenmodi"
-  ],
   "Skip to content": [
     "Zum Inhalt springen"
+  ],
+  "Skip to terminal": [
+    "Zum Terminal springen"
   ],
   "Software": [
     "Software"
@@ -2656,6 +2760,9 @@ export default {
   ],
   "Something went wrong": [
     "Etwas ist schiefgelaufen"
+  ],
+  "Space": [
+    "Leertaste"
   ],
   "Spanning Tree Protocol (STP)": [
     "Spanning Tree Protocol (STP)"
@@ -2738,6 +2845,9 @@ export default {
   "TPM sealing requires the new system to be booted directly.": [
     "Bei der TPM-Versiegelung muss das neue System direkt gebootet werden."
   ],
+  "Tab": [
+    "Tabulator"
+  ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "Nehmen Sie sich einen Moment Zeit, um die folgenden Installationseinstellungen zu überprüfen und gegebenenfalls anzupassen."
   ],
@@ -2746,6 +2856,9 @@ export default {
   ],
   "Target not found": [
     "Ziel nicht gefunden"
+  ],
+  "Technical details": [
+    "Technische Details"
   ],
   "Temporary name that may change after reboot or network changes": [
     "Temporärer Name, der sich nach einem Neustart oder Netzwerkänderungen ändern kann"
@@ -2786,15 +2899,6 @@ export default {
   ],
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "Die aktuelle Konfiguration wird verworfen, damit die Standardeinstellungen des neuen Produkts angewendet werden."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "Die aktuelle Konfiguration führt zu einem Versuch, ein %1$s von %2$s zu erstellen."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "Die aktuelle Konfiguration führt zu einem Versuch, eine %1$s mit mindestens %2$s zu erstellen."
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "Die aktuelle Konfiguration führt zu einem Versuch, ein %1$s mit einer Größe zwischen %2$s und %3$s zu erstellen."
   ],
   "The current file system will be mounted at %s": [
     "Das aktuelle Dateisystem wird unter %s eingehängt"
@@ -2857,9 +2961,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "Die Datei %s enthält eine Aufzeichnung der bisherigen Aktivitäten des Installationsprogramms und ist hilfreich bei der Diagnose von Installationsproblemen."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "Die endgültige Größe kann größer sein, um den zusätzlichen freien Platz zu füllen."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Der letzte Schritt zur Konfiguration des Trusted Platform Module (TPM) zum automatischen Öffnen verschlüsselter Geräte erfolgt beim ersten Booten des neuen Systems. Damit dies funktioniert, muss der Rechner direkt mit dem neuen Bootloader booten."
   ],
@@ -2894,6 +2995,9 @@ export default {
     "Das logische Volume wird ebenfalls gelöscht",
     "Die logischen Volumes werden ebenfalls gelöscht"
   ],
+  "The loopback device cannot be a port": [
+    "Das Schleifenschaltungsgerät darf kein Port sein"
+  ],
   "The modal selector offers a simplified interface designed for quick and straightforward use, without overwhelming the user.": [
     "Die modale Auswahl bietet eine vereinfachte Schnittstelle, die für eine schnelle und unkomplizierte Nutzung ausgelegt ist, ohne den Benutzer zu überfordern."
   ],
@@ -2909,42 +3013,6 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Das Produkt wurde in den Repositorys nicht gefunden, daher kann die Installation nicht fortgesetzt werden."
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf der Menge an RAM im System und dem Vorhandensein eines separaten Dateisystems für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf der Menge an RAM im System und dem Vorhandensein von separaten Dateisystemen für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf der Menge an RAM im System, der Verwendung von Btrfs-Schnappschüssen und dem Vorhandensein eines separaten Dateisystems für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf der Menge an RAM im System, der Verwendung von Btrfs-Schnappschüssen und dem Vorhandensein von separaten Dateisystemen für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf dem Vorhandensein eines separaten Dateisystems für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf dem Vorhandensein von separaten Dateisystemen für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf der Verwendung von Btrfs-Schnappschüssen und dem Vorhandensein eines separaten Dateisystems für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf der Verwendung von Btrfs-Schnappschüssen und dem Vorhandensein von separaten Dateisystemen für %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "Die Größe für %s wird dynamisch angepasst, basierend auf der Menge an RAM im System und der Verwendung von Btrfs-Schnappschüssen."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "Die Größe für %s wird dynamisch angepasst, basierend auf der Verwendung von Btrfs-Schnappschüssen."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "Die Größe ist als Bereich zwischen %s und %s konfiguriert, aber diese Schnittstelle kann keine Bereiche mit einer bestimmten maximalen Größe verarbeiten."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "Die Größe muss eine Zahl sein, gefolgt von einer Einheit der Form GiB (Potenz von 2) oder GB (Potenz von 10)."
-  ],
   "The software selection could not be loaded.": [
     "Die Softwareauswahl konnte nicht geladen werden."
   ],
@@ -2957,6 +3025,9 @@ export default {
   "The system is rebooting": [
     "Das System wird neu gestartet"
   ],
+  "The system is shutting down": [
+    "Das System wird heruntergefahren"
+  ],
   "The system will boot to a command-line interface.": [
     "Das System startet mit einer Befehlszeilenschnittstelle."
   ],
@@ -2965,6 +3036,9 @@ export default {
   ],
   "The whole device will be used for %s": [
     "Das gesamte Gerät wird für %s verwendet"
+  ],
+  "Then %1$s+%2$s+%3$s to move out.": [
+    "Dann %1$s+%2$s+%3$s, um weiterzuziehen."
   ],
   "There are %s deactivated zFCP controllers.": [
     "Es gibt %s deaktivierte zFCP-Controller."
@@ -3070,6 +3144,12 @@ export default {
   "Type": [
     "Art"
   ],
+  "Type to filter the options, or to write a value of your own.": [
+    "Tippen, um die Optionen zu filtern oder einen eigenen Wert schreiben."
+  ],
+  "Type to filter the options.": [
+    "Tippen, um die Optionen zu filtern."
+  ],
   "Unable to modify the settings": [
     "Einstellungen können nicht geändert werden"
   ],
@@ -3094,9 +3174,6 @@ export default {
   "Unselect or activate them and try it again.": [
     "Wählen Sie sie ab oder aktivieren Sie sie und versuchen Sie es erneut."
   ],
-  "Unsupported AutoYaST elements": [
-    "Nicht unterstützte AutoYaST-Elemente"
-  ],
   "Unused space": [
     "Ungenutzter Platz"
   ],
@@ -3106,8 +3183,8 @@ export default {
   "Update available disks and activate crypt devices": [
     "Verfügbare Festplatten aktualisieren und Kryptogeräte aktivieren"
   ],
-  "Use %s": [
-    "%s verwenden"
+  "Use \"%s\"": [
+    "„%s“ verwenden"
   ],
   "Use LVM volume group %s": [
     "LVM-Volume-Gruppe %s verwenden"
@@ -3244,6 +3321,9 @@ export default {
   "Use this to reproduce this installation later using the installer command-line interface or the unattended mode.": [
     "Verwenden Sie dies, um diese Installation später über die Befehlszeilenschnittstelle des Installationsprogramms oder im unbeaufsichtigten Modus zu wiederholen."
   ],
+  "Used by": [
+    "Verwendet von"
+  ],
   "User name": [
     "Benutzername"
   ],
@@ -3274,9 +3354,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "Tastaturbelegung %s wird verwendet"
-  ],
-  "Using [%s] keyboard layout": [
-    "Tastaturbelegung [%s] wird verwendet"
   ],
   "Using a hashed password.": [
     "Verwendung eines gehashten Passworts."
@@ -3380,6 +3457,9 @@ export default {
   "You can safely close this window.": [
     "Sie können dieses Fenster gefahrlos schließen."
   ],
+  "You can safely reboot or shut down the system. No changes have been made to your disks, and your current installation setup will be canceled.": [
+    "Sie können das System bedenkenlos neu starten oder herunterfahren. Es wurden keine Änderungen an Ihren Festplatten vorgenommen, und Ihre aktuelle Installation wird abgebrochen."
+  ],
   "You may want to discard the current settings and start from scratch with a simple configuration.": [
     "Möglicherweise möchten Sie die aktuellen Einstellungen verwerfen und mit einer einfachen Konfiguration neu beginnen."
   ],
@@ -3394,9 +3474,6 @@ export default {
   ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] ist eingeschaltet"
-  ],
-  "approx. %s": [
-    "ca. %s"
   ],
   "at least %s": [
     "mindestens %s"
@@ -3415,12 +3492,6 @@ export default {
   ],
   "immutable Btrfs": [
     "unveränderliches Btrfs"
-  ],
-  "logical volume": [
-    "logisches Volume"
-  ],
-  "partition": [
-    "Partition"
   ],
   "reset to defaults": [
     "Auf Standardeinstellungen zurücksetzen"

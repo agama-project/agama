@@ -22,76 +22,44 @@
 
 import React from "react";
 import { Table, Tbody, Td, Th, Thead, Tr } from "@patternfly/react-table";
-import { Flex, FlexItem, Stack, StackItem } from "@patternfly/react-core";
 import { sprintf } from "sprintf-js";
-import Link from "~/components/core/Link";
 import Text from "~/components/core/Text";
 import MenuButton, { MenuButtonItem } from "~/components/core/MenuButton";
 import RowMenuToggle from "~/components/core/RowMenuToggle";
-import MoveToOtherDevice from "~/components/storage/device-details/MoveToOtherDevice";
-import SummaryWithActions from "~/components/storage/device-details/SummaryWithActions";
-import { filesystemType, partitionIdLabel, sizeDescription } from "~/components/storage/utils";
+import {
+  baseName,
+  filesystemType,
+  filesystemLabel,
+  partitionIdLabel,
+  formattedPath,
+  sizeDescription,
+} from "~/components/storage/utils";
+import { useDetailsSectionTitleId } from "~/components/storage/device-details/DetailsSection";
+import { partitionId, plannedOn } from "~/components/storage/device-details/planned";
 import { STORAGE as PATHS } from "~/routes/paths";
 import { generateEncodedPath } from "~/utils";
 import { columnProps, tableProps } from "~/components/storage/shared/table-columns";
-import configModel from "~/model/storage/config-model";
 import { useDeleteLogicalVolume, useDeletePartition } from "~/hooks/model/storage/config-model";
 import { _ } from "~/i18n";
-import type { ConfigModel, Partitionable } from "~/model/storage/config-model";
+import Icon from "~/components/layout/Icon";
+import type { ConfigModel } from "~/model/storage/config-model";
 import type { Entry } from "~/components/storage/device-details/entry";
 import type { DetailsSubject } from "~/components/storage/shared/use-device-details";
 import type { ColumnLook } from "~/components/storage/shared/table-columns";
+import type { Planned } from "~/components/storage/device-details/planned";
+import type { Storage } from "~/model/system";
 
-/** One thing the new system gets here, whatever the entry calls its parts. */
-type Planned = ConfigModel.Partition | ConfigModel.LogicalVolume;
-
-/* How each column of the table looks, for its header and every cell under it.
-   Sizes on the same edge, so a column of them is compared by looking down
-   rather than by reading each one. */
+/* Sizes are end-aligned, so they compare at a glance. */
 const COLUMNS = {
   path: {},
   filesystem: {},
+  action: {},
   size: { isEndAligned: true },
 } satisfies Record<string, ColumnLook>;
 
 /**
- * The partition id, where the thing planned is a partition asked for by id.
- *
- * A logical volume has none: only a partition can be asked for by what it is
- * for rather than by where it is mounted.
- */
-function partitionId(part: Planned): ConfigModel.PartitionId | undefined {
-  return "id" in part ? part.id : undefined;
-}
-
-/**
- * Everything the new system will have here, created or taken over.
- *
- * A device whose only plan is to mount a partition it already has is planning
- * something, and counting only what the installer creates said it was not.
- */
-function plannedOn(entry: Entry): Planned[] {
-  const parts = entry.isVolumeGroup
-    ? (entry.config as ConfigModel.VolumeGroup).logicalVolumes || []
-    : (entry.config as Partitionable.Device).partitions || [];
-
-  return parts.filter((part) => {
-    /* A partition asked for by id and nothing else, a BIOS boot or a PReP
-       partition, is planned content too: it takes room and was asked for. */
-    if (configModel.volume.isNew(part)) return Boolean(part.mountPath || partitionId(part));
-    return Boolean(part.mountPath);
-  });
-}
-
-/**
- * What the reader calls one planned thing, which is where it will be mounted.
- *
- * The path bare rather than quoted: quotation marks hold a path apart from the
- * words around it, and a column of paths has no words around it to be held
- * apart from.
- *
- * One asked for by id has no path to be called by, so it is called what it is
- * for. See {@link partitionIdLabel} for the words and for changing them.
+ * The name of a planned item in the table: its mount point, or its purpose
+ * when requested by id (see {@link partitionIdLabel}). Paths go without quotes.
  */
 function label(part: Planned): string {
   if (part.mountPath) return part.mountPath;
@@ -100,31 +68,57 @@ function label(part: Planned): string {
   return id ? partitionIdLabel(id) : "";
 }
 
+/** The system device of a reused partition or logical volume. */
+function sourceFor(vol: Planned, entry: Entry): Storage.Device | undefined {
+  if (vol.name) {
+    if (entry.isVolumeGroup) {
+      return entry.device?.logicalVolumes?.find((v) => v.name === vol.name);
+    }
+
+    return entry.device?.partitions?.find((p) => p.name === vol.name);
+  }
+
+  return undefined;
+}
+
+/** What the installation does with a planned item. */
+function action(vol: Planned, entry: Entry) {
+  const source = sourceFor(vol, entry);
+  const keepsData = Boolean(vol.name) && vol.filesystem?.reuse === true;
+
+  if (source) {
+    const name = formattedPath(baseName(source.name, { truncate: true }));
+
+    // TRANSLATORS: %s is the short-name of a partition, like sda3
+    if (keepsData) return sprintf(_("Mount %s"), name);
+
+    // TRANSLATORS: %s is the short-name of a partition, like sda3
+    return sprintf(_("Format %s"), name);
+  }
+
+  if (entry.isVolumeGroup) {
+    // TRANSLATORS: refers to an LVM logical volume, %s is its escaped name
+    return sprintf(_("Create %s"), formattedPath((vol as ConfigModel.LogicalVolume).lvName));
+  }
+
+  return _("Create");
+}
+
 export type PlannedContentSectionProps = {
   entry: Entry;
-  /** Where the entry is written, which is what the acts on its parts need. */
+  /** Where the entry is in the storage configuration, used to edit or delete its parts. */
   subject: DetailsSubject;
-  /**
-   * Whether the table shades every other row, on top of the lines between
-   * rows. Off by default.
-   */
+  /** Whether every other row is shaded. Defaults to false. */
   isStriped?: boolean;
 };
 
 /**
- * What the new system will get on this entry.
+ * The table of what the user planned on a device for the new system:
+ * partitions on a disk, or logical volumes in a volume group. It shows the
+ * request, not the final layout.
  *
- * The plan rather than the outcome: what the reader asked the installer for
- * here, as against what it worked out, which the first view holds.
- *
- * What has no row to live in is said above the view rather than here, among the
- * note's statements: a fact about the device and a list of what is planned on
- * it are two kinds of thing, and a view that opens the second with the first
- * reads as content that starts twice.
- *
- * Where nothing is planned, a line says so instead of a table of headings over
- * no rows, and the same ways to act follow it as follow a table, so they are
- * found in the same place either way.
+ * The table is named after its section title. Give it a hidden caption if that
+ * title stops describing it.
  */
 export default function PlannedContentSection({
   entry,
@@ -134,20 +128,12 @@ export default function PlannedContentSection({
   const deletePartition = useDeletePartition();
   const deleteLogicalVolume = useDeleteLogicalVolume();
 
+  const titleId = useDetailsSectionTitleId();
+
   const isVolumeGroup = entry.isVolumeGroup;
   const group = entry.config as ConfigModel.VolumeGroup;
-  const device = entry.config as Partitionable.Device;
 
-  const planned = plannedOn(entry).filter((p) => !p.name);
-
-  /* The forms address a volume group by its place in the configuration, as
-     they address a disk. */
-  const addPath = isVolumeGroup
-    ? generateEncodedPath(PATHS.volumeGroup.logicalVolume.add, { id: String(subject.index) })
-    : generateEncodedPath(PATHS.addPartition, {
-        collection: subject.collection,
-        index: String(subject.index),
-      });
+  const planned = plannedOn(entry);
 
   const editPath = (part: Planned) =>
     isVolumeGroup
@@ -172,187 +158,97 @@ export default function PlannedContentSection({
     deletePartition(subject.collection, subject.index, mountPath);
   };
 
-  /* TRANSLATORS: adds one more thing for the new system to an entry of the
-     installation. "Partition" rather than "volume": what this adds to a disk is
-     a partition, and volume is the word the logical ones own. */
-  const addLabel = isVolumeGroup ? _("Add logical volume") : _("Add partition");
-
-  /* A link, since it leads to a form. */
-  const add = (
-    <Link to={addPath} keepQuery variant="link" isInline>
-      {addLabel}
-    </Link>
-  );
-
-  /* What the reader does about the device rather than about any one row, the
-     same whether there are rows yet or not. Moving the plan elsewhere sits at
-     the far end: it acts on the whole device, and keeps apart from adding to
-     it. */
-  const actions = (
-    <Flex
-      gap={{ default: "gapSm" }}
-      flexWrap={{ default: "wrap" }}
-      alignItems={{ default: "alignItemsCenter" }}
-    >
-      <FlexItem>{add}</FlexItem>
-      {!isVolumeGroup && (
-        <FlexItem align={{ default: "alignRight" }}>
-          <MoveToOtherDevice entry={device} device={entry.device} />
-        </FlexItem>
-      )}
-    </Flex>
-  );
-
-  /* Nothing planned yet: said in a line, not as a table of headings over no
-     rows, followed by the same ways to act as under a table. */
-  if (!planned.length) {
-    return (
-      <SummaryWithActions
-        summary={
-          isVolumeGroup
-            ? // TRANSLATORS: said of an LVM volume group where the installation
-              // creates no logical volume yet, above a button to add one.
-              _("No logical volumes planned yet")
-            : // TRANSLATORS: said of a disk where the installation creates no
-              // partition yet, above a button to add one.
-              _("No partitions planned yet")
-        }
-        actions={actions}
-      />
-    );
-  }
-
   return (
-    <Stack hasGutter>
-      <StackItem>
-        <Table
-          role="table"
-          gridBreakPoint=""
-          variant="compact"
-          isStriped={isStriped}
-          {...tableProps({ hasVerticallyCenteredRows: true })}
-          // TRANSLATORS: names the list of what the installation will put on
-          // one of its entries.
-          aria-label={_("Planned content")}
-        >
-          {/* Read rather than hidden from sight: a column of sizes and a
-              column of file systems are told apart by what they are called,
-              and a reader who has to work that out from the values is being
-              asked to do the heading's job.
+    <Table
+      role="table"
+      gridBreakPoint=""
+      variant="compact"
+      isStriped={isStriped}
+      {...tableProps({ hasVerticallyCenteredRows: true })}
+      aria-labelledby={titleId}
+      // TRANSLATORS: name of a table of partitions or logical volumes for the new system
+      aria-label={titleId ? undefined : _("Planned content")}
+    >
+      {/* nowrap keeps headings whole: PatternFly would truncate them. */}
+      <Thead>
+        <Tr>
+          <Th {...columnProps(COLUMNS.path)} modifier="nowrap">
+            {_("Path")}
+          </Th>
+          <Th {...columnProps(COLUMNS.filesystem)} modifier="nowrap">
+            {_("File system")}
+          </Th>
+          <Th {...columnProps(COLUMNS.size)} modifier="nowrap">
+            {_("Size")}
+          </Th>
+          <Th {...columnProps(COLUMNS.action)} modifier="nowrap">
+            {_("Action")}
+          </Th>
+          <Th>
+            {/* Hidden from sight, to leave its width to the sizes. */}
+            <Text srOnly>{_("Options")}</Text>
+          </Th>
+        </Tr>
+      </Thead>
+      <Tbody>
+        {planned.map((vol) => {
+          /* A reused partition shows its current file system and size. */
+          const source = sourceFor(vol, entry);
+          const keepsData = Boolean(vol.name) && vol.filesystem?.reuse === true;
 
-              Each heading kept whole. PatternFly cuts one down to whatever
-              its column came out as, which shortens the one thing on the
-              row whose whole job is to be read. */}
-          <Thead>
-            <Tr>
-              <Th {...columnProps(COLUMNS.path)} modifier="nowrap">
-                {_("Path")}
+          return (
+            <Tr key={label(vol)}>
+              <Th scope="row" {...columnProps(COLUMNS.path)}>
+                {label(vol)}
               </Th>
-              <Th {...columnProps(COLUMNS.filesystem)} modifier="nowrap">
-                {_("File system")}
-              </Th>
-              <Th {...columnProps(COLUMNS.size)} modifier="nowrap">
-                {_("Size")}
-              </Th>
-              <Th>
-                {/* The column of menus has nothing to head: a heading over
-                    it names a column the reader can already see the point
-                    of, and takes the width the sizes beside it need. */}
-                <Text srOnly>{_("Options")}</Text>
-              </Th>
+              <Td {...columnProps(COLUMNS.filesystem)}>
+                {keepsData
+                  ? filesystemLabel(source.filesystem.type)
+                  : vol.filesystem && filesystemType(vol.filesystem)}
+              </Td>
+              <Td {...columnProps(COLUMNS.size)}>{sizeDescription(vol.size)}</Td>
+              <Td {...columnProps(COLUMNS.action)}>{action(vol, entry)}</Td>
+              <Td isActionCell>
+                {/* Edit and delete need a mount point: items requested by id get no menu. */}
+                {vol.mountPath && (
+                  <MenuButton
+                    menuProps={{
+                      "aria-label": sprintf(
+                        // TRANSLATORS: %s is a mount point, like /home
+                        _("Actions for %s"),
+                        label(vol),
+                      ),
+                      popperProps: { position: "end" },
+                    }}
+                    customToggle={
+                      <RowMenuToggle label={sprintf(_("Actions for %s"), label(vol))} size="sm" />
+                    }
+                    items={[
+                      <MenuButtonItem
+                        key="edit"
+                        icon={<Icon size="md" name="edit_square" />}
+                        to={editPath(vol)}
+                        keepQuery
+                      >
+                        {_("Edit")}
+                      </MenuButtonItem>,
+                      <MenuButtonItem
+                        key="delete"
+                        icon={<Icon size="md" name="delete" />}
+                        isDanger
+                        onClick={() => remove(vol.mountPath)}
+                      >
+                        {/* For a reused partition, only the plan goes away. */}
+                        {source ? _("Stop using") : _("Delete")}
+                      </MenuButtonItem>,
+                    ]}
+                  />
+                )}
+              </Td>
             </Tr>
-          </Thead>
-          <Tbody>
-            {planned.map((part) => {
-              /* A partition already there brings its own file system and
-                 size, so they are read from the machine rather than from a
-                 request the installer never has to satisfy. */
-              const source = part.name
-                ? entry.device?.partitions?.find((p) => p.name === part.name)
-                : undefined;
-              const keepsData = Boolean(part.name) && part.filesystem?.reuse === true;
-
-              return (
-                <Tr key={label(part)}>
-                  <Th scope="row" {...columnProps(COLUMNS.path)}>
-                    {label(part)}
-                  </Th>
-                  <Td {...columnProps(COLUMNS.filesystem)}>
-                    {(keepsData
-                      ? source?.filesystem?.type
-                      : part.filesystem && filesystemType(part.filesystem)) ||
-                      // TRANSLATORS: said where the installer has not been
-                      // told which file system to use.
-                      _("default")}
-                  </Td>
-                  <Td {...columnProps(COLUMNS.size)}>
-                    {part.size
-                      ? sizeDescription(part.size)
-                      : // TRANSLATORS: said where the size of something the
-                        // installer creates is left to it.
-                        _("decided by the installer")}
-                  </Td>
-                  <Td isActionCell>
-                    {/* Both acts name the thing by where it is mounted, so
-                        one asked for by id alone has neither until the form
-                        and the model calls learn to take an id. */}
-                    {part.mountPath && (
-                      <MenuButton
-                        menuProps={{
-                          "aria-label": sprintf(
-                            // TRANSLATORS: names the menu of things that can
-                            // be done to one thing the installation creates.
-                            // %s is where the new system mounts it.
-                            _("Actions for %s"),
-                            label(part),
-                          ),
-                          popperProps: { position: "end" },
-                        }}
-                        customToggle={
-                          <RowMenuToggle
-                            label={sprintf(_("Actions for %s"), label(part))}
-                            size="sm"
-                          />
-                        }
-                        items={[
-                          <MenuButtonItem key="edit" to={editPath(part)} keepQuery>
-                            {_("Edit")}
-                          </MenuButtonItem>,
-                          <MenuButtonItem
-                            key="delete"
-                            /* Dropping the plan for a partition that is
-                               already there removes the plan, not the
-                               partition, so it is not offered as a danger
-                               and is not called a deletion. */
-                            isDanger={!source}
-                            onClick={() => remove(part.mountPath)}
-                          >
-                            {source
-                              ? // TRANSLATORS: offered on a partition the
-                                // installation takes over: leave it where
-                                // it is and stop giving it to the new
-                                // system.
-                                _("Stop reusing")
-                              : // TRANSLATORS: offered on something the
-                                // installation would create: take it out of
-                                // the plan.
-                                _("Delete")}
-                          </MenuButtonItem>,
-                        ]}
-                      />
-                    )}
-                  </Td>
-                </Tr>
-              );
-            })}
-          </Tbody>
-        </Table>
-      </StackItem>
-      <StackItem>
-        {/* After the table rather than in the header: neither is urgent
-            enough to sit beside the device's name. */}
-        {actions}
-      </StackItem>
-    </Stack>
+          );
+        })}
+      </Tbody>
+    </Table>
   );
 }

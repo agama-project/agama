@@ -50,9 +50,15 @@ export default {
   "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
     "%1$s, მხოლოდ, შეიცავს LVM ჯგუფს '%2$s' და ყველა დანაყოფს, რომელიც ჩატვირთვისთვისაა საჭირო"
   ],
+  "%1$s+%2$s+%3$s to move focus out": [
+    "%1$s+%2$s+%3$s ფოკუსის გასატანად"
+  ],
   "%1$s, %2$s and [%3$d more]": [
     "%1$s, %2$s და [კიდევ %3$d]",
     "%1$s, %2$s და [კიდევ %3$d]"
+  ],
+  "%d Mb/s": [
+    "%d მბ/წმ"
   ],
   "%d NTP server": [
     "%d NTP სერვერი",
@@ -80,6 +86,12 @@ export default {
   "%d entries added, %d invalid.": [
     "%d ჩანაწერი დამატებულია. %d არასწორია."
   ],
+  "%d entries added, %d not available, %d duplicates skipped.": [
+    "%d ჩანაწერი დაემატა, %d ხელმისაწვდომი არაა, %d გამეორებული გამოტოვებულია."
+  ],
+  "%d entries added, %d not available.": [
+    "%d ჩანაწერი დამატებულია. %d ხელმისაწვდომი არაა."
+  ],
   "%d entries added.": [
     "%d ჩანაწერი დამატებულია."
   ],
@@ -93,6 +105,12 @@ export default {
   "%d mode available": [
     "ხელმისაწვდომია %d რეჟიმი",
     "ხელმისაწვდომია %d რეჟიმი"
+  ],
+  "%d more": [
+    "კიდევ %d"
+  ],
+  "%d options available.": [
+    "ხელმისაწვდომია %d პარამეტრი."
   ],
   "%d other mode available": [
     "ხელმისაწვდომია კიდევ %d რეჟიმი",
@@ -110,6 +128,12 @@ export default {
   ],
   "%s - %s": [
     "%s - %s"
+  ],
+  "%s Gb/s": [
+    "%s გბ/წმ"
+  ],
+  "%s added but is invalid: %s. Select it to edit.": [
+    "%s დაემატა, მაგრამ არასწორია: %s. აირჩიეთ ჩასასწორებლად."
   ],
   "%s added but is invalid: %s. Select to edit.": [
     "%s დაემატა, მაგრამ არასწორია: %s. აირჩიეთ ჩასასწორებლად."
@@ -129,6 +153,9 @@ export default {
   "%s at portal %s does not exist or cannot be reached.": [
     "%s პორტალზე %s არსებობს, ან ხელმიუწვდომელია."
   ],
+  "%s cannot be a port of itself": [
+    "%s თავისი თავის პორტი ვერ იქნება"
+  ],
   "%s disk": [
     "%s დისკი"
   ],
@@ -141,8 +168,14 @@ export default {
   "%s honors the browser and system preferences": [
     "%s ითვალისწინებს ბრაუზერის და სისტემის პარამეტრებს"
   ],
+  "%s is already selected.": [
+    "%s უკვე არჩეულია."
+  ],
   "%s is invalid: %s": [
     "%s არასწორია: %s"
+  ],
+  "%s is not available.": [
+    "%s ხელმისაწვდომი არაა."
   ],
   "%s logo": [
     "%s-ის ლოგო"
@@ -150,8 +183,14 @@ export default {
   "%s moved to input for editing.": [
     "%s გადატანილია შეყვანაზე ჩასასწორებლად."
   ],
+  "%s moved to the text box for editing.": [
+    "%s გადატანილია ჩასასწორებლად."
+  ],
   "%s removed.": [
     "%s წაშლილია."
+  ],
+  "%s shown in the list of options.": [
+    "%s პარამეტრების სიაშია."
   ],
   "%s task active": [
     "აქტიურია %s ამოცანა",
@@ -180,6 +219,9 @@ export default {
   "(optional)": [
     "(არასავალდებულო)"
   ],
+  "(port of %s)": [
+    "(%s-ის პორტი)"
+  ],
   "(step %s of %s)": [
     "(ნაბიჯი %s %s-დან)"
   ],
@@ -193,26 +235,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "%1$s ზომით %2$s შეიქმნება %3$s-სთვის, თუ ეს შესაძლებელია"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "%1$s ზომით %2$s შეიქმნება %3$s-სთვის, თუ შესაძლებელია"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "%1$s ზომით %2$s-%3$s შეიქმნება %4$s-სთვის, თუ ეს შესაძლებელია"
-  ],
   "A file system will be used for the whole device": [
     "ფაილური სისტემა მთელი მოწყობილობისთვის იქნება გამოყენებული"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "ახალი %2$s-სთვის გამოყენებული იქნება ზოგადი ზომა %1$s"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "ზოგადი ზომა %1$s გამოყენებული იქნება ახალი %2$s-სთვის"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    ""
   ],
   "A logical volume may be deleted": [
     "შეიძლება წაიშალოს ლოგიკური ტომი"
@@ -242,6 +266,9 @@ export default {
   ],
   "Accept": [
     "დასტური"
+  ],
+  "Accepted licenses": [
+    "მიღებული ლიცენზიები"
   ],
   "Action": [
     "ქმედება"
@@ -355,8 +382,8 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "ყველა ხელმისაწვდომი zFCP კონტროლერი უკვე გააქტიურებულია."
   ],
-  "Allow growing": [
-    "გაზრდის დაშვება"
+  "All values removed.": [
+    "ყველა მნიშვნელობა წაშლილია."
   ],
   "Allow shrinking": [
     "დაპატარავების დაშვება"
@@ -453,20 +480,8 @@ export default {
   "Automatic contrast": [
     "ავტომატური კონტრასტი"
   ],
-  "Available devices: %s": [
-    "ხელმისაწვდომი მოწყობილობები: %s"
-  ],
   "Back": [
     "უკან"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    ""
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    ""
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "სისტემის RAM-ზე დამოკიდებულებით %1$s-ის ზომა %2$s-%3$s შუალედიდან იქნება %4$s-სთვის"
   ],
   "Based on the mount point": [
     "დაფუძნებულია მიმაგრების წერტილზე"
@@ -570,9 +585,6 @@ export default {
   "Cancel connection": [
     "დაკავშირების გაუქმება"
   ],
-  "Cannot apply configuration": [
-    "კონფიგურაციის გადატარება შეუძლებელია"
-  ],
   "Cannot be changed in remote installation": [
     "ვერ შეიცვლება დაშორებული დაყენებისას"
   ],
@@ -671,11 +683,16 @@ export default {
     "რეჟიმის არჩევა"
   ],
   "Choose a product": [
-    "პროდუქტის არჩევა",
-    "არჩევა %d ხელმისაწვდომი პროდუქტიდან"
+    "პროდუქტის არჩევა"
   ],
   "Choose a volume group to define logical volumes": [
     "აირჩიეთ ტომების ჯგუფი ლოგიკური ტომების აღსაწერად"
+  ],
+  "Choose devices or enter their names.": [
+    "აირჩიეთ მოწყობილობები, ან შეიყვანეთ მათ სახელები."
+  ],
+  "Choose from %d available products": [
+    "აირჩიეთ %d ხელმისაწვდომი პროდუქტიდან"
   ],
   "Choose whether to enable the root account.": [
     "აირჩიეთ, იქნება ჩართული root-ის ანგარიში, თუ არა."
@@ -685,6 +702,9 @@ export default {
   ],
   "Chosen by name": [
     "არჩეულია სახელით"
+  ],
+  "Clear all": [
+    "ყველას გასუფთავება"
   ],
   "Clear all filters": [
     "ყველა ფილტრის გასუფთავება"
@@ -709,6 +729,9 @@ export default {
   ],
   "Configuration from the network plus static addresses and gateway": [
     "კონფიგურაცია ქსელიდან, პლუს სტატიკური მისამართები და ნაგულისხმევი რაუტერი"
+  ],
+  "Configuration pre-scripts have been executed and may have modified your system. You can reboot or shut down, but any changes made by these scripts will not be undone.": [
+    ""
   ],
   "Configuration read from the iSCSI Boot Firmware Table (iBFT). Initiator cannot be changed.": [
     "iSCSI-დან ჩამტვირთავი მიკროკოდიდან (iBFT) წაკითხული კონფიგურაცია. ინიციატორის შეცვლა შეუძლებელია."
@@ -816,11 +839,20 @@ export default {
   "Contrast": [
     "კონტრასტი"
   ],
+  "Controller": [
+    "კონტროლერი"
+  ],
+  "Copied": [
+    ""
+  ],
+  "Copy to clipboard": [
+    "ბუფერში კოპირება"
+  ],
   "Copy to the clipboard": [
     "ბუფერში კოპირება"
   ],
-  "Could not authenticate against the server.": [
-    "სერვერთან ავთენტიკაცია შეუძლებელია."
+  "Could not authenticate against the server": [
+    "სერვერთან ავთენტიკაცია შეუძლებელია"
   ],
   "Could not log in": [
     "შესვლის შეცდომა"
@@ -839,6 +871,9 @@ export default {
   ],
   "Create another LVM volume group on %s": [
     "კიდევ ერთი LVM ტომების ჯგუფის შექმნა %s-ზე"
+  ],
+  "Ctrl": [
+    "Ctrl"
   ],
   "Curated sets of packages for common use cases and features to extend the system.": [
     ""
@@ -918,9 +953,6 @@ export default {
   "Default selection": [
     "ნაგულისხმევი არჩევანი"
   ],
-  "Define a custom size": [
-    "აღერეთ თქვენი ზომა"
-  ],
   "Define a new LVM on the disk": [
     "ახალი LVM-ის აღწერა დისკზე"
   ],
@@ -990,9 +1022,6 @@ export default {
   "Discard changes": [
     "ცვლილებების მოცილება"
   ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "მაქსიმალური ზომის მოცილება და გამარტივებული კონფიგურაციით გაგრძელება"
-  ],
   "Disconnect": [
     "გამოერთება"
   ],
@@ -1043,6 +1072,15 @@ export default {
   ],
   "Do not use": [
     "არ გამოიყენო"
+  ],
+  "Down arrow for options, Enter to add": [
+    "ღილაკი ქვემოთ - პარამეტრებისთვის. Enter - დასამატებლად"
+  ],
+  "Down arrow for options, Enter to add, Delete to remove, arrow keys to navigate": [
+    ""
+  ],
+  "Down arrow opens the list of options.": [
+    "ისარი ქვემოთ დაგეგმილ ქმედებებს ჩამოშლის."
   ],
   "Download configuration": [
     "კონფიგურაციის გადმოწერა"
@@ -1125,14 +1163,8 @@ export default {
   "Encrypt the system": [
     "სისტემის დაშიფვრა"
   ],
-  "Encrypted Device": [
-    "დაშიფრული მოწყობილობა"
-  ],
   "Encryption": [
     "დაშიფვრა"
-  ],
-  "Encryption Password": [
-    "დაშიფვრის პაროლი"
   ],
   "Encryption is disabled": [
     "დაშიფვრა გათიშულია"
@@ -1143,8 +1175,14 @@ export default {
   "Encryption is enabled using TPM unlocking": [
     "დაშიფვრა ჩართულია TPM განბლოკვის გამოყენებით"
   ],
+  "Encryption password": [
+    "დაშიფვრის პაროლი"
+  ],
   "Encryption settings": [
     "დაშიფვრის პარამეტრები"
+  ],
+  "Enter": [
+    "Enter"
   ],
   "Enter a hostname value.": [
     "შეიყვანეთ ჰოსტის სახელის მნიშვნელობა."
@@ -1161,13 +1199,31 @@ export default {
   "Enter a server URL": [
     "შეიყვანეთ სერვერის URL"
   ],
-  "Enter or Tab to add": [
-    "დასამატებლად დააჭირეთ Enter-ს, ან Tab-ს"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
+  "Enter removes every value, Left arrow goes back to the text box.": [
     ""
   ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
+  "Enter selects or deselects an option, Escape closes the list.": [
+    ""
+  ],
+  "Enter shows a chosen value in the list or takes a written one back to the text box, Delete removes it, arrow keys move between values.": [
+    ""
+  ],
+  "Enter shows a value in the list, Delete removes it, arrow keys move between values.": [
+    ""
+  ],
+  "Enter shows or hides the remaining values.": [
+    "ღილაკი Enter აჩვენებს, ან დამალავს დანარჩენ მნიშვნელობებს."
+  ],
+  "Enter takes a value back to the text box, Delete removes it, arrow keys move between values.": [
+    ""
+  ],
+  "Enter to add": [
+    "დასამატებლად დააჭირეთ Enter-ს"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate": [
+    ""
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
     ""
   ],
   "Ethernet": [
@@ -1175,6 +1231,9 @@ export default {
   ],
   "ExFAT": [
     "ExFAT"
+  ],
+  "Exit installation": [
+    "დაყენების პროგრამიდან გასვლა"
   ],
   "Expand if possible": [
     "გაფართოება, თუ შესაძლებელია"
@@ -1338,9 +1397,6 @@ export default {
   "Hide technical details": [
     "ტექნიკური დეტალების დამალვა"
   ],
-  "Hide terminal": [
-    "ტერმინალის დამალვა"
-  ],
   "High": [
     "მაღალი"
   ],
@@ -1361,6 +1417,9 @@ export default {
   ],
   "Hostnames, IP addresses, or fully qualified domain names (FQDNs). E.g., pool.ntp.org": [
     "ჰოსტის სახელები, IP მისამართები, ან სრულად შედგენილი დომენის სახელები (FQDN). მაგ: pool.ntp.org"
+  ],
+  "I have read and accept the %s": [
+    "მე წავიკითხე და ვეთანხმები %s-ს"
   ],
   "I have read and accept the [license] for %s": [
     "მე წავიკითხე და დავეთანხმე ლიცენზიას %s-სთვის"
@@ -1416,8 +1475,8 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "თუ დარწმუნებული არ ბრძანდებით, გააუქმეთ და გადახედეთ [საცავის] პარამეტრებს."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "თუ გნებავთ, გამორთოთ ეს შემოწმება, მიუთითეთ ბირთვის ბრძანების სტრიქონში \"inst_ay_check=0\""
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
+    "თუ გნებავთ, გამორთოთ ეს შემოწმება, მიუთითეთ ბირთვის ბრძანების სტრიქონში \"inst.ay_check=0\""
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "შეიცავს %1$d დამატებით ნიმუშს. სჭირდება %2$s",
@@ -1615,8 +1674,8 @@ export default {
   "Language and region": [
     "ენა და რეგიონი"
   ],
-  "Let the installer propose a sensible size": [
-    "დაყენების პროგრამისთვის ზომის შეთავაზების უფლების დართვა"
+  "Left arrow reaches the %d values already added.": [
+    ""
   ],
   "Let the installer set the size": [
     "დაყენების პროგრამისთვის ზომის დაყენების უფლების დართვა"
@@ -1636,6 +1695,12 @@ export default {
   "Light color scheme": [
     "ღია ფერთა სქემა"
   ],
+  "Link": [
+    "ბმული"
+  ],
+  "Link up": [
+    "კავშირი დამყარებულია"
+  ],
   "Linux command-line with administrative privileges on the installer system.": [
     "Linux-ის ბრძანების სტრიქონი ადმინისტრატორის პრივილეგიებით დაყენების პროგრამის სიტემაში."
   ],
@@ -1647,6 +1712,9 @@ export default {
   ],
   "Loading data...": [
     "მონაცემების ჩატვირთვა..."
+  ],
+  "Loading terminal": [
+    "მიმდინარეობს ტერმინალის ჩატვირთვა"
   ],
   "Loading the installation repositories...": [
     "დაყენების რეპოზიტორიების ჩატვირთვა..."
@@ -1774,6 +1842,9 @@ export default {
   "More": [
     "მეტი"
   ],
+  "More actions": [
+    "მეტი ქმედება"
+  ],
   "More devices": [
     "მეტი მოწყობილობა"
   ],
@@ -1884,6 +1955,9 @@ export default {
   "No DASD devices found in this machine.": [
     "ამ მანქანაში DASD მოწყობილობები აღმოჩენილი არაა."
   ],
+  "No IP configuration for this protocol": [
+    "ამ პროტოკოლს IP-ის კონფიგურაცია არ აქვს"
+  ],
   "No LVM volume groups are available for selection.": [
     "მოსანიშნად LVM ტომის ჯგუფები ხელმისაწვდომი არაა."
   ],
@@ -1958,6 +2032,15 @@ export default {
   ],
   "No information available yet": [
     "ჯერ ინფორმაცია ხელმისაწვდომი არაა"
+  ],
+  "No link": [
+    "კავშირი დამყარებული არაა"
+  ],
+  "No options match": [
+    "პარამეტრები არ ემთხვევა"
+  ],
+  "No options match.": [
+    "პარამეტრები არ ემთხვევა."
   ],
   "No partitions will be automatically configured for booting.": [
     "ჩასატვირთად დანაყოფების ავტომატური მორგება არ მოხდება."
@@ -2079,8 +2162,8 @@ export default {
   "Options for partition %s": [
     "პარამეტრები დანაყოფისთვის %s"
   ],
-  "Package installation failed": [
-    "პაკეტის დაყენება ჩავარდა"
+  "Organization": [
+    "ორგანიზაცია"
   ],
   "Parent device": [
     "მშობელი მოწყობილობა"
@@ -2136,9 +2219,6 @@ export default {
   "Password": [
     "პაროლი"
   ],
-  "Password Required": [
-    "პაროლი აუცილებელია"
-  ],
   "Password and SSH Public Key": [
     "პაროლით და SSH საჯარო გასაღებით"
   ],
@@ -2156,6 +2236,9 @@ export default {
   ],
   "Password is required": [
     "პაროლი აუცილებელია"
+  ],
+  "Password needed": [
+    "საჭიროა პაროლი"
   ],
   "Password visibility button": [
     "პაროლის ხილვადობის ღილაკი"
@@ -2195,6 +2278,9 @@ export default {
   ],
   "Potential data loss affecting at least %s": [
     "პოტენციური მონაცემთა კარგვა, რომელიც, მინიმუმ, ეხება სისტემას %s"
+  ],
+  "Press %1$s or %2$s to type here, or %3$s to move on.": [
+    ""
   ],
   "Priority": [
     "პრიორიტეტი"
@@ -2300,9 +2386,6 @@ export default {
   ],
   "Registration": [
     "რეგისტრაცია"
-  ],
-  "Registration certificate": [
-    "რეგისტრაციის სერტიფიკატი"
   ],
   "Registration code": [
     "რეგისტრაციის კოდი"
@@ -2416,7 +2499,7 @@ export default {
     "STP"
   ],
   "SUSE Customer Center (SCC)": [
-    "SUSE Customer Center (SCC)"
+    "SUSE-ის კლიენტების მომსახურების ცენტრი (SCC)"
   ],
   "Security": [
     "უსაფრთხოება"
@@ -2434,7 +2517,7 @@ export default {
     "გრაფიკული ინტერფეისის მისაღებად აირჩიეთ სამუშაო გარემო."
   ],
   "Select a device": [
-    "აირჩიეთ მოწყობილობა"
+    "მოწყობილობის არჩევა"
   ],
   "Select a disk": [
     "აირჩიეთ დისკი"
@@ -2476,6 +2559,12 @@ export default {
   "Select at least one disk.": [
     "აირჩიეთ, სულ ცოტა, ერთი დისკი."
   ],
+  "Select bond ports": [
+    "აირჩიეთ დასაწყვილებელი პორტები"
+  ],
+  "Select bridge ports": [
+    "აირჩიეთ ხიდის პორტები"
+  ],
   "Select device": [
     "აირჩიეთ მოწყობილობა"
   ],
@@ -2499,6 +2588,9 @@ export default {
   ],
   "Select the controllers to activate": [
     "აირჩიეთ გასააქტიურებელი კონტროლერები"
+  ],
+  "Select the parent device": [
+    "აირჩიეთ მშობელი მოწყობილობა"
   ],
   "Select the zFCP controllers to activate:": [
     "აირჩიეთ გასააქტიურებელი zFCP კონტრილერები:"
@@ -2563,6 +2655,9 @@ export default {
   "Several partitions will be deleted": [
     "წაიშლება რამდენიმე დანაყოფი"
   ],
+  "Shift": [
+    "Shift"
+  ],
   "Show": [
     "ჩვენება"
   ],
@@ -2582,11 +2677,17 @@ export default {
   "Show more": [
     "მეტის ჩვენება"
   ],
+  "Show options": [
+    "პარამეტრების ჩვენება"
+  ],
   "Show technical details": [
     "ტექნიკური დეტალების ჩვენება"
   ],
-  "Show terminal": [
-    "ტერმინალის ჩვენება"
+  "Showing %d of %d values.": [
+    "ნაჩვენებია %d მნიშვნელობა %d-დან."
+  ],
+  "Showing all %d values.": [
+    "ნაჩვენებია ყველა %d მნიშვნელობა."
   ],
   "Shrink existing logical volumes": [
     "არსებული ლოგიკური ტომების დაპატარავება"
@@ -2594,17 +2695,20 @@ export default {
   "Shrink existing partitions": [
     "არსებული დანაყოფების დაპატარავება"
   ],
+  "Shut down": [
+    "გამორთვა"
+  ],
   "Signal strength": [
     "სიგნალის სიძლიერე"
   ],
   "Size": [
     "ზომა"
   ],
-  "Size modes": [
-    "ზომის რეჟიმები"
-  ],
   "Skip to content": [
     "შემცველობაზე გადასვლა"
+  ],
+  "Skip to terminal": [
+    "ტერმინალზე გადასვლა"
   ],
   "Software": [
     "პროგრამები"
@@ -2656,6 +2760,9 @@ export default {
   ],
   "Something went wrong": [
     "რაღაც არასწორია"
+  ],
+  "Space": [
+    "Space"
   ],
   "Spanning Tree Protocol (STP)": [
     "პროტოკოლი Spanning Tree (STP)"
@@ -2738,6 +2845,9 @@ export default {
   "TPM sealing requires the new system to be booted directly.": [
     "TPM-ის დაბეჭდვას ახალი სისტემის პირდაპირ ჩატვირთვა სჭირდება."
   ],
+  "Tab": [
+    "Tab"
+  ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     ""
   ],
@@ -2746,6 +2856,9 @@ export default {
   ],
   "Target not found": [
     "სამიზნე აღმოჩენილი არაა"
+  ],
+  "Technical details": [
+    "ტექნიკური დეტალები"
   ],
   "Temporary name that may change after reboot or network changes": [
     "დროებითი სახელი, რომელიც შეიძლება, შეიცვალოს გადატვირთვის, ან ქსელის ცვლილების შემდეგ"
@@ -2785,15 +2898,6 @@ export default {
     ""
   ],
   "The current configuration will be discarded to apply the default settings of the new product.": [
-    ""
-  ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    ""
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    ""
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
     ""
   ],
   "The current file system will be mounted at %s": [
@@ -2857,9 +2961,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     ""
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    ""
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     ""
   ],
@@ -2894,6 +2995,9 @@ export default {
     "ასევე წაიშლება ლოგიკური ტომი",
     "ასევე წაიშლება ლოგიკური ტომები"
   ],
+  "The loopback device cannot be a port": [
+    "მარყუჟი მოწყობილობა (lo) პორტი ვერ იქნება"
+  ],
   "The modal selector offers a simplified interface designed for quick and straightforward use, without overwhelming the user.": [
     ""
   ],
@@ -2909,42 +3013,6 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     ""
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    ""
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    ""
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    ""
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    ""
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    ""
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    ""
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    ""
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    ""
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    ""
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    ""
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    ""
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    ""
-  ],
   "The software selection could not be loaded.": [
     "პროგრამების არჩევნის ჩატვირთვა შეუძლებელია."
   ],
@@ -2957,6 +3025,9 @@ export default {
   "The system is rebooting": [
     "მიმდინარეობს სისტემის გადატვირთვა"
   ],
+  "The system is shutting down": [
+    "მიმდინარეობს სისტემის გამორთვა"
+  ],
   "The system will boot to a command-line interface.": [
     "სისტემა ბრძანების სტრიქონის ინტერფეისში ჩაიტვირთება."
   ],
@@ -2965,6 +3036,9 @@ export default {
   ],
   "The whole device will be used for %s": [
     "%s-სთვის გამოყენებული იქნება მთლიანი მოწყობილობა"
+  ],
+  "Then %1$s+%2$s+%3$s to move out.": [
+    "შემდეგ %1$s+%2$s+%3$s გარეთ გასატანად."
   ],
   "There are %s deactivated zFCP controllers.": [
     "არსებობს %s დეაქტივირებული zFCP კონტროლერები."
@@ -3070,6 +3144,12 @@ export default {
   "Type": [
     "ტიპი"
   ],
+  "Type to filter the options, or to write a value of your own.": [
+    ""
+  ],
+  "Type to filter the options.": [
+    "აკრიფეთ პარამეტრების გასაფილტრად."
+  ],
   "Unable to modify the settings": [
     "პარამეტრების შეცვლა შეუძლებელია"
   ],
@@ -3094,9 +3174,6 @@ export default {
   "Unselect or activate them and try it again.": [
     "მოხსენით მონიშვნა, ან გაააქტიურეთ ისინი და თავიდან სცადეთ."
   ],
-  "Unsupported AutoYaST elements": [
-    "მხარდაუჭერელი AutoYaST-ის ელემენტები"
-  ],
   "Unused space": [
     "გამოუყენებელი ადგილი"
   ],
@@ -3106,8 +3183,8 @@ export default {
   "Update available disks and activate crypt devices": [
     "ხელმისაწვდომი დისკების განახლება და კრიპტოგრაფიული მოწყობილობების გააქტიურება"
   ],
-  "Use %s": [
-    "%s-ის გამოყენება"
+  "Use \"%s\"": [
+    "\"%s\"-ის გამოყენება"
   ],
   "Use LVM volume group %s": [
     "LVM-ის ტომების ჯგუფის %s გამოყენება"
@@ -3244,6 +3321,9 @@ export default {
   "Use this to reproduce this installation later using the installer command-line interface or the unattended mode.": [
     ""
   ],
+  "Used by": [
+    "იყენებს"
+  ],
   "User name": [
     "მომხმარებლის სახელი"
   ],
@@ -3274,9 +3354,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "გამოიყენება %s კლავიატურის განლაგება"
-  ],
-  "Using [%s] keyboard layout": [
-    "გამოიყენება [%s] კლავიატურის განლაგება"
   ],
   "Using a hashed password.": [
     "დაჰეშილი პაროლის გამოყენება."
@@ -3380,6 +3457,9 @@ export default {
   "You can safely close this window.": [
     "ეს ფანჯარა შეგიძლიათ, უსაფრთხოდ დახუროთ."
   ],
+  "You can safely reboot or shut down the system. No changes have been made to your disks, and your current installation setup will be canceled.": [
+    ""
+  ],
   "You may want to discard the current settings and start from scratch with a simple configuration.": [
     ""
   ],
@@ -3394,9 +3474,6 @@ export default {
   ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] ჩართულია"
-  ],
-  "approx. %s": [
-    "დაახლ. %s"
   ],
   "at least %s": [
     "%s მაინც"
@@ -3415,12 +3492,6 @@ export default {
   ],
   "immutable Btrfs": [
     "უცვლადი Btrfs"
-  ],
-  "logical volume": [
-    "ლოგიკური ტომი"
-  ],
-  "partition": [
-    "დანაყოფი"
   ],
   "reset to defaults": [
     "ჩამოყრა ნაგულისხმევზე"

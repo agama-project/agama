@@ -229,6 +229,21 @@ describe("SelectableDataTable", () => {
     expect(editFn).toHaveBeenCalled();
   });
 
+  it("tells whether the actions menu of an item is open", async () => {
+    const { user } = plainRender(
+      <SelectableDataTable
+        {...props}
+        itemActions={(d) => [{ title: `Edit ${d.name}`, onClick: jest.fn() }]}
+        itemActionsLabel={(d) => `Actions for ${d.name}`}
+      />,
+    );
+
+    const toggle = screen.getByRole("button", { name: "Actions for /dev/sda" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+  });
+
   it("uses itemActionsComponent when provided instead of the default ActionsColumn", async () => {
     const CustomActions = ({ label }) => <span>Custom actions: {label}</span>;
 

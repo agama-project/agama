@@ -60,21 +60,17 @@ describe("ExistingContent", () => {
     it("names it", () => {
       plainRender(<ExistingContent entry={entry(device)} />);
 
-      screen.getByText("Ext4");
-      screen.getByText(/file system/);
+      screen.getByText("Ext4 file system.");
+      expect(screen.queryByRole("strong")).toBeNull();
     });
 
     it("says it is deleted when the installation deletes it", () => {
       plainRender(<ExistingContent entry={entry(device)} isDeleted />);
 
-      screen.getByText("Ext4");
-      screen.getByText("to be deleted");
-    });
-
-    it("offers what it is given to do with it", () => {
-      plainRender(<ExistingContent entry={entry(device)} actions={<button>Mount</button>} />);
-
-      screen.getByRole("button", { name: "Mount" });
+      expect(screen.getByRole("paragraph")).toHaveTextContent(
+        "Ext4 file system: it will be deleted and its data lost.",
+      );
+      expect(screen.getByRole("strong")).toHaveTextContent("it will be deleted and its data lost");
     });
   });
 
@@ -88,14 +84,15 @@ describe("ExistingContent", () => {
     it("names the group", () => {
       plainRender(<ExistingContent entry={entry(disk())} />);
 
-      screen.getByText("physical volume of system");
+      screen.getByText(/LVM physical volume for the volume group .*system/);
     });
 
     it("says the group goes when the installation deletes it", () => {
       plainRender(<ExistingContent entry={entry(disk())} isDeleted />);
 
-      screen.getByText("physical volume of system");
-      screen.getByText("to be deleted");
+      expect(screen.getByRole("strong")).toHaveTextContent(
+        /^the whole volume group .*system.* will be deleted and its data lost$/,
+      );
     });
   });
 
@@ -109,14 +106,15 @@ describe("ExistingContent", () => {
     it("names the RAID", () => {
       plainRender(<ExistingContent entry={entry(disk())} />);
 
-      screen.getByText("member of md0");
+      screen.getByText(/Part of the RAID .*md0/);
     });
 
     it("says the RAID goes when the installation deletes it", () => {
       plainRender(<ExistingContent entry={entry(disk())} isDeleted />);
 
-      screen.getByText("member of md0");
-      screen.getByText("to be deleted");
+      expect(screen.getByRole("strong")).toHaveTextContent(
+        /^the whole RAID .*md0.* will be deleted and its data lost$/,
+      );
     });
   });
 

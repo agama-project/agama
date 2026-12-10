@@ -23,6 +23,7 @@
 import React from "react";
 import { sprintf } from "sprintf-js";
 import { MenuButtonItem } from "~/components/core/MenuButton";
+import Icon from "~/components/layout/Icon";
 import { deviceSize, isExistingBootPartition } from "~/components/storage/utils";
 import { useConfigModel, useSetSpacePolicy } from "~/hooks/model/storage/config-model";
 import configModel from "~/model/storage/config-model";
@@ -34,22 +35,14 @@ import type { Storage as System } from "~/model/system";
 type Decision = "keep" | "resizeIfNeeded" | "delete";
 
 /**
- * The three decisions a partition can carry.
- *
- * An explicit size to shrink to and a conditional delete are states the
- * configuration can hold, and they are still read elsewhere; neither is offered
- * here, because neither is a decision the reader can make anywhere else either.
+ * The decisions offered for a partition. The configuration can also hold a
+ * target size and a conditional delete, which are not offered.
  */
-const DECISIONS: Decision[] = ["keep", "resizeIfNeeded", "delete"];
+const DECISIONS: Decision[] = ["delete", "resizeIfNeeded", "keep"];
 
 /**
- * What a device's own rule allows each of its partitions, where the rule is one
- * for the whole device.
- *
- * The three answers are the same three a partition can carry on its own, said
- * once for every part rather than part by part. Custom has no answer here: it
- * is the answer that says there is none for the device, and each part gives its
- * own.
+ * The decision a device rule gives all its partitions. Custom has none, since
+ * then each partition has its own.
  */
 function decisionUnder(policy: ConfigModel.SpacePolicy): Decision | undefined {
   switch (policy) {
@@ -64,48 +57,49 @@ function decisionUnder(policy: ConfigModel.SpacePolicy): Decision | undefined {
   }
 }
 
-/**
- * The word for one decision, as the thing a reader asks for.
- *
- * An imperative, because this is what the menu offering it needs: a reader
- * picking "Delete" is telling the installer to. Where the same decision is only
- * being reported, the row says it as a state of affairs instead.
- */
+/** The menu label of a decision, as an imperative. */
 function decisionLabel(decision: Decision): TranslatedString {
   switch (decision) {
     case "keep":
-      // TRANSLATORS: offered on one partition already on a device: do nothing
-      // to it.
-      return _("Keep");
+      return _("Do not modify");
     case "resizeIfNeeded":
-      // TRANSLATORS: offered on one partition already on a device: allow it to
-      // be made smaller, should the installation run short of room.
       return _("Shrink if needed");
     case "delete":
-      // TRANSLATORS: offered on one partition already on a device: remove it.
       return _("Delete");
   }
 }
 
-function meaning(decision: Decision, partition: System.Device): TranslatedString {
+const DECISION_ICONS = {
+  keep: "do_not_touch",
+  resizeIfNeeded: "compress",
+  delete: "delete_sweep",
+} as const;
+
+/** What the decisions are about: a partition of a disk or a logical volume of a volume group. */
+type Kind = "partition" | "logicalVolume";
+
+function meaning(decision: Decision, partition: System.Device, kind: Kind): TranslatedString {
   switch (decision) {
     case "keep":
-      // TRANSLATORS: explains keeping one partition.
-      return _("All data is kept, not used by the new system.");
+      return _("Data will be kept, not used by the new system.");
     case "delete":
-      // TRANSLATORS: explains deleting one partition, and how much room that
-      // gives. %s is a size, such as "45 GiB".
+      if (kind === "logicalVolume") {
+        return sprintf(
+          // TRANSLATORS: %s is a size, such as "45 GiB".
+          _("Data will be lost, %s will be freed for new logical volumes."),
+          deviceSize(partition.block?.size),
+        );
+      }
+
       return sprintf(
-        _("Data is lost, %s is freed for new partitions."),
+        // TRANSLATORS: %s is a size, such as "45 GiB".
+        _("Data will be lost, %s will be freed for new partitions."),
         deviceSize(partition.block?.size),
       );
   }
 }
 
-/**
- * Whether the installer configures booting on the device at the given place,
- * whether it chose that device itself or the reader did.
- */
+/** Whether the installer configures booting on the given device. */
 function isBootDevice(
   config: ConfigModel.Config | null,
   collection: DeviceCollection,
@@ -117,11 +111,7 @@ function isBootDevice(
   return !!name && !!configModel.boot.hasDevice(config, name);
 }
 
-/**
- * How much shrinking one partition can free, as the machine reports it.
- *
- * Nothing where it cannot be shrunk, which is what tells the two cases apart.
- */
+/** How much shrinking a partition can free, or nothing when it cannot be shrunk. */
 function recoverableBy(partition: System.Device): number | undefined {
   const shrinking = partition.block?.shrinking;
   if (shrinking?.supported !== true || !shrinking.minSize) return undefined;
@@ -129,108 +119,96 @@ function recoverableBy(partition: System.Device): number | undefined {
   return partition.block.size - shrinking.minSize;
 }
 
-/**
- * The first reason the machine gives for not shrinking a partition, if any.
- *
- * One reason only, whatever the machine gives, for where there is room for a
- * single line. The reasons come translated and are shown as they come.
- */
+/** The first reason the system gives for not shrinking a partition, if any. */
 function shrinkReason(partition: System.Device): string | undefined {
   return partition.block?.shrinking?.reasons?.[0];
 }
 
 /**
- * Why a partition cannot be shrunk, in the machine's own words.
- *
- * The first reason only, as one sentence, since it sits under a menu item
- * where there is room for a line. None of it can be opened or closed: every
- * control added to a menu is one more stop for a keyboard and one more thing
- * to find.
- *
- * The reasons come translated and are shown as they come. Where the machine
- * gives none, a sentence of our own says so rather than leaving the reader
- * with no answer.
+ * Why a partition cannot be shrunk: the first reason the system gives, already
+ * translated, or a generic sentence when it gives none.
  */
-function ShrinkRefusal({ partition }: { partition: System.Device }): React.ReactNode {
+function ShrinkRefusal({
+  partition,
+  kind = "partition",
+}: {
+  partition: System.Device;
+  kind?: Kind;
+}): React.ReactNode {
   const reasons = partition.block?.shrinking?.reasons || [];
+  if (reasons[0]) return reasons[0];
 
-  // TRANSLATORS: why a partition cannot be allowed to shrink, where the
-  // machine says nothing more.
-  return reasons[0] || _("This partition cannot be made smaller.");
+  if (kind === "logicalVolume") {
+    return _("This logical volume cannot be made smaller.");
+  }
+
+  return _("This partition cannot be made smaller.");
 }
 
-/** The decision a partition carries today, read from its configuration entry. */
+/** The current decision of a partition, from its configuration entry. */
 function decisionOf(entry?: ConfigModel.Partition | ConfigModel.LogicalVolume): Decision {
   if (entry?.delete) return "delete";
   if (entry?.resizeIfNeeded) return "resizeIfNeeded";
   return "keep";
 }
 
-/** What one option says about itself, on this partition. */
+/** The description of an option for a given partition. */
 function descriptionOf(
   decision: Decision,
   partition: System.Device,
   refused: boolean,
   booting: boolean,
+  kind: Kind,
 ): React.ReactNode {
-  if (refused) return <ShrinkRefusal partition={partition} />;
+  if (refused) return <ShrinkRefusal partition={partition} kind={kind} />;
 
   if (decision === "keep" && booting && isExistingBootPartition(partition)) {
-    // TRANSLATORS: explains keeping one partition that the new system may
-    // need in order to start.
+    // TRANSLATORS: explains keeping a partition the new system may need to boot
     return _("May be used to boot the new system.");
   }
 
   const recoverable = decision === "resizeIfNeeded" && recoverableBy(partition);
   if (recoverable) {
-    // TRANSLATORS: explains allowing one partition to be made smaller, and
-    // how much room that can give at most. %s is a size, such as "45 GiB".
+    if (kind === "logicalVolume") {
+      return sprintf(
+        // TRANSLATORS: %s is a size, such as "45 GiB".
+        _("Data will be kept, up to %s may be freed for new logical volumes."),
+        deviceSize(recoverable),
+      );
+    }
+
     return sprintf(
-      _("Data is kept, up to %s may be freed for new partitions."),
+      // TRANSLATORS: %s is a size, such as "45 GiB".
+      _("Data will be kept, up to %s may be freed for new partitions."),
       deviceSize(recoverable),
     );
   }
 
-  return meaning(decision, partition);
+  return meaning(decision, partition, kind);
 }
 
 export type PartitionSpaceItemsProps = {
-  /** The partition these decide about, as the machine reports it. */
+  /** The partition, as the system reports it. */
   partition: System.Device;
-  /** Every partition the decision governs on this device, in the same terms. */
+  /** All partitions on the device the decision applies to. */
   governed: System.Device[];
-  /** The device's configuration entries, which carry the decisions made so far. */
+  /** The configuration entries of the device partitions. */
   entries: (ConfigModel.Partition | ConfigModel.LogicalVolume)[];
-  /** Where the entry is written. */
+  /** Where the device is in the configuration. */
   collection: DeviceCollection;
   index: number;
-  /** What the device's own rule allows every partition, where it has one. */
+  /** The decision of the device rule, when it has one. */
   rule?: Decision;
 };
 
 /**
- * What the installer may do to one partition, or to one logical volume, offered
- * where that is decided one at a time.
+ * The menu items to decide what the installer may do to a partition or a
+ * logical volume. A decision is a permission: "Shrink if needed" holds even
+ * when no shrinking happens.
  *
- * Menu items rather than a control of their own, in the same menu as everything
- * else the row can be told to do. A row offering two ways in asks the reader to
- * learn which of its own things live where; and a control sitting in a column
- * of its own gives a decision already written in the row's first column a
- * second place to be read.
- *
- * It is a permission rather than an instruction: "Shrink if needed" is the
- * whole truth about a partition the installer did not have to shrink.
- *
- * Every partition's decision is written back with the one being changed,
- * because the configuration clears them all before applying the list it is
- * given. Sending only the partition that changed would quietly undo every other
- * decision on the device. Where the device gives every partition the same
- * decision, that is the one each of the others carries on.
- *
- * An option that cannot apply stays offered and says why, reachable by keyboard.
- * Shrinking always says something about this partition in particular: how much
- * it can free, or why it cannot be shrunk. It is where a reader considering it
- * decides, whatever the device's own rule is.
+ * The decisions of all partitions are written back together, since the
+ * configuration replaces the whole list. An option that cannot apply stays
+ * offered, with the reason, and reachable by keyboard.
  */
 function usePartitionSpaceItems({
   partition,
@@ -243,6 +221,7 @@ function usePartitionSpaceItems({
   const setSpacePolicy = useSetSpacePolicy();
   const config = useConfigModel();
   const booting = isBootDevice(config, collection, index);
+  const kind: Kind = collection === "volumeGroups" ? "logicalVolume" : "partition";
 
   const entryFor = (device: System.Device) => entries.find((entry) => entry.name === device.name);
   const decisionFor = (device: System.Device) => rule || decisionOf(entryFor(device));
@@ -253,8 +232,13 @@ function usePartitionSpaceItems({
   let current = decisionFor(partition);
   if (current === "resizeIfNeeded" && !canShrink) current = "keep";
 
+  /* A partition the new system uses has no decision, but the entry that says
+     so. Choosing one drops that use, and the partition is decided with the rest. */
+  const isReused = Boolean(entryFor(partition)?.mountPath);
+
   const choose = (decision: Decision) => {
-    const actions = governed
+    const decided = isReused ? [...governed, partition] : governed;
+    const actions = decided
       .map((device) => ({
         deviceName: device.name,
         value: device.name === partition.name ? decision : decisionFor(device),
@@ -264,7 +248,11 @@ function usePartitionSpaceItems({
           action.value !== "keep",
       );
 
-    setSpacePolicy(collection, index, { type: "custom", actions });
+    setSpacePolicy(collection, index, {
+      type: "custom",
+      actions,
+      release: isReused ? partition.name : undefined,
+    });
   };
 
   return DECISIONS.map((decision) => {
@@ -273,10 +261,9 @@ function usePartitionSpaceItems({
     return (
       <MenuButtonItem
         key={decision}
-        isSelected={decision === current}
-        isDanger={decision === "delete"}
+        icon={<Icon size="md" name={DECISION_ICONS[decision]} />}
         isAriaDisabled={refused}
-        description={descriptionOf(decision, partition, refused, booting)}
+        description={descriptionOf(decision, partition, refused, booting, kind)}
         onClick={refused ? undefined : () => choose(decision)}
       >
         {decisionLabel(decision)}
@@ -286,7 +273,6 @@ function usePartitionSpaceItems({
 }
 
 export {
-  decisionLabel,
   decisionOf,
   decisionUnder,
   recoverableBy,

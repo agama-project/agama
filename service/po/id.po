@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-26 11:36+0000\n"
-"PO-Revision-Date: 2026-08-02 14:12+0000\n"
-"Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
+"POT-Creation-Date: 2026-11-26 12:57+0000\n"
+"PO-Revision-Date: 2026-12-03 09:13+0000\n"
+"Last-Translator: quratul aini <ummiqurratul@gmail.com>\n"
 "Language-Team: Indonesian <https://l10n.opensuse.org/projects/agama/agama-"
 "service-master/id/>\n"
 "Language: id\n"
@@ -17,7 +17,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.7.1\n"
+"X-Generator: Weblate 2026.12\n"
+
+#. Keep in sync with real Yast2::Popup
+#. at first construct agama question to display.
+#. NOTE: timeout is not supported.
+#. FIXME: what to do with richtext?
+#: service/lib/agama/autoyast/report_patching.rb:56
+msgid "Question"
+msgstr "Pertanyaan"
+
+#. NOTE: implement confirm if needed
+#: service/lib/agama/autoyast/report_patching.rb:101
+msgid "Password"
+msgstr "kata sandi"
 
 #. Implementation for the API method #Probe.
 #: service/lib/agama/dbus/storage/dasd.rb:65
@@ -43,41 +56,80 @@ msgid "Performing iSCSI discovery"
 msgstr "Melakukan penemuan iSCSI"
 
 #. Implementation for the API method #Install.
-#: service/lib/agama/dbus/storage/manager.rb:192
+#.
+#. @raise [RuntimeError] If there is an unexpected error or the user decides to abort, see
+#. bsc#1280006.
+#: service/lib/agama/dbus/storage/manager.rb:196
 msgid "Preparing bootloader proposal"
 msgstr "Mempersiapkan proposal bootloader"
 
-#: service/lib/agama/dbus/storage/manager.rb:195
+#: service/lib/agama/dbus/storage/manager.rb:199
 msgid "Preparing the storage devices"
 msgstr "Mempersiapkan perangkat penyimpanan"
 
-#: service/lib/agama/dbus/storage/manager.rb:198
+#: service/lib/agama/dbus/storage/manager.rb:203
 msgid "Writing bootloader sysconfig"
 msgstr "Menulis sysconfig bootloader"
 
 #. Implementation for the API method #Finish.
-#: service/lib/agama/dbus/storage/manager.rb:206
+#.
+#. @raise [RuntimeError] If there is an unexpected error or the user decides to abort.
+#: service/lib/agama/dbus/storage/manager.rb:213
 msgid "Finishing installation"
 msgstr "Penyelesaian instalasi"
 
 #. Implementation for the API method #Umount.
-#: service/lib/agama/dbus/storage/manager.rb:213
+#: service/lib/agama/dbus/storage/manager.rb:221
 msgid "Unmounting devices"
 msgstr "Melepas perangkat"
 
 #. after loading config try to apply it, so proper packages can be requested
 #. TODO: generate also new issue from configuration
-#: service/lib/agama/dbus/storage/manager.rb:252
+#: service/lib/agama/dbus/storage/manager.rb:261
 msgid "Activating storage devices"
 msgstr "Mengaktifkan perangkat penyimpanan"
 
-#: service/lib/agama/dbus/storage/manager.rb:255
+#: service/lib/agama/dbus/storage/manager.rb:264
 msgid "Probing storage devices"
 msgstr "Memeriksa perangkat penyimpanan"
 
-#: service/lib/agama/dbus/storage/manager.rb:258
+#: service/lib/agama/dbus/storage/manager.rb:267
 msgid "Applying storage configuration"
 msgstr "Menerapkan konfigurasi penyimpanan"
+
+#. Issue if a BLS bootloader is selected on a non-EFI or unsupported system.
+#.
+#. @return [Issue, nil]
+#: service/lib/agama/storage/bootloader_config_checker.rb:63
+#, c-format
+msgid "The bootloader '%s' cannot be installed on a non-EFI system."
+msgstr "bootleader%s' tidak dapat diinstal pada sistem non-Efi."
+
+#: service/lib/agama/storage/bootloader_config_checker.rb:71
+#, c-format
+msgid "The bootloader '%s' is not supported on this architecture."
+msgstr "bootloader %s tidak didukung pada arsitektur ini"
+
+#. Question to ask for LUKS activation
+#.
+#. @return [QuestionWithPassword]
+#: service/lib/agama/storage/callbacks/activate_luks.rb:83
+msgid "Encrypted device"
+msgstr "perangkat terenkripsi"
+
+#. Question to ask for multipath activation
+#.
+#. @return [Question]
+#: service/lib/agama/storage/callbacks/activate_multipath.rb:74
+msgid "Multipath activation"
+msgstr "aktivasi multipath"
+
+#. Question to ask to continue
+#.
+#. @return [Question]
+#: service/lib/agama/storage/callbacks/commit_error.rb:81
+msgid "Storage error"
+msgstr "kesalahan penyimpanan"
 
 #. Issue when the device has several users.
 #.
@@ -140,32 +192,30 @@ msgstr ""
 #. TRANSLATORS: %{crypt_method} is the identifier of the method to encrypt the device
 #. (e.g., "luks1", "random swap").
 #: service/lib/agama/storage/config_checkers/encryption.rb:95
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid "%{crypt_method} is not available in this system."
-msgstr "Metode enkripsi '%{crypt_method}' tidak tersedia di sistem ini."
+msgstr "%{crypt_method} tidak tersedia pada sistem ini."
 
 #. TRANSLATORS: %{crypt_method} is the identifier of the method to encrypt the device
 #. (e.g., "luks1", "random swap").
 #: service/lib/agama/storage/config_checkers/encryption.rb:112
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid "%{crypt_method} is not suitable for a device different to swap."
-msgstr ""
-"'%{crypt_method}' bukan metode yang cocok untuk mengenkripsi perangkat."
+msgstr "%{crypt_method} tidak sesuai untuk perangkat selain swap."
 
 #. TRANSLATORS: %{crypt_method} is the identifier of the method to encrypt the device
 #. (e.g., "luks1", "random swap") and %{bootloader} by a bootloader name (e.g.,
 #. "grub2").
 #: service/lib/agama/storage/config_checkers/encryption.rb:131
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid "%{crypt_method} is not suitable for the bootloader %{bootloader}."
-msgstr ""
-"'%{crypt_method}' bukan metode yang cocok untuk mengenkripsi perangkat."
+msgstr "%{crypt_method} tidak sesuai untuk bootloader %{bootloader}."
 
 #. TRANSLATORS: %s is replaced by a mount path (e.g., "/home").
 #: service/lib/agama/storage/config_checkers/filesystem.rb:75
 #, c-format
 msgid "Missing file system type for '%s'"
-msgstr "Tidak ada tipe sistem berkas untuk '%s'"
+msgstr "tipe sistem berkas hilang untuk '%s'"
 
 #. TRANSLATORS: %{filesystem} is replaced by a file system type (e.g., "Btrfs") and
 #. %{path} is replaced by a mount path (e.g., "/home").
@@ -191,7 +241,7 @@ msgstr "Tidak ada perangkat member MD RAID dengan alias '%s'"
 #. @return [Issue, nil]
 #: service/lib/agama/storage/config_checkers/md_raid.rb:115
 msgid "There is a MD RAID without level"
-msgstr "Ada MD RAID tanpa tingkat"
+msgstr "ada MD RAID tanpa level"
 
 #. Issue if the MD RAID does not contain enough member devices.
 #.
@@ -204,10 +254,9 @@ msgstr "Setidaknya %s perangkat diperlukan untuk %s"
 #. TRANSLATORS: 'method' is the identifier of the method to encrypt the device
 #. (e.g., 'luks1').
 #: service/lib/agama/storage/config_checkers/physical_volumes_encryption.rb:62
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid "%{method} is not suitable to encrypt the physical volumes."
-msgstr ""
-"'%{method}' bukanlah metode yang sesuai untuk mengenkripsi volume fisik."
+msgstr "%{method} tidak sesuai untuk mengenkripsi volume fisik."
 
 #. TRANSLATORS: %s is replaced by a device name (e.g., "/dev/vda").
 #: service/lib/agama/storage/config_checkers/search.rb:77
@@ -431,7 +480,7 @@ msgstr ""
 #. Text of the reason preventing to shrink because there is no content.
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:151
+#: service/lib/agama/storage/device_shrinking.rb:157
 msgid ""
 "Neither a file system nor a storage system was detected on the device. In "
 "case the device does contain a file system or a storage system that is not "
@@ -445,39 +494,66 @@ msgstr ""
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:162
+#: service/lib/agama/storage/device_shrinking.rb:168
 msgid "Shrinking is not supported by this device"
-msgstr "Penyusutan tidak didukung oleh perangkat ini"
+msgstr "pengecilan tidak didukung oleh perangkat ini"
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
-#: service/lib/agama/storage/finisher.rb:126
+#: service/lib/agama/storage/finisher.rb:130
 msgid "Copying important installation files to the target system"
 msgstr "Menyalin berkas instalasi penting ke sistem tujuan"
 
-#. Step to write the bootloader configuration
-#: service/lib/agama/storage/finisher.rb:161
+#. Constructor
+#.
+#. @param logger [Logger]
+#. @param questions_client [Agama::HTTP::Clients::Questions]
+#: service/lib/agama/storage/finisher.rb:174
 msgid "Installing bootloader"
 msgstr "Menginstal bootloader"
 
+#. Executes the bootloader installation.
+#.
+#. If the installation fails, it asks the user whether to retry,
+#. skip or abort the installation.
+#.
+#. @raise [StandardError] if the installation fails and the user chooses to abort.
+#: service/lib/agama/storage/finisher.rb:186
+msgid "Writing bootloader configuration failed."
+msgstr "Gagal menulis konfigurasi bootloader."
+
+#. Asks the user whether to retry, skip, or abort the installation.
+#.
+#. @param exception [Exception] Exception with details of the problem
+#. @return [Symbol] Action chosen by the user (:retry, :skip, :abort)
+#: service/lib/agama/storage/finisher.rb:219
+msgid ""
+"It was not possible to install the bootloader. You can try again or skip the "
+"bootloader installation completely. If you skip the bootloader installation "
+"your system might not boot."
+msgstr ""
+"boodloader tidak dapat diinstal. anda dapat mencobalagi atau "
+"melewatiinstalasi boadloadersepenuhnya,jika anda melewati instalasi "
+"bootloader, sistem anda mungkin tidak dapat boot."
+
 #. Step to finish the Y2Storage configuration
-#: service/lib/agama/storage/finisher.rb:178
+#: service/lib/agama/storage/finisher.rb:245
 msgid "Adjusting storage configuration"
 msgstr "Menyesuaikan konfigurasi penyimpanan"
 
 #. Step to finish the iSCSI configuration
-#: service/lib/agama/storage/finisher.rb:189
+#: service/lib/agama/storage/finisher.rb:259
 msgid "Adjusting iSCSI configuration"
 msgstr "Menyesuaikan konfigurasi iSCSI"
 
 #. Step to configure the file-system snapshots
-#: service/lib/agama/storage/finisher.rb:200
+#: service/lib/agama/storage/finisher.rb:271
 msgid "Configuring file systems snapshots"
 msgstr "Konfigurasi snapshot sistem berkas"
 
 #. Returns an issue if there is no candidate device for installation
 #.
 #. @return [Issue, nil]
-#: service/lib/agama/storage/manager.rb:316
+#: service/lib/agama/storage/manager.rb:323
 msgid "There is no suitable device for installation"
 msgstr "Tidak ada perangkat yang sesuai untuk instalasi"
 
@@ -498,12 +574,12 @@ msgid "A problem occurred while calculating the storage setup"
 msgstr "Terjadi masalah saat menghitung pengaturan penyimpanan"
 
 #. Step to copy the installation logs
-#: service/lib/agama/storage/umounter.rb:112
+#: service/lib/agama/storage/umounter.rb:108
 msgid "Copying logs"
 msgstr "Menyalin log"
 
 #. Step to unmount the target file-systems
-#: service/lib/agama/storage/umounter.rb:153
+#: service/lib/agama/storage/umounter.rb:149
 msgid "Unmounting storage devices"
 msgstr "Melepas perangkat penyimpanan"
 
@@ -526,6 +602,16 @@ msgstr "Perangkat zFCP %s tidak dapat diaktifkan"
 #, c-format
 msgid "The zFCP device %s cannot be deactivated"
 msgstr "Perangkat zFCP %s tidak dapat dinonaktifkan"
+
+#~ msgid ""
+#~ "Bootloader installation failed. Do you want to retry, skip or abort the "
+#~ "installation?"
+#~ msgstr ""
+#~ "Instalasi bootloader gagal. Apakah Anda ingin mencoba lagi, melewati "
+#~ "langkah ini, atau membatalkan instalasi?"
+
+#~ msgid "Failed to set default GRUB2 boot entry:"
+#~ msgstr "Gagal menetapkan entri boot default GRUB2:"
 
 #, perl-brace-format
 #~ msgid "Found unsupported elements in the AutoYaST profile: %{keys}."

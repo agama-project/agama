@@ -25,9 +25,12 @@ import MenuButton, { MenuButtonItem } from "~/components/core/MenuButton";
 import RowMenuToggle from "~/components/core/RowMenuToggle";
 import { useSetSpacePolicy } from "~/hooks/model/storage/config-model";
 import { _, TranslatedString } from "~/i18n";
+import Icon from "~/components/layout/Icon";
 import type { ConfigModel, DeviceCollection } from "~/model/storage/config-model";
 
 const POLICIES: ConfigModel.SpacePolicy[] = ["delete", "resize", "keep"];
+
+const ICONS = { delete: "delete_sweep", resize: "compress", keep: "do_not_touch" } as const;
 
 /** The title of each item. */
 function label(
@@ -37,33 +40,28 @@ function label(
 ): TranslatedString {
   switch (policy) {
     case "delete":
-      return someReused
-        ? isVolumeGroup
+      if (someReused) {
+        return isVolumeGroup
           ? _("Delete all logical volumes with no mount point")
-          : _("Delete all partitions with no mount point")
-        : isVolumeGroup
-          ? _("Delete all logical volumes")
-          : _("Delete all partitions");
+          : _("Delete all partitions with no mount point");
+      }
+      return isVolumeGroup ? _("Delete all logical volumes") : _("Delete all partitions");
     case "resize":
       return isVolumeGroup
         ? _("Shrink logical volumes if needed and possible")
         : _("Shrink partitions if needed and possible");
     case "keep":
-      return isVolumeGroup ? _("Keep all logical volumes") : _("Keep all partitions");
+      return isVolumeGroup ? _("Do not modify logical volumes") : _("Do not modify partitions");
   }
 }
 
-/**
- * Read under each item before it is taken, which is when it is worth knowing.
- * What it ends up doing to the device is said by the sentence beside the
- * menu.
- */
+/** The description of each item. */
 function meaning(policy: ConfigModel.SpacePolicy, isVg: boolean): TranslatedString {
   switch (policy) {
     case "delete":
-      // TRANSLATORS: description of "Delete all partitions". "Their" means the
-      // partitions or logical volumes (must fit both nouns).
-      return _("Their data is lost and their space is freed.");
+      // TRANSLATORS: description of "Delete all partitions". "Their" means the partitions or
+      // logical volumes (must fit both nouns).
+      return _("Their data will be lost and their space will be freed.");
     case "resize":
       return isVg
         ? // TRANSLATORS: description of "Shrink volume groups if needed and possible".
@@ -72,9 +70,9 @@ function meaning(policy: ConfigModel.SpacePolicy, isVg: boolean): TranslatedStri
           _("The size of some existing partitions may be reduced, keeping their data.");
     case "keep":
       return isVg
-        ? // TRANSLATORS: description of "Keep all logical volumes".
+        ? // TRANSLATORS: description of "Do not modify logical volumes".
           _("Only the currently available space will be used for new volumes.")
-        : // TRANSLATORS: description of "Keep all partitions".
+        : // TRANSLATORS: description of "Do not modify partitions".
           _("Only the currently available space will be used for new partitions.");
   }
 }
@@ -84,20 +82,17 @@ export type SpaceDecisionProps = {
   index: number;
   /** What the device allows its partitions today. */
   policy: ConfigModel.SpacePolicy;
-  /** Whether any of the partitions or logical volumes have an assigned mount point */
+  /** Whether any partition or logical volume has a mount point. */
   someReused?: boolean;
-  /** The element saying what happens to the partitions today. */
+  /** Id of the element saying what happens to the partitions. */
   describedBy?: string;
 };
 
 /**
- * Gives every part of a device the new system does not use the same action at
- * once: keep, shrink if needed and possible, or delete.
- *
- * A menu of actions, like the menu on each row of the partitions list. Its
- * items act when chosen and mark none as taken: what each part ends up with is
- * read in the sentence beside the menu and in the list. Parts the new system
- * uses keep what it does with them.
+ * A menu giving the same action to every partition or logical volume the new
+ * system does not use: keep, shrink if needed and possible, or delete. Its
+ * items act at once and none is marked as checked: the sentence beside it and
+ * the table say the result.
  */
 export default function SpaceDecision({
   collection,
@@ -109,19 +104,14 @@ export default function SpaceDecision({
   const setSpacePolicy = useSetSpacePolicy();
   const isVolumeGroup = collection === "volumeGroups";
 
-  /* Choosing what the device already allows changes nothing, so nothing is
-     written. */
+  /* Choosing the current policy changes nothing. */
   const choose = (next: ConfigModel.SpacePolicy) => {
     if (next !== policy) setSpacePolicy(collection, index, { type: next });
   };
 
   const name = isVolumeGroup
-    ? // TRANSLATORS: names a menu of actions applied to every logical volume
-      // of a volume group at once, to make room for the new system.
-      _("Actions for all logical volumes")
-    : // TRANSLATORS: names a menu of actions applied to every partition of a
-      // disk at once, to make room for the new system.
-      _("Actions for all partitions");
+    ? _("Actions for all logical volumes")
+    : _("Actions for all partitions");
 
   return (
     <MenuButton
@@ -129,7 +119,8 @@ export default function SpaceDecision({
       customToggle={
         <RowMenuToggle
           label={name}
-          icon="wand_stars"
+          icon="home_storage_gear"
+          hasTooltip
           size="sm"
           className="agm-inline-menu-toggle"
           aria-describedby={describedBy}
@@ -138,7 +129,7 @@ export default function SpaceDecision({
       items={POLICIES.map((value) => (
         <MenuButtonItem
           key={value}
-          isDanger={value === "delete"}
+          icon={<Icon size="md" name={ICONS[value]} />}
           description={meaning(value, isVolumeGroup)}
           onClick={() => choose(value)}
         >

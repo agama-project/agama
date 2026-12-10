@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-09 11:53+0000\n"
+"POT-Creation-Date: 2026-11-27 13:05+0000\n"
 "PO-Revision-Date: 2026-07-27 08:12+0000\n"
 "Last-Translator: Sophie Leroy <sophie@stoquart.com>\n"
 "Language-Team: French <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 2026.7.1\n"
 
-#: agama-autoinstall/src/auto_loader.rs:142
+#: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
 "Configuration cannot be applied because it is invalid or could not be "
 "reached."
@@ -27,32 +27,47 @@ msgstr ""
 "La configuration ne peut pas être appliquée, car elle n'est pas valide ou "
 "pas accessible."
 
-#: agama-autoinstall/src/questions.rs:47
+#: agama-autoinstall/src/auto_loader.rs:169
+#, fuzzy
+msgid "Configuration error"
+msgstr "Configuration en cours"
+
+#: agama-autoinstall/src/questions.rs:49
 msgid "Reload configuration"
 msgstr "Recharger la configuration"
 
-#: agama-autoinstall/src/questions.rs:48
+#: agama-autoinstall/src/questions.rs:50
 msgid "Skip and configure manually"
 msgstr "Ignorer et configurer manuellement"
 
-#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:371
+#: agama-autoinstall/src/questions.rs:79 agama-cli/src/config.rs:372
 msgid "Found unsupported elements in the AutoYaST profile:"
 msgstr ""
 
-#: agama-autoinstall/src/questions.rs:92
-#: agama-software/src/callbacks/install.rs:81
-msgid "Continue"
-msgstr "Continuer"
+#: agama-autoinstall/src/questions.rs:94
+#, fuzzy
+msgid "Load the profile"
+msgstr "Impossible de récupérer le profil"
 
-#: agama-autoinstall/src/questions.rs:93
-msgid "Abort"
+#: agama-autoinstall/src/questions.rs:95
+#: agama-software/src/callbacks/security.rs:120
+msgid "Skip"
+msgstr "Ignorer"
+
+#: agama-autoinstall/src/questions.rs:97
+msgid "Unsupported AutoYaST elements"
 msgstr ""
 
 #. TRANSLATORS: {0} is a URL
-#: agama-autoinstall/src/scripts.rs:135
+#: agama-autoinstall/src/scripts.rs:136
 msgid ""
 "It was not possible to load the script from {0}. Do you want to try again?"
 msgstr "Impossible de charger le script depuis {0}. Voulez-vous réessayer ?"
+
+#: agama-autoinstall/src/scripts.rs:139
+#, fuzzy
+msgid "Configuration script failed"
+msgstr "Configuration de l'accès à distance"
 
 #. TRANSLATORS: CLI help for: agama auth
 #: agama-cli/src/auth.rs:65
@@ -329,9 +344,11 @@ msgstr "Valider un profil à l'aide du schéma JSON"
 
 #. TRANSLATORS: CLI help for: agama config validate (details)
 #: agama-cli/src/config.rs:115
+#, fuzzy
 msgid ""
-"Schema is available at /usr/share/agama/schema/profile.schema.json Note: "
-"validation is always done as part of all other \"agama config\" commands."
+"Schema is available at /usr/share/agama/openapi/nightly/schemas/"
+"config.schema.json Note: validation is always done as part of all other "
+"\"agama config\" commands."
 msgstr ""
 "Le schéma est disponible dans /usr/share/agama/schema/profile.schema.json "
 "Remarque : la validation a toujours lieu dans le cadre de toutes les autres "
@@ -421,7 +438,7 @@ msgstr ""
 msgid "It is not a valid JSON file"
 msgstr "Il ne s'agit pas d'un fichier JSON valide"
 
-#: agama-cli/src/config.rs:434
+#: agama-cli/src/config.rs:435
 msgid "Ignoring the changes because the editor was closed with an error code."
 msgstr ""
 "Les modifications sont ignorées, car l'éditeur s'est fermé avec un code "
@@ -600,6 +617,11 @@ msgstr "Questions"
 msgid "Security"
 msgstr "Sécurité"
 
+#. TRANSLATORS: fallback for a scope not known to this client version
+#: agama-cli/src/monitor/ui.rs:77 agama-cli/src/monitor/ui/summary.rs:106
+msgid "Unknown"
+msgstr "Inconnu"
+
 #: agama-cli/src/monitor/ui/content.rs:64
 msgid "Installation complete."
 msgstr "Installation terminée."
@@ -668,6 +690,12 @@ msgstr "Emplacement"
 msgid "Value"
 msgstr "Valeur"
 
+#: agama-cli/src/monitor/ui/question.rs:413
+msgid ""
+"This question needs a kind of answer this client version does not support. "
+"Choosing an action below might not answer it as intended."
+msgstr ""
+
 #: agama-cli/src/monitor/ui/summary.rs:47
 msgid "Host: "
 msgstr "Hôte : "
@@ -717,7 +745,7 @@ msgstr "Configuration en cours"
 msgid "Finished"
 msgstr "Terminé"
 
-#: agama-cli/src/monitor/ui/summary.rs:118
+#: agama-cli/src/monitor/ui/summary.rs:119
 msgid "Not selected yet"
 msgstr "Pas encore sélectionné"
 
@@ -820,15 +848,28 @@ msgstr ""
 "Des questions restent sans réponse. Utilisez la commande \"agama monitor\" "
 "ou l'interface utilisateur web pour y répondre :"
 
+#: agama-files/src/runner.rs:152
+msgid "Failed to run a script"
+msgstr ""
+
 #. TRANSLATORS: %s is replaced by the script name.
-#: agama-files/src/service.rs:184
+#: agama-files/src/service.rs:183
 msgid "Failed to retrieve the script %s. Do you want to try again?"
 msgstr "Impossible de récupérer le script %s. Voulez-vous réessayer ?"
+
+#: agama-files/src/service.rs:186
+msgid "Script fetching error"
+msgstr ""
 
 #. TRANSLATORS: %s is replaced by the script name.
 #: agama-files/src/service.rs:208
 msgid "Failed to write the file %s. Do you want to try again?"
 msgstr "Impossible d'écrire le fichier %s. Voulez-vous réessayer ?"
+
+#: agama-files/src/service.rs:210
+#, fuzzy
+msgid "File write error"
+msgstr "Erreur de profil"
 
 #: agama-manager/src/actions.rs:78
 msgid "Prepare the system"
@@ -854,156 +895,177 @@ msgstr "Exécution des scripts de post-partitionnement"
 msgid "Installing software"
 msgstr "Installation du logiciel"
 
-#: agama-manager/src/actions.rs:174
+#: agama-manager/src/actions.rs:175
 msgid "Configuring the system"
 msgstr "Configuration du système"
 
-#: agama-manager/src/actions.rs:242
+#: agama-manager/src/actions.rs:250
 msgid "Finishing installation"
 msgstr "Finalisation de l'installation"
 
-#: agama-manager/src/actions.rs:271
+#: agama-manager/src/actions.rs:279
 msgid "Finalize installation"
 msgstr "Finaliser l'installation"
 
-#: agama-manager/src/actions.rs:346
+#: agama-manager/src/actions.rs:354
 msgid "Storing questions settings"
 msgstr "Stockage des paramètres des questions"
 
-#: agama-manager/src/actions.rs:357
+#: agama-manager/src/actions.rs:365
 msgid "Importing user files and scripts"
 msgstr "Importation des fichiers et scripts utilisateur"
 
-#: agama-manager/src/actions.rs:371
+#: agama-manager/src/actions.rs:379
 msgid "Running user pre-installation scripts"
 msgstr "Exécution des scripts de pré-installation utilisateur"
 
-#: agama-manager/src/actions.rs:386
+#: agama-manager/src/actions.rs:394
 msgid "Storing security settings"
 msgstr "Stockage des paramètres de sécurité"
 
-#: agama-manager/src/actions.rs:396
+#: agama-manager/src/actions.rs:404
 msgid "Configuring remote access"
 msgstr "Configuration de l'accès à distance"
 
-#: agama-manager/src/actions.rs:406
+#: agama-manager/src/actions.rs:414
 msgid "Setting up the hostname"
 msgstr "Configuration du nom d'hôte"
 
-#: agama-manager/src/actions.rs:416
+#: agama-manager/src/actions.rs:425
 msgid "Setting up the network proxy"
 msgstr "Configuration du proxy réseau"
 
-#: agama-manager/src/actions.rs:427
+#: agama-manager/src/actions.rs:436
 msgid "Setting up NTP"
 msgstr "Configuration de NTP"
 
-#: agama-manager/src/actions.rs:437
+#: agama-manager/src/actions.rs:446
 msgid "Storing localization settings"
 msgstr "Stockage des paramètres de localisation"
 
-#: agama-manager/src/actions.rs:447
+#: agama-manager/src/actions.rs:456
 msgid "Storing users settings"
 msgstr "Stockage des paramètres des utilisateurs"
 
-#: agama-manager/src/actions.rs:557
+#: agama-manager/src/actions.rs:569
 msgid "Configuring iSCSI devices"
 msgstr "Configuration des périphériques iSCSI"
 
-#: agama-manager/src/actions.rs:581
+#: agama-manager/src/actions.rs:594
 msgid "Configuring zFCP devices"
 msgstr "Configuration des périphériques zFCP"
 
-#: agama-manager/src/actions.rs:606
+#: agama-manager/src/actions.rs:620
 msgid "Configuring DASD devices"
 msgstr "Configuration des périphériques DASD"
 
-#: agama-manager/src/actions.rs:631
+#: agama-manager/src/actions.rs:646
 msgid "Setting up the network"
 msgstr "Configuration du réseau"
 
-#: agama-manager/src/actions.rs:661
+#: agama-manager/src/actions.rs:675
 msgid "Preparing the storage proposal"
 msgstr "Préparation de la proposition de stockage"
 
-#: agama-manager/src/actions.rs:690
+#: agama-manager/src/actions.rs:705
 msgid "Storing bootloader settings"
 msgstr "Stockage des paramètres du chargeur d'amorçage"
 
-#: agama-manager/src/actions.rs:723
+#: agama-manager/src/actions.rs:739
 msgid "Preparing the software proposal"
 msgstr "Préparation de la proposition de logiciel"
 
-#: agama-manager/src/actions.rs:753
+#: agama-manager/src/actions.rs:769
 msgid "Configuring SELinux"
 msgstr "Configuration de SELinux"
 
-#: agama-network/src/service.rs:511
+#: agama-network/src/service.rs:163
 msgid "Writing network configuration"
 msgstr "Écriture de la configuration réseau"
 
-#: agama-network/src/service.rs:512
+#: agama-network/src/service.rs:164
 msgid "Syncing the network service state"
 msgstr "Synchronisation de l'état du service réseau"
 
-#: agama-security/src/service.rs:226
+#: agama-security/src/service.rs:227
 msgid "Reject"
 msgstr "Rejeter"
 
-#: agama-security/src/service.rs:226
-#: agama-software/src/callbacks/security.rs:111
+#: agama-security/src/service.rs:227
+#: agama-software/src/callbacks/security.rs:120
 msgid "Trust"
 msgstr "Approuver"
 
-#: agama-security/src/service.rs:227
+#: agama-security/src/service.rs:229
+#, fuzzy
 msgid ""
-"Trying to import a self-signed certificate. Do you want to trust it and "
-"register the product?"
+"The registration server uses a self-signed certificate. Do you want to trust "
+"the certificate?"
 msgstr ""
 "Tentative d'importation d'un certificat auto-signé. Souhaitez-vous "
 "l'approuver et enregistrer le produit ?"
 
-#: agama-server/src/profile/web.rs:92
+#: agama-security/src/service.rs:234
+msgid "Self-signed certificate"
+msgstr ""
+
+#: agama-server/src/profile/web.rs:97
 msgid "Profile validation failed"
 msgstr "Échec de la validation du profil"
 
-#: agama-server/src/profile/web.rs:95
+#: agama-server/src/profile/web.rs:100
 msgid "Could not retrieve profile"
 msgstr "Impossible de récupérer le profil"
 
-#: agama-server/src/profile/web.rs:98
+#: agama-server/src/profile/web.rs:103
 msgid "Invalid profile encoding"
 msgstr "Encodage du profil non valide"
 
-#: agama-server/src/profile/web.rs:103
+#: agama-server/src/profile/web.rs:108
 msgid "Invalid profile request"
 msgstr "Demande de profil non valide"
 
-#: agama-server/src/profile/web.rs:106
+#: agama-server/src/profile/web.rs:111
 msgid "AutoYaST conversion failed"
 msgstr "Échec de la conversion AutoYaST"
 
-#: agama-server/src/server/web.rs:86
-msgid "Missing Language Tag"
-msgstr "Balise de langue manquante"
+#: agama-software/src/callbacks/commit_download.rs:46
+msgid "Package download failed"
+msgstr ""
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:95
 msgid "Ignore"
 msgstr "Ignorer"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
-#: agama-software/src/callbacks/install.rs:81
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:93
 msgid "Retry"
 msgstr "Réessayer"
 
-#: agama-software/src/callbacks/install.rs:78
-msgid "There was a problem running a package script."
-msgstr "Un problème est survenu lors de l'exécution d'un script de paquet."
+#: agama-software/src/callbacks/install.rs:55
+#, fuzzy
+msgid "Package installation error"
+msgstr "Début de l'installation des paquets"
+
+#: agama-software/src/callbacks/install.rs:83
+msgid ""
+"There was a problem running a package script. You can try running the script "
+"again or ignore the error and continue."
+msgstr ""
+
+#: agama-software/src/callbacks/install.rs:88
+msgid "Package script error"
+msgstr ""
+
+#: agama-software/src/callbacks/security.rs:68
+msgid "Unsigned file"
+msgstr ""
 
 #. TRANSLATORS: substituting: key ID, (key name), fingerprint
-#: agama-software/src/callbacks/security.rs:104
+#: agama-software/src/callbacks/security.rs:113
 msgid ""
 "The key {0} ({1}) with fingerprint {2} is unknown. Do you want to trust this "
 "key?"
@@ -1011,11 +1073,30 @@ msgstr ""
 "La clé {0} ({1}) avec l'empreinte {2} est inconnue. Voulez-vous approuver "
 "cette clé ?"
 
-#: agama-software/src/callbacks/security.rs:111
-msgid "Skip"
-msgstr "Ignorer"
+#: agama-software/src/callbacks/security.rs:119
+#: agama-software/src/callbacks/security.rs:160
+#, fuzzy
+msgid "Unknown GPG key"
+msgstr "Inconnu"
 
-#: agama-software/src/service.rs:296
+#: agama-software/src/callbacks/security.rs:203
+msgid "Signature check failed"
+msgstr ""
+
+#: agama-software/src/callbacks/security.rs:226
+msgid "Missing checksum"
+msgstr ""
+
+#: agama-software/src/callbacks/security.rs:248
+#, fuzzy
+msgid "Unknown checksum"
+msgstr "Inconnu"
+
+#: agama-software/src/callbacks/security.rs:267
+msgid "Wrong checksum"
+msgstr ""
+
+#: agama-software/src/service.rs:297
 msgid ""
 "Due to an internal error, it was not possible to create a software proposal."
 msgstr ""
@@ -1027,37 +1108,43 @@ msgid "Starting packages installation"
 msgstr "Début de l'installation des paquets"
 
 #: agama-software/src/zypp_server.rs:313
-msgid "Packages download and installation failed. Would you like to retry?"
+#, fuzzy
+msgid "Packages download and installation failed. Would you like to try again?"
 msgstr ""
 "Le téléchargement et l'installation des paquets ont échoué. Voulez-vous "
 "réessayer ?"
 
-#: agama-software/src/zypp_server.rs:367
+#: agama-software/src/zypp_server.rs:315
+#, fuzzy
+msgid "Packages installation failed"
+msgstr "L'installation a échoué."
+
+#: agama-software/src/zypp_server.rs:373
 msgid "Updating the list of repositories"
 msgstr "Mise à jour de la liste des dépôts"
 
-#: agama-software/src/zypp_server.rs:368
+#: agama-software/src/zypp_server.rs:374
 msgid "Refreshing metadata from the repositories"
 msgstr "Rafraîchissement des métadonnées à partir des dépôts"
 
-#: agama-software/src/zypp_server.rs:369
+#: agama-software/src/zypp_server.rs:375
 msgid "Calculating the software proposal"
 msgstr "Calcul de la proposition de logiciel"
 
-#: agama-software/src/zypp_server.rs:372
+#: agama-software/src/zypp_server.rs:378
 msgid "Registering the system"
 msgstr "Enregistrement du système"
 
 #. TRANSLATORS: %s is the alias of the repository.
-#: agama-software/src/zypp_server.rs:445
+#: agama-software/src/zypp_server.rs:456
 msgid "Could not remove the repository %s"
 msgstr "Impossible de supprimer le dépôt %s"
 
-#: agama-software/src/zypp_server.rs:465
+#: agama-software/src/zypp_server.rs:477
 msgid "Could not read the repositories"
 msgstr "Impossible de lire les dépôts"
 
-#: agama-software/src/zypp_server.rs:501
+#: agama-software/src/zypp_server.rs:513
 msgid ""
 "Failed to find the product in the repositories. You might need to register "
 "the system."
@@ -1065,68 +1152,77 @@ msgstr ""
 "Impossible de trouver le produit dans les dépôts. Vous devez peut-être "
 "enregistrer le système."
 
-#: agama-software/src/zypp_server.rs:504
+#: agama-software/src/zypp_server.rs:516
 msgid "Failed to find the product in the repositories."
 msgstr "Impossible de trouver le produit dans les dépôts."
 
-#: agama-software/src/zypp_server.rs:567
+#: agama-software/src/zypp_server.rs:579
 msgid "There are conflicts in the software selection"
 msgstr "Il existe des conflits dans la sélection de logiciels"
 
 #. TRANSLATORS: the first %s is the kind of resolvable (e.g., "package")
 #. and the second %s is the name of the resolvable.
-#: agama-software/src/zypp_server.rs:594
+#: agama-software/src/zypp_server.rs:606
 msgid "Could not select %s '%s' for installation"
 msgstr "Impossible de sélectionner %s '%s' pour installation"
 
-#: agama-software/src/zypp_server.rs:1012
+#: agama-software/src/zypp_server.rs:1024
 msgid "Failed to register the system"
 msgstr "Impossible d'enregistrer le système"
 
-#: agama-users/src/service.rs:178
+#: agama-users/src/service.rs:177
 msgid ""
 "Defining a user, setting the root password or a SSH public key is required"
 msgstr ""
 "Il est nécessaire de définir un utilisateur ou de configurer le mot de passe "
 "root ou une clé publique SSH"
 
-#: agama-users/src/service.rs:191
+#: agama-users/src/service.rs:190
 msgid "First user information is incomplete"
 msgstr "Les informations du premier utilisateur sont incomplètes"
 
-#: agama-utils/src/api/problem_details.rs:120
+#: agama-utils/src/api/problem_details.rs:129
 msgid "Schema validation failed"
 msgstr "Échec de la validation du schéma"
 
-#: agama-utils/src/api/problem_details.rs:122
+#: agama-utils/src/api/problem_details.rs:131
 msgid "The provided configuration does not match the required schema"
 msgstr "La configuration fournie ne correspond pas au schéma requis"
 
-#: agama-utils/src/api/problem_details.rs:131
+#: agama-utils/src/api/problem_details.rs:140
 msgid "Invalid JSON"
 msgstr "JSON non valide"
 
-#: agama-utils/src/api/problem_details.rs:139
+#: agama-utils/src/api/problem_details.rs:148
 msgid "Internal server error"
 msgstr "Erreur de serveur interne"
 
-#: agama-utils/src/api/problem_details.rs:147
+#: agama-utils/src/api/problem_details.rs:156
 msgid "Unauthorized"
 msgstr "Non autorisé"
 
 #: agama-utils/src/api/problem_details.rs:205
+msgid "An error occurred that this client version doesn't recognize"
+msgstr ""
+
+#: agama-utils/src/api/problem_details.rs:221
 msgid "Error:"
 msgstr "Erreur :"
 
-#: agama-utils/src/api/problem_details.rs:208
+#: agama-utils/src/api/problem_details.rs:224
 msgid "Details:"
 msgstr "Détails :"
 
-#: agama-utils/src/api/question.rs:342 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:252
+#, fuzzy
+msgid "Question"
+msgstr "Questions"
+
+#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Non"
 
-#: agama-utils/src/api/question.rs:342 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Oui"
 
@@ -1142,5 +1238,15 @@ msgstr "modèle"
 msgid "product"
 msgstr "produit"
 
-#~ msgid "Profile error"
-#~ msgstr "Erreur de profil"
+#~ msgid "Continue"
+#~ msgstr "Continuer"
+
+# TLABEL firewall_2002_03_14_2340__18
+#~ msgid "Abort"
+#~ msgstr "Interrompre"
+
+#~ msgid "There was a problem running a package script."
+#~ msgstr "Un problème est survenu lors de l'exécution d'un script de paquet."
+
+#~ msgid "Missing Language Tag"
+#~ msgstr "Balise de langue manquante"

@@ -17,10 +17,11 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { useCallback, useState } from "react";
+import React, { Suspense, useCallback, useState } from "react";
+import { Bullseye, CardBody, Spinner } from "@patternfly/react-core";
 import { clamp } from "radashi";
 import ResizeHandle from "~/components/core/ResizeHandle";
-import TerminalPane from "~/components/core/TerminalPane";
+import TerminalShell, { TerminalCloseButton } from "~/components/core/TerminalShell";
 import { useTerminal } from "~/context/terminal";
 import { useElementSize } from "~/hooks/use-element-size";
 import { _ } from "~/i18n";
@@ -39,6 +40,16 @@ const MIN_MAIN_HEIGHT = 320;
 const MIN_TERMINAL_HEIGHT = 200;
 // Height the terminal opens with the first time, before the user resizes it.
 const DEFAULT_TERMINAL_HEIGHT = 360;
+
+// Load the terminal component and its dependencies (including CSS) dynamically
+// when needed, do not include it in the default index.js file to save memory.
+const TerminalPane = React.lazy(
+  () =>
+    import(
+      /* webpackChunkName: "terminal" */
+      "~/components/core/TerminalPane"
+    ),
+);
 
 /**
  * App-shell layout that optionally docks the terminal panel below the
@@ -105,6 +116,18 @@ export default function TerminalDock({ children }: React.PropsWithChildren) {
     [terminalHeight, maxTerminalHeight, setHeight],
   );
 
+  // The panel frame shows up at once; only its body waits for the terminal.
+  const fallback = (
+    <TerminalShell actions={<TerminalCloseButton />}>
+      <CardBody isFilled>
+        <Bullseye>
+          {/* TRANSLATORS: accessible text while the terminal panel is loading */}
+          <Spinner aria-label={_("Loading terminal")} />
+        </Bullseye>
+      </CardBody>
+    </TerminalShell>
+  );
+
   return (
     <div ref={setContainer} className="agm-terminal-dock">
       <div className="agm-terminal-dock__main" hidden={isOpen && !enoughSpace}>
@@ -129,7 +152,9 @@ export default function TerminalDock({ children }: React.PropsWithChildren) {
             }
             style={terminalStyle}
           >
-            <TerminalPane enoughSpace={enoughSpace} />
+            <Suspense fallback={fallback}>
+              <TerminalPane enoughSpace={enoughSpace} />
+            </Suspense>
           </div>
         </>
       )}

@@ -32,10 +32,12 @@ import {
   usePartitionSpaceItems,
 } from "~/components/storage/device-details/partition-space";
 
+const mockSetSpacePolicy = jest.fn();
+
 jest.mock("~/hooks/model/storage/config-model", () => ({
   ...jest.requireActual("~/hooks/model/storage/config-model"),
   useConfigModel: () => null,
-  useSetSpacePolicy: () => jest.fn(),
+  useSetSpacePolicy: () => mockSetSpacePolicy,
 }));
 
 const GiB = 1024 ** 3;
@@ -109,16 +111,56 @@ describe("ShrinkRefusal", () => {
   });
 });
 
+describe("ShrinkRefusal on a logical volume", () => {
+  it("answers in terms of logical volumes where the machine gives no reason", () => {
+    plainRender(
+      <ShrinkRefusal
+        partition={partition({ supported: false, reasons: [] })}
+        kind="logicalVolume"
+      />,
+    );
+
+    screen.getByText("This logical volume cannot be made smaller.");
+  });
+
+  it("still shows the machine's reason", () => {
+    plainRender(
+      <ShrinkRefusal
+        partition={partition({ supported: false, reasons: ["The file system is full."] })}
+        kind="logicalVolume"
+      />,
+    );
+
+    screen.getByText("The file system is full.");
+  });
+});
+
 describe("usePartitionSpaceItems", () => {
   const shrinkable = { ...partition({ supported: true, minSize: 20 * GiB }), name: "/dev/vda2" };
   const unshrinkable = partition({ supported: false });
 
-  function Items({ part, rule }: { part: System.Device; rule?: Decision }) {
+  beforeEach(() => {
+    mockSetSpacePolicy.mockClear();
+  });
+
+  function Items({
+    part,
+    rule,
+    collection = "drives",
+    governed = [unshrinkable, shrinkable],
+    entries = [],
+  }: {
+    part: System.Device;
+    rule?: Decision;
+    collection?: "drives" | "volumeGroups";
+    governed?: System.Device[];
+    entries?: React.ComponentProps<typeof usePartitionSpaceItems>["entries"];
+  }) {
     const items = usePartitionSpaceItems({
       partition: part,
-      governed: [unshrinkable, shrinkable],
-      entries: [],
-      collection: "drives",
+      governed,
+      entries,
+      collection,
       index: 0,
       rule,
     });
@@ -132,20 +174,153 @@ describe("usePartitionSpaceItems", () => {
     );
   }
 
-  it("marks as taken the decision the device gives every partition", () => {
+  it("marks nothing as taken even if the decision matches the value", () => {
     installerRender(<Items part={shrinkable} rule="resizeIfNeeded" />);
 
-    expect(screen.getByRole("menuitem", { name: /^Shrink if needed/ })).toHaveClass(
+    expect(screen.getByRole("menuitem", { name: /^Shrink if needed/ })).not.toHaveClass(
       "pf-m-selected",
     );
   });
 
-  it("marks keeping as taken where shrinking is allowed but impossible", () => {
+  it("marks nothing as taken where shrinking is allowed by the user but impossible", () => {
     installerRender(<Items part={unshrinkable} rule="resizeIfNeeded" />);
 
-    expect(screen.getByRole("menuitem", { name: /^Keep/ })).toHaveClass("pf-m-selected");
+    expect(screen.getByRole("menuitem", { name: /^Do not modify/ })).not.toHaveClass(
+      "pf-m-selected",
+    );
     expect(screen.getByRole("menuitem", { name: /^Shrink if needed/ })).not.toHaveClass(
       "pf-m-selected",
     );
+  });
+
+  describe("on the logical volumes of a volume group", () => {
+    it("speaks of logical volumes when offering to delete", () => {
+      installerRender(<Items part={shrinkable} collection="volumeGroups" />);
+
+      expect(screen.getByRole("menuitem", { name: /^Delete/ })).toHaveTextContent(
+        "freed for new logical volumes",
+      );
+    });
+
+    it("speaks of logical volumes when offering to shrink", () => {
+      installerRender(<Items part={shrinkable} collection="volumeGroups" />);
+
+      expect(screen.getByRole("menuitem", { name: /^Shrink if needed/ })).toHaveTextContent(
+        "may be freed for new logical volumes",
+      );
+    });
+
+    it("says a logical volume cannot be made smaller, where it cannot", () => {
+      installerRender(<Items part={unshrinkable} collection="volumeGroups" />);
+
+      expect(screen.getByRole("menuitem", { name: /^Shrink if needed/ })).toHaveTextContent(
+        "This logical volume cannot be made smaller.",
+      );
+    });
+
+    it("keeps speaking of partitions on a disk", () => {
+      installerRender(<Items part={shrinkable} />);
+
+      expect(screen.getByRole("menuitem", { name: /^Delete/ })).toHaveTextContent(
+        "freed for new partitions",
+      );
+      expect(screen.getByRole("menuitem", { name: /^Shrink if needed/ })).toHaveTextContent(
+        "may be freed for new partitions",
+      );
+    });
+  });
+
+  describe("choosing for a partition the new system does not use", () => {
+    it("writes the decisions of the governed partitions, releasing nothing", async () => {
+      const { user } = installerRender(<Items part={shrinkable} />);
+      await user.click(screen.getByRole("menuitem", { name: /^Delete/ }));
+
+      expect(mockSetSpacePolicy).toHaveBeenCalledWith("drives", 0, {
+        type: "custom",
+        actions: [{ deviceName: "/dev/vda2", value: "delete" }],
+        release: undefined,
+      });
+    });
+  });
+
+  describe.each([
+    ["partition", "drives", "/dev/vda2"],
+    ["logical volume", "volumeGroups", "/dev/vda2"],
+  ] as const)("choosing for a reused %s", (_kind, collection, name) => {
+    /* Reused ones are not governed: the configuration stores their use. */
+    const entries = [{ name, mountPath: "/home" }];
+    const other = { ...unshrinkable, name: "/dev/vda3" };
+    const others = [other];
+
+    it("releases it and deletes it", async () => {
+      const { user } = installerRender(
+        <Items part={shrinkable} collection={collection} governed={others} entries={entries} />,
+      );
+      await user.click(screen.getByRole("menuitem", { name: /^Delete/ }));
+
+      expect(mockSetSpacePolicy).toHaveBeenCalledWith(collection, 0, {
+        type: "custom",
+        actions: [{ deviceName: name, value: "delete" }],
+        release: name,
+      });
+    });
+
+    it("releases it and shrinks it if needed", async () => {
+      const { user } = installerRender(
+        <Items part={shrinkable} collection={collection} governed={others} entries={entries} />,
+      );
+      await user.click(screen.getByRole("menuitem", { name: /^Shrink if needed/ }));
+
+      expect(mockSetSpacePolicy).toHaveBeenCalledWith(collection, 0, {
+        type: "custom",
+        actions: [{ deviceName: name, value: "resizeIfNeeded" }],
+        release: name,
+      });
+    });
+
+    it("releases it and keeps it, with no action of its own", async () => {
+      const { user } = installerRender(
+        <Items part={shrinkable} collection={collection} governed={others} entries={entries} />,
+      );
+      await user.click(screen.getByRole("menuitem", { name: /^Do not modify/ }));
+
+      expect(mockSetSpacePolicy).toHaveBeenCalledWith(collection, 0, {
+        type: "custom",
+        actions: [],
+        release: name,
+      });
+    });
+
+    it("keeps the decisions of the other partitions", async () => {
+      const decided = [{ name: other.name, delete: true }];
+      const { user } = installerRender(
+        <Items
+          part={shrinkable}
+          collection={collection}
+          governed={others}
+          entries={[...entries, ...decided]}
+        />,
+      );
+      await user.click(screen.getByRole("menuitem", { name: /^Shrink if needed/ }));
+
+      expect(mockSetSpacePolicy).toHaveBeenCalledWith(collection, 0, {
+        type: "custom",
+        actions: [
+          { deviceName: other.name, value: "delete" },
+          { deviceName: name, value: "resizeIfNeeded" },
+        ],
+        release: name,
+      });
+    });
+
+    it("marks nothing as taken", () => {
+      installerRender(
+        <Items part={shrinkable} collection={collection} governed={others} entries={entries} />,
+      );
+
+      screen.getAllByRole("menuitem").forEach((item) => {
+        expect(item).not.toHaveClass("pf-m-selected");
+      });
+    });
   });
 });

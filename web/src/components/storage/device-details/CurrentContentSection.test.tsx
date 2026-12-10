@@ -23,36 +23,30 @@
 import React from "react";
 import { screen, within } from "@testing-library/react";
 import { useSearchParams } from "react-router";
-import { installerRender, mockRoutes } from "~/test-utils";
+import { installerRender, mockNavigateFn, mockRoutes } from "~/test-utils";
+import { STORAGE as PATHS } from "~/routes/paths";
+import { generateEncodedPath } from "~/utils";
 import type { Storage as System } from "~/model/system";
 import type { ConfigModel, Partitionable } from "~/model/storage/config-model";
 import type { Entry } from "~/components/storage/device-details/entry";
+import { MenuButtonItem } from "~/components/core/MenuButton";
 import CurrentContentSection from "~/components/storage/device-details/CurrentContentSection";
 
 const mockAnnounce = jest.fn();
+const mockSpaceItems = jest.fn();
 
 jest.mock("~/context/announcer", () => ({
   ...jest.requireActual("~/context/announcer"),
   useAnnounce: () => mockAnnounce,
 }));
 
-/* Nothing the installer has worked out yet: every part reads as deleted. */
-jest.mock("~/components/storage/shared/use-devices-manager", () => ({
-  useDevicesManager: () => ({
-    stagingDevice: () => undefined,
-    hasNewFilesystem: () => false,
-    resizedDevices: () => [],
-  }),
-}));
-
 jest.mock("~/components/storage/device-details/partition-space", () => ({
   ...jest.requireActual("~/components/storage/device-details/partition-space"),
-  usePartitionSpaceItems: () => [],
+  usePartitionSpaceItems: (...args: unknown[]) => mockSpaceItems(...args),
 }));
 
 jest.mock("~/hooks/model/storage/config-model", () => ({
   ...jest.requireActual("~/hooks/model/storage/config-model"),
-  useDeletePartition: () => jest.fn(),
   useSetSpacePolicy: () => jest.fn(),
 }));
 
@@ -94,7 +88,7 @@ const options = () => screen.queryByRole("button", { name: "Actions for all part
 const summary = () =>
   document.getElementById(
     screen
-      .getByRole("button", { name: /^(Show|Hide) partitions? details$/ })
+      .getByRole("button", { name: /^(Show|Hide) details of existing partitions?$/ })
       .getAttribute("aria-describedby"),
   );
 
@@ -105,17 +99,28 @@ const cellsOf = (name: string) =>
 /** Renders the section and opens what its toggle puts away. */
 const renderShown = async (ui: React.ReactElement) => {
   const rendered = installerRender(ui);
-  await rendered.user.click(screen.getByRole("button", { name: "Show partitions details" }));
+  await rendered.user.click(
+    screen.getByRole("button", { name: "Show details of existing partitions" }),
+  );
   return rendered;
 };
 
+/** Stands for the decisions the row menus offer, which are tested with the hook giving them. */
+const spaceItems = () =>
+  ["Delete", "Shrink if needed", "Do not modify"].map((name) => (
+    <MenuButtonItem key={name}>{name}</MenuButtonItem>
+  ));
+
 describe("CurrentContentSection", () => {
+  beforeEach(() => {
+    mockSpaceItems.mockReturnValue([]);
+    mockNavigateFn.mockClear();
+  });
+
   it("sums up what happens to the partitions, with how many there are in bold", () => {
     installerRender(<CurrentContentSection entry={entry("delete")} subject={subject} />);
 
-    expect(summary()).toHaveTextContent(
-      "3 partitions: all will be deleted. Windows 11 will be lost.",
-    );
+    expect(summary()).toHaveTextContent("3 partitions: all will be deleted.");
     expect(within(summary()).getByText("3 partitions")).toHaveClass("pf-v6-u-font-weight-bold");
   });
 
@@ -139,10 +144,10 @@ describe("CurrentContentSection", () => {
       </>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Show partitions details" }));
+    await user.click(screen.getByRole("button", { name: "Show details of existing partitions" }));
     expect(screen.getByRole("status").textContent).toBe("expanded=content");
 
-    await user.click(screen.getByRole("button", { name: "Hide partitions details" }));
+    await user.click(screen.getByRole("button", { name: "Hide details of existing partitions" }));
     expect(screen.getByRole("status").textContent).toBe("");
   });
 
@@ -168,10 +173,163 @@ describe("CurrentContentSection", () => {
     const { user } = installerRender(
       <CurrentContentSection entry={group} subject={{ collection: "volumeGroups", index: 0 }} />,
     );
-    await user.click(screen.getByRole("button", { name: "Show logical volume details" }));
+    await user.click(
+      screen.getByRole("button", { name: "Show details of existing logical volume" }),
+    );
 
     screen.getByRole("columnheader", { name: "Logical volume" });
     expect(screen.queryByRole("columnheader", { name: "Partition" })).toBeNull();
+  });
+
+  describe("on the logical volumes of a volume group", () => {
+    const group = (logicalVolumes: ConfigModel.LogicalVolume[] = []): Entry => ({
+      config: {
+        vgName: "system",
+        name: "/dev/system",
+        spacePolicy: "keep",
+        logicalVolumes,
+      } as ConfigModel.VolumeGroup,
+      device: {
+        sid: 20,
+        name: "/dev/system",
+        class: "volumeGroup",
+        logicalVolumes: [
+          { ...partition(1), name: "/dev/system/root" },
+          { ...partition(2), name: "/dev/system/home" },
+        ],
+      } as System.Device,
+      name: "system",
+      isVolumeGroup: true,
+    });
+    const groupSubject = { collection: "volumeGroups" as const, index: 0 };
+    const showLogicalVolumes = async (ui: React.ReactElement) => {
+      const rendered = installerRender(ui);
+      await rendered.user.click(
+        screen.getByRole("button", { name: "Show details of existing logical volumes" }),
+      );
+      return rendered;
+    };
+
+    beforeEach(() => {
+      mockNavigateFn.mockClear();
+    });
+
+    it("offers to assign a mount point to one that is not used, in terms of logical volumes", async () => {
+      const { user } = await showLogicalVolumes(
+        <CurrentContentSection entry={group()} subject={groupSubject} />,
+      );
+      await user.click(screen.getByRole("button", { name: "Actions for root" }));
+
+      await user.click(screen.getByRole("menuitem", { name: /^Assign a mount point/ }));
+
+      expect(mockNavigateFn).toHaveBeenCalledWith({
+        pathname: generateEncodedPath(PATHS.volumeGroup.logicalVolume.reuse, {
+          id: "0",
+          deviceName: "/dev/system/root",
+        }),
+        search: expect.any(String),
+      });
+    });
+
+    it("does not mention partitions in the menu", async () => {
+      const { user } = await showLogicalVolumes(
+        <CurrentContentSection entry={group()} subject={groupSubject} />,
+      );
+      await user.click(screen.getByRole("button", { name: "Actions for root" }));
+
+      expect(within(screen.getByRole("menu")).queryByText(/partition/i)).toBeNull();
+    });
+
+    it("offers the same decisions and to edit one the new system uses", async () => {
+      mockSpaceItems.mockReturnValue(spaceItems());
+      const used = group([{ name: "/dev/system/home", mountPath: "/home" }]);
+      const { user } = await showLogicalVolumes(
+        <CurrentContentSection entry={used} subject={groupSubject} />,
+      );
+      await user.click(screen.getByRole("button", { name: "Actions for home" }));
+
+      expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual([
+        "Delete",
+        "Shrink if needed",
+        "Do not modify",
+        "EditModify how the logical volume is used",
+      ]);
+      expect(screen.queryByRole("menuitem", { name: /^Assign a mount point/ })).toBeNull();
+      expect(screen.queryByRole("menuitem", { name: /^Stop using/ })).toBeNull();
+    });
+
+    it("edits one the new system uses, by its mount point", async () => {
+      const used = group([{ name: "/dev/system/home", mountPath: "/home" }]);
+      const { user } = await showLogicalVolumes(
+        <CurrentContentSection entry={used} subject={groupSubject} />,
+      );
+      await user.click(screen.getByRole("button", { name: "Actions for home" }));
+      await user.click(screen.getByRole("menuitem", { name: /^Edit/ }));
+
+      expect(mockNavigateFn).toHaveBeenCalledWith({
+        pathname: generateEncodedPath(PATHS.volumeGroup.logicalVolume.edit, {
+          id: "0",
+          logicalVolumeId: "/home",
+        }),
+        search: expect.any(String),
+      });
+    });
+
+    it("offers no decision on a logical volume when decisions are fixed", async () => {
+      mockSpaceItems.mockReturnValue(spaceItems());
+      const { user } = await showLogicalVolumes(
+        <CurrentContentSection entry={group()} subject={groupSubject} fixedDecision="keep" />,
+      );
+      await user.click(screen.getByRole("button", { name: "Actions for root" }));
+
+      expect(screen.getAllByRole("menuitem")).toHaveLength(1);
+      screen.getByRole("menuitem", { name: /^Assign a mount point/ });
+    });
+  });
+
+  describe("on the partitions of a disk", () => {
+    const used = entry("custom", [{ name: "/dev/vdd2", mountPath: "/home" }]);
+
+    it("offers the same decisions and to edit one the new system uses", async () => {
+      mockSpaceItems.mockReturnValue(spaceItems());
+      const { user } = await renderShown(<CurrentContentSection entry={used} subject={subject} />);
+      await user.click(screen.getByRole("button", { name: "Actions for vdd2" }));
+
+      expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual([
+        "Delete",
+        "Shrink if needed",
+        "Do not modify",
+        "EditModify how the partition is used",
+      ]);
+      expect(screen.queryByRole("menuitem", { name: /^Stop using/ })).toBeNull();
+    });
+
+    it("edits one the new system uses, by its mount point", async () => {
+      const { user } = await renderShown(<CurrentContentSection entry={used} subject={subject} />);
+      await user.click(screen.getByRole("button", { name: "Actions for vdd2" }));
+      await user.click(screen.getByRole("menuitem", { name: /^Edit/ }));
+
+      expect(mockNavigateFn).toHaveBeenCalledWith({
+        pathname: generateEncodedPath(PATHS.editPartition, {
+          collection: "drives",
+          index: "0",
+          partitionId: "/home",
+        }),
+        search: expect.any(String),
+      });
+    });
+
+    it("offers only to edit one the new system uses when decisions are fixed", async () => {
+      mockSpaceItems.mockReturnValue(spaceItems());
+      const { user } = await renderShown(
+        <CurrentContentSection entry={used} subject={subject} fixedDecision="keep" />,
+      );
+      await user.click(screen.getByRole("button", { name: "Actions for vdd2" }));
+
+      expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual([
+        "EditModify how the partition is used",
+      ]);
+    });
   });
 
   it("speaks of one partition in the singular", () => {
@@ -179,7 +337,7 @@ describe("CurrentContentSection", () => {
       <CurrentContentSection entry={entry("delete", [], [partition(1)])} subject={subject} />,
     );
 
-    screen.getByRole("button", { name: "Show partition details" });
+    screen.getByRole("button", { name: "Show details of existing partition" });
   });
 
   it("keeps the partitions out of sight until asked for", async () => {
@@ -188,16 +346,15 @@ describe("CurrentContentSection", () => {
     );
 
     expect(screen.queryByRole("table")).toBeNull();
-    const toggle = screen.getByRole("button", { name: "Show partitions details" });
+    const toggle = screen.getByRole("button", { name: "Show details of existing partitions" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
 
     await user.click(toggle);
 
     screen.getByRole("table", { name: "Current content" });
-    expect(screen.getByRole("button", { name: "Hide partitions details" })).toHaveAttribute(
-      "aria-expanded",
-      "true",
-    );
+    expect(
+      screen.getByRole("button", { name: "Hide details of existing partitions" }),
+    ).toHaveAttribute("aria-expanded", "true");
   });
 
   it("offers giving every partition the same decision outside the table, open or not", async () => {
@@ -207,8 +364,7 @@ describe("CurrentContentSection", () => {
 
     options();
 
-    await user.click(screen.getByRole("button", { name: "Show partitions details" }));
-
+    await user.click(screen.getByRole("button", { name: "Show details of existing partitions" }));
     expect(screen.getByRole("table")).not.toContainElement(options());
   });
 
@@ -217,7 +373,7 @@ describe("CurrentContentSection", () => {
       <CurrentContentSection entry={entry("delete")} subject={subject} />,
     );
     await user.click(options());
-    await user.click(screen.getByRole("menuitem", { name: /^Keep all partitions/ }));
+    await user.click(screen.getByRole("menuitem", { name: /^Do not modify partitions/ }));
 
     screen.getByRole("table", { name: "Current content" });
   });
@@ -232,13 +388,11 @@ describe("CurrentContentSection", () => {
   it("describes the toggle with the summary", () => {
     installerRender(<CurrentContentSection entry={entry("delete")} subject={subject} />);
 
-    const toggle = screen.getByRole("button", { name: "Show partitions details" });
+    const toggle = screen.getByRole("button", { name: "Show details of existing partitions" });
 
     const description = document.getElementById(toggle.getAttribute("aria-describedby"));
 
-    expect(description).toHaveTextContent(
-      "3 partitions: all will be deleted. Windows 11 will be lost.",
-    );
+    expect(description).toHaveTextContent("3 partitions: all will be deleted.");
   });
 
   describe("when the partitions are given different decisions", () => {
@@ -253,9 +407,7 @@ describe("CurrentContentSection", () => {
     it("says what becomes of them", () => {
       installerRender(<CurrentContentSection entry={mixed} subject={subject} />);
 
-      expect(summary()).toHaveTextContent(
-        "3 partitions: 1 will be deleted. Windows 11 will be lost.",
-      );
+      expect(summary()).toHaveTextContent("3 partitions: 1 will be deleted.");
     });
   });
 
@@ -266,7 +418,7 @@ describe("CurrentContentSection", () => {
       installerRender(<CurrentContentSection entry={reusing} subject={subject} />);
 
       expect(summary()).toHaveTextContent(
-        '3 partitions: 2 will be deleted and 1 will be formatted. Windows 11 will be lost. "/home" will be formatted.',
+        "3 partitions: 2 will be deleted and 1 will be formatted.",
       );
     });
 
@@ -276,9 +428,7 @@ describe("CurrentContentSection", () => {
       ]);
       installerRender(<CurrentContentSection entry={keeping} subject={subject} />);
 
-      expect(summary()).toHaveTextContent(
-        '3 partitions: 2 will be deleted and 1 will be mounted unchanged. Windows 11 will be lost. "/home" will be mounted unchanged.',
-      );
+      expect(summary()).toHaveTextContent("3 partitions: 2 will be deleted and 1 will be mounted.");
     });
 
     it("still offers giving the others the same decision", async () => {
@@ -287,7 +437,7 @@ describe("CurrentContentSection", () => {
       );
       await user.click(options());
 
-      screen.getByRole("menuitem", { name: /^Keep all partitions/ });
+      screen.getByRole("menuitem", { name: /^Do not modify partitions/ });
     });
   });
 
@@ -298,9 +448,7 @@ describe("CurrentContentSection", () => {
     );
     await renderShown(<CurrentContentSection entry={reusingAll} subject={subject} />);
 
-    expect(summary()).toHaveTextContent(
-      /^3 partitions: all will be formatted\. .* will be formatted\.$/,
-    );
+    expect(summary()).toHaveTextContent("3 partitions: all will be formatted.");
     expect(options()).toBeNull();
   });
 
@@ -332,11 +480,40 @@ describe("CurrentContentSection", () => {
         <CurrentContentSection entry={entry("keep")} subject={subject} fixedDecision="delete" />,
       );
 
-      expect(summary()).toHaveTextContent(
-        "3 partitions: all will be deleted. Windows 11 will be lost.",
-      );
+      expect(summary()).toHaveTextContent("3 partitions: all will be deleted.");
       expect(options()).toBeNull();
       expect(screen.queryByRole("button", { name: /^Actions for/ })).toBeNull();
+    });
+  });
+
+  describe("on the free space of a device", () => {
+    const withFreeSpace = (filesystem?: ConfigModel.Filesystem): Entry => {
+      const base = entry("keep");
+      return {
+        ...base,
+        config: { ...base.config, filesystem },
+        device: base.device && {
+          ...base.device,
+          partitionTable: { type: "gpt", unusedSlots: [{ start: 100, size: 1024 ** 3 }] },
+        },
+      };
+    };
+
+    it("offers to use it if needed", async () => {
+      await renderShown(<CurrentContentSection entry={withFreeSpace()} subject={subject} />);
+
+      const [, , action] = cellsOf("Free space");
+      within(action).getByText("Use if needed");
+    });
+
+    it("does not offer to use it if all the content is going to be deleted", async () => {
+      await renderShown(
+        <CurrentContentSection entry={withFreeSpace()} subject={subject} fixedDecision="delete" />,
+      );
+
+      const [, , action] = cellsOf("Free space");
+      expect(within(action).queryByText("Use if needed")).toBeNull();
+      within(action).getByText("All the content of the device will be deleted");
     });
   });
 
@@ -373,7 +550,7 @@ describe("CurrentContentSection", () => {
       await renderShown(<CurrentContentSection entry={entry("resize")} subject={subject} />);
 
       const [, , action] = cellsOf("vdd1");
-      within(action).getByText("Keep");
+      within(action).getByText("None");
       within(action).getByText("Cannot be shrunk");
     });
 
@@ -388,18 +565,19 @@ describe("CurrentContentSection", () => {
       const [, , action] = cellsOf("vdd2");
       within(action).getByText("Shrink if needed");
       within(action).getByText("Up to 17.5 GiB may be freed");
+      expect(within(action).queryByRole("strong")).toBeNull();
     });
 
     it("says a deleted partition is deleted, without repeating its size", async () => {
       await renderShown(<CurrentContentSection entry={entry("delete")} subject={subject} />);
 
       const [content, , action] = cellsOf("vdd1");
-      within(action).getByText("Delete");
+      expect(within(action).getByRole("strong")).toHaveTextContent("Delete");
       expect(within(action).queryByText(/will be freed/)).toBeNull();
       within(content).getByText("Windows 11");
     });
 
-    it("says what a formatted partition becomes, and shows what it holds today as it is", async () => {
+    it("says where a formatted partition goes, and shows what it holds today as it is", async () => {
       await renderShown(
         <CurrentContentSection
           entry={entry("keep", [
@@ -410,8 +588,7 @@ describe("CurrentContentSection", () => {
       );
 
       const [content, , action] = cellsOf("vdd3");
-      within(action).getByText('Format for "/docs"');
-      within(action).getByText("As xfs");
+      expect(within(action).getByRole("strong")).toHaveTextContent('Format for "/docs"');
       expect(within(content).queryByText("xfs")).toBeNull();
     });
 

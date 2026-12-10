@@ -22,46 +22,30 @@
 
 import React from "react";
 import { Flex, FlexItem } from "@patternfly/react-core";
-import Text from "~/components/core/Text";
 
 export type SummaryWithActionsProps = {
-  /** What the section has to say, in one line. Shown in bold. */
+  /** A one-line summary. */
   summary: React.ReactNode;
-  /** An optional second line, explaining the summary or what can be done next. */
+  /** An optional second line. */
   detail?: React.ReactNode;
-  /** The ways to act on it, such as links to a form. Shown under the text. */
+  /** Actions shown under the text, such as links to a form. */
   actions?: React.ReactNode;
 };
 
 /**
- * A short statement in a section of the device panel, followed by the ways to
- * act on it.
- *
- * Meant for a section with little or nothing to list yet: a device the
- * installation does not use, a disk used only for booting, or a disk whose
- * partitions a volume group needs. It says where things stand in a bold line,
- * optionally explains it in a regular line under it, and puts the actions
- * last, aligned with the text.
- *
- * Not an empty state on purpose. A centred empty state draws the eye and moves
- * its actions to the middle of the section, while here the actions stay where
- * they are in every other section, at the start of the line under the content,
- * so a reader finds them in the same place whatever the device holds.
- *
- * The bold line is not a heading: the section already has one, and a heading
- * inside it would add a level to the outline for a single sentence. It is a
- * paragraph, read as part of the section.
+ * A short statement and its actions, for a section with little or nothing to
+ * list yet. A paragraph rather than an empty state, so the actions stay where
+ * other sections have them.
  *
  * @example
  * <SummaryWithActions
- *   summary={_("Not used by the installation yet")}
- *   detail={_("Add partitions to it, or format it whole for a single file system.")}
+ *   summary={_("Define some partitions or format the whole device.")}
  *   actions={
  *     <>
- *       <Link to={addPartitionPath} keepQuery variant="secondary" size="sm">
+ *       <Link to={addPartitionPath} keepQuery variant="link" isInline>
  *         {_("Add partition")}
  *       </Link>
- *       <Link to={formatPath} keepQuery variant="secondary" size="sm">
+ *       <Link to={formatPath} keepQuery variant="link" isInline>
  *         {_("Format device")}
  *       </Link>
  *     </>
@@ -72,9 +56,7 @@ export default function SummaryWithActions({ summary, detail, actions }: Summary
   return (
     <Flex direction={{ default: "column" }} gap={{ default: "gapMd" }}>
       <FlexItem>
-        <p>
-          <Text isBold>{summary}</Text>
-        </p>
+        <p>{summary}</p>
         {detail && <p>{detail}</p>}
       </FlexItem>
       {actions && (

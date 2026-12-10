@@ -52,7 +52,8 @@ const ROOT = {
   installation: "/installation",
   installationProgress: "/installation/progress",
   installationFinished: "/installation/finished",
-  installationExit: "/installation/exit",
+  installationReboot: "/installation/reboot",
+  installationShutdown: "/installation/shutdown",
   logs: "/api/private/download_logs",
   config: "/api/config",
 };
@@ -89,6 +90,7 @@ const STORAGE = {
     edit: "/storage/volume-groups/:id/edit",
     logicalVolume: {
       add: "/storage/volume-groups/:id/logical-volumes/add",
+      reuse: "/storage/volume-groups/:id/logical-volumes/:deviceName/use",
       edit: "/storage/volume-groups/:id/logical-volumes/:logicalVolumeId/edit",
     },
   },

@@ -20,27 +20,30 @@
  * find current contact information at www.suse.com.
  */
 
-import React from "react";
+import React, { createContext, useContext, useId } from "react";
 import { Flex, Title } from "@patternfly/react-core";
 import textStyles from "@patternfly/react-styles/css/utilities/Text/text";
-import {
-  useSectionBand,
-  useSectionIndent,
-  useSectionTitle,
-} from "~/components/storage/storage-page/playground-switches";
+
+const TitleIdContext = createContext<string | undefined>(undefined);
+
+/**
+ * The id of the enclosing section title, or undefined outside a section. Use it
+ * to name something after the section, with `aria-labelledby`.
+ */
+export function useDetailsSectionTitleId() {
+  return useContext(TitleIdContext);
+}
 
 export type DetailsSectionProps = {
-  /** What the section holds, such as "Current content". */
+  /** The section title, such as "Current content". */
   title: React.ReactNode;
-  /** What the section shows, such as a table or a sentence. */
+  /** The section content. */
   children: React.ReactNode;
 };
 
 /**
- * A part of the device details under its own heading.
- *
- * The heading is one level under the panel title, so screen reader users can
- * jump between the parts of the panel the same way sighted users scan them.
+ * A section of the device details, with a heading one level under the panel
+ * title.
  *
  * @example
  * <DetailsSection title={_("Current content")}>
@@ -48,25 +51,10 @@ export type DetailsSectionProps = {
  * </DetailsSection>
  */
 export default function DetailsSection({ title, children }: DetailsSectionProps) {
-  // PLAYGROUND: how the title stands apart from what it holds, from the console.
-  const titleStyle = useSectionTitle();
-  const band = useSectionBand();
-  const indent = useSectionIndent();
-
-  /* The content indented under its title, so it reads as held by the
-     section. */
+  const titleId = useId();
   return (
-    <Flex
-      component="section"
-      direction={{ default: "column" }}
-      gap={{ default: "gapMd" }}
-      className={`agm-details-section agm-details-section--${titleStyle} agm-details-section--band-${band} agm-details-section--indent-${indent}`}
-    >
-      <Title
-        headingLevel="h3"
-        size="md"
-        className={`agm-details-section__title ${textStyles.textColorBrand}`}
-      >
+    <Flex component="section" direction={{ default: "column" }} gap={{ default: "gapMd" }}>
+      <Title id={titleId} headingLevel="h3" size="md" className={textStyles.textColorBrand}>
         {title}
       </Title>
       <Flex
@@ -74,7 +62,7 @@ export default function DetailsSection({ title, children }: DetailsSectionProps)
         gap={{ default: "gapMd" }}
         className="agm-details-section__content"
       >
-        {children}
+        <TitleIdContext.Provider value={titleId}>{children}</TitleIdContext.Provider>
       </Flex>
     </Flex>
   );

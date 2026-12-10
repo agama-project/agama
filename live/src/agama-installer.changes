@@ -1,4 +1,163 @@
 -------------------------------------------------------------------
+Wed Dec  9 18:58:07 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Replace yast2-schema package with agama-autoyast-schema package
+  (gh#agama-project/agama#4266)
+
+-------------------------------------------------------------------
+Wed Dec  9 13:12:49 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Remove the tty workaround, it should not be needed after
+  refactoring the boot services. As a side effect it starts Agama
+  at tty3 instead of the usual tty2.
+
+-------------------------------------------------------------------
+Mon Dec  7 14:37:14 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Fixed a typo in the Avahi service configuration (the correct
+  HTTPS port is 443)
+
+-------------------------------------------------------------------
+Fri Nov 27 12:08:47 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Fix 32 bits build (gh#agama-project/agama#4319):
+  - Do not configure speech-dispatcher if not installed.
+  - Move brltty to the list of basic packages to install.
+
+-------------------------------------------------------------------
+Wed Nov 25 14:58:39 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Add Orca and brttly to the installation medium
+  (gh#agama-project/agama#2481, gh#agama-project/agama#4257).
+
+-------------------------------------------------------------------
+Mon Nov 23 12:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Optimize live boot dependencies and background services
+  (gh#agama-project/agama#4217):
+  - Terminate Plymouth on GDM start to prevent plymouth-quit-wait
+    from blocking the graphical target.
+  - Mask update-desktop-database, systemd-hwdb-update, and
+    wtmpdb-update-boot services on live media; pre-compile udev hwdb
+    at image build time.
+  - Add agama-info-generator to link agama-info-cmdline only when
+    inst.info= or agama.info= is present on kernel cmdline.
+  - Drop blocking agama-certificate-wait service in favor of dynamic
+    agetty reload.
+  - Run live-free-space service asynchronously.
+  - Mask redundant maintenance timers (backup-rpmdb, backup-sysconfig,
+    logrotate, fstrim, wtmpdb-rotate) on live media.
+- Switch initrd dracut compression from xz to zstd -19 for faster
+  decompression.
+- Drop password_from_iso and tagmedia checks from live-password to
+  avoid seeking optical media during boot.
+
+-------------------------------------------------------------------
+Thu Nov 19 08:50:10 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Display MOTD with documentation link
+  (gh#agama-project/agama#2190)
+- Fixed displaying two "welcome" messages in the console
+
+-------------------------------------------------------------------
+Fri Nov  6 14:06:28 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Move the root filesystem image from /LiveOS to
+  /boot/<arch>/LiveOS directory, it is arch dependant (bsc#1280041)
+- Check that the loaded kernel, initrd and the live root image
+  match together
+
+-------------------------------------------------------------------
+Fri Nov  6 13:05:49 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Use kernel-nvidia64kb package (bsc#1282794)
+
+-------------------------------------------------------------------
+Mon Nov  2 09:32:14 UTC 2026 - Michal Filka <mfilka@suse.com>
+
+- bsc#1289014
+  - disable gnome kiosk screensaver
+
+-------------------------------------------------------------------
+Tue Oct 27 16:04:15 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Drop the dependencies on the following packages:
+  - yast2-bootloader and yast2-reipl dependencies pulled in
+    by agama-yast (gh#agama-project/agama#4033).
+  - yast2-iscsi-client dependency pulled in by agama-yast
+    (gh#agama-project/agama#4032).
+  - yast2-s390 and yast2-cio dependencies pulled in by
+    agama-yast on s390x (gh#agama-project/agama#4026).
+
+-------------------------------------------------------------------
+Tue Oct 27 12:08:59 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Do not try to enable the spice-vdagentd service because it is
+  already activated via socket (gh#agama-project/agama#4104).
+
+-------------------------------------------------------------------
+Mon Oct 26 15:30:00 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Simplify booting the rescue mode, use a single "rescue=1" boot
+  option instead of passing many systemd specific boot options
+  (bsc#1275038)
+
+-------------------------------------------------------------------
+Mon Oct 26 14:44:46 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Added workaround for a plymouth/gdm bug where the active terminal
+  is switched back to tty1 console which makes the graphical
+  console with the running installer not visible (bsc#1270027)
+
+-------------------------------------------------------------------
+Thu Oct 22 09:44:07 UTC 2026 - José Iván López González <jlopez@suse.com>
+
+- Version 25
+
+-------------------------------------------------------------------
+Wed Oct  7 12:53:02 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Rename "Check Installation Medium" into "Check Medium & Install"
+  to make it more clear (bsc#1283085)
+
+-------------------------------------------------------------------
+Mon Oct  5 14:34:04 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Improved self-update cleanup to disable the added self-update
+  repositories also when the self-update fails or crashes.
+  (bsc#1254163)
+
+-------------------------------------------------------------------
+Wed Sep 30 12:48:23 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Reduce the installer image footprint by dropping unnecessary
+  transitive YaST dependencies pulled in by agama-yast
+  (gh#agama-project/agama#4001, gh#agama-project/agama#4003,
+  gh#agama-project/agama#4004).
+
+-------------------------------------------------------------------
+Mon Sep 28 08:50:52 UTC 2026 - Andreas Schwab <schwab@suse.de>
+
+- Add support for riscv64 (gh#agama-project/agama#3867)
+
+-------------------------------------------------------------------
+Thu Sep 24 14:03:15 UTC 2026 - Michal Filka <mfilka@suse.com>
+
+- bsc#1282603
+  - switched from 16.1 to 16.2 in kiwi build config
+
+-------------------------------------------------------------------
+Fri Sep 18 08:43:24 UTC 2026 - Santiago Zarate <santiago.zarate@suse.com>
+
+- Set default bootloader for MicroOS to systemd-boot (bsc#1277929)
+
+-------------------------------------------------------------------
+Wed Sep 16 11:50:51 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Add experimental support for 32 bit architectures which are in
+  TW ports (bsc#1266309)
+
+-------------------------------------------------------------------
 Thu Sep 10 18:49:38 UTC 2026 - Lubos Kocman <lubos.kocman@suse.com>
 
 - Use license.txt for English in license.opensuse

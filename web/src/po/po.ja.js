@@ -48,8 +48,14 @@ export default {
   "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
     "%1$s には起動に必要な設定済み LVM グループ '%2$s' とパーティションが含まれています"
   ],
+  "%1$s+%2$s+%3$s to move focus out": [
+    "フォーカスを外すには %1$s+%2$s+%3$s を押してください"
+  ],
   "%1$s, %2$s and [%3$d more]": [
     "%1$s, %2$s [さらに %3$d 個のアドレスがあります]"
+  ],
+  "%d Mb/s": [
+    "%d Mb/s"
   ],
   "%d NTP server": [
     "%d 個の NTP サーバ"
@@ -75,6 +81,12 @@ export default {
   "%d entries added, %d invalid.": [
     "%d 個の項目を追加しました。 %d 個の項目は正しくありませんでした。"
   ],
+  "%d entries added, %d not available, %d duplicates skipped.": [
+    "%d 個の項目を追加しました。 %d 個の項目は利用できませんでした。 %d 個の重複項目を読み飛ばしました。"
+  ],
+  "%d entries added, %d not available.": [
+    "%d 個の項目を追加しました。 %d 個の項目は利用できません。"
+  ],
   "%d entries added.": [
     "%d 個の項目を追加しました。"
   ],
@@ -86,6 +98,12 @@ export default {
   ],
   "%d mode available": [
     "%d 個のモードが利用可能です"
+  ],
+  "%d more": [
+    "さらに %d 個の項目があります"
+  ],
+  "%d options available.": [
+    "%d 個のオプションが利用可能です。"
   ],
   "%d other mode available": [
     "%d 個の他のモードが利用可能です"
@@ -101,6 +119,12 @@ export default {
   ],
   "%s - %s": [
     "%s - %s"
+  ],
+  "%s Gb/s": [
+    "%s Gb/s"
+  ],
+  "%s added but is invalid: %s. Select it to edit.": [
+    "%s を追加しましたが、正しくありません: %s 。編集するには選択してください。"
   ],
   "%s added but is invalid: %s. Select to edit.": [
     "%s を追加しましたが、正しくありません: %s 。編集するには選択してください。"
@@ -120,6 +144,9 @@ export default {
   "%s at portal %s does not exist or cannot be reached.": [
     "%s (ポータル %s 内) は存在していないか、相手に届きません。"
   ],
+  "%s cannot be a port of itself": [
+    "%s を自分自身のポートとして設定することはできません"
+  ],
   "%s disk": [
     "%s ディスク"
   ],
@@ -132,8 +159,14 @@ export default {
   "%s honors the browser and system preferences": [
     "%s を指定すると、ブラウザとシステムの設定に従うようになります"
   ],
+  "%s is already selected.": [
+    "%s は既に選択済みです。"
+  ],
   "%s is invalid: %s": [
     "%s が正しくありません: %s"
+  ],
+  "%s is not available.": [
+    "%s は利用できません。"
   ],
   "%s logo": [
     "%s ロゴ"
@@ -141,8 +174,14 @@ export default {
   "%s moved to input for editing.": [
     "%s を編集のため入力欄に移動しました。"
   ],
+  "%s moved to the text box for editing.": [
+    "%s を編集のためテキストボックスに移動しました。"
+  ],
   "%s removed.": [
     "%s を削除しました。"
+  ],
+  "%s shown in the list of options.": [
+    "%s はオプションの一覧内に表示されています。"
   ],
   "%s task active": [
     "%s 個の処理が動作中です"
@@ -168,6 +207,9 @@ export default {
   "(optional)": [
     "(任意)"
   ],
+  "(port of %s)": [
+    "(%s のポート)"
+  ],
   "(step %s of %s)": [
     "(ステップ %s / %s)"
   ],
@@ -180,26 +222,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "可能であれば、 %2$s の %1$s を %3$s 向けに作成します"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "可能であれば、少なくとも %2$s の %1$s を %3$s 向けに作成します"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "可能であれば、 %2$s から %3$s までの範囲で %1$s を %4$s 向けに作成します"
-  ],
   "A file system will be used for the whole device": [
     "ファイルシステムはデバイス全体を使用する"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "新しい %2$s に対して少なくとも %1$s を使用します"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "新しい %2$s に対して一般的なサイズ %1$s を使用します"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "新しい %3$s に対して一般的なサイズ %1$s から %2$s の範囲を使用します"
   ],
   "A logical volume may be deleted": [
     "論理ボリュームを削除するかもしれません"
@@ -227,6 +251,9 @@ export default {
   ],
   "Accept": [
     "受け入れる"
+  ],
+  "Accepted licenses": [
+    "受け入れ済みライセンス"
   ],
   "Action": [
     "処理"
@@ -339,8 +366,8 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "利用可能な全ての zFCP コントローラが有効化済みです。"
   ],
-  "Allow growing": [
-    "サイズ拡大を許可する"
+  "All values removed.": [
+    "すべての値を削除しました。"
   ],
   "Allow shrinking": [
     "サイズ縮小を許可する"
@@ -435,20 +462,8 @@ export default {
   "Automatic contrast": [
     "自動コントラスト"
   ],
-  "Available devices: %s": [
-    "利用可能なデバイス: %s"
-  ],
   "Back": [
     "戻る"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "システムのメモリサイズに応じて、 %2$s の %1$s を %3$s 向けに計画します"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "システムのメモリサイズに応じて、少なくとも %2$s の %1$s を %3$s 向けに計画します"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "システムのメモリサイズに応じて、 %2$s から %3$s までの範囲で %1$s を %4$s 向けに計画します"
   ],
   "Based on the mount point": [
     "マウントポイントをもとに設定します"
@@ -552,9 +567,6 @@ export default {
   "Cancel connection": [
     "接続のキャンセル"
   ],
-  "Cannot apply configuration": [
-    "設定を適用できません"
-  ],
   "Cannot be changed in remote installation": [
     "リモートインストールの場合は変更できません"
   ],
@@ -652,10 +664,16 @@ export default {
     "モードを選択"
   ],
   "Choose a product": [
-    "利用可能な %d 個の製品の中から選択してください"
+    "製品を選択してください"
   ],
   "Choose a volume group to define logical volumes": [
     "論理ボリュームを設定するボリュームグループを選択してください"
+  ],
+  "Choose devices or enter their names.": [
+    "デバイスを選択するかデバイス名を入力してください。"
+  ],
+  "Choose from %d available products": [
+    "利用可能な %d 個の製品の中から選択してください"
   ],
   "Choose whether to enable the root account.": [
     "root アカウントを有効化するかどうかを洗濯してください。"
@@ -665,6 +683,9 @@ export default {
   ],
   "Chosen by name": [
     "名前で選択"
+  ],
+  "Clear all": [
+    "すべて消去"
   ],
   "Clear all filters": [
     "全てのフィルタを消去"
@@ -689,6 +710,9 @@ export default {
   ],
   "Configuration from the network plus static addresses and gateway": [
     "ネットワーク側からの設定に加え、固定のアドレスとゲートウエイを設定します"
+  ],
+  "Configuration pre-scripts have been executed and may have modified your system. You can reboot or shut down, but any changes made by these scripts will not be undone.": [
+    "事前スクリプトを動作させたため、システムに修正が行われている可能性があります。ここからシステムを再起動したりシャットダウンしたりすることができますが、事前スクリプトが修正した内容は元には戻りません。"
   ],
   "Configuration read from the iSCSI Boot Firmware Table (iBFT). Initiator cannot be changed.": [
     "iSCSI Boot Firmware Table (iBFT) から読み込んだ設定です。イニシエータの設定は変更できません。"
@@ -795,11 +819,20 @@ export default {
   "Contrast": [
     "コントラスト"
   ],
+  "Controller": [
+    "コントローラ"
+  ],
+  "Copied": [
+    "コピーしました"
+  ],
+  "Copy to clipboard": [
+    "クリップボードにコピー"
+  ],
   "Copy to the clipboard": [
     "クリップボードにコピー"
   ],
-  "Could not authenticate against the server.": [
-    "サーバに対して認証できませんでした。"
+  "Could not authenticate against the server": [
+    "サーバに対して認証できませんでした"
   ],
   "Could not log in": [
     "ログインできませんでした"
@@ -819,11 +852,14 @@ export default {
   "Create another LVM volume group on %s": [
     "%s 内に他の LVM ボリュームグループを作成"
   ],
+  "Ctrl": [
+    "Ctrl"
+  ],
   "Curated sets of packages for common use cases and features to extend the system.": [
     "一般的な用途のほか、システムの機能拡張のために厳選したパッケージセットです。"
   ],
   "Current": [
-    "現在"
+    "維持する"
   ],
   "Current %s": [
     "現在の %s"
@@ -897,9 +933,6 @@ export default {
   "Default selection": [
     "既定の選択"
   ],
-  "Define a custom size": [
-    "独自のサイズを指定する"
-  ],
   "Define a new LVM on the disk": [
     "ディスクに対して新しい LVM を設定する"
   ],
@@ -969,9 +1002,6 @@ export default {
   "Discard changes": [
     "変更点を破棄する"
   ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "最大サイズの設定を破棄してシンプルな設定にして続ける"
-  ],
   "Disconnect": [
     "切断"
   ],
@@ -1022,6 +1052,15 @@ export default {
   ],
   "Do not use": [
     "使用しない"
+  ],
+  "Down arrow for options, Enter to add": [
+    "下矢印キーでオプション, Enter キーで追加することができます"
+  ],
+  "Down arrow for options, Enter to add, Delete to remove, arrow keys to navigate": [
+    "下矢印キーでオプション, Enter キーで追加, Delete キーで削除, 矢印キーで移動することができます"
+  ],
+  "Down arrow opens the list of options.": [
+    "下矢印キーを押すとオプション一覧を開くことができます。"
   ],
   "Download configuration": [
     "設定のダウンロード"
@@ -1104,14 +1143,8 @@ export default {
   "Encrypt the system": [
     "システムの暗号化"
   ],
-  "Encrypted Device": [
-    "暗号化されたデバイス"
-  ],
   "Encryption": [
     "暗号化"
-  ],
-  "Encryption Password": [
-    "暗号化パスワード"
   ],
   "Encryption is disabled": [
     "暗号化は無効化されています"
@@ -1122,8 +1155,14 @@ export default {
   "Encryption is enabled using TPM unlocking": [
     "暗号化は TPM 解錠を利用して有効化されています"
   ],
+  "Encryption password": [
+    "暗号化パスワード"
+  ],
   "Encryption settings": [
     "暗号化の設定"
+  ],
+  "Enter": [
+    "Enter"
   ],
   "Enter a hostname value.": [
     "ホスト名を入力してください。"
@@ -1140,20 +1179,41 @@ export default {
   "Enter a server URL": [
     "サーバ URL を入力してください"
   ],
-  "Enter or Tab to add": [
-    "Enter キーまたは Tab キーで追加します"
+  "Enter removes every value, Left arrow goes back to the text box.": [
+    "Enter キーでそれぞれの値を削除, 左矢印キーでテキストボックスに戻ることができます。"
   ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Enter キーまたは Tab キーで追加、 Backspace キーまたは Delete キーで削除、矢印キーで項目間を移動します"
+  "Enter selects or deselects an option, Escape closes the list.": [
+    "Enter キーでオプションの選択または選択解除を、 Escape キーで一覧を閉じることができます。"
   ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Enter キーまたは Tab キーで追加、 Backspace キーまたは Delete キーで削除、矢印キーで項目間の移動、 Escape キーで終了します"
+  "Enter shows a chosen value in the list or takes a written one back to the text box, Delete removes it, arrow keys move between values.": [
+    "Enter キーを押すと一覧内で選択された値を表示するか、書き込まれた内容をテキストボックスに戻すことができます。また、 Delete キーで削除を、矢印キーで値の間を移動することができます。"
+  ],
+  "Enter shows a value in the list, Delete removes it, arrow keys move between values.": [
+    "Enter キーを押すと一覧内の値を表示、 Delete キーで削除、矢印キーで値の間を移動することができます。"
+  ],
+  "Enter shows or hides the remaining values.": [
+    "Enter キーで残りの値を表示もしくは非表示にすることができます。"
+  ],
+  "Enter takes a value back to the text box, Delete removes it, arrow keys move between values.": [
+    "Enter キーを押すと値をテキストボックスに戻すことができます。 Delete キーで削除を、矢印キーで値の間を移動することができます。"
+  ],
+  "Enter to add": [
+    "Enter キーで追加します"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate": [
+    "Enter キーで追加、 Backspace キーまたは Delete キーで削除、矢印キーで項目間を移動します"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
+    "Enter キーで追加、 Backspace キーまたは Delete キーで削除、矢印キーで項目間の移動、 Escape キーで終了します"
   ],
   "Ethernet": [
     "イーサネット"
   ],
   "ExFAT": [
     "ExFAT"
+  ],
+  "Exit installation": [
+    "インストールの終了"
   ],
   "Expand if possible": [
     "可能であれば拡張する"
@@ -1314,9 +1374,6 @@ export default {
   "Hide technical details": [
     "技術詳細を隠す"
   ],
-  "Hide terminal": [
-    "端末を隠す"
-  ],
   "High": [
     "高"
   ],
@@ -1337,6 +1394,9 @@ export default {
   ],
   "Hostnames, IP addresses, or fully qualified domain names (FQDNs). E.g., pool.ntp.org": [
     "ホスト名／IP アドレス／完全修飾ドメイン名 (FQDN) のいずれかを入力します。例: pool.ntp.org"
+  ],
+  "I have read and accept the %s": [
+    "%s を受け入れます"
   ],
   "I have read and accept the [license] for %s": [
     "%s に対する [ライセンス] を受け入れます"
@@ -1392,7 +1452,7 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "不安な場合はいったんキャンセルして、 [ストレージ] 設定をご確認ください。"
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
     "このチェックを無効化したい場合は、カーネルのコマンドラインに \"inst.ay_check=0\" を指定してください"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
@@ -1590,8 +1650,8 @@ export default {
   "Language and region": [
     "言語と地域"
   ],
-  "Let the installer propose a sensible size": [
-    "インストーラに適切なサイズを提案させる"
+  "Left arrow reaches the %d values already added.": [
+    "左矢印キーを押すと追加済みの %d 個の値にアクセスできます。"
   ],
   "Let the installer set the size": [
     "インストーラに適切なサイズを設定させる"
@@ -1611,6 +1671,12 @@ export default {
   "Light color scheme": [
     "明るい色を使用するスキーム"
   ],
+  "Link": [
+    "リンク"
+  ],
+  "Link up": [
+    "リンクアップ"
+  ],
   "Linux command-line with administrative privileges on the installer system.": [
     "インストーラシステム内で動作し、管理者権限のある Linux コマンドラインです。"
   ],
@@ -1622,6 +1688,9 @@ export default {
   ],
   "Loading data...": [
     "データを読み込んでいます..."
+  ],
+  "Loading terminal": [
+    "端末を読み込んでいます"
   ],
   "Loading the installation repositories...": [
     "インストール用リポジトリを読み込んでいます..."
@@ -1749,6 +1818,9 @@ export default {
   "More": [
     "詳細"
   ],
+  "More actions": [
+    "その他の処理"
+  ],
   "More devices": [
     "その他のデバイス"
   ],
@@ -1857,6 +1929,9 @@ export default {
   "No DASD devices found in this machine.": [
     "このマシンには DASD デバイスが見つかりませんでした。"
   ],
+  "No IP configuration for this protocol": [
+    "このプロトコルに対して IP 設定を行いません"
+  ],
   "No LVM volume groups are available for selection.": [
     "選択可能な LVM ボリュームグループがありません。"
   ],
@@ -1931,6 +2006,15 @@ export default {
   ],
   "No information available yet": [
     "まだ情報はありません"
+  ],
+  "No link": [
+    "リンク無し"
+  ],
+  "No options match": [
+    "該当するオプションがありません"
+  ],
+  "No options match.": [
+    "該当するオプションはありません。"
   ],
   "No partitions will be automatically configured for booting.": [
     "起動用のパーティションを自動設定しません。"
@@ -2052,8 +2136,8 @@ export default {
   "Options for partition %s": [
     "パーティション %s のオプション"
   ],
-  "Package installation failed": [
-    "インストールのインストール失敗"
+  "Organization": [
+    "組織"
   ],
   "Parent device": [
     "親デバイス"
@@ -2109,9 +2193,6 @@ export default {
   "Password": [
     "パスワード"
   ],
-  "Password Required": [
-    "パスワードが必要です"
-  ],
   "Password and SSH Public Key": [
     "パスワードおよび SSH 公開鍵"
   ],
@@ -2129,6 +2210,9 @@ export default {
   ],
   "Password is required": [
     "パスワードを設定する必要があります"
+  ],
+  "Password needed": [
+    "パスワードが必要です"
   ],
   "Password visibility button": [
     "パスワード表示ボタン"
@@ -2168,6 +2252,9 @@ export default {
   ],
   "Potential data loss affecting at least %s": [
     "少なくとも %s に影響する潜在的なデータ削除が発生します"
+  ],
+  "Press %1$s or %2$s to type here, or %3$s to move on.": [
+    "ここに入力したい場合は %1$s キーまたは %2$s キーを、他の箇所に移動する場合は %3$s をそれぞれ押してください。"
   ],
   "Priority": [
     "優先度"
@@ -2273,9 +2360,6 @@ export default {
   ],
   "Registration": [
     "登録"
-  ],
-  "Registration certificate": [
-    "登録証明書"
   ],
   "Registration code": [
     "登録コード"
@@ -2448,6 +2532,12 @@ export default {
   "Select at least one disk.": [
     "少なくとも 1 つのディスクを選択してください。"
   ],
+  "Select bond ports": [
+    "ボンディングポートの選択"
+  ],
+  "Select bridge ports": [
+    "ブリッジポートの選択"
+  ],
   "Select device": [
     "デバイスの選択"
   ],
@@ -2471,6 +2561,9 @@ export default {
   ],
   "Select the controllers to activate": [
     "有効化するコントローラを選択してください"
+  ],
+  "Select the parent device": [
+    "親デバイスの選択"
   ],
   "Select the zFCP controllers to activate:": [
     "有効化する zFCP コントローラを選択してください:"
@@ -2535,6 +2628,9 @@ export default {
   "Several partitions will be deleted": [
     "いくつかのパーティションを削除する"
   ],
+  "Shift": [
+    "Shift"
+  ],
   "Show": [
     "表示"
   ],
@@ -2553,11 +2649,17 @@ export default {
   "Show more": [
     "表示を増やす"
   ],
+  "Show options": [
+    "オプションの表示"
+  ],
   "Show technical details": [
     "技術詳細を表示する"
   ],
-  "Show terminal": [
-    "端末を表示"
+  "Showing %d of %d values.": [
+    "%d/%d 個の値を表示しています。"
+  ],
+  "Showing all %d values.": [
+    "%d 個すべての値を表示しています。"
   ],
   "Shrink existing logical volumes": [
     "既存の論理ボリュームを縮小する"
@@ -2565,17 +2667,20 @@ export default {
   "Shrink existing partitions": [
     "既存のパーティションを縮小する"
   ],
+  "Shut down": [
+    "シャットダウン"
+  ],
   "Signal strength": [
     "信号強度"
   ],
   "Size": [
     "サイズ"
   ],
-  "Size modes": [
-    "サイズのモード"
-  ],
   "Skip to content": [
     "コンテンツに移動"
+  ],
+  "Skip to terminal": [
+    "端末に移動"
   ],
   "Software": [
     "ソフトウエア"
@@ -2627,6 +2732,9 @@ export default {
   ],
   "Something went wrong": [
     "何らかの問題が発生しました"
+  ],
+  "Space": [
+    "スペース"
   ],
   "Spanning Tree Protocol (STP)": [
     "スパニングツリープロトコル (STP)"
@@ -2706,6 +2814,9 @@ export default {
   "TPM sealing requires the new system to be booted directly.": [
     "TPM シーリングを使用するには、新しいシステムを直接起動する必要があります。"
   ],
+  "Tab": [
+    "Tab"
+  ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "下記に示すインストール設定をご確認のうえ、必要であれば調整してください。"
   ],
@@ -2714,6 +2825,9 @@ export default {
   ],
   "Target not found": [
     "ターゲットが見つかりません"
+  ],
+  "Technical details": [
+    "技術詳細"
   ],
   "Temporary name that may change after reboot or network changes": [
     "システムの再起動やネットワーク側の変更により変わりうる一時的な名前です"
@@ -2753,15 +2867,6 @@ export default {
   ],
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "新しい製品に対する既定値を適用するため、現在の設定が破棄されます。"
-  ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "現在の設定では %2$s の %1$s を作成する予定になります。"
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "現在の設定では少なくとも %2$s の %1$s を作成する予定になります。"
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "現在の設定では %2$s から %3$s までの %1$s を作成する予定になります。"
   ],
   "The current file system will be mounted at %s": [
     "現在のファイルシステムを %s にマウントします"
@@ -2823,9 +2928,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "ファイル %s には、ここまでにインストーラが実施した処理の記録が含まれています。インストール時に何らかの問題が発生した場合の解析に有用です。"
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "最終的なサイズは、連続した空き容量にあわせて拡大される可能性があります。"
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Trusted Platform Module (TPM) の設定の最後では、新しいシステムの初回起動時に暗号化されたデバイスを自動で解除するよう設定します。これを動作させるためには、マシンが新しいブートローダを直接起動するように設定しておく必要があります。"
   ],
@@ -2856,6 +2958,9 @@ export default {
   "The logical volume will also be deleted": [
     "論理ボリュームについても削除します"
   ],
+  "The loopback device cannot be a port": [
+    "ループバックデバイスをポートとして指定することはできません"
+  ],
   "The modal selector offers a simplified interface designed for quick and straightforward use, without overwhelming the user.": [
     "このモーダル型の選択ページは、迅速で分かりやすく、かつユーザを混乱させることのないシンプルなインターフェイスを提供します。"
   ],
@@ -2871,42 +2976,6 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "リポジトリ内には製品が見つかりませんでした。そのため、インストールを続行することができません。"
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "システムのメモリサイズと %2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "システムのメモリサイズと %2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "システムのメモリサイズと btrfs スナップショットの使用可否、そして %2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "システムのメモリサイズと btrfs スナップショットの使用可否、そして %2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "%2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "%2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "btrfs スナップショットの使用可否と %2$s 向けの個別ファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "btrfs スナップショットの使用可否と %2$s 向けの個別のファイルシステムの存在に応じて、 %1$s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "システムのメモリサイズと btrfs スナップショットの使用可否に応じて、 %s 向けのサイズを動的に調整します。"
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "btrfs スナップショットの使用可否に応じて、 %s 向けのサイズを動的に調整します。"
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "サイズを %s から %s までの範囲で設定していますが、この最大値の設定は本インターフェイスではサポートされていません。"
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "サイズは、数値の後に GiB (2 のべき乗で指定する場合) や GB (10 のべき乗で指定する場合) の形式で単位を付けて入力する必要があります。"
-  ],
   "The software selection could not be loaded.": [
     "ソフトウエア選択を読み込めませんでした。"
   ],
@@ -2919,6 +2988,9 @@ export default {
   "The system is rebooting": [
     "システムを再起動しています"
   ],
+  "The system is shutting down": [
+    "システムを再起動しています"
+  ],
   "The system will boot to a command-line interface.": [
     "インストール後のシステムではコマンドラインインターフェイスを使用することになります。"
   ],
@@ -2927,6 +2999,9 @@ export default {
   ],
   "The whole device will be used for %s": [
     "デバイス全体を %s 向けに使用する"
+  ],
+  "Then %1$s+%2$s+%3$s to move out.": [
+    "他の箇所に移動するには %1$s+%2$s+%3$s を押してください。"
   ],
   "There are %s deactivated zFCP controllers.": [
     "%s 個の無効化された zFCP コントローラがあります。"
@@ -3030,6 +3105,12 @@ export default {
   "Type": [
     "種類"
   ],
+  "Type to filter the options, or to write a value of your own.": [
+    "入力するとオプションを絞り込むことができます。独自のオプションを設定する場合は、値をそのまま入力してください。"
+  ],
+  "Type to filter the options.": [
+    "入力するとオプションを絞り込むことができます。"
+  ],
   "Unable to modify the settings": [
     "設定を変更できませんでした"
   ],
@@ -3054,9 +3135,6 @@ export default {
   "Unselect or activate them and try it again.": [
     "これらのデバイスを選択から外すか、もしくは有効化してからやり直してください。"
   ],
-  "Unsupported AutoYaST elements": [
-    "サポートされていない AutoYaST 要素"
-  ],
   "Unused space": [
     "未使用の領域"
   ],
@@ -3066,8 +3144,8 @@ export default {
   "Update available disks and activate crypt devices": [
     "利用可能なディスクの更新と暗号化デバイスの有効化"
   ],
-  "Use %s": [
-    "%s を使用します"
+  "Use \"%s\"": [
+    "\"%s\" を使用します"
   ],
   "Use LVM volume group %s": [
     "LVM ボリュームグループ %s の使用"
@@ -3204,6 +3282,9 @@ export default {
   "Use this to reproduce this installation later using the installer command-line interface or the unattended mode.": [
     "インストーラのコマンドラインや無人モードを利用して、今回と同じインストールを再度実施することができるようになります。"
   ],
+  "Used by": [
+    "使用済み"
+  ],
   "User name": [
     "ユーザ名"
   ],
@@ -3233,9 +3314,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "%s キーボードレイアウトを使用しています"
-  ],
-  "Using [%s] keyboard layout": [
-    "[%s] キーボードレイアウトを使用しています"
   ],
   "Using a hashed password.": [
     "ハッシュ化されたパスワードを使用します。"
@@ -3339,6 +3417,9 @@ export default {
   "You can safely close this window.": [
     "このウインドウは閉じてかまいません。"
   ],
+  "You can safely reboot or shut down the system. No changes have been made to your disks, and your current installation setup will be canceled.": [
+    "システムを再起動またはシャットダウンして問題有りません。ディスクには一切変更が行われていませんので、ここまでに設定したインストール設定は完全にキャンセルされることになります。"
+  ],
   "You may want to discard the current settings and start from scratch with a simple configuration.": [
     "現在の設定を破棄してシンプルな設定からやり直すこともできます。"
   ],
@@ -3353,9 +3434,6 @@ export default {
   ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] が有効化されています"
-  ],
-  "approx. %s": [
-    "おおよそ %s"
   ],
   "at least %s": [
     "少なくとも %s"
@@ -3374,12 +3452,6 @@ export default {
   ],
   "immutable Btrfs": [
     "不変性を持つ btrfs"
-  ],
-  "logical volume": [
-    "論理ボリューム"
-  ],
-  "partition": [
-    "パーティション"
   ],
   "reset to defaults": [
     "既定値に戻す"

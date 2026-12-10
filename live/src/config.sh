@@ -9,6 +9,8 @@ test -f /.profile && . /.profile
 # greeting
 echo "Configure image: [$kiwi_iname]..."
 
+arch=$(uname -m)
+
 # setup baseproduct link
 suseSetupProduct
 
@@ -24,6 +26,33 @@ Image type:    $kiwi_type
 Source URL:    %SOURCEURL%
 EOF
 
+# create MOTD
+mkdir -p /etc/motd.d
+# the default documentation URL
+DOC_URL="https://agama-project.github.io"
+
+# read os-release in a subshell to avoid polluting the environment
+if [ "$(. /etc/os-release && echo "$ID")" = "sles" ]; then
+  # in SLES use the documentation URL from the os-release file if present
+  DOC_URL=$(. /etc/os-release && echo "${DOCUMENTATION_URL:-$DOC_URL}")
+fi
+cat << EOF > /etc/motd.d/40-agama
+
+Welcome to Agama installer!
+To interact with the installer use the "agama" command,
+see more details with "agama --help", or check the documentation at
+$DOC_URL
+
+EOF
+
+# remove the "Welcome to openSUSE ..." or "Welcome to SUSE Linux Enterprise Server ..."
+# messages, we display our own "Welcome to Agama installer ..." text
+rm -rf /usr/lib/issue.d/10-openSUSE.issue
+rm -rf /usr/lib/issue.d/10-SUSE.issue
+# remove also the extra separators, the space is too big
+rm -rf /usr/lib/issue.d/90-openSUSE.issue
+rm -rf /usr/lib/issue.d/90-SUSE.issue
+
 # for reproducible builds:
 echo -n > /var/log/alternatives.log
 sed -i 's/# AutoInstalled generated.*/# AutoInstalled generated in kiwi reproducible build/' /var/lib/zypp/AutoInstalled # drop timestamp
@@ -38,19 +67,22 @@ fi
 rm -f /etc/zypp/repos.d/*.disabled
 
 # import the openSUSE keys, but check if there is any
-if stat -t /usr/lib/rpm/gnupg/keys/*.asc 2>/dev/null 1>/dev/null; then
+if stat -t /usr/lib/rpm/gnupg/keys/*.asc 2> /dev/null 1> /dev/null; then
   rpm --import /usr/lib/rpm/gnupg/keys/*.asc
 fi
 
-if [ $(rpm -q --provides libzypp | grep -q 'libzypp(econf)'; echo $?) -eq 0 ]; then
-# A new enough version of libzypp is in use which supports UAPI configuration. Configure a drop-in conf
-cat <<EOF > /etc/zypp/zypp.conf.d/90-agama.conf
+if [ $(
+  rpm -q --provides libzypp | grep -q 'libzypp(econf)'
+  echo $?
+) -eq 0 ]; then
+  # A new enough version of libzypp is in use which supports UAPI configuration. Configure a drop-in conf
+  cat << EOF > /etc/zypp/zypp.conf.d/90-agama.conf
 [main]
 download.connect_timeout = 20
 EOF
 else
-# decrease the libzypp timeout to 20 seconds (the default is 60 seconds)
-sed -i -e "s/^\s*#\s*download.connect_timeout\s*=\s*.*$/download.connect_timeout = 20/" /etc/zypp/zypp.conf
+  # decrease the libzypp timeout to 20 seconds (the default is 60 seconds)
+  sed -i -e "s/^\s*#\s*download.connect_timeout\s*=\s*.*$/download.connect_timeout = 20/" /etc/zypp/zypp.conf
 fi
 
 # combustion requires fstab file, create a dummy one
@@ -67,7 +99,6 @@ systemctl enable agama-autoinstall.service
 systemctl enable agama-hostname.service
 systemctl enable agama-proxy-setup.service
 systemctl enable agama-certificate-issue.path
-systemctl enable agama-certificate-wait.service
 systemctl enable agama-cmdline-process.service
 systemctl enable agama-welcome-issue.service
 systemctl enable agama-avahi-issue.service
@@ -83,15 +114,31 @@ systemctl enable live-root-shell.service
 systemctl enable live-self-update.service
 
 systemctl enable checkmedia.service
-systemctl enable qemu-guest-agent.service
+test -f /usr/lib/systemd/system/qemu-guest-agent.service && systemctl enable qemu-guest-agent.service
 systemctl enable setup-systemd-proxy-env.path
 test -f /usr/lib/systemd/system/gdm.service && systemctl enable gdm.service
-test -f /usr/lib/systemd/system/spice-vdagentd.service && systemctl enable spice-vdagentd.service
 systemctl enable zramswap
 
+# braille display support for Orca, triggered on device hotplug via udev
+#
+# /run/brltty is the default writable-directory, but /run is mounted as
+# nodev, so brltty cannot create the device file it needs there. Use
+# /var/lib/brltty instead.
+sed -i -E 's|^#?(writable-directory)[[:space:]]+.*|\1 /var/lib/brltty|' /etc/brltty.conf
+# the SUSE default authenticates BrlAPI clients (e.g. Orca) via polkit, but
+# polkit is not part of this image. The graphical session Orca runs in is
+# always the root account (see /var/lib/AccountsService/users/root), so
+# authenticate by Unix user instead, which needs no extra daemon.
+sed -i -E 's|^#?(api-parameters Auth)=.*|\1=user:root|' /etc/brltty.conf
+systemctl enable brltty.path
+
 # set the default target
+arch=$(uname -m)
 if [[ "$kiwi_profiles" == *MINI* ]]; then
   # the MINI images do not include graphical environment
+  systemctl set-default multi-user.target
+elif [[ "$arch" == armv* || "$arch" == i?86 ]]; then
+  # experimental support for these architectures (no Firefox, etc)
   systemctl set-default multi-user.target
 else
   systemctl set-default graphical.target
@@ -101,13 +148,26 @@ fi
 systemctl disable snapper-cleanup.timer
 systemctl disable snapper-timeline.timer
 
-# disable unused services
-systemctl disable YaST2-Firstboot.service
-systemctl disable YaST2-Second-Stage.service
+# Disable desktop file MIME cache updates (not needed in kiosk mode, saves ~2.8s at boot)
+systemctl mask update-desktop-database.service
+
+# Prevent hardware database updates at boot (pre-compiled below, saves ~1.0s at boot)
+systemctl mask systemd-hwdb-update.service
+
+# Disable boot session/login accounting (not needed on live media, saves ~840ms at boot)
+systemctl mask wtmpdb-update-boot.service
+
+# Disable long-term maintenance timers on short-lived live installer media
+for t in backup-rpmdb.timer backup-sysconfig.timer logrotate.timer fstrim.timer wtmpdb-rotate.timer; do
+  systemctl mask $t
+done
 
 # Prevent premature activation of LVM (bsc#1246133)
 systemctl mask lvm2-monitor.service
-sed -i 's:# event_activation = 1:event_activation = 0:' /etc/lvm/lvm.conf
+if [[ -f /etc/lvm/lvm.conf ]]; then
+  echo "disabling lvm event_activation"
+  sed -i 's:# event_activation = 1:event_activation = 0:' /etc/lvm/lvm.conf
+fi
 
 # Prevent premature assembly of MD RAIDs (bsc#1245159)
 touch /etc/udev/rules.d/64-md-raid-assembly.rules
@@ -127,7 +187,7 @@ if [[ "$kiwi_profiles" == *SUSE_SLE_16* ]]; then
   echo "Configuring the installer self-update..."
   # read the self-update configuration variables
   . /usr/lib/live-self-update/conf.sh
-  mkdir -p  "$CONFIG_DIR"
+  mkdir -p "$CONFIG_DIR"
   # the default registration server (SCC) if RMT is not set
   echo "https://scc.suse.com" > "$CONFIG_DEFAULT_REG_SERVER_FILE"
   # fallback URL when contacting SCC/RMT fails or no self-update is returned
@@ -135,23 +195,23 @@ if [[ "$kiwi_profiles" == *SUSE_SLE_16* ]]; then
 fi
 
 ### setup dracut for live system
-arch=$(uname -m)
 # keep in sync with ISO Volume ID set in the fix_bootconfig script
 profile=$(echo "$kiwi_profiles" | tr "_" "-")
 label="Install-$profile-$arch"
 
 echo "Setting default live root: live:LABEL=$label"
 mkdir /etc/cmdline.d
-echo "root=live:LABEL=$label" >/etc/cmdline.d/10-liveroot.conf
-echo "root_disk=live:LABEL=$label" >>/etc/cmdline.d/10-liveroot.conf
-echo 'install_items+=" /etc/cmdline.d/10-liveroot.conf "' >/etc/dracut.conf.d/10-liveroot-file.conf
-echo 'add_dracutmodules+=" dracut-menu agama-cmdline agama-dud live-self-update initrd-nmtui chrony "' >>/etc/dracut.conf.d/10-liveroot-file.conf
+echo "root=live:LABEL=$label" > /etc/cmdline.d/10-liveroot.conf
+# the root image has been moved to the arch dependant location
+echo "rd.live.dir=boot/$arch/LiveOS" >> /etc/cmdline.d/10-liveroot.conf
+echo "root_disk=live:LABEL=$label" >> /etc/cmdline.d/10-liveroot.conf
+echo 'install_items+=" /etc/cmdline.d/10-liveroot.conf "' > /etc/dracut.conf.d/10-liveroot-file.conf
+echo 'add_dracutmodules+=" dracut-menu agama-cmdline agama-dud live-self-update initrd-nmtui initrd-kernel-check chrony "' >> /etc/dracut.conf.d/10-liveroot-file.conf
 
 if [ "${arch}" = "ppc64le" ]; then
   # Added support for configuring HCN in dracut (jsc#PED-14533) only in ppc64le.
-  echo 'add_dracutmodules+=" hcn "' >>/etc/dracut.conf.d/10-liveroot-file.conf
+  echo 'add_dracutmodules+=" hcn "' >> /etc/dracut.conf.d/10-liveroot-file.conf
 fi
-
 
 # decrease the kernel logging on the console, use a dracut module to do it early in the boot process
 echo 'add_dracutmodules+=" agama-logging "' > /etc/dracut.conf.d/10-agama-logging.conf
@@ -159,8 +219,7 @@ echo 'add_dracutmodules+=" agama-logging "' > /etc/dracut.conf.d/10-agama-loggin
 # add the ipmi drivers to the initrd (bsc#1237354)
 extra_drivers=(acpi_ipmi ipmi_devintf ipmi_poweroff ipmi_si ipmi_ssif ipmi_watchdog)
 
-for driver in "${extra_drivers[@]}"
-do
+for driver in "${extra_drivers[@]}"; do
   # check if the driver is present (allow a suffix like .zstd or .xz for optionally compressed drivers)
   if find /lib/modules -type f -name "$driver.ko*" -print0 | grep -qz .; then
     echo "Adding $driver driver to initrd..."
@@ -182,7 +241,6 @@ rm -f /etc/nvme/host*
 rm -f /etc/iscsi/initiatorname.iscsi
 
 # replace the @@LIVE_MEDIUM_LABEL@@ with the real Live partition label name from KIWI
-sed -i -e "s/@@LIVE_MEDIUM_LABEL@@/$label/g" /usr/bin/live-password
 sed -i -e "s/@@LIVE_MEDIUM_LABEL@@/$label/g" /usr/bin/checkmedia-service
 
 # Increase the Live ISO image size to have some extra free space for installing
@@ -231,7 +289,7 @@ rm /var/log/zypper.log /var/log/zypp/history
 # reduce the "vim-data" content, this package is huge (37MB unpacked!), keep
 # only support for JSON (for "agama config edit"), YAML (the product definition
 # files) and Ruby (fixing/debugging the Ruby service)
-rpm -ql vim-data | grep -v -e '/ruby.vim$' -e '/json.vim$' -e '/yaml.vim$' -e '/bash.vim$' -e colors | xargs rm 2>/dev/null || true
+rpm -ql vim-data | grep -v -e '/ruby.vim$' -e '/json.vim$' -e '/yaml.vim$' -e '/bash.vim$' -e colors | xargs rm 2> /dev/null || true
 
 du -h -s /usr/{share,lib}/locale/
 
@@ -245,7 +303,7 @@ du -h -s /usr/{share,lib}/locale/
 mkdir -p /etc/agama.d
 # emulate "localectl list-locales" call, it cannot be used here because it
 # insists on running systemd as PID 1 :-/
-ls -1 -d /usr/lib/locale/*.utf8 | sed -e "s#/usr/lib/locale/##" -e "s#utf8#UTF-8#" >/etc/agama.d/locales
+ls -1 -d /usr/lib/locale/*.utf8 | sed -e "s#/usr/lib/locale/##" -e "s#utf8#UTF-8#" > /etc/agama.d/locales
 
 # delete translations and unsupported languages (makes ISO about 22MiB smaller)
 # build list of ignore options for "ls" with supported languages like "-I cs -I cs_CZ ..."
@@ -311,10 +369,13 @@ if rpm -q --whatprovides libyui-qt libyui-qt-pkg > /dev/null; then
 fi
 rpm -qa | grep ^libQt | xargs --no-run-if-empty rpm -e --nodeps
 
+# The live session runs as root, but PipeWire/WirePlumber refuse to run as
+# root (ConditionUser=!root in their systemd user units), so there is no
+# PulseAudio-compatible server available for speech-dispatcher to talk to.
+# Use ALSA directly instead, so Orca's speech output works in the live session.
+test -f /etc/speech-dispatcher/speechd.conf && sed -i 's/^#\? *AudioOutputMethod .*/AudioOutputMethod "alsa"/' /etc/speech-dispatcher/speechd.conf
+
 ## removing drivers and firmware makes the Live ISO about 370MiB smaller
-#
-# Agama does not use sound, added by icewm dependencies
-rpm -e --nodeps alsa alsa-utils alsa-ucm-conf || true
 
 # driver and firmware cleanup
 # Note: openSUSE Tumbleweed Live completely removes firmware for some server
@@ -325,13 +386,14 @@ rpm -e --nodeps alsa alsa-utils alsa-ucm-conf || true
 du -h -s /lib/modules /lib/firmware
 
 # remove the multimedia drivers, use the default configuration files
-image-janitor driver-cleanup --delete --config-files /usr/share/image-janitor/module.list,/usr/share/image-janitor/module.list.extra
+image-janitor driver-cleanup --delete --config-files /usr/share/image-janitor/module.list,/etc/image-janitor/module.list
 
 # remove the unused firmware (not referenced by kernel drivers)
 image-janitor fw-cleanup --delete
 
 # remove the tool, not needed anymore
 rpm -e image-janitor
+rm /etc/image-janitor/module.list
 du -h -s /lib/modules /lib/firmware
 
 ################################################################################
@@ -339,14 +401,14 @@ du -h -s /lib/modules /lib/firmware
 # https://build.opensuse.org/projects/openSUSE:Factory:Live/packages/livecd-tumbleweed-kde/files/config.sh?expand=1
 #
 
-# Stronger compression for the initrd
-echo 'compress="xz -9 --check=crc32 --memlimit-compress=50%"' >> /etc/dracut.conf.d/less-storage.conf
+# Fast decompression for the initrd
+echo 'compress="zstd -19 -T0"' >> /etc/dracut.conf.d/less-storage.conf
 
 # Kernel modules (+ firmware) for X13s
 if [ "$(arch)" == "aarch64" ]; then
-  echo 'add_drivers+=" clk-rpmh dispcc-sc8280xp gcc-sc8280xp gpucc-sc8280xp nvmem_qcom-spmi-sdam qcom_hwspinlock qcom_q6v5 qcom_q6v5_pas qnoc-sc8280xp pmic_glink pmic_glink_altmode smp2p spmi-pmic-arb leds-qcom-lpg "' >/etc/dracut.conf.d/x13s_modules.conf
-  echo 'add_drivers+=" nvme phy_qcom_qmp_pcie pcie-qcom-ep i2c_hid_of i2c_qcom_geni leds-qcom-lpg pwm_bl qrtr pmic_glink_altmode gpio_sbu_mux phy_qcom_qmp_combo panel-edp msm phy_qcom_edp "' >>/etc/dracut.conf.d/x13s_modules.conf
-  echo 'install_items+=" /lib/firmware/qcom/sc8280xp/LENOVO/21BX/qcadsp8280.mbn.xz /lib/firmware/qcom/sc8280xp/LENOVO/21BX/qccdsp8280.mbn.xz "' >>/etc/dracut.conf.d/x13s_modules.conf
+  echo 'add_drivers+=" clk-rpmh dispcc-sc8280xp gcc-sc8280xp gpucc-sc8280xp nvmem_qcom-spmi-sdam qcom_hwspinlock qcom_q6v5 qcom_q6v5_pas qnoc-sc8280xp pmic_glink pmic_glink_altmode smp2p spmi-pmic-arb leds-qcom-lpg "' > /etc/dracut.conf.d/x13s_modules.conf
+  echo 'add_drivers+=" nvme phy_qcom_qmp_pcie pcie-qcom-ep i2c_hid_of i2c_qcom_geni leds-qcom-lpg pwm_bl qrtr pmic_glink_altmode gpio_sbu_mux phy_qcom_qmp_combo panel-edp msm phy_qcom_edp "' >> /etc/dracut.conf.d/x13s_modules.conf
+  echo 'install_items+=" /lib/firmware/qcom/sc8280xp/LENOVO/21BX/qcadsp8280.mbn.xz /lib/firmware/qcom/sc8280xp/LENOVO/21BX/qccdsp8280.mbn.xz "' >> /etc/dracut.conf.d/x13s_modules.conf
 fi
 
 # do not activate multipath in dracut, leave that for Agama
@@ -387,6 +449,9 @@ rm -f /lib/modules/*/vmlinux*.[gx]z
 
 # Remove generated files (boo#1098535)
 rm -rf /var/cache/zypp/* /var/lib/zypp/AnonymousUniqueId /var/lib/systemd/random-seed
+
+# Pre-compile the udev hardware database so systemd-hwdb-update is not needed at boot
+systemd-hwdb update
 
 # gnome-kiosk startup script, executable rights not preserved during copying
 chmod +x /root/.local/bin/gnome-kiosk-script

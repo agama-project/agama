@@ -50,9 +50,15 @@ export default {
   "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
     "%1$s encara contindrà el grup d'LVM %2$s i qualsevol partició necessària per a arrencar"
   ],
+  "%1$s+%2$s+%3$s to move focus out": [
+    "%1$s+%2$s+%3$s per moure el focus fora"
+  ],
   "%1$s, %2$s and [%3$d more]": [
     "%1$s, %2$s i [%3$d més]",
     "%1$s, %2$s i [%3$d més]"
+  ],
+  "%d Mb/s": [
+    "%d Mb/s"
   ],
   "%d NTP server": [
     "%d servidor NTP",
@@ -80,6 +86,12 @@ export default {
   "%d entries added, %d invalid.": [
     "S'han afegit %d entrades, però %d no són vàlides."
   ],
+  "%d entries added, %d not available, %d duplicates skipped.": [
+    "Hi ha %d entrades afegides, %d de no disponibles i %d duplicacions omeses."
+  ],
+  "%d entries added, %d not available.": [
+    "S'han afegit %d entrades, però %d no estan disponibles."
+  ],
   "%d entries added.": [
     "S'han afegit %d entrades."
   ],
@@ -93,6 +105,12 @@ export default {
   "%d mode available": [
     "%d mode disponible",
     "%d modes disponibles"
+  ],
+  "%d more": [
+    "%d més"
+  ],
+  "%d options available.": [
+    "%d opcions disponibles."
   ],
   "%d other mode available": [
     "%d altre mode disponible",
@@ -110,6 +128,12 @@ export default {
   ],
   "%s - %s": [
     "%s - %s"
+  ],
+  "%s Gb/s": [
+    "%s Gb/s"
+  ],
+  "%s added but is invalid: %s. Select it to edit.": [
+    "S'ha afegit el valor %s però no és vàlid: %s. Seleccioneu-lo per editar-lo."
   ],
   "%s added but is invalid: %s. Select to edit.": [
     "%s afegida però no és vàlida: %s. Seleccioneu per editar."
@@ -129,6 +153,9 @@ export default {
   "%s at portal %s does not exist or cannot be reached.": [
     "%s al portal %s no existeix o no s'hi pot contactar."
   ],
+  "%s cannot be a port of itself": [
+    "%s no pot ser un port de si mateix"
+  ],
   "%s disk": [
     "Disc %s"
   ],
@@ -141,8 +168,14 @@ export default {
   "%s honors the browser and system preferences": [
     "L'opció «%s» respecta les preferències del navegador i del sistema."
   ],
+  "%s is already selected.": [
+    "%s ja s'ha seleccionat."
+  ],
   "%s is invalid: %s": [
     "%s no és vàlida: %s"
+  ],
+  "%s is not available.": [
+    "%s no està disponible."
   ],
   "%s logo": [
     "Logotip per a %s"
@@ -150,8 +183,14 @@ export default {
   "%s moved to input for editing.": [
     "%s s'ha mogut a l'entrada per editar."
   ],
+  "%s moved to the text box for editing.": [
+    "%s s'ha mogut al quadre de text per a l'edició."
+  ],
   "%s removed.": [
     "%s suprimida."
+  ],
+  "%s shown in the list of options.": [
+    "El valor %s es mostra a la llista d'opcions."
   ],
   "%s task active": [
     "%s tasca activa",
@@ -180,6 +219,9 @@ export default {
   "(optional)": [
     "(opcional)"
   ],
+  "(port of %s)": [
+    "(port de %s)"
+  ],
   "(step %s of %s)": [
     "(pas %s de %s)"
   ],
@@ -193,26 +235,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "Si és possible, es crearà una %1$s de %2$s per a %3$s"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "Si és possible es crearà una %1$s de com a mínim %2$s per a %3$s"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "Si és possible, es crearà una %1$s amb una mida entre %2$s i %3$s per a %4$s"
-  ],
   "A file system will be used for the whole device": [
     "S'usarà un sistema de fitxers per al dispositiu sencer"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "S'usarà una mida mínima genèrica de %1$s per a la %2$s nova"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "S'usarà una mida genèrica de %1$s per a la %2$s nova"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "S'usarà un interval de mida genèric entre %1$s i %2$s per a la %3$s nova"
   ],
   "A logical volume may be deleted": [
     "Es pot suprimir un volum lògic"
@@ -242,6 +266,9 @@ export default {
   ],
   "Accept": [
     "Accepta-ho"
+  ],
+  "Accepted licenses": [
+    "Llicències acceptades"
   ],
   "Action": [
     "Acció"
@@ -355,8 +382,8 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Tots els controladors de zFCP disponibles ja estan activats."
   ],
-  "Allow growing": [
-    "Permet-ne l'eixamplament"
+  "All values removed.": [
+    "S'han suprimit tots els valors."
   ],
   "Allow shrinking": [
     "Permet-ne l'encongiment"
@@ -453,20 +480,8 @@ export default {
   "Automatic contrast": [
     "Contrast automàtic"
   ],
-  "Available devices: %s": [
-    "Dispositius disponibles: %s"
-  ],
   "Back": [
     "Ves enrere"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "Segons la quantitat de memòria RAM del sistema, es planificarà una %1$s de %2$s per a %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "Segons la quantitat de memòria RAM del sistema, es planificarà una %1$s d'almenys %2$s per a %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Segons la quantitat de memòria RAM del sistema, es planificarà una %1$s amb una mida d'entre %2$s i %3$s per a %4$s"
   ],
   "Based on the mount point": [
     "Es basa en el punt de muntatge"
@@ -570,9 +585,6 @@ export default {
   "Cancel connection": [
     "Cancel·la la connexió"
   ],
-  "Cannot apply configuration": [
-    "No es pot aplicar la configuració."
-  ],
   "Cannot be changed in remote installation": [
     "No es pot canviar a la instal·lació remota."
   ],
@@ -671,11 +683,16 @@ export default {
     "Trieu-ne el mode"
   ],
   "Choose a product": [
-    "Trieu el producte",
-    "Trieu entre %d productes disponibles"
+    "Trieu un producte"
   ],
   "Choose a volume group to define logical volumes": [
     "Trieu un grup de volums per definir-ne els volums lògics"
+  ],
+  "Choose devices or enter their names.": [
+    "Seleccioneu els dispositius o introduïu-ne els noms."
+  ],
+  "Choose from %d available products": [
+    "Trieu d'entre %d productes disponibles"
   ],
   "Choose whether to enable the root account.": [
     "Trieu si voleu habilitar el compte d'arrel."
@@ -685,6 +702,9 @@ export default {
   ],
   "Chosen by name": [
     "Triat pel nom"
+  ],
+  "Clear all": [
+    "Neteja-ho tot"
   ],
   "Clear all filters": [
     "Esborra tots els filtres"
@@ -709,6 +729,9 @@ export default {
   ],
   "Configuration from the network plus static addresses and gateway": [
     "Configuració des de la xarxa més adreces estàtiques i passarel·la"
+  ],
+  "Configuration pre-scripts have been executed and may have modified your system. You can reboot or shut down, but any changes made by these scripts will not be undone.": [
+    "S'han executat els scripts de preconfiguració i és possible que hagin modificat el sistema. Podeu reiniciar o apagar l'equip, però els canvis fets per aquests scripts no es desaran."
   ],
   "Configuration read from the iSCSI Boot Firmware Table (iBFT). Initiator cannot be changed.": [
     "Configuració llegida de la taula del microprogramari d'arrencada d'iSCSI (iBFT). L'iniciador no es pot canviar."
@@ -816,11 +839,20 @@ export default {
   "Contrast": [
     "Contrast"
   ],
+  "Controller": [
+    "Controlador"
+  ],
+  "Copied": [
+    "Copiat"
+  ],
+  "Copy to clipboard": [
+    "Copia-ho al porta-retalls"
+  ],
   "Copy to the clipboard": [
     "Copia-ho al porta-retalls"
   ],
-  "Could not authenticate against the server.": [
-    "No s'ha pogut autenticar amb el servidor."
+  "Could not authenticate against the server": [
+    "No s'ha pogut autenticar amb el servidor"
   ],
   "Could not log in": [
     "No s'ha pogut iniciar la sessió."
@@ -839,6 +871,9 @@ export default {
   ],
   "Create another LVM volume group on %s": [
     "Crea un altre grup de volums d'LVM a %s"
+  ],
+  "Ctrl": [
+    "Ctrl"
   ],
   "Curated sets of packages for common use cases and features to extend the system.": [
     "Conjunts de paquets seleccionats per a casos d'ús comuns i funcions per ampliar el sistema."
@@ -918,9 +953,6 @@ export default {
   "Default selection": [
     "Selecció per defecte"
   ],
-  "Define a custom size": [
-    "Definiu una mida personalitzada"
-  ],
   "Define a new LVM on the disk": [
     "Definiu un LVM nou al disc"
   ],
@@ -990,9 +1022,6 @@ export default {
   "Discard changes": [
     "Descarta'n els canvis"
   ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Descarta la mida màxima i continua la configuració simplificada"
-  ],
   "Disconnect": [
     "Desconnecta"
   ],
@@ -1043,6 +1072,15 @@ export default {
   ],
   "Do not use": [
     "No l'usis"
+  ],
+  "Down arrow for options, Enter to add": [
+    "Fletxa avall per a les opcions, Retorn per afegir-ne"
+  ],
+  "Down arrow for options, Enter to add, Delete to remove, arrow keys to navigate": [
+    "Fletxa avall per a opcions, Retorn per afegir-ne, Supr per suprimir-ne, i les tecles de fletxa per navegar"
+  ],
+  "Down arrow opens the list of options.": [
+    "La fletxa avall obre la llista d'opcions."
   ],
   "Download configuration": [
     "Baixa la configuració"
@@ -1125,14 +1163,8 @@ export default {
   "Encrypt the system": [
     "Encripta el sistema"
   ],
-  "Encrypted Device": [
-    "Dispositiu encriptat"
-  ],
   "Encryption": [
     "Encriptació"
-  ],
-  "Encryption Password": [
-    "Contrasenya d'encriptació"
   ],
   "Encryption is disabled": [
     "L'encriptació està inhabilitada"
@@ -1143,8 +1175,14 @@ export default {
   "Encryption is enabled using TPM unlocking": [
     "L'encriptació s'habilita amb el desblocatge de TPM"
   ],
+  "Encryption password": [
+    "Contrasenya d'encriptació"
+  ],
   "Encryption settings": [
     "Configuració de l'encriptació"
+  ],
+  "Enter": [
+    "Retorn"
   ],
   "Enter a hostname value.": [
     "Introduïu un valor de nom d'amfitrió."
@@ -1161,20 +1199,41 @@ export default {
   "Enter a server URL": [
     "Introduïu l'URL d'un servidor"
   ],
-  "Enter or Tab to add": [
-    "Premeu Retorn o Tabulador per afegir"
+  "Enter removes every value, Left arrow goes back to the text box.": [
+    "La tecla Retorn esborra tots els valors, la fletxa esquerra torna al quadre de text."
   ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Retorn o Tabulador per afegir, Retrocés o Supr per suprimir, tecles de fletxa per navegar"
+  "Enter selects or deselects an option, Escape closes the list.": [
+    "Retorn selecciona o desselecciona una opció, Esc tanca la llista."
   ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Retorn o Tabulador per afegir, Retrocés o Supr per suprimir, tecles de fletxa per navegar per les entrades, Esc per sortir-ne"
+  "Enter shows a chosen value in the list or takes a written one back to the text box, Delete removes it, arrow keys move between values.": [
+    "La tecla Retorn mostra el valor seleccionat de la llista o torna el valor escrit al quadre de text, la tecla Supr el suprimeix i les tecles de fletxa permeten desplaçar-se entre els valors."
+  ],
+  "Enter shows a value in the list, Delete removes it, arrow keys move between values.": [
+    "La tecla Retorn mostra un valor de la llista, Supr el suprimeix i les tecles de fletxa permeten moure's entre els valors."
+  ],
+  "Enter shows or hides the remaining values.": [
+    "La tecla Retorn mostra o amaga els valors restants."
+  ],
+  "Enter takes a value back to the text box, Delete removes it, arrow keys move between values.": [
+    "La tecla Retorn torna un valor al quadre de text, Supr el suprimeix i les tecles de fletxa permeten moure's entre els valors."
+  ],
+  "Enter to add": [
+    "Premeu Retorn per afegir"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate": [
+    "Retorn per afegir, Retrocés o Supr per suprimir, tecles de fletxa per navegar"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
+    "Retorn per afegir, Retrocés o Supr per suprimir, tecles de fletxa per navegar per les entrades, Esc per sortir-ne"
   ],
   "Ethernet": [
     "Xarxa amb fil"
   ],
   "ExFAT": [
     "ExFAT"
+  ],
+  "Exit installation": [
+    "Surt de la instal·lació"
   ],
   "Expand if possible": [
     "Expandeix-la si és possible"
@@ -1338,9 +1397,6 @@ export default {
   "Hide technical details": [
     "Amaga'n els detalls tècnics"
   ],
-  "Hide terminal": [
-    "Amaga el terminal"
-  ],
   "High": [
     "Alt"
   ],
@@ -1361,6 +1417,9 @@ export default {
   ],
   "Hostnames, IP addresses, or fully qualified domain names (FQDNs). E.g., pool.ntp.org": [
     "Noms d'amfitrió, adreces IP o noms de domini completament qualificats (FQDN). P. ex., pool.ntp.org"
+  ],
+  "I have read and accept the %s": [
+    "He llegit i accepto la %s"
   ],
   "I have read and accept the [license] for %s": [
     "He llegit i accepto la [llicència] de %s"
@@ -1416,8 +1475,8 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Si no ho teniu clar, cancel·leu-ho i reviseu la configuració de l'[emmagatzematge]."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Si voleu desactivar aquesta comprovació, especifiqueu \"inst.ay_check=0\" a la línia d'ordres del nucli."
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
+    "Si voleu desactivar aquesta comprovació, especifiqueu «inst.ay_check=0» a la línia d'ordres del nucli."
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Inclou %1$d patró addicional. Requereix %2$s",
@@ -1615,8 +1674,8 @@ export default {
   "Language and region": [
     "Llengua i regió"
   ],
-  "Let the installer propose a sensible size": [
-    "Permet que l'instal·lador proposi una mida raonable"
+  "Left arrow reaches the %d values already added.": [
+    "La fletxa esquerra arriba als %d valors ja afegits."
   ],
   "Let the installer set the size": [
     "Permeteu que l'instal·lador n'estableixi la mida"
@@ -1636,6 +1695,12 @@ export default {
   "Light color scheme": [
     "Esquema de colors clars"
   ],
+  "Link": [
+    "Enllaç"
+  ],
+  "Link up": [
+    "Enllaçat"
+  ],
   "Linux command-line with administrative privileges on the installer system.": [
     "Línia d'ordres de Linux amb privilegis d'administrador al sistema d'instal·lació"
   ],
@@ -1647,6 +1712,9 @@ export default {
   ],
   "Loading data...": [
     "Carregant dades..."
+  ],
+  "Loading terminal": [
+    "Carregant el terminal"
   ],
   "Loading the installation repositories...": [
     "Carregant els repositoris d'instal·lació..."
@@ -1703,7 +1771,7 @@ export default {
     "Forma d'entrada"
   ],
   "Loopback": [
-    "Loopback"
+    "Bucle"
   ],
   "MAC address": [
     "Adreça MAC"
@@ -1773,6 +1841,9 @@ export default {
   ],
   "More": [
     "Més"
+  ],
+  "More actions": [
+    "Més accions"
   ],
   "More devices": [
     "Més dispositius"
@@ -1884,6 +1955,9 @@ export default {
   "No DASD devices found in this machine.": [
     "No s'han trobat dispositius DASD en aquesta màquina."
   ],
+  "No IP configuration for this protocol": [
+    "No hi ha configuració d'IP per a aquest protocol"
+  ],
   "No LVM volume groups are available for selection.": [
     "No hi ha grups de volums d'LVM disponibles per a la selecció."
   ],
@@ -1912,7 +1986,7 @@ export default {
     "Cap connexió coincideix amb els filtres"
   ],
   "No content found": [
-    "No s'ha trobat contingut."
+    "No s'ha trobat el contingut."
   ],
   "No controllers available": [
     "No hi ha controladors disponibles"
@@ -1958,6 +2032,15 @@ export default {
   ],
   "No information available yet": [
     "Encara no hi ha informació disponible"
+  ],
+  "No link": [
+    "Sense enllaç"
+  ],
+  "No options match": [
+    "No hi ha opcions que coincideixin."
+  ],
+  "No options match.": [
+    "No hi ha cap opció que coincideixi."
   ],
   "No partitions will be automatically configured for booting.": [
     "No es configurarà cap partició per a l'arrencada automàticament."
@@ -2079,8 +2162,8 @@ export default {
   "Options for partition %s": [
     "Opcions per a la partició %s"
   ],
-  "Package installation failed": [
-    "Ha fallat la instal·lació del paquet."
+  "Organization": [
+    "Organització"
   ],
   "Parent device": [
     "Dispositiu principal"
@@ -2136,9 +2219,6 @@ export default {
   "Password": [
     "Contrasenya"
   ],
-  "Password Required": [
-    "Cal una contrasenya."
-  ],
   "Password and SSH Public Key": [
     "Contrasenya i clau pública SSH"
   ],
@@ -2155,7 +2235,10 @@ export default {
     "La contrasenya està buida."
   ],
   "Password is required": [
-    "Cal una contrasenya."
+    "Cal una contrasenya"
+  ],
+  "Password needed": [
+    "Cal una contrasenya"
   ],
   "Password visibility button": [
     "Botó de visibilitat de la contrasenya"
@@ -2195,6 +2278,9 @@ export default {
   ],
   "Potential data loss affecting at least %s": [
     "Pèrdua potencial de dades que afecta com a mínim els sistemes següents: %s"
+  ],
+  "Press %1$s or %2$s to type here, or %3$s to move on.": [
+    "Premeu %1$s o %2$s per escriure aquí, o bé %3$s per continuar."
   ],
   "Priority": [
     "Prioritat"
@@ -2242,7 +2328,7 @@ export default {
     "Clau pública proporcionada per a tots dos"
   ],
   "Question": [
-    "Pregunta"
+    "Qüestió"
   ],
   "RAID": [
     "RAID"
@@ -2300,9 +2386,6 @@ export default {
   ],
   "Registration": [
     "Registre"
-  ],
-  "Registration certificate": [
-    "Certificat de registre"
   ],
   "Registration code": [
     "Codi de registre"
@@ -2476,6 +2559,12 @@ export default {
   "Select at least one disk.": [
     "Seleccioneu almenys un disc."
   ],
+  "Select bond ports": [
+    "Seleccioneu els ports de vinculació"
+  ],
+  "Select bridge ports": [
+    "Seleccioneu els ports del pont"
+  ],
   "Select device": [
     "Seleccioneu un dispositiu"
   ],
@@ -2499,6 +2588,9 @@ export default {
   ],
   "Select the controllers to activate": [
     "Seleccioneu els controladors per activar"
+  ],
+  "Select the parent device": [
+    "Seleccioneu el dispositiu mare"
   ],
   "Select the zFCP controllers to activate:": [
     "Seleccioneu els controladors de zFCP que voleu activar:"
@@ -2546,7 +2638,7 @@ export default {
     "Establiu-ne el mínim i el màxim"
   ],
   "Set minimum; use more space if available": [
-    "Establiment d'un mínim; usa més espai si està disponible."
+    "Estableix el mínim. Usa més espai si està disponible."
   ],
   "Sets up a main login account. It can run administrator commands using [sudo] but is separate from the root account.": [
     "Estableix un compte d'inici de sessió principal. Pot executar ordres d'administrador amb [sudo] però és independent del compte d'arrel."
@@ -2562,6 +2654,9 @@ export default {
   ],
   "Several partitions will be deleted": [
     "Se suprimiran diverses particions"
+  ],
+  "Shift": [
+    "Maj."
   ],
   "Show": [
     "Mostra"
@@ -2582,11 +2677,17 @@ export default {
   "Show more": [
     "Mostra'n més"
   ],
+  "Show options": [
+    "Mostra les opcions"
+  ],
   "Show technical details": [
     "Mostra'n els detalls tècnics"
   ],
-  "Show terminal": [
-    "Mostra el terminal"
+  "Showing %d of %d values.": [
+    "Es mostren %d de %d valors."
+  ],
+  "Showing all %d values.": [
+    "Es mostren tots els %d valors."
   ],
   "Shrink existing logical volumes": [
     "Encongeix els volums lògics existents"
@@ -2594,17 +2695,20 @@ export default {
   "Shrink existing partitions": [
     "Encongeix les particions existents"
   ],
+  "Shut down": [
+    "Atura"
+  ],
   "Signal strength": [
     "Força del senyal"
   ],
   "Size": [
     "Mida"
   ],
-  "Size modes": [
-    "Modes de mida"
-  ],
   "Skip to content": [
     "Omet i ves al contingut"
+  ],
+  "Skip to terminal": [
+    "Omet i ves al terminal"
   ],
   "Software": [
     "Programari"
@@ -2656,6 +2760,9 @@ export default {
   ],
   "Something went wrong": [
     "Alguna cosa ha anat malament."
+  ],
+  "Space": [
+    "Espai"
   ],
   "Spanning Tree Protocol (STP)": [
     "Protocol d'arbre d'expansió (STP)"
@@ -2738,6 +2845,9 @@ export default {
   "TPM sealing requires the new system to be booted directly.": [
     "El segellament TPM requereix que el sistema nou s'iniciï directament."
   ],
+  "Tab": [
+    "Tabulador"
+  ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "Dediqueu un moment a revisar els paràmetres d'instal·lació següents i ajusteu-los segons calgui."
   ],
@@ -2746,6 +2856,9 @@ export default {
   ],
   "Target not found": [
     "Destinació no trobada"
+  ],
+  "Technical details": [
+    "Detalls tècnics"
   ],
   "Temporary name that may change after reboot or network changes": [
     "Nom temporal que pot canviar després d'un reinici o canvis de xarxa"
@@ -2786,15 +2899,6 @@ export default {
   ],
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "La configuració actual es descartarà per aplicar els paràmetres predeterminats del producte nou."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "La configuració actual tindrà com a resultat un intent de crear una %1$s de %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "La configuració actual tindrà com a resultat un intent de crear una %1$s d'almenys %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "La configuració actual tindrà com a resultat un intent de crear una %1$s amb una mida d'entre %2$s i %3$s."
   ],
   "The current file system will be mounted at %s": [
     "El sistema de fitxers actual es muntarà a %s"
@@ -2857,9 +2961,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "El fitxer %s conté un registre de l'activitat de l'instal·lador fins ara, útil per diagnosticar problemes d'instal·lació."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "La mida final pot ser més grossa per omplir l'espai lliure extra."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "El pas final per configurar el Mòdul de plataforma de confiança (TPM) per obrir automàticament dispositius encriptats es farà durant la primera arrencada del nou sistema. Perquè això funcioni, la màquina ha d'arrencar directament amb el carregador d'arrencada nou."
   ],
@@ -2894,6 +2995,9 @@ export default {
     "El volum lògic també se suprimirà.",
     "Els volums lògics també se suprimiran."
   ],
+  "The loopback device cannot be a port": [
+    "El dispositiu de bucle no pot ser un port."
+  ],
   "The modal selector offers a simplified interface designed for quick and straightforward use, without overwhelming the user.": [
     "El selector modal ofereix una interfície simplificada dissenyada per a un ús ràpid i senzill, sense sobrecarregar l'usuari."
   ],
@@ -2909,42 +3013,6 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "No s'ha trobat el producte als repositoris, per la qual cosa no és possible continuar la instal·lació."
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons la quantitat de RAM del sistema i de la presència d'un sistema de fitxers separat per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons la quantitat de RAM del sistema i la presència de sistemes de fitxers separats per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons la quantitat de RAM del sistema, l'ús de les instantànies de Btrfs i la presència d'un sistema de fitxers separat per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons la quantitat de RAM del sistema, l'ús de les instantànies de Btrfs i la presència de sistemes de fitxers separats per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons la presència d'un sistema de fitxers separat per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons la presència de sistemes de fitxers separats per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons l'ús de les instantànies de Btrfs i la presència d'un sistema de fitxers separat per a %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "La mida de %1$s s'ajustarà dinàmicament segons l'ús de les instantànies de Btrfs i la presència de sistemes de fitxers separats per a %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "La mida de %s s'ajustarà dinàmicament segons la quantitat de RAM del sistema i l'ús de les instantànies de Btrfs."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "La mida de %s s'ajustarà dinàmicament segons l'ús de les instantànies de Btrfs."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "La mida està configurada com a interval entre %s i %s, però aquesta interfície no pot gestionar intervals amb una mida màxima determinada."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "La mida ha de ser un número seguit d'una unitat del tipus GiB (potència de 2) o GB (potència de 10)."
-  ],
   "The software selection could not be loaded.": [
     "No s'ha pogut carregar la selecció de programari."
   ],
@@ -2957,14 +3025,20 @@ export default {
   "The system is rebooting": [
     "El sistema es reinicia"
   ],
+  "The system is shutting down": [
+    "El sistema s'atura"
+  ],
   "The system will boot to a command-line interface.": [
     "El sistema arrencarà des d'una interfície de línia d'ordres."
   ],
   "The terminal requires a larger screen size": [
-    "El terminal requereix una mida de pantalla més gran."
+    "El terminal requereix una mida de pantalla més grossa."
   ],
   "The whole device will be used for %s": [
     "S'usarà el dispositiu sencer per a %s"
+  ],
+  "Then %1$s+%2$s+%3$s to move out.": [
+    "Aleshores %1$s+%2$s+%3$s per sortir-ne."
   ],
   "There are %s deactivated zFCP controllers.": [
     "Hi ha %s controladors de zFCP desactivats."
@@ -3070,6 +3144,12 @@ export default {
   "Type": [
     "Tipus"
   ],
+  "Type to filter the options, or to write a value of your own.": [
+    "Escriviu per filtrar les opcions o per introduir-hi un valor propi."
+  ],
+  "Type to filter the options.": [
+    "Escriviu per filtrar les opcions."
+  ],
   "Unable to modify the settings": [
     "No es pot modificar la configuració"
   ],
@@ -3094,9 +3174,6 @@ export default {
   "Unselect or activate them and try it again.": [
     "Desmarqueu-los o activeu-los i torneu-ho a provar."
   ],
-  "Unsupported AutoYaST elements": [
-    "Elements d'AutoYaST no compatibles"
-  ],
   "Unused space": [
     "Espai sense ús"
   ],
@@ -3106,7 +3183,7 @@ export default {
   "Update available disks and activate crypt devices": [
     "Actualitza els discs disponibles i activa els dispositius d'encriptació"
   ],
-  "Use %s": [
+  "Use \"%s\"": [
     "Usa %s"
   ],
   "Use LVM volume group %s": [
@@ -3244,6 +3321,9 @@ export default {
   "Use this to reproduce this installation later using the installer command-line interface or the unattended mode.": [
     "Useu això per reproduir aquesta instal·lació més tard mitjançant la interfície de línia d'ordres de l'instal·lador o el mode sense supervisió."
   ],
+  "Used by": [
+    "Usat per"
+  ],
   "User name": [
     "Nom d'usuari"
   ],
@@ -3273,10 +3353,7 @@ export default {
     "S'usa %s com a servidor NTP"
   ],
   "Using %s keyboard layout": [
-    "S'usa la disposició de teclat per a [%s]"
-  ],
-  "Using [%s] keyboard layout": [
-    "S'usa ls disposició de teclat per a [%s]"
+    "S'usa la disposició de teclat per a %s"
   ],
   "Using a hashed password.": [
     "S'usa una contrasenya amb funció resum."
@@ -3380,6 +3457,9 @@ export default {
   "You can safely close this window.": [
     "Podeu tancar aquesta finestra amb seguretat."
   ],
+  "You can safely reboot or shut down the system. No changes have been made to your disks, and your current installation setup will be canceled.": [
+    "Podeu reiniciar o apagar el sistema amb total seguretat. No s'ha fet cap canvi als discos i es cancel·larà la configuració actual de la instal·lació."
+  ],
   "You may want to discard the current settings and start from scratch with a simple configuration.": [
     "És possible que vulgueu descartar la configuració actual i començar des de zero amb una configuració simple."
   ],
@@ -3394,9 +3474,6 @@ export default {
   ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] activat"
-  ],
-  "approx. %s": [
-    "aprox. %s"
   ],
   "at least %s": [
     "almenys %s"
@@ -3415,12 +3492,6 @@ export default {
   ],
   "immutable Btrfs": [
     "Btrfs immutable"
-  ],
-  "logical volume": [
-    "volum lògic"
-  ],
-  "partition": [
-    "partició"
   ],
   "reset to defaults": [
     "restableix els valors predeterminats"

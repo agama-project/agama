@@ -36,7 +36,7 @@ import { _, n_ } from "~/i18n";
 import type { Issue } from "~/model/issue";
 
 export type InvalidConfigMessageProps = {
-  /** What is wrong with the configuration, listed for the reader. */
+  /** What is wrong with the configuration. */
   issues: Issue[];
 };
 
@@ -76,7 +76,7 @@ export default function InvalidConfigMessage({
             "You may want to discard those settings and start from scratch with a simple configuration.",
           )}
         </Content>
-        <Button variant="secondary" onClick={() => reset()}>
+        <Button variant="tertiary" onClick={() => reset()}>
           {_("Reset to the default configuration")}
         </Button>
       </EmptyStateFooter>

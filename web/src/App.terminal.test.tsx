@@ -83,7 +83,7 @@ class ResizeObserverMock {
 // terminal the way the real "Open terminal" menu entry would.
 const OpenTerminalButton = () => {
   const { open } = useTerminal();
-  return <button onClick={open}>open terminal</button>;
+  return <button onClick={() => open()}>open terminal</button>;
 };
 
 const Subject = () => (
@@ -108,7 +108,7 @@ describe("App", () => {
 
     screen.getByText("Installing screen");
     await user.click(screen.getByRole("button", { name: "open terminal" }));
-    screen.getByRole("region", { name: "Terminal" });
+    await screen.findByRole("button", { name: "Minimize terminal" });
 
     mockStage("finished");
     rerender(<Subject />);

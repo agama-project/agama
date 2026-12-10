@@ -34,10 +34,12 @@ import {
   TextInputGroupUtilities,
 } from "@patternfly/react-core";
 import Icon from "~/components/layout/Icon";
+import Interpolate from "~/components/core/Interpolate";
 import Text from "~/components/core/Text";
 import Entries from "~/components/form/multi-select-field/Entries";
 import OptionList from "~/components/form/multi-select-field/OptionList";
 import {
+  clearInvalid as withoutInvalid,
   filterNew,
   normalizeValue,
   parsePasteEntries,
@@ -161,26 +163,6 @@ type MultiSelectFieldProps = FieldLabelOptions & {
    * and the refusal is announced.
    */
   allowCustomEntries?: boolean;
-
-  /**
-   * Whether a Tab that commits something keeps focus in the field. On by
-   * default, so several values can be added one after another without leaving
-   * the text box.
-   *
-   * With nothing to commit, Tab always moves focus on, so the field can never
-   * hold the user in.
-   *
-   * It is what `ArrayField` does too, so both fields take Tab the same way.
-   *
-   * @note It is a deliberate departure from the convention that Tab moves
-   * focus from one component to another, made for the sake of agility: a field
-   * taking many values is filled a good deal faster when the key confirming a
-   * value is also the one already under the finger. Watch how users get on
-   * with it before turning the default around, and turn it around here and in
-   * `ArrayField` together if they do not.
-   * @see https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#fundamentalkeyboardnavigationconventions
-   */
-  tabKeepsFocus?: boolean;
 
   /**
    * Whether the best match is picked out as the user types, so Enter or Tab
@@ -309,15 +291,17 @@ type MultiSelectFieldProps = FieldLabelOptions & {
  * and the values already added, is pointed at with `aria-activedescendant`
  * instead of taking focus. Because that attribute points at one thing at a
  * time, the keyboard is in one part of the field at a time; see
- * {@link useKeyboard} for the whole contract.
+ * {@link useKeyboard} for the whole contract. Tab commits any pending choice
+ * and moves focus to the next control.
  *
  * Validation of the form is deferred to submit, as everywhere else; the
  * per-value validators are about the shape of a single value.
  *
  * Both sighted and assistive technology users get the same feedback: an
- * invalid value carries its error in its accessible name, and everything that
- * happens is announced through the application-wide live region (see
- * {@link useAnnounce}).
+ * invalid value is drawn in red and carries its error in its accessible name,
+ * and everything that happens is announced through the application-wide live
+ * region (see {@link useAnnounce}). While any value is marked, the field also
+ * offers to take all of the marked ones out at once.
  *
  * Must be used inside a TanStack Form `AppField` context holding a `string[]`.
  *
@@ -345,7 +329,6 @@ export default function MultiSelectField({
   label,
   options,
   allowCustomEntries = false,
-  tabKeepsFocus = true,
   autoHighlight = true,
   showNoResults = false,
   entriesThreshold = 0,
@@ -609,13 +592,20 @@ export default function MultiSelectField({
     say(allValuesRemoved());
   };
 
+  /** Takes out every value that did not pass validation. */
+  const clearInvalid = () => {
+    const { kept, announcement } = withoutInvalid(values, errorFor);
+    field.handleChange(kept);
+    say(announcement);
+    inputRef.current?.focus();
+  };
+
   const keyboard = useKeyboard({
     optionRows,
     entryStops,
     isListOpen: isListVisible,
     hasClearAll,
     hasText: text.trim() !== "",
-    tabKeepsFocus,
     actions: {
       openList,
       closeList,
@@ -763,7 +753,11 @@ export default function MultiSelectField({
   /** Render */
 
   const entryErrors = unique(sift(values.map(errorFor)));
-  const hasAnyError = entryErrors.length > 0 || fieldErrors.length > 0;
+  // A rule refusing the whole field and the mark pointing at the value that
+  // broke it are often worded the same, and hearing the same sentence twice
+  // says nothing the first one did not.
+  const errorMessages = unique([...fieldErrors, ...entryErrors]);
+  const hasAnyError = errorMessages.length > 0;
   // The summary sticks around while it can be flipped back, and otherwise only
   // for as long as it stands for something.
   const hasSummary = hasHiddenValues && (hasToggle || !showsEveryValue);
@@ -780,6 +774,7 @@ export default function MultiSelectField({
           className="agm-field-inline-control"
           isDisabled={isDisabled}
           isExpanded={isListVisible}
+          aria-haspopup="listbox"
           // The toggle draws the control's border, so it is also where the
           // field being in error shows.
           status={(hasAnyError && "danger") || undefined}
@@ -901,7 +896,26 @@ export default function MultiSelectField({
           </HelperTextItem>
           {hasAnyError && (
             <HelperTextItem variant="error">
-              {sift([...fieldErrors, ...entryErrors]).join(". ")}
+              <span>{errorMessages.join(". ")}</span>
+              {entryErrors.length > 0 && (
+                <>
+                  {". "}
+                  <Interpolate
+                    // TRANSLATORS: helper text for when some of the values a
+                    // field holds do not pass validation. Text inside square
+                    // brackets [] becomes a button, keep the brackets.
+                    sentence={_(
+                      "Select entries to edit or remove them. Or [remove all invalid entries.]",
+                    )}
+                  >
+                    {(text) => (
+                      <Button variant="link" isInline onClick={clearInvalid}>
+                        {text}
+                      </Button>
+                    )}
+                  </Interpolate>
+                </>
+              )}
             </HelperTextItem>
           )}
         </HelperText>

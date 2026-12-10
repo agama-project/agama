@@ -38,7 +38,6 @@ use agama_utils::{
     question::{self, ask_question, AskError},
     Resolvable,
 };
-use async_trait::async_trait;
 use gettextrs::gettext;
 use strum::IntoEnumIterator;
 use tokio::sync::Mutex;
@@ -183,12 +182,13 @@ impl Service {
             // TRANSLATORS: %s is replaced by the script name.
             let text = &gettext("Failed to retrieve the script %s. Do you want to try again?")
                 .replace("%s", script.name());
-            let question = QuestionSpec::new(text, "writeScriptError")
-                .with_yes_no_actions()
-                .with_data(&[
-                    ("attempt", &attempt.to_string()),
-                    ("details", &error.to_string()),
-                ]);
+            let question =
+                QuestionSpec::new(&gettext("Script fetching error"), text, "writeScriptError")
+                    .with_yes_no_actions()
+                    .with_data(&[
+                        ("attempt", &attempt.to_string()),
+                        ("details", &error.to_string()),
+                    ]);
             let answer = ask_question(&self.questions, question).await?;
             if answer.action == "No" {
                 return Ok(());
@@ -207,7 +207,7 @@ impl Service {
             // TRANSLATORS: %s is replaced by the script name.
             let text = &gettext("Failed to write the file %s. Do you want to try again?")
                 .replace("%s", &file.destination);
-            let question = QuestionSpec::new(text, "writeFileError")
+            let question = QuestionSpec::new(&gettext("File write error"), text, "writeFileError")
                 .with_yes_no_actions()
                 .with_data(&[
                     ("attempt", &attempt.to_string()),
@@ -228,7 +228,6 @@ impl Actor for Service {
     type Error = Error;
 }
 
-#[async_trait]
 impl MessageHandler<message::SetConfig> for Service {
     async fn handle(&mut self, message: message::SetConfig) -> Result<(), Error> {
         let config = message.config.unwrap_or_default();
@@ -248,7 +247,6 @@ impl MessageHandler<message::SetConfig> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::RunScripts> for Service {
     async fn handle(&mut self, message: message::RunScripts) -> Result<bool, Error> {
         let scripts = self.scripts.lock().await;
@@ -257,7 +255,7 @@ impl MessageHandler<message::RunScripts> for Service {
 
         if to_run.is_empty() {
             tracing::info!("No scripts to run in group {}", message.group.to_string());
-            return Ok(false);
+            Ok(false)
         } else {
             tracing::info!(
                 "{} scripts to run in group {}",
@@ -279,7 +277,6 @@ impl MessageHandler<message::RunScripts> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::Finish> for Service {
     async fn handle(&mut self, _message: message::Finish) -> Result<(), Error> {
         for file in &self.files {
@@ -295,14 +292,12 @@ impl MessageHandler<message::Finish> for Service {
     }
 }
 
-#[async_trait]
 impl MessageHandler<message::SetLocale> for Service {
     async fn handle(&mut self, _message: message::SetLocale) -> Result<(), Error> {
         Ok(())
     }
 }
 
-#[async_trait]
 impl MessageHandler<GetResolvables> for Service {
     async fn handle(&mut self, _message: GetResolvables) -> Result<Vec<Resolvable>, Error> {
         let scripts = self.scripts.lock().await;

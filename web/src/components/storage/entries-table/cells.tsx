@@ -21,11 +21,12 @@
  */
 
 import React from "react";
-import { Stack, StackItem } from "@patternfly/react-core";
 import { sprintf } from "sprintf-js";
 import { formattedPath } from "~/components/storage/utils";
+import { useFlattenDevices as useSystemDevices } from "~/hooks/model/system/storage";
 import Interpolate from "~/components/core/Interpolate";
 import Text from "~/components/core/Text";
+import CellValues from "~/components/storage/entries-table/CellValues";
 import { NAMES_PER_LINE } from "~/components/storage/shared/naming";
 import { _, n_, formatList, TranslatedString } from "~/i18n";
 import type { Partitionable, ConfigModel } from "~/model/storage/config-model";
@@ -33,9 +34,7 @@ import type { Storage as System } from "~/model/system";
 
 type Volume = ConfigModel.Partition | ConfigModel.LogicalVolume;
 
-/* ---- Used for ------------------------------------------------------------- */
-
-/** The mount points of the volumes the installation creates or reuses. */
+/** The mount points of the given volumes. */
 function mountPathsOf(volumes: Volume[]): string[] {
   return volumes.filter((v) => v.mountPath).map((v) => v.mountPath);
 }
@@ -45,13 +44,10 @@ function isNew(volume: Volume): boolean {
 }
 
 function isUsed(volume: Volume): boolean {
-  return volume.name && !!volume.mountPath;
+  return !!volume.name && !!volume.mountPath;
 }
 
-/**
- * Names such as mount points or volume groups, joined the way the language
- * joins a list.
- */
+/** Names such as mount points, joined as a list in the current language. */
 function Names({ names }: { names: string[] }) {
   return <>{formatList(names.map((n) => formattedPath(n)))}</>;
 }
@@ -61,7 +57,7 @@ function withNames(sentence: string, names: string[]): React.ReactNode {
   return <Interpolate sentence={sentence}>{() => <Names names={names} />}</Interpolate>;
 }
 
-/** What a disk or a RAID is used for, one value per line. */
+/** What a disk or a RAID is used for. */
 function driveUsedFor(
   device: ConfigModel.Drive | ConfigModel.MdRaid,
   groups: string[],
@@ -69,19 +65,16 @@ function driveUsedFor(
   isIdle: boolean,
 ): React.ReactNode[] {
   if (isIdle) {
-    // TRANSLATORS: what a disk added to the installation is used for, when
-    // nothing is planned on it yet; the installer leaves it untouched.
+    // TRANSLATORS: a disk with nothing planned on it, which the installer leaves untouched
     return [_("Nothing yet (skipped)")];
   }
 
   if (device.filesystem) {
     return device.filesystem.reuse
-      ? // TRANSLATORS: what a disk is used for: a single file system over
-        // all of it, mounted at %s, such as "/home".
+      ? // TRANSLATORS: %s is a mount point, such as "/home"
         [withNames(_("Mounting it at %s"), [device.mountPath])]
-      : // TRANSLATORS: what a disk is used for: a single file system over
-        // all of it, formatted and mounted at %s, such as "/home".
-        [withNames(_("Formating it for %s"), [device.mountPath])];
+      : // TRANSLATORS: %s is a mount point, such as "/home"
+        [withNames(_("Formatting it for %s"), [device.mountPath])];
   }
 
   const lines: React.ReactNode[] = [];
@@ -90,20 +83,16 @@ function driveUsedFor(
   const paths = mountPathsOf(partitions);
 
   if (paths.includes("/")) {
-    if (boots) {
-      lines.push(_("Installing and booting the system"));
-    } else {
-      lines.push(_("Installing the system"));
-    }
-  } else if (boots) {
-    lines.push(_("Booting the system"));
+    lines.push(_("Installing the system"));
+  }
+  if (boots) {
+    lines.push(_("Setting up the system boot"));
   }
 
   if (groups.length && groups.length <= NAMES_PER_LINE) {
     lines.push(
       withNames(
-        // TRANSLATORS: what a disk is used for: it holds the LVM volume
-        // group(s) named by %s, such as "system" or "system and data".
+        // TRANSLATORS: %s is a list of volume group names, such as "system and data"
         n_("Hosting the volume group %s", "Hosting the volume groups %s", groups.length),
         groups,
       ),
@@ -111,7 +100,6 @@ function driveUsedFor(
   } else if (groups.length) {
     lines.push(
       sprintf(
-        // TRANSLATORS: what a disk is used for: it holds %d LVM volume groups.
         n_("Hosting %d LVM volume group", "Hosting %d LVM volume groups", groups.length),
         groups.length,
       ),
@@ -160,7 +148,12 @@ function driveUsedFor(
       }
     } else {
       if (newPartPaths.length <= NAMES_PER_LINE) {
-        lines.push(withNames(_("%s"), newPartPaths));
+        lines.push(
+          withNames(
+            n_("%s as a new partition", "%s as new partitions", newPartPaths.length),
+            newPartPaths,
+          ),
+        );
       } else {
         lines.push(
           sprintf(
@@ -181,8 +174,6 @@ function volumeGroupUsedFor(group: ConfigModel.VolumeGroup): React.ReactNode[] {
   const newVols = logicalVols.filter((v) => isNew(v));
   const usedVols = logicalVols.filter((v) => isUsed(v));
 
-  // TRANSLATORS: what a volume group is used for, when no logical volume is
-  // planned in it yet.
   if (!newVols.length && !usedVols.length) return [_("Nothing yet")];
 
   const lines: React.ReactNode[] = [];
@@ -219,7 +210,16 @@ function volumeGroupUsedFor(group: ConfigModel.VolumeGroup): React.ReactNode[] {
 
   if (!isSystem && newVols.length) {
     if (newPaths.length <= NAMES_PER_LINE) {
-      lines.push(withNames(_("%s"), newPaths));
+      if (group.name) {
+        lines.push(
+          withNames(
+            n_("%s as a new logical volume", "%s as new logical volumes", newPaths.length),
+            newPaths,
+          ),
+        );
+      } else {
+        lines.push(withNames("%s", newPaths));
+      }
     } else {
       lines.push(
         sprintf(
@@ -233,62 +233,122 @@ function volumeGroupUsedFor(group: ConfigModel.VolumeGroup): React.ReactNode[] {
   return lines;
 }
 
-function isFormatted(partition: ConfigModel.Partition): boolean {
-  return partition.name && partition.mountPath && !partition.filesystem?.reuse;
+function isFormatted(vol: Volume): boolean {
+  return !!vol.name && !!vol.mountPath && !vol.filesystem?.reuse;
 }
 
-function mayShrink(partition: ConfigModel.Partition, device): boolean {
-  const devPart = device.partitions.find((p) => p.name === partition.name);
-  return devPart.block?.shrinking?.supported;
+function mayShrink(vol: Volume, device: System.Device): boolean {
+  const devVols = device.logicalVolumes || device.partitions || [];
+  const devVol = devVols.find((v) => v.name === vol.name);
+  return !!devVol?.block?.shrinking?.supported;
 }
 
-/**
- * TODO: just a sketch
- */
-const existingVgActions = (group: ConfigModel.VolumeGroup, device): TranslatedString[] => {
-  /* Nothing on the drive today, nothing to say about what happens to it. */
+const existingVgActions = (
+  group: ConfigModel.VolumeGroup,
+  device: System.Device | null,
+): TranslatedString[] => {
   if (!device?.logicalVolumes?.length) return [];
 
-  return [_("TODO: what happens to existing LVs")];
-};
-
-/**
- * This considers only the case in which the drive contains partitions initially and will contain
- * partitions after installation.
- */
-const existingDriveActions = (drive: Partitionable.Device, device): TranslatedString[] => {
-  /* Nothing on the drive today, nothing to say about what happens to it. */
-  if (!device?.partitions?.length) return [];
-
-  const parts = drive?.partitions || [];
-  const formatParts = parts.filter((p) => isFormatted(p));
-  const toShrink = parts.filter((p) => p.resizeIfNeeded);
-  const canShrink = toShrink.filter((p) => mayShrink(p, device)).length;
-  const deleted = parts.filter((p) => p.delete).length;
-  const total = device.partitions.length;
+  const lvs = group?.logicalVolumes || [];
+  const formatLvs = lvs.filter((v) => isFormatted(v));
+  const toShrink = lvs.filter((v) => v.resizeIfNeeded);
+  const canShrink = toShrink.filter((v) => mayShrink(v, device)).length;
+  const deleted = lvs.filter((v) => v.delete).length;
+  const total = device.logicalVolumes.length;
 
   const lines: TranslatedString[] = [];
 
-  if (formatParts.length) {
+  if (formatLvs.length) {
     lines.push(
       n_(
-        "An existing partition will be formatted",
-        "%d existing partitions will be formatted",
-        formatParts.length,
+        "%d existing logical volume will be formatted",
+        "%d existing logical volumes will be formatted",
+        formatLvs.length,
       ),
     );
   }
 
   if (canShrink === 1) {
-    lines.push(_("An existing partition may be shrunk"));
+    lines.push(_("An existing logical volume may be shrunk"));
   }
 
   if (canShrink > 1) {
-    lines.push(_("Some existing partitions may be shrunk"));
+    lines.push(_("Some existing logical volumes may be shrunk"));
   }
 
-  if (deleted + formatParts.length === total) {
+  if (deleted + formatLvs.length === total) {
+    lines.push(_("All volume group content will be deleted"));
+  } else if (!deleted && !formatLvs.length) {
+    if (canShrink) {
+      lines.push(_("The current data will be kept"));
+    } else {
+      lines.push(_("The current data and logical volumes will be kept"));
+    }
+  } else if (deleted > 0) {
+    lines.push(
+      sprintf(
+        n_("%d logical volume will be deleted", "%d logical volumes will be deleted", deleted),
+        deleted,
+      ),
+    );
+  }
+
+  return lines;
+};
+
+/** What happens to the existing data of a disk or a RAID. */
+const existingDriveActions = (
+  drive: Partitionable.Device,
+  device: System.Device | null,
+  systemDevices: System.Device[],
+): TranslatedString[] => {
+  if (!device?.partitions?.length) {
+    if (drive.filesystem?.reuse) return [_("The current data will be kept")];
+
+    if (!device) return [];
+
+    const withFs = !!device.filesystem;
+    const withLvm = systemDevices.some((d) => d.volumeGroup?.physicalVolumes.includes(device.sid));
+    const withRaid = systemDevices.some((d) => d.md?.devices.includes(device.sid));
+
+    if (withFs || withLvm || withRaid) {
+      return [_("All disk content will be deleted")];
+    }
+
+    return [];
+  }
+
+  const parts = drive?.partitions || [];
+  const formatParts = parts.filter((p) => isFormatted(p));
+  const toShrink = parts.filter((p) => p.resizeIfNeeded);
+  const canShrink = toShrink.filter((p) => mayShrink(p, device)).length;
+  const total = device.partitions.length;
+  const deleted = drive.filesystem ? total : parts.filter((p) => p.delete).length;
+
+  const lines: TranslatedString[] = [];
+
+  if (formatParts.length) {
+    lines.push(
+      sprintf(
+        n_("%d partition will be formatted", "%d partitions will be formatted", formatParts.length),
+        formatParts.length,
+      ),
+    );
+  }
+
+  if (canShrink) {
+    lines.push(
+      sprintf(
+        n_("%d partition may be shrunk", "Up to %d partitions may be shrunk", canShrink),
+        canShrink,
+      ),
+    );
+  }
+
+  if (deleted === total) {
     lines.push(_("All disk content will be deleted"));
+  } else if (deleted + formatParts.length === total) {
+    lines.push(_("All data will be deleted"));
   } else if (!deleted && !formatParts.length) {
     if (canShrink) {
       lines.push(_("The current data will be kept"));
@@ -308,37 +368,41 @@ const existingDriveActions = (drive: Partitionable.Device, device): TranslatedSt
 };
 
 /**
- * The "Existing data" cell. A device with nothing on it yet shows nothing, and
- * tells screen readers so, rather than leaving them on a cell read as "blank".
+ * The "Existing data" cell. When there is nothing to say, only screen readers
+ * get a text, so the cell is not read as blank.
  */
 function ExistingDataCell({
   config,
   device,
+  isIdle = false,
 }: {
   config: Partitionable.Device | ConfigModel.VolumeGroup;
   device: System.Device | null;
+  isIdle?: boolean;
 }) {
+  const systemDevices = useSystemDevices();
   const isVolumeGroup = "vgName" in config;
   const lines = isVolumeGroup
     ? existingVgActions(config, device)
-    : existingDriveActions(config, device);
+    : existingDriveActions(config, device, systemDevices);
 
-  if (lines.length) {
+  if (isIdle) {
     return (
-      <Stack>
-        {lines.map((line) => (
-          <StackItem key={line}>{line}</StackItem>
-        ))}
-      </Stack>
+      <Text srOnly>
+        {
+          // TRANSLATORS: read by screen readers for a device with nothing planned yet
+          _("No actions planned yet.")
+        }
+      </Text>
     );
   }
+
+  if (lines.length) return <CellValues values={lines} />;
 
   return (
     <Text srOnly>
       {
-        // TRANSLATORS: read by screen readers in the "Existing data" column
-        // for a device that holds nothing yet, such as a volume group the
-        // installation creates.
+        // TRANSLATORS: read by screen readers for a device holding nothing yet
         _("No existing data")
       }
     </Text>

@@ -34,6 +34,8 @@ require "agama/storage/volume"
 require "agama/dbus"
 require "y2storage/issue"
 require "y2storage/luks"
+require "y2storage/clients/finish"
+require "y2iscsi_client/finish_client"
 require "yast2/fs_snapshot"
 require "yaml"
 
@@ -107,9 +109,7 @@ describe Agama::Storage::Manager do
     let(:iscsi) { Agama::Storage::ISCSI::Manager.new }
 
     it "probes the storage devices" do
-      expect(y2storage_manager).to receive(:probe) do |callbacks|
-        expect(callbacks).to be_a(Y2Storage::Callbacks::UserProbe)
-      end
+      expect(y2storage_manager).to receive(:probe)
       storage.probe
     end
   end
@@ -294,7 +294,6 @@ describe Agama::Storage::Manager do
   describe "#install" do
     before do
       allow(Yast::WFM).to receive(:CallFunction).with("inst_prepdisk", [])
-      allow(Yast::WFM).to receive(:CallFunction).with("inst_bootloader", [])
       allow(Y2Storage::Clients::InstPrepdisk).to receive(:new).and_return(client)
     end
 
@@ -394,9 +393,18 @@ describe Agama::Storage::Manager do
        "unlink resolv.conf" do
       expect(copy_files).to receive(:run)
       expect(bootloader_finish).to receive(:write)
-      expect(Yast::WFM).to receive(:CallFunction).with("storage_finish", ["Write"])
-      expect(Yast::WFM).to receive(:CallFunction).with("iscsi-client_finish", ["Write"])
+      expect_any_instance_of(Y2Storage::Clients::Finish).to receive(:write)
+      expect_any_instance_of(Y2IscsiClient::FinishClient).to receive(:write)
       expect(Yast2::FsSnapshot).to receive(:configure_snapper)
+      storage.finish
+    end
+
+    it "passes questions_client to the Finisher" do
+      finisher = instance_double(Agama::Storage::Finisher, run: true)
+      expect(Agama::Storage::Finisher).to receive(:new)
+        .with(logger, anything, questions_client: questions_client)
+        .and_return(finisher)
+      expect(finisher).to receive(:run)
       storage.finish
     end
   end

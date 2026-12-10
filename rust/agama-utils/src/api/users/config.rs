@@ -26,7 +26,7 @@ use serde::{Deserialize, Serialize};
 ///
 /// Holds the user settings for the installation.
 #[derive(Clone, Debug, Default, Merge, Serialize, Deserialize, PartialEq, JsonSchema)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 #[schemars(rename = "users.Config")]
 pub struct Config {
     #[merge(strategy = merge::option::overwrite_none)]
@@ -47,11 +47,7 @@ impl Config {
     }
 
     pub fn to_api(&self) -> Option<Config> {
-        if self.root.is_none() && self.first_user.is_none() {
-            return None;
-        }
-
-        Some(self.clone())
+        (self != &Self::default()).then(|| self.clone())
     }
 
     pub fn is_empty(&self) -> bool {
@@ -71,9 +67,11 @@ impl Config {
 ///
 /// Holds the settings for the first user.
 #[derive(Clone, Debug, Default, Merge, Serialize, Deserialize, PartialEq, JsonSchema)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[schemars(title = "First user settings")]
 pub struct FirstUserConfig {
     /// First user's full name
+    #[schemars(example = &"Jane Doe")]
     #[merge(strategy = merge::option::overwrite_none)]
     pub full_name: Option<String>,
     /// First user password
@@ -82,6 +80,7 @@ pub struct FirstUserConfig {
     #[merge(strategy = merge::option::overwrite_none)]
     pub password: Option<UserPassword>,
     /// First user's username
+    #[schemars(example = &"jane.doe")]
     #[merge(strategy = merge::option::overwrite_none)]
     pub user_name: Option<String>,
     #[merge(strategy = merge::option::overwrite_none)]
@@ -107,9 +106,10 @@ impl FirstUserConfig {
 ///
 /// It holds the password and whether it is a hashed or a plain text password.
 #[derive(Clone, Debug, Merge, Serialize, Deserialize, PartialEq, JsonSchema)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct UserPassword {
     /// User password
+    #[schemars(example = &"nots3cr3t")]
     #[merge(strategy = overwrite_if_not_empty)]
     pub password: String,
     /// Whether the password is hashed or is plain text
@@ -158,7 +158,8 @@ impl StringOrList {
 ///
 /// Holds the settings for the root user.
 #[derive(Clone, Debug, Default, Merge, Serialize, Deserialize, PartialEq, JsonSchema)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[schemars(title = "Root authentication settings")]
 pub struct RootUserConfig {
     /// Root user password
     #[merge(strategy = merge::option::overwrite_none)]
