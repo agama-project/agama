@@ -290,20 +290,33 @@ impl Backend for NmBackend {
 
     fn ccw_devices(&mut self) -> anyhow::Result<Vec<CcwDevice>> {
         let mut devices = vec![];
+        let mut failure = None;
         for kind in CcwType::ALL {
+            // lszdev only knows the devices of a type once its driver is loaded, until then the
+            // channels are plain generic-ccw devices. A failure is not fatal: the driver may be
+            // built in or missing, and lszdev tells what it finds.
+            let _ = Command::new("modprobe").arg(kind.name()).output();
             let output = Command::new("lszdev")
                 .args(lszdev_args(kind))
                 .output()
                 .context("Cannot run lszdev")?;
             if !output.status.success() {
-                bail!("lszdev failed: {}", command_output(&output));
+                // Exit code 8: there is no device of the type. Other failures (e.g. a type that
+                // this lszdev does not know) must not hide the devices of the other types.
+                if output.status.code() != Some(8) {
+                    failure = Some(format!("lszdev failed: {}", command_output(&output)));
+                }
+                continue;
             }
             devices.extend(parse_devices(
                 kind,
                 &String::from_utf8_lossy(&output.stdout),
             ));
         }
-        Ok(devices)
+        match failure {
+            Some(message) if devices.is_empty() => bail!(message),
+            _ => Ok(devices),
+        }
     }
 
     fn enable_ccw(&mut self, request: &EnableRequest) -> anyhow::Result<Enabled> {
