@@ -59,6 +59,19 @@ function modeDescription(mode: EncryptionMode): string {
   }
 }
 
+/** What the chosen mode does, longer than its description where needed. */
+function modeExplanation(mode: EncryptionMode): string {
+  if (mode === ENCRYPTION_MODE.LUKS2_TPM) {
+    // TRANSLATORS: explanation for LUKS2 with TPM encryption mode
+    return _(
+      "Encrypt and unlock with the TPM, a security chip built into this computer, using the \
+password only as a fallback",
+    );
+  }
+
+  return modeDescription(mode);
+}
+
 /**
  * Whether the TPM needs the new system to boot directly on its first run,
  * which is the case unless the bootloader follows BLS.
@@ -172,7 +185,7 @@ const EncryptionFields = withForm({
             >
               {(mode) => (
                 <ModeHelp
-                  explanation={modeDescription(mode)}
+                  explanation={modeExplanation(mode)}
                   note={tpmLostNote(mode, { config, isTpmAvailable })}
                   notice={firstBootNotice(mode, config)}
                 />

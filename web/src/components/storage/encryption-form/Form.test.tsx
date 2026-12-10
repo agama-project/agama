@@ -182,13 +182,13 @@ describe("EncryptionForm", () => {
       screen.getByText("Encrypt and ask for the password on every boot");
     });
 
-    it("says what LUKS2 with TPM does, noting the first boot with GRUB", () => {
+    it("says what LUKS2 with TPM does and what the TPM is, noting the first boot with GRUB", () => {
       mockUseConfigModel.mockReturnValue({
         ...tpmConfig,
         boot: { configure: true, bootloader: "grub2" },
       });
       installerRender(<EncryptionForm />);
-      screen.getByText("Encrypt and unlock with the TPM, using the password only as a fallback");
+      screen.getByText(/Encrypt and unlock with the TPM, a security chip built into this computer/);
       screen.getByText("On its first run, the new system must boot directly from its disk.");
     });
 
@@ -198,8 +198,16 @@ describe("EncryptionForm", () => {
         boot: { configure: true, bootloader: "systemd-boot" },
       });
       installerRender(<EncryptionForm />);
-      screen.getByText("Encrypt and unlock with the TPM, using the password only as a fallback");
+      screen.getByText(/Encrypt and unlock with the TPM, a security chip built into this computer/);
       expect(screen.queryByText(/On its first run/)).toBeNull();
+    });
+
+    it("keeps the TPM option description short in the menu", async () => {
+      const { user } = installerRender(<EncryptionForm />);
+      await user.click(screen.getByRole("button", { name: "Encryption" }));
+      const option = screen.getByRole("option", { name: OPTION.luks2Tpm });
+      expect(option).toHaveTextContent("using the password only as a fallback");
+      expect(option).not.toHaveTextContent("security chip");
     });
 
     it("says why when the TPM is used but not available", () => {
