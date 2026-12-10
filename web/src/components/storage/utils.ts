@@ -44,8 +44,6 @@ export type SizeObject = {
   unit: string | undefined;
 };
 
-export type SizeMethod = "auto" | "fixed" | "range";
-
 /**
  * Returns the equivalent in bytes resulting from parsing given input
  *

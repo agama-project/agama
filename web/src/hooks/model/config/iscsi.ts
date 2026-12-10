@@ -78,4 +78,3 @@ function useAddOrEditTarget(): addOrEditTargetFn {
 }
 
 export { useConfig, useSetInitiator, useAddOrEditTarget, useRemoveTarget };
-export type { setInitiatorFn as changeInitiatorFn };
