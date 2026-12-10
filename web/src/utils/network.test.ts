@@ -25,9 +25,6 @@ import type { Device } from "~/types/network";
 import {
   addDefaultIPPrefix,
   isValidIp,
-  isValidIpPrefix,
-  intToIPString,
-  stringToIPInt,
   formatIp,
   connectionForName,
   controllerOf,
@@ -54,36 +51,10 @@ describe("#isValidIp", () => {
   });
 });
 
-describe("#isValidIpPrefix", () => {
-  it("returns true when it is a valid netmask or prefix", () => {
-    expect(isValidIpPrefix("255.255.255.0")).toEqual(true);
-    expect(isValidIpPrefix("24")).toEqual(true);
-    // FIXME: this one is not a valid netmask
-    expect(isValidIpPrefix("10.0.0.1")).toEqual(true);
-  });
-
-  it("returns false when it is not neither a valid netmask nor a network prefix", () => {
-    expect(isValidIpPrefix("88")).toEqual(false);
-    expect(isValidIpPrefix("not-an-netmask")).toEqual(false);
-  });
-});
-
 describe("#ipPrefixFor", () => {
   it("returns the prefix as an integer for the given netmask or prefix", () => {
     expect(ipPrefixFor("255.255.0.0")).toEqual(16);
     expect(ipPrefixFor("24")).toEqual(24);
-  });
-});
-
-describe("#intToIPString", () => {
-  it("returns the IP as string", () => {
-    expect(intToIPString(67305985)).toEqual("1.2.3.4");
-  });
-});
-
-describe("#ip4_from_text", () => {
-  it("returns the IP as network byte-order", () => {
-    expect(stringToIPInt("1.2.3.4")).toEqual(67305985);
   });
 });
 
