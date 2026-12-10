@@ -123,6 +123,21 @@ it can be considered as granted, see [resize_blk_device.rb#L187](https://github.
   `min == current` as a way to prevent shrinking without really reporting a reason.
 4. Whether the minimum size is zero. Probably it only happens when there is no descendants.
 
+### Usage in the proposal
+
+The checks above are used to build the information shown to the user. The proposal does not apply
+all of them yet. For now, when the proposal is calculated from a config, the resize action of a
+device is **skipped** (and logged at `info` level) if the device exists in the system and has no
+content, see check 1 (`Skip resizing /dev/vdc6: no content`). The rest of the cases are still
+decided by *Y2Storage* and *libstorage-ng*.
+
+Having no content includes the case of a device that only has an encryption layer (e.g., a locked
+LUKS), raw data or a format unknown to *libstorage-ng*. Shrinking such a device would cut data that
+cannot be inspected nor moved. Growing such a device is not useful either.
+
+A skipped device is silently ignored: no issue is reported. That also applies to a mandatory shrink
+(a `max` size smaller than the current size).
+
 ### The influence of reusing devices
 
 The proposal will never delete or resize partitions that are being reused or that are necessary for
