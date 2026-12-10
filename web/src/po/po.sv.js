@@ -219,6 +219,9 @@ export default {
   "(optional)": [
     "(valfritt)"
   ],
+  "(port of %s)": [
+    "(port av %s)"
+  ],
   "(step %s of %s)": [
     "(steg %s av %s)"
   ],
@@ -582,9 +585,6 @@ export default {
   "Cancel connection": [
     "Avbryt anslutning"
   ],
-  "Cannot apply configuration": [
-    "Kunde inte tillämpa konfiguration"
-  ],
   "Cannot be changed in remote installation": [
     "Kan inte ändras i fjärrinstallation"
   ],
@@ -683,14 +683,16 @@ export default {
     "Välj ett läge"
   ],
   "Choose a product": [
-    "Välj en produkt",
-    "Välj från %d tillgängliga produkter"
+    "Välj en produkt"
   ],
   "Choose a volume group to define logical volumes": [
     "Välj en volymgrupp för att definera dess logiska volymer"
   ],
   "Choose devices or enter their names.": [
     "Välj enheter eller ange deras namn."
+  ],
+  "Choose from %d available products": [
+    "Välj från %d tillgängliga produkter"
   ],
   "Choose whether to enable the root account.": [
     "Välj huruvida du vill aktivera root-kontot."
@@ -836,6 +838,15 @@ export default {
   ],
   "Contrast": [
     "Kontrast"
+  ],
+  "Controller": [
+    "Styrenhet"
+  ],
+  "Copied": [
+    "Kopierat"
+  ],
+  "Copy to clipboard": [
+    "Kopiera till urklipp"
   ],
   "Copy to the clipboard": [
     "Kopiera till urklipp"
@@ -1152,14 +1163,8 @@ export default {
   "Encrypt the system": [
     "Kryptera systemet"
   ],
-  "Encrypted Device": [
-    "Krypterad enhet"
-  ],
   "Encryption": [
     "Kryptering"
-  ],
-  "Encryption Password": [
-    "Krypteringslösenord"
   ],
   "Encryption is disabled": [
     "Kryptering är inaktiverat"
@@ -1169,6 +1174,9 @@ export default {
   ],
   "Encryption is enabled using TPM unlocking": [
     "Kryptering är aktiverad med TPM-upplåsning"
+  ],
+  "Encryption password": [
+    "Krypteringslösenord"
   ],
   "Encryption settings": [
     "Krypteringsinställningar"
@@ -1467,7 +1475,7 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Om du är osäker, avbryt och granska inställningarna för [lagring]."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
     "Om du vill inaktivera den här kontrollen, ange \"inst.ay_check=0\" på kärnans kommandorad"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
@@ -1948,7 +1956,7 @@ export default {
     "Inga DASD-enheter hittades i den här maskinen."
   ],
   "No IP configuration for this protocol": [
-    "Ingen IP konfiguration för detta protokoll"
+    "Ingen IP-konfiguration för detta protokoll"
   ],
   "No LVM volume groups are available for selection.": [
     "Inga LVM-volymgrupper är tillgängliga för val."
@@ -2154,8 +2162,8 @@ export default {
   "Options for partition %s": [
     "Alternativ för partition %s"
   ],
-  "Package installation failed": [
-    "Paket installation misslyckades"
+  "Organization": [
+    "Organisation"
   ],
   "Parent device": [
     "Överordnad enhet"
@@ -2211,9 +2219,6 @@ export default {
   "Password": [
     "Lösenord"
   ],
-  "Password Required": [
-    "Lösenord krävs"
-  ],
   "Password and SSH Public Key": [
     "Lösenord och publik SSH nyckel"
   ],
@@ -2230,6 +2235,9 @@ export default {
     "Lösenord är tomt."
   ],
   "Password is required": [
+    "Lösenord krävs"
+  ],
+  "Password needed": [
     "Lösenord krävs"
   ],
   "Password visibility button": [
@@ -2378,9 +2386,6 @@ export default {
   ],
   "Registration": [
     "Registrering"
-  ],
-  "Registration certificate": [
-    "Registreringscertifikat"
   ],
   "Registration code": [
     "Registreringskod"
@@ -2852,6 +2857,9 @@ export default {
   "Target not found": [
     "Målet hittades inte"
   ],
+  "Technical details": [
+    "Tekniska detaljer"
+  ],
   "Temporary name that may change after reboot or network changes": [
     "Temporärt namn som kan ändras efter omstart eller nätverksändringar"
   ],
@@ -3165,9 +3173,6 @@ export default {
   ],
   "Unselect or activate them and try it again.": [
     "Avmarkera eller aktivera dem och försök igen."
-  ],
-  "Unsupported AutoYaST elements": [
-    "Ostödda AutoYaST-element"
   ],
   "Unused space": [
     "Oanvänt utrymme"
