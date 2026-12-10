@@ -66,9 +66,6 @@ function usedMountPaths(config: ConfigModel.Config): string[] {
  * - "existingLogicalVolume": the logical volume `logicalVolumeName`, reused in
  *   the volume group `deviceName`.
  * - "device": the whole drive or RAID `deviceName`, formatted with it.
- *
- * Partitions and logical volumes also carry their `entry` in the config, to
- * tell how they are set up.
  */
 type MountPathHolder =
   | {
@@ -76,7 +73,6 @@ type MountPathHolder =
       collection: Partitionable.CollectionName;
       index: number;
       deviceName: string;
-      entry: ConfigModel.Partition;
     }
   | {
       kind: "existingPartition";
@@ -84,20 +80,17 @@ type MountPathHolder =
       index: number;
       deviceName: string;
       partitionName: string;
-      entry: ConfigModel.Partition;
     }
   | {
       kind: "newLogicalVolume";
       index: number;
       deviceName: string;
-      entry: ConfigModel.LogicalVolume;
     }
   | {
       kind: "existingLogicalVolume";
       index: number;
       deviceName: string;
       logicalVolumeName: string;
-      entry: ConfigModel.LogicalVolume;
     }
   | {
       kind: "device";
@@ -120,15 +113,15 @@ function findMountPathHolder(
       const held = (device.partitions || []).find((p) => p.mountPath === mountPath);
       if (!held) continue;
       return held.name
-        ? { kind: "existingPartition", ...at, partitionName: held.name, entry: held }
-        : { kind: "newPartition", ...at, entry: held };
+        ? { kind: "existingPartition", ...at, partitionName: held.name }
+        : { kind: "newPartition", ...at };
     }
   }
 
   for (const [index, group] of (config.volumeGroups || []).entries()) {
     const held = (group.logicalVolumes || []).find((l) => l.mountPath === mountPath);
     if (!held) continue;
-    const at = { index, deviceName: group.vgName, entry: held };
+    const at = { index, deviceName: group.vgName };
     return held.name
       ? { kind: "existingLogicalVolume", ...at, logicalVolumeName: held.name }
       : { kind: "newLogicalVolume", ...at };

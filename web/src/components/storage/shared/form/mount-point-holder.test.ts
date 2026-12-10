@@ -20,27 +20,24 @@
  * find current contact information at www.suse.com.
  */
 
-import type { ConfigModel, MountPathHolder } from "~/model/storage/config-model";
 import { holderTitle, mountPointHolder } from "./mount-point-holder";
 
-type Releasable = Exclude<MountPathHolder, { kind: "device" }>;
+import type { ConfigModel, MountPathHolder } from "~/model/storage/config-model";
 
-const newPartition = (entry: ConfigModel.Partition): Releasable => ({
+const newPartition: MountPathHolder = {
   kind: "newPartition",
   collection: "drives",
   index: 0,
   deviceName: "/dev/vda",
-  entry,
-});
+};
 
-const reusedPartition = (entry: ConfigModel.Partition): Releasable => ({
+const reusedPartition: MountPathHolder = {
   kind: "existingPartition",
   collection: "drives",
   index: 0,
   deviceName: "/dev/vda",
   partitionName: "/dev/vda2",
-  entry,
-});
+};
 
 describe("mountPointHolder", () => {
   const config: ConfigModel.Config = {
@@ -71,10 +68,10 @@ describe("mountPointHolder", () => {
 
 describe("holderTitle", () => {
   it("names each kind of holder", () => {
-    expect(holderTitle("/home", newPartition({}))).toBe(
+    expect(holderTitle("/home", newPartition)).toBe(
       '"/home" is already assigned to a new partition on vda',
     );
-    expect(holderTitle("/home", reusedPartition({}))).toBe('"/home" is already assigned to vda2');
+    expect(holderTitle("/home", reusedPartition)).toBe('"/home" is already assigned to vda2');
     expect(
       holderTitle("/home", {
         kind: "device",
@@ -83,16 +80,15 @@ describe("holderTitle", () => {
         deviceName: "/dev/sdb",
       }),
     ).toBe('"/home" is already assigned to sdb');
-    expect(
-      holderTitle("/home", { kind: "newLogicalVolume", index: 0, deviceName: "system", entry: {} }),
-    ).toBe('"/home" is already assigned to a new logical volume in system');
+    expect(holderTitle("/home", { kind: "newLogicalVolume", index: 0, deviceName: "system" })).toBe(
+      '"/home" is already assigned to a new logical volume in system',
+    );
     expect(
       holderTitle("/home", {
         kind: "existingLogicalVolume",
         index: 0,
         deviceName: "system",
         logicalVolumeName: "/dev/system/home",
-        entry: {},
       }),
     ).toBe('"/home" is already assigned to the logical volume home in system');
   });

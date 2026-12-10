@@ -96,13 +96,12 @@ describe("configModel", () => {
       ],
     };
 
-    it("finds a new partition, with where it is and its settings", () => {
+    it("finds a new partition, with where it is", () => {
       expect(configModel.findMountPathHolder(config, "/")).toEqual({
         kind: "newPartition",
         collection: "drives",
         index: 0,
         deviceName: "/dev/sda",
-        entry: { mountPath: "/" },
       });
     });
 
