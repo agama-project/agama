@@ -119,11 +119,6 @@ function recoverableBy(partition: System.Device): number | undefined {
   return partition.block.size - shrinking.minSize;
 }
 
-/** The first reason the system gives for not shrinking a partition, if any. */
-function shrinkReason(partition: System.Device): string | undefined {
-  return partition.block?.shrinking?.reasons?.[0];
-}
-
 /**
  * Why a partition cannot be shrunk: the first reason the system gives, already
  * translated, or a generic sentence when it gives none.
@@ -276,7 +271,6 @@ export {
   decisionOf,
   decisionUnder,
   recoverableBy,
-  shrinkReason,
   ShrinkRefusal,
   usePartitionSpaceItems,
 };
