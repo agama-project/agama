@@ -658,13 +658,22 @@ pub struct RegistrationState {
 
 impl fmt::Debug for RegistrationState {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            product,
+            version,
+            code,
+            email,
+            url,
+            addons,
+        } = self;
+
         f.debug_struct("RegistrationState")
-            .field("product", &self.product)
-            .field("version", &self.version)
-            .field("code", &self.code.as_ref().map(|_| "[FILTERED]"))
-            .field("email", &self.email)
-            .field("url", &self.url)
-            .field("addons", &self.addons)
+            .field("product", product)
+            .field("version", version)
+            .field("code", &code.as_ref().map(|_| "[FILTERED]"))
+            .field("email", email)
+            .field("url", url)
+            .field("addons", addons)
             .finish()
     }
 }
@@ -678,10 +687,12 @@ pub struct Addon {
 
 impl fmt::Debug for Addon {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { id, version, code } = self;
+
         f.debug_struct("Addon")
-            .field("id", &self.id)
-            .field("version", &self.version)
-            .field("code", &self.code.as_ref().map(|_| "[FILTERED]"))
+            .field("id", id)
+            .field("version", version)
+            .field("code", &code.as_ref().map(|_| "[FILTERED]"))
             .finish()
     }
 }

@@ -34,11 +34,18 @@ pub struct ConnectParams {
 
 impl fmt::Debug for ConnectParams {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            language,
+            url,
+            token,
+            email,
+        } = self;
+
         f.debug_struct("ConnectParams")
-            .field("language", &self.language)
-            .field("url", &self.url)
-            .field("token", &self.token.as_ref().map(|_| "[FILTERED]"))
-            .field("email", &self.email)
+            .field("language", language)
+            .field("url", url)
+            .field("token", &token.as_ref().map(|_| "[FILTERED]"))
+            .field("email", email)
             .finish()
     }
 }
@@ -309,11 +316,13 @@ pub struct Credentials {
 
 impl fmt::Debug for Credentials {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { login, password } = self;
+
         f.debug_struct("Credentials")
-            .field("login", &self.login)
+            .field("login", login)
             .field(
                 "password",
-                &if self.password.is_empty() {
+                &if password.is_empty() {
                     ""
                 } else {
                     "[FILTERED]"

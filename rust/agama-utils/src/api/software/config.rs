@@ -59,12 +59,18 @@ pub struct AddonConfig {
 
 impl fmt::Debug for AddonConfig {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            id,
+            version,
+            registration_code,
+        } = self;
+
         f.debug_struct("AddonConfig")
-            .field("id", &self.id)
-            .field("version", &self.version)
+            .field("id", id)
+            .field("version", version)
             .field(
                 "registration_code",
-                &self.registration_code.as_ref().map(|_| "[FILTERED]"),
+                &registration_code.as_ref().map(|_| "[FILTERED]"),
             )
             .finish()
     }
@@ -101,16 +107,25 @@ pub struct ProductConfig {
 
 impl fmt::Debug for ProductConfig {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            id,
+            mode,
+            registration_code,
+            registration_email,
+            registration_url,
+            addons,
+        } = self;
+
         f.debug_struct("ProductConfig")
-            .field("id", &self.id)
-            .field("mode", &self.mode)
+            .field("id", id)
+            .field("mode", mode)
             .field(
                 "registration_code",
-                &self.registration_code.as_ref().map(|_| "[FILTERED]"),
+                &registration_code.as_ref().map(|_| "[FILTERED]"),
             )
-            .field("registration_email", &self.registration_email)
-            .field("registration_url", &self.registration_url)
-            .field("addons", &self.addons)
+            .field("registration_email", registration_email)
+            .field("registration_url", registration_url)
+            .field("addons", addons)
             .finish()
     }
 }

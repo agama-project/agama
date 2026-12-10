@@ -137,19 +137,34 @@ pub struct WirelessSettings {
 
 impl fmt::Debug for WirelessSettings {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            password,
+            security,
+            ssid,
+            mode,
+            band,
+            channel,
+            bssid,
+            hidden,
+            group_algorithms,
+            pairwise_algorithms,
+            wpa_protocol_versions,
+            pmf,
+        } = self;
+
         f.debug_struct("WirelessSettings")
-            .field("password", &self.password.as_ref().map(|_| "[FILTERED]"))
-            .field("security", &self.security)
-            .field("ssid", &self.ssid)
-            .field("mode", &self.mode)
-            .field("band", &self.band)
-            .field("channel", &self.channel)
-            .field("bssid", &self.bssid)
-            .field("hidden", &self.hidden)
-            .field("group_algorithms", &self.group_algorithms)
-            .field("pairwise_algorithms", &self.pairwise_algorithms)
-            .field("wpa_protocol_versions", &self.wpa_protocol_versions)
-            .field("pmf", &self.pmf)
+            .field("password", &password.as_ref().map(|_| "[FILTERED]"))
+            .field("security", security)
+            .field("ssid", ssid)
+            .field("mode", mode)
+            .field("band", band)
+            .field("channel", channel)
+            .field("bssid", bssid)
+            .field("hidden", hidden)
+            .field("group_algorithms", group_algorithms)
+            .field("pairwise_algorithms", pairwise_algorithms)
+            .field("wpa_protocol_versions", wpa_protocol_versions)
+            .field("pmf", pmf)
             .finish()
     }
 }
@@ -401,32 +416,48 @@ pub struct IEEE8021XSettings {
 
 impl fmt::Debug for IEEE8021XSettings {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            eap,
+            phase2_auth,
+            identity,
+            password,
+            ca_cert,
+            ca_cert_password,
+            client_cert,
+            client_cert_password,
+            private_key,
+            private_key_password,
+            anonymous_identity,
+            peap_version,
+            peap_label,
+        } = self;
+
         f.debug_struct("IEEE8021XSettings")
-            .field("eap", &self.eap)
-            .field("phase2_auth", &self.phase2_auth)
-            .field("identity", &self.identity)
-            .field("password", &self.password.as_ref().map(|_| "[FILTERED]"))
-            .field("ca_cert", &self.ca_cert)
+            .field("eap", eap)
+            .field("phase2_auth", phase2_auth)
+            .field("identity", identity)
+            .field("password", &password.as_ref().map(|_| "[FILTERED]"))
+            .field("ca_cert", ca_cert)
             .field(
                 "ca_cert_password",
-                &self.ca_cert_password.as_ref().map(|_| "[FILTERED]"),
+                &ca_cert_password.as_ref().map(|_| "[FILTERED]"),
             )
-            .field("client_cert", &self.client_cert)
+            .field("client_cert", client_cert)
             .field(
                 "client_cert_password",
-                &self.client_cert_password.as_ref().map(|_| "[FILTERED]"),
+                &client_cert_password.as_ref().map(|_| "[FILTERED]"),
             )
             .field(
                 "private_key",
-                &self.private_key.as_ref().map(|_| "[FILTERED]"),
+                &private_key.as_ref().map(|_| "[FILTERED]"),
             )
             .field(
                 "private_key_password",
-                &self.private_key_password.as_ref().map(|_| "[FILTERED]"),
+                &private_key_password.as_ref().map(|_| "[FILTERED]"),
             )
-            .field("anonymous_identity", &self.anonymous_identity)
-            .field("peap_version", &self.peap_version)
-            .field("peap_label", &self.peap_label)
+            .field("anonymous_identity", anonymous_identity)
+            .field("peap_version", peap_version)
+            .field("peap_label", peap_label)
             .finish()
     }
 }

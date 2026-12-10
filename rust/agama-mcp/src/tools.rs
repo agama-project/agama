@@ -87,10 +87,12 @@ pub struct AnswerQuestionArgs {
 
 impl std::fmt::Debug for AnswerQuestionArgs {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let Self { id, action, value } = self;
+
         f.debug_struct("AnswerQuestionArgs")
-            .field("id", &self.id)
-            .field("action", &self.action)
-            .field("value", &self.value.as_ref().map(|_| "[FILTERED]"))
+            .field("id", id)
+            .field("action", action)
+            .field("value", &value.as_ref().map(|_| "[FILTERED]"))
             .finish()
     }
 }

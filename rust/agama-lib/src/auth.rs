@@ -68,6 +68,7 @@ pub struct AuthToken(pub String);
 
 impl fmt::Debug for AuthToken {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self(_token) = self;
         f.debug_tuple("AuthToken").field(&"[FILTERED]").finish()
     }
 }

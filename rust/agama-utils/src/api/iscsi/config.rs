@@ -35,7 +35,7 @@ fn mask_value(value: &Value) -> Value {
         Value::Object(map) => {
             let mut new_map = serde_json::Map::new();
             for (k, v) in map {
-                if k == "password" || k == "reverse_password" {
+                if k.to_ascii_lowercase().contains("password") {
                     new_map.insert(k.clone(), Value::String("[FILTERED]".to_string()));
                 } else {
                     new_map.insert(k.clone(), mask_value(v));
@@ -50,7 +50,8 @@ fn mask_value(value: &Value) -> Value {
 
 impl fmt::Debug for Config {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_tuple("Config").field(&mask_value(&self.0)).finish()
+        let Self(value) = self;
+        f.debug_tuple("Config").field(&mask_value(value)).finish()
     }
 }
 
@@ -195,7 +196,8 @@ mod tests {
                     "name": "iqn.2023.com.example:target",
                     "authByTarget": {
                         "username": "user1",
-                        "password": "target_secret_password"
+                        "password": "target_secret_password",
+                        "reversePassword": "reverse_secret_password"
                     },
                     "authByInitiator": {
                         "username": "init1",
@@ -207,7 +209,9 @@ mod tests {
         let config: Config = serde_json::from_str(json_str).unwrap();
         let debug_output = format!("{:?}", config);
         assert!(debug_output.contains("\"password\": String(\"[FILTERED]\")"));
+        assert!(debug_output.contains("\"reversePassword\": String(\"[FILTERED]\")"));
         assert!(!debug_output.contains("target_secret_password"));
+        assert!(!debug_output.contains("reverse_secret_password"));
         assert!(!debug_output.contains("initiator_secret_password"));
     }
 }

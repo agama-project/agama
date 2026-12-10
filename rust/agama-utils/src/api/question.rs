@@ -176,10 +176,12 @@ pub struct Question {
 
 impl fmt::Debug for Question {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { id, spec, answer } = self;
+
         f.debug_struct("Question")
-            .field("id", &self.id)
-            .field("spec", &self.spec)
-            .field("answer", &self.answer.as_ref().map(|_| "[FILTERED]"))
+            .field("id", id)
+            .field("spec", spec)
+            .field("answer", answer)
             .finish()
     }
 }
@@ -459,9 +461,11 @@ pub struct Answer {
 /// LUKS disk decryption passwords or AutoYaST passwords entered as answers) into logs.
 impl fmt::Debug for Answer {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { action, value } = self;
+
         f.debug_struct("Answer")
-            .field("action", &self.action)
-            .field("value", &self.value.as_ref().map(|_| "[FILTERED]"))
+            .field("action", action)
+            .field("value", &value.as_ref().map(|_| "[FILTERED]"))
             .finish()
     }
 }
@@ -918,5 +922,23 @@ mod tests {
         let debug_output = format!("{:?}", rule);
         assert!(debug_output.contains("value: Some(\"[FILTERED]\")"));
         assert!(!debug_output.contains("luks_password_secret"));
+    }
+
+    #[test]
+    fn test_question_debug() {
+        let spec = QuestionSpec::new("title", "text", "luksActivation");
+        let mut question = Question::new(1, spec);
+        question
+            .set_answer(Answer::new("ok").with_value("secret_luks_pass"))
+            .unwrap();
+
+        let debug_output = format!("{:?}", question);
+        assert!(debug_output.contains("value: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("action: \"ok\""));
+        assert!(!debug_output.contains("secret_luks_pass"));
+
+        let empty_question = Question::new(2, QuestionSpec::new("title2", "text2", "other"));
+        let empty_debug = format!("{:?}", empty_question);
+        assert!(empty_debug.contains("answer: None"));
     }
 }

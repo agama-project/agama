@@ -85,11 +85,18 @@ pub struct RegistrationInfo {
 
 impl fmt::Debug for RegistrationInfo {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            code,
+            email,
+            url,
+            addons,
+        } = self;
+
         f.debug_struct("RegistrationInfo")
-            .field("code", &self.code.as_ref().map(|_| "[FILTERED]"))
-            .field("email", &self.email)
-            .field("url", &self.url)
-            .field("addons", &self.addons)
+            .field("code", &code.as_ref().map(|_| "[FILTERED]"))
+            .field("email", email)
+            .field("url", url)
+            .field("addons", addons)
             .finish()
     }
 }

@@ -41,13 +41,9 @@ pub struct AuthTokensFile {
 
 impl fmt::Debug for AuthTokensFile {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let masked: HashMap<&str, &str> = self
-            .tokens
-            .keys()
-            .map(|k| (k.as_str(), "[FILTERED]"))
-            .collect();
+        let Self { tokens } = self;
         f.debug_struct("AuthTokensFile")
-            .field("tokens", &masked)
+            .field("hosts", &tokens.keys())
             .finish()
     }
 }
@@ -175,7 +171,7 @@ mod tests {
         let mut file = AuthTokensFile::default();
         file.update_token("my-server.lan", &AuthToken::new("secret_token_123"));
         let debug_output = format!("{:?}", file);
-        assert!(debug_output.contains("\"my-server.lan\": \"[FILTERED]\""));
+        assert!(debug_output.contains("hosts: [\"my-server.lan\"]"));
         assert!(!debug_output.contains("secret_token_123"));
     }
 }

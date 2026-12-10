@@ -40,15 +40,24 @@ pub struct DiscoverConfig {
 
 impl fmt::Debug for DiscoverConfig {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            address,
+            port,
+            username,
+            password,
+            initiator_username,
+            initiator_password,
+        } = self;
+
         f.debug_struct("DiscoverConfig")
-            .field("address", &self.address)
-            .field("port", &self.port)
-            .field("username", &self.username)
-            .field("password", &self.password.as_ref().map(|_| "[FILTERED]"))
-            .field("initiator_username", &self.initiator_username)
+            .field("address", address)
+            .field("port", port)
+            .field("username", username)
+            .field("password", &password.as_ref().map(|_| "[FILTERED]"))
+            .field("initiator_username", initiator_username)
             .field(
                 "initiator_password",
-                &self.initiator_password.as_ref().map(|_| "[FILTERED]"),
+                &initiator_password.as_ref().map(|_| "[FILTERED]"),
             )
             .finish()
     }

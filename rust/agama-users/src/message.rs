@@ -42,10 +42,12 @@ pub struct CheckPassword {
 
 impl fmt::Debug for CheckPassword {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { password } = self;
+
         f.debug_struct("CheckPassword")
             .field(
                 "password",
-                &if self.password.is_empty() {
+                &if password.is_empty() {
                     ""
                 } else {
                     "[FILTERED]"

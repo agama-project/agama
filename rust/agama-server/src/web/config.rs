@@ -48,9 +48,14 @@ pub struct ServiceConfig {
 
 impl fmt::Debug for ServiceConfig {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            jwt_secret: _,
+            mcp_token,
+        } = self;
+
         f.debug_struct("ServiceConfig")
             .field("jwt_secret", &"[FILTERED]")
-            .field("mcp_token", &self.mcp_token.as_ref().map(|_| "[FILTERED]"))
+            .field("mcp_token", &mcp_token.as_ref().map(|_| "[FILTERED]"))
             .finish()
     }
 }

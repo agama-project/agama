@@ -122,16 +122,21 @@ pub struct UserPassword {
 
 impl fmt::Debug for UserPassword {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            password,
+            hashed_password,
+        } = self;
+
         f.debug_struct("UserPassword")
             .field(
                 "password",
-                &if self.password.is_empty() {
+                &if password.is_empty() {
                     ""
                 } else {
                     "[FILTERED]"
                 },
             )
-            .field("hashed_password", &self.hashed_password)
+            .field("hashed_password", hashed_password)
             .finish()
     }
 }
