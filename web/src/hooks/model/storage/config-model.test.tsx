@@ -51,9 +51,6 @@ import {
   useAddPartition,
   useEditPartition,
   useDeletePartition,
-  useMoveMountPathToPartition,
-  useMoveMountPathToLogicalVolume,
-  useMoveMountPathToDevice,
   useSetFilesystem,
   useSetSpacePolicy,
   useConvertPartitionableToVolumeGroup,
@@ -959,7 +956,7 @@ describe("config-model hooks", () => {
     });
   });
 
-  describe("useMoveMountPathToPartition", () => {
+  describe("taking a mount path over for a partition", () => {
     const config: ConfigModel.Config = {
       drives: [
         { name: "/dev/sda", partitions: [{ mountPath: "swap" }] },
@@ -969,9 +966,14 @@ describe("config-model hooks", () => {
 
     it("takes the mount path from its holder and adds the partition in one write", () => {
       queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-      const { result } = renderHook(() => useMoveMountPathToPartition(), { wrapper });
+      const { result } = renderHook(() => useAddPartition(), { wrapper });
 
-      result.current("drives", 1, { name: "/dev/vdb1", mountPath: "swap" });
+      result.current(
+        "drives",
+        1,
+        { name: "/dev/vdb1", mountPath: "swap" },
+        { takeMountPath: true },
+      );
 
       expect(mockPutStorageModel).toHaveBeenCalledTimes(1);
       const saved = mockPutStorageModel.mock.calls[0][0];
@@ -981,11 +983,17 @@ describe("config-model hooks", () => {
       );
     });
 
-    it("edits the partition by its former mount path when given one", () => {
+    it("takes the mount path from its holder and edits the partition in one write", () => {
       queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-      const { result } = renderHook(() => useMoveMountPathToPartition(), { wrapper });
+      const { result } = renderHook(() => useEditPartition(), { wrapper });
 
-      result.current("drives", 1, { name: "/dev/vdb2", mountPath: "swap" }, "/data");
+      result.current(
+        "drives",
+        1,
+        "/data",
+        { name: "/dev/vdb2", mountPath: "swap" },
+        { takeMountPath: true },
+      );
 
       const saved = mockPutStorageModel.mock.calls[0][0];
       expect(saved.drives[0].partitions).toEqual([]);
@@ -993,9 +1001,18 @@ describe("config-model hooks", () => {
         expect.objectContaining({ name: "/dev/vdb2", mountPath: "swap" }),
       ]);
     });
+    it("leaves the holder alone without the option", () => {
+      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
+      const { result } = renderHook(() => useAddPartition(), { wrapper });
+
+      result.current("drives", 1, { name: "/dev/vdb1", mountPath: "swap" });
+
+      const saved = mockPutStorageModel.mock.calls[0][0];
+      expect(saved.drives[0].partitions).toEqual([{ mountPath: "swap" }]);
+    });
   });
 
-  describe("useMoveMountPathToLogicalVolume", () => {
+  describe("taking a mount path over for a logical volume", () => {
     const config: ConfigModel.Config = {
       drives: [{ name: "/dev/sda", partitions: [{ mountPath: "/home" }] }],
       volumeGroups: [
@@ -1005,9 +1022,9 @@ describe("config-model hooks", () => {
 
     it("takes the mount path from its holder and adds the logical volume in one write", () => {
       queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-      const { result } = renderHook(() => useMoveMountPathToLogicalVolume(), { wrapper });
+      const { result } = renderHook(() => useAddLogicalVolume(), { wrapper });
 
-      result.current(0, { mountPath: "/home", lvName: "home" });
+      result.current(0, { mountPath: "/home", lvName: "home" }, { takeMountPath: true });
 
       expect(mockPutStorageModel).toHaveBeenCalledTimes(1);
       const saved = mockPutStorageModel.mock.calls[0][0];
@@ -1017,11 +1034,11 @@ describe("config-model hooks", () => {
       );
     });
 
-    it("edits the logical volume by its former mount path when given one", () => {
+    it("takes the mount path from its holder and edits the logical volume in one write", () => {
       queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-      const { result } = renderHook(() => useMoveMountPathToLogicalVolume(), { wrapper });
+      const { result } = renderHook(() => useEditLogicalVolume(), { wrapper });
 
-      result.current(0, { mountPath: "/home", lvName: "var" }, "/var");
+      result.current(0, "/var", { mountPath: "/home", lvName: "var" }, { takeMountPath: true });
 
       const saved = mockPutStorageModel.mock.calls[0][0];
       expect(saved.drives[0].partitions).toEqual([]);
@@ -1031,18 +1048,20 @@ describe("config-model hooks", () => {
     });
   });
 
-  describe("useMoveMountPathToDevice", () => {
+  describe("taking a mount path over for a whole device", () => {
     it("takes the mount path from its holder and formats the device in one write", () => {
       const config: ConfigModel.Config = {
         drives: [{ name: "/dev/sda", partitions: [{ mountPath: "/srv" }] }, { name: "/dev/sdb" }],
       };
       queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-      const { result } = renderHook(() => useMoveMountPathToDevice(), { wrapper });
+      const { result } = renderHook(() => useSetFilesystem(), { wrapper });
 
-      result.current("drives", 1, {
-        mountPath: "/srv",
-        filesystem: { type: "xfs" },
-      });
+      result.current(
+        "drives",
+        1,
+        { mountPath: "/srv", filesystem: { type: "xfs" } },
+        { takeMountPath: true },
+      );
 
       expect(mockPutStorageModel).toHaveBeenCalledTimes(1);
       const saved = mockPutStorageModel.mock.calls[0][0];

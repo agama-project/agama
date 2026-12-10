@@ -31,7 +31,6 @@ Element.prototype.scrollTo = jest.fn();
 const mockNavigate = jest.fn();
 const mockAddPartition = jest.fn();
 const mockEditPartition = jest.fn();
-const mockMoveMountPath = jest.fn();
 
 const mockSystemDevice = {
   name: "/dev/vdd",
@@ -71,7 +70,6 @@ jest.mock("~/hooks/model/storage/config-model", () => ({
   usePartitionable: () => mockPartitionable,
   useAddPartition: () => mockAddPartition,
   useEditPartition: () => mockEditPartition,
-  useMoveMountPathToPartition: () => mockMoveMountPath,
   useSolvedConfigModel: (config) => {
     // Return a solved model with partition sizes calculated
     if (!config) return mockConfigModel;
@@ -183,6 +181,7 @@ describe("PartitionForm", () => {
           "drives",
           0,
           expect.objectContaining({ mountPath: "/home" }),
+          { takeMountPath: false },
         ),
       );
     });
@@ -196,6 +195,7 @@ describe("PartitionForm", () => {
           "drives",
           0,
           expect.objectContaining({ mountPath: "/home" }),
+          { takeMountPath: false },
         );
       });
     });
@@ -281,6 +281,7 @@ describe("PartitionForm", () => {
           "drives",
           0,
           expect.objectContaining({ name: "vdd1", mountPath: "/data" }),
+          { takeMountPath: false },
         ),
       );
     });
@@ -342,6 +343,7 @@ describe("PartitionForm", () => {
               mountOptions: ["rw,noatime"],
             }),
           }),
+          { takeMountPath: false },
         ),
       );
     });
@@ -438,6 +440,7 @@ describe("PartitionForm", () => {
               mkfsExtraArguments: "-O ^64bit",
             }),
           }),
+          { takeMountPath: false },
         ),
       );
     });
@@ -458,6 +461,7 @@ describe("PartitionForm", () => {
               mountOptions: ["rw,noatime"],
             }),
           }),
+          { takeMountPath: false },
         ),
       );
     });
@@ -488,6 +492,7 @@ describe("PartitionForm", () => {
               max: 50 * 1024 * 1024 * 1024,
             }),
           }),
+          { takeMountPath: false },
         ),
       );
     });
@@ -510,6 +515,7 @@ describe("PartitionForm", () => {
               max: 100 * 1024 * 1024 * 1024,
             }),
           }),
+          { takeMountPath: false },
         ),
       );
     });
@@ -620,7 +626,6 @@ describe("PartitionForm", () => {
         outsideLiveRegions,
       );
       expect(mockAddPartition).not.toHaveBeenCalled();
-      expect(mockMoveMountPath).not.toHaveBeenCalled();
     });
 
     it("assigns it here when accepted with the choice", async () => {
@@ -629,14 +634,13 @@ describe("PartitionForm", () => {
       await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await waitFor(() => {
-        expect(mockMoveMountPath).toHaveBeenCalledWith(
+        expect(mockAddPartition).toHaveBeenCalledWith(
           "drives",
           0,
           expect.objectContaining({ mountPath: "/data" }),
-          undefined,
+          { takeMountPath: true },
         );
       });
-      expect(mockAddPartition).not.toHaveBeenCalled();
     });
 
     it("does not apply the choice to another mount point", async () => {
@@ -655,9 +659,9 @@ describe("PartitionForm", () => {
           "drives",
           0,
           expect.objectContaining({ mountPath: "/srv" }),
+          { takeMountPath: false },
         );
       });
-      expect(mockMoveMountPath).not.toHaveBeenCalled();
     });
 
     it("keeps the choice made for a mount point when coming back to it", async () => {

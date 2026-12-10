@@ -36,7 +36,6 @@ import {
   useConfigModel,
   useAddPartition,
   useEditPartition,
-  useMoveMountPathToPartition,
 } from "~/hooks/model/storage/config-model";
 import configModel from "~/model/storage/config-model";
 import { STORAGE } from "~/routes/paths";
@@ -164,7 +163,6 @@ function PartitionFormContent({
   const navigate = useNavigate();
   const addPartition = useAddPartition();
   const editPartition = useEditPartition();
-  const moveMountPathToPartition = useMoveMountPathToPartition();
 
   // Get used mount points for validation (excluding current when editing).
   // Memoized to maintain stable array reference for form validators.
@@ -189,22 +187,19 @@ function PartitionFormContent({
       }
 
       try {
-        if (isReassigning(values, usedMountPoints, config)) {
-          moveMountPathToPartition(
-            partitionableLocation.collection,
-            partitionableLocation.index,
-            payload,
-            initialPartition?.mountPath,
-          );
-        } else if (initialPartition) {
+        const takeMountPath = isReassigning(values, usedMountPoints, config);
+        if (initialPartition) {
           editPartition(
             partitionableLocation.collection,
             partitionableLocation.index,
             initialPartition.mountPath,
             payload,
+            { takeMountPath },
           );
         } else {
-          addPartition(partitionableLocation.collection, partitionableLocation.index, payload);
+          addPartition(partitionableLocation.collection, partitionableLocation.index, payload, {
+            takeMountPath,
+          });
         }
 
         navigate(-1);

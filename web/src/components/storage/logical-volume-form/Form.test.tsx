@@ -30,7 +30,6 @@ Element.prototype.scrollTo = jest.fn();
 const mockNavigate = jest.fn();
 const mockAddLogicalVolume = jest.fn();
 const mockEditLogicalVolume = jest.fn();
-const mockMoveMountPath = jest.fn();
 
 const volumeGroupConfig = {
   name: "/dev/system",
@@ -79,7 +78,6 @@ jest.mock("~/hooks/model/storage/config-model", () => ({
   useConfigModel: () => mockConfigModel,
   useAddLogicalVolume: () => mockAddLogicalVolume,
   useEditLogicalVolume: () => mockEditLogicalVolume,
-  useMoveMountPathToLogicalVolume: () => mockMoveMountPath,
 }));
 
 jest.mock("~/hooks/model/system/storage", () => ({
@@ -191,6 +189,7 @@ describe("LogicalVolumeForm", () => {
         expect(mockAddLogicalVolume).toHaveBeenCalledWith(
           0,
           expect.objectContaining({ name: "/dev/system/data", mountPath: "/home" }),
+          { takeMountPath: false },
         ),
       );
     });
@@ -308,7 +307,6 @@ describe("LogicalVolumeForm", () => {
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await screen.findByText("Already assigned to another device");
       expect(mockAddLogicalVolume).not.toHaveBeenCalled();
-      expect(mockMoveMountPath).not.toHaveBeenCalled();
     });
 
     it("comes after the name when the volume group is new", async () => {
@@ -327,13 +325,12 @@ describe("LogicalVolumeForm", () => {
       await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await waitFor(() => {
-        expect(mockMoveMountPath).toHaveBeenCalledWith(
+        expect(mockAddLogicalVolume).toHaveBeenCalledWith(
           0,
           expect.objectContaining({ mountPath: "/data" }),
-          undefined,
+          { takeMountPath: true },
         );
       });
-      expect(mockAddLogicalVolume).not.toHaveBeenCalled();
     });
   });
 
@@ -364,7 +361,9 @@ describe("LogicalVolumeForm", () => {
       await user.click(screen.getByRole("button", { name: "Accept" }));
 
       await waitFor(() => expect(mockEditLogicalVolume).toHaveBeenCalled());
-      expect(mockEditLogicalVolume).toHaveBeenCalledWith(0, "/home", expect.any(Object));
+      expect(mockEditLogicalVolume).toHaveBeenCalledWith(0, "/home", expect.any(Object), {
+        takeMountPath: false,
+      });
     });
   });
 });

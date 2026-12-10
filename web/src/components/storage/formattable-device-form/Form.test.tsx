@@ -32,7 +32,6 @@ import type { ConfigModel } from "~/model/storage/config-model";
 Element.prototype.scrollTo = jest.fn();
 
 const mockSetFilesystem = jest.fn();
-const mockMoveMountPath = jest.fn();
 
 let mockSystemDevice: System.Device | undefined;
 let mockDeviceModel: ConfigModel.Drive;
@@ -43,7 +42,6 @@ jest.mock("~/hooks/model/storage/config-model", () => ({
   useMissingMountPaths: () => ["/", "/home", "/var", "swap"],
   usePartitionable: () => mockDeviceModel,
   useSetFilesystem: () => mockSetFilesystem,
-  useMoveMountPathToDevice: () => mockMoveMountPath,
 }));
 
 jest.mock("~/hooks/model/system/storage", () => ({
@@ -160,7 +158,6 @@ describe("FormattableDeviceForm", () => {
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await screen.findByText("Already assigned to another device");
       expect(mockSetFilesystem).not.toHaveBeenCalled();
-      expect(mockMoveMountPath).not.toHaveBeenCalled();
     });
 
     it("assigns it to the device when accepted with the choice", async () => {
@@ -169,13 +166,13 @@ describe("FormattableDeviceForm", () => {
       await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await waitFor(() => {
-        expect(mockMoveMountPath).toHaveBeenCalledWith(
+        expect(mockSetFilesystem).toHaveBeenCalledWith(
           "drives",
           0,
           expect.objectContaining({ mountPath: "/srv" }),
+          { takeMountPath: true },
         );
       });
-      expect(mockSetFilesystem).not.toHaveBeenCalled();
     });
   });
 
@@ -205,6 +202,7 @@ describe("FormattableDeviceForm", () => {
           "drives",
           0,
           expect.objectContaining({ mountPath: "/home" }),
+          { takeMountPath: false },
         ),
       );
       expect(mockNavigateFn).toHaveBeenCalledWith(-1);
@@ -219,13 +217,18 @@ describe("FormattableDeviceForm", () => {
       await user.type(screen.getByLabelText(/Label.*optional/i), "TEST");
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await waitFor(() =>
-        expect(mockSetFilesystem).toHaveBeenCalledWith("drives", 0, {
-          mountPath: "/home",
-          filesystem: expect.objectContaining({
-            type: "btrfs",
-            label: "TEST",
-          }),
-        }),
+        expect(mockSetFilesystem).toHaveBeenCalledWith(
+          "drives",
+          0,
+          {
+            mountPath: "/home",
+            filesystem: expect.objectContaining({
+              type: "btrfs",
+              label: "TEST",
+            }),
+          },
+          { takeMountPath: false },
+        ),
       );
     });
 
@@ -246,6 +249,7 @@ describe("FormattableDeviceForm", () => {
               mkfsExtraArguments: "-O ^64bit",
             }),
           }),
+          { takeMountPath: false },
         ),
       );
     });
@@ -322,6 +326,7 @@ describe("FormattableDeviceForm", () => {
           expect.objectContaining({
             filesystem: expect.objectContaining({ reuse: true }),
           }),
+          { takeMountPath: false },
         ),
       );
     });
@@ -379,6 +384,7 @@ describe("FormattableDeviceForm", () => {
           "drives",
           0,
           expect.objectContaining({ mountPath: "/home" }),
+          { takeMountPath: false },
         ),
       );
     });

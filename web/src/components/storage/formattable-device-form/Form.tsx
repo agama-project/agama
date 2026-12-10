@@ -30,11 +30,7 @@ import NestedContent from "~/components/core/NestedContent";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { useAppForm, mergeFormDefaults } from "~/hooks/form";
 import { useFormSubmit } from "~/hooks/use-form-submit";
-import {
-  useConfigModel,
-  useMoveMountPathToDevice,
-  useSetFilesystem,
-} from "~/hooks/model/storage/config-model";
+import { useConfigModel, useSetFilesystem } from "~/hooks/model/storage/config-model";
 import MountPointAssignment from "~/components/storage/shared/form/MountPointAssignment";
 import {
   isReassigning,
@@ -129,7 +125,6 @@ function FormattableDeviceFormContent({
   const { collection, index } = useParams();
   const navigate = useNavigate();
   const setFilesystem = useSetFilesystem();
-  const moveMountPathToDevice = useMoveMountPathToDevice();
 
   // Mount points already in use, excluding the current one when editing.
   const usedMountPoints = useMemo(() => {
@@ -151,11 +146,8 @@ function FormattableDeviceFormContent({
       }
 
       try {
-        if (isReassigning(values, usedMountPoints, config)) {
-          moveMountPathToDevice(location.collection, location.index, payload);
-        } else {
-          setFilesystem(location.collection, location.index, payload);
-        }
+        const takeMountPath = isReassigning(values, usedMountPoints, config);
+        setFilesystem(location.collection, location.index, payload, { takeMountPath });
         navigate(-1);
         return { patched: true as const };
       } catch (error) {

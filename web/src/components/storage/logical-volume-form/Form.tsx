@@ -34,7 +34,6 @@ import {
   useConfigModel,
   useAddLogicalVolume,
   useEditLogicalVolume,
-  useMoveMountPathToLogicalVolume,
 } from "~/hooks/model/storage/config-model";
 import configModel from "~/model/storage/config-model";
 import { baseName, formattedPath } from "~/components/storage/utils";
@@ -162,7 +161,6 @@ function LogicalVolumeFormContent({
   const navigate = useNavigate();
   const addLogicalVolume = useAddLogicalVolume();
   const editLogicalVolume = useEditLogicalVolume();
-  const moveMountPathToLogicalVolume = useMoveMountPathToLogicalVolume();
 
   // Mount points already in use, excluding the current one when editing.
   const usedMountPoints = useMemo(() => {
@@ -180,12 +178,13 @@ function LogicalVolumeFormContent({
       const payload = buildPayload(values);
 
       try {
-        if (isReassigning(values, usedMountPoints, config)) {
-          moveMountPathToLogicalVolume(volumeGroupIndex, payload, initialLogicalVolume?.mountPath);
-        } else if (initialLogicalVolume) {
-          editLogicalVolume(volumeGroupIndex, initialLogicalVolume.mountPath, payload);
+        const takeMountPath = isReassigning(values, usedMountPoints, config);
+        if (initialLogicalVolume) {
+          editLogicalVolume(volumeGroupIndex, initialLogicalVolume.mountPath, payload, {
+            takeMountPath,
+          });
         } else {
-          addLogicalVolume(volumeGroupIndex, payload);
+          addLogicalVolume(volumeGroupIndex, payload, { takeMountPath });
         }
 
         navigate(-1);
