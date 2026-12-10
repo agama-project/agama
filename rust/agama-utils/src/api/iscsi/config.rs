@@ -36,7 +36,11 @@ fn mask_value(value: &Value) -> Value {
             let mut new_map = serde_json::Map::new();
             for (k, v) in map {
                 if k.to_ascii_lowercase().contains("password") {
-                    new_map.insert(k.clone(), Value::String("[FILTERED]".to_string()));
+                    if v.is_null() || v.as_str().is_some_and(|s| s.is_empty()) {
+                        new_map.insert(k.clone(), v.clone());
+                    } else {
+                        new_map.insert(k.clone(), Value::String("[FILTERED]".to_string()));
+                    }
                 } else {
                     new_map.insert(k.clone(), mask_value(v));
                 }
@@ -203,6 +207,14 @@ mod tests {
                         "username": "init1",
                         "password": "initiator_secret_password"
                     }
+                },
+                {
+                    "name": "iqn.2023.com.example:target2",
+                    "authByTarget": {
+                        "username": "user2",
+                        "password": "",
+                        "reversePassword": null
+                    }
                 }
             ]
         }"#;
@@ -210,6 +222,8 @@ mod tests {
         let debug_output = format!("{:?}", config);
         assert!(debug_output.contains("\"password\": String(\"[FILTERED]\")"));
         assert!(debug_output.contains("\"reversePassword\": String(\"[FILTERED]\")"));
+        assert!(debug_output.contains("\"password\": String(\"\")"));
+        assert!(debug_output.contains("\"reversePassword\": Null"));
         assert!(!debug_output.contains("target_secret_password"));
         assert!(!debug_output.contains("reverse_secret_password"));
         assert!(!debug_output.contains("initiator_secret_password"));
