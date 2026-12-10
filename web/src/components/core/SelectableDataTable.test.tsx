@@ -20,7 +20,7 @@
  * find current contact information at www.suse.com.
  */
 
-import React from "react";
+import React, { useState } from "react";
 import { screen, within } from "@testing-library/react";
 import { plainRender } from "~/test-utils";
 import { SelectableDataTable } from "~/components/core";
@@ -369,6 +369,39 @@ describe("SelectableDataTable", () => {
 
     it("marks no row when selection is not allowed", () => {
       plainRender(<SelectableDataTable {...props} selectionMode="none" itemsSelected={[sda1]} />);
+      expect(selectedRows()).toEqual([]);
+    });
+
+    it("marks the rows select all checks, and none after select none", async () => {
+      const StatefulTable = () => {
+        const [selection, setSelection] = useState([]);
+        return (
+          <SelectableDataTable
+            {...props}
+            selectionMode="multiple"
+            allowSelectAll
+            itemsSelected={selection}
+            onSelectionChange={setSelection}
+          />
+        );
+      };
+      const { user } = plainRender(<StatefulTable />);
+      const selectAll = screen.getByRole("checkbox", { name: /select all/i });
+      // Select all checks the top level items, so those are the rows marked.
+      const checkedRows = () =>
+        screen
+          .getAllByRole("row")
+          .filter(
+            (row) =>
+              !within(row).queryByRole("checkbox", { name: /select all/i }) &&
+              within(row).queryByRole("checkbox", { checked: true }),
+          );
+
+      await user.click(selectAll);
+      expect(checkedRows()).toHaveLength(props.items.length);
+      expect(selectedRows()).toEqual(checkedRows());
+
+      await user.click(selectAll);
       expect(selectedRows()).toEqual([]);
     });
 
