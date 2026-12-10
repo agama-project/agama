@@ -267,11 +267,5 @@ function usePartitionSpaceItems({
   });
 }
 
-export {
-  decisionOf,
-  decisionUnder,
-  recoverableBy,
-  ShrinkRefusal,
-  usePartitionSpaceItems,
-};
+export { decisionOf, decisionUnder, recoverableBy, ShrinkRefusal, usePartitionSpaceItems };
 export type { Decision };
