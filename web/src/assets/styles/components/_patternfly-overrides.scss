@@ -508,6 +508,24 @@ label.pf-m-disabled + .pf-v6-c-check__description {
   );
 }
 
+// Selected rows also get a bar at their inline start: in some themes the
+// selected and highlighted colors are close, and a shape tells them apart. An
+// inset shadow on the first cell takes no room, so nothing shifts when the
+// selection changes (a pseudo-element on the row would become a cell). Empty
+// cells have no width, so when the row starts with one (a placeholder for the
+// expand toggle) the bar goes on the cell after it.
+.pf-v6-c-table tbody tr.pf-m-selected > :is(:first-child:not(:empty), :first-child:empty + *) {
+  --agm-row-selected-bar: 3px;
+
+  box-shadow: inset var(--agm-row-selected-bar) 0 0
+    var(--agm-t--row--border--color--selected, var(--pf-t--global--color--brand--default));
+
+  &:dir(rtl) {
+    box-shadow: inset calc(var(--agm-row-selected-bar) * -1) 0 0
+      var(--agm-t--row--border--color--selected, var(--pf-t--global--color--brand--default));
+  }
+}
+
 // A list with an entry pinned to its foot scrolls a little further, so bringing
 // an option into view never parks it under that entry. PatternFly makes both
 // the content and the list itself scrollable, and either may be the one that
