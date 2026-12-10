@@ -184,7 +184,7 @@ fn show(url: &Url) -> anyhow::Result<()> {
             }
         }
         Err(e) if e.kind() == io::ErrorKind::NotFound => {}
-        Err(e) => eprintln!("Warning: failed to read tokens file: {e}"),
+        Err(e) => return Err(e.into()),
     }
 
     // TRANSLATORS: {0} is a host name
