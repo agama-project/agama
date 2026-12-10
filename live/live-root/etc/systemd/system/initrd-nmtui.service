@@ -6,15 +6,19 @@ DefaultDependencies=no
 # for the dependency order of the dracut services
 
 # after NetworkManager is running (nm-initrd.service is Type=dbus, it is started when the
-# NetworkManager D-Bus name is available), but do not wait for the network to be online: the
+# NetworkManager D-Bus name is available; NetworkManager-initrd.service is the one shipped by
+# NetworkManager >= 1.54, ordering against a missing unit is harmless), but do not wait for the network to be online: the
 # dialog is needed precisely when the network does not work
-After=dbus.service nm-initrd.service
+After=dbus.service nm-initrd.service NetworkManager-initrd.service
 Wants=dbus.service
 # after the console is initialized
 After=systemd-vconsole-setup.service
 # before running the pre-pivot dracut hooks (before the driver update),
 # before the self-update
 Before=dracut-pre-pivot.service live-self-update.service
+# do not fetch the root image (initqueue, e.g. root=live:http://...) or mount
+# the root file system until the network has been configured by the user
+Before=dracut-initqueue.service initrd-root-fs.target sysroot.mount
 
 ConditionKernelCommandLine=live.net_config_tui=1
 
