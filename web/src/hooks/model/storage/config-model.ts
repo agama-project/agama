@@ -33,7 +33,6 @@ import type {
   ConfigModel,
   Data,
   Partitionable,
-  Device,
   DeviceCollection,
 } from "~/model/storage/config-model";
 
@@ -94,18 +93,6 @@ function useDisableBoot(): DisableBootConfigFn {
   return () => putStorageModel(configModel.boot.disable(config));
 }
 
-function useDevice(collection: DeviceCollection, index: number): Device | null {
-  const { data } = useSuspenseQuery({
-    ...configModelQuery,
-    select: useCallback(
-      (data: ConfigModel.Config | null): Device | null =>
-        data ? configModel.findDevice(data, collection, index) : null,
-      [collection, index],
-    ),
-  });
-  return data;
-}
-
 function usePartitionable(
   collection: Partitionable.CollectionName,
   index: number,
@@ -116,18 +103,6 @@ function usePartitionable(
       (data: ConfigModel.Config | null): Partitionable.Device | null =>
         data ? configModel.partitionable.find(data, collection, index) : null,
       [collection, index],
-    ),
-  });
-  return data;
-}
-
-function useDrive(index: number): ConfigModel.Drive | null {
-  const { data } = useSuspenseQuery({
-    ...configModelQuery,
-    select: useCallback(
-      (data: ConfigModel.Config | null): ConfigModel.Drive | null =>
-        data ? configModel.drive.find(data, index) : null,
-      [index],
     ),
   });
   return data;
@@ -149,18 +124,6 @@ function useDeleteDrive(): DeleteDriveFn {
   return (index: number) => {
     putStorageModel(configModel.drive.remove(config, index));
   };
-}
-
-function useMdRaid(index: number): ConfigModel.MdRaid | null {
-  const { data } = useSuspenseQuery({
-    ...configModelQuery,
-    select: useCallback(
-      (data: ConfigModel.Config | null): ConfigModel.MdRaid | null =>
-        data ? configModel.mdRaid.find(data, index) : null,
-      [index],
-    ),
-  });
-  return data;
 }
 
 type AddReusedMdRaidFn = (data: Data.MdRaid) => void;
@@ -379,12 +342,9 @@ export {
   useSetBootDevice,
   useSetDefaultBootDevice,
   useDisableBoot,
-  useDevice,
   usePartitionable,
-  useDrive,
   useAddDrive,
   useDeleteDrive,
-  useMdRaid,
   useAddMdRaid,
   useDeleteMdRaid,
   useConvertPartitionableToVolumeGroup,

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) [2023-2025] SUSE LLC
+ * Copyright (c) [2023-2026] SUSE LLC
  *
  * All Rights Reserved.
  *
@@ -21,26 +21,28 @@
  */
 
 import React from "react";
-import { Split, Content } from "@patternfly/react-core";
-import { TranslatedString } from "~/i18n";
+import { FormHelperText, HelperText, HelperTextItem } from "@patternfly/react-core";
 
-type ProgressTextProps = {
-  /** Progress message. */
-  message: TranslatedString;
-  /** Current step. */
-  current: number;
-  /** Total steps. */
-  total: number;
+type FormValidationErrorProps = {
+  message?: React.ReactNode;
 };
 
 /**
- * Progress description
+ * Helper component for displaying error messages in a PF/FormGroup
+ *
+ * @todo: allow it to accept children instead of message prop
+ *
  */
-export default function ProgressText({ message, current, total }: ProgressTextProps) {
-  const text = current === 0 ? message : `${message} (${current}/${total})`;
+export default function FormValidationError({ message }: FormValidationErrorProps) {
+  if (!message) return null;
+
   return (
-    <Split hasGutter>
-      <Content>{text}</Content>
-    </Split>
+    <FormHelperText>
+      <HelperText>
+        <HelperTextItem variant="error" screenReaderText="">
+          {message}
+        </HelperTextItem>
+      </HelperText>
+    </FormHelperText>
   );
 }

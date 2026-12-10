@@ -27,7 +27,6 @@ import {
   SIZE_MODE,
 } from "~/components/storage/shared/form/fields";
 import type {
-  SizeMode,
   MountPointFields,
   FilesystemFields,
   SizeFields,
@@ -44,7 +43,7 @@ import type {
  * (possibly derived from the shared one) without touching any consumer.
  */
 export { FILESYSTEM_TYPE, FILESYSTEM_ACTION, SIZE_MODE };
-export type { SizeMode, MountPointFields, FilesystemFields, SizeFields };
+export type { MountPointFields, FilesystemFields, SizeFields };
 
 /**
  * Determines if the form is configured to reuse an existing partition.

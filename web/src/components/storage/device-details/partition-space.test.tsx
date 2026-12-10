@@ -27,7 +27,6 @@ import { installerRender, plainRender } from "~/test-utils";
 import type { Storage as System } from "~/model/system";
 import type { Decision } from "~/components/storage/device-details/partition-space";
 import {
-  shrinkReason,
   ShrinkRefusal,
   usePartitionSpaceItems,
 } from "~/components/storage/device-details/partition-space";
@@ -48,23 +47,6 @@ const partition = (shrinking: System.Device["block"]["shrinking"]): System.Devic
   name: "/dev/vda1",
   class: "partition",
   block: { start: 0, size: 80 * GiB, shrinking } as System.Device["block"],
-});
-
-describe("shrinkReason", () => {
-  it("gives only the first reason, however many there are", () => {
-    expect(
-      shrinkReason(
-        partition({
-          supported: false,
-          reasons: ["The file system is full.", "A password is required."],
-        }),
-      ),
-    ).toBe("The file system is full.");
-  });
-
-  it("gives nothing where the machine gives no reason", () => {
-    expect(shrinkReason(partition({ supported: false, reasons: [] }))).toBeUndefined();
-  });
 });
 
 describe("ShrinkRefusal", () => {

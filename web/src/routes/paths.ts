@@ -49,7 +49,6 @@ const REGISTRATION = {
 const ROOT = {
   root: "/",
   login: "/login",
-  installation: "/installation",
   installationProgress: "/installation/progress",
   installationFinished: "/installation/finished",
   installationReboot: "/installation/reboot",
@@ -60,20 +59,12 @@ const ROOT = {
 
 const USER = {
   root: "/users",
-  firstUser: {
-    create: "/users/first",
-    edit: "/users/first/edit",
-  },
-  rootUser: {
-    edit: "/users/root/edit",
-  },
 };
 
 const SOFTWARE = {
   root: "/software",
   desktopSelection: "/software/desktops/select",
   patternsSelection: "/software/patterns/select",
-  conflicts: "/software/conflicts",
 };
 
 const STORAGE = {
