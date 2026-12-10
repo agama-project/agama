@@ -1,8 +1,9 @@
 -------------------------------------------------------------------
 Tue Dec  8 20:13:46 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
-- properly handle malformed AuthTokens.json file
-- properly handle write error for agama-transfer
+- Properly handle malformed authorization token files.
+- Handle write error in agama-transfer.
+  (gh#agama-project/agame#4358)
 
 -------------------------------------------------------------------
 Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
