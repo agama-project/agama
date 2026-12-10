@@ -22,7 +22,7 @@
 
 import React from "react";
 import { useNavigate } from "react-router";
-import { ActionGroup, Alert, Form } from "@patternfly/react-core";
+import { ActionGroup, Alert, Content, Divider, Flex, Form } from "@patternfly/react-core";
 import NestedContent from "~/components/core/NestedContent";
 import Page from "~/components/layout/Page";
 import PasswordCheck from "~/components/users/PasswordCheck";
@@ -221,7 +221,19 @@ export default function EncryptionForm() {
       ]}
     >
       <Page.Content>
-        <FrozenEncryptionFormContent />
+        <Flex direction={{ default: "column" }} gap={{ default: "gapMd" }}>
+          <Content isEditorial>
+            {
+              // TRANSLATORS: description of the encryption settings page
+              _(
+                "Protection for the information stored at the new file systems, including data, \
+programs, and system files.",
+              )
+            }
+          </Content>
+          <Divider />
+          <FrozenEncryptionFormContent />
+        </Flex>
       </Page.Content>
     </Page>
   );

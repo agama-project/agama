@@ -74,6 +74,11 @@ describe("EncryptionForm", () => {
     screen.getByText("Configure encryption");
   });
 
+  it("describes what encryption protects", () => {
+    installerRender(<EncryptionForm />);
+    screen.getByText(/Protection for the information stored at the new file systems/);
+  });
+
   describe("when there is no encryption", () => {
     it("starts with encryption disabled and no password fields", () => {
       installerRender(<EncryptionForm />);
