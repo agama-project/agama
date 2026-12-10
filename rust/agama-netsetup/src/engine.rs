@@ -212,7 +212,10 @@ impl NmBackend {
 
     fn connect_and_read(&mut self) -> anyhow::Result<()> {
         if self.adapter.is_none() {
-            self.adapter = Some(self.runtime.block_on(NetworkManagerAdapter::from_system())?);
+            self.adapter = Some(
+                self.runtime
+                    .block_on(NetworkManagerAdapter::from_system())?,
+            );
         }
         self.read().map(|_| ())
     }
