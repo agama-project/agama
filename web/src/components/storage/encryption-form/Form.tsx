@@ -22,7 +22,8 @@
 
 import React, { useId } from "react";
 import { useNavigate } from "react-router";
-import { ActionGroup, Alert, Content, Divider, Flex, Form } from "@patternfly/react-core";
+import { ActionGroup, Alert, Divider, Flex, Form } from "@patternfly/react-core";
+import { SubtleContent } from "~/components/core";
 import Page from "~/components/layout/Page";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { useAppForm, mergeFormDefaults } from "~/hooks/form";
@@ -198,7 +199,7 @@ export default function EncryptionForm() {
     >
       <Page.Content>
         <Flex direction={{ default: "column" }} gap={{ default: "gapMd" }}>
-          <Content isEditorial>
+          <SubtleContent>
             {
               // TRANSLATORS: description of the encryption settings page
               _(
@@ -206,7 +207,7 @@ export default function EncryptionForm() {
 programs, and system files.",
               )
             }
-          </Content>
+          </SubtleContent>
           <Divider />
           <FrozenEncryptionFormContent />
         </Flex>
