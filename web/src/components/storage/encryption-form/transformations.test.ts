@@ -21,7 +21,7 @@
  */
 
 import { ENCRYPTION_MODE } from "./fields";
-import { buildPayload, toFormValues } from "./transformations";
+import { buildPayload, isTpmLost, toFormValues } from "./transformations";
 
 describe("toFormValues", () => {
   it("returns disabled mode and empty passwords when there is no encryption", () => {
@@ -48,6 +48,24 @@ describe("toFormValues", () => {
   it("falls back to luks2 when the TPM is used but not available", () => {
     const values = toFormValues({ password: "secret", tpm: true }, false);
     expect(values.mode).toBe(ENCRYPTION_MODE.LUKS2);
+  });
+});
+
+describe("isTpmLost", () => {
+  it("returns true when the TPM is used but not available", () => {
+    expect(isTpmLost({ password: "secret", tpm: true }, false)).toBe(true);
+  });
+
+  it("returns false when the TPM is available", () => {
+    expect(isTpmLost({ password: "secret", tpm: true }, true)).toBe(false);
+  });
+
+  it("returns false when the TPM is not used", () => {
+    expect(isTpmLost({ password: "secret", tpm: false }, false)).toBe(false);
+  });
+
+  it("returns false when there is no encryption", () => {
+    expect(isTpmLost(undefined, false)).toBe(false);
   });
 });
 

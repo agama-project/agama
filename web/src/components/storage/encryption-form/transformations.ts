@@ -55,6 +55,14 @@ export function toFormValues(
   };
 }
 
+/** Whether the given config uses the TPM, but no TPM is available. */
+export function isTpmLost(
+  encryption: ConfigModel.Encryption | undefined,
+  isTpmAvailable: boolean,
+): boolean {
+  return !!encryption?.tpm && !isTpmAvailable;
+}
+
 /** The encryption config for the given form values, `undefined` to disable it. */
 export function buildPayload({
   mode,

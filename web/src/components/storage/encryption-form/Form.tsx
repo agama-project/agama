@@ -24,6 +24,8 @@ import React from "react";
 import { useNavigate } from "react-router";
 import { ActionGroup, Alert, Content, Divider, Flex, Form } from "@patternfly/react-core";
 import NestedContent from "~/components/core/NestedContent";
+import Text from "~/components/core/Text";
+import FieldNestedContent from "~/components/form/FieldNestedContent";
 import Page from "~/components/layout/Page";
 import PasswordCheck from "~/components/users/PasswordCheck";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
@@ -34,15 +36,67 @@ import {
   useIsTpmAvailable,
   useSetEncryption,
 } from "~/hooks/model/storage/config-model";
+import configModel from "~/model/storage/config-model";
+import bootloaderSystem from "~/model/system/bootloader";
 import { STORAGE } from "~/routes/paths";
-import { _ } from "~/i18n";
+import { _, N_ } from "~/i18n";
 import { ENCRYPTION_MODE, defaultOptions, isEncrypting } from "./fields";
-import { buildPayload, toFormValues } from "./transformations";
+import { buildPayload, isTpmLost, toFormValues } from "./transformations";
 import { validate } from "./validations";
 
 import type { ConfigModel } from "~/model/storage/config-model";
 import type { DropdownOption } from "~/components/form/DropdownField";
 import type { EncryptionMode } from "./fields";
+
+// TRANSLATORS: description of the option for not encrypting the new file systems
+const DISABLED_DESCRIPTION = N_("Keep the new file systems unencrypted");
+
+const TPM_EXPLANATION = N_(
+  "The password will not be needed to boot and access the data if the TPM can verify the \
+integrity of the system.",
+);
+
+// TRANSLATORS: The word 'directly' is key here. For example, booting to the installer media and
+// then choosing 'Boot from Hard Disk' from there will not work. Keep it short (this is a hint in a
+// form) but keep it clear.
+const TPM_FDE_INSTRUCTIONS = N_(
+  "TPM sealing requires the new system to be booted directly on its first run.",
+);
+
+/**
+ * What unlocking with the TPM means for the given config.
+ *
+ * Booting directly on the first run is needed unless the bootloader follows
+ * the Boot Loader Specification (BLS).
+ */
+function tpmExplanation(config: ConfigModel.Config | null): string {
+  const bootloader = config ? configModel.getBootloader(config) : null;
+
+  if (bootloader && bootloaderSystem.isBls(bootloader)) return _(TPM_EXPLANATION);
+
+  return [_(TPM_EXPLANATION), _(TPM_FDE_INSTRUCTIONS)].join(" ");
+}
+
+/**
+ * The help shown under the mode selector, if any.
+ *
+ * - Disabled: what it means, since nothing else follows.
+ * - LUKS2: only when the config used the TPM but no TPM is available anymore.
+ * - LUKS2 with TPM: what unlocking with the TPM means.
+ */
+function modeHelp(mode: EncryptionMode, { config, isTpmAvailable }: EncryptionFormContentQuery) {
+  switch (mode) {
+    case ENCRYPTION_MODE.DISABLED:
+      return _(DISABLED_DESCRIPTION);
+    case ENCRYPTION_MODE.LUKS2:
+      if (!isTpmLost(config?.encryption, isTpmAvailable)) return null;
+      // TRANSLATORS: shown when the settings used the TPM to unlock the encryption, but this
+      // system has no TPM that can do it
+      return _("The TPM is not available, so the password will be needed on every boot.");
+    case ENCRYPTION_MODE.LUKS2_TPM:
+      return tpmExplanation(config);
+  }
+}
 
 /** Options for the mode selector, LUKS2 with TPM only when a TPM is available. */
 function modeOptions(isTpmAvailable: boolean): DropdownOption<EncryptionMode>[] {
@@ -51,8 +105,7 @@ function modeOptions(isTpmAvailable: boolean): DropdownOption<EncryptionMode>[] 
       value: ENCRYPTION_MODE.DISABLED,
       // TRANSLATORS: encryption mode option
       label: _("Disabled"),
-      // TRANSLATORS: description of the option for not encrypting
-      description: _("Keep the new file systems unencrypted"),
+      description: _(DISABLED_DESCRIPTION),
     },
     {
       value: ENCRYPTION_MODE.LUKS2,
@@ -163,7 +216,18 @@ function EncryptionFormContent({ config, isTpmAvailable }: EncryptionFormContent
               // TRANSLATORS: label for the encryption mode selector
               label={_("Encryption")}
               options={modeOptions(isTpmAvailable)}
-            />
+            >
+              {(mode) => {
+                const help = modeHelp(mode, { config, isTpmAvailable });
+                if (!help) return null;
+
+                return (
+                  <FieldNestedContent>
+                    <Text textStyle="textColorSubtle">{help}</Text>
+                  </FieldNestedContent>
+                );
+              }}
+            </field.DropdownField>
           )}
         </form.AppField>
 
