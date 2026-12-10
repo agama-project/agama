@@ -483,15 +483,28 @@ label.pf-m-disabled + .pf-v6-c-check__description {
 // which is not the case for Agama tables. Hence this custom CSS to get the
 // visual feedback without the misleading affordance.
 //
-// Group title rows (agm-table-group__title-row) never light up.
-.pf-v6-c-table tbody tr:not(.agm-table-group__title-row):hover,
-.pf-v6-c-table tbody tr:not(.agm-table-group__title-row):has(:focus-visible),
+// Group title rows (agm-table-group__title-row) never light up, and selected
+// rows keep their own color: the pointer must never seem to clear a selection.
+.pf-v6-c-table tbody tr:not(.agm-table-group__title-row, .pf-m-selected):hover,
+.pf-v6-c-table tbody tr:not(.agm-table-group__title-row, .pf-m-selected):has(:focus-visible),
 .pf-v6-c-table
   tbody
-  tr:not(.agm-table-group__title-row):has(.pf-v6-c-menu-toggle[aria-expanded="true"]) {
+  tr:not(.agm-table-group__title-row, .pf-m-selected):has(
+    .pf-v6-c-menu-toggle[aria-expanded="true"]
+  ) {
   background-color: var(
     --agm-t--row--background--color--hover,
     var(--agm-t--action--background--color--hover)
+  );
+}
+
+// Selected rows (a checked radio or checkbox) get a color of their own. Read
+// through the table's own variables, not the global PatternFly uses for them,
+// which buttons and menu items share. Expandable rows mark their whole tbody.
+.pf-v6-c-table {
+  --pf-v6-c-table__tr--m-selected--BackgroundColor: var(--agm-t--row--background--color--selected);
+  --pf-v6-c-table__tbody--m-selected--BackgroundColor: var(
+    --agm-t--row--background--color--selected
   );
 }
 

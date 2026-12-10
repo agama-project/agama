@@ -20,6 +20,8 @@
 //   --agm-t--action--background--color--hover     hover / selection background
 //   --agm-t--row--background--color--hover        highlighted rows (defaults to the
 //                                                 action hover)
+//   --agm-t--row--background--color--selected     selected rows (a checked radio or
+//                                                 checkbox); stays on hover
 //   --agm-t--surface--color                       page and card backgrounds
 //   --agm-t--surface--color--raised               masthead and secondary surfaces
 //   --agm-t--surface--color--floating             modal / menu / popover backgrounds
@@ -316,6 +318,11 @@
   );
 
   --agm-t--action--background--color--hover: var(--agm-t--color--jungle--10);
+  --agm-t--row--background--color--selected: color-mix(
+    in srgb,
+    var(--agm-t--color--jungle--30) 75%,
+    transparent
+  );
   --pf-t--global--background--color--action--plain--hover: var(
     --agm-t--action--background--color--hover
   );
