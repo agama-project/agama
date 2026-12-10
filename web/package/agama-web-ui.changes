@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 10 09:19:14 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Close the storage device selector without changing anything when
+  keeping the current device (gh#agama-project/agama#4370).
+
+-------------------------------------------------------------------
 Wed Dec  9 14:30:21 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
 
 - Revamp the interface of the storage section (bsc#1291148,
