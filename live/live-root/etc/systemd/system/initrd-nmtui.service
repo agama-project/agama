@@ -22,6 +22,10 @@ Before=dracut-initqueue.service initrd-root-fs.target sysroot.mount
 
 ConditionKernelCommandLine=live.net_config_tui=1
 
+# like the dracut services (dracut-initqueue.service, hcn-init-initrd.service): stop when going to
+# the emergency shell, otherwise this service (no timeout) would keep the console
+Conflicts=shutdown.target emergency.target
+
 [Service]
 Type=oneshot
 
