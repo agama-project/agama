@@ -108,6 +108,14 @@
     var(--agm-t--color--jungle--40) 18%,
     transparent
   );
+  // Rows highlight fainter than menu items, so a highlighted row stays apart
+  // from a selected one: the selected color cannot get lighter without losing
+  // contrast for secondary text.
+  --agm-t--row--background--color--hover: color-mix(
+    in srgb,
+    var(--agm-t--action--background--color--hover) 60%,
+    transparent
+  );
   --agm-t--row--background--color--selected: var(--agm-t--color--pine--40);
 
   // Default dark surface palette matching the Agama website. Pine is the deepest
