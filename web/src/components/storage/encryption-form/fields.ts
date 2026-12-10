@@ -49,11 +49,6 @@ export type FormFields = {
   /** Kept when switching to DISABLED, so going back restores it. */
   password: string;
   passwordConfirmation: string;
-  /**
-   * Whether to keep a method the form cannot configure. Not saved: it only
-   * decides what is shown and whether anything is saved.
-   */
-  isKeepingMethod: boolean;
 };
 
 /** Default values */
@@ -62,7 +57,6 @@ const defaultValues: FormFields = {
   mode: ENCRYPTION_MODE.DISABLED,
   password: "",
   passwordConfirmation: "",
-  isKeepingMethod: false,
 };
 
 export const defaultOptions = formOptions({ defaultValues });

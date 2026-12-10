@@ -25,36 +25,29 @@ import { buildPayload, isTpmLost, toFormValues } from "./transformations";
 
 describe("toFormValues", () => {
   it("returns disabled mode and empty passwords when there is no encryption", () => {
-    expect(toFormValues(undefined, true, false)).toEqual({
+    expect(toFormValues(undefined, true)).toEqual({
       mode: ENCRYPTION_MODE.DISABLED,
       password: "",
       passwordConfirmation: "",
-      isKeepingMethod: false,
     });
   });
 
   it("returns luks2 with both passwords prefilled when the TPM is not used", () => {
-    expect(toFormValues({ password: "secret", tpm: false }, true, false)).toEqual({
+    expect(toFormValues({ password: "secret", tpm: false }, true)).toEqual({
       mode: ENCRYPTION_MODE.LUKS2,
       password: "secret",
       passwordConfirmation: "secret",
-      isKeepingMethod: false,
     });
   });
 
   it("returns luks2Tpm when the TPM is used and available", () => {
-    const values = toFormValues({ password: "secret", tpm: true }, true, false);
+    const values = toFormValues({ password: "secret", tpm: true }, true);
     expect(values.mode).toBe(ENCRYPTION_MODE.LUKS2_TPM);
   });
 
   it("falls back to luks2 when the TPM is used but not available", () => {
-    const values = toFormValues({ password: "secret", tpm: true }, false, false);
+    const values = toFormValues({ password: "secret", tpm: true }, false);
     expect(values.mode).toBe(ENCRYPTION_MODE.LUKS2);
-  });
-
-  it("keeps a method the form cannot configure", () => {
-    const values = toFormValues({ password: "secret", tpm: false }, true, true);
-    expect(values.isKeepingMethod).toBe(true);
   });
 });
 

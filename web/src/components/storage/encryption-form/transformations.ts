@@ -37,11 +37,14 @@ function toMode(encryption: ConfigModel.Encryption | undefined, isTpmAvailable: 
   return ENCRYPTION_MODE.LUKS2;
 }
 
-/** Initial form values for the given config, with the stored password in both fields. */
+/**
+ * Initial form values for the given config.
+ *
+ * Both password fields start with the stored password.
+ */
 export function toFormValues(
   encryption: ConfigModel.Encryption | undefined,
   isTpmAvailable: boolean,
-  usesUnsupportedMethod: boolean,
 ): FormFields {
   const password = encryption?.password ?? "";
 
@@ -49,7 +52,6 @@ export function toFormValues(
     mode: toMode(encryption, isTpmAvailable),
     password,
     passwordConfirmation: password,
-    isKeepingMethod: usesUnsupportedMethod,
   };
 }
 
