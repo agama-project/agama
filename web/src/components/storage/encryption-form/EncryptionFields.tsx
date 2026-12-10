@@ -20,7 +20,7 @@
  * find current contact information at www.suse.com.
  */
 
-import React from "react";
+import React, { useEffect } from "react";
 import { HelperText, HelperTextItem } from "@patternfly/react-core";
 import NestedContent from "~/components/core/NestedContent";
 import Text from "~/components/core/Text";
@@ -31,7 +31,6 @@ import configModel from "~/model/storage/config-model";
 import bootloaderSystem from "~/model/system/bootloader";
 import { _ } from "~/i18n";
 import { ENCRYPTION_MODE, defaultOptions, isEncrypting } from "./fields";
-import { isTpmLost } from "./transformations";
 
 import type { ConfigModel } from "~/model/storage/config-model";
 import type { DropdownOption } from "~/components/form/DropdownField";
@@ -42,6 +41,8 @@ type EncryptionFieldsProps = {
   config: ConfigModel.Config | null;
   /** Whether a TPM can unlock the encryption with the configured bootloader. */
   isTpmAvailable: boolean;
+  /** Whether the mode selector takes the focus when the fields appear. */
+  isFocusedOnMount?: boolean;
 };
 
 /** What the given mode does, short enough to compare the options at a glance. */
@@ -82,18 +83,6 @@ function needsDirectBoot(config: ConfigModel.Config | null): boolean {
   return !bootloader || !bootloaderSystem.isBls(bootloader);
 }
 
-/**
- * Why the TPM is not used, when the config used it but no TPM is available
- * anymore.
- */
-function tpmLostNote(mode: EncryptionMode, { config, isTpmAvailable }: EncryptionFieldsProps) {
-  if (mode !== ENCRYPTION_MODE.LUKS2 || !isTpmLost(config?.encryption, isTpmAvailable)) return null;
-
-  // TRANSLATORS: shown when the settings used the TPM to unlock the encryption, but this system
-  // has no TPM that can do it
-  return _("The settings used the TPM, which is not available on this system.");
-}
-
 /** What the TPM needs from the first boot, if anything. */
 function firstBootNotice(mode: EncryptionMode, config: ConfigModel.Config | null) {
   if (mode !== ENCRYPTION_MODE.LUKS2_TPM || !needsDirectBoot(config)) return null;
@@ -107,23 +96,17 @@ function firstBootNotice(mode: EncryptionMode, config: ConfigModel.Config | null
 type ModeHelpProps = {
   /** What the chosen mode does. */
   explanation: string;
-  /** More about the chosen mode, if any. */
-  note: string | null;
   /** Something the user has to do for the chosen mode to work, if any. */
   notice: string | null;
 };
 
-/**
- * The help under the mode selector: what the chosen mode does, followed by
- * its note and its notice, if any.
- */
-function ModeHelp({ explanation, note, notice }: ModeHelpProps) {
+/** The help under the mode selector: what the chosen mode does, and its notice if any. */
+function ModeHelp({ explanation, notice }: ModeHelpProps) {
   return (
     <FieldNestedContent>
       <Text isBold textStyle="textColorSubtle">
         {explanation}
       </Text>
-      {note && <Text textStyle={["fontSizeSm", "textColorSubtle"]}>{note}</Text>}
       {notice && (
         <HelperText>
           <HelperTextItem variant="warning">{notice}</HelperTextItem>
@@ -167,7 +150,12 @@ function modeOptions(isTpmAvailable: boolean): DropdownOption<EncryptionMode>[] 
 const EncryptionFields = withForm({
   ...defaultOptions,
   props: { config: null, isTpmAvailable: false } as EncryptionFieldsProps,
-  render: function Render({ form, config, isTpmAvailable }) {
+  render: function Render({ form, config, isTpmAvailable, isFocusedOnMount = false }) {
+    useEffect(() => {
+      // The button that had the focus is gone; the selector's toggle has the field name as id.
+      if (isFocusedOnMount) document.getElementById("mode")?.focus();
+    }, [isFocusedOnMount]);
+
     return (
       <>
         <form.AppField
@@ -186,7 +174,6 @@ const EncryptionFields = withForm({
               {(mode) => (
                 <ModeHelp
                   explanation={modeExplanation(mode)}
-                  note={tpmLostNote(mode, { config, isTpmAvailable })}
                   notice={firstBootNotice(mode, config)}
                 />
               )}

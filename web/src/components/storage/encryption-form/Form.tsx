@@ -20,7 +20,7 @@
  * find current contact information at www.suse.com.
  */
 
-import React from "react";
+import React, { useId } from "react";
 import { useNavigate } from "react-router";
 import { ActionGroup, Alert, Content, Divider, Flex, Form } from "@patternfly/react-core";
 import Page from "~/components/layout/Page";
@@ -35,9 +35,11 @@ import {
 import { STORAGE } from "~/routes/paths";
 import { _ } from "~/i18n";
 import { defaultOptions } from "./fields";
-import { buildPayload, toFormValues } from "./transformations";
+import { buildPayload, isTpmLost, toFormValues } from "./transformations";
 import { validate } from "./validations";
+import { useUsesUnsupportedMethod } from "./queries";
 import EncryptionFields from "./EncryptionFields";
+import UnsupportedMethodNotice from "./UnsupportedMethodNotice";
 
 import type { ConfigModel } from "~/model/storage/config-model";
 
@@ -49,12 +51,19 @@ import type { ConfigModel } from "~/model/storage/config-model";
 type EncryptionFormContentQuery = {
   config: ConfigModel.Config | null;
   isTpmAvailable: boolean;
+  usesUnsupportedMethod: boolean;
 };
 
 function useEncryptionFormContentQuery(): EncryptionFormContentQuery {
+  const config = useConfigModel();
+  const isTpmAvailable = useIsTpmAvailable();
+  // A TPM that is not available cannot be offered, so it is kept like LUKS1.
+  const isTpmUnsupported = isTpmLost(config?.encryption, isTpmAvailable);
+
   return {
-    config: useConfigModel(),
-    isTpmAvailable: useIsTpmAvailable(),
+    config,
+    isTpmAvailable,
+    usesUnsupportedMethod: useUsesUnsupportedMethod() || isTpmUnsupported,
   };
 }
 
@@ -64,7 +73,12 @@ function useEncryptionFormContentQuery(): EncryptionFormContentQuery {
  * Receives frozen query data as props via withFrozenQuery. Mutation hooks and
  * navigation are called internally and intentionally not frozen.
  */
-function EncryptionFormContent({ config, isTpmAvailable }: EncryptionFormContentQuery) {
+function EncryptionFormContent({
+  config,
+  isTpmAvailable,
+  usesUnsupportedMethod,
+}: EncryptionFormContentQuery) {
+  const noticeId = useId();
   const navigate = useNavigate();
   const setEncryption = useSetEncryption();
 
@@ -73,6 +87,12 @@ function EncryptionFormContent({ config, isTpmAvailable }: EncryptionFormContent
   >({
     scrollOnSuccess: false,
     onSubmit: async (values) => {
+      // Keeping a method the form cannot configure leaves the settings as they are.
+      if (values.isKeepingMethod) {
+        navigate(-1);
+        return { noChanges: true };
+      }
+
       try {
         setEncryption(buildPayload(values));
         navigate(-1);
@@ -84,7 +104,10 @@ function EncryptionFormContent({ config, isTpmAvailable }: EncryptionFormContent
   });
 
   const form = useAppForm({
-    ...mergeFormDefaults(defaultOptions, toFormValues(config?.encryption, isTpmAvailable)),
+    ...mergeFormDefaults(
+      defaultOptions,
+      toFormValues(config?.encryption, isTpmAvailable, usesUnsupportedMethod),
+    ),
     validators: {
       onSubmitAsync: async (ctx) => {
         const fieldErrors = validate(ctx.value);
@@ -115,10 +138,36 @@ function EncryptionFormContent({ config, isTpmAvailable }: EncryptionFormContent
 
         <AlertSubscribe form={form} />
 
-        <EncryptionFields form={form} config={config} isTpmAvailable={isTpmAvailable} />
+        <form.Subscribe selector={(s) => s.values.isKeepingMethod}>
+          {(isKeepingMethod) =>
+            isKeepingMethod ? (
+              <UnsupportedMethodNotice form={form} />
+            ) : (
+              <>
+                <EncryptionFields
+                  form={form}
+                  config={config}
+                  isTpmAvailable={isTpmAvailable}
+                  // Shown on demand after the notice, so it takes the focus the button leaves.
+                  isFocusedOnMount={usesUnsupportedMethod}
+                />
+                {/* Once another method is chosen, next to the actions it is about. */}
+                {usesUnsupportedMethod && <UnsupportedMethodNotice form={form} textId={noticeId} />}
+              </>
+            )
+          }
+        </form.Subscribe>
 
         <ActionGroup>
-          <form.SubmitButton label={_("Accept")} />
+          <form.Subscribe selector={(s) => s.values.isKeepingMethod}>
+            {(isKeepingMethod) => (
+              <form.SubmitButton
+                label={_("Accept")}
+                // The notice below the fields says what accepting does, but focus skips it.
+                aria-describedby={usesUnsupportedMethod && !isKeepingMethod ? noticeId : undefined}
+              />
+            )}
+          </form.Subscribe>
           <form.CancelButton />
         </ActionGroup>
       </Form>

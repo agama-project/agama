@@ -30,8 +30,13 @@ import type { ConfigModel } from "~/model/storage/config-model";
 const mockUseConfigModel = jest.fn();
 const mockSetEncryption = jest.fn();
 const mockUseIsTpmAvailable = jest.fn();
+const mockUseConfig = jest.fn();
 
 jest.mock("~/components/users/PasswordCheck", () => () => <div>PasswordCheck Mock</div>);
+
+jest.mock("~/hooks/model/config", () => ({
+  useConfig: () => mockUseConfig(),
+}));
 
 jest.mock("~/hooks/model/storage/config-model", () => ({
   useConfigModel: () => mockUseConfigModel(),
@@ -67,6 +72,7 @@ describe("EncryptionForm", () => {
     jest.clearAllMocks();
     mockUseConfigModel.mockReturnValue(noEncryptionConfig);
     mockUseIsTpmAvailable.mockReturnValue(true);
+    mockUseConfig.mockReturnValue({});
   });
 
   it("names the page in the breadcrumbs", () => {
@@ -142,17 +148,6 @@ describe("EncryptionForm", () => {
         expect(mockSetEncryption).toHaveBeenCalledWith({ password: "12345", tpm: true }),
       );
     });
-
-    it("falls back to LUKS2 when the TPM is used but not available", async () => {
-      mockUseConfigModel.mockReturnValue(tpmConfig);
-      mockUseIsTpmAvailable.mockReturnValue(false);
-      const { user } = installerRender(<EncryptionForm />);
-      expect(screen.getByRole("button", { name: "Encryption" })).toHaveTextContent("LUKS2");
-      await user.click(screen.getByRole("button", { name: "Accept" }));
-      await waitFor(() =>
-        expect(mockSetEncryption).toHaveBeenCalledWith({ password: "12345", tpm: false }),
-      );
-    });
   });
 
   describe("LUKS2 with TPM option", () => {
@@ -209,13 +204,91 @@ describe("EncryptionForm", () => {
       expect(option).toHaveTextContent("using the password only as a fallback");
       expect(option).not.toHaveTextContent("security chip");
     });
+  });
 
-    it("says why when the TPM is used but not available", () => {
+  describe("when the settings use a method the form cannot configure", () => {
+    beforeEach(() => {
+      mockUseConfigModel.mockReturnValue(luks2Config);
+      mockUseConfig.mockReturnValue({
+        storage: {
+          drives: [{ partitions: [{ encryption: { luks1: { password: "12345" } } }] }],
+        },
+      });
+    });
+
+    it("says so instead of offering the methods", () => {
+      installerRender(<EncryptionForm />);
+      screen.getByText("An encryption method that cannot be configured here is in use.");
+      expect(screen.queryByRole("button", { name: "Encryption" })).toBeNull();
+      expect(screen.queryByLabelText("Password")).toBeNull();
+    });
+
+    it("keeps it when accepting", async () => {
+      const { user } = installerRender(<EncryptionForm />);
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await waitFor(() => expect(mockNavigateFn).toHaveBeenCalledWith(-1));
+      expect(mockSetEncryption).not.toHaveBeenCalled();
+    });
+
+    it("offers the methods after choosing another one, with the focus on them", async () => {
+      const { user } = installerRender(<EncryptionForm />);
+      await user.click(screen.getByRole("button", { name: "Choose another method" }));
+      screen.getByText(
+        "Accepting replaces an already set encryption method that cannot be configured here.",
+      );
+      const selector = screen.getByRole("button", { name: "Encryption" });
+      expect(selector).toHaveTextContent("LUKS2");
+      expect(selector).toHaveFocus();
+      expect(screen.getByLabelText("Password")).toHaveValue("12345");
+    });
+
+    it("describes Accept with the notice once another one is chosen", async () => {
+      const { user } = installerRender(<EncryptionForm />);
+      const accept = screen.getByRole("button", { name: "Accept" });
+      expect(accept).not.toHaveAttribute("aria-describedby");
+      await user.click(screen.getByRole("button", { name: "Choose another method" }));
+      expect(screen.getByRole("button", { name: "Accept" })).toHaveAccessibleDescription(
+        "Accepting replaces an already set encryption method that cannot be configured here.",
+      );
+    });
+
+    it("replaces it when accepting another one", async () => {
+      const { user } = installerRender(<EncryptionForm />);
+      await user.click(screen.getByRole("button", { name: "Choose another method" }));
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await waitFor(() =>
+        expect(mockSetEncryption).toHaveBeenCalledWith({ password: "12345", tpm: false }),
+      );
+    });
+  });
+
+  describe("when the settings use the TPM but it is not available", () => {
+    beforeEach(() => {
       mockUseConfigModel.mockReturnValue(tpmConfig);
       mockUseIsTpmAvailable.mockReturnValue(false);
+    });
+
+    it("says that a method that cannot be configured here is in use", () => {
       installerRender(<EncryptionForm />);
-      screen.getByText("Encrypt and ask for the password on every boot");
-      screen.getByText("The settings used the TPM, which is not available on this system.");
+      screen.getByText("An encryption method that cannot be configured here is in use.");
+      expect(screen.queryByRole("button", { name: "Encryption" })).toBeNull();
+    });
+
+    it("keeps the TPM when accepting", async () => {
+      const { user } = installerRender(<EncryptionForm />);
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await waitFor(() => expect(mockNavigateFn).toHaveBeenCalledWith(-1));
+      expect(mockSetEncryption).not.toHaveBeenCalled();
+    });
+
+    it("replaces it with LUKS2 when accepting another method", async () => {
+      const { user } = installerRender(<EncryptionForm />);
+      await user.click(screen.getByRole("button", { name: "Choose another method" }));
+      expect(screen.getByRole("button", { name: "Encryption" })).toHaveTextContent("LUKS2");
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await waitFor(() =>
+        expect(mockSetEncryption).toHaveBeenCalledWith({ password: "12345", tpm: false }),
+      );
     });
   });
 });

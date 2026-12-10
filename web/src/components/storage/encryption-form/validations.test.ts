@@ -30,6 +30,7 @@ const fields = (values: Partial<FormFields>): FormFields => ({
   mode: ENCRYPTION_MODE.LUKS2,
   password: "secret",
   passwordConfirmation: "secret",
+  isKeepingMethod: false,
   ...values,
 });
 
@@ -39,6 +40,10 @@ describe("validate", () => {
       fields({ mode: ENCRYPTION_MODE.DISABLED, password: "", passwordConfirmation: "other" }),
     );
     expect(result).toBeUndefined();
+  });
+
+  it("returns undefined while keeping a method the form cannot configure", () => {
+    expect(validate(fields({ isKeepingMethod: true, password: "" }))).toBeUndefined();
   });
 
   describe.each([ENCRYPTION_MODE.LUKS2, ENCRYPTION_MODE.LUKS2_TPM])("when mode is %s", (mode) => {

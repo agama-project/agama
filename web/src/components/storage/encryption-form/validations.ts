@@ -36,14 +36,12 @@ import type { ValidationResult } from "~/components/form/validation-helpers";
 import type { FormFields } from "./fields";
 
 /**
- * Validates the form values.
- *
- * The password fields are checked only when the mode encrypts.
+ * Validates the passwords, only when the mode encrypts and no method is kept.
  *
  * @returns Validation result with field errors, or undefined if valid.
  */
 export function validate(fields: FormFields): ValidationResult<FormFields> {
-  if (!isEncrypting(fields.mode)) return undefined;
+  if (fields.isKeepingMethod || !isEncrypting(fields.mode)) return undefined;
 
   const fieldErrors = shake({
     // TRANSLATORS: error shown under the encryption password field
