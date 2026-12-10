@@ -102,7 +102,10 @@ export type DeviceSelectorModalProps = DistributedOmit<
   tabs?: TabKey[];
   /** Tab to open initially. Takes precedence over the tab derived from {@link selected}. */
   initialTab?: TabKey;
-  /** Currently selected device. Determines the initial tab and initial selection. */
+  /**
+   * Currently selected device. Determines the initial tab and initial
+   * selection, and is listed with the other candidates for comparison.
+   */
   selected?: Storage.Device;
   /** Available disks. */
   disks?: Storage.Device[];
@@ -240,6 +243,11 @@ function getInitialTab(
  *
  * Each category is a tab. Use {@link DeviceSelectorModalProps.tabs} to offer
  * only some of them, for example only disks where nothing else can be picked.
+ *
+ * The current device ({@link DeviceSelectorModalProps.selected}) is listed and
+ * checked along with the other candidates, even when the user came to pick a
+ * different one. Seeing it among its siblings lets users compare them side by
+ * side, or make sure it is the device they had in mind, before changing it.
  *
  * The confirm button label reflects the state of the selection:
  *
