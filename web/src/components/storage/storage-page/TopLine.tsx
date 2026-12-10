@@ -87,25 +87,25 @@ function boot(config: ConfigModel.Config): { value: React.ReactNode; icon: IconP
   };
 }
 
-/** The encryption setting, as a phrase and its icon. */
+/**
+ * The encryption setting, as a phrase and its icon.
+ *
+ * It only says whether the installation is encrypted. How it is encrypted is
+ * on the encryption page, so a new method needs no wording here.
+ */
 function encryption(config: ConfigModel.Config): {
   value: React.ReactNode;
   icon: IconProps["name"];
 } {
   if (!config.encryption) {
     // TRANSLATORS: the installation is not encrypted. Text in square brackets is shown in bold.
-    return { value: phrase(_("Encryption: [none]")), icon: "lock_open" };
+    return { value: phrase(_("Encryption: [disabled]")), icon: "lock_open" };
   }
 
   return {
-    value: phrase(
-      config.encryption.tpm
-        ? // TRANSLATORS: TPM is the security chip releasing the key at boot. Text in square
-          // brackets is shown in bold.
-          _("Encryption: [LUKS2 with TPM]")
-        : // TRANSLATORS: text in square brackets is shown in bold
-          _("Encryption: [LUKS2]"),
-    ),
+    // TRANSLATORS: the installation is encrypted, however it is unlocked. Text in square brackets
+    // is shown in bold.
+    value: phrase(_("Encryption: [enabled]")),
     icon: "lock",
   };
 }
