@@ -333,6 +333,43 @@ describe("SelectableDataTable", () => {
     expect(within(table).queryAllByRole("checkbox")).toEqual([]);
   });
 
+  describe("marking selected rows", () => {
+    // The checked control is the state; the selected look is a visual cue with
+    // no accessible counterpart, hence the class check.
+    const selectedRows = () =>
+      screen.getAllByRole("row").filter((row) => row.classList.contains("pf-m-selected"));
+
+    it("marks the row of the checked radio, and only that one", () => {
+      plainRender(<SelectableDataTable {...props} itemsSelected={[sda1]} />);
+      const sda1Row = screen.getByRole("row", { name: /dev\/sda1/ });
+      within(sda1Row).getByRole("radio", { checked: true });
+      expect(selectedRows()).toEqual([sda1Row]);
+    });
+
+    it("marks the rows of every checked checkbox, and only those", () => {
+      plainRender(
+        <SelectableDataTable {...props} selectionMode="multiple" itemsSelected={[sda, lv1]} />,
+      );
+      const sdaRow = screen.getByRole("row", { name: /dev\/sda / });
+      const lv1Row = screen.getByRole("row", { name: /Personal Data/ });
+      [sdaRow, lv1Row].forEach((row) => within(row).getByRole("checkbox", { checked: true }));
+      expect(selectedRows()).toEqual([sdaRow, lv1Row]);
+    });
+
+    it("marks no row when selection is not allowed", () => {
+      plainRender(<SelectableDataTable {...props} selectionMode="none" itemsSelected={[sda1]} />);
+      expect(selectedRows()).toEqual([]);
+    });
+
+    it("marks no row for an item that cannot be selected", () => {
+      const itemSelectable = (item) => item.isDrive;
+      plainRender(
+        <SelectableDataTable {...props} itemSelectable={itemSelectable} itemsSelected={[sda1]} />,
+      );
+      expect(selectedRows()).toEqual([]);
+    });
+  });
+
   it.skip("renders nothing for actions column if actions is an empty collection", () => {
     // TODO: requires a refactor  to correctly hide the actions column header
     // when no items have actions. Check TODO note in the component

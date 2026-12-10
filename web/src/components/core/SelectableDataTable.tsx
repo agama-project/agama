@@ -517,6 +517,10 @@ export default function SelectableDataTable({
 
     return selected !== undefined || selection.includes(item);
   };
+  // Only rows offering a radio or checkbox can look selected: the control
+  // carries the state, the row color is a second cue.
+  const isRowSelected = (item: object) =>
+    allowSelection && itemSelectable(item) && isItemSelected(item);
   const isItemExpanded = (key: string | number) => expandedItemsKeys.includes(key);
   const toggleExpanded = (key: string | number) => {
     if (isItemExpanded(key)) {
@@ -559,7 +563,12 @@ export default function SelectableDataTable({
     };
 
     return (
-      <Tr key={rowIndex} isExpanded={isExpanded} className={itemClassNames(item)}>
+      <Tr
+        key={rowIndex}
+        isExpanded={isExpanded}
+        isRowSelected={isRowSelected(item)}
+        className={itemClassNames(item)}
+      >
         <Td />
         <Td select={allowSelection && (itemSelectable(item) ? selectProps : undefined)} />
         {columns?.map((c, index) => (
@@ -608,7 +617,7 @@ export default function SelectableDataTable({
     // TODO: Add label to Tbody?
     return (
       <Tbody key={rowIndex} isExpanded={isItemExpanded(itemKey)}>
-        <Tr className={itemClassNames(item)}>
+        <Tr isRowSelected={isRowSelected(item)} className={itemClassNames(item)}>
           <Td expand={expandProps} />
           <Td select={allowSelection && (itemSelectable(item) ? selectProps : undefined)} />
           {columns?.map((c, index) => (
