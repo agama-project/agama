@@ -50,9 +50,8 @@
   );
 }
 
-// Rows keep PatternFly's hover and selected colors and the accessible accent for
-// the selected bar, whatever the product sets: this selector outweighs a
-// product's color blocks, which match high contrast too.
+// Rows keep PatternFly's colors and accessible accent whatever the product sets:
+// this selector outweighs product color blocks, which match high contrast too.
 :root.pf-v6-theme-high-contrast {
   --agm-t--row--background--color--hover: var(
     --pf-t--global--background--color--action--plain--hover

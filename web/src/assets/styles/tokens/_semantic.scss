@@ -321,8 +321,7 @@
   );
 
   --agm-t--action--background--color--hover: var(--agm-t--color--jungle--10);
-  // Rows highlight fainter than menu items, so a highlighted row stays well
-  // apart from a selected one.
+  // Rows highlight fainter than menu items to stay apart from selected rows.
   --agm-t--row--background--color--hover: color-mix(
     in srgb,
     var(--agm-t--action--background--color--hover) 80%,

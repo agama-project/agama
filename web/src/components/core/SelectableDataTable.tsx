@@ -285,14 +285,13 @@ export type SelectableDataTableProps<T = any> = {
   emptyState?: React.ReactNode;
 
   /**
-   * Where the content of each row sits vertically. Matters for rows where some
-   * cells span several lines:
+   * Where row content sits vertically, for rows where some cells span several
+   * lines:
    *
-   * - `"top"`: every cell at the top of the row.
+   * - `"top"`: every cell at the top.
    * - `"center"`: every cell centered.
-   * - `"centerSelection"`: only the radio or checkbox centered, the other
-   *   cells at the top. Useful when a cell has a main line followed by
-   *   details, so the main lines stay aligned across the row.
+   * - `"centerSelection"`: only the radio or checkbox centered, so cells with
+   *   a main line plus details keep their main lines aligned.
    *
    * Defaults to `"top"`.
    */

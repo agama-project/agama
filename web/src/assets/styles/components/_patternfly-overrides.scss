@@ -484,7 +484,7 @@ label.pf-m-disabled + .pf-v6-c-check__description {
 // visual feedback without the misleading affordance.
 //
 // Group title rows (agm-table-group__title-row) never light up, and selected
-// rows keep their own color: the pointer must never seem to clear a selection.
+// rows keep their color so the pointer never seems to clear a selection.
 .pf-v6-c-table tbody tr:not(.agm-table-group__title-row, .pf-m-selected):hover,
 .pf-v6-c-table tbody tr:not(.agm-table-group__title-row, .pf-m-selected):has(:focus-visible),
 .pf-v6-c-table
@@ -498,9 +498,9 @@ label.pf-m-disabled + .pf-v6-c-check__description {
   );
 }
 
-// Selected rows (a checked radio or checkbox) get a color of their own. Read
-// through the table's own variables, not the global PatternFly uses for them,
-// which buttons and menu items share. Expandable rows mark their whole tbody.
+// Selected rows (a checked radio or checkbox) get their own color, set through
+// the table variables since the global behind them is shared with buttons and
+// menu items. Expandable rows mark their whole tbody.
 .pf-v6-c-table {
   --pf-v6-c-table__tr--m-selected--BackgroundColor: var(--agm-t--row--background--color--selected);
   --pf-v6-c-table__tbody--m-selected--BackgroundColor: var(
@@ -508,12 +508,10 @@ label.pf-m-disabled + .pf-v6-c-check__description {
   );
 }
 
-// Selected rows also get a bar at their inline start: in some themes the
-// selected and highlighted colors are close, and a shape tells them apart. An
-// inset shadow on the first cell takes no room, so nothing shifts when the
-// selection changes (a pseudo-element on the row would become a cell). Empty
-// cells have no width, so when the row starts with one (a placeholder for the
-// expand toggle) the bar goes on the cell after it.
+// A bar at the inline start tells selected rows apart from highlighted ones
+// when their colors are close. An inset shadow takes no room, so nothing shifts
+// (a pseudo-element on the row would become a cell). An empty first cell, the
+// expand toggle placeholder, has no width, so the bar goes on the next one.
 .pf-v6-c-table tbody tr.pf-m-selected > :is(:first-child:not(:empty), :first-child:empty + *) {
   --agm-row-selected-bar: 3px;
 

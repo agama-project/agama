@@ -108,9 +108,8 @@
     var(--agm-t--color--jungle--40) 18%,
     transparent
   );
-  // Rows highlight fainter than menu items, so a highlighted row stays apart
-  // from a selected one: the selected color cannot get lighter without losing
-  // contrast for secondary text.
+  // Rows highlight fainter than menu items to stay apart from selected rows,
+  // whose color cannot get lighter without losing secondary text contrast.
   --agm-t--row--background--color--hover: color-mix(
     in srgb,
     var(--agm-t--action--background--color--hover) 60%,
