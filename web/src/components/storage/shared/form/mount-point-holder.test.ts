@@ -56,9 +56,12 @@ describe("mountPointHolder", () => {
     expect(mountPointHolder(config, [], "/home")).toBeNull();
   });
 
-  it("finds nothing when a whole device holds it, since it cannot give it up", () => {
+  it("finds a whole device that holds it", () => {
     const withDevice: ConfigModel.Config = { drives: [{ name: "/dev/sdb", mountPath: "/srv" }] };
-    expect(mountPointHolder(withDevice, ["/srv"], "/srv")).toBeNull();
+    expect(mountPointHolder(withDevice, ["/srv"], "/srv")).toMatchObject({
+      kind: "device",
+      deviceName: "/dev/sdb",
+    });
   });
 
   it("finds nothing without a config", () => {
@@ -72,6 +75,14 @@ describe("holderTitle", () => {
       '"/home" is already assigned to a new partition on vda',
     );
     expect(holderTitle("/home", reusedPartition({}))).toBe('"/home" is already assigned to vda2');
+    expect(
+      holderTitle("/home", {
+        kind: "device",
+        collection: "drives",
+        index: 1,
+        deviceName: "/dev/sdb",
+      }),
+    ).toBe('"/home" is already assigned to sdb');
     expect(
       holderTitle("/home", { kind: "newLogicalVolume", index: 0, deviceName: "system", entry: {} }),
     ).toBe('"/home" is already assigned to a new logical volume in system');

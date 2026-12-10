@@ -28,13 +28,8 @@ import { _ } from "~/i18n";
 import type { ConfigModel, MountPathHolder } from "~/model/storage/config-model";
 import type { MountPointFields } from "./fields";
 
-/** A holder that can give its mount point up: a partition or a logical volume. */
-export type ReleasableHolder = Exclude<MountPathHolder, { kind: "device" }>;
-
 /**
- * What else holds a mount point, when the mount point is taken and its holder
- * can give it up. A disk or RAID used as a whole cannot, so it is left to the
- * mount point validation.
+ * What else holds a mount point, when the mount point is taken.
  *
  * @param usedMountPoints - Mount points other devices use.
  */
@@ -42,11 +37,10 @@ export function mountPointHolder(
   config: ConfigModel.Config | null | undefined,
   usedMountPoints: string[],
   mountPoint: string,
-): ReleasableHolder | null {
+): MountPathHolder | null {
   if (!config || !usedMountPoints.includes(mountPoint)) return null;
 
-  const holder = configModel.findMountPathHolder(config, mountPoint);
-  return configModel.canReleaseMountPath(holder) ? holder : null;
+  return configModel.findMountPathHolder(config, mountPoint);
 }
 
 /**
@@ -69,7 +63,7 @@ export function isReassigning(
  * Says what a mount point is assigned to, one whole sentence per kind of
  * holder so each translates on its own.
  */
-export function holderTitle(mountPoint: string, holder: ReleasableHolder) {
+export function holderTitle(mountPoint: string, holder: MountPathHolder) {
   switch (holder.kind) {
     case "newPartition":
       return sprintf(
@@ -79,11 +73,12 @@ export function holderTitle(mountPoint: string, holder: ReleasableHolder) {
         baseName(holder.deviceName),
       );
     case "existingPartition":
+    case "device":
       return sprintf(
-        // TRANSLATORS: %1$s is a mount point, %2$s a partition (e.g. "sda2").
+        // TRANSLATORS: %1$s is a mount point, %2$s a partition or a disk (e.g. "sda2", "sdb").
         _("%1$s is already assigned to %2$s"),
         formattedPath(mountPoint),
-        baseName(holder.partitionName),
+        baseName(holder.kind === "device" ? holder.deviceName : holder.partitionName),
       );
     case "newLogicalVolume":
       return sprintf(

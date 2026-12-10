@@ -146,10 +146,25 @@ describe("FormattableDeviceForm", () => {
       expect(defineMore).toHaveAccessibleName(/Define more file system settings/);
     });
 
-    it("says nothing when a whole device holds it", async () => {
+    it("names the disk when a whole disk holds it", async () => {
       const { user } = installerRender(<FormattableDeviceForm />);
       await enter(user, "/data");
-      expect(screen.queryByText(/already assigned to/, outsideLiveRegions)).toBeNull();
+      screen.getByText('"/data" is already assigned to vdb', outsideLiveRegions);
+    });
+
+    it("takes it from a whole disk when accepted with the choice", async () => {
+      const { user } = installerRender(<FormattableDeviceForm />);
+      await enter(user, "/data");
+      await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await waitFor(() => {
+        expect(mockSetFilesystem).toHaveBeenCalledWith(
+          "drives",
+          0,
+          expect.objectContaining({ mountPath: "/data" }),
+          { takeMountPath: true },
+        );
+      });
     });
 
     it("does not save without the choice", async () => {

@@ -138,31 +138,28 @@ function findMountPathHolder(
 }
 
 /**
- * Whether {@link releaseMountPath} can free the mount path from its holder: a
- * partition or a logical volume can give it up; a whole formatted device
- * cannot, since that would change what the device is used for.
- */
-function canReleaseMountPath(
-  holder: MountPathHolder | null,
-): holder is Exclude<MountPathHolder, { kind: "device" }> {
-  return holder !== null && holder.kind !== "device";
-}
-
-/**
- * Frees the mount path the same way the UI stops using what holds it: a new
- * partition or logical volume is dropped, and a reused partition is left to
- * the space decision of its device again. Returns the config unchanged when
- * nothing holds the mount path or the holder cannot give it up.
+ * Frees the mount path the same way "Stop using" does in the UI:
+ *
+ * - A new partition or logical volume is dropped.
+ * - A reused partition or logical volume is no longer used by the new system.
+ * - A whole device is no longer formatted.
+ *
+ * Returns the config unchanged when nothing holds the mount path.
  */
 function releaseMountPath(config: ConfigModel.Config, mountPath: string): ConfigModel.Config {
   const holder = findMountPathHolder(config, mountPath);
-  if (!canReleaseMountPath(holder)) return config;
+  if (!holder) return config;
 
-  if (holder.kind === "newLogicalVolume" || holder.kind === "existingLogicalVolume") {
-    return logicalVolume.remove(config, holder.deviceName, mountPath);
+  switch (holder.kind) {
+    case "device":
+      return partitionable.setFilesystem(config, holder.collection, holder.index, {});
+    case "newLogicalVolume":
+    case "existingLogicalVolume":
+      return logicalVolume.remove(config, holder.deviceName, mountPath);
+    case "newPartition":
+    case "existingPartition":
+      return partition.remove(config, holder.collection, holder.index, mountPath);
   }
-
-  return partition.remove(config, holder.collection, holder.index, mountPath);
 }
 
 function isTargetDevice(config: ConfigModel.Config, deviceName: string): boolean {
@@ -232,7 +229,6 @@ export default {
   clone,
   usedMountPaths,
   findMountPathHolder,
-  canReleaseMountPath,
   releaseMountPath,
   isTargetDevice,
   setEncryption,

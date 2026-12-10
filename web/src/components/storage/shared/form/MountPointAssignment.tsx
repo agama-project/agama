@@ -27,13 +27,13 @@ import { withForm } from "~/hooks/form";
 import { sharedDefaultOptions } from "./fields";
 import { holderTitle } from "./mount-point-holder";
 
-import type { ReleasableHolder } from "./mount-point-holder";
+import type { MountPathHolder } from "~/model/storage/config-model";
 
 type MountPointAssignmentProps = {
   /** The mount point the user finished entering. */
   mountPoint: string;
   /** What that mount point is already assigned to. */
-  holder: ReleasableHolder;
+  holder: MountPathHolder;
   /**
    * The option to discard the holder's settings and assign the mount point to
    * what the form configures, as one whole sentence that names it.
@@ -42,8 +42,7 @@ type MountPointAssignmentProps = {
 };
 
 /**
- * Notice for a mount point already assigned elsewhere in the configuration,
- * to a partition or a logical volume.
+ * Notice for a mount point already assigned elsewhere in the configuration.
  *
  * It names what holds the mount point and offers to discard its settings
  * and assign the mount point to what the form configures. Like any other field, the choice applies only when the form

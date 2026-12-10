@@ -151,28 +151,6 @@ describe("configModel", () => {
     });
   });
 
-  describe("canReleaseMountPath", () => {
-    const config: ConfigModel.Config = {
-      drives: [
-        { name: "/dev/sda", partitions: [{ mountPath: "/" }] },
-        { name: "/dev/sdb", mountPath: "/srv" },
-      ],
-    };
-
-    it("is true for a partition or a logical volume", () => {
-      expect(configModel.canReleaseMountPath(configModel.findMountPathHolder(config, "/"))).toBe(
-        true,
-      );
-    });
-
-    it("is false for a whole formatted device or for nothing", () => {
-      expect(configModel.canReleaseMountPath(configModel.findMountPathHolder(config, "/srv"))).toBe(
-        false,
-      );
-      expect(configModel.canReleaseMountPath(null)).toBe(false);
-    });
-  });
-
   describe("releaseMountPath", () => {
     const config: ConfigModel.Config = {
       drives: [
@@ -212,8 +190,9 @@ describe("configModel", () => {
       expect(released.volumeGroups[0].logicalVolumes.map((l) => l.mountPath)).toEqual(["/var"]);
     });
 
-    it("leaves a whole formatted device as it is", () => {
-      expect(configModel.releaseMountPath(config, "/srv")).toEqual(config);
+    it("stops formatting a whole device", () => {
+      const released = configModel.releaseMountPath(config, "/srv");
+      expect(released.drives[1]).toEqual({ name: "/dev/sdb" });
     });
 
     it("does not change the given config", () => {

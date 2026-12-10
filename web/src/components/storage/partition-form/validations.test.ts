@@ -152,7 +152,7 @@ describe("validations", () => {
         expect(validate(fields, used, config)?.fields?.mountPoint).toBeDefined();
       });
 
-      it("never passes when a whole device holds the mount point", () => {
+      it("passes when the user chose to take it over from a whole device", () => {
         const fields = {
           ...createBaseFields(),
           mountPoint: "/srv",
@@ -160,9 +160,7 @@ describe("validations", () => {
           reassignedMountPoint: "/srv",
         };
 
-        expect(validate(fields, used, config)?.fields?.mountPoint).toBe(
-          "Already assigned to another device",
-        );
+        expect(validate(fields, used, config)).toBeUndefined();
       });
     });
 
