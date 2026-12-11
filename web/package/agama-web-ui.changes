@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 11 12:48:47 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Paint tables and tab bars in dialogs with the dialog color in dark
+  and high contrast themes (gh#agama-project/agama#4371).
+
+-------------------------------------------------------------------
 Fri Dec 11 12:43:17 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
 
 - Fixed a bug when reusing a partition or logical volume under some
