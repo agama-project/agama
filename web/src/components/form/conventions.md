@@ -33,7 +33,7 @@ examples and refined patterns.
   - [Pattern Selection Guide](#pattern-selection-guide)
   - [Common Mistakes and Solutions](#common-mistakes-and-solutions)
   - [Summary Table](#summary-table)
-- [Persistent Forms (forms that stay mounted)](#persistent-forms-forms-that-stay-mounted)
+- [Settings Forms](#settings-forms)
   - [The Problem](#the-problem)
   - [The Solution: Three Focused Abstractions](#the-solution-three-focused-abstractions)
   - [withFrozenQuery](#withfrozenquery)
@@ -482,7 +482,7 @@ reset the error state and restore `canSubmit`.
 >
 ```
 
-Note: when using `useFormSubmit` (see [Persistent Forms](#persistent-forms-forms-that-stay-mounted)),
+Note: when using `useFormSubmit` (see [Settings Forms](#settings-forms)),
 the `formSubmitHandler` factory handles this automatically. You do not need to
 call `setErrorMap` manually.
 
@@ -1186,38 +1186,31 @@ codebase simpler and reduces maintenance burden. Check usage with:
 
 ---
 
-## Persistent Forms (forms that stay mounted)
+## Settings Forms
 
-Most forms in the application navigate away after a successful submit, which
-naturally resets all form state. Some forms — typically settings screens — stay
-mounted. The user can submit, see a success message, then edit and submit again
-without any navigation.
-
-These forms require extra care because:
+Forms leave the page after a successful submit, settings forms included: they go
+back to where the user came from, or up to the parent page when opened directly
+(see `useGoBack` in `hooks/navigation.ts`). Settings forms edit part of the
+installation config while background activity keeps changing it, so they need
+extra care because:
 
 1. **Query refetches can flicker or overwrite edits.** Background refetches
    change the data reference. If the form reacts to every update, fields may
    flash or reset while the user is editing.
-2. **`form.reset()` has a race condition bug.** Calling `form.reset()` directly
-   inside `onSubmit` ignores the new default values (TanStack Form issue
-   [#1681](https://github.com/TanStack/form/issues/1681)).
-3. **Success alerts need careful state management.** Using React `useState` for
-   a success flag inside a `Subscribe` callback causes re-render loops. Refs
-   are required.
-4. **The frozen base config can become stale.** If the form freezes config on
+2. **The frozen base config can become stale.** If the form freezes config on
    mount and uses it as the base for `putConfig`, background changes (from
    websocket events, concurrent operations, or background probes) will be
    silently overwritten at submit time.
 
 ### The Solution: Three Focused Abstractions
 
-Three hooks/HOCs cover all persistent-form concerns. Each has a single
+Three hooks/HOCs cover these concerns. Each has a single
 responsibility:
 
 | Abstraction       | File                                    | Responsibility                                             |
 | ----------------- | --------------------------------------- | ---------------------------------------------------------- |
 | `withFrozenQuery` | `components/form/with-frozen-query.tsx` | Freeze initial data; protect from refetch re-renders       |
-| `useFormSubmit`   | `hooks/use-form-submit.tsx`             | Submit lifecycle: reset, success alert, error surfacing    |
+| `useFormSubmit`   | `hooks/use-form-submit.tsx`             | Submit lifecycle: error surfacing                          |
 | `useUpdateConfig` | `hooks/model/config.ts`                 | Safe write: fetch fresh config at submit time, merge patch |
 
 ### withFrozenQuery
@@ -1266,20 +1259,20 @@ a subset of) the form component's props.
 
 ### useFormSubmit
 
-A hook that encapsulates the entire submit lifecycle for forms that stay
-mounted. The caller provides business logic only; the hook owns everything else.
+A hook that encapsulates the submit lifecycle. The caller provides the business
+logic, including leaving the page after a successful save; the hook owns the
+rest.
 
 **What it handles:**
 
-- Deferred `form.reset()` after every submit (success or no-op), using
-  `setTimeout(..., 0)` to work around TanStack Form bug
-  [#1681](https://github.com/TanStack/form/issues/1681)
-- Success/info alert rendered via refs + `Subscribe` (avoids re-render loops
-  and works around TanStack Form bug
-  [#1798](https://github.com/TanStack/form/issues/1798))
-- Clean→dirty transition tracking so the alert disappears only when the user
-  starts editing after a successful submit
+- The validation error alert, rendered via refs + `Subscribe` (avoids re-render
+  loops), hidden again when the user starts editing a form that was clean when
+  submitted
+- Turning an `{ error }` result into a form-level error
 - Clearing previous server errors before each new submit attempt
+
+Leaving is the confirmation: the form shows no success message, and the page
+the user lands on shows the saved values.
 
 **Why `useFormSubmit` is initialized before `useAppForm`:**
 
@@ -1324,16 +1317,21 @@ type SubmitResult =
 ```tsx
 function MySettingsForm({ someData }: Props) {
   const updateConfig = useUpdateConfig();
+  const goBack = useGoBack();
 
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit({
-    successTitle: _("Settings successfully updated"),
-    noChangesTitle: _("No changes detected"),
     onSubmit: async (values, fieldMeta) => {
       const patch = buildPatch(values, fieldMeta);
-      if (!patch) return { noChanges: true };
+      if (!patch) {
+        goBack();
+        return { noChanges: true };
+      }
 
       return updateConfig(patch)
-        .then(() => ({ patched: true as const }))
+        .then(() => {
+          goBack();
+          return { patched: true as const };
+        })
         .catch(({ message }) => ({ error: message }));
     },
   });
@@ -1491,17 +1489,17 @@ await updateConfig({ user: undefined }); // hook shakes after merge
 
 ### Putting It Together
 
-The complete pattern for a persistent settings form:
+The complete pattern for a settings form:
 
 ```
 withFrozenQuery(useConfig, MyForm)
   ├── withFrozenQuery: freezes config on mount, blocks refetch re-renders
-  ├── useFormSubmit:   reset lifecycle, success alert, error surfacing
+  ├── useFormSubmit:   error surfacing
   └── useUpdateConfig: fresh config at submit time, patch merge, shake
 ```
 
-Each abstraction is independently usable. A form that navigates away after
-submit only needs `useUpdateConfig`. A form with a custom data source uses
+Each abstraction is independently usable. A form that does not edit the
+installation config skips `useUpdateConfig`. A form with a custom data source uses
 `withFrozenQuery` with a different query hook. None of them require the others.
 
 ### Trade-offs and When Not to Use This Pattern
@@ -1514,14 +1512,10 @@ initialization, and background updates do not interrupt editing.
 - Multiple users may edit the same data simultaneously and you need to show
   live updates from other users (use a controlled fields + derived state
   pattern instead).
-- The form is expected to navigate away after submit — standard `useAppForm`
-  with `onSubmit` is sufficient.
 
 **References:**
 
 - TkDodo: [React Query and Forms](https://tkdodo.eu/blog/react-query-and-forms)
-- TanStack Form issue [#1681](https://github.com/TanStack/form/issues/1681): `form.reset` during `onSubmit` ignores new values
-- TanStack Form issue [#1798](https://github.com/TanStack/form/issues/1798): reset + `useStore` subscription bug
 - TanStack Query discussion [#3754](https://github.com/TanStack/query/discussions/3754): `fetchQuery` in event handlers
 
 ---
