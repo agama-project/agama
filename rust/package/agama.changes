@@ -6,6 +6,8 @@ Fri Dec 11 16:08:15 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
   set the Authorization header for WebSockets when running from
   different origin. Only /api/ws and /api/terminal/ws accept it.
 - Do not log URL queries containing the authentication token.
+- Reject cross-origin connections to the /api/ws WebSocket
+  (Cross-Site WebSocket Hijacking), like /api/terminal/ws does.
 
 -------------------------------------------------------------------
 Fri Dec 11 09:49:46 UTC 2026 - Josef Reidinger <jreidinger@suse.com>

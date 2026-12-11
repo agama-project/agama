@@ -22,6 +22,7 @@
 
 use super::config::ServiceConfig;
 use agama_utils::api::event;
+use axum::http::HeaderValue;
 use std::path::PathBuf;
 
 /// Web service state.
@@ -32,4 +33,7 @@ pub struct ServiceState {
     pub config: ServiceConfig,
     pub events: event::Sender,
     pub public_dir: PathBuf,
+    /// Extra origin allowed to open the WebSockets, besides the server's own
+    /// (the value given to `--enable-cors`).
+    pub cors_origin: Option<HeaderValue>,
 }

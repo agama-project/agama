@@ -28,12 +28,15 @@ use aide::axum::ApiRouter;
 use axum::{
     body::Body,
     extract::WebSocketUpgrade,
-    http::{Method, Request, StatusCode},
+    http::{HeaderValue, Method, Request, StatusCode},
     routing::get,
 };
 use std::path::PathBuf;
 use tokio::{net::TcpListener, sync::broadcast::channel, test};
-use tokio_tungstenite::{connect_async, tungstenite};
+use tokio_tungstenite::{
+    connect_async,
+    tungstenite::{self, client::IntoClientRequest},
+};
 use tower::ServiceExt;
 
 const JWT_SECRET: &str = "ws-auth-test-secret";
@@ -43,6 +46,10 @@ fn public_dir() -> PathBuf {
 }
 
 fn build_router() -> ApiRouter {
+    build_router_with_cors(None)
+}
+
+fn build_router_with_cors(cors_origin: Option<&str>) -> ApiRouter {
     let config = ServiceConfig {
         jwt_secret: JWT_SECRET.to_string(),
         mcp_token: None,
@@ -57,6 +64,7 @@ fn build_router() -> ApiRouter {
         .add_service("/protected", protected_service)
         .add_service("/terminal", terminal_service)
         .with_config(config)
+        .with_cors(cors_origin.map(|o| HeaderValue::from_str(o).unwrap()))
         .build()
 }
 
@@ -67,7 +75,12 @@ async fn ws_echo(ws: WebSocketUpgrade) -> axum::response::Response {
 
 /// Starts the web service on a random local port and returns its "host:port" address.
 async fn start_server() -> String {
-    let router: axum::Router = build_router().into();
+    start_server_with_cors(None).await
+}
+
+/// Starts the web service allowing the given CORS origin and returns its "host:port" address.
+async fn start_server_with_cors(cors_origin: Option<&str>) -> String {
+    let router: axum::Router = build_router_with_cors(cors_origin).into();
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let addr = listener.local_addr().unwrap();
     tokio::spawn(async move {
@@ -173,4 +186,55 @@ async fn test_query_token_rejected_for_spoofed_handshake() {
 
     let response = build_router().oneshot(request).await.unwrap();
     assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+}
+
+/// Opens the `/api/ws` WebSocket with a valid token, sending the given `Origin` header.
+async fn connect_with_origin(addr: &str, origin: &str) -> Result<StatusCode, tungstenite::Error> {
+    let token = AuthToken::generate(JWT_SECRET).unwrap();
+    let mut request = format!("ws://{addr}/api/ws?token={}", token.as_str())
+        .into_client_request()
+        .unwrap();
+    request
+        .headers_mut()
+        .insert("Origin", HeaderValue::from_str(origin).unwrap());
+    let (_socket, response) = connect_async(request).await?;
+    Ok(response.status().as_u16().try_into().unwrap())
+}
+
+#[test]
+async fn test_ws_same_origin() {
+    let addr = start_server().await;
+    let status = connect_with_origin(&addr, &format!("http://{addr}"))
+        .await
+        .expect("handshake should succeed");
+    assert_eq!(status, StatusCode::SWITCHING_PROTOCOLS);
+}
+
+// Cross-Site WebSocket Hijacking: a page from another origin must not open the WebSocket.
+#[test]
+async fn test_ws_cross_origin_rejected() {
+    let addr = start_server().await;
+    let error = connect_with_origin(&addr, "http://evil.example")
+        .await
+        .unwrap_err();
+    assert_eq!(handshake_status(error), StatusCode::FORBIDDEN);
+}
+
+#[test]
+async fn test_ws_cors_origin_allowed() {
+    let addr = start_server_with_cors(Some("https://app.example.net")).await;
+    let status = connect_with_origin(&addr, "https://app.example.net")
+        .await
+        .expect("handshake should succeed");
+    assert_eq!(status, StatusCode::SWITCHING_PROTOCOLS);
+}
+
+// The CORS wildcard allows any origin for HTTP requests, but not for the WebSocket.
+#[test]
+async fn test_ws_cors_wildcard_does_not_allow_cross_origin() {
+    let addr = start_server_with_cors(Some("*")).await;
+    let error = connect_with_origin(&addr, "http://evil.example")
+        .await
+        .unwrap_err();
+    assert_eq!(handshake_status(error), StatusCode::FORBIDDEN);
 }

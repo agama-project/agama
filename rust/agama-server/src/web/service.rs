@@ -137,6 +137,7 @@ impl MainServiceBuilder {
             config: self.config,
             events: self.events,
             public_dir: self.public_dir.clone(),
+            cors_origin: self.cors_origin.clone(),
         };
 
         let api_router = self

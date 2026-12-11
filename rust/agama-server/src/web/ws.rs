@@ -20,6 +20,7 @@
 
 //! Implements the websocket handling.
 
+use super::origin::origin_allowed;
 use super::state::ServiceState;
 use agama_lib::auth::ClientId;
 use agama_utils::api::event;
@@ -28,7 +29,8 @@ use axum::{
         ws::{Message, WebSocket},
         State, WebSocketUpgrade,
     },
-    response::IntoResponse,
+    http::{HeaderMap, StatusCode},
+    response::{IntoResponse, Response},
     Extension,
 };
 use std::sync::Arc;
@@ -36,8 +38,15 @@ use std::sync::Arc;
 pub async fn ws_handler(
     State(state): State<ServiceState>,
     Extension(client_id): Extension<Arc<ClientId>>,
+    headers: HeaderMap,
     ws: WebSocketUpgrade,
-) -> impl IntoResponse {
+) -> Response {
+    // Browsers do not apply the same-origin policy to WebSocket handshakes, so
+    // reject cross-origin ones (Cross-Site WebSocket Hijacking).
+    if !origin_allowed(&headers, state.cors_origin.as_ref()) {
+        tracing::warn!("ws: rejecting a cross-origin WebSocket connection");
+        return StatusCode::FORBIDDEN.into_response();
+    }
     ws.on_upgrade(move |socket| handle_socket(socket, state.events, client_id))
 }
 
