@@ -500,12 +500,9 @@ label.pf-m-disabled + .pf-v6-c-check__description {
 
 // Selected rows (a checked radio or checkbox) get their own color, set through
 // the table variables since the global behind them is shared with buttons and
-// menu items. Expandable rows mark their whole tbody.
+// menu items.
 .pf-v6-c-table {
   --pf-v6-c-table__tr--m-selected--BackgroundColor: var(--agm-t--row--background--color--selected);
-  --pf-v6-c-table__tbody--m-selected--BackgroundColor: var(
-    --agm-t--row--background--color--selected
-  );
 }
 
 // A bar at the inline start tells selected rows apart from highlighted ones
