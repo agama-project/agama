@@ -24,6 +24,7 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use serde_with::skip_serializing_none;
 use std::collections::HashMap;
+use std::fmt;
 use url::Url;
 
 /// User configuration for the localization of the target system.
@@ -43,7 +44,7 @@ pub struct Config {
 
 /// Addon settings for registration
 #[skip_serializing_none]
-#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, JsonSchema)]
+#[derive(Clone, Default, Serialize, Deserialize, PartialEq, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AddonConfig {
     pub id: String,
@@ -54,9 +55,28 @@ pub struct AddonConfig {
     pub registration_code: Option<String>,
 }
 
+impl fmt::Debug for AddonConfig {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            id,
+            version,
+            registration_code,
+        } = self;
+
+        f.debug_struct("AddonConfig")
+            .field("id", id)
+            .field("version", version)
+            .field(
+                "registration_code",
+                &registration_code.as_ref().map(|_| "[FILTERED]"),
+            )
+            .finish()
+    }
+}
+
 /// Software settings for installation
 #[skip_serializing_none]
-#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Merge, JsonSchema)]
+#[derive(Clone, Default, Serialize, Deserialize, PartialEq, Merge, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 #[merge(strategy = merge::option::overwrite_none)]
 pub struct ProductConfig {
@@ -67,6 +87,31 @@ pub struct ProductConfig {
     pub registration_email: Option<String>,
     pub registration_url: Option<Url>,
     pub addons: Option<Vec<AddonConfig>>,
+}
+
+impl fmt::Debug for ProductConfig {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            id,
+            mode,
+            registration_code,
+            registration_email,
+            registration_url,
+            addons,
+        } = self;
+
+        f.debug_struct("ProductConfig")
+            .field("id", id)
+            .field("mode", mode)
+            .field(
+                "registration_code",
+                &registration_code.as_ref().map(|_| "[FILTERED]"),
+            )
+            .field("registration_email", registration_email)
+            .field("registration_url", registration_url)
+            .field("addons", addons)
+            .finish()
+    }
 }
 
 impl ProductConfig {
@@ -324,5 +369,41 @@ mod tests {
 
         assert_eq!(updated.product, original_clone.product);
         assert_eq!(updated.software, updated_clone.software);
+    }
+
+    #[test]
+    fn test_addon_config_debug() {
+        let addon = AddonConfig {
+            id: "addon1".to_string(),
+            version: Some("1.0".to_string()),
+            registration_code: Some("secret_code_123".to_string()),
+        };
+        let debug_output = format!("{:?}", addon);
+        assert!(debug_output.contains("registration_code: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("secret_code_123"));
+
+        let addon_no_code = AddonConfig {
+            id: "addon2".to_string(),
+            version: None,
+            registration_code: None,
+        };
+        let empty_debug = format!("{:?}", addon_no_code);
+        assert!(empty_debug.contains("registration_code: None"));
+    }
+
+    #[test]
+    fn test_product_config_debug() {
+        let product = ProductConfig {
+            id: Some("SLES".to_string()),
+            registration_code: Some("product_secret_code".to_string()),
+            ..Default::default()
+        };
+        let debug_output = format!("{:?}", product);
+        assert!(debug_output.contains("registration_code: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("product_secret_code"));
+
+        let empty_product = ProductConfig::default();
+        let empty_debug = format!("{:?}", empty_product);
+        assert!(empty_debug.contains("registration_code: None"));
     }
 }

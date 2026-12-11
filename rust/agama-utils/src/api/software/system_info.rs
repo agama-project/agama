@@ -85,11 +85,18 @@ pub struct RegistrationInfo {
 
 impl fmt::Debug for RegistrationInfo {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            code,
+            email,
+            url,
+            addons,
+        } = self;
+
         f.debug_struct("RegistrationInfo")
-            .field("code", &self.code.as_ref().map(|_| "[FILTERED]"))
-            .field("email", &self.email)
-            .field("url", &self.url)
-            .field("addons", &self.addons)
+            .field("code", &code.as_ref().map(|_| "[FILTERED]"))
+            .field("email", email)
+            .field("url", url)
+            .field("addons", addons)
             .finish()
     }
 }
@@ -118,12 +125,24 @@ pub struct AddonInfo {
     pub registration: AddonRegistration,
 }
 
-#[derive(Clone, Debug, Serialize, JsonSchema)]
+#[derive(Clone, Serialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 #[serde(tag = "status")]
 pub enum AddonRegistration {
     Registered { code: Option<String> },
     NotRegistered,
+}
+
+impl fmt::Debug for AddonRegistration {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Registered { code } => f
+                .debug_struct("Registered")
+                .field("code", &code.as_ref().map(|_| "[FILTERED]"))
+                .finish(),
+            Self::NotRegistered => write!(f, "NotRegistered"),
+        }
+    }
 }
 
 #[cfg(test)]
@@ -151,5 +170,19 @@ mod tests {
         };
         let debug_output_no_code = format!("{:?}", state_no_code);
         assert!(debug_output_no_code.contains("code: None"));
+    }
+
+    #[test]
+    fn test_addon_registration_debug() {
+        let registered = super::AddonRegistration::Registered {
+            code: Some("addon_code".to_string()),
+        };
+        let debug_output = format!("{:?}", registered);
+        assert!(debug_output.contains("code: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("addon_code"));
+
+        let not_registered = super::AddonRegistration::NotRegistered;
+        let not_reg_debug = format!("{:?}", not_registered);
+        assert_eq!(not_reg_debug, "NotRegistered");
     }
 }

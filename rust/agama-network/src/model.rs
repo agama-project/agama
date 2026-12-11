@@ -1041,7 +1041,7 @@ pub struct VlanConfig {
 }
 
 #[serde_as]
-#[derive(Debug, Default, PartialEq, Clone, Deserialize, Serialize, JsonSchema)]
+#[derive(Default, PartialEq, Clone, Deserialize, Serialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct WirelessConfig {
     pub mode: WirelessMode,
@@ -1067,6 +1067,42 @@ pub struct WirelessConfig {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub wpa_protocol_versions: Vec<WPAProtocolVersion>,
     pub pmf: i32,
+}
+
+impl fmt::Debug for WirelessConfig {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            mode,
+            ssid,
+            password,
+            security,
+            band,
+            channel,
+            bssid,
+            wep_security,
+            hidden,
+            group_algorithms,
+            pairwise_algorithms,
+            wpa_protocol_versions,
+            pmf,
+        } = self;
+
+        f.debug_struct("WirelessConfig")
+            .field("mode", mode)
+            .field("ssid", ssid)
+            .field("password", &password.as_ref().map(|_| "[FILTERED]"))
+            .field("security", security)
+            .field("band", band)
+            .field("channel", channel)
+            .field("bssid", bssid)
+            .field("wep_security", wep_security)
+            .field("hidden", hidden)
+            .field("group_algorithms", group_algorithms)
+            .field("pairwise_algorithms", pairwise_algorithms)
+            .field("wpa_protocol_versions", wpa_protocol_versions)
+            .field("pmf", pmf)
+            .finish()
+    }
 }
 
 impl TryFrom<ConnectionConfig> for WirelessConfig {
@@ -1407,13 +1443,32 @@ impl fmt::Display for WPAProtocolVersion {
     }
 }
 
-#[derive(Debug, Default, PartialEq, Clone, Deserialize, Serialize, JsonSchema)]
+#[derive(Default, PartialEq, Clone, Deserialize, Serialize, JsonSchema)]
 pub struct WEPSecurity {
     pub auth_alg: WEPAuthAlg,
     pub wep_key_type: WEPKeyType,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub keys: Vec<String>,
     pub wep_key_index: u32,
+}
+
+impl fmt::Debug for WEPSecurity {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            auth_alg,
+            wep_key_type,
+            keys,
+            wep_key_index,
+        } = self;
+
+        let filtered_keys: Vec<&str> = keys.iter().map(|_| "[FILTERED]").collect();
+        f.debug_struct("WEPSecurity")
+            .field("auth_alg", auth_alg)
+            .field("wep_key_type", wep_key_type)
+            .field("keys", &filtered_keys)
+            .field("wep_key_index", wep_key_index)
+            .finish()
+    }
 }
 
 #[derive(Debug, Default, PartialEq, Clone, Deserialize, Serialize, JsonSchema)]
@@ -2002,7 +2057,7 @@ pub enum NetworkChange {
     AccessPointRemoved(String),
 }
 
-#[derive(Default, Debug, PartialEq, Clone, Deserialize, Serialize, JsonSchema)]
+#[derive(Default, PartialEq, Clone, Deserialize, Serialize, JsonSchema)]
 pub struct IEEE8021XConfig {
     pub eap: Vec<EAPMethod>,
     pub phase2_auth: Option<Phase2AuthMethod>,
@@ -2017,6 +2072,51 @@ pub struct IEEE8021XConfig {
     pub anonymous_identity: Option<String>,
     pub peap_version: Option<String>,
     pub peap_label: bool,
+}
+
+impl fmt::Debug for IEEE8021XConfig {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            eap,
+            phase2_auth,
+            identity,
+            password,
+            ca_cert,
+            ca_cert_password,
+            client_cert,
+            client_cert_password,
+            private_key,
+            private_key_password,
+            anonymous_identity,
+            peap_version,
+            peap_label,
+        } = self;
+
+        f.debug_struct("IEEE8021XConfig")
+            .field("eap", eap)
+            .field("phase2_auth", phase2_auth)
+            .field("identity", identity)
+            .field("password", &password.as_ref().map(|_| "[FILTERED]"))
+            .field("ca_cert", ca_cert)
+            .field(
+                "ca_cert_password",
+                &ca_cert_password.as_ref().map(|_| "[FILTERED]"),
+            )
+            .field("client_cert", client_cert)
+            .field(
+                "client_cert_password",
+                &client_cert_password.as_ref().map(|_| "[FILTERED]"),
+            )
+            .field("private_key", &private_key.as_ref().map(|_| "[FILTERED]"))
+            .field(
+                "private_key_password",
+                &private_key_password.as_ref().map(|_| "[FILTERED]"),
+            )
+            .field("anonymous_identity", anonymous_identity)
+            .field("peap_version", peap_version)
+            .field("peap_label", peap_label)
+            .finish()
+    }
 }
 
 impl TryFrom<IEEE8021XSettings> for IEEE8021XConfig {

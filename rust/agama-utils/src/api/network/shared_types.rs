@@ -32,6 +32,7 @@ use merge::Merge;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use std::default::Default;
+use std::fmt;
 use std::net::IpAddr;
 
 /// Network general settings for the installation like enabling wireless, networking and
@@ -86,7 +87,7 @@ impl MatchSettings {
 }
 
 /// Wireless configuration
-#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, PartialEq)]
+#[derive(Clone, Serialize, Deserialize, JsonSchema, PartialEq)]
 #[serde(rename_all = "camelCase")]
 #[schemars(deny_unknown_fields)]
 pub struct WirelessSettings {
@@ -133,6 +134,40 @@ pub struct WirelessSettings {
     /// Indicates whether Protected Management Frames must be enabled for the connection
     #[serde(skip_serializing_if = "is_zero", default)]
     pub pmf: i32,
+}
+
+impl fmt::Debug for WirelessSettings {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            password,
+            security,
+            ssid,
+            mode,
+            band,
+            channel,
+            bssid,
+            hidden,
+            group_algorithms,
+            pairwise_algorithms,
+            wpa_protocol_versions,
+            pmf,
+        } = self;
+
+        f.debug_struct("WirelessSettings")
+            .field("password", &password.as_ref().map(|_| "[FILTERED]"))
+            .field("security", security)
+            .field("ssid", ssid)
+            .field("mode", mode)
+            .field("band", band)
+            .field("channel", channel)
+            .field("bssid", bssid)
+            .field("hidden", hidden)
+            .field("group_algorithms", group_algorithms)
+            .field("pairwise_algorithms", pairwise_algorithms)
+            .field("wpa_protocol_versions", wpa_protocol_versions)
+            .field("pmf", pmf)
+            .finish()
+    }
 }
 
 impl Default for WirelessSettings {
@@ -345,7 +380,7 @@ pub struct VlanSettings {
 }
 
 /// IEEE 802.1x (EAP) settings
-#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, PartialEq)]
+#[derive(Clone, Default, Serialize, Deserialize, JsonSchema, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct IEEE8021XSettings {
     /// List of EAP methods used
@@ -393,6 +428,51 @@ pub struct IEEE8021XSettings {
     /// Force the use of the new PEAP label during key derivation
     #[serde(skip_serializing_if = "std::ops::Not::not", default)]
     pub peap_label: bool,
+}
+
+impl fmt::Debug for IEEE8021XSettings {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            eap,
+            phase2_auth,
+            identity,
+            password,
+            ca_cert,
+            ca_cert_password,
+            client_cert,
+            client_cert_password,
+            private_key,
+            private_key_password,
+            anonymous_identity,
+            peap_version,
+            peap_label,
+        } = self;
+
+        f.debug_struct("IEEE8021XSettings")
+            .field("eap", eap)
+            .field("phase2_auth", phase2_auth)
+            .field("identity", identity)
+            .field("password", &password.as_ref().map(|_| "[FILTERED]"))
+            .field("ca_cert", ca_cert)
+            .field(
+                "ca_cert_password",
+                &ca_cert_password.as_ref().map(|_| "[FILTERED]"),
+            )
+            .field("client_cert", client_cert)
+            .field(
+                "client_cert_password",
+                &client_cert_password.as_ref().map(|_| "[FILTERED]"),
+            )
+            .field("private_key", &private_key.as_ref().map(|_| "[FILTERED]"))
+            .field(
+                "private_key_password",
+                &private_key_password.as_ref().map(|_| "[FILTERED]"),
+            )
+            .field("anonymous_identity", anonymous_identity)
+            .field("peap_version", peap_version)
+            .field("peap_label", peap_label)
+            .finish()
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
@@ -676,5 +756,55 @@ mod tests {
         let common: ConnectionCommon = serde_json::from_str(json).unwrap();
         let settings = common.ieee_8021x.unwrap();
         assert_eq!(settings.identity, Some("user".to_string()));
+    }
+
+    #[test]
+    fn test_wireless_settings_debug() {
+        let settings = WirelessSettings {
+            password: Some("wifipass".to_string()),
+            ssid: "MyWiFi".to_string(),
+            ..Default::default()
+        };
+        let debug_output = format!("{:?}", settings);
+        assert!(debug_output.contains("password: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("wifipass"));
+
+        let empty_settings = WirelessSettings::default();
+        let empty_debug = format!("{:?}", empty_settings);
+        assert!(empty_debug.contains("password: None"));
+    }
+
+    #[test]
+    fn test_ieee8021x_settings_debug() {
+        let settings = super::IEEE8021XSettings {
+            eap: vec!["tls".to_string()],
+            phase2_auth: None,
+            identity: Some("user".to_string()),
+            password: Some("secretpass".to_string()),
+            ca_cert: Some("/etc/ca.crt".to_string()),
+            ca_cert_password: Some("capass".to_string()),
+            client_cert: Some("/etc/client.crt".to_string()),
+            client_cert_password: Some("clientpass".to_string()),
+            private_key: Some("private_key_content".to_string()),
+            private_key_password: Some("keypass".to_string()),
+            anonymous_identity: None,
+            peap_version: None,
+            peap_label: false,
+        };
+        let debug_output = format!("{:?}", settings);
+        assert!(debug_output.contains("password: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("ca_cert_password: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("client_cert_password: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("private_key: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("private_key_password: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("secretpass"));
+        assert!(!debug_output.contains("capass"));
+        assert!(!debug_output.contains("clientpass"));
+        assert!(!debug_output.contains("private_key_content"));
+        assert!(!debug_output.contains("keypass"));
+
+        let empty_settings = super::IEEE8021XSettings::default();
+        let empty_debug = format!("{:?}", empty_settings);
+        assert!(empty_debug.contains("password: None"));
     }
 }
