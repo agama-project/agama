@@ -74,6 +74,14 @@ function edit(
 
   volumeGroup.logicalVolumes.splice(lvIndex, 1, newLogicalVolume);
 
+  // If the edited logical volume now reuses an existing device, drop any other entry referring to
+  // the same device (e.g., an entry only specifying it must be resized).
+  if (newLogicalVolume.name) {
+    volumeGroup.logicalVolumes = volumeGroup.logicalVolumes.filter(
+      (l) => l === newLogicalVolume || l.name !== newLogicalVolume.name,
+    );
+  }
+
   return config;
 }
 

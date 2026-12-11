@@ -564,9 +564,6 @@ export default {
   "Cancel connection": [
     "Batalkan koneksi"
   ],
-  "Cannot apply configuration": [
-    "Tidak dapat menerapkan konfigurasi"
-  ],
   "Cannot be changed in remote installation": [
     "Tidak dapat diubah dalam instalasi jarak jauh"
   ],
@@ -662,9 +659,6 @@ export default {
   ],
   "Choose a mode": [
     "Pilih mode"
-  ],
-  "Choose a product": [
-    "Pilih dari %d produk yang tersedia"
   ],
   "Choose a volume group to define logical volumes": [
     "Pilih grup volume untuk mendefinisikan volume logis"
@@ -815,6 +809,9 @@ export default {
   ],
   "Contrast": [
     "Kontras"
+  ],
+  "Copied": [
+    ""
   ],
   "Copy to the clipboard": [
     "Salin ke papan klip"
@@ -1131,14 +1128,8 @@ export default {
   "Encrypt the system": [
     "Mengenkripsi sistem"
   ],
-  "Encrypted Device": [
-    "Perangkat Terenkripsi"
-  ],
   "Encryption": [
     "Enkripsi"
-  ],
-  "Encryption Password": [
-    "Kata Sandi Enkripsi"
   ],
   "Encryption is disabled": [
     "Enkripsi dinonaktifkan"
@@ -1442,9 +1433,6 @@ export default {
   ],
   "If unsure, cancel and review [storage] settings.": [
     "Jika tidak yakin, batalkan dan tinjau pengaturan [storage]."
-  ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Jika Anda ingin menonaktifkan pemeriksaan ini, harap tentukan \"inst.ay_check=0\" pada baris perintah kernel"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Menyertakan %1$d pola tambahan. Membutuhkan %2$s"
@@ -2127,9 +2115,6 @@ export default {
   "Options for partition %s": [
     "Opsi untuk partisi %s"
   ],
-  "Package installation failed": [
-    "Pemasangan paket gagal"
-  ],
   "Parent device": [
     "Perangkat induk"
   ],
@@ -2183,9 +2168,6 @@ export default {
   ],
   "Password": [
     "Kata sandi"
-  ],
-  "Password Required": [
-    "Diperlukan Kata Sandi"
   ],
   "Password and SSH Public Key": [
     "Kata sandi dan Kunci Publik SSH"
@@ -2351,9 +2333,6 @@ export default {
   ],
   "Registration": [
     "Pendaftaran"
-  ],
-  "Registration certificate": [
-    "Sertifikat pendaftaran"
   ],
   "Registration code": [
     "Kode pendaftaran"
@@ -3125,9 +3104,6 @@ export default {
   ],
   "Unselect or activate them and try it again.": [
     "Batalkan pilihan atau aktifkan, lalu coba lagi."
-  ],
-  "Unsupported AutoYaST elements": [
-    "Elemen AutoYaST tidak didukung"
   ],
   "Unused space": [
     "Ruang tidak terpakai"

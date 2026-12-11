@@ -1,9 +1,21 @@
 -------------------------------------------------------------------
-Thu Dec 10 08:55:08 UTC 2026 - David Díaz <dgonzalez@suse.com>
+Fri Dec 11 12:58:08 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Mark the selected rows of selection tables with a tint and a bar,
   and center the radio in network and storage selectors
   (gh#agama-project/agama#4369).
+
+-------------------------------------------------------------------
+Fri Dec 11 12:48:47 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Paint tables and tab bars in dialogs with the dialog color in dark
+  and high contrast themes (gh#agama-project/agama#4371).
+
+-------------------------------------------------------------------
+Fri Dec 11 12:43:17 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
+
+- Fixed a bug when reusing a partition or logical volume under some
+  circumstances (gh#agama-project/agama#4379).
 
 -------------------------------------------------------------------
 Wed Dec 9 17:37:39 UTC 2026 - David Díaz <dgonzalez@suse.com>

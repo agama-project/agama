@@ -36,4 +36,4 @@ type Proposal = {
   users?: Users.Proposal;
 };
 
-export type { Hostname, Proposal, L10n, Network, Software, Storage };
+export type { Hostname, Proposal, Network, Software, Storage };

@@ -89,7 +89,7 @@ module Agama
 
           answer = wait_answer(added_question.id)
 
-          @logger.info("#{added_question.text} #{answer.inspect}")
+          @logger.info("#{added_question.text} #{answer.action}")
 
           result = block_given? ? yield(answer) : answer
           delete(added_question.id)
