@@ -48,8 +48,8 @@ const tpmConfig: ConfigModel.Config = { encryption: { password: "12345", tpm: tr
 /** The option names include their descriptions, so they are matched by start. */
 const OPTION = {
   disabled: /^Disabled/,
-  luks2: /^LUKS2 Encrypt/,
-  luks2Tpm: /^LUKS2 with TPM/,
+  luks2: /^Enabled Encrypt/,
+  luks2Tpm: /^Enabled with TPM unlocking/,
 };
 
 async function chooseMode(user: UserEvent, option: RegExp) {
@@ -135,7 +135,7 @@ describe("EncryptionForm", () => {
       mockUseConfigModel.mockReturnValue(tpmConfig);
       const { user } = installerRender(<EncryptionForm />);
       expect(screen.getByRole("button", { name: "Encryption" })).toHaveTextContent(
-        "LUKS2 with TPM",
+        "Enabled with TPM unlocking",
       );
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await waitFor(() =>
@@ -147,7 +147,7 @@ describe("EncryptionForm", () => {
       mockUseConfigModel.mockReturnValue(tpmConfig);
       mockUseIsTpmAvailable.mockReturnValue(false);
       const { user } = installerRender(<EncryptionForm />);
-      expect(screen.getByRole("button", { name: "Encryption" })).toHaveTextContent("LUKS2");
+      expect(screen.getByRole("button", { name: "Encryption" })).toHaveTextContent(/^Enabled$/);
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await waitFor(() =>
         expect(mockSetEncryption).toHaveBeenCalledWith({ password: "12345", tpm: false }),
@@ -179,21 +179,23 @@ describe("EncryptionForm", () => {
     it("says what LUKS2 does", () => {
       mockUseConfigModel.mockReturnValue(luks2Config);
       installerRender(<EncryptionForm />);
-      screen.getByText("Encrypt and ask for the password on every boot");
+      screen.getByText("Encrypt the information, the password will be requested on each boot");
     });
 
     it("says what LUKS2 with TPM does and what the TPM is", () => {
       mockUseConfigModel.mockReturnValue(tpmConfig);
       installerRender(<EncryptionForm />);
-      screen.getByText(/Encrypt and unlock with the TPM, a security chip built into this computer/);
+      screen.getByText(
+        /The Trusted Platform Module \(TPM\) will verify the integrity of the system/,
+      );
     });
 
     it("keeps the TPM option description short in the menu", async () => {
       const { user } = installerRender(<EncryptionForm />);
       await user.click(screen.getByRole("button", { name: "Encryption" }));
       const option = screen.getByRole("option", { name: OPTION.luks2Tpm });
-      expect(option).toHaveTextContent("using the password only as a fallback");
-      expect(option).not.toHaveTextContent("security chip");
+      expect(option).toHaveTextContent("use the TPM to decrypt automatically");
+      expect(option).not.toHaveTextContent("Trusted Platform Module");
     });
 
     it("says when the password is used if the TPM unlocks the encryption", () => {
@@ -214,7 +216,7 @@ describe("EncryptionForm", () => {
       mockUseConfigModel.mockReturnValue(tpmConfig);
       mockUseIsTpmAvailable.mockReturnValue(false);
       installerRender(<EncryptionForm />);
-      screen.getByText("Encrypt and ask for the password on every boot");
+      screen.getByText("Encrypt the information, the password will be requested on each boot");
       screen.getByText("The settings used the TPM, which is not available on this system.");
     });
   });
