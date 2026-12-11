@@ -194,7 +194,7 @@ const EncryptionFields = withForm({
                       {
                         // TRANSLATORS: shown after the password fields when the TPM unlocks the
                         // encryption
-                        _("The password will be used only when TPM unlocking is not possible.")
+                        _("The password will be requested only if TPM unlocking fails.")
                       }
                     </span>
                   </Flex>

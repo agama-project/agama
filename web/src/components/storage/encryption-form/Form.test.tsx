@@ -201,14 +201,14 @@ describe("EncryptionForm", () => {
     it("says when the password is used if the TPM unlocks the encryption", () => {
       mockUseConfigModel.mockReturnValue(tpmConfig);
       installerRender(<EncryptionForm />);
-      screen.getByText("The password will be used only when TPM unlocking is not possible.");
+      screen.getByText("The password will be requested only if TPM unlocking fails.");
     });
 
     it("does not say when the password is used if no TPM unlocks the encryption", () => {
       mockUseConfigModel.mockReturnValue(luks2Config);
       installerRender(<EncryptionForm />);
       expect(
-        screen.queryByText("The password will be used only when TPM unlocking is not possible."),
+        screen.queryByText("The password will be requested only if TPM unlocking fails."),
       ).toBeNull();
     });
 
