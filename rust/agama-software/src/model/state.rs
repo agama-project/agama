@@ -1502,13 +1502,8 @@ mod tests {
     #[test]
     fn test_addon_debug() {
         let addon = Addon {
-<<<<<<< HEAD
             id: "sle-ha".to_string(),
             version: Some("16.0".to_string()),
-=======
-            id: "sle-module-desktop-applications".to_string(),
-            version: Some("16.1".to_string()),
->>>>>>> origin/SLE-16.1
             code: Some("secret_addon_code".to_string()),
         };
 
@@ -1517,13 +1512,8 @@ mod tests {
         assert!(!debug_output.contains("secret_addon_code"));
 
         let addon_no_code = Addon {
-<<<<<<< HEAD
             id: "sle-ha".to_string(),
             version: None,
-=======
-            id: "sle-module-basesystem".to_string(),
-            version: Some("16.1".to_string()),
->>>>>>> origin/SLE-16.1
             code: None,
         };
         let debug_output_no_code = format!("{:?}", addon_no_code);
