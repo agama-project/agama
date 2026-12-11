@@ -18,7 +18,7 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
-use crate::{model::StateConfig, types::Problem, NetworkState, Service};
+use crate::{model::StateConfig, types::NetworkIssue, NetworkState, Service};
 use agama_utils::{actor::Handler, api::event::Event, issue, progress};
 use async_trait::async_trait;
 use thiserror::Error;
@@ -53,9 +53,10 @@ pub trait Adapter {
     /// Writes the network configuration.
     ///
     /// It fails when the configuration could not be written at all. Otherwise, it returns the
-    /// problems found on the way, e.g. a connection that could not be activated, which do not
+    /// issues found on the way, e.g. a connection that could not be activated, which do not
     /// prevent writing the rest.
-    async fn write(&self, network: &NetworkState) -> Result<Vec<Problem>, NetworkAdapterError>;
+    async fn write(&self, network: &NetworkState)
+        -> Result<Vec<NetworkIssue>, NetworkAdapterError>;
     /// Returns the watcher, which is responsible for listening for network changes.
     fn watcher(&self) -> Option<Box<dyn Watcher + Send>> {
         None

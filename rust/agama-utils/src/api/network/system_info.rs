@@ -35,7 +35,7 @@ use super::shared_types::{
     IpSettings, PortCommon, VlanSettings, WirelessSettings,
 };
 use super::types::ConnectionState;
-use super::{AccessPoint, Device, Problem, StateSettings};
+use super::{AccessPoint, Device, NetworkIssue, StateSettings};
 
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -51,9 +51,10 @@ pub struct SystemInfo {
     pub connections: NetworkConnectionsCollection,
     pub devices: Vec<Device>,
     pub state: StateSettings,
-    /// Problems found while applying the configuration, which do not block the installation
+    /// Issues found while applying the configuration, which do not block the installation
+    /// (they are not registered in `issue::Service`)
     #[serde(default)]
-    pub problems: Vec<Problem>,
+    pub issues: Vec<NetworkIssue>,
 }
 
 /// Collection of connections with their current state, as the system reports them.

@@ -41,7 +41,7 @@ use crate::{
         BondConfig, BondOptions, BridgeConfig, BridgePortConfig, Connection, ConnectionConfig,
         PortConfig, StateConfig, VlanConfig,
     },
-    types::Problem,
+    types::NetworkIssue,
     Adapter, NetworkAdapterError, NetworkState, Service, Starter,
 };
 
@@ -56,7 +56,7 @@ use crate::{
 #[derive(Clone, Default)]
 pub struct TestAdapter {
     state: Arc<Mutex<NetworkState>>,
-    problems: Arc<Mutex<Vec<Problem>>>,
+    issues: Arc<Mutex<Vec<NetworkIssue>>>,
     fail_writes: Arc<Mutex<bool>>,
 }
 
@@ -71,10 +71,10 @@ impl TestAdapter {
         *self.state.lock().unwrap() = state;
     }
 
-    /// Sets the problems the next writes report, as NetworkManager failing to activate a
+    /// Sets the issues the next writes report, as NetworkManager failing to activate a
     /// connection would.
-    pub fn set_problems(&self, problems: Vec<Problem>) {
-        *self.problems.lock().unwrap() = problems;
+    pub fn set_issues(&self, issues: Vec<NetworkIssue>) {
+        *self.issues.lock().unwrap() = issues;
     }
 
     /// Makes the next writes fail, as NetworkManager not accepting the configuration would.
@@ -89,14 +89,17 @@ impl Adapter for TestAdapter {
         Ok(self.state.lock().unwrap().clone())
     }
 
-    async fn write(&self, network: &NetworkState) -> Result<Vec<Problem>, NetworkAdapterError> {
+    async fn write(
+        &self,
+        network: &NetworkState,
+    ) -> Result<Vec<NetworkIssue>, NetworkAdapterError> {
         if *self.fail_writes.lock().unwrap() {
             return Err(NetworkAdapterError::Write(anyhow::anyhow!("write failed")));
         }
         let mut state = network.clone();
         state.connections.retain(|c| !c.is_removed());
         *self.state.lock().unwrap() = state;
-        Ok(self.problems.lock().unwrap().clone())
+        Ok(self.issues.lock().unwrap().clone())
     }
 
     fn watcher(&self) -> Option<Box<dyn Watcher + Send>> {
