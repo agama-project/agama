@@ -25,11 +25,6 @@ import { screen } from "@testing-library/react";
 import { installerRender, mockNavigateFn, mockHistoryIndex } from "~/test-utils";
 import CancelButton from "~/components/form/CancelButton";
 
-jest.mock("react-router", () => ({
-  ...jest.requireActual("react-router"),
-  useNavigate: () => mockNavigateFn,
-}));
-
 describe("CancelButton", () => {
   it("renders a Cancel button", () => {
     installerRender(<CancelButton />);
