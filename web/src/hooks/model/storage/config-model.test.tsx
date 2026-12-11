@@ -873,12 +873,7 @@ describe("config-model hooks", () => {
       queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
       const { result } = renderHook(() => useAddPartition(), { wrapper });
 
-      result.current(
-        "drives",
-        1,
-        { name: "/dev/vdb1", mountPath: "swap" },
-        { takeMountPath: true },
-      );
+      result.current("drives", 1, { name: "/dev/vdb1", mountPath: "swap" });
 
       expect(mockPutStorageModel).toHaveBeenCalledTimes(1);
       const saved = mockPutStorageModel.mock.calls[0][0];
@@ -892,13 +887,7 @@ describe("config-model hooks", () => {
       queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
       const { result } = renderHook(() => useEditPartition(), { wrapper });
 
-      result.current(
-        "drives",
-        1,
-        "/data",
-        { name: "/dev/vdb2", mountPath: "swap" },
-        { takeMountPath: true },
-      );
+      result.current("drives", 1, "/data", { name: "/dev/vdb2", mountPath: "swap" });
 
       const saved = mockPutStorageModel.mock.calls[0][0];
       expect(saved.drives[0].partitions).toEqual([]);
@@ -906,14 +895,18 @@ describe("config-model hooks", () => {
         expect.objectContaining({ name: "/dev/vdb2", mountPath: "swap" }),
       ]);
     });
-    it("leaves the holder alone without the option", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-      const { result } = renderHook(() => useAddPartition(), { wrapper });
 
-      result.current("drives", 1, { name: "/dev/vdb1", mountPath: "swap" });
+    it("keeps the partition when its mount path does not change", () => {
+      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
+      const { result } = renderHook(() => useEditPartition(), { wrapper });
+
+      result.current("drives", 1, "/data", { name: "/dev/vdb2", mountPath: "/data" });
 
       const saved = mockPutStorageModel.mock.calls[0][0];
       expect(saved.drives[0].partitions).toEqual([{ mountPath: "swap" }]);
+      expect(saved.drives[1].partitions).toEqual([
+        expect.objectContaining({ name: "/dev/vdb2", mountPath: "/data" }),
+      ]);
     });
   });
 
@@ -929,7 +922,7 @@ describe("config-model hooks", () => {
       queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
       const { result } = renderHook(() => useAddLogicalVolume(), { wrapper });
 
-      result.current(0, { mountPath: "/home", lvName: "home" }, { takeMountPath: true });
+      result.current(0, { mountPath: "/home", lvName: "home" });
 
       expect(mockPutStorageModel).toHaveBeenCalledTimes(1);
       const saved = mockPutStorageModel.mock.calls[0][0];
@@ -943,7 +936,7 @@ describe("config-model hooks", () => {
       queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
       const { result } = renderHook(() => useEditLogicalVolume(), { wrapper });
 
-      result.current(0, "/var", { mountPath: "/home", lvName: "var" }, { takeMountPath: true });
+      result.current(0, "/var", { mountPath: "/home", lvName: "var" });
 
       const saved = mockPutStorageModel.mock.calls[0][0];
       expect(saved.drives[0].partitions).toEqual([]);
@@ -961,17 +954,27 @@ describe("config-model hooks", () => {
       queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
       const { result } = renderHook(() => useSetFilesystem(), { wrapper });
 
-      result.current(
-        "drives",
-        1,
-        { mountPath: "/srv", filesystem: { type: "xfs" } },
-        { takeMountPath: true },
-      );
+      result.current("drives", 1, { mountPath: "/srv", filesystem: { type: "xfs" } });
 
       expect(mockPutStorageModel).toHaveBeenCalledTimes(1);
       const saved = mockPutStorageModel.mock.calls[0][0];
       expect(saved.drives[0].partitions).toEqual([]);
       expect(saved.drives[1]).toMatchObject({ mountPath: "/srv" });
+    });
+
+    it("keeps the device formatted when its mount path does not change", () => {
+      const config: ConfigModel.Config = {
+        drives: [
+          { name: "/dev/sda", mountPath: "/srv", filesystem: { type: "xfs", default: false } },
+        ],
+      };
+      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
+      const { result } = renderHook(() => useSetFilesystem(), { wrapper });
+
+      result.current("drives", 0, { mountPath: "/srv", filesystem: { type: "ext4" } });
+
+      const saved = mockPutStorageModel.mock.calls[0][0];
+      expect(saved.drives[0]).toMatchObject({ mountPath: "/srv", filesystem: { type: "ext4" } });
     });
   });
 

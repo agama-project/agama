@@ -45,10 +45,7 @@ import MountPointField from "~/components/storage/shared/form/MountPointField";
 import SizeFields from "~/components/storage/shared/form/SizeFields";
 import PartitionFields from "./PartitionFields";
 import MountPointAssignment from "~/components/storage/shared/form/MountPointAssignment";
-import {
-  isReassigning,
-  mountPointHolder,
-} from "~/components/storage/shared/form/mount-point-holder";
+import { mountPointHolder } from "~/components/storage/shared/form/mount-point-holder";
 import FilesystemAdditionalFields from "~/components/storage/shared/form/FilesystemAdditionalFields";
 import FilesystemFields from "./FilesystemFields";
 import {
@@ -187,19 +184,15 @@ function PartitionFormContent({
       }
 
       try {
-        const takeMountPath = isReassigning(values, usedMountPoints, config);
         if (initialPartition) {
           editPartition(
             partitionableLocation.collection,
             partitionableLocation.index,
             initialPartition.mountPath,
             payload,
-            { takeMountPath },
           );
         } else {
-          addPartition(partitionableLocation.collection, partitionableLocation.index, payload, {
-            takeMountPath,
-          });
+          addPartition(partitionableLocation.collection, partitionableLocation.index, payload);
         }
 
         navigate(-1);

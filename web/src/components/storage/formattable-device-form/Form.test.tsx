@@ -162,7 +162,6 @@ describe("FormattableDeviceForm", () => {
           "drives",
           0,
           expect.objectContaining({ mountPath: "/data" }),
-          { takeMountPath: true },
         );
       });
     });
@@ -185,7 +184,6 @@ describe("FormattableDeviceForm", () => {
           "drives",
           0,
           expect.objectContaining({ mountPath: "/srv" }),
-          { takeMountPath: true },
         );
       });
     });
@@ -217,7 +215,6 @@ describe("FormattableDeviceForm", () => {
           "drives",
           0,
           expect.objectContaining({ mountPath: "/home" }),
-          { takeMountPath: false },
         ),
       );
       expect(mockNavigateFn).toHaveBeenCalledWith(-1);
@@ -232,18 +229,13 @@ describe("FormattableDeviceForm", () => {
       await user.type(screen.getByLabelText(/Label.*optional/i), "TEST");
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await waitFor(() =>
-        expect(mockSetFilesystem).toHaveBeenCalledWith(
-          "drives",
-          0,
-          {
-            mountPath: "/home",
-            filesystem: expect.objectContaining({
-              type: "btrfs",
-              label: "TEST",
-            }),
-          },
-          { takeMountPath: false },
-        ),
+        expect(mockSetFilesystem).toHaveBeenCalledWith("drives", 0, {
+          mountPath: "/home",
+          filesystem: expect.objectContaining({
+            type: "btrfs",
+            label: "TEST",
+          }),
+        }),
       );
     });
 
@@ -264,7 +256,6 @@ describe("FormattableDeviceForm", () => {
               mkfsExtraArguments: "-O ^64bit",
             }),
           }),
-          { takeMountPath: false },
         ),
       );
     });
@@ -341,7 +332,6 @@ describe("FormattableDeviceForm", () => {
           expect.objectContaining({
             filesystem: expect.objectContaining({ reuse: true }),
           }),
-          { takeMountPath: false },
         ),
       );
     });
@@ -399,7 +389,6 @@ describe("FormattableDeviceForm", () => {
           "drives",
           0,
           expect.objectContaining({ mountPath: "/home" }),
-          { takeMountPath: false },
         ),
       );
     });

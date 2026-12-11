@@ -32,10 +32,7 @@ import { useAppForm, mergeFormDefaults } from "~/hooks/form";
 import { useFormSubmit } from "~/hooks/use-form-submit";
 import { useConfigModel, useSetFilesystem } from "~/hooks/model/storage/config-model";
 import MountPointAssignment from "~/components/storage/shared/form/MountPointAssignment";
-import {
-  isReassigning,
-  mountPointHolder,
-} from "~/components/storage/shared/form/mount-point-holder";
+import { mountPointHolder } from "~/components/storage/shared/form/mount-point-holder";
 import configModel from "~/model/storage/config-model";
 import { baseName, createPartitionableLocation, formattedPath } from "~/components/storage/utils";
 import { STORAGE } from "~/routes/paths";
@@ -146,8 +143,7 @@ function FormattableDeviceFormContent({
       }
 
       try {
-        const takeMountPath = isReassigning(values, usedMountPoints, config);
-        setFilesystem(location.collection, location.index, payload, { takeMountPath });
+        setFilesystem(location.collection, location.index, payload);
         navigate(-1);
         return { patched: true as const };
       } catch (error) {

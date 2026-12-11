@@ -189,7 +189,6 @@ describe("LogicalVolumeForm", () => {
         expect(mockAddLogicalVolume).toHaveBeenCalledWith(
           0,
           expect.objectContaining({ name: "/dev/system/data", mountPath: "/home" }),
-          { takeMountPath: false },
         ),
       );
     });
@@ -328,7 +327,6 @@ describe("LogicalVolumeForm", () => {
         expect(mockAddLogicalVolume).toHaveBeenCalledWith(
           0,
           expect.objectContaining({ mountPath: "/data" }),
-          { takeMountPath: true },
         );
       });
     });
@@ -361,9 +359,7 @@ describe("LogicalVolumeForm", () => {
       await user.click(screen.getByRole("button", { name: "Accept" }));
 
       await waitFor(() => expect(mockEditLogicalVolume).toHaveBeenCalled());
-      expect(mockEditLogicalVolume).toHaveBeenCalledWith(0, "/home", expect.any(Object), {
-        takeMountPath: false,
-      });
+      expect(mockEditLogicalVolume).toHaveBeenCalledWith(0, "/home", expect.any(Object));
     });
   });
 });

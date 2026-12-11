@@ -46,10 +46,7 @@ import FilesystemAdditionalFields from "~/components/storage/shared/form/Filesys
 import LogicalVolumeSourceFields from "./LogicalVolumeSourceFields";
 import LogicalVolumeNameField from "./LogicalVolumeNameField";
 import MountPointAssignment from "~/components/storage/shared/form/MountPointAssignment";
-import {
-  isReassigning,
-  mountPointHolder,
-} from "~/components/storage/shared/form/mount-point-holder";
+import { mountPointHolder } from "~/components/storage/shared/form/mount-point-holder";
 import FilesystemFields from "./FilesystemFields";
 import {
   useVolumeGroupConfig,
@@ -178,13 +175,10 @@ function LogicalVolumeFormContent({
       const payload = buildPayload(values);
 
       try {
-        const takeMountPath = isReassigning(values, usedMountPoints, config);
         if (initialLogicalVolume) {
-          editLogicalVolume(volumeGroupIndex, initialLogicalVolume.mountPath, payload, {
-            takeMountPath,
-          });
+          editLogicalVolume(volumeGroupIndex, initialLogicalVolume.mountPath, payload);
         } else {
-          addLogicalVolume(volumeGroupIndex, payload, { takeMountPath });
+          addLogicalVolume(volumeGroupIndex, payload);
         }
 
         navigate(-1);

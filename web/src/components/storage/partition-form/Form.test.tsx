@@ -181,7 +181,6 @@ describe("PartitionForm", () => {
           "drives",
           0,
           expect.objectContaining({ mountPath: "/home" }),
-          { takeMountPath: false },
         ),
       );
     });
@@ -195,7 +194,6 @@ describe("PartitionForm", () => {
           "drives",
           0,
           expect.objectContaining({ mountPath: "/home" }),
-          { takeMountPath: false },
         );
       });
     });
@@ -281,7 +279,6 @@ describe("PartitionForm", () => {
           "drives",
           0,
           expect.objectContaining({ name: "vdd1", mountPath: "/data" }),
-          { takeMountPath: false },
         ),
       );
     });
@@ -343,7 +340,6 @@ describe("PartitionForm", () => {
               mountOptions: ["rw,noatime"],
             }),
           }),
-          { takeMountPath: false },
         ),
       );
     });
@@ -440,7 +436,6 @@ describe("PartitionForm", () => {
               mkfsExtraArguments: "-O ^64bit",
             }),
           }),
-          { takeMountPath: false },
         ),
       );
     });
@@ -461,7 +456,6 @@ describe("PartitionForm", () => {
               mountOptions: ["rw,noatime"],
             }),
           }),
-          { takeMountPath: false },
         ),
       );
     });
@@ -492,7 +486,6 @@ describe("PartitionForm", () => {
               max: 50 * 1024 * 1024 * 1024,
             }),
           }),
-          { takeMountPath: false },
         ),
       );
     });
@@ -515,7 +508,6 @@ describe("PartitionForm", () => {
               max: 100 * 1024 * 1024 * 1024,
             }),
           }),
-          { takeMountPath: false },
         ),
       );
     });
@@ -638,7 +630,6 @@ describe("PartitionForm", () => {
           "drives",
           0,
           expect.objectContaining({ mountPath: "/data" }),
-          { takeMountPath: true },
         );
       });
     });
@@ -659,7 +650,6 @@ describe("PartitionForm", () => {
           "drives",
           0,
           expect.objectContaining({ mountPath: "/srv" }),
-          { takeMountPath: false },
         );
       });
     });

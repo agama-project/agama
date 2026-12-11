@@ -196,55 +196,41 @@ function useDeleteVolumeGroup(): DeleteVolumeGroupFn {
   };
 }
 
-/** Options for saving something that is mounted. */
-type MountPathOptions = {
-  /**
-   * Takes the mount path over from whatever else holds it, in the same write.
-   * The holder stops using it the way "Stop using" does (see
-   * configModel.releaseMountPath).
-   */
-  takeMountPath?: boolean;
-};
-
-function freeMountPathIfAsked(
+/**
+ * Frees the mount path a device is saved with, unless the device itself
+ * already uses it. The forms only save a device with a mount path that
+ * something else holds when the user chose to take it over, so freeing it is
+ * either a no-op or what the user asked for. The holder stops using it the way
+ * "Stop using" does (see configModel.releaseMountPath).
+ *
+ * @param currentMountPath - The mount path the device uses before saving, if
+ *   any.
+ */
+function releaseMountPathFor(
   config: ConfigModel.Config,
   mountPath: string | undefined,
-  options?: MountPathOptions,
+  currentMountPath?: string,
 ): ConfigModel.Config {
-  if (!options?.takeMountPath || !mountPath) return config;
+  if (!mountPath || mountPath === currentMountPath) return config;
   return configModel.releaseMountPath(config, mountPath);
 }
 
-type AddLogicalVolumeFn = (
-  vgIndex: number,
-  data: Data.LogicalVolume,
-  options?: MountPathOptions,
-) => void;
+type AddLogicalVolumeFn = (vgIndex: number, data: Data.LogicalVolume) => void;
 
 function useAddLogicalVolume(): AddLogicalVolumeFn {
   const config = useConfigModel();
-  return (vgIndex: number, data: Data.LogicalVolume, options?: MountPathOptions) => {
-    const base = freeMountPathIfAsked(config, data.mountPath, options);
+  return (vgIndex: number, data: Data.LogicalVolume) => {
+    const base = releaseMountPathFor(config, data.mountPath);
     putStorageModel(configModel.logicalVolume.add(base, vgIndex, data));
   };
 }
 
-type EditLogicalVolumeFn = (
-  vgIndex: number,
-  mountPath: string,
-  data: Data.LogicalVolume,
-  options?: MountPathOptions,
-) => void;
+type EditLogicalVolumeFn = (vgIndex: number, mountPath: string, data: Data.LogicalVolume) => void;
 
 function useEditLogicalVolume(): EditLogicalVolumeFn {
   const config = useConfigModel();
-  return (
-    vgIndex: number,
-    mountPath: string,
-    data: Data.LogicalVolume,
-    options?: MountPathOptions,
-  ) => {
-    const base = freeMountPathIfAsked(config, data.mountPath, options);
+  return (vgIndex: number, mountPath: string, data: Data.LogicalVolume) => {
+    const base = releaseMountPathFor(config, data.mountPath, mountPath);
     putStorageModel(configModel.logicalVolume.edit(base, vgIndex, mountPath, data));
   };
 }
@@ -261,18 +247,12 @@ type AddPartitionFn = (
   collection: Partitionable.CollectionName,
   index: number,
   data: Data.Partition,
-  options?: MountPathOptions,
 ) => void;
 
 function useAddPartition(): AddPartitionFn {
   const config = useConfigModel();
-  return (
-    collection: Partitionable.CollectionName,
-    index: number,
-    data: Data.Partition,
-    options?: MountPathOptions,
-  ) => {
-    const base = freeMountPathIfAsked(config, data.mountPath, options);
+  return (collection: Partitionable.CollectionName, index: number, data: Data.Partition) => {
+    const base = releaseMountPathFor(config, data.mountPath);
     putStorageModel(configModel.partition.add(base, collection, index, data));
   };
 }
@@ -282,7 +262,6 @@ type EditPartitionFn = (
   index: number,
   mountPath: string,
   data: Data.Partition,
-  options?: MountPathOptions,
 ) => void;
 
 function useEditPartition(): EditPartitionFn {
@@ -292,9 +271,8 @@ function useEditPartition(): EditPartitionFn {
     index: number,
     mountPath: string,
     data: Data.Partition,
-    options?: MountPathOptions,
   ) => {
-    const base = freeMountPathIfAsked(config, data.mountPath, options);
+    const base = releaseMountPathFor(config, data.mountPath, mountPath);
     putStorageModel(configModel.partition.edit(base, collection, index, mountPath, data));
   };
 }
@@ -315,7 +293,6 @@ type SetFilesystemFn = (
   collection: Partitionable.CollectionName,
   index: number,
   data: Data.Formattable,
-  options?: MountPathOptions,
 ) => void;
 
 type SetEncryptionFn = (encryption?: ConfigModel.Encryption) => void;
@@ -328,13 +305,9 @@ function useSetEncryption(): SetEncryptionFn {
 
 function useSetFilesystem(): SetFilesystemFn {
   const config = useConfigModel();
-  return (
-    collection: Partitionable.CollectionName,
-    index: number,
-    data: Data.Formattable,
-    options?: MountPathOptions,
-  ) => {
-    const base = freeMountPathIfAsked(config, data.mountPath, options);
+  return (collection: Partitionable.CollectionName, index: number, data: Data.Formattable) => {
+    const device = configModel.partitionable.find(config, collection, index);
+    const base = releaseMountPathFor(config, data.mountPath, device?.mountPath);
     putStorageModel(configModel.partitionable.setFilesystem(base, collection, index, data));
   };
 }
