@@ -18,8 +18,13 @@
 //   --agm-t--brand--text--color                   text on a brand background (buttons)
 //   --agm-t--link--color                          link text
 //   --agm-t--action--background--color--hover     hover / selection background
-//   --agm-t--row--background--color--hover        highlighted rows (defaults to the
-//                                                 action hover)
+//   --agm-t--row--background--color--hover        highlighted rows (defaults to a
+//                                                 fainter action hover)
+//   --agm-t--row--background--color--selected     selected rows, e.g. a checked radio
+//                                                 or an open entry; stays on hover
+//   --agm-t--row--border--color--selected         bar at the start of selected rows
+//                                                 (defaults to the brand color;
+//                                                 transparent drops it)
 //   --agm-t--surface--color                       page and card backgrounds
 //   --agm-t--surface--color--raised               masthead and secondary surfaces
 //   --agm-t--surface--color--floating             modal / menu / popover backgrounds
@@ -316,6 +321,17 @@
   );
 
   --agm-t--action--background--color--hover: var(--agm-t--color--jungle--10);
+  // Rows highlight fainter than menu items to stay apart from selected rows.
+  --agm-t--row--background--color--hover: color-mix(
+    in srgb,
+    var(--agm-t--action--background--color--hover) 80%,
+    transparent
+  );
+  --agm-t--row--background--color--selected: color-mix(
+    in srgb,
+    var(--agm-t--color--jungle--30) 75%,
+    transparent
+  );
   --pf-t--global--background--color--action--plain--hover: var(
     --agm-t--action--background--color--hover
   );

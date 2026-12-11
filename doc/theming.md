@@ -166,7 +166,7 @@ Naming these upfront saves an afternoon of trying:
 - **High contrast.** It is an accessibility mode, fully governed by PatternFly.
   A product may brand the accent there and nothing else. The light and dark
   blocks of a stylesheet also match high contrast, but surfaces, text, borders
-  and the row highlight keep PatternFly's values there anyway: PatternFly has
+  and the row colors keep PatternFly's values there anyway: PatternFly has
   put careful work into its high contrast colors, that work is easy to break,
   and staying as close to it as possible is the safest way to keep it.
 - **The font family in some locales.** Cyrillic, Georgian, Chinese, Japanese and
@@ -206,10 +206,10 @@ itself a reason to widen a surface every product depends on. See [Extending the
 role API](#extending-the-role-api).
 
 Between them the roles cover the brand and link colors, the three surfaces and
-the hover backgrounds of actions and rows, text and icon colors, borders and
-the focus ring, the disabled and tooltip pairs, the five status colors, and then
-typography, font and icon sizes, corner radius, and the logo's size and
-alignment.
+the hover backgrounds of actions and rows, the look of selected rows, text and
+icon colors, borders and the focus ring, the disabled and tooltip pairs, the
+five status colors, and then typography, font and icon sizes, corner radius,
+and the logo's size and alignment.
 
 Color roles are scoped per color scheme, so each goes inside the matching block,
 while everything else goes in a plain `:root`.

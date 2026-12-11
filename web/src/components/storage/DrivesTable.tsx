@@ -90,6 +90,7 @@ export default function DrivesTable({
       selectionMode={selectionMode}
       sortedBy={sortedBy}
       updateSorting={setSortedBy}
+      contentAlignment="centerSelection"
     />
   );
 }
