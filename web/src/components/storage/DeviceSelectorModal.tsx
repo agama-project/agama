@@ -102,7 +102,10 @@ export type DeviceSelectorModalProps = DistributedOmit<
   tabs?: TabKey[];
   /** Tab to open initially. Takes precedence over the tab derived from {@link selected}. */
   initialTab?: TabKey;
-  /** Currently selected device. Determines the initial tab and initial selection. */
+  /**
+   * Currently selected device. Determines the initial tab and initial
+   * selection, and is listed with the other candidates for comparison.
+   */
   selected?: Storage.Device;
   /** Available disks. */
   disks?: Storage.Device[];
@@ -134,9 +137,13 @@ export type DeviceSelectorModalProps = DistributedOmit<
    * or clears the selection when the tab is empty. Defaults to `true`.
    */
   autoSelectOnTabChange?: boolean;
-  /** Called with the new selection when the user confirms. */
+  /**
+   * Called with the new selection when the user confirms. Not called when the
+   * user keeps the current device: nothing changed, so {@link onCancel} is
+   * called instead.
+   */
   onConfirm: (selection: Storage.Device[]) => void;
-  /** Called when the user cancels. */
+  /** Called when the user cancels, or keeps the current device. */
   onCancel: ButtonProps["onClick"];
 };
 
@@ -241,11 +248,17 @@ function getInitialTab(
  * Each category is a tab. Use {@link DeviceSelectorModalProps.tabs} to offer
  * only some of them, for example only disks where nothing else can be picked.
  *
+ * The current device ({@link DeviceSelectorModalProps.selected}) is listed and
+ * checked along with the other candidates, even when the user came to pick a
+ * different one. Seeing it among its siblings lets users compare them side by
+ * side, or make sure it is the device they had in mind, before changing it.
+ *
  * The confirm button label reflects the state of the selection:
  *
  *   - "Add X" when there is no prior device and one is selected,
  *   - "Keep X" when the selection matches {@link
- *      DeviceSelectorModalProps.selected},
+ *      DeviceSelectorModalProps.selected}; nothing changes, so it closes the
+ *      modal like cancelling does,
  *   - "Change to X" when a different device is picked,
  *   - "Add" or "Change" when no device is selected (e.g. after switching to an
  *      empty tab).
@@ -286,6 +299,7 @@ export default function DeviceSelectorModal({
   );
 
   const currentDevice = selectedDevices[0];
+  const isKeeping = currentDevice !== undefined && currentDevice.sid === previousDevice?.sid;
   const currentTab =
     currentDevice &&
     shownTabs.find((key) => tabLists[key].some((d) => d.sid === currentDevice.sid));
@@ -307,8 +321,7 @@ export default function DeviceSelectorModal({
     // TRANSLATORS: %s is replaced by a device label, e.g. "sda (512 GiB)"
     if (!previousDevice) return sprintf(_("Add %s"), deviceLabel(currentDevice));
     // TRANSLATORS: %s is replaced by a device label, e.g. "sda (512 GiB)"
-    if (currentDevice.sid === previousDevice.sid)
-      return sprintf(_("Keep %s"), deviceLabel(currentDevice));
+    if (isKeeping) return sprintf(_("Keep %s"), deviceLabel(currentDevice));
     // TRANSLATORS: %s is replaced by a device label, e.g. "sda (512 GiB)"
     return sprintf(_("Change to %s"), deviceLabel(currentDevice));
   };
@@ -329,7 +342,7 @@ export default function DeviceSelectorModal({
       )}
       <Flex>
         <Popup.Confirm
-          onClick={() => onConfirm(selectedDevices)}
+          onClick={(event) => (isKeeping ? onCancel(event) : onConfirm(selectedDevices))}
           isDisabled={!currentDevice}
           aria-describedby={confirmHintId}
         >
