@@ -49,10 +49,10 @@ function modeDescription(mode: EncryptionMode): string {
       return _("Keep the new file systems unencrypted");
     case ENCRYPTION_MODE.LUKS2:
       // TRANSLATORS: description for LUKS2 encryption mode
-      return _("Encrypt and ask for the password on every boot");
+      return _("Encrypt the information, the password will be requested on each boot");
     case ENCRYPTION_MODE.LUKS2_TPM:
       // TRANSLATORS: description for LUKS2 with TPM encryption mode
-      return _("Encrypt and unlock with the TPM, using the password only as a fallback");
+      return _("Encrypt the information and use the TPM to decrypt automatically");
   }
 }
 
@@ -61,8 +61,8 @@ function modeExplanation(mode: EncryptionMode): string {
   if (mode === ENCRYPTION_MODE.LUKS2_TPM) {
     // TRANSLATORS: explanation for LUKS2 with TPM encryption mode
     return _(
-      "Encrypt and unlock with the TPM, a security chip built into this computer, using the \
-password only as a fallback",
+      "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and \
+will then decrypt the information.",
     );
   }
 
@@ -114,8 +114,8 @@ function modeOptions(isTpmAvailable: boolean): DropdownOption<EncryptionMode>[] 
     },
     {
       value: ENCRYPTION_MODE.LUKS2,
-      // TRANSLATORS: encryption mode option, LUKS2 is an encryption format
-      label: _("LUKS2"),
+      // TRANSLATORS: encryption mode option
+      label: _("Enabled"),
       description: modeDescription(ENCRYPTION_MODE.LUKS2),
     },
   ];
@@ -127,7 +127,7 @@ function modeOptions(isTpmAvailable: boolean): DropdownOption<EncryptionMode>[] 
     {
       value: ENCRYPTION_MODE.LUKS2_TPM,
       // TRANSLATORS: encryption mode option, TPM is a security chip (Trusted Platform Module)
-      label: _("LUKS2 with TPM"),
+      label: _("Enabled with TPM unlocking"),
       description: modeDescription(ENCRYPTION_MODE.LUKS2_TPM),
     },
   ];
