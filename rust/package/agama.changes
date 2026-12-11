@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 11 09:49:46 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Fix logging registration code and other sensitive information
+  (bsc#1294215)
+
+-------------------------------------------------------------------
 Wed Nov 25 13:43:27 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
 
 - Make the wireless "mode" and "security" settings of a network
