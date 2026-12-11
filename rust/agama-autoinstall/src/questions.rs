@@ -25,6 +25,7 @@ use agama_lib::{
     questions::http_client::HTTPClient as QuestionsHTTPClient,
 };
 use agama_utils::api::question::QuestionSpec;
+use agama_utils::api::ProblemDetails;
 
 pub struct UserQuestions {
     questions: QuestionsHTTPClient,
@@ -111,10 +112,32 @@ impl UserQuestions {
     /// information.
     ///
     /// Returns Ok()
-    pub async fn autoinstall_start_failed(&self, error: &str) -> anyhow::Result<()> {
+    pub async fn autoinstall_start_failed(&self, problem: &ProblemDetails) -> anyhow::Result<()> {
         let question_text = gettextrs::gettext("Failed to start auto-installation");
+
+        let details = match problem {
+            ProblemDetails::PendingIssues { detail, issues, .. } => {
+                let mut lines = Vec::new();
+
+                for issue in issues {
+                    if let Some(d) = &issue.details {
+                        lines.push(format!("• {}: {}", issue.description, d));
+                    } else {
+                        lines.push(format!("• {}", issue.description));
+                    }
+                }
+
+                if lines.is_empty() {
+                    detail.clone()
+                } else {
+                    format!("{}\n\n{}", detail, lines.join("\n"))
+                }
+            }
+            _ => problem.details(),
+        };
+
         let question_spec = QuestionSpec::new(&question_text, "autoinstallError")
-            .with_data(&[("error", error)])
+            .with_data(&[("details", &details), ("error", &details)])
             .with_action_ids(&["Ok"])
             .with_default_action("Ok");
 

@@ -98,7 +98,7 @@ pub enum ProblemDetails {
 
     /// Unprocessable Content (HTTP 422)
     #[serde(
-        rename = "tag:agama.opensuse.org,2026:problems/pending-issues`",
+        rename = "tag:agama.opensuse.org,2026:problems/pending-issues",
         rename_all = "camelCase"
     )]
     PendingIssues {
@@ -198,34 +198,37 @@ impl ProblemDetails {
 
     /// Extracts detail or returns generic string if no details available
     pub fn details(&self) -> String {
-        let detail_opt: Option<&str> = match self {
+        match self {
             Self::SchemaValidationFailed { detail, .. } | Self::InvalidJson { detail, .. } => {
-                detail.as_deref()
+                detail.clone().unwrap_or_else(|| {
+                    gettext("An error occurred that this client version doesn't recognize")
+                })
             }
 
             Self::Unauthorized { detail, .. }
             | Self::InternalError { detail, .. }
             | Self::Generic { detail, .. }
-            | Self::BadRequest { detail, .. } => Some(detail.as_str()),
+            | Self::BadRequest { detail, .. } => detail.clone(),
 
-            Self::PendingIssues { issues, .. } => {
+            Self::PendingIssues { issues, detail, .. } => {
                 let mut lines = Vec::new();
                 for issue in issues {
-                    lines.push(issue.description.clone());
+                    if let Some(d) = &issue.details {
+                        lines.push(format!("{}: {}", issue.description, d));
+                    } else {
+                        lines.push(issue.description.clone());
+                    }
                 }
                 if lines.is_empty() {
-                    None
+                    detail.clone()
                 } else {
-                    Some(&lines.join("\\n"))
+                    lines.join("\n")
                 }
             }
 
-            Self::Unknown => None,
-        };
-
-        match detail_opt {
-            Some(d) => d.to_string(),
-            None => gettext("An error occurred that this client version doesn't recognize"),
+            Self::Unknown => {
+                gettext("An error occurred that this client version doesn't recognize")
+            }
         }
     }
 }
@@ -257,12 +260,16 @@ impl Display for ProblemDetails {
             } => {
                 let mut lines = Vec::new();
                 for issue in issues {
-                    lines.push(issue.description.clone());
+                    if let Some(details) = &issue.details {
+                        lines.push(format!("{}: {}", issue.description, details));
+                    } else {
+                        lines.push(issue.description.clone());
+                    }
                 }
                 let body = if lines.is_empty() {
                     None
                 } else {
-                    Some(lines.join("\\n"))
+                    Some(lines.join("\n"))
                 };
                 write_problem(f, title, Some(detail), body.as_deref())?
             }

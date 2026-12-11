@@ -96,17 +96,18 @@ async fn run() -> anyhow::Result<()> {
 
     tracing::info!("Starting the auto-installation");
     if let Err(e) = manager_client.install().await {
-        match e {
+        match &e {
             ManagerHTTPClientError::HTTP(BaseHTTPClientError::Problem(_status, problem)) => {
                 let questions = UserQuestions::new(http.clone());
-                questions
-                    .autoinstall_start_failed(&problem.details())
-                    .await?;
+                questions.autoinstall_start_failed(problem).await?;
             }
             _ => {
-                tracing::info!("manager client returned unexpected error")
+                tracing::error!("manager client returned unexpected error")
             }
         }
+        tracing::info!("Failed to start auto-installation: {e}");
+
+        exit(1);
     }
 
     // wait till install is done.
