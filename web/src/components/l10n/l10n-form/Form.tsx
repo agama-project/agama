@@ -25,6 +25,7 @@ import { ActionGroup, Alert, Form } from "@patternfly/react-core";
 import { patchConfig } from "~/api";
 import { useFormSubmit } from "~/hooks/use-form-submit";
 import { useAppForm } from "~/hooks/form";
+import { useGoBack } from "~/hooks/navigation";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { _ } from "~/i18n";
 
@@ -44,21 +45,29 @@ import type { L10nData } from "./queries";
  * language, keyboard layout and time zone.
  *
  * Mirrors the system and authentication forms: a single form with one Accept
- * and one Cancel, staying mounted after submit (useFormSubmit) and reading its
- * frozen initial data via withFrozenQuery so the option lists and the current
- * selection do not shift while the user is editing.
+ * and one Cancel. After a successful submit, or when nothing changed, it leaves
+ * the page. It reads its frozen initial data via withFrozenQuery so the option
+ * lists and the current selection do not shift while the user is editing.
  */
 function L10nForm({ locales, keymaps, timezones, locale, keymap, timezone }: L10nData) {
+  const goBack = useGoBack();
+
   // useFormSubmit is initialized before useAppForm so onSubmitAsync can be
   // passed directly into the validators option.
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit<FormFields>({
     onSubmit: async (formValues, fieldMeta) => {
       const l10n = buildL10nConfig(formValues, fieldMeta);
 
-      if (!l10n) return { noChanges: true };
+      if (!l10n) {
+        goBack();
+        return { noChanges: true };
+      }
 
       return patchConfig({ l10n })
-        .then(() => ({ patched: true as const }))
+        .then(() => {
+          goBack();
+          return { patched: true as const };
+        })
         .catch(({ message }) => ({ error: message }));
     },
   });
@@ -98,7 +107,7 @@ function L10nForm({ locales, keymaps, timezones, locale, keymap, timezone }: L10
           }
         </form.Subscribe>
 
-        {/* Success / no-changes / validation error alerts, managed by useFormSubmit */}
+        {/* Validation error alert, managed by useFormSubmit */}
         <AlertSubscribe form={form} />
 
         <LanguageField form={form} locales={locales} />

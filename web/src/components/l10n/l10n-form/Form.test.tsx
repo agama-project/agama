@@ -22,7 +22,7 @@
 
 import React from "react";
 import { screen } from "@testing-library/react";
-import { installerRender } from "~/test-utils";
+import { installerRender, mockNavigateFn } from "~/test-utils";
 
 const mockPatchConfig = jest.fn();
 const mockSystem = jest.fn();
@@ -76,6 +76,10 @@ beforeEach(() => {
   mockPatchConfig.mockResolvedValue(true);
 });
 
+afterEach(() => {
+  window.history.replaceState(null, "");
+});
+
 // Imported last so the mocks above are in place.
 import L10nForm from "./Form";
 
@@ -92,7 +96,30 @@ describe("L10nForm", () => {
     await user.click(accept());
 
     expect(mockPatchConfig).not.toHaveBeenCalled();
-    await screen.findByText("No changes to apply");
+    expect(mockNavigateFn).toHaveBeenCalledWith("..", { replace: true });
+  });
+
+  it("leaves the page after a successful submit", async () => {
+    window.history.replaceState({ idx: 1 }, "");
+    const { user } = installerRender(<L10nForm />);
+
+    await user.click(combobox("Language"));
+    await user.click(await screen.findByRole("option", { name: /German/ }));
+    await user.click(accept());
+
+    expect(mockNavigateFn).toHaveBeenCalledWith(-1);
+  });
+
+  it("stays on the page when the update fails", async () => {
+    mockPatchConfig.mockRejectedValue({ message: "Boom" });
+    const { user } = installerRender(<L10nForm />);
+
+    await user.click(combobox("Language"));
+    await user.click(await screen.findByRole("option", { name: /German/ }));
+    await user.click(accept());
+
+    await screen.findByText("Boom");
+    expect(mockNavigateFn).not.toHaveBeenCalled();
   });
 
   it("sends only the changed selector", async () => {

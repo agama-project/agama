@@ -22,7 +22,7 @@
 
 import React from "react";
 import { screen } from "@testing-library/react";
-import { installerRender } from "~/test-utils";
+import { installerRender, mockNavigateFn } from "~/test-utils";
 import SystemForm from "./Form";
 
 let mockStaticHostname: string;
@@ -64,6 +64,10 @@ describe("SystemForm", () => {
     mockPatchConfig.mockResolvedValue(true);
   });
 
+  afterEach(() => {
+    window.history.replaceState(null, "");
+  });
+
   it("renders hostname and NTP settings sections", () => {
     installerRender(<SystemForm />);
     screen.getByRole("group", { name: "Hostname" });
@@ -84,7 +88,7 @@ describe("SystemForm", () => {
       await user.click(acceptButton);
 
       expect(mockPatchConfig).not.toHaveBeenCalled();
-      screen.getByText("No changes to apply");
+      expect(mockNavigateFn).toHaveBeenCalledWith("..", { replace: true });
     });
 
     it("only sends hostname config when hostname changed", async () => {
@@ -159,7 +163,7 @@ describe("SystemForm", () => {
 
       // No config should be sent because we're back to the initial state
       expect(mockPatchConfig).not.toHaveBeenCalled();
-      await screen.findByText("No changes to apply");
+      expect(mockNavigateFn).toHaveBeenCalledWith("..", { replace: true });
     });
 
     it("sends both hostname and NTP config when both changed", async () => {
@@ -206,7 +210,8 @@ describe("SystemForm", () => {
       });
     });
 
-    it("shows success alert after successful update", async () => {
+    it("leaves the page after a successful update", async () => {
+      window.history.replaceState({ idx: 1 }, "");
       const { user } = installerRender(<SystemForm />);
 
       // Make a change to trigger an update
@@ -224,7 +229,7 @@ describe("SystemForm", () => {
       const acceptButton = screen.getByRole("button", { name: "Accept" });
       await user.click(acceptButton);
 
-      await screen.findByText("Changes successfully applied");
+      expect(mockNavigateFn).toHaveBeenCalledWith(-1);
     });
 
     it("shows error alert when update fails", async () => {
