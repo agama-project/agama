@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Dec 11 12:59:23 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Rework the encryption page (gh#agama-project/agama#4373).
+
+-------------------------------------------------------------------
 Fri Dec 11 12:48:47 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Paint tables and tab bars in dialogs with the dialog color in dark
