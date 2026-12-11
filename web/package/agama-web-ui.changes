@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 11 12:43:17 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
+
+- Fixed a bug when reusing a partition or logical volume under some
+  circumstances (gh#agama-project/agama#4379).
+
+-------------------------------------------------------------------
 Wed Dec 9 17:37:39 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Let products color highlighted table rows, and highlight rows
