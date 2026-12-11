@@ -257,4 +257,5 @@ fn test_ieee8021x_config_debug() {
     let empty_config = IEEE8021XConfig::default();
     let empty_debug = format!("{:?}", empty_config);
     assert!(empty_debug.contains("password: None"));
+    assert!(empty_debug.contains("ca_cert_password: None"));
 }
