@@ -109,6 +109,10 @@ jest.mock("~/hooks/model/system/software", () => ({
 }));
 
 describe("ProductSelectionPage", () => {
+  afterEach(() => {
+    window.history.replaceState(null, "");
+  });
+
   beforeEach(() => {
     mockRoutes("/products?byUser");
 
@@ -356,6 +360,7 @@ describe("ProductSelectionPage", () => {
   });
 
   it("does not trigger the product selection if user selects a product but clicks o cancel button", async () => {
+    window.history.replaceState({ idx: 1 }, "");
     mockProduct(microOs);
     const { user } = installerRender(<ProductSelectionPage />);
     const productOption = screen.getByRole("radio", { name: tumbleweed.name });

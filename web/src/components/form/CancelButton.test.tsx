@@ -36,9 +36,20 @@ describe("CancelButton", () => {
     screen.getByRole("button", { name: "Cancel" });
   });
 
-  it("navigates back when clicked", async () => {
+  afterEach(() => {
+    window.history.replaceState(null, "");
+  });
+
+  it("navigates back when there is an earlier entry", async () => {
+    window.history.replaceState({ idx: 1 }, "");
     const { user } = installerRender(<CancelButton />);
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     expect(mockNavigateFn).toHaveBeenCalledWith(-1);
+  });
+
+  it("goes up to the parent page when opened directly", async () => {
+    const { user } = installerRender(<CancelButton />);
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(mockNavigateFn).toHaveBeenCalledWith("..", { replace: true });
   });
 });
