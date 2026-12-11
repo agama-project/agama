@@ -21,14 +21,11 @@
  */
 
 import React from "react";
-import { HelperText, HelperTextItem } from "@patternfly/react-core";
 import NestedContent from "~/components/core/NestedContent";
 import Text from "~/components/core/Text";
 import FieldNestedContent from "~/components/form/FieldNestedContent";
 import PasswordCheck from "~/components/users/PasswordCheck";
 import { withForm } from "~/hooks/form";
-import configModel from "~/model/storage/config-model";
-import bootloaderSystem from "~/model/system/bootloader";
 import { _ } from "~/i18n";
 import { ENCRYPTION_MODE, defaultOptions, isEncrypting } from "./fields";
 import { isTpmLost } from "./transformations";
@@ -73,16 +70,6 @@ password only as a fallback",
 }
 
 /**
- * Whether the TPM needs the new system to boot directly on its first run,
- * which is the case unless the bootloader follows BLS.
- */
-function needsDirectBoot(config: ConfigModel.Config | null): boolean {
-  const bootloader = config ? configModel.getBootloader(config) : null;
-
-  return !bootloader || !bootloaderSystem.isBls(bootloader);
-}
-
-/**
  * Why the TPM is not used, when the config used it but no TPM is available
  * anymore.
  */
@@ -94,41 +81,24 @@ function tpmLostNote(mode: EncryptionMode, { config, isTpmAvailable }: Encryptio
   return _("The settings used the TPM, which is not available on this system.");
 }
 
-/** What the TPM needs from the first boot, if anything. */
-function firstBootNotice(mode: EncryptionMode, config: ConfigModel.Config | null) {
-  if (mode !== ENCRYPTION_MODE.LUKS2_TPM || !needsDirectBoot(config)) return null;
-
-  // TRANSLATORS: The word 'directly' is key here. For example, booting to the installer media and
-  // then choosing 'Boot from Hard Disk' from there will not work. Keep it short (this is a hint in a
-  // form) but keep it clear.
-  return _("On its first run, the new system must boot directly from its disk.");
-}
-
 type ModeHelpProps = {
   /** What the chosen mode does. */
   explanation: string;
   /** More about the chosen mode, if any. */
   note: string | null;
-  /** Something the user has to do for the chosen mode to work, if any. */
-  notice: string | null;
 };
 
 /**
  * The help under the mode selector: what the chosen mode does, followed by
- * its note and its notice, if any.
+ * its note, if any.
  */
-function ModeHelp({ explanation, note, notice }: ModeHelpProps) {
+function ModeHelp({ explanation, note }: ModeHelpProps) {
   return (
     <FieldNestedContent>
       <Text isBold textStyle="textColorSubtle">
         {explanation}
       </Text>
       {note && <Text textStyle={["fontSizeSm", "textColorSubtle"]}>{note}</Text>}
-      {notice && (
-        <HelperText>
-          <HelperTextItem variant="warning">{notice}</HelperTextItem>
-        </HelperText>
-      )}
     </FieldNestedContent>
   );
 }
@@ -187,7 +157,6 @@ const EncryptionFields = withForm({
                 <ModeHelp
                   explanation={modeExplanation(mode)}
                   note={tpmLostNote(mode, { config, isTpmAvailable })}
-                  notice={firstBootNotice(mode, config)}
                 />
               )}
             </field.DropdownField>

@@ -182,24 +182,10 @@ describe("EncryptionForm", () => {
       screen.getByText("Encrypt and ask for the password on every boot");
     });
 
-    it("says what LUKS2 with TPM does and what the TPM is, noting the first boot with GRUB", () => {
-      mockUseConfigModel.mockReturnValue({
-        ...tpmConfig,
-        boot: { configure: true, bootloader: "grub2" },
-      });
+    it("says what LUKS2 with TPM does and what the TPM is", () => {
+      mockUseConfigModel.mockReturnValue(tpmConfig);
       installerRender(<EncryptionForm />);
       screen.getByText(/Encrypt and unlock with the TPM, a security chip built into this computer/);
-      screen.getByText("On its first run, the new system must boot directly from its disk.");
-    });
-
-    it("does not note the first boot with a BLS bootloader", () => {
-      mockUseConfigModel.mockReturnValue({
-        ...tpmConfig,
-        boot: { configure: true, bootloader: "systemd-boot" },
-      });
-      installerRender(<EncryptionForm />);
-      screen.getByText(/Encrypt and unlock with the TPM, a security chip built into this computer/);
-      expect(screen.queryByText(/On its first run/)).toBeNull();
     });
 
     it("keeps the TPM option description short in the menu", async () => {
