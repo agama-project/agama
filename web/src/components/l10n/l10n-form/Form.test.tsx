@@ -22,7 +22,7 @@
 
 import React from "react";
 import { screen } from "@testing-library/react";
-import { installerRender, mockNavigateFn } from "~/test-utils";
+import { installerRender, mockNavigateFn, mockHistoryIndex } from "~/test-utils";
 
 const mockPatchConfig = jest.fn();
 const mockSystem = jest.fn();
@@ -77,7 +77,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  window.history.replaceState(null, "");
+  mockHistoryIndex(undefined);
 });
 
 // Imported last so the mocks above are in place.
@@ -100,7 +100,7 @@ describe("L10nForm", () => {
   });
 
   it("leaves the page after a successful submit", async () => {
-    window.history.replaceState({ idx: 1 }, "");
+    mockHistoryIndex(1);
     const { user } = installerRender(<L10nForm />);
 
     await user.click(combobox("Language"));

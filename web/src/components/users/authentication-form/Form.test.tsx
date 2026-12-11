@@ -23,7 +23,7 @@
 import React from "react";
 import { screen, waitFor, within } from "@testing-library/react";
 import { shake } from "radashi";
-import { installerRender, mockNavigateFn } from "~/test-utils";
+import { installerRender, mockNavigateFn, mockHistoryIndex } from "~/test-utils";
 import type { User, Root } from "~/model/config";
 import AuthenticationForm from "./Form";
 
@@ -83,7 +83,7 @@ describe("AuthenticationForm", () => {
   });
 
   afterEach(() => {
-    window.history.replaceState(null, "");
+    mockHistoryIndex(undefined);
   });
 
   describe("initial render", () => {
@@ -401,7 +401,7 @@ describe("AuthenticationForm", () => {
 
   describe("success feedback", () => {
     it("leaves the page after successful submission", async () => {
-      window.history.replaceState({ idx: 1 }, "");
+      mockHistoryIndex(1);
       const { user } = installerRender(<AuthenticationForm />);
       await enableFirstUser(user);
       await fillFirstUserFields(user);

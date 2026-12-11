@@ -22,7 +22,7 @@
 
 import React from "react";
 import { screen } from "@testing-library/react";
-import { installerRender, mockNavigateFn } from "~/test-utils";
+import { installerRender, mockNavigateFn, mockHistoryIndex } from "~/test-utils";
 import CancelButton from "~/components/form/CancelButton";
 
 jest.mock("react-router", () => ({
@@ -37,11 +37,11 @@ describe("CancelButton", () => {
   });
 
   afterEach(() => {
-    window.history.replaceState(null, "");
+    mockHistoryIndex(undefined);
   });
 
   it("navigates back when there is an earlier entry", async () => {
-    window.history.replaceState({ idx: 1 }, "");
+    mockHistoryIndex(1);
     const { user } = installerRender(<CancelButton />);
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     expect(mockNavigateFn).toHaveBeenCalledWith(-1);

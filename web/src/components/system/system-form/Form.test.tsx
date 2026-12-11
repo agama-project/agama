@@ -22,7 +22,7 @@
 
 import React from "react";
 import { screen } from "@testing-library/react";
-import { installerRender, mockNavigateFn } from "~/test-utils";
+import { installerRender, mockNavigateFn, mockHistoryIndex } from "~/test-utils";
 import SystemForm from "./Form";
 
 let mockStaticHostname: string;
@@ -65,7 +65,7 @@ describe("SystemForm", () => {
   });
 
   afterEach(() => {
-    window.history.replaceState(null, "");
+    mockHistoryIndex(undefined);
   });
 
   it("renders hostname and NTP settings sections", () => {
@@ -211,7 +211,7 @@ describe("SystemForm", () => {
     });
 
     it("leaves the page after a successful update", async () => {
-      window.history.replaceState({ idx: 1 }, "");
+      mockHistoryIndex(1);
       const { user } = installerRender(<SystemForm />);
 
       // Make a change to trigger an update

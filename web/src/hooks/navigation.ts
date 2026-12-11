@@ -22,16 +22,28 @@
 
 import { useNavigate } from "react-router";
 
+// The DOM types of TypeScript 5 do not cover the Navigation API: only the part
+// read here, optional because not every browser has it. TypeScript 6 includes
+// it and rejects this declaration, so it goes away with that upgrade.
+declare global {
+  interface Window {
+    navigation?: { currentEntry: { index: number } | null };
+  }
+}
+
 /**
  * Whether the current history entry has an earlier one in the same tab that
  * belongs to the installer.
  *
- * Reads the `idx` that React Router stores in `window.history.state`: 0 for
- * the entry the tab opened the installer with, one more for each push. It is
- * a React Router internal, not public API, so it is read only here.
+ * Uses the browser's Navigation API, whose history only lists entries of the
+ * installer's own origin. Browsers without it get `false`, so pages go up to
+ * their parent instead of back: a less precise destination, but never one
+ * outside the installer.
+ *
+ * @see https://developer.mozilla.org/docs/Web/API/Navigation_API
  */
 export function hasEarlierEntry(): boolean {
-  return (window.history.state?.idx ?? 0) > 0;
+  return (window.navigation?.currentEntry?.index ?? 0) > 0;
 }
 
 /**

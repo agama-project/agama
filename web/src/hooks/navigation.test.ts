@@ -21,17 +21,16 @@
  */
 
 import { renderHook } from "@testing-library/react";
-import { UNSAFE_createHashHistory as createHashHistory } from "react-router";
-import { mockNavigateFn } from "~/test-utils";
-import { hasEarlierEntry, useGoBack } from "~/hooks/navigation";
+import { mockHistoryIndex, mockNavigateFn } from "~/test-utils";
+import { useGoBack } from "~/hooks/navigation";
 
 describe("useGoBack", () => {
   afterEach(() => {
-    window.history.replaceState(null, "");
+    mockHistoryIndex(undefined);
   });
 
   it("goes back one step when there is an earlier entry", () => {
-    window.history.replaceState({ idx: 2 }, "");
+    mockHistoryIndex(2);
     const { result } = renderHook(() => useGoBack());
 
     result.current();
@@ -40,7 +39,7 @@ describe("useGoBack", () => {
   });
 
   it("goes up to the parent route, replacing the entry, on the first entry", () => {
-    window.history.replaceState({ idx: 0 }, "");
+    mockHistoryIndex(0);
     const { result } = renderHook(() => useGoBack());
 
     result.current();
@@ -48,27 +47,11 @@ describe("useGoBack", () => {
     expect(mockNavigateFn).toHaveBeenCalledWith("..", { replace: true });
   });
 
-  it("goes up when the history state carries no index", () => {
+  it("goes up when the browser lacks the Navigation API", () => {
     const { result } = renderHook(() => useGoBack());
 
     result.current();
 
     expect(mockNavigateFn).toHaveBeenCalledWith("..", { replace: true });
-  });
-});
-
-describe("hasEarlierEntry with React Router's hash history", () => {
-  // Guards the React Router internal that hasEarlierEntry relies on: the
-  // index stored in window.history.state.
-  it("follows pushes and replaces", () => {
-    const history = createHashHistory();
-    expect(hasEarlierEntry()).toBe(false);
-
-    history.push("/system");
-    expect(hasEarlierEntry()).toBe(true);
-
-    history.replace("/");
-    expect(hasEarlierEntry()).toBe(true);
-    expect(window.history.state.idx).toBe(1);
   });
 });
