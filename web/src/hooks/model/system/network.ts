@@ -28,7 +28,6 @@ import {
   Connection,
   NetworkSystem,
   Device,
-  GeneralState,
   WifiNetworkStatus,
   DeviceState,
   WifiNetwork,
@@ -74,15 +73,6 @@ const useDevices = (): Device[] => {
   const { devices } = useSystem();
 
   return devices;
-};
-
-/**
- * Returns the network devices.
- */
-const useState = (): GeneralState => {
-  const { state } = useSystem();
-
-  return state;
 };
 
 /**
@@ -387,7 +377,6 @@ export {
   useSystem,
   useIpAddresses,
   useWifiNetworks,
-  useState,
   getNetworkStatus,
   getIpAddresses,
 };

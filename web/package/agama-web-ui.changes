@@ -1,7 +1,25 @@
 -------------------------------------------------------------------
-Thu Dec 10 13:05:23 UTC 2026 - David Díaz <dgonzalez@suse.com>
+Fri Dec 11 12:59:23 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Rework the encryption page (gh#agama-project/agama#4373).
+
+-------------------------------------------------------------------
+Fri Dec 11 12:48:47 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Paint tables and tab bars in dialogs with the dialog color in dark
+  and high contrast themes (gh#agama-project/agama#4371).
+
+-------------------------------------------------------------------
+Fri Dec 11 12:43:17 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
+
+- Fixed a bug when reusing a partition or logical volume under some
+  circumstances (gh#agama-project/agama#4379).
+
+-------------------------------------------------------------------
+Wed Dec 9 17:37:39 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let products color highlighted table rows, and highlight rows
+  in high contrast themes (gh#agama-project/agama#4366).
 
 -------------------------------------------------------------------
 Wed Dec  9 14:30:21 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>

@@ -128,22 +128,6 @@ enum VlanFlag {
   MVRP = "mvrp",
 }
 
-enum DeviceType {
-  LOOPBACK = 0,
-  ETHERNET = 1,
-  WIRELESS = 2,
-  DUMMY = 3,
-  BOND = 4,
-  VLAN = 5,
-  BRIDGE = 6,
-}
-
-enum NetworkState {
-  DISCONNECTED = "disconnected",
-  CONNECTING = "connecting",
-  CONNECTED = "connected",
-}
-
 enum ConnectivityState {
   UNKNOWN = "unknown",
   NONE = "none",
@@ -965,10 +949,8 @@ export {
   ConnectionMethod,
   Device,
   DeviceState,
-  DeviceType,
   NetworkConfig,
   NetworkProposal,
-  NetworkState,
   NetworkSystem,
   SecurityProtocols,
   flattenConnections,

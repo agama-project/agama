@@ -658,22 +658,43 @@ pub struct RegistrationState {
 
 impl fmt::Debug for RegistrationState {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            product,
+            version,
+            code,
+            email,
+            url,
+            addons,
+        } = self;
+
         f.debug_struct("RegistrationState")
-            .field("product", &self.product)
-            .field("version", &self.version)
-            .field("code", &self.code.as_ref().map(|_| "[FILTERED]"))
-            .field("email", &self.email)
-            .field("url", &self.url)
-            .field("addons", &self.addons)
+            .field("product", product)
+            .field("version", version)
+            .field("code", &code.as_ref().map(|_| "[FILTERED]"))
+            .field("email", email)
+            .field("url", url)
+            .field("addons", addons)
             .finish()
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub struct Addon {
     pub id: String,
     pub version: Option<String>,
     pub code: Option<String>,
+}
+
+impl fmt::Debug for Addon {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { id, version, code } = self;
+
+        f.debug_struct("Addon")
+            .field("id", id)
+            .field("version", version)
+            .field("code", &code.as_ref().map(|_| "[FILTERED]"))
+            .finish()
+    }
 }
 
 impl Addon {
@@ -703,7 +724,7 @@ mod tests {
 
     use crate::model::{
         packages::ResolvableType,
-        state::{RegistrationState, ResolvableSelection, SoftwareStateBuilder},
+        state::{Addon, RegistrationState, ResolvableSelection, SoftwareStateBuilder},
     };
 
     fn build_user_config(patterns: Option<PatternsConfig>) -> Config {
@@ -1454,12 +1475,17 @@ mod tests {
             code: Some("secret_code".to_string()),
             email: None,
             url: None,
-            addons: vec![],
+            addons: vec![Addon {
+                id: "sle-ha".to_string(),
+                version: Some("16.0".to_string()),
+                code: Some("secret_addon_code".to_string()),
+            }],
         };
 
         let debug_output = format!("{:?}", state);
         assert!(debug_output.contains("code: Some(\"[FILTERED]\")"));
         assert!(!debug_output.contains("secret_code"));
+        assert!(!debug_output.contains("secret_addon_code"));
 
         let state_no_code = RegistrationState {
             product: "SLES".to_string(),
@@ -1470,6 +1496,27 @@ mod tests {
             addons: vec![],
         };
         let debug_output_no_code = format!("{:?}", state_no_code);
+        assert!(debug_output_no_code.contains("code: None"));
+    }
+
+    #[test]
+    fn test_addon_debug() {
+        let addon = Addon {
+            id: "sle-ha".to_string(),
+            version: Some("16.0".to_string()),
+            code: Some("secret_addon_code".to_string()),
+        };
+
+        let debug_output = format!("{:?}", addon);
+        assert!(debug_output.contains("code: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("secret_addon_code"));
+
+        let addon_no_code = Addon {
+            id: "sle-ha".to_string(),
+            version: None,
+            code: None,
+        };
+        let debug_output_no_code = format!("{:?}", addon_no_code);
         assert!(debug_output_no_code.contains("code: None"));
     }
 }
