@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 11 13:24:07 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Go back to the previous page after saving the localization,
+  system or authentication settings (gh#agama-project/agama#4355,
+  gh#agama-project/agama#4376).
+
+-------------------------------------------------------------------
 Fri Dec 11 12:48:47 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Paint tables and tab bars in dialogs with the dialog color in dark
