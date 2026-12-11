@@ -115,7 +115,7 @@ impl UserQuestions {
     pub async fn autoinstall_start_failed(&self, problem: &ProblemDetails) -> anyhow::Result<()> {
         let question_text = gettextrs::gettext("Failed to start auto-installation");
 
-        let details = match problem {
+        let (details, issues_json) = match problem {
             ProblemDetails::PendingIssues { detail, issues, .. } => {
                 let mut lines = Vec::new();
 
@@ -127,17 +127,25 @@ impl UserQuestions {
                     }
                 }
 
-                if lines.is_empty() {
+                let text = if lines.is_empty() {
                     detail.clone()
                 } else {
                     format!("{}\n\n{}", detail, lines.join("\n"))
-                }
+                };
+
+                let json = serde_json::to_string(issues).unwrap_or_default();
+
+                (text, json)
             }
-            _ => problem.details(),
+            _ => (problem.details(), String::new()),
         };
 
         let question_spec = QuestionSpec::new(&question_text, "autoinstallError")
-            .with_data(&[("details", &details), ("error", &details)])
+            .with_data(&[
+                ("details", &details),
+                ("error", &details),
+                ("issues", &issues_json),
+            ])
             .with_action_ids(&["Ok"])
             .with_default_action("Ok");
 
