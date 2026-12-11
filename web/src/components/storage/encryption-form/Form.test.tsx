@@ -196,6 +196,20 @@ describe("EncryptionForm", () => {
       expect(option).not.toHaveTextContent("security chip");
     });
 
+    it("says when the password is used if the TPM unlocks the encryption", () => {
+      mockUseConfigModel.mockReturnValue(tpmConfig);
+      installerRender(<EncryptionForm />);
+      screen.getByText("The password will be used only when TPM unlocking is not possible.");
+    });
+
+    it("does not say when the password is used if no TPM unlocks the encryption", () => {
+      mockUseConfigModel.mockReturnValue(luks2Config);
+      installerRender(<EncryptionForm />);
+      expect(
+        screen.queryByText("The password will be used only when TPM unlocking is not possible."),
+      ).toBeNull();
+    });
+
     it("says why when the TPM is used but not available", () => {
       mockUseConfigModel.mockReturnValue(tpmConfig);
       mockUseIsTpmAvailable.mockReturnValue(false);

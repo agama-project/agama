@@ -21,9 +21,12 @@
  */
 
 import React from "react";
+import { Flex } from "@patternfly/react-core";
+import textStyles from "@patternfly/react-styles/css/utilities/Text/text";
 import NestedContent from "~/components/core/NestedContent";
 import Text from "~/components/core/Text";
 import FieldNestedContent from "~/components/form/FieldNestedContent";
+import { Icon } from "~/components/layout";
 import PasswordCheck from "~/components/users/PasswordCheck";
 import { withForm } from "~/hooks/form";
 import { _ } from "~/i18n";
@@ -178,6 +181,24 @@ const EncryptionFields = withForm({
                     />
                   )}
                 </form.AppField>
+                {mode === ENCRYPTION_MODE.LUKS2_TPM && (
+                  <Flex
+                    component="p"
+                    alignItems={{ default: "alignItemsCenter" }}
+                    gap={{ default: "gapXs" }}
+                    flexWrap={{ default: "nowrap" }}
+                    className={[textStyles.fontSizeSm, textStyles.textColorSubtle].join(" ")}
+                  >
+                    <Icon name="info" aria-hidden />
+                    <span>
+                      {
+                        // TRANSLATORS: shown after the password fields when the TPM unlocks the
+                        // encryption
+                        _("The password will be used only when TPM unlocking is not possible.")
+                      }
+                    </span>
+                  </Flex>
+                )}
                 <form.Subscribe selector={(s) => s.values.password}>
                   {(password) => <PasswordCheck password={password} />}
                 </form.Subscribe>
