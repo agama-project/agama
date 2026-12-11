@@ -60,6 +60,16 @@ impl fmt::Debug for ServiceConfig {
     }
 }
 
+impl fmt::Debug for ServiceConfig {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { jwt_secret: _ } = self;
+
+        f.debug_struct("ServiceConfig")
+            .field("jwt_secret", &"[FILTERED]")
+            .finish()
+    }
+}
+
 impl ServiceConfig {
     pub fn load() -> Result<Self, ConfigError> {
         const JWT_SECRET_SIZE: usize = 30;

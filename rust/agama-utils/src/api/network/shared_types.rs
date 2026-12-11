@@ -784,4 +784,54 @@ mod tests {
         let empty_debug = format!("{:?}", empty_settings);
         assert!(empty_debug.contains("password: None"));
     }
+
+    #[test]
+    fn test_wireless_settings_debug() {
+        let settings = WirelessSettings {
+            password: Some("wifipass".to_string()),
+            ssid: "MyWiFi".to_string(),
+            ..Default::default()
+        };
+        let debug_output = format!("{:?}", settings);
+        assert!(debug_output.contains("password: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("wifipass"));
+
+        let empty_settings = WirelessSettings::default();
+        let empty_debug = format!("{:?}", empty_settings);
+        assert!(empty_debug.contains("password: None"));
+    }
+
+    #[test]
+    fn test_ieee8021x_settings_debug() {
+        let settings = super::IEEE8021XSettings {
+            eap: vec!["tls".to_string()],
+            phase2_auth: None,
+            identity: Some("user".to_string()),
+            password: Some("secretpass".to_string()),
+            ca_cert: Some("/etc/ca.crt".to_string()),
+            ca_cert_password: Some("capass".to_string()),
+            client_cert: Some("/etc/client.crt".to_string()),
+            client_cert_password: Some("clientpass".to_string()),
+            private_key: Some("private_key_content".to_string()),
+            private_key_password: Some("keypass".to_string()),
+            anonymous_identity: None,
+            peap_version: None,
+            peap_label: false,
+        };
+        let debug_output = format!("{:?}", settings);
+        assert!(debug_output.contains("password: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("ca_cert_password: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("client_cert_password: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("private_key: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("private_key_password: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("secretpass"));
+        assert!(!debug_output.contains("capass"));
+        assert!(!debug_output.contains("clientpass"));
+        assert!(!debug_output.contains("private_key_content"));
+        assert!(!debug_output.contains("keypass"));
+
+        let empty_settings = super::IEEE8021XSettings::default();
+        let empty_debug = format!("{:?}", empty_settings);
+        assert!(empty_debug.contains("password: None"));
+    }
 }

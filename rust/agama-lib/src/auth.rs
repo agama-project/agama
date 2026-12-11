@@ -252,6 +252,13 @@ mod tests {
     use super::AuthToken;
 
     #[test]
+    fn test_auth_token_debug() {
+        let token = AuthToken::new("secret_jwt_token_123");
+        let debug_output = format!("{:?}", token);
+        assert_eq!(debug_output, "AuthToken(\"[FILTERED]\")");
+    }
+
+    #[test]
     fn test_generate_token() {
         let token = AuthToken::generate("nots3cr3t").unwrap();
         let decoded = token.claims("nots3cr3t");
