@@ -21,9 +21,9 @@
  */
 
 import React from "react";
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { shake } from "radashi";
-import { installerRender } from "~/test-utils";
+import { installerRender, mockNavigateFn, mockHistoryIndex } from "~/test-utils";
 import type { User, Root } from "~/model/config";
 import AuthenticationForm from "./Form";
 
@@ -80,6 +80,10 @@ describe("AuthenticationForm", () => {
     mockFirstUser = undefined;
     mockRootUser = undefined;
     jest.clearAllMocks();
+  });
+
+  afterEach(() => {
+    mockHistoryIndex(undefined);
   });
 
   describe("initial render", () => {
@@ -183,14 +187,12 @@ describe("AuthenticationForm", () => {
   });
 
   describe("form submission", () => {
-    it("shows no changes message when form is pristine", async () => {
+    it("leaves the page silently when form is pristine", async () => {
       const { user } = installerRender(<AuthenticationForm />);
       await user.click(screen.getByRole("button", { name: "Accept" }));
 
       expect(mockPutConfig).not.toHaveBeenCalled();
-      screen.getByText("No changes to apply");
-      const link = screen.getByRole("link", { name: "installation" });
-      expect(link).toHaveAttribute("href", "/");
+      expect(mockNavigateFn).toHaveBeenCalledWith("..", { replace: true });
     });
 
     it("creates first user when checkbox is checked", async () => {
@@ -393,19 +395,19 @@ describe("AuthenticationForm", () => {
 
       screen.getByText("Changes could not be applied");
       screen.getByText("Network error");
+      expect(mockNavigateFn).not.toHaveBeenCalled();
     });
   });
 
   describe("success feedback", () => {
-    it("shows success message after successful submission", async () => {
+    it("leaves the page after successful submission", async () => {
+      mockHistoryIndex(1);
       const { user } = installerRender(<AuthenticationForm />);
       await enableFirstUser(user);
       await fillFirstUserFields(user);
       await user.click(screen.getByRole("button", { name: "Accept" }));
 
-      await screen.findByText("Changes successfully applied");
-      const link = screen.getByRole("link", { name: "installation" });
-      expect(link).toHaveAttribute("href", "/");
+      await waitFor(() => expect(mockNavigateFn).toHaveBeenCalledWith(-1));
     });
   });
 });

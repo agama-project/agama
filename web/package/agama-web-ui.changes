@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 11 16:24:52 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Go back to the previous page after saving the localization,
+  system or authentication settings (gh#agama-project/agama#4355,
+  gh#agama-project/agama#4376).
+
+-------------------------------------------------------------------
 Fri Dec 11 13:38:18 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Mark the selected rows of selection tables with a tint and a bar,

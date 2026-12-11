@@ -72,7 +72,6 @@ function EncryptionFormContent({ config, isTpmAvailable }: EncryptionFormContent
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit<
     typeof defaultOptions.defaultValues
   >({
-    scrollOnSuccess: false,
     onSubmit: async (values) => {
       try {
         setEncryption(buildPayload(values));

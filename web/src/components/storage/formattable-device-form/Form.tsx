@@ -108,7 +108,6 @@ function FormattableDeviceFormContent({
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit<
     typeof defaultOptions.defaultValues
   >({
-    scrollOnSuccess: false,
     onSubmit: async (values) => {
       const payload = buildPayload(values);
       const location = createPartitionableLocation(collection, index);
