@@ -53,8 +53,4 @@ function deviceSystems(device: Device): string[] {
   return device.block?.systems || [];
 }
 
-function supportShrink(device: Device): boolean {
-  return device.block?.shrinking?.supported || false;
-}
-
-export { isDrive, isVolumeGroup, isMd, isPartition, isLogicalVolume, deviceSystems, supportShrink };
+export { isDrive, isVolumeGroup, isMd, isPartition, isLogicalVolume, deviceSystems };

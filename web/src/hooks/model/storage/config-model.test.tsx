@@ -29,10 +29,7 @@ import {
   useIsGrub2WithTpm,
   useIsTpmAvailable,
   useMissingMountPaths,
-  useDevice,
   usePartitionable,
-  useDrive,
-  useMdRaid,
   useVolumeGroup,
   useSetBootDevice,
   useSetDefaultBootDevice,
@@ -477,54 +474,6 @@ describe("config-model hooks", () => {
     });
   });
 
-  describe("useDevice", () => {
-    const config: ConfigModel.Config = {
-      drives: [{ name: "/dev/sda" }, { name: "/dev/sdb" }],
-      mdRaids: [{ name: "/dev/md0" }],
-      volumeGroups: [{ name: "vg0", vgName: "vg0", targetDevices: [] }],
-    };
-
-    it("returns device from drives collection", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-
-      const { result } = renderHook(() => useDevice("drives", 0), { wrapper });
-
-      expect(result.current?.name).toBe("/dev/sda");
-    });
-
-    it("returns device from mdRaids collection", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-
-      const { result } = renderHook(() => useDevice("mdRaids", 0), { wrapper });
-
-      expect(result.current?.name).toBe("/dev/md0");
-    });
-
-    it("returns device from volumeGroups collection", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-
-      const { result } = renderHook(() => useDevice("volumeGroups", 0), { wrapper });
-
-      expect(result.current?.name).toBe("vg0");
-    });
-
-    it("returns null when index is out of bounds", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-
-      const { result } = renderHook(() => useDevice("drives", 10), { wrapper });
-
-      expect(result.current).toBeNull();
-    });
-
-    it("returns null when config is null", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], null);
-
-      const { result } = renderHook(() => useDevice("drives", 0), { wrapper });
-
-      expect(result.current).toBeNull();
-    });
-  });
-
   describe("useSolvedConfigModel", () => {
     it("solves the config model", () => {
       const config: ConfigModel.Config = {
@@ -580,50 +529,6 @@ describe("config-model hooks", () => {
       queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], null);
 
       const { result } = renderHook(() => usePartitionable("drives", 0), { wrapper });
-
-      expect(result.current).toBeNull();
-    });
-  });
-
-  describe("useDrive", () => {
-    it("returns drive at index", () => {
-      const config: ConfigModel.Config = {
-        drives: [{ name: "/dev/sda" }, { name: "/dev/sdb" }],
-      };
-
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-
-      const { result } = renderHook(() => useDrive(1), { wrapper });
-
-      expect(result.current?.name).toBe("/dev/sdb");
-    });
-
-    it("returns null when config is null", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], null);
-
-      const { result } = renderHook(() => useDrive(0), { wrapper });
-
-      expect(result.current).toBeNull();
-    });
-  });
-
-  describe("useMdRaid", () => {
-    it("returns mdRaid at index", () => {
-      const config: ConfigModel.Config = {
-        mdRaids: [{ name: "/dev/md0" }, { name: "/dev/md1" }],
-      };
-
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-
-      const { result } = renderHook(() => useMdRaid(1), { wrapper });
-
-      expect(result.current?.name).toBe("/dev/md1");
-    });
-
-    it("returns null when config is null", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], null);
-
-      const { result } = renderHook(() => useMdRaid(0), { wrapper });
 
       expect(result.current).toBeNull();
     });

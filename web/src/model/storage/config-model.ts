@@ -35,7 +35,6 @@ import type * as ConfigModel from "~/openapi/storage/config-model";
 import type * as Partitionable from "~/model/storage/config-model/partitionable";
 import type * as Data from "~/model/storage/config-model/data";
 import type { Device } from "~/model/storage/config-model/device";
-import type { Volume } from "~/model/storage/config-model/volume";
 
 type DeviceCollection = "drives" | "mdRaids" | "volumeGroups";
 
@@ -241,4 +240,4 @@ export default {
   getBootloader,
   isGrub2WithTpm,
 };
-export type { ConfigModel, Data, Partitionable, DeviceCollection, Device, Volume, MountPathHolder };
+export type { ConfigModel, Data, Partitionable, DeviceCollection, MountPathHolder };

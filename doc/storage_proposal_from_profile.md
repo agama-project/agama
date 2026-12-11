@@ -219,6 +219,10 @@ partition.size.min      #=> 0
 partition.size.max      #=> Y2Storage::DiskSize.GiB(10)
 ```
 
+Note that the resize action of a device without content (e.g., an empty partition) is ignored, so
+such a device is never shrunk nor grown by the proposal. See "Usage in the proposal" in
+[shrinking_devices.md](./shrinking_devices.md).
+
 ##### Use case: keeping a device size
 
 Note that this is equivalent to omitting the size.
