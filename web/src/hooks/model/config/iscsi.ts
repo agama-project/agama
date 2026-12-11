@@ -46,16 +46,6 @@ function useSetInitiator(): setInitiatorFn {
   return (name: string) => patchConfig({ iscsi: setInitiator(config, name) });
 }
 
-const addTarget = (config: ISCSI.Config | null, target: ISCSI.Target): ISCSI.Config =>
-  config ? iscsi.addTarget(config, target) : { targets: [target] };
-
-type addTargetFn = (target: ISCSI.Target) => Response;
-
-function useAddTarget(): addTargetFn {
-  const config = useConfig();
-  return (target: ISCSI.Target) => patchConfig({ iscsi: addTarget(config, target) });
-}
-
 const removeTarget = (
   config: ISCSI.Config | null,
   name: string,
@@ -87,5 +77,4 @@ function useAddOrEditTarget(): addOrEditTargetFn {
   return (target: ISCSI.Target) => patchConfig({ iscsi: addOrEditTarget(config, target) });
 }
 
-export { useConfig, useSetInitiator, useAddTarget, useAddOrEditTarget, useRemoveTarget };
-export type { setInitiatorFn as changeInitiatorFn };
+export { useConfig, useSetInitiator, useAddOrEditTarget, useRemoveTarget };

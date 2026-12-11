@@ -1762,5 +1762,76 @@ describe Y2Storage::AgamaProposal do
         end
       end
     end
+
+    context "resizing all the existing partitions as needed" do
+      # vda1 (20 GiB) has an ext4 file system, vda2 (5 GiB) is empty and there are 5 GiB free
+      let(:scenario) { "disks-resize.yaml" }
+
+      let(:config_json) do
+        {
+          drives: [
+            {
+              search:     "/dev/vda",
+              partitions: [
+                {
+                  filesystem: {
+                    type: "btrfs",
+                    path: "/"
+                  },
+                  size:       "8 GiB"
+                },
+                {
+                  search: { ifNotFound: "skip" },
+                  size:   { min: 0, max: "current" }
+                }
+              ]
+            }
+          ]
+        }
+      end
+
+      before do
+        allow_any_instance_of(Y2Storage::Partition)
+          .to(receive(:detect_resize_info)) { |partition| resize_info(partition.name) }
+      end
+
+      # Resize info reported by libstorage-ng for each partition
+      def resize_info(name)
+        ok = resizable.include?(name)
+        instance_double(
+          Y2Storage::ResizeInfo, resize_ok?: ok,
+          min_size: Y2Storage::DiskSize.GiB(ok ? 1 : 0), max_size: Y2Storage::DiskSize.GiB(30)
+        )
+      end
+
+      context "if a partition with content can be shrunk" do
+        let(:resizable) { ["/dev/vda1"] }
+
+        it "shrinks the partition as needed" do
+          devicegraph = proposal.propose
+
+          expect(devicegraph.find_by_name("/dev/vda1").size).to be < 20.GiB
+          expect(devicegraph.find_by_name("/dev/vda2").size).to eq(5.GiB)
+          root = devicegraph.find_by_name("/dev/vda3")
+          expect(root.filesystem.mount_path).to eq("/")
+        end
+      end
+
+      context "if the only partition that can be shrunk is empty" do
+        let(:resizable) { ["/dev/vda2"] }
+
+        it "does not shrink the empty partition and the proposal fails for lack of space" do
+          expect { proposal.propose }.to raise_error(Y2Storage::NoDiskSpaceError)
+        end
+      end
+
+      context "if no partition can be shrunk" do
+        let(:resizable) { [] }
+
+        it "does not shrink any partition and the proposal fails for lack of space" do
+          expect { proposal.propose }.to raise_error(Y2Storage::NoDiskSpaceError)
+        end
+      end
+    end
   end
 end

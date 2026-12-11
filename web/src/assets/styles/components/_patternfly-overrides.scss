@@ -71,9 +71,25 @@
   );
 }
 
+// The room around every page content, one value per axis, so all pages share
+// the same frame. The side panel reads it to reach the page box edges.
 .pf-v6-c-page__main-section {
-  --pf-v6-c-page__main-section--PaddingInlineStart: var(--pf-t--global--spacer--md);
-  --pf-v6-c-page__main-section--PaddingInlineEnd: var(--pf-t--global--spacer--md);
+  --pf-v6-c-page__main-section--PaddingBlockStart: var(
+    --agm-t--page--padding--block,
+    var(--pf-t--global--spacer--md)
+  );
+  --pf-v6-c-page__main-section--PaddingBlockEnd: var(
+    --agm-t--page--padding--block,
+    var(--pf-t--global--spacer--md)
+  );
+  --pf-v6-c-page__main-section--PaddingInlineStart: var(
+    --agm-t--page--padding--inline,
+    var(--pf-t--global--spacer--md)
+  );
+  --pf-v6-c-page__main-section--PaddingInlineEnd: var(
+    --agm-t--page--padding--inline,
+    var(--pf-t--global--spacer--md)
+  );
 }
 
 .pf-v6-c-page__main-section.pf-m-sticky-top {
@@ -83,6 +99,22 @@
   // Sticky sections are transparent by default, exposing the area behind them
   // as a mismatched strip; paint them with the page surface so they blend.
   background-color: var(--pf-t--global--background--color--primary--default);
+}
+
+// A sticky section inside a page section reaches the page edges, so nothing
+// scrolling under it shows beside it, with the page room moved inside it.
+.pf-v6-c-page__main-section .pf-v6-c-page__main-section.pf-m-sticky-top {
+  // From the token, since the no-padding modifier zeroes the section padding.
+  // Without the frame border width, which would add a horizontal scrollbar.
+  --agm-sticky-section--edge: calc(
+    var(--agm-t--page--padding--inline, var(--pf-t--global--spacer--md)) - var(
+        --pf-v6-c-page__main-container--BorderInlineEndWidth,
+        0px
+      )
+  );
+
+  margin-inline: calc(-1 * var(--agm-sticky-section--edge));
+  padding-inline: var(--agm-sticky-section--edge);
 }
 
 .pf-v6-c-page__main-group.pf-m-sticky-bottom {
@@ -147,6 +179,35 @@
   --pf-v6-c-menu__item-select-icon--Color: var(--pf-t--global--icon--color--brand--default);
 }
 
+.pf-v6-c-menu__item-text {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+// In an item with an icon, the description lines up with the label rather
+// than the icon. A subgrid keeps the icon in a column of its own.
+.pf-v6-c-menu__item:has(> .pf-v6-c-menu__item-main > .pf-v6-c-menu__item-icon) {
+  --pf-v6-hidden-visible--visible--Display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: var(--pf-v6-c-menu__item-main--ColumnGap);
+
+  > .pf-v6-c-menu__item-main {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  // Centered on the label.
+  .pf-v6-c-menu__item-icon {
+    display: flex;
+  }
+
+  > .pf-v6-c-menu__item-description {
+    grid-column: 2 / -1;
+  }
+}
+
 .pf-v6-c-button {
   // Buttons follow the same controls role as text inputs and selects (see
   // tokens/_semantic.scss), so a product retunes --agm-t--control--border-radius
@@ -182,6 +243,12 @@
   // The inline variant (used for headings) carries its own color tokens.
   --pf-v6-c-button--m-link--m-inline--Color: var(--pf-t--global--text--color--link--default);
   --pf-v6-c-button--m-link--m-inline__icon--Color: var(--pf-t--global--text--color--link--default);
+}
+
+// Agama icons in PatternFly icon slots get the same eighth of their size
+// downward shift as PatternFly icons, so they line up with the words beside.
+:is(.pf-v6-c-button__icon, .pf-v6-c-menu-toggle__icon) > svg[data-icon-name] {
+  vertical-align: -0.125em;
 }
 
 label.pf-m-disabled + .pf-v6-c-check__description {
@@ -258,7 +325,10 @@ label.pf-m-disabled + .pf-v6-c-check__description {
 }
 
 .pf-v6-c-data-list li.pf-m-clickable {
-  --pf-v6-c-data-list__item--hover--BackgroundColor: var(--agm-t--action--background--color--hover);
+  --pf-v6-c-data-list__item--hover--BackgroundColor: var(
+    --agm-t--row--background--color--hover,
+    var(--agm-t--action--background--color--hover)
+  );
 }
 
 .pf-v6-c-modal-box {
@@ -404,23 +474,25 @@ label.pf-m-disabled + .pf-v6-c-check__description {
 
 // Highlight table rows on interaction, covering three cases:
 // 1. Mouse hover.
-// 2. Keyboard navigation via :focus-within, which is intentionally broad and
-//    covers all focusable elements including checkboxes. This way, keyboard
-//    users always know which row they are on. The downside: if a mouse user
-//    clicks a checkbox and moves away, the row stays highlighted until focus
-//    moves elsewhere. This is an acceptable edge case since most users will
-//    naturally move on after checking a box and in any case the benefit for
-//    keyboard users outweighs the minor annoyance for mouse users.
-// 3. Action menu open via aria-expanded attribute.
+// 2. Keyboard focus inside the row. Only visible focus counts: PatternFly makes
+//    every cell focusable, so any focus would keep a clicked row highlighted.
+// 3. An open row action menu.
 //
 // Note: PF's isClickable prop on Tr would provide the hover highlight out of
 // the box, but it also adds a pointer cursor and implies the row is clickable,
 // which is not the case for Agama tables. Hence this custom CSS to get the
 // visual feedback without the misleading affordance.
-.pf-v6-c-table tbody tr:hover,
-.pf-v6-c-table tbody tr:focus-within,
-.pf-v6-c-table tbody tr:has(.pf-v6-c-menu-toggle[aria-expanded="true"]) {
-  background-color: var(--agm-t--action--background--color--hover);
+//
+// Group title rows (agm-table-group__title-row) never light up.
+.pf-v6-c-table tbody tr:not(.agm-table-group__title-row):hover,
+.pf-v6-c-table tbody tr:not(.agm-table-group__title-row):has(:focus-visible),
+.pf-v6-c-table
+  tbody
+  tr:not(.agm-table-group__title-row):has(.pf-v6-c-menu-toggle[aria-expanded="true"]) {
+  background-color: var(
+    --agm-t--row--background--color--hover,
+    var(--agm-t--action--background--color--hover)
+  );
 }
 
 // A list with an entry pinned to its foot scrolls a little further, so bringing

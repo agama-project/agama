@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 15:13+0000\n"
+"POT-Creation-Date: 2026-11-26 12:57+0000\n"
 "PO-Revision-Date: 2026-11-03 15:13+0000\n"
 "Last-Translator: Aleksey Fedorov <Aleksejfedorov963@gmail.com>\n"
 "Language-Team: Russian <https://l10n.opensuse.org/projects/agama/agama-"
@@ -19,6 +19,19 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Weblate 2026.11\n"
+
+#. Keep in sync with real Yast2::Popup
+#. at first construct agama question to display.
+#. NOTE: timeout is not supported.
+#. FIXME: what to do with richtext?
+#: service/lib/agama/autoyast/report_patching.rb:56
+msgid "Question"
+msgstr ""
+
+#. NOTE: implement confirm if needed
+#: service/lib/agama/autoyast/report_patching.rb:101
+msgid "Password"
+msgstr ""
 
 #. Implementation for the API method #Probe.
 #: service/lib/agama/dbus/storage/dasd.rb:65
@@ -47,43 +60,77 @@ msgstr "Выполнение обнаружения iSCSI"
 #.
 #. @raise [RuntimeError] If there is an unexpected error or the user decides to abort, see
 #. bsc#1280006.
-#: service/lib/agama/dbus/storage/manager.rb:195
+#: service/lib/agama/dbus/storage/manager.rb:196
 msgid "Preparing bootloader proposal"
 msgstr "Подготовка предложения по загрузчику"
 
-#: service/lib/agama/dbus/storage/manager.rb:198
+#: service/lib/agama/dbus/storage/manager.rb:199
 msgid "Preparing the storage devices"
 msgstr "Подготовка устройств хранения"
 
-#: service/lib/agama/dbus/storage/manager.rb:202
+#: service/lib/agama/dbus/storage/manager.rb:203
 msgid "Writing bootloader sysconfig"
 msgstr "Запись системной конфигурации загрузчика"
 
 #. Implementation for the API method #Finish.
 #.
 #. @raise [RuntimeError] If there is an unexpected error or the user decides to abort.
-#: service/lib/agama/dbus/storage/manager.rb:212
+#: service/lib/agama/dbus/storage/manager.rb:213
 msgid "Finishing installation"
 msgstr "Завершение установки"
 
 #. Implementation for the API method #Umount.
-#: service/lib/agama/dbus/storage/manager.rb:220
+#: service/lib/agama/dbus/storage/manager.rb:221
 msgid "Unmounting devices"
 msgstr "Размонтирование устройств"
 
 #. after loading config try to apply it, so proper packages can be requested
 #. TODO: generate also new issue from configuration
-#: service/lib/agama/dbus/storage/manager.rb:259
+#: service/lib/agama/dbus/storage/manager.rb:261
 msgid "Activating storage devices"
 msgstr "Активация устройств хранения"
 
-#: service/lib/agama/dbus/storage/manager.rb:262
+#: service/lib/agama/dbus/storage/manager.rb:264
 msgid "Probing storage devices"
 msgstr "Поиск устройств хранения"
 
-#: service/lib/agama/dbus/storage/manager.rb:265
+#: service/lib/agama/dbus/storage/manager.rb:267
 msgid "Applying storage configuration"
 msgstr "Применение конфигурации хранилища"
+
+#. Issue if a BLS bootloader is selected on a non-EFI or unsupported system.
+#.
+#. @return [Issue, nil]
+#: service/lib/agama/storage/bootloader_config_checker.rb:63
+#, c-format
+msgid "The bootloader '%s' cannot be installed on a non-EFI system."
+msgstr ""
+
+#: service/lib/agama/storage/bootloader_config_checker.rb:71
+#, c-format
+msgid "The bootloader '%s' is not supported on this architecture."
+msgstr ""
+
+#. Question to ask for LUKS activation
+#.
+#. @return [QuestionWithPassword]
+#: service/lib/agama/storage/callbacks/activate_luks.rb:83
+msgid "Encrypted device"
+msgstr ""
+
+#. Question to ask for multipath activation
+#.
+#. @return [Question]
+#: service/lib/agama/storage/callbacks/activate_multipath.rb:74
+msgid "Multipath activation"
+msgstr ""
+
+#. Question to ask to continue
+#.
+#. @return [Question]
+#: service/lib/agama/storage/callbacks/commit_error.rb:81
+msgid "Storage error"
+msgstr ""
 
 #. Issue when the device has several users.
 #.
@@ -478,42 +525,40 @@ msgstr "Установка загрузчика"
 #. skip or abort the installation.
 #.
 #. @raise [StandardError] if the installation fails and the user chooses to abort.
+#: service/lib/agama/storage/finisher.rb:186
+msgid "Writing bootloader configuration failed."
+msgstr "Ошибка при записи настроек загрузчика."
+
 #. Asks the user whether to retry, skip, or abort the installation.
 #.
 #. @param exception [Exception] Exception with details of the problem
 #. @return [Symbol] Action chosen by the user (:retry, :skip, :abort)
-#: service/lib/agama/storage/finisher.rb:186
-#: service/lib/agama/storage/finisher.rb:222
-msgid "Writing bootloader configuration failed."
-msgstr "Ошибка при записи настроек загрузчика."
-
-#: service/lib/agama/storage/finisher.rb:223
+#: service/lib/agama/storage/finisher.rb:219
 msgid ""
-"Bootloader installation failed. Do you want to retry, skip or abort the "
-"installation?"
+"It was not possible to install the bootloader. You can try again or skip the "
+"bootloader installation completely. If you skip the bootloader installation "
+"your system might not boot."
 msgstr ""
-"Установка загрузчика завершилась сбоем. Хотите повторить попытку, пропустить "
-"этот этап или прервать установку?"
 
 #. Step to finish the Y2Storage configuration
-#: service/lib/agama/storage/finisher.rb:243
+#: service/lib/agama/storage/finisher.rb:245
 msgid "Adjusting storage configuration"
 msgstr "Настройка конфигурации хранилища"
 
 #. Step to finish the iSCSI configuration
-#: service/lib/agama/storage/finisher.rb:257
+#: service/lib/agama/storage/finisher.rb:259
 msgid "Adjusting iSCSI configuration"
 msgstr "Настройка конфигурации iSCSI"
 
 #. Step to configure the file-system snapshots
-#: service/lib/agama/storage/finisher.rb:269
+#: service/lib/agama/storage/finisher.rb:271
 msgid "Configuring file systems snapshots"
 msgstr "Настройка моментальных снимков файловых систем"
 
 #. Returns an issue if there is no candidate device for installation
 #.
 #. @return [Issue, nil]
-#: service/lib/agama/storage/manager.rb:315
+#: service/lib/agama/storage/manager.rb:323
 msgid "There is no suitable device for installation"
 msgstr "Нет подходящего устройства для установки"
 
@@ -561,6 +606,13 @@ msgstr "Невозможно активировать устройство zFCP 
 #, c-format
 msgid "The zFCP device %s cannot be deactivated"
 msgstr "Невозможно деактивировать устройство zFCP %s"
+
+#~ msgid ""
+#~ "Bootloader installation failed. Do you want to retry, skip or abort the "
+#~ "installation?"
+#~ msgstr ""
+#~ "Установка загрузчика завершилась сбоем. Хотите повторить попытку, "
+#~ "пропустить этот этап или прервать установку?"
 
 #~ msgid "Failed to set default GRUB2 boot entry:"
 #~ msgstr "Не удалось задать загрузочную запись GRUB2 по умолчанию:"

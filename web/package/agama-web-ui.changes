@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 9 17:37:39 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let products color highlighted table rows, and highlight rows
+  in high contrast themes (gh#agama-project/agama#4366).
+
+-------------------------------------------------------------------
+Wed Dec  9 14:30:21 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
+
+- Revamp the interface of the storage section (bsc#1291148,
+  gh#agama-project/agama#4361).
+
+-------------------------------------------------------------------
+Wed Dec 9 09:14:24 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Stop table rows staying highlighted after a click, and tell when
+  a row actions menu is open (gh#agama-project/agama#4360).
+
+-------------------------------------------------------------------
+Thu Nov 26 10:06:56 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let translations reorder the values of a sentence with numbered
+  placeholders (gh#agama-project/agama#4212).
+
+-------------------------------------------------------------------
 Thu Nov 26 08:28:30 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Stop highlighting the first option of a menu opened with a click

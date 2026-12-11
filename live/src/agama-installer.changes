@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Wed Dec  9 18:58:07 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Replace yast2-schema package with agama-autoyast-schema package
+  (gh#agama-project/agama#4266)
+
+-------------------------------------------------------------------
+Wed Dec  9 13:12:49 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Remove the tty workaround, it should not be needed after
+  refactoring the boot services. As a side effect it starts Agama
+  at tty3 instead of the usual tty2.
+
+-------------------------------------------------------------------
+Mon Dec  7 14:37:14 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Fixed a typo in the Avahi service configuration (the correct
+  HTTPS port is 443)
+
+-------------------------------------------------------------------
 Fri Nov 27 12:08:47 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
 
 - Fix 32 bits build (gh#agama-project/agama#4319):

@@ -22,7 +22,7 @@
 
 import { createFormHook } from "@tanstack/react-form";
 import { shake } from "radashi";
-import { fieldContext, formContext, useFieldContext, useFormContext } from "~/hooks/form-contexts";
+import { fieldContext, formContext, useFieldContext } from "~/hooks/form-contexts";
 import ArrayField from "~/components/form/ArrayField";
 import CancelButton from "~/components/form/CancelButton";
 import CheckboxField from "~/components/form/CheckboxField";
@@ -216,5 +216,4 @@ export {
   mergeFormDefaults,
   anyFieldChanged,
   useFieldContext,
-  useFormContext,
 };

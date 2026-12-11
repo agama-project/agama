@@ -1,5 +1,19 @@
 -------------------------------------------------------------------
-Mon Nov 25 12:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+Thu Dec 10 16:04:21 UTC 2026 - José Iván López González <jlopez@suse.com>
+
+- Do not shrink partitions without detected content when applying
+  the resize space policy (bsc#1291458).
+
+-------------------------------------------------------------------
+Wed Dec  9 14:26:56 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
+
+- Shorter explanation for non-shrinkable empty device.
+- Expose the correct VG name for reused volume groups.
+- Storage model: adjust when a policy is considered as custom
+  (gh#agama-project/agama#4361).
+
+-------------------------------------------------------------------
+Wed Nov 25 12:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
 - Support setting the bootloader type (grub2, systemd-boot, none)
   in the bootloader configuration.
@@ -10,7 +24,7 @@ Mon Nov 25 12:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 - Deprecate the inst.systemd_boot_preview kernel parameter.
 
 -------------------------------------------------------------------
-Tue Nov 25 11:45:18 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+Wed Nov 25 11:45:18 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
 
 - Add titles to questions (gh#agama-project/agama#2028,
   gh#agama-project/agama#4278):

@@ -1,11 +1,38 @@
 -------------------------------------------------------------------
-Fri Dec  4 06:53:23 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+Fri Dec 11 12:00:17 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
 
 - Report the problems found when applying the network configuration
   (a rejected configuration, or connections that could not be
   activated, deactivated or removed) in the network system
   information. They do not block the installation
   (gh#agama-project/agama#4095, gh#agama-project/agama#4335).
+
+-------------------------------------------------------------------
+Fri Dec 11 09:49:46 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Fix logging registration code and other sensitive information
+  (bsc#1294215)
+
+-------------------------------------------------------------------
+Wed Dec  9 20:13:46 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Properly handle malformed authorization token files.
+- Handle write error in agama-transfer.
+  (gh#agama-project/agama#4358)
+
+-------------------------------------------------------------------
+Wed Dec  9 18:59:42 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Do not set "YAST_SKIP_XML_VALIDATION", it has been removed
+  (related to gh#agama-project/agama#4266)
+
+-------------------------------------------------------------------
+Mon Dec  7 16:27:00 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Prevent cross-site WebSocket hijacking of the terminal: reject
+  handshakes coming from a different origin (unless it is the one
+  given to --enable-cors) and set SameSite=Strict on the
+  authentication cookie (bsc#1287606).
 
 -------------------------------------------------------------------
 Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
@@ -20,7 +47,7 @@ Wed Nov 25 15:36:17 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
 - Export deprecated aliases for question answers and IEEE 802.1X
   in OpenAPI schema (gh#agama-project/agama#4235, bsc#1290384).
-  
+
 -------------------------------------------------------------------
 Wed Nov 25 15:36:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
 
