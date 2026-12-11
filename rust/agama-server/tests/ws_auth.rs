@@ -229,12 +229,49 @@ async fn test_ws_cors_origin_allowed() {
     assert_eq!(status, StatusCode::SWITCHING_PROTOCOLS);
 }
 
-// The CORS wildcard allows any origin for HTTP requests, but not for the WebSocket.
+/// Opens the `/api/ws` WebSocket sending the given `Origin` header and authenticating
+/// with a valid token in the `agamaToken` cookie, as a browser does on its own.
+async fn connect_with_origin_and_cookie(
+    addr: &str,
+    origin: &str,
+) -> Result<StatusCode, tungstenite::Error> {
+    let token = AuthToken::generate(JWT_SECRET).unwrap();
+    let mut request = format!("ws://{addr}/api/ws").into_client_request().unwrap();
+    let headers = request.headers_mut();
+    headers.insert("Origin", HeaderValue::from_str(origin).unwrap());
+    let cookie = format!("agamaToken={}", token.as_str());
+    headers.insert("Cookie", HeaderValue::from_str(&cookie).unwrap());
+    let (_socket, response) = connect_async(request).await?;
+    Ok(response.status().as_u16().try_into().unwrap())
+}
+
+// With the CORS wildcard, any origin can open the WebSocket sending the token explicitly,
+// as it can call the HTTP API with the bearer token.
 #[test]
-async fn test_ws_cors_wildcard_does_not_allow_cross_origin() {
+async fn test_ws_cors_wildcard_allows_cross_origin_with_query_token() {
     let addr = start_server_with_cors(Some("*")).await;
-    let error = connect_with_origin(&addr, "http://evil.example")
+    let status = connect_with_origin(&addr, "http://other.example")
+        .await
+        .expect("handshake should succeed");
+    assert_eq!(status, StatusCode::SWITCHING_PROTOCOLS);
+}
+
+// The cookie is sent by the browser on its own, so it does not prove the page knows the
+// token: the wildcard does not allow other origins (Cross-Site WebSocket Hijacking).
+#[test]
+async fn test_ws_cors_wildcard_rejects_cross_origin_with_cookie() {
+    let addr = start_server_with_cors(Some("*")).await;
+    let error = connect_with_origin_and_cookie(&addr, "http://evil.example")
         .await
         .unwrap_err();
     assert_eq!(handshake_status(error), StatusCode::FORBIDDEN);
+}
+
+#[test]
+async fn test_ws_cors_wildcard_allows_same_origin_with_cookie() {
+    let addr = start_server_with_cors(Some("*")).await;
+    let status = connect_with_origin_and_cookie(&addr, &format!("http://{addr}"))
+        .await
+        .expect("handshake should succeed");
+    assert_eq!(status, StatusCode::SWITCHING_PROTOCOLS);
 }

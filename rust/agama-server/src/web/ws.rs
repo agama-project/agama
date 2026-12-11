@@ -20,7 +20,8 @@
 
 //! Implements the websocket handling.
 
-use super::origin::origin_allowed;
+use super::auth::TokenSource;
+use super::origin::handshake_allowed;
 use super::state::ServiceState;
 use agama_lib::auth::ClientId;
 use agama_utils::api::event;
@@ -38,12 +39,14 @@ use std::sync::Arc;
 pub async fn ws_handler(
     State(state): State<ServiceState>,
     Extension(client_id): Extension<Arc<ClientId>>,
+    token_source: Option<Extension<TokenSource>>,
     headers: HeaderMap,
     ws: WebSocketUpgrade,
 ) -> Response {
     // Browsers do not apply the same-origin policy to WebSocket handshakes, so
     // reject cross-origin ones (Cross-Site WebSocket Hijacking).
-    if !origin_allowed(&headers, state.cors_origin.as_ref()) {
+    let token_source = token_source.map(|Extension(source)| source);
+    if !handshake_allowed(&headers, state.cors_origin.as_ref(), token_source) {
         tracing::warn!("ws: rejecting a cross-origin WebSocket connection");
         return StatusCode::FORBIDDEN.into_response();
     }

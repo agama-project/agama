@@ -82,7 +82,35 @@ struct TokenQuery {
     token: Option<String>,
 }
 
-impl FromRequestParts<ServiceState> for TokenClaims {
+/// Where the authentication token of a request was found.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TokenSource {
+    /// The `Authorization: Bearer <token>` header.
+    Header,
+    /// The `token` query parameter.
+    Query,
+    /// The `agamaToken` cookie.
+    Cookie,
+}
+
+impl TokenSource {
+    /// Whether the client sent the token explicitly.
+    ///
+    /// Browsers attach the cookie to requests on their own, even to those issued by pages from
+    /// other origins, so a request authenticated with the cookie does not prove that the client
+    /// knows the token. The header and the query parameter must be set by the client itself.
+    pub fn is_explicit(&self) -> bool {
+        !matches!(self, TokenSource::Cookie)
+    }
+}
+
+/// Authentication of a request: the claims of its token and where the token was found.
+pub struct Authentication {
+    pub claims: TokenClaims,
+    pub source: TokenSource,
+}
+
+impl FromRequestParts<ServiceState> for Authentication {
     type Rejection = AuthError;
 
     /// Extracts the token claims from the request.
@@ -98,28 +126,45 @@ impl FromRequestParts<ServiceState> for TokenClaims {
         parts: &mut request::Parts,
         state: &ServiceState,
     ) -> Result<Self, Self::Rejection> {
-        let token = match parts
+        let (token, source) = match parts
             .extract::<TypedHeader<headers::Authorization<Bearer>>>()
             .await
         {
-            Ok(TypedHeader(headers::Authorization(bearer))) => bearer.token().to_owned(),
+            Ok(TypedHeader(headers::Authorization(bearer))) => {
+                (bearer.token().to_owned(), TokenSource::Header)
+            }
             Err(_) => match query_token(parts) {
-                Some(token) => token,
+                Some(token) => (token, TokenSource::Query),
                 None => {
                     let cookie = parts
                         .extract::<TypedHeader<headers::Cookie>>()
                         .await
                         .map_err(|_| AuthError::MissingToken)?;
-                    cookie
+                    let token = cookie
                         .get("agamaToken")
                         .ok_or(AuthError::MissingToken)?
-                        .to_owned()
+                        .to_owned();
+                    (token, TokenSource::Cookie)
                 }
             },
         };
 
         let token = AuthToken::new(&token);
-        Ok(token.claims(&state.config.jwt_secret)?)
+        let claims = token.claims(&state.config.jwt_secret)?;
+        Ok(Self { claims, source })
+    }
+}
+
+impl FromRequestParts<ServiceState> for TokenClaims {
+    type Rejection = AuthError;
+
+    /// Extracts the token claims from the request (see [`Authentication`]).
+    async fn from_request_parts(
+        parts: &mut request::Parts,
+        state: &ServiceState,
+    ) -> Result<Self, Self::Rejection> {
+        let authentication = Authentication::from_request_parts(parts, state).await?;
+        Ok(authentication.claims)
     }
 }
 

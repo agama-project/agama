@@ -18,10 +18,10 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
+use super::auth::Authentication;
 use super::http::{login, login_from_query, logout, session};
 use super::{config::ServiceConfig, state::ServiceState};
 use crate::web::error::ProblemDetailsExt;
-use agama_lib::auth::TokenClaims;
 use agama_utils::api::{event, ProblemDetails};
 use aide::axum::ApiRouter;
 use axum::extract::{Query, State};
@@ -231,9 +231,15 @@ impl MainServiceBuilder {
 // Authentication middleware.
 //
 // 1. Extracts the claims of the authentication token.
-// 2. Adds the client ID as a extension to the request.
-async fn auth_middleware(claims: TokenClaims, mut request: Request, next: Next) -> Response {
-    request.extensions_mut().insert(Arc::new(claims.client_id));
+// 2. Adds the client ID and the source of the token (see [`TokenSource`]) as extensions to
+//    the request.
+//
+// [`TokenSource`]: super::auth::TokenSource
+async fn auth_middleware(auth: Authentication, mut request: Request, next: Next) -> Response {
+    request
+        .extensions_mut()
+        .insert(Arc::new(auth.claims.client_id));
+    request.extensions_mut().insert(auth.source);
     let response = next.run(request).await;
     response
 }

@@ -25,8 +25,34 @@
 //! a WebSocket authenticated as the user (Cross-Site WebSocket Hijacking).
 //! The WebSocket handlers must reject cross-origin handshakes themselves.
 
+use super::auth::TokenSource;
 use axum::http::{header, uri::Authority, HeaderMap, HeaderValue, Uri};
 use std::str::FromStr;
+
+/// Checks whether a WebSocket handshake is allowed.
+///
+/// With the CORS wildcard (`--enable-cors '*'`), the handshake is allowed from any origin
+/// when the client sent the token explicitly (the `token` query parameter or the
+/// `Authorization` header), as the HTTP API is. Such a client already knows the token, so
+/// there is nothing to hijack. Otherwise, i.e., when authenticated with the cookie (which
+/// browsers send on their own) or without the wildcard, the origin must be allowed (see
+/// [`origin_allowed`]).
+///
+/// * `headers`: handshake headers.
+/// * `allowed_origin`: value given to `--enable-cors`.
+/// * `token_source`: where the authentication token was found, if known.
+pub(crate) fn handshake_allowed(
+    headers: &HeaderMap,
+    allowed_origin: Option<&HeaderValue>,
+    token_source: Option<TokenSource>,
+) -> bool {
+    let is_wildcard = allowed_origin.is_some_and(|o| o.as_bytes() == b"*");
+    if is_wildcard && token_source.is_some_and(|s| s.is_explicit()) {
+        return true;
+    }
+
+    origin_allowed(headers, allowed_origin)
+}
 
 /// Checks that the request comes from the same origin as the server, or from
 /// the explicitly allowed one (`--enable-cors`).
@@ -235,5 +261,43 @@ mod tests {
                 Some(pattern)
             ));
         }
+    }
+
+    fn handshake(origin: &str, cors: Option<&str>, source: Option<TokenSource>) -> bool {
+        let cors = cors.map(|c| HeaderValue::from_str(c).unwrap());
+        let headers = headers(Some(origin), Some("agama:3000"));
+        handshake_allowed(&headers, cors.as_ref(), source)
+    }
+
+    #[test]
+    fn test_handshake_wildcard_with_explicit_token() {
+        for source in [TokenSource::Header, TokenSource::Query] {
+            assert!(handshake("https://other.example", Some("*"), Some(source)));
+            assert!(handshake("null", Some("*"), Some(source)));
+        }
+    }
+
+    #[test]
+    fn test_handshake_wildcard_with_cookie() {
+        let source = Some(TokenSource::Cookie);
+        assert!(!handshake("https://other.example", Some("*"), source));
+        assert!(handshake("http://agama:3000", Some("*"), source));
+        assert!(!handshake("https://other.example", Some("*"), None));
+    }
+
+    #[test]
+    fn test_handshake_without_wildcard() {
+        let source = Some(TokenSource::Query);
+        assert!(!handshake("https://other.example", None, source));
+        assert!(!handshake(
+            "https://other.example",
+            Some("https://app.example"),
+            source
+        ));
+        assert!(handshake(
+            "https://app.example",
+            Some("https://app.example"),
+            source
+        ));
     }
 }

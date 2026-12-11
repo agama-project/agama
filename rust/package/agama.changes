@@ -8,6 +8,9 @@ Fri Dec 11 16:08:15 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
 - Do not log URL queries containing the authentication token.
 - Reject cross-origin connections to the /api/ws WebSocket
   (Cross-Site WebSocket Hijacking), like /api/terminal/ws does.
+- With "--enable-cors '*'", allow the WebSockets from any origin
+  when the token is passed explicitly (query parameter or the
+  Authorization header), but not when using the cookie.
 
 -------------------------------------------------------------------
 Fri Dec 11 09:49:46 UTC 2026 - Josef Reidinger <jreidinger@suse.com>

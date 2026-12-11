@@ -34,6 +34,7 @@ pub struct ServiceState {
     pub events: event::Sender,
     pub public_dir: PathBuf,
     /// Extra origin allowed to open the WebSockets, besides the server's own
-    /// (the value given to `--enable-cors`).
+    /// (the value given to `--enable-cors`). The wildcard (`*`) allows any
+    /// origin only when the token is sent explicitly, not in the cookie.
     pub cors_origin: Option<HeaderValue>,
 }
