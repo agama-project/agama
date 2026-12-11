@@ -331,9 +331,9 @@ label.pf-m-disabled + .pf-v6-c-check__description {
 .pf-v6-c-modal-box {
   --pf-v6-c-modal-box__header--Gap: var(--pf-t--global--spacer--xs);
 
-  // Inside a dialog, the page surface is the dialog's own surface. Tables, tab
-  // bars and anything else painted with the page color would otherwise show
-  // as darker bands wherever the two differ (dark and high contrast themes).
+  // Tables, tab bars and other components use the primary background color,
+  // while the modal box (the dialog) uses the floating one. Matching them
+  // avoids darker bands inside dialogs in dark and high contrast themes.
   --pf-t--global--background--color--primary--default: var(
     --pf-t--global--background--color--floating--default
   );
