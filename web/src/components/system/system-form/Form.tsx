@@ -28,6 +28,7 @@ import { useConfig } from "~/hooks/model/config";
 import { useProposal } from "~/hooks/model/proposal";
 import { useFormSubmit } from "~/hooks/use-form-submit";
 import { anyFieldChanged, useAppForm } from "~/hooks/form";
+import { useGoBack } from "~/hooks/navigation";
 import { _ } from "~/i18n";
 
 import HostnameFields from "./HostnameFields";
@@ -86,6 +87,8 @@ function buildNtpConfig(
  * - Hostname: choose between a transient hostname (provided by the network) or
  *   a static one (set manually)
  * - NTP: choose between default NTP servers or custom ones
+ *
+ * After a successful submit, or when nothing changed, it leaves the page.
  */
 export default function SystemForm() {
   const { ntp } = useConfig();
@@ -94,6 +97,8 @@ export default function SystemForm() {
 
   const ntpServers = ntp?.sources?.map((s) => s.address) || [];
   const usingTransientHostname = isEmpty(staticHostname) || isNullish(staticHostname);
+
+  const goBack = useGoBack();
 
   // useFormSubmit is initialized before useAppForm so we can pass onSubmitAsync
   // directly into the validators option — no mutation, no two-phase wiring.
@@ -110,6 +115,7 @@ export default function SystemForm() {
         .then(() => ({ patched: true as const }))
         .catch(({ message }) => ({ error: message }));
     },
+    onSuccess: goBack,
   });
 
   const form = useAppForm({
@@ -154,7 +160,7 @@ export default function SystemForm() {
           }
         </form.Subscribe>
 
-        {/* Success / no-changes / validation error alerts — managed by useFormSubmit */}
+        {/* Validation error alert, managed by useFormSubmit */}
         <AlertSubscribe form={form} />
 
         <HostnameFields form={form} />

@@ -281,23 +281,6 @@ nav.agm-breadcrumb > ol > li > a {
   }
 }
 
-// A device name inside a sentence, often a heading: smaller and at body weight,
-// so it reads as a quoted value rather than something to press. Kept on one
-// line with its size.
-.agm-device-name {
-  font-family: var(--pf-t--global--font--family--mono);
-  font-size: 0.85em;
-  font-weight: var(--pf-t--global--font--weight--body--default);
-  white-space: nowrap;
-}
-
-// The size, in brackets, at body weight and not monospaced.
-.agm-device-name__size {
-  font-size: 0.85em;
-  font-weight: var(--pf-t--global--font--weight--body--default);
-  white-space: nowrap;
-}
-
 // Device details tables run edge to edge, lining up with the text above, and
 // start without top padding.
 .agm-details-section__content .pf-v6-c-table {
@@ -306,7 +289,14 @@ nav.agm-breadcrumb > ol > li > a {
 }
 
 // Vertically centered row cells, for rows where some cells span several lines.
-.agm-table--vertically-centered-rows > .pf-v6-c-table__tbody {
+// PatternFly pins the radio or checkbox cell to the top, so it is centered too.
+.agm-table--vertically-centered-rows > .pf-v6-c-table__tbody,
+.agm-table--vertically-centered-rows > .pf-v6-c-table__tbody .pf-v6-c-table__check {
+  vertical-align: middle;
+}
+
+// Only the radio or checkbox centered, the other cells stay at the top.
+.agm-table--vertically-centered-selection > .pf-v6-c-table__tbody .pf-v6-c-table__check {
   vertical-align: middle;
 }
 

@@ -122,7 +122,6 @@ function ConnectionFormContent({
   // useFormSubmit is initialized before useAppForm so we can pass onSubmitAsync
   // directly into the validators option — no mutation, no two-phase wiring.
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit<FormValues>({
-    scrollOnSuccess: false,
     onSubmit: async (values) => {
       try {
         await updateConnection(buildPayload(values, initialConnection, isPort));

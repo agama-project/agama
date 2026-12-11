@@ -44,16 +44,6 @@ export type SizeObject = {
   unit: string | undefined;
 };
 
-export type SizeMethod = "auto" | "fixed" | "range";
-
-const SIZE_METHODS = Object.freeze({
-  AUTO: "auto",
-  MANUAL: "fixed",
-  RANGE: "range",
-});
-
-const DEFAULT_SIZE_UNIT = "GiB";
-
 /**
  * Returns the equivalent in bytes resulting from parsing given input
  *
@@ -274,12 +264,6 @@ const hasSnapshots = (volume: System.Volume): boolean => {
 };
 
 /**
- * Generates a label for the given volume.
- */
-const volumeLabel = (volume: System.Volume): string =>
-  volume.mountPath === "/" ? "root" : volume.mountPath;
-
-/**
  * Generates a translated label for the given filesystem type.
  *
  * @param fstype - Filesystem type from ConfigModel
@@ -442,8 +426,6 @@ function isExistingBootPartition(partition: System.Device): boolean {
 }
 
 export {
-  DEFAULT_SIZE_UNIT,
-  SIZE_METHODS,
   baseName,
   deviceBaseName,
   deviceLabel,
@@ -459,7 +441,6 @@ export {
   sizeDescription,
   hasFS,
   hasSnapshots,
-  volumeLabel,
   createPartitionableLocation,
   findPartitionableDevice,
   isExistingBootPartition,

@@ -21,12 +21,10 @@
  */
 
 import { useSuspenseQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Connection, NetworkConfig, flattenConnections } from "~/types/network";
-import { Network, Proposal } from "~/model/proposal";
+import { Connection, NetworkConfig } from "~/types/network";
 import { Config } from "~/model/config";
 import { patchConfig } from "~/api";
 import { configQuery, extendedConfigQuery } from "../config";
-import { proposalQuery } from "../proposal";
 
 /**
  * Hook that builds a mutation to update a network connection
@@ -57,32 +55,6 @@ const useConnectionMutation = () => {
   };
   return useMutation(query);
 };
-/**
- * Hook that builds a mutation to update a network connection
- *
- * It does not require to call `useMutation`.
- */
-const useConfigMutation = () => {
-  const queryClient = useQueryClient();
-  const query = {
-    mutationFn: patchConfig,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["config"] });
-      queryClient.invalidateQueries({ queryKey: ["proposal"] });
-      queryClient.invalidateQueries({ queryKey: ["system"] });
-    },
-  };
-  return useMutation(query);
-};
-
-/**
- * Every connection but the removed ones, including the ports nested in bonds
- * and bridges. The ports of a removed controller go away with it.
- */
-const selectConnections = (data: Network.Proposal): Connection[] =>
-  flattenConnections(
-    data.connections.filter((c) => c.status !== "removed").map((c) => Connection.fromApi(c)),
-  ).filter((c) => c.status !== "removed");
 
 const useConfig = (): NetworkConfig => {
   const { data } = useSuspenseQuery({
@@ -106,25 +78,4 @@ const useExtendedConfig = (): NetworkConfig => {
   return data;
 };
 
-const useConnections = (): Connection[] => {
-  const { data } = useSuspenseQuery({
-    ...proposalQuery,
-    select: (d: Proposal) => selectConnections(d.network),
-  });
-  return data;
-};
-
-const useConnection = (name: string) => {
-  const connection = useConnections().find((c) => c.id === name);
-
-  return connection;
-};
-
-export {
-  useConnectionMutation,
-  useConfigMutation,
-  useConnection,
-  useConnections,
-  useConfig,
-  useExtendedConfig,
-};
+export { useConnectionMutation, useConfig, useExtendedConfig };

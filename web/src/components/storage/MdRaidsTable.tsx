@@ -100,6 +100,7 @@ export default function MdRaidsTable({
       selectionMode={selectionMode}
       sortedBy={sortedBy}
       updateSorting={setSortedBy}
+      contentAlignment="centerSelection"
     />
   );
 }

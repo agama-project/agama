@@ -21,35 +21,15 @@
  */
 
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Connection, NetworkProposal, GeneralState, flattenConnections } from "~/types/network";
+import { Connection, flattenConnections } from "~/types/network";
 import { Network, Proposal } from "~/model/proposal";
 import { proposalQuery } from "~/hooks/model/proposal";
-
-const useState = (): GeneralState => {
-  const { data } = useSuspenseQuery({
-    ...proposalQuery,
-    select: (d) => {
-      return d.network.state;
-    },
-  });
-
-  return data;
-};
 
 /**
  * Every connection, including the ports nested in bonds and bridges.
  */
 const selectConnections = (data: Network.Proposal): Connection[] =>
   flattenConnections(data.connections.map((c) => Connection.fromApi(c)));
-
-const useProposal = (): NetworkProposal => {
-  const { data } = useSuspenseQuery({
-    ...proposalQuery,
-    select: (d: Proposal) => NetworkProposal.fromApi(d.network),
-  });
-
-  return data;
-};
 
 const useConnections = (): Connection[] => {
   const { data } = useSuspenseQuery({
@@ -59,10 +39,4 @@ const useConnections = (): Connection[] => {
   return data;
 };
 
-const useConnection = (name: string) => {
-  const connection = useConnections().find((c) => c.id === name);
-
-  return connection;
-};
-
-export { useConnection, useConnections, useProposal, useState };
+export { useConnections };

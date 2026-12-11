@@ -28,9 +28,5 @@ function isTpmAvailable(system: System, type: BootloaderType): boolean {
   return encryptionAuth.includes("tpm");
 }
 
-function isBls(type: BootloaderType): boolean {
-  return ["grub2-bls", "systemd-boot"].includes(type);
-}
-
-export default { isTpmAvailable, isBls };
+export default { isTpmAvailable };
 export type * from "~/openapi/system/bootloader";

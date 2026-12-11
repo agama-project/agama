@@ -85,11 +85,18 @@ pub struct RegistrationInfo {
 
 impl fmt::Debug for RegistrationInfo {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            code,
+            email,
+            url,
+            addons,
+        } = self;
+
         f.debug_struct("RegistrationInfo")
-            .field("code", &self.code.as_ref().map(|_| "[FILTERED]"))
-            .field("email", &self.email)
-            .field("url", &self.url)
-            .field("addons", &self.addons)
+            .field("code", &code.as_ref().map(|_| "[FILTERED]"))
+            .field("email", email)
+            .field("url", url)
+            .field("addons", addons)
             .finish()
     }
 }
@@ -118,7 +125,7 @@ pub struct AddonInfo {
     pub registration: AddonRegistration,
 }
 
-#[derive(Clone, Debug, Serialize, JsonSchema)]
+#[derive(Clone, Serialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 #[serde(tag = "status")]
 pub enum AddonRegistration {
@@ -126,9 +133,21 @@ pub enum AddonRegistration {
     NotRegistered,
 }
 
+impl fmt::Debug for AddonRegistration {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Registered { code } => f
+                .debug_struct("Registered")
+                .field("code", &code.as_ref().map(|_| "[FILTERED]"))
+                .finish(),
+            Self::NotRegistered => write!(f, "NotRegistered"),
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::RegistrationInfo;
+    use super::{AddonInfo, AddonRegistration, RegistrationInfo};
 
     #[test]
     fn test_registration_info_debug() {
@@ -136,12 +155,25 @@ mod tests {
             code: Some("secret_code".to_string()),
             email: Some("me@example.org".to_string()),
             url: None,
-            addons: vec![],
+            addons: vec![AddonInfo {
+                id: "sle-ha".to_string(),
+                version: "16.0".to_string(),
+                label: "HA".to_string(),
+                available: true,
+                free: false,
+                recommended: false,
+                description: "HA".to_string(),
+                release: "beta".to_string(),
+                registration: AddonRegistration::Registered {
+                    code: Some("secret_addon_code".to_string()),
+                },
+            }],
         };
 
         let debug_output = format!("{:?}", state);
         assert!(debug_output.contains("code: Some(\"[FILTERED]\")"));
         assert!(!debug_output.contains("secret_code"));
+        assert!(!debug_output.contains("secret_addon_code"));
 
         let state_no_code = RegistrationInfo {
             code: None,
@@ -151,5 +183,22 @@ mod tests {
         };
         let debug_output_no_code = format!("{:?}", state_no_code);
         assert!(debug_output_no_code.contains("code: None"));
+    }
+
+    #[test]
+    fn test_addon_registration_debug() {
+        let reg = AddonRegistration::Registered {
+            code: Some("secret_addon_code".to_string()),
+        };
+        let debug_output = format!("{:?}", reg);
+        assert!(debug_output.contains("code: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("secret_addon_code"));
+
+        let reg_no_code = AddonRegistration::Registered { code: None };
+        let debug_output_no_code = format!("{:?}", reg_no_code);
+        assert!(debug_output_no_code.contains("code: None"));
+
+        let not_reg = AddonRegistration::NotRegistered;
+        assert_eq!(format!("{:?}", not_reg), "NotRegistered");
     }
 }

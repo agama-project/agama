@@ -22,7 +22,7 @@
 
 import React from "react";
 import { Button, ButtonProps } from "@patternfly/react-core";
-import { useNavigate } from "react-router";
+import { useGoBack } from "~/hooks/navigation";
 import { _ } from "~/i18n";
 
 type CancelButtonProps = Omit<ButtonProps, "onClick" | "type">;
@@ -30,9 +30,10 @@ type CancelButtonProps = Omit<ButtonProps, "onClick" | "type">;
 /**
  * A Cancel button for use inside a form's action group.
  *
- * Navigates back to the previous page when clicked. Registered as a form
- * component so it is available as `form.CancelButton`, keeping navigation
- * logic out of form components.
+ * Goes back to the previous page when clicked, or up to the parent page when
+ * the form is the first page opened in the tab. Registered as a form component
+ * so it is available as `form.CancelButton`, keeping navigation logic out of
+ * form components.
  *
  * Button props (e.g. `size`, `variant`) are forwarded as-is, so it can be
  * paired with a submit button that is not using the default size.
@@ -44,10 +45,10 @@ type CancelButtonProps = Omit<ButtonProps, "onClick" | "type">;
  * </ActionGroup>
  */
 export default function CancelButton({ children, ...props }: CancelButtonProps) {
-  const navigate = useNavigate();
+  const goBack = useGoBack();
 
   return (
-    <Button variant="link" onClick={() => navigate(-1)} {...props}>
+    <Button variant="link" onClick={goBack} {...props}>
       {children ??
         // TRANSLATORS: label for the form cancel button.
         _("Cancel")}
