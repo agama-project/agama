@@ -1,0 +1,15 @@
+---
+- disk:
+    name: "/dev/vda"
+    size: 30 GiB
+    partition_table: gpt
+    partitions:
+    - partition:
+        size: 20 GiB
+        name: "/dev/vda1"
+        id: linux
+        file_system: ext4
+    - partition:
+        size: 5 GiB
+        name: "/dev/vda2"
+        id: linux

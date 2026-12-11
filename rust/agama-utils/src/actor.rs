@@ -302,7 +302,7 @@ macro_rules! define_message {
         } -> $reply:ty $(;)?
     ) => {
         $(#[$meta])*
-        #[derive(Clone, Debug)]
+        #[derive(Clone)]
         pub struct $name<$gen> {
             $(#[$field_meta])*
             pub $field: Option<$gen>,
@@ -334,7 +334,7 @@ macro_rules! define_message {
         } -> $reply:ty $(;)?
     ) => {
         $(#[$meta])*
-        #[derive(Clone, Debug)]
+        #[derive(Clone)]
         pub struct $name<$gen> {
             $(#[$field_meta])*
             pub $field: $type,
@@ -360,7 +360,7 @@ macro_rules! define_message {
         } -> $reply:ty $(;)?
     ) => {
         $(#[$meta])*
-        #[derive(Clone, Debug)]
+        #[derive(Clone)]
         pub struct $name {
             $(#[$field_meta])*
             pub $field: Option<$inner>,
@@ -394,7 +394,7 @@ macro_rules! define_message {
         } -> $reply:ty $(;)?
     ) => {
         $(#[$meta])*
-        #[derive(Clone, Debug)]
+        #[derive(Clone)]
         pub struct $name {
             $(
                 $(#[$field_meta])*
@@ -421,7 +421,7 @@ macro_rules! define_message {
         $name:ident -> $reply:ty $(;)?
     ) => {
         $(#[$meta])*
-        #[derive(Clone, Debug, Default)]
+        #[derive(Clone, Default)]
         pub struct $name;
 
         impl $crate::actor::Message for $name {

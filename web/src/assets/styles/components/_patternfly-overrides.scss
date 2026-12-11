@@ -325,7 +325,10 @@ label.pf-m-disabled + .pf-v6-c-check__description {
 }
 
 .pf-v6-c-data-list li.pf-m-clickable {
-  --pf-v6-c-data-list__item--hover--BackgroundColor: var(--agm-t--action--background--color--hover);
+  --pf-v6-c-data-list__item--hover--BackgroundColor: var(
+    --agm-t--row--background--color--hover,
+    var(--agm-t--action--background--color--hover)
+  );
 }
 
 .pf-v6-c-modal-box {
@@ -493,7 +496,10 @@ label.pf-m-disabled + .pf-v6-c-check__description {
 .pf-v6-c-table
   tbody
   tr:not(.agm-table-group__title-row):has(.pf-v6-c-menu-toggle[aria-expanded="true"]) {
-  background-color: var(--agm-t--action--background--color--hover);
+  background-color: var(
+    --agm-t--row--background--color--hover,
+    var(--agm-t--action--background--color--hover)
+  );
 }
 
 // A list with an entry pinned to its foot scrolls a little further, so bringing
