@@ -224,10 +224,7 @@ function AuthenticationForm({ user, root }: AuthenticationFormProps) {
       const userConfig = buildUserConfig(values, fieldMeta, user);
       const rootConfig = buildRootAuthConfig(values, fieldMeta, root);
 
-      if (!userConfig && !rootConfig) {
-        goBack();
-        return { noChanges: true };
-      }
+      if (!userConfig && !rootConfig) return { noChanges: true };
 
       // Build patch explicitly to preserve undefined values (express deletions).
       // shake happens inside useUpdateConfig as it is a transport concern.
@@ -237,12 +234,10 @@ function AuthenticationForm({ user, root }: AuthenticationFormProps) {
       };
 
       return updateConfig(patch)
-        .then(() => {
-          goBack();
-          return { patched: true as const };
-        })
+        .then(() => ({ patched: true as const }))
         .catch(({ message }) => ({ error: message }));
     },
+    onSuccess: goBack,
   });
 
   const form = useAppForm({

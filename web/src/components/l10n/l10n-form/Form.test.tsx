@@ -160,5 +160,6 @@ describe("L10nForm", () => {
 
     expect(mockPatchConfig).not.toHaveBeenCalled();
     await screen.findByText("Value is required");
+    expect(mockNavigateFn).not.toHaveBeenCalled();
   });
 });

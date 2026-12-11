@@ -1260,8 +1260,8 @@ a subset of) the form component's props.
 ### useFormSubmit
 
 A hook that encapsulates the submit lifecycle. The caller provides the business
-logic, including leaving the page after a successful save; the hook owns the
-rest.
+logic in `onSubmit` and, in `onSuccess`, what to do once a submit ends without
+errors (leaving the page, for settings forms); the hook owns the rest.
 
 **What it handles:**
 
@@ -1270,6 +1270,8 @@ rest.
   submitted
 - Turning an `{ error }` result into a form-level error
 - Clearing previous server errors before each new submit attempt
+- Calling `onSuccess` only after the whole submit ends, never while validation
+  is still running
 
 Leaving is the confirmation: the form shows no success message, and the page
 the user lands on shows the saved values.
@@ -1322,18 +1324,13 @@ function MySettingsForm({ someData }: Props) {
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit({
     onSubmit: async (values, fieldMeta) => {
       const patch = buildPatch(values, fieldMeta);
-      if (!patch) {
-        goBack();
-        return { noChanges: true };
-      }
+      if (!patch) return { noChanges: true };
 
       return updateConfig(patch)
-        .then(() => {
-          goBack();
-          return { patched: true as const };
-        })
+        .then(() => ({ patched: true as const }))
         .catch(({ message }) => ({ error: message }));
     },
+    onSuccess: goBack,
   });
 
   const form = useAppForm({

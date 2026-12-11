@@ -58,18 +58,13 @@ function L10nForm({ locales, keymaps, timezones, locale, keymap, timezone }: L10
     onSubmit: async (formValues, fieldMeta) => {
       const l10n = buildL10nConfig(formValues, fieldMeta);
 
-      if (!l10n) {
-        goBack();
-        return { noChanges: true };
-      }
+      if (!l10n) return { noChanges: true };
 
       return patchConfig({ l10n })
-        .then(() => {
-          goBack();
-          return { patched: true as const };
-        })
+        .then(() => ({ patched: true as const }))
         .catch(({ message }) => ({ error: message }));
     },
+    onSuccess: goBack,
   });
 
   const form = useAppForm({

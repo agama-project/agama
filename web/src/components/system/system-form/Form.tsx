@@ -109,18 +109,13 @@ export default function SystemForm() {
         ntp: buildNtpConfig(formValues, fieldMeta),
       });
 
-      if (isEmpty(config)) {
-        goBack();
-        return { noChanges: true };
-      }
+      if (isEmpty(config)) return { noChanges: true };
 
       return patchConfig(config)
-        .then(() => {
-          goBack();
-          return { patched: true as const };
-        })
+        .then(() => ({ patched: true as const }))
         .catch(({ message }) => ({ error: message }));
     },
+    onSuccess: goBack,
   });
 
   const form = useAppForm({
