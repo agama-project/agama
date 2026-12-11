@@ -27,6 +27,7 @@ use agama_server::web::{MainServiceBuilder, ServiceConfig};
 use aide::axum::ApiRouter;
 use axum::{
     body::Body,
+    extract::WebSocketUpgrade,
     http::{Method, Request, StatusCode},
     routing::get,
 };
@@ -47,11 +48,21 @@ fn build_router() -> ApiRouter {
         mcp_token: None,
     };
     let (events_tx, _) = channel(16);
-    let protected_service = ApiRouter::new().route("/", get(|| async { "OK" }));
+    let protected_service = ApiRouter::new()
+        .route("/", get(|| async { "OK" }))
+        .route("/ws", get(ws_echo));
+    // mimics the terminal service, mounted at /api/terminal/ws
+    let terminal_service = ApiRouter::new().route("/ws", get(ws_echo));
     MainServiceBuilder::new(events_tx, public_dir())
         .add_service("/protected", protected_service)
+        .add_service("/terminal", terminal_service)
         .with_config(config)
         .build()
+}
+
+/// A WebSocket handler that accepts the connection and closes it immediately.
+async fn ws_echo(ws: WebSocketUpgrade) -> axum::response::Response {
+    ws.on_upgrade(|_socket| async {})
 }
 
 /// Starts the web service on a random local port and returns its "host:port" address.
@@ -120,6 +131,43 @@ async fn test_query_token_rejected_for_regular_requests() {
     let request = Request::builder()
         .method(Method::GET)
         .uri(format!("/api/protected?token={}", token.as_str()))
+        .body(Body::empty())
+        .unwrap();
+
+    let response = build_router().oneshot(request).await.unwrap();
+    assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+}
+
+#[test]
+async fn test_terminal_ws_with_valid_query_token() {
+    let addr = start_server().await;
+    let token = AuthToken::generate(JWT_SECRET).unwrap();
+
+    let url = format!("ws://{addr}/api/terminal/ws?token={}", token.as_str());
+    let (_socket, response) = connect_async(url).await.expect("handshake should succeed");
+    assert_eq!(response.status().as_u16(), 101);
+}
+
+// Tokens in URLs are accepted only for the known WebSocket endpoints, not for other
+// WebSockets, nor for regular requests pretending to be a WebSocket handshake.
+#[test]
+async fn test_query_token_rejected_for_other_websockets() {
+    let addr = start_server().await;
+    let token = AuthToken::generate(JWT_SECRET).unwrap();
+
+    let url = format!("ws://{addr}/api/protected/ws?token={}", token.as_str());
+    let error = connect_async(url).await.unwrap_err();
+    assert_eq!(handshake_status(error), StatusCode::UNAUTHORIZED);
+}
+
+#[test]
+async fn test_query_token_rejected_for_spoofed_handshake() {
+    let token = AuthToken::generate(JWT_SECRET).unwrap();
+    let request = Request::builder()
+        .method(Method::GET)
+        .uri(format!("/api/protected?token={}", token.as_str()))
+        .header("Upgrade", "websocket")
+        .header("Connection", "Upgrade")
         .body(Body::empty())
         .unwrap();
 

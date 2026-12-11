@@ -25,7 +25,7 @@ use crate::web::error::ProblemDetailsExt;
 use agama_lib::auth::{AuthToken, AuthTokenError, TokenClaims};
 use agama_utils::api::ProblemDetails;
 use axum::{
-    extract::{FromRequestParts, Query},
+    extract::{FromRequestParts, OriginalUri, Query},
     http::{header, request, Method},
     response::{IntoResponse, Response},
     RequestPartsExt,
@@ -69,6 +69,13 @@ impl IntoResponse for AuthError {
     }
 }
 
+/// WebSocket endpoints that accept the authentication token in the `token` query parameter.
+///
+/// Browsers cannot set custom headers when opening a WebSocket, so these endpoints need
+/// another way to pass the token. Any other endpoint ignores the query parameter to limit
+/// the exposure of the token in URLs.
+const QUERY_TOKEN_PATHS: &[&str] = &["/api/ws", "/api/terminal/ws"];
+
 /// Query parameters that may carry the authentication token.
 #[derive(Deserialize)]
 struct TokenQuery {
@@ -83,9 +90,9 @@ impl FromRequestParts<ServiceState> for TokenClaims {
     /// The token is looked up in the following places (in order):
     ///
     /// 1. The `Authorization: Bearer <token>` header.
-    /// 2. The `token` query parameter, but only for WebSocket handshakes, because
-    ///    browsers cannot set custom headers when opening a WebSocket
-    ///    (e.g., `GET /api/ws?token=<jwt>`).
+    /// 2. The `token` query parameter, but only for WebSocket handshakes to the
+    ///    endpoints listed in [`QUERY_TOKEN_PATHS`], because browsers cannot set
+    ///    custom headers when opening a WebSocket (e.g., `GET /api/ws?token=<jwt>`).
     /// 3. The `agamaToken` cookie.
     async fn from_request_parts(
         parts: &mut request::Parts,
@@ -116,16 +123,29 @@ impl FromRequestParts<ServiceState> for TokenClaims {
     }
 }
 
-/// Returns the token from the `token` query parameter if the request is a WebSocket handshake.
+/// Returns the token from the `token` query parameter if the request is a WebSocket handshake
+/// to one of the [`QUERY_TOKEN_PATHS`].
 ///
 /// Tokens in URLs are only accepted for WebSocket handshakes to limit their exposure.
 fn query_token(parts: &request::Parts) -> Option<String> {
-    if !is_websocket_handshake(parts) {
+    if !is_websocket_handshake(parts) || !accepts_query_token(parts) {
         return None;
     }
 
     let Query(query) = Query::<TokenQuery>::try_from_uri(&parts.uri).ok()?;
     query.token.filter(|t| !t.is_empty())
+}
+
+/// Determines whether the request path accepts the token in the query.
+///
+/// Nested routers see the path without the nesting prefix (e.g., `/ws` instead of
+/// `/api/ws`), so the original URI is used when available.
+fn accepts_query_token(parts: &request::Parts) -> bool {
+    let path = parts
+        .extensions
+        .get::<OriginalUri>()
+        .map_or(parts.uri.path(), |OriginalUri(uri)| uri.path());
+    QUERY_TOKEN_PATHS.contains(&path)
 }
 
 /// Determines whether the request is an (HTTP/1.1) WebSocket handshake.

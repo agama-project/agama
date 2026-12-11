@@ -1,10 +1,10 @@
 -------------------------------------------------------------------
 Fri Dec 11 16:08:15 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
 
-- Allow authenticating the WebSocket with the token passed as
+- Allow authenticating the WebSockets with the token passed as
   a query parameter (GET /api/ws?token=<jwt>) as browsers cannot
   set the Authorization header for WebSockets when running from
-  different origin.
+  different origin. Only /api/ws and /api/terminal/ws accept it.
 - Do not log URL queries containing the authentication token.
 
 -------------------------------------------------------------------
