@@ -498,9 +498,9 @@ label.pf-m-disabled + .pf-v6-c-check__description {
   );
 }
 
-// Selected rows (a checked radio or checkbox) get their own color, set through
-// the table variables since the global behind them is shared with buttons and
-// menu items.
+// Selected rows (e.g. a checked radio or an open entry) get their own color,
+// set through the table variables since the global behind them is shared with
+// buttons and menu items.
 .pf-v6-c-table {
   --pf-v6-c-table__tr--m-selected--BackgroundColor: var(--agm-t--row--background--color--selected);
 }
