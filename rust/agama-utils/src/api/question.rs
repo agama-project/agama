@@ -171,10 +171,12 @@ pub struct Question {
 
 impl fmt::Debug for Question {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { id, spec, answer } = self;
+
         f.debug_struct("Question")
-            .field("id", &self.id)
-            .field("spec", &self.spec)
-            .field("answer", &self.answer.as_ref().map(|_| "[FILTERED]"))
+            .field("id", id)
+            .field("spec", spec)
+            .field("answer", answer)
             .finish()
     }
 }
@@ -428,13 +430,24 @@ impl Action {
 ///
 /// It includes the action and, optionally, and additional value which depends
 /// on the question field.
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, JsonSchema)]
+#[derive(Clone, Serialize, Deserialize, PartialEq, JsonSchema)]
 #[schemars(rename = "questions.Answer")]
 pub struct Answer {
     #[serde(alias = "answer")]
     pub action: String,
     #[serde(alias = "password", skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+
+impl fmt::Debug for Answer {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { action, value } = self;
+
+        f.debug_struct("Answer")
+            .field("action", action)
+            .field("value", &value.as_ref().map(|_| "[FILTERED]"))
+            .finish()
+    }
 }
 
 impl Answer {
@@ -847,5 +860,49 @@ mod tests {
             updated3.answers.as_ref().unwrap()[0].answer.action,
             "no".to_string()
         );
+    }
+
+    #[test]
+    fn test_answer_debug() {
+        let answer = Answer::new("ok").with_value("luks_password_secret");
+        let debug_output = format!("{:?}", answer);
+        assert!(debug_output.contains("value: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("action: \"ok\""));
+        assert!(!debug_output.contains("luks_password_secret"));
+
+        let empty_answer = Answer::new("cancel");
+        let empty_debug = format!("{:?}", empty_answer);
+        assert!(empty_debug.contains("value: None"));
+    }
+
+    #[test]
+    fn test_answer_rule_debug() {
+        let rule = AnswerRule {
+            class: Some("storage.luks_activation".to_string()),
+            text: None,
+            data: None,
+            answer: Answer::new("ok").with_value("luks_password_secret"),
+        };
+        let debug_output = format!("{:?}", rule);
+        assert!(debug_output.contains("value: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("luks_password_secret"));
+    }
+
+    #[test]
+    fn test_question_debug() {
+        let spec = QuestionSpec::new("text", "luksActivation");
+        let mut question = Question::new(1, spec);
+        question
+            .set_answer(Answer::new("ok").with_value("secret_luks_pass"))
+            .unwrap();
+
+        let debug_output = format!("{:?}", question);
+        assert!(debug_output.contains("value: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("action: \"ok\""));
+        assert!(!debug_output.contains("secret_luks_pass"));
+
+        let empty_question = Question::new(2, QuestionSpec::new("text2", "other"));
+        let empty_debug = format!("{:?}", empty_question);
+        assert!(empty_debug.contains("answer: None"));
     }
 }

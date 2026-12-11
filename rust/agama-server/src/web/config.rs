@@ -30,15 +30,27 @@
 //! All the settings are merged into a single configuration. The values in the latter locations
 //! take precedence.
 
+use std::fmt;
+
 use config::{Config, ConfigError, File};
 use rand::distr::{Alphanumeric, SampleString};
 use serde::Deserialize;
 
 /// Web service configuration.
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Deserialize)]
 pub struct ServiceConfig {
     /// Key to sign the JSON Web Tokens.
     pub jwt_secret: String,
+}
+
+impl fmt::Debug for ServiceConfig {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { jwt_secret: _ } = self;
+
+        f.debug_struct("ServiceConfig")
+            .field("jwt_secret", &"[FILTERED]")
+            .finish()
+    }
 }
 
 impl ServiceConfig {
@@ -61,5 +73,20 @@ impl Default for ServiceConfig {
         Self {
             jwt_secret: "".to_string(),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ServiceConfig;
+
+    #[test]
+    fn test_service_config_debug() {
+        let config = ServiceConfig {
+            jwt_secret: "supersecretjwtkey".to_string(),
+        };
+        let debug_output = format!("{:?}", config);
+        assert!(debug_output.contains("jwt_secret: \"[FILTERED]\""));
+        assert!(!debug_output.contains("supersecretjwtkey"));
     }
 }

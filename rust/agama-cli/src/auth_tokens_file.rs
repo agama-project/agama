@@ -20,7 +20,7 @@
 
 use std::{
     collections::HashMap,
-    fs,
+    fmt, fs,
     io::{self, Write},
     os::unix::fs::OpenOptionsExt,
     path::{Path, PathBuf},
@@ -34,9 +34,18 @@ const AUTH_TOKENS_FILE: &str = ".local/share/agama/tokens.json";
 ///
 /// It contains the authentication tokens for each host. This file is not supposed
 /// to be modified by hand, but using the `agama auth` commands.
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct AuthTokensFile {
     tokens: HashMap<String, String>,
+}
+
+impl fmt::Debug for AuthTokensFile {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { tokens } = self;
+        f.debug_struct("AuthTokensFile")
+            .field("hosts", &tokens.keys())
+            .finish()
+    }
 }
 
 impl AuthTokensFile {
@@ -155,5 +164,14 @@ mod tests {
         file.write_to_path(&path2).unwrap();
 
         assert!(AuthTokensFile::read_from_path(path2).is_ok());
+    }
+
+    #[test]
+    fn test_auth_tokens_file_debug() {
+        let mut file = AuthTokensFile::default();
+        file.update_token("my-server.lan", &AuthToken::new("secret_token_123"));
+        let debug_output = format!("{:?}", file);
+        assert!(debug_output.contains("hosts: [\"my-server.lan\"]"));
+        assert!(!debug_output.contains("secret_token_123"));
     }
 }
