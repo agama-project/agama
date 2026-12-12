@@ -25,6 +25,7 @@ use agama_lib::{
     questions::http_client::HTTPClient as QuestionsHTTPClient,
 };
 use agama_utils::api::question::QuestionSpec;
+use agama_utils::api::ProblemDetails;
 use gettextrs::gettext;
 
 pub struct UserQuestions {
@@ -111,5 +112,52 @@ impl UserQuestions {
         let question = self.questions.create_question(&question).await?;
         let answer = self.questions.get_answer(question.id).await?;
         Ok(answer.action == "Continue")
+    }
+
+    /// Reports that autoinstallation could not start. No further actions required, just
+    /// information.
+    ///
+    /// Returns Ok()
+    pub async fn autoinstall_start_failed(&self, problem: &ProblemDetails) -> anyhow::Result<()> {
+        let question_text = gettextrs::gettext("Failed to start auto-installation");
+
+        let (details, issues_json) = match problem {
+            ProblemDetails::PendingIssues { detail, issues, .. } => {
+                let mut lines = Vec::new();
+
+                for issue in issues {
+                    if let Some(d) = &issue.details {
+                        lines.push(format!("• {}: {}", issue.description, d));
+                    } else {
+                        lines.push(format!("• {}", issue.description));
+                    }
+                }
+
+                let text = if lines.is_empty() {
+                    detail.clone()
+                } else {
+                    format!("{}\n\n{}", detail, lines.join("\n"))
+                };
+
+                let json = serde_json::to_string(issues).unwrap_or_default();
+
+                (text, json)
+            }
+            _ => (problem.details(), String::new()),
+        };
+
+        let question_spec = QuestionSpec::new(&question_text, "autoinstallError")
+            .with_data(&[
+                ("details", &details),
+                ("error", &details),
+                ("issues", &issues_json),
+            ])
+            .with_action_ids(&["Ok"])
+            .with_default_action("Ok");
+
+        let question = self.questions.create_question(&question_spec).await?;
+        let _answer = self.questions.get_answer(question.id).await?;
+
+        Ok(())
     }
 }

@@ -28,6 +28,8 @@ import PackageErrorQuestion from "~/components/questions/PackageErrorQuestion";
 import UnsupportedAutoYaST from "~/components/questions/UnsupportedAutoYaST";
 import RegistrationCertificateQuestion from "~/components/questions/RegistrationCertificateQuestion";
 import LoadConfigRetryQuestion from "~/components/questions/LoadConfigRetryQuestion";
+import StorageCommitErrorQuestion from "~/components/questions/StorageCommitErrorQuestion";
+import AutoinstallErrorQuestion from "~/components/questions/AutoinstallErrorQuestion";
 import { useQuestions, useQuestionsChanges } from "~/hooks/model/question";
 import { patchQuestion } from "~/api";
 import { FieldType } from "~/model/question";
@@ -82,6 +84,11 @@ export default function Questions(): React.ReactNode {
 
   // storageCommitError just needs the text and a technical details block,
   // which GenericQuestion already provides via data.details
+
+  // special popup for displaying pending issues blocking start of auto-installation
+  if (questionClass === "autoinstallError") {
+    QuestionComponent = AutoinstallErrorQuestion;
+  }
 
   return <QuestionComponent question={currentQuestion} answerCallback={answerQuestion} />;
 }
