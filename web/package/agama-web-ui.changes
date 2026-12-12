@@ -1,4 +1,104 @@
 -------------------------------------------------------------------
+Thu Dec 11 17:36:18 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Close the storage device selector without changing anything when
+  keeping the current device (gh#agama-project/agama#4370).
+
+-------------------------------------------------------------------
+Fri Dec 11 16:24:52 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Go back to the previous page after saving the localization,
+  system or authentication settings (gh#agama-project/agama#4355,
+  gh#agama-project/agama#4376).
+
+-------------------------------------------------------------------
+Fri Dec 11 13:38:18 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Mark the selected rows of selection tables with a tint and a bar,
+  and center the radio in network and storage selectors
+  (gh#agama-project/agama#4369).
+
+-------------------------------------------------------------------
+Fri Dec 11 12:59:23 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Rework the encryption page (gh#agama-project/agama#4373).
+
+-------------------------------------------------------------------
+Fri Dec 11 12:48:47 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Paint tables and tab bars in dialogs with the dialog color in dark
+  and high contrast themes (gh#agama-project/agama#4371).
+
+-------------------------------------------------------------------
+Fri Dec 11 12:43:17 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
+
+- Fixed a bug when reusing a partition or logical volume under some
+  circumstances (gh#agama-project/agama#4379).
+
+-------------------------------------------------------------------
+Wed Dec 9 17:37:39 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let products color highlighted table rows, and highlight rows
+  in high contrast themes (gh#agama-project/agama#4366).
+
+-------------------------------------------------------------------
+Wed Dec  9 14:30:21 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
+
+- Revamp the interface of the storage section (bsc#1291148,
+  gh#agama-project/agama#4361).
+
+-------------------------------------------------------------------
+Wed Dec 9 09:14:24 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Stop table rows staying highlighted after a click, and tell when
+  a row actions menu is open (gh#agama-project/agama#4360).
+
+-------------------------------------------------------------------
+Thu Nov 26 10:06:56 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let translations reorder the values of a sentence with numbered
+  placeholders (gh#agama-project/agama#4212).
+
+-------------------------------------------------------------------
+Thu Nov 26 08:28:30 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Stop highlighting the first option of a menu opened with a click
+  (gh#agama-project/agama#4307).
+
+-------------------------------------------------------------------
+Tue Nov 25 11:47:08 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Improve the questions presentation (gh#agama-project/agama#2028,
+  gh#agama-project/agama#4278):
+  - Extend the GenericQuestion component to include the technical
+    details.
+  - Drop the StorageCommitErrorQuestion component and use
+    GenericQuestion instead.
+  - Fix the "Organization" label in RegistrationCertificateQuestion.
+  - Do not use icons on questions titles.
+  - Use blank lines to split the text into paragraphs.
+
+-------------------------------------------------------------------
+Wed Nov 25 10:04:49 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Recognize a port of a bond or a bridge listed by its connection
+  id, not only by its interface name, and drop every IP setting,
+  including ignoreAutoDns, from a port (gh#agama-project/agama#3996).
+
+-------------------------------------------------------------------
+Tue Nov 24 16:59:01 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Handle the ports of bonds and bridges nested in their controller,
+  listing and editing them like any other connection
+  (gh#agama-project/agama#3996).
+
+-------------------------------------------------------------------
+Mon Nov 16 08:50:23 UTC 2026 - Michal Filka <mfilka@suse.com>
+
+- bsc#1280086 (CVE-2026-87776)
+  - compression upgraded to 1.8.2
+
+-------------------------------------------------------------------
 Mon Nov 16 07:25:05 UTC 2026 - Michal Filka <mfilka@suse.com>
 
 - bsc#1286581 (CVE-2026-112944)
@@ -20,7 +120,7 @@ Thu Nov  5 11:11:43 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Keep the options menu divider out of the terminal entry
   (gh#agama-project/agama#4186).
-  
+
 -------------------------------------------------------------------
 Wed Nov  4 09:18:57 UTC 2026 - David Diaz <dgonzalez@suse.com>
 
@@ -30,7 +130,7 @@ Wed Nov  4 09:18:57 UTC 2026 - David Diaz <dgonzalez@suse.com>
 Wed Nov  4 09:04:37 UTC 2026 - Michal Filka <mfilka@suse.com>
 
 - bsc#1278291 (CVE-2026-84369), bsc#1278292 (CVE-2026-84370)
-  - svgo version 3.3.5 
+  - svgo version 3.3.5
 
 -------------------------------------------------------------------
 Wed Nov  4 08:50:12 UTC 2026 - Ladislav Slezák <lslezak@suse.com>

@@ -23,9 +23,8 @@
 import React from "react";
 import { Route } from "~/types/routes";
 import BootSelectionPage from "~/components/storage/BootSelectionPage";
-import EncryptionSettingsPage from "~/components/storage/EncryptionSettingsPage";
-import SpacePolicySelectionPage from "~/components/storage/SpacePolicySelectionPage";
-import ProposalPage from "~/components/storage/ProposalPage";
+import EncryptionForm from "~/components/storage/encryption-form/Form";
+import StoragePage from "~/components/storage/StoragePage";
 import ISCSIPage from "~/components/storage/ISCSIPage";
 import FormattableDeviceForm from "~/components/storage/formattable-device-form/Form";
 import PartitionForm from "~/components/storage/partition-form/Form";
@@ -45,7 +44,7 @@ const routes = (): Route => ({
   children: [
     {
       index: true,
-      element: <ProposalPage />,
+      element: <StoragePage />,
     },
     {
       path: PATHS.editBootDevice,
@@ -57,11 +56,7 @@ const routes = (): Route => ({
     },
     {
       path: PATHS.editEncryption,
-      element: <EncryptionSettingsPage />,
-    },
-    {
-      path: PATHS.editSpacePolicy,
-      element: <SpacePolicySelectionPage />,
+      element: <EncryptionForm />,
     },
     {
       path: PATHS.formatDevice,
@@ -69,6 +64,10 @@ const routes = (): Route => ({
     },
     {
       path: PATHS.addPartition,
+      element: <PartitionForm />,
+    },
+    {
+      path: PATHS.reusePartition,
       element: <PartitionForm />,
     },
     {
@@ -85,6 +84,10 @@ const routes = (): Route => ({
     },
     {
       path: PATHS.volumeGroup.logicalVolume.add,
+      element: <LogicalVolumeForm />,
+    },
+    {
+      path: PATHS.volumeGroup.logicalVolume.reuse,
       element: <LogicalVolumeForm />,
     },
     {

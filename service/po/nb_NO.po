@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-01 15:29+0000\n"
+"POT-Creation-Date: 2026-11-26 12:57+0000\n"
 "PO-Revision-Date: 2026-04-25 17:04+0000\n"
 "Last-Translator: openSUSE Weblate user 1416 "
 "<alejoh@users.noreply.l10n.opensuse.org>\n"
@@ -19,6 +19,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.17\n"
+
+#. Keep in sync with real Yast2::Popup
+#. at first construct agama question to display.
+#. NOTE: timeout is not supported.
+#. FIXME: what to do with richtext?
+#: service/lib/agama/autoyast/report_patching.rb:56
+msgid "Question"
+msgstr ""
+
+#. NOTE: implement confirm if needed
+#: service/lib/agama/autoyast/report_patching.rb:101
+msgid "Password"
+msgstr ""
 
 #. Implementation for the API method #Probe.
 #: service/lib/agama/dbus/storage/dasd.rb:65
@@ -47,41 +60,77 @@ msgstr "Utfører iSCSI-oppdagelse"
 #.
 #. @raise [RuntimeError] If there is an unexpected error or the user decides to abort, see
 #. bsc#1280006.
-#: service/lib/agama/dbus/storage/manager.rb:195
+#: service/lib/agama/dbus/storage/manager.rb:196
 msgid "Preparing bootloader proposal"
 msgstr "Forbereder forslag til oppstartslaster"
 
-#: service/lib/agama/dbus/storage/manager.rb:198
+#: service/lib/agama/dbus/storage/manager.rb:199
 msgid "Preparing the storage devices"
 msgstr "Forbereder lagringsenheter"
 
-#: service/lib/agama/dbus/storage/manager.rb:202
+#: service/lib/agama/dbus/storage/manager.rb:203
 msgid "Writing bootloader sysconfig"
 msgstr "Skriver oppstartslasterens sysconfig"
 
 #. Implementation for the API method #Finish.
-#: service/lib/agama/dbus/storage/manager.rb:210
+#.
+#. @raise [RuntimeError] If there is an unexpected error or the user decides to abort.
+#: service/lib/agama/dbus/storage/manager.rb:213
 msgid "Finishing installation"
 msgstr "Fullfører installasjon"
 
 #. Implementation for the API method #Umount.
-#: service/lib/agama/dbus/storage/manager.rb:217
+#: service/lib/agama/dbus/storage/manager.rb:221
 msgid "Unmounting devices"
 msgstr "Avmonterer enheter"
 
 #. after loading config try to apply it, so proper packages can be requested
 #. TODO: generate also new issue from configuration
-#: service/lib/agama/dbus/storage/manager.rb:256
+#: service/lib/agama/dbus/storage/manager.rb:261
 msgid "Activating storage devices"
 msgstr "Aktiverer lagringsenheter"
 
-#: service/lib/agama/dbus/storage/manager.rb:259
+#: service/lib/agama/dbus/storage/manager.rb:264
 msgid "Probing storage devices"
 msgstr "Undersøker lagringsenheter"
 
-#: service/lib/agama/dbus/storage/manager.rb:262
+#: service/lib/agama/dbus/storage/manager.rb:267
 msgid "Applying storage configuration"
 msgstr "Anvender lagringskonfigurasjon"
+
+#. Issue if a BLS bootloader is selected on a non-EFI or unsupported system.
+#.
+#. @return [Issue, nil]
+#: service/lib/agama/storage/bootloader_config_checker.rb:63
+#, c-format
+msgid "The bootloader '%s' cannot be installed on a non-EFI system."
+msgstr ""
+
+#: service/lib/agama/storage/bootloader_config_checker.rb:71
+#, c-format
+msgid "The bootloader '%s' is not supported on this architecture."
+msgstr ""
+
+#. Question to ask for LUKS activation
+#.
+#. @return [QuestionWithPassword]
+#: service/lib/agama/storage/callbacks/activate_luks.rb:83
+msgid "Encrypted device"
+msgstr ""
+
+#. Question to ask for multipath activation
+#.
+#. @return [Question]
+#: service/lib/agama/storage/callbacks/activate_multipath.rb:74
+msgid "Multipath activation"
+msgstr ""
+
+#. Question to ask to continue
+#.
+#. @return [Question]
+#: service/lib/agama/storage/callbacks/commit_error.rb:81
+msgid "Storage error"
+msgstr ""
 
 #. Issue when the device has several users.
 #.
@@ -418,31 +467,56 @@ msgid "Shrinking is not supported by this device"
 msgstr ""
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
-#: service/lib/agama/storage/finisher.rb:122
+#: service/lib/agama/storage/finisher.rb:130
 #, fuzzy
 msgid "Copying important installation files to the target system"
 msgstr "Skriver pakkebrønnene til mål systemet"
 
-#. Step to write the bootloader configuration
-#: service/lib/agama/storage/finisher.rb:157
+#. Constructor
+#.
+#. @param logger [Logger]
+#. @param questions_client [Agama::HTTP::Clients::Questions]
+#: service/lib/agama/storage/finisher.rb:174
 #, fuzzy
 msgid "Installing bootloader"
 msgstr "Installer programvare"
 
+#. Executes the bootloader installation.
+#.
+#. If the installation fails, it asks the user whether to retry,
+#. skip or abort the installation.
+#.
+#. @raise [StandardError] if the installation fails and the user chooses to abort.
+#: service/lib/agama/storage/finisher.rb:186
+#, fuzzy
+msgid "Writing bootloader configuration failed."
+msgstr "Skriver oppstartslasterens sysconfig"
+
+#. Asks the user whether to retry, skip, or abort the installation.
+#.
+#. @param exception [Exception] Exception with details of the problem
+#. @return [Symbol] Action chosen by the user (:retry, :skip, :abort)
+#: service/lib/agama/storage/finisher.rb:219
+msgid ""
+"It was not possible to install the bootloader. You can try again or skip the "
+"bootloader installation completely. If you skip the bootloader installation "
+"your system might not boot."
+msgstr ""
+
 #. Step to finish the Y2Storage configuration
-#: service/lib/agama/storage/finisher.rb:174
+#: service/lib/agama/storage/finisher.rb:245
 #, fuzzy
 msgid "Adjusting storage configuration"
 msgstr "Ferdigstiller lagring konfigurasjon"
 
 #. Step to finish the iSCSI configuration
-#: service/lib/agama/storage/finisher.rb:188
+#: service/lib/agama/storage/finisher.rb:259
 #, fuzzy
 msgid "Adjusting iSCSI configuration"
 msgstr "Ferdigstiller lagring konfigurasjon"
 
 #. Step to configure the file-system snapshots
-#: service/lib/agama/storage/finisher.rb:200
+#: service/lib/agama/storage/finisher.rb:271
 #, fuzzy
 msgid "Configuring file systems snapshots"
 msgstr "Konfigurer systemet"
@@ -450,7 +524,7 @@ msgstr "Konfigurer systemet"
 #. Returns an issue if there is no candidate device for installation
 #.
 #. @return [Issue, nil]
-#: service/lib/agama/storage/manager.rb:316
+#: service/lib/agama/storage/manager.rb:323
 #, fuzzy
 msgid "There is no suitable device for installation"
 msgstr "Ingen enhet valgt for installasjon"

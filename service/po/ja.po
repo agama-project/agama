@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-01 15:29+0000\n"
-"PO-Revision-Date: 2026-05-16 22:12+0000\n"
+"POT-Creation-Date: 2026-11-26 12:57+0000\n"
+"PO-Revision-Date: 2026-11-27 02:13+0000\n"
 "Last-Translator: Yasuhiko Kamata <belphegor@belbel.or.jp>\n"
 "Language-Team: Japanese <https://l10n.opensuse.org/projects/agama/agama-"
 "service-master/ja/>\n"
@@ -17,7 +17,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.5\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. Keep in sync with real Yast2::Popup
+#. at first construct agama question to display.
+#. NOTE: timeout is not supported.
+#. FIXME: what to do with richtext?
+#: service/lib/agama/autoyast/report_patching.rb:56
+msgid "Question"
+msgstr "質問"
+
+#. NOTE: implement confirm if needed
+#: service/lib/agama/autoyast/report_patching.rb:101
+msgid "Password"
+msgstr "パスワード"
 
 #. Implementation for the API method #Probe.
 #: service/lib/agama/dbus/storage/dasd.rb:65
@@ -46,41 +59,77 @@ msgstr "iSCSI 検出を実行しています"
 #.
 #. @raise [RuntimeError] If there is an unexpected error or the user decides to abort, see
 #. bsc#1280006.
-#: service/lib/agama/dbus/storage/manager.rb:195
+#: service/lib/agama/dbus/storage/manager.rb:196
 msgid "Preparing bootloader proposal"
 msgstr "ブートローダの提案内容を準備しています"
 
-#: service/lib/agama/dbus/storage/manager.rb:198
+#: service/lib/agama/dbus/storage/manager.rb:199
 msgid "Preparing the storage devices"
 msgstr "ストレージデバイスを準備しています"
 
-#: service/lib/agama/dbus/storage/manager.rb:202
+#: service/lib/agama/dbus/storage/manager.rb:203
 msgid "Writing bootloader sysconfig"
 msgstr "ブートローダの sysconfig を書き込んでいます"
 
 #. Implementation for the API method #Finish.
-#: service/lib/agama/dbus/storage/manager.rb:210
+#.
+#. @raise [RuntimeError] If there is an unexpected error or the user decides to abort.
+#: service/lib/agama/dbus/storage/manager.rb:213
 msgid "Finishing installation"
 msgstr "インストールを完了しています"
 
 #. Implementation for the API method #Umount.
-#: service/lib/agama/dbus/storage/manager.rb:217
+#: service/lib/agama/dbus/storage/manager.rb:221
 msgid "Unmounting devices"
 msgstr "マウントを解除しています"
 
 #. after loading config try to apply it, so proper packages can be requested
 #. TODO: generate also new issue from configuration
-#: service/lib/agama/dbus/storage/manager.rb:256
+#: service/lib/agama/dbus/storage/manager.rb:261
 msgid "Activating storage devices"
 msgstr "ストレージデバイスを有効化しています"
 
-#: service/lib/agama/dbus/storage/manager.rb:259
+#: service/lib/agama/dbus/storage/manager.rb:264
 msgid "Probing storage devices"
 msgstr "ストレージデバイスを検出しています"
 
-#: service/lib/agama/dbus/storage/manager.rb:262
+#: service/lib/agama/dbus/storage/manager.rb:267
 msgid "Applying storage configuration"
 msgstr "ストレージ設定を適用しています"
+
+#. Issue if a BLS bootloader is selected on a non-EFI or unsupported system.
+#.
+#. @return [Issue, nil]
+#: service/lib/agama/storage/bootloader_config_checker.rb:63
+#, c-format
+msgid "The bootloader '%s' cannot be installed on a non-EFI system."
+msgstr "非 EFI システムにはブートローダ '%s' をインストールできません。"
+
+#: service/lib/agama/storage/bootloader_config_checker.rb:71
+#, c-format
+msgid "The bootloader '%s' is not supported on this architecture."
+msgstr "ブートローダ '%s' は、このアーキテクチャではサポートされていません。"
+
+#. Question to ask for LUKS activation
+#.
+#. @return [QuestionWithPassword]
+#: service/lib/agama/storage/callbacks/activate_luks.rb:83
+msgid "Encrypted device"
+msgstr "暗号化デバイス"
+
+#. Question to ask for multipath activation
+#.
+#. @return [Question]
+#: service/lib/agama/storage/callbacks/activate_multipath.rb:74
+msgid "Multipath activation"
+msgstr "マルチパスアクティベーション"
+
+#. Question to ask to continue
+#.
+#. @return [Question]
+#: service/lib/agama/storage/callbacks/commit_error.rb:81
+msgid "Storage error"
+msgstr "ストレージエラー"
 
 #. Issue when the device has several users.
 #.
@@ -451,34 +500,62 @@ msgid "Shrinking is not supported by this device"
 msgstr "このデバイスはサイズ縮小に対応していません"
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
-#: service/lib/agama/storage/finisher.rb:122
+#: service/lib/agama/storage/finisher.rb:130
 msgid "Copying important installation files to the target system"
 msgstr "インストール先のシステムに重要なインストールファイルをコピーしています"
 
-#. Step to write the bootloader configuration
-#: service/lib/agama/storage/finisher.rb:157
+#. Constructor
+#.
+#. @param logger [Logger]
+#. @param questions_client [Agama::HTTP::Clients::Questions]
+#: service/lib/agama/storage/finisher.rb:174
 msgid "Installing bootloader"
 msgstr "ブートローダをインストールしています"
 
+#. Executes the bootloader installation.
+#.
+#. If the installation fails, it asks the user whether to retry,
+#. skip or abort the installation.
+#.
+#. @raise [StandardError] if the installation fails and the user chooses to abort.
+#: service/lib/agama/storage/finisher.rb:186
+msgid "Writing bootloader configuration failed."
+msgstr "ブートローダの設定書き込みに失敗しました。"
+
+#. Asks the user whether to retry, skip, or abort the installation.
+#.
+#. @param exception [Exception] Exception with details of the problem
+#. @return [Symbol] Action chosen by the user (:retry, :skip, :abort)
+#: service/lib/agama/storage/finisher.rb:219
+msgid ""
+"It was not possible to install the bootloader. You can try again or skip the "
+"bootloader installation completely. If you skip the bootloader installation "
+"your system might not boot."
+msgstr ""
+"ブートローダのインストールを実行できませんでした。ここから再試行を行うことも"
+"できますし、ブートローダのインストールを全く行わないようにすることもできます"
+"。なお、ブートローダのインストールを行わないと、システムは起動しないはずです"
+"。"
+
 #. Step to finish the Y2Storage configuration
-#: service/lib/agama/storage/finisher.rb:174
+#: service/lib/agama/storage/finisher.rb:245
 msgid "Adjusting storage configuration"
 msgstr "ストレージ設定を調整しています"
 
 #. Step to finish the iSCSI configuration
-#: service/lib/agama/storage/finisher.rb:188
+#: service/lib/agama/storage/finisher.rb:259
 msgid "Adjusting iSCSI configuration"
 msgstr "iSCSI 設定を調整しています"
 
 #. Step to configure the file-system snapshots
-#: service/lib/agama/storage/finisher.rb:200
+#: service/lib/agama/storage/finisher.rb:271
 msgid "Configuring file systems snapshots"
 msgstr "ファイルシステムのスナップショットを設定しています"
 
 #. Returns an issue if there is no candidate device for installation
 #.
 #. @return [Issue, nil]
-#: service/lib/agama/storage/manager.rb:316
+#: service/lib/agama/storage/manager.rb:323
 msgid "There is no suitable device for installation"
 msgstr "インストール先として利用できるデバイスがありません"
 
@@ -525,6 +602,16 @@ msgstr "zFCP デバイス %s を有効化できません"
 #, c-format
 msgid "The zFCP device %s cannot be deactivated"
 msgstr "zFCP デバイス %s を無効化できません"
+
+#~ msgid ""
+#~ "Bootloader installation failed. Do you want to retry, skip or abort the "
+#~ "installation?"
+#~ msgstr ""
+#~ "ブートローダのインストールに失敗しました。再試行しますか？それともこの手順"
+#~ "を飛ばしますか？もしくはインストールを中止しますか？"
+
+#~ msgid "Failed to set default GRUB2 boot entry:"
+#~ msgstr "既定の GRUB2 起動項目を設定できませんでした:"
 
 #, perl-brace-format
 #~ msgid "Found unsupported elements in the AutoYaST profile: %{keys}."

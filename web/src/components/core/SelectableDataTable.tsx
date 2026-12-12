@@ -37,6 +37,7 @@ import {
   IAction,
   ActionsColumn,
 } from "@patternfly/react-table";
+import { css } from "@patternfly/react-styles";
 import { isEmpty, isFunction } from "radashi";
 import Icon from "~/components/layout/Icon";
 import { _, TranslatedString } from "~/i18n";
@@ -282,6 +283,19 @@ export type SelectableDataTableProps<T = any> = {
    * (including selection and action columns, if enabled).
    */
   emptyState?: React.ReactNode;
+
+  /**
+   * Where row content sits vertically, for rows where some cells span several
+   * lines:
+   *
+   * - `"top"`: every cell at the top.
+   * - `"center"`: every cell centered.
+   * - `"centerSelection"`: only the radio or checkbox centered, so cells with
+   *   a main line plus details keep their main lines aligned.
+   *
+   * Defaults to `"top"`.
+   */
+  contentAlignment?: "top" | "center" | "centerSelection";
 } & TableProps;
 
 /**
@@ -413,7 +427,7 @@ const TableHeader = ({
         {
           // TODO: replace with itemActionsMap in SharedData to avoid calling itemActions
           // twice per item and to correctly hide the actions column when no items have actions.
-          itemActions && <Th aria-label={_("Row actions")} />
+          itemActions && <Th screenReaderText={_("Row actions")} />
         }
       </Tr>
     </Thead>
@@ -495,6 +509,8 @@ export default function SelectableDataTable({
   itemActionsLabel,
   itemActionsComponent,
   emptyState,
+  contentAlignment = "top",
+  className,
   ...tableProps
 }: SelectableDataTableProps) {
   const [expandedItemsKeys, setExpandedItemsKeys] = useState(initialExpandedKeys);
@@ -508,6 +524,10 @@ export default function SelectableDataTable({
 
     return selected !== undefined || selection.includes(item);
   };
+  // Only rows offering a radio or checkbox can look selected: the control
+  // carries the state, the row color is a second cue.
+  const isRowSelected = (item: object) =>
+    allowSelection && itemSelectable(item) && isItemSelected(item);
   const isItemExpanded = (key: string | number) => expandedItemsKeys.includes(key);
   const toggleExpanded = (key: string | number) => {
     if (isItemExpanded(key)) {
@@ -550,7 +570,12 @@ export default function SelectableDataTable({
     };
 
     return (
-      <Tr key={rowIndex} isExpanded={isExpanded} className={itemClassNames(item)}>
+      <Tr
+        key={rowIndex}
+        isExpanded={isExpanded}
+        isRowSelected={isRowSelected(item)}
+        className={itemClassNames(item)}
+      >
         <Td />
         <Td select={allowSelection && (itemSelectable(item) ? selectProps : undefined)} />
         {columns?.map((c, index) => (
@@ -599,7 +624,7 @@ export default function SelectableDataTable({
     // TODO: Add label to Tbody?
     return (
       <Tbody key={rowIndex} isExpanded={isItemExpanded(itemKey)}>
-        <Tr className={itemClassNames(item)}>
+        <Tr isRowSelected={isRowSelected(item)} className={itemClassNames(item)}>
           <Td expand={expandProps} />
           <Td select={allowSelection && (itemSelectable(item) ? selectProps : undefined)} />
           {columns?.map((c, index) => (
@@ -614,14 +639,15 @@ export default function SelectableDataTable({
               ) : (
                 <ActionsColumn
                   items={actions}
-                  actionsToggle={({ toggleRef, onToggle }) => (
+                  actionsToggle={({ toggleRef, onToggle, isOpen }) => (
                     <MenuToggle
                       ref={toggleRef}
                       onClick={onToggle}
+                      isExpanded={isOpen}
                       variant="plain"
                       aria-label={label}
                     >
-                      <Icon name="more_horiz" />
+                      <Icon name="more_vert" />
                     </MenuToggle>
                   )}
                 />
@@ -656,7 +682,15 @@ export default function SelectableDataTable({
   }
 
   return (
-    <Table data-type="agama/expandable-selector" {...tableProps}>
+    <Table
+      data-type="agama/expandable-selector"
+      className={css(
+        className,
+        contentAlignment === "center" && "agm-table--vertically-centered-rows",
+        contentAlignment === "centerSelection" && "agm-table--vertically-centered-selection",
+      )}
+      {...tableProps}
+    >
       <TableHeader columns={columns} sharedData={sharedData} />
       {items?.map((item) => renderItem(item, sharedData))}
     </Table>

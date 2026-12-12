@@ -176,10 +176,12 @@ pub struct Question {
 
 impl fmt::Debug for Question {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { id, spec, answer } = self;
+
         f.debug_struct("Question")
-            .field("id", &self.id)
-            .field("spec", &self.spec)
-            .field("answer", &self.answer.as_ref().map(|_| "[FILTERED]"))
+            .field("id", id)
+            .field("spec", spec)
+            .field("answer", answer)
             .finish()
     }
 }
@@ -223,6 +225,9 @@ impl Question {
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct QuestionSpec {
+    /// Question title.
+    #[serde(default = "default_question_title")]
+    pub title: String,
     /// Question text.
     pub text: String,
     /// Question class (e.g., "autoyastUnsupported"). It works as a hint for
@@ -245,13 +250,19 @@ pub struct QuestionSpec {
     pub data: HashMap<String, String>,
 }
 
+fn default_question_title() -> String {
+    gettext("Question")
+}
+
 impl QuestionSpec {
     /// Creates a new question specification.
     ///
+    /// * `title`: question title.
     /// * `text`: question text.
     /// * `class`: question class.
-    pub fn new(text: &str, class: &str) -> Self {
+    pub fn new(title: &str, text: &str, class: &str) -> Self {
         Self {
+            title: title.to_string(),
             text: text.to_string(),
             class: class.to_string(),
             field: QuestionField::None,
@@ -334,7 +345,8 @@ impl QuestionSpec {
     ///
     /// ```
     ///   use agama_utils::api::question::QuestionSpec;
-    ///   let q = QuestionSpec::new("Continue?", "q.continue").with_yes_no_actions();
+    ///   let q = QuestionSpec::new("Confirmation", "Do you want to continue?", "continue")
+    ///       .with_yes_no_actions();
     ///   assert_eq!(q.default_action.as_deref(), Some("No"));
     ///   assert_eq!(q.actions.len(), 2);
     ///   assert_eq!(q.actions[0].id, "Yes");
@@ -433,7 +445,7 @@ impl Action {
 ///
 /// It includes the action and, optionally, and additional value which depends
 /// on the question field.
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, JsonSchema)]
+#[derive(Clone, Serialize, Deserialize, PartialEq, JsonSchema)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 #[schemars(rename = "questions.Answer", title = "Predefined question action")]
 pub struct Answer {
@@ -443,6 +455,19 @@ pub struct Answer {
     /// Value to use for the question (e.g. password or string input, depending on the question type).
     #[serde(alias = "password", skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+
+/// Custom [fmt::Debug] implementation to avoid leaking sensitive data (such as
+/// LUKS disk decryption passwords or AutoYaST passwords entered as answers) into logs.
+impl fmt::Debug for Answer {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { action, value } = self;
+
+        f.debug_struct("Answer")
+            .field("action", action)
+            .field("value", &value.as_ref().map(|_| "[FILTERED]"))
+            .finish()
+    }
 }
 
 impl Answer {
@@ -483,7 +508,7 @@ mod tests {
 
     #[test]
     fn test_string_question() {
-        let q = QuestionSpec::new("Please, enter a username", "username")
+        let q = QuestionSpec::new("User", "Please, enter a username", "username")
             .as_string()
             .with_action_ids(&["Next", "Cancel"]);
 
@@ -496,7 +521,7 @@ mod tests {
 
     #[test]
     fn test_password_question() {
-        let q = QuestionSpec::new("Decrypt the device", "luks")
+        let q = QuestionSpec::new("Encryption", "Decrypt the device", "luks")
             .as_password()
             .with_action_ids(&["Decrypt", "Skip"]);
 
@@ -509,9 +534,13 @@ mod tests {
 
     #[test]
     fn test_select_question() {
-        let q = QuestionSpec::new("There is a solver conflict...", "conflict")
-            .as_select(&[("opt1", "Option 1"), ("opt2", "Option 2")])
-            .with_action_ids(&["Decrypt", "Skip"]);
+        let q = QuestionSpec::new(
+            "Package conflict",
+            "There is a solver conflict...",
+            "conflict",
+        )
+        .as_select(&[("opt1", "Option 1"), ("opt2", "Option 2")])
+        .with_action_ids(&["Decrypt", "Skip"]);
 
         let q_str = serde_json::to_string_pretty(&q).unwrap();
         println!("{}", &q_str);
@@ -530,7 +559,7 @@ mod tests {
             value: None,
         };
 
-        let q = QuestionSpec::new("Please, enter a username", "username")
+        let q = QuestionSpec::new("User", "Please, enter a username", "username")
             .as_string()
             .with_data(&[("id", "1")])
             .with_action_ids(&["Next", "Cancel"]);
@@ -577,8 +606,8 @@ mod tests {
 
         // The question is created with its current class name only, the
         // mapping to the deprecated one is resolved internally.
-        let q =
-            QuestionSpec::new("Activate the LUKS device?", "luksActivation").with_yes_no_actions();
+        let q = QuestionSpec::new("LUKS", "Activate the LUKS device?", "luksActivation")
+            .with_yes_no_actions();
 
         // A rule using the old (deprecated) class still matches.
         let rule_by_deprecated_class = AnswerRule {
@@ -624,15 +653,19 @@ mod tests {
         };
 
         // The question data uses camelCase, as some producers do.
-        let q = QuestionSpec::new("Failed to install the package", "packageProvideError")
-            .with_data(&[("errorCode", "INVALID")]);
+        let q = QuestionSpec::new(
+            "Package installation failed",
+            "Failed to install the package",
+            "packageProvideError",
+        )
+        .with_data(&[("errorCode", "Invalid")]);
 
         let rule = AnswerRule {
             text: Default::default(),
             class: Default::default(),
             data: Some(HashMap::from([(
                 "error_code".to_string(),
-                "INVALID".to_string(),
+                "Invalid".to_string(),
             )])),
             answer: answer.clone(),
         };
@@ -647,8 +680,12 @@ mod tests {
         };
 
         // The question data uses snake_case, as some producers do.
-        let q = QuestionSpec::new("Failed to load the configuration", "loadConfigError")
-            .with_data(&[("original_value", "http://example.com/profile.json")]);
+        let q = QuestionSpec::new(
+            "Configuration failed",
+            "Failed to load the configuration",
+            "loadConfigError",
+        )
+        .with_data(&[("original_value", "http://example.com/profile.json")]);
 
         let rule = AnswerRule {
             text: Default::default(),
@@ -669,8 +706,12 @@ mod tests {
             value: None,
         };
 
-        let q = QuestionSpec::new("Failed to install the package", "packageProvideError")
-            .with_data(&[("errorCode", "INVALID")]);
+        let q = QuestionSpec::new(
+            "Package installatrion failed",
+            "Failed to install the package",
+            "packageProvideError",
+        )
+        .with_data(&[("errorCode", "Invalid")]);
 
         // Same key (in both forms), but a different value.
         let rule_with_wrong_value = AnswerRule {
@@ -690,7 +731,7 @@ mod tests {
             class: Default::default(),
             data: Some(HashMap::from([(
                 "unknown_key".to_string(),
-                "INVALID".to_string(),
+                "Invalid".to_string(),
             )])),
             answer: answer.clone(),
         };
@@ -855,5 +896,49 @@ mod tests {
             updated3.answers.as_ref().unwrap()[0].answer.action,
             "no".to_string()
         );
+    }
+
+    #[test]
+    fn test_answer_debug() {
+        let answer = Answer::new("ok").with_value("luks_password_secret");
+        let debug_output = format!("{:?}", answer);
+        assert!(debug_output.contains("value: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("action: \"ok\""));
+        assert!(!debug_output.contains("luks_password_secret"));
+
+        let empty_answer = Answer::new("cancel");
+        let empty_debug = format!("{:?}", empty_answer);
+        assert!(empty_debug.contains("value: None"));
+    }
+
+    #[test]
+    fn test_answer_rule_debug() {
+        let rule = AnswerRule {
+            class: Some("storage.luks_activation".to_string()),
+            text: None,
+            data: None,
+            answer: Answer::new("ok").with_value("luks_password_secret"),
+        };
+        let debug_output = format!("{:?}", rule);
+        assert!(debug_output.contains("value: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("luks_password_secret"));
+    }
+
+    #[test]
+    fn test_question_debug() {
+        let spec = QuestionSpec::new("title", "text", "luksActivation");
+        let mut question = Question::new(1, spec);
+        question
+            .set_answer(Answer::new("ok").with_value("secret_luks_pass"))
+            .unwrap();
+
+        let debug_output = format!("{:?}", question);
+        assert!(debug_output.contains("value: Some(\"[FILTERED]\")"));
+        assert!(debug_output.contains("action: \"ok\""));
+        assert!(!debug_output.contains("secret_luks_pass"));
+
+        let empty_question = Question::new(2, QuestionSpec::new("title2", "text2", "other"));
+        let empty_debug = format!("{:?}", empty_question);
+        assert!(empty_debug.contains("answer: None"));
     }
 }

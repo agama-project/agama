@@ -27,4 +27,4 @@ type Proposal = {
   state: GeneralState;
 };
 
-export type { Proposal, GeneralState };
+export type { Proposal };

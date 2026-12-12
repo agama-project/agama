@@ -18,6 +18,13 @@
 //   --agm-t--brand--text--color                   text on a brand background (buttons)
 //   --agm-t--link--color                          link text
 //   --agm-t--action--background--color--hover     hover / selection background
+//   --agm-t--row--background--color--hover        highlighted rows (defaults to a
+//                                                 fainter action hover)
+//   --agm-t--row--background--color--selected     selected rows, e.g. a checked radio
+//                                                 or an open entry; stays on hover
+//   --agm-t--row--border--color--selected         bar at the start of selected rows
+//                                                 (defaults to the brand color;
+//                                                 transparent drops it)
 //   --agm-t--surface--color                       page and card backgrounds
 //   --agm-t--surface--color--raised               masthead and secondary surfaces
 //   --agm-t--surface--color--floating             modal / menu / popover backgrounds
@@ -29,6 +36,10 @@
 //   --agm-t--tooltip--background--color (+ --color) tooltip background and text
 //   --agm-t--terminal--background--color (+ --agm-t--terminal--color)
 //                                                 terminal surface and its text
+//   --agm-t--code-block--background--color         code block area (e.g. the technical
+//                                                 details in dialogs; see
+//                                                 components/_patternfly-overrides)
+//   --agm-t--code-block--header--background--color its header bar, when it has one
 //   --agm-t--focus--color                         keyboard focus ring (see base/_reset)
 //   --agm-t--focus--separator--color              hairline between the ring and a
 //                                                 button fill (keeps the ring
@@ -72,6 +83,15 @@
 //   --agm-t--radio--body--spacing                 extra space between a radio label
 //                                                 and the content below it (see
 //                                                 components/_patternfly-overrides)
+//   --agm-t--page--padding--{block,inline}        room around the content of every
+//                                                 page, above and below it and at
+//                                                 its sides (see
+//                                                 components/_patternfly-overrides)
+//   --agm-t--side-panel--padding--{block,inline}
+//                                                 room inside the panel a page opens
+//                                                 beside its content, above and below
+//                                                 it and at its sides (see
+//                                                 components/_agama-custom)
 //   --agm-t--modal--actions--gap                  space between the buttons in a
 //                                                 dialog footer (see
 //                                                 components/_patternfly-overrides)
@@ -80,7 +100,9 @@
 // reasons):
 //   --agm-t--font--family--{body,heading,mono}    font families
 //   --agm-t--font--weight--{body,heading,bold}    font weights
-//   --agm-t--font--size--100 .. --800             font size scale (--200 is body)
+//   --agm-t--font--size--50 .. --800              font size scale (--200 is body;
+//                                                 --50 is below PatternFly's scale,
+//                                                 used as --agm-t--font--size--xxs)
 //   --agm-t--icon--size--100 .. --800             icon size scale (Agama's own
 //                                                 icons and PatternFly's alike)
 //
@@ -152,6 +174,11 @@
   --pf-t--global--font--size--600: var(--agm-t--font--size--600, 1.75rem);
   --pf-t--global--font--size--700: var(--agm-t--font--size--700, 2rem);
   --pf-t--global--font--size--800: var(--agm-t--font--size--800, 2.25rem);
+  // One step below the scale, for asides that must not compete with the text
+  // they annotate, such as the notes under a table cell. PatternFly has no step
+  // under --100, so this one is Agama's own: --50 is the override hook, like the
+  // steps above, and --xxs is the name to use, as PatternFly names --100 "xs".
+  --agm-t--font--size--xxs: var(--agm-t--font--size--50, 0.75rem);
   // Some known environments run Agama on 1024x768 install screens, which handle
   // the "lg" layout fine; lower the lg breakpoint to 64rem (1024px) so they use
   // it instead of dropping to the narrower layout.
@@ -294,6 +321,17 @@
   );
 
   --agm-t--action--background--color--hover: var(--agm-t--color--jungle--10);
+  // Rows highlight fainter than menu items to stay apart from selected rows.
+  --agm-t--row--background--color--hover: color-mix(
+    in srgb,
+    var(--agm-t--action--background--color--hover) 80%,
+    transparent
+  );
+  --agm-t--row--background--color--selected: color-mix(
+    in srgb,
+    var(--agm-t--color--jungle--30) 75%,
+    transparent
+  );
   --pf-t--global--background--color--action--plain--hover: var(
     --agm-t--action--background--color--hover
   );

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-25 21:33+0000\n"
+"POT-Creation-Date: 2026-11-27 13:05+0000\n"
 "PO-Revision-Date: 2026-02-23 21:04+0000\n"
 "Last-Translator: Efstathios Iosifidis <eiosifidis@yandex.com>\n"
 "Language-Team: Greek <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -19,39 +19,54 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.16\n"
 
-#: agama-autoinstall/src/auto_loader.rs:142
+#: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
 "Configuration cannot be applied because it is invalid or could not be "
 "reached."
 msgstr ""
 
-#: agama-autoinstall/src/questions.rs:47
+#: agama-autoinstall/src/auto_loader.rs:169
+#, fuzzy
+msgid "Configuration error"
+msgstr "Ρύθμιση παραμέτρων συσκευών DASD"
+
+#: agama-autoinstall/src/questions.rs:49
 #, fuzzy
 msgid "Reload configuration"
 msgstr "Ανάγνωση ρυθμίσεων"
 
-#: agama-autoinstall/src/questions.rs:48
+#: agama-autoinstall/src/questions.rs:50
 msgid "Skip and configure manually"
 msgstr ""
 
-#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:371
+#: agama-autoinstall/src/questions.rs:79 agama-cli/src/config.rs:372
 msgid "Found unsupported elements in the AutoYaST profile:"
 msgstr ""
 
-#: agama-autoinstall/src/questions.rs:92
-#: agama-software/src/callbacks/install.rs:81
-msgid "Continue"
-msgstr "Συνέχεια"
+#: agama-autoinstall/src/questions.rs:94
+#, fuzzy
+msgid "Load the profile"
+msgstr "Ανανέωση μεταδεδομένων από τα αποθετήρια"
 
-#: agama-autoinstall/src/questions.rs:93
-msgid "Abort"
+#: agama-autoinstall/src/questions.rs:95
+#: agama-software/src/callbacks/security.rs:120
+msgid "Skip"
+msgstr "Παράλειψη"
+
+#: agama-autoinstall/src/questions.rs:97
+msgid "Unsupported AutoYaST elements"
 msgstr ""
 
 #. TRANSLATORS: {0} is a URL
-#: agama-autoinstall/src/scripts.rs:135
+#: agama-autoinstall/src/scripts.rs:136
 msgid ""
 "It was not possible to load the script from {0}. Do you want to try again?"
 msgstr ""
+
+#: agama-autoinstall/src/scripts.rs:139
+#, fuzzy
+msgid "Configuration script failed"
+msgstr "Ρύθμιση παραμέτρων συσκευών DASD"
 
 #. TRANSLATORS: CLI help for: agama auth
 #: agama-cli/src/auth.rs:65
@@ -333,7 +348,7 @@ msgstr ""
 msgid "It is not a valid JSON file"
 msgstr ""
 
-#: agama-cli/src/config.rs:434
+#: agama-cli/src/config.rs:435
 msgid "Ignoring the changes because the editor was closed with an error code."
 msgstr ""
 
@@ -430,12 +445,12 @@ msgstr ""
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:51
 msgid "Localization"
-msgstr ""
+msgstr "Τοπικοποίηση"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:53
 msgid "Product"
-msgstr ""
+msgstr "Προϊόν"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:55
@@ -445,7 +460,7 @@ msgstr ""
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:57
 msgid "Software"
-msgstr ""
+msgstr "Λογισμικό"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:59
@@ -455,7 +470,7 @@ msgstr ""
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:61
 msgid "Files"
-msgstr ""
+msgstr "Αρχεία"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:63
@@ -490,7 +505,12 @@ msgstr ""
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:75
 msgid "Security"
-msgstr ""
+msgstr "Ασφάλεια"
+
+#. TRANSLATORS: fallback for a scope not known to this client version
+#: agama-cli/src/monitor/ui.rs:77 agama-cli/src/monitor/ui/summary.rs:106
+msgid "Unknown"
+msgstr "Άγνωστο"
 
 #: agama-cli/src/monitor/ui/content.rs:64
 #, fuzzy
@@ -534,11 +554,11 @@ msgstr "Υπολογισμός της πρότασης λογισμικού"
 
 #: agama-cli/src/monitor/ui/content.rs:210
 msgid "Step"
-msgstr ""
+msgstr "Βήμα"
 
 #: agama-cli/src/monitor/ui/content.rs:212
 msgid "of"
-msgstr ""
+msgstr "από"
 
 #. TRANSLATORS: additional data that question passed to user beside main question message
 #: agama-cli/src/monitor/ui/question.rs:307
@@ -556,10 +576,16 @@ msgstr ""
 
 #: agama-cli/src/monitor/ui/question.rs:377
 msgid "Location"
-msgstr ""
+msgstr "Τοποθεσία"
 
 #: agama-cli/src/monitor/ui/question.rs:383
 msgid "Value"
+msgstr "Τιμή"
+
+#: agama-cli/src/monitor/ui/question.rs:413
+msgid ""
+"This question needs a kind of answer this client version does not support. "
+"Choosing an action below might not answer it as intended."
 msgstr ""
 
 #: agama-cli/src/monitor/ui/summary.rs:47
@@ -600,9 +626,8 @@ msgid "Waiting for user"
 msgstr ""
 
 #: agama-cli/src/monitor/ui/summary.rs:102
-#, fuzzy
 msgid "Installing"
-msgstr "Εγγραφή του συστήματος"
+msgstr "Εγκατάσταση"
 
 #: agama-cli/src/monitor/ui/summary.rs:103
 #, fuzzy
@@ -613,7 +638,7 @@ msgstr "Ρύθμιση παραμέτρων συσκευών DASD"
 msgid "Finished"
 msgstr ""
 
-#: agama-cli/src/monitor/ui/summary.rs:118
+#: agama-cli/src/monitor/ui/summary.rs:119
 msgid "Not selected yet"
 msgstr ""
 
@@ -697,140 +722,152 @@ msgid ""
 "user interface to answer them:"
 msgstr ""
 
+#: agama-files/src/runner.rs:152
+msgid "Failed to run a script"
+msgstr ""
+
 #. TRANSLATORS: %s is replaced by the script name.
 #: agama-files/src/service.rs:183
 msgid "Failed to retrieve the script %s. Do you want to try again?"
 msgstr ""
 
+#: agama-files/src/service.rs:186
+msgid "Script fetching error"
+msgstr ""
+
 #. TRANSLATORS: %s is replaced by the script name.
-#: agama-files/src/service.rs:207
+#: agama-files/src/service.rs:208
 msgid "Failed to write the file %s. Do you want to try again?"
 msgstr ""
 
-#: agama-manager/src/actions.rs:79
+#: agama-files/src/service.rs:210
+msgid "File write error"
+msgstr ""
+
+#: agama-manager/src/actions.rs:78
 msgid "Prepare the system"
 msgstr "Προετοιμασία του συστήματος"
 
-#: agama-manager/src/actions.rs:80
+#: agama-manager/src/actions.rs:79
 msgid "Install software"
 msgstr "Εγκατάσταση λογισμικού"
 
-#: agama-manager/src/actions.rs:81
+#: agama-manager/src/actions.rs:80
 msgid "Configure the system"
 msgstr "Ρύθμιση του συστήματος"
 
-#: agama-manager/src/actions.rs:95
+#: agama-manager/src/actions.rs:94
 #, fuzzy
 msgid "Preparing storage"
 msgstr "Προετοιμασία της πρότασης αποθηκευτικού χώρου"
 
-#: agama-manager/src/actions.rs:113
+#: agama-manager/src/actions.rs:112
 #, fuzzy
 msgid "Running post-partitioning scripts"
 msgstr "Εκτέλεση σεναρίων (scripts) προ-εγκατάστασης του χρήστη"
 
-#: agama-manager/src/actions.rs:138
+#: agama-manager/src/actions.rs:137
 #, fuzzy
 msgid "Installing software"
 msgstr "Εγκατάσταση λογισμικού"
 
-#: agama-manager/src/actions.rs:176
+#: agama-manager/src/actions.rs:175
 #, fuzzy
 msgid "Configuring the system"
 msgstr "Ρύθμιση του συστήματος"
 
-#: agama-manager/src/actions.rs:248
+#: agama-manager/src/actions.rs:250
 msgid "Finishing installation"
 msgstr ""
 
-#: agama-manager/src/actions.rs:277
+#: agama-manager/src/actions.rs:279
 #, fuzzy
 msgid "Finalize installation"
 msgstr "Υπολογισμός της πρότασης λογισμικού"
 
-#: agama-manager/src/actions.rs:352
+#: agama-manager/src/actions.rs:354
 msgid "Storing questions settings"
 msgstr "Αποθήκευση ρυθμίσεων ερωτήσεων"
 
-#: agama-manager/src/actions.rs:363
+#: agama-manager/src/actions.rs:365
 #, fuzzy
 msgid "Importing user files and scripts"
 msgstr "Εισαγωγή αρχείων χρήστη"
 
-#: agama-manager/src/actions.rs:377
+#: agama-manager/src/actions.rs:379
 msgid "Running user pre-installation scripts"
 msgstr "Εκτέλεση σεναρίων (scripts) προ-εγκατάστασης του χρήστη"
 
-#: agama-manager/src/actions.rs:392
+#: agama-manager/src/actions.rs:394
 msgid "Storing security settings"
 msgstr "Αποθήκευση ρυθμίσεων ασφαλείας"
 
-#: agama-manager/src/actions.rs:402
+#: agama-manager/src/actions.rs:404
 #, fuzzy
 msgid "Configuring remote access"
 msgstr "Ρύθμιση παραμέτρων συσκευών DASD"
 
-#: agama-manager/src/actions.rs:412
+#: agama-manager/src/actions.rs:414
 msgid "Setting up the hostname"
 msgstr "Ρύθμιση του ονόματος συστήματος (hostname)"
 
-#: agama-manager/src/actions.rs:422
+#: agama-manager/src/actions.rs:425
 msgid "Setting up the network proxy"
 msgstr "Ρύθμιση του διαμεσολαβητή δικτύου (proxy)"
 
-#: agama-manager/src/actions.rs:433
+#: agama-manager/src/actions.rs:436
 #, fuzzy
 msgid "Setting up NTP"
 msgstr "Ρύθμιση του δικτύου"
 
-#: agama-manager/src/actions.rs:443
+#: agama-manager/src/actions.rs:446
 msgid "Storing localization settings"
 msgstr "Αποθήκευση ρυθμίσεων τοπικοποίησης"
 
-#: agama-manager/src/actions.rs:453
+#: agama-manager/src/actions.rs:456
 msgid "Storing users settings"
 msgstr "Αποθήκευση ρυθμίσεων χρηστών"
 
-#: agama-manager/src/actions.rs:563
+#: agama-manager/src/actions.rs:569
 msgid "Configuring iSCSI devices"
 msgstr "Ρύθμιση παραμέτρων συσκευών iSCSI"
 
-#: agama-manager/src/actions.rs:588
+#: agama-manager/src/actions.rs:594
 #, fuzzy
 msgid "Configuring zFCP devices"
 msgstr "Ρύθμιση παραμέτρων συσκευών iSCSI"
 
-#: agama-manager/src/actions.rs:614
+#: agama-manager/src/actions.rs:620
 msgid "Configuring DASD devices"
 msgstr "Ρύθμιση παραμέτρων συσκευών DASD"
 
-#: agama-manager/src/actions.rs:640
+#: agama-manager/src/actions.rs:646
 msgid "Setting up the network"
 msgstr "Ρύθμιση του δικτύου"
 
-#: agama-manager/src/actions.rs:670
+#: agama-manager/src/actions.rs:675
 msgid "Preparing the storage proposal"
 msgstr "Προετοιμασία της πρότασης αποθηκευτικού χώρου"
 
-#: agama-manager/src/actions.rs:700
+#: agama-manager/src/actions.rs:705
 msgid "Storing bootloader settings"
 msgstr "Αποθήκευση ρυθμίσεων του διαχειριστή εκκίνησης (bootloader)"
 
-#: agama-manager/src/actions.rs:734
+#: agama-manager/src/actions.rs:739
 msgid "Preparing the software proposal"
 msgstr "Προετοιμασία της πρότασης λογισμικού"
 
-#: agama-manager/src/actions.rs:764
+#: agama-manager/src/actions.rs:769
 #, fuzzy
 msgid "Configuring SELinux"
 msgstr "Ρύθμιση παραμέτρων συσκευών DASD"
 
-#: agama-network/src/service.rs:511
+#: agama-network/src/service.rs:163
 #, fuzzy
 msgid "Writing network configuration"
 msgstr "Εγγραφή ρυθμίσεων"
 
-#: agama-network/src/service.rs:512
+#: agama-network/src/service.rs:164
 msgid "Syncing the network service state"
 msgstr ""
 
@@ -839,58 +876,82 @@ msgid "Reject"
 msgstr "Απόρριψη"
 
 #: agama-security/src/service.rs:227
-#: agama-software/src/callbacks/security.rs:119
+#: agama-software/src/callbacks/security.rs:120
 msgid "Trust"
 msgstr "Εμπιστοσύνη"
 
-#: agama-security/src/service.rs:228
+#: agama-security/src/service.rs:229
+#, fuzzy
 msgid ""
-"Trying to import a self-signed certificate. Do you want to trust it and "
-"register the product?"
+"The registration server uses a self-signed certificate. Do you want to trust "
+"the certificate?"
 msgstr ""
 "Γίνεται προσπάθεια εισαγωγής ενός αυτο-υπογεγραμμένου πιστοποιητικού. Θέλετε "
 "να το εμπιστευτείτε και να προχωρήσετε στην εγγραφή του προϊόντος;"
 
-#: agama-server/src/profile/web.rs:92
+#: agama-security/src/service.rs:234
+msgid "Self-signed certificate"
+msgstr ""
+
+#: agama-server/src/profile/web.rs:97
 #, fuzzy
 msgid "Profile validation failed"
 msgstr "Εγκατάσταση λογισμικού"
 
-#: agama-server/src/profile/web.rs:95
+#: agama-server/src/profile/web.rs:100
 #, fuzzy
 msgid "Could not retrieve profile"
 msgstr "Ανανέωση μεταδεδομένων από τα αποθετήρια"
 
-#: agama-server/src/profile/web.rs:98
+#: agama-server/src/profile/web.rs:103
 msgid "Invalid profile encoding"
 msgstr ""
 
-#: agama-server/src/profile/web.rs:103
+#: agama-server/src/profile/web.rs:108
 msgid "Invalid profile request"
 msgstr ""
 
-#: agama-server/src/profile/web.rs:106
+#: agama-server/src/profile/web.rs:111
 msgid "AutoYaST conversion failed"
 msgstr ""
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
+#: agama-software/src/callbacks/commit_download.rs:46
+msgid "Package download failed"
+msgstr ""
+
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:95
 msgid "Ignore"
 msgstr "Παράβλεψη"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
-#: agama-software/src/callbacks/install.rs:81
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:93
 msgid "Retry"
 msgstr "Επανάληψη"
 
-#: agama-software/src/callbacks/install.rs:78
-msgid "There was a problem running a package script."
+#: agama-software/src/callbacks/install.rs:55
+#, fuzzy
+msgid "Package installation error"
+msgstr "Υπολογισμός της πρότασης λογισμικού"
+
+#: agama-software/src/callbacks/install.rs:83
+msgid ""
+"There was a problem running a package script. You can try running the script "
+"again or ignore the error and continue."
 msgstr ""
-"Παρουσιάστηκε πρόβλημα κατά την εκτέλεση ενός σεναρίου (script) πακέτου."
+
+#: agama-software/src/callbacks/install.rs:88
+msgid "Package script error"
+msgstr ""
+
+#: agama-software/src/callbacks/security.rs:68
+msgid "Unsigned file"
+msgstr ""
 
 #. TRANSLATORS: substituting: key ID, (key name), fingerprint
-#: agama-software/src/callbacks/security.rs:112
+#: agama-software/src/callbacks/security.rs:113
 msgid ""
 "The key {0} ({1}) with fingerprint {2} is unknown. Do you want to trust this "
 "key?"
@@ -899,10 +960,29 @@ msgstr ""
 "αυτό το κλειδί;"
 
 #: agama-software/src/callbacks/security.rs:119
-msgid "Skip"
-msgstr "Παράλειψη"
+#: agama-software/src/callbacks/security.rs:160
+#, fuzzy
+msgid "Unknown GPG key"
+msgstr "Άγνωστο"
 
-#: agama-software/src/service.rs:295
+#: agama-software/src/callbacks/security.rs:203
+msgid "Signature check failed"
+msgstr ""
+
+#: agama-software/src/callbacks/security.rs:226
+msgid "Missing checksum"
+msgstr ""
+
+#: agama-software/src/callbacks/security.rs:248
+#, fuzzy
+msgid "Unknown checksum"
+msgstr "Άγνωστο"
+
+#: agama-software/src/callbacks/security.rs:267
+msgid "Wrong checksum"
+msgstr ""
+
+#: agama-software/src/service.rs:297
 msgid ""
 "Due to an internal error, it was not possible to create a software proposal."
 msgstr ""
@@ -912,57 +992,62 @@ msgid "Starting packages installation"
 msgstr ""
 
 #: agama-software/src/zypp_server.rs:313
-msgid "Packages download and installation failed. Would you like to retry?"
+msgid "Packages download and installation failed. Would you like to try again?"
 msgstr ""
 
-#: agama-software/src/zypp_server.rs:367
+#: agama-software/src/zypp_server.rs:315
+#, fuzzy
+msgid "Packages installation failed"
+msgstr "Εγκατάσταση λογισμικού"
+
+#: agama-software/src/zypp_server.rs:373
 msgid "Updating the list of repositories"
 msgstr "Ενημέρωση της λίστας αποθετηρίων"
 
-#: agama-software/src/zypp_server.rs:368
+#: agama-software/src/zypp_server.rs:374
 msgid "Refreshing metadata from the repositories"
 msgstr "Ανανέωση μεταδεδομένων από τα αποθετήρια"
 
-#: agama-software/src/zypp_server.rs:369
+#: agama-software/src/zypp_server.rs:375
 msgid "Calculating the software proposal"
 msgstr "Υπολογισμός της πρότασης λογισμικού"
 
-#: agama-software/src/zypp_server.rs:372
+#: agama-software/src/zypp_server.rs:378
 msgid "Registering the system"
 msgstr "Εγγραφή του συστήματος"
 
 #. TRANSLATORS: %s is the alias of the repository.
-#: agama-software/src/zypp_server.rs:445
+#: agama-software/src/zypp_server.rs:456
 msgid "Could not remove the repository %s"
 msgstr ""
 
-#: agama-software/src/zypp_server.rs:465
+#: agama-software/src/zypp_server.rs:477
 #, fuzzy
 msgid "Could not read the repositories"
 msgstr "Ανανέωση μεταδεδομένων από τα αποθετήρια"
 
-#: agama-software/src/zypp_server.rs:501
+#: agama-software/src/zypp_server.rs:513
 msgid ""
 "Failed to find the product in the repositories. You might need to register "
 "the system."
 msgstr ""
 
-#: agama-software/src/zypp_server.rs:504
+#: agama-software/src/zypp_server.rs:516
 #, fuzzy
 msgid "Failed to find the product in the repositories."
 msgstr "Ενημέρωση της λίστας αποθετηρίων"
 
-#: agama-software/src/zypp_server.rs:567
+#: agama-software/src/zypp_server.rs:579
 msgid "There are conflicts in the software selection"
 msgstr ""
 
 #. TRANSLATORS: the first %s is the kind of resolvable (e.g., "package")
 #. and the second %s is the name of the resolvable.
-#: agama-software/src/zypp_server.rs:594
+#: agama-software/src/zypp_server.rs:606
 msgid "Could not select %s '%s' for installation"
 msgstr ""
 
-#: agama-software/src/zypp_server.rs:1012
+#: agama-software/src/zypp_server.rs:1024
 #, fuzzy
 msgid "Failed to register the system"
 msgstr "Εγγραφή του συστήματος"
@@ -978,40 +1063,49 @@ msgstr ""
 msgid "First user information is incomplete"
 msgstr "Οι πληροφορίες του πρώτου χρήστη είναι ελλιπείς"
 
-#: agama-utils/src/api/problem_details.rs:120
+#: agama-utils/src/api/problem_details.rs:129
 #, fuzzy
 msgid "Schema validation failed"
 msgstr "Εγκατάσταση λογισμικού"
 
-#: agama-utils/src/api/problem_details.rs:122
+#: agama-utils/src/api/problem_details.rs:131
 msgid "The provided configuration does not match the required schema"
 msgstr ""
 
-#: agama-utils/src/api/problem_details.rs:131
+#: agama-utils/src/api/problem_details.rs:140
 msgid "Invalid JSON"
 msgstr ""
 
-#: agama-utils/src/api/problem_details.rs:139
+#: agama-utils/src/api/problem_details.rs:148
 msgid "Internal server error"
 msgstr ""
 
-#: agama-utils/src/api/problem_details.rs:147
+#: agama-utils/src/api/problem_details.rs:156
 msgid "Unauthorized"
 msgstr ""
 
 #: agama-utils/src/api/problem_details.rs:205
+msgid "An error occurred that this client version doesn't recognize"
+msgstr ""
+
+#
+#: agama-utils/src/api/problem_details.rs:221
 msgid "Error:"
-msgstr ""
+msgstr "Σφάλμα:"
 
-#: agama-utils/src/api/problem_details.rs:208
+#: agama-utils/src/api/problem_details.rs:224
 msgid "Details:"
+msgstr "Λεπτομέρειες:"
+
+#: agama-utils/src/api/question.rs:252
+msgid "Question"
 msgstr ""
 
-#: agama-utils/src/api/question.rs:346 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Όχι"
 
-#: agama-utils/src/api/question.rs:346 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Ναι"
 
@@ -1025,7 +1119,17 @@ msgstr ""
 
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
-msgstr ""
+msgstr "προϊόν"
+
+#~ msgid "Continue"
+#~ msgstr "Συνέχεια"
+
+#~ msgid "Abort"
+#~ msgstr "Ματαίωση"
+
+#~ msgid "There was a problem running a package script."
+#~ msgstr ""
+#~ "Παρουσιάστηκε πρόβλημα κατά την εκτέλεση ενός σεναρίου (script) πακέτου."
 
 #, fuzzy
 #~ msgid "Installation is being proposed."

@@ -21,7 +21,7 @@
  */
 
 import React from "react";
-import { Label, Flex } from "@patternfly/react-core";
+import { Flex } from "@patternfly/react-core";
 import {
   DeviceName,
   DeviceDetails,
@@ -31,14 +31,15 @@ import {
 } from "~/components/storage/device-utils";
 import DevicesManager from "~/model/storage/devices-manager";
 import { TreeTable } from "~/components/core";
-import { _ } from "~/i18n";
+import { _, TranslatedString } from "~/i18n";
 import { sprintf } from "sprintf-js";
 import { deviceChildren, deviceSize } from "~/components/storage/utils";
 import { TreeTableColumn } from "~/components/core/TreeTable";
 import { useConfigModel } from "~/hooks/model/storage/config-model";
 import type { Storage as Proposal } from "~/model/proposal";
 
-type TableItem = Proposal.Device | Proposal.UnusedSlot;
+/** A row of the final layout: a device, or the free space between two of them. */
+export type TableItem = Proposal.Device | Proposal.UnusedSlot;
 
 /**
  * @component
@@ -61,23 +62,33 @@ const DeviceCustomDetails = ({
   item: TableItem;
   devicesManager: DevicesManager;
 }) => {
-  const isNew = () => {
-    const device = toDevice(item);
-    if (!device) return false;
+  const device = toDevice(item);
 
+  /* Said in words under the details rather than with a colored mark. */
+  const change = (): TranslatedString | null => {
+    if (!device) return null;
     // FIXME New PVs over a disk is not detected as new.
-    return !devicesManager.existInSystem(device) || devicesManager.hasNewFilesystem(device);
+    if (!devicesManager.existInSystem(device)) {
+      // TRANSLATORS: a device the installer creates
+      return _("Newly created");
+    }
+    if (devicesManager.hasNewFilesystem(device)) {
+      // TRANSLATORS: an existing device the installer formats, losing its data
+      return _("Reformatted");
+    }
+
+    return null;
   };
 
+  const note = change();
+
   return (
-    <Flex direction={{ default: "row" }} gap={{ default: "gapXs" }}>
-      <DeviceDetails item={item} />
-      {isNew() && (
-        <Label color="green" isCompact>
-          {_("New")}
-        </Label>
-      )}
-    </Flex>
+    <>
+      <Flex direction={{ default: "row" }} gap={{ default: "gapXs" }}>
+        <DeviceDetails item={item} />
+      </Flex>
+      {note && <div className="agm-row-note">{note}</div>}
+    </>
   );
 };
 
@@ -98,18 +109,17 @@ const DeviceCustomSize = ({
     : toPartitionSlot(item)?.size;
 
   return (
-    <Flex direction={{ default: "row" }} gap={{ default: "gapXs" }}>
+    <>
       <DeviceSize item={item} />
       {isResized && (
-        <Label color="orange" isCompact>
+        <div className="agm-row-note">
           {
-            // TRANSLATORS: Label to indicate the device size before resizing, where %s is
-            // replaced by the original size (e.g., 3.00 GiB).
-            sprintf(_("Before %s"), deviceSize(sizeBefore))
+            // TRANSLATORS: %s is the current size of a device, such as "3.00 GiB"
+            sprintf(_("Shrunk from %s"), deviceSize(sizeBefore))
           }
-        </Label>
+        </div>
       )}
-    </Flex>
+    </>
   );
 };
 
@@ -132,7 +142,7 @@ const columns: (devicesManager: DevicesManager) => TreeTableColumn[] = (devicesM
 
   return [
     { name: _("Device"), value: renderDevice },
-    { name: _("Mount Point"), value: renderMountPoint },
+    { name: _("Mount point"), value: renderMountPoint },
     { name: _("Details"), value: renderDetails },
     { name: _("Size"), value: renderSize, classNames: "sizes-column" },
   ];
@@ -148,18 +158,19 @@ type ProposalResultTableProps = {
  */
 export default function ProposalResultTable({ devicesManager }: ProposalResultTableProps) {
   const model = useConfigModel();
-  const devices = devicesManager.usedDevices(model?.drives?.map((d) => d.name) || []);
+  const shown = devicesManager.usedDevices(model?.drives?.map((d) => d.name) || []);
 
   return (
     <TreeTable
       columns={columns(devicesManager)}
-      items={devices}
-      expandedItems={devices}
+      items={shown}
+      expandedItems={shown}
       itemChildren={deviceChildren}
       rowClassNames={(item: TableItem) => {
         if (!toDevice(item)) return "dimmed-row";
       }}
       className="proposal-result"
+      hasVerticallyCenteredRows
     />
   );
 }

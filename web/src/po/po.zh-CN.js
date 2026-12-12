@@ -531,9 +531,6 @@ export default {
   "Cancel connection": [
     "取消连接"
   ],
-  "Cannot apply configuration": [
-    "无法应用配置"
-  ],
   "Cannot be changed in remote installation": [
     "无法在远程安装中更改"
   ],
@@ -629,9 +626,6 @@ export default {
   ],
   "Choose a mode": [
     "选择模式"
-  ],
-  "Choose a product": [
-    "从 %d 个可用产品中选择"
   ],
   "Choose a volume group to define logical volumes": [
     "选择要定义逻辑卷的卷组"
@@ -777,11 +771,11 @@ export default {
   "Contrast": [
     "对比度"
   ],
+  "Copied": [
+    ""
+  ],
   "Copy to the clipboard": [
     "复制到剪贴板"
-  ],
-  "Could not authenticate against the server.": [
-    "无法向服务器完成身份验证。"
   ],
   "Could not log in": [
     "无法登录"
@@ -1086,14 +1080,8 @@ export default {
   "Encrypt the system": [
     "加密系统"
   ],
-  "Encrypted Device": [
-    "已加密设备"
-  ],
   "Encryption": [
     "加密"
-  ],
-  "Encryption Password": [
-    "加密密码"
   ],
   "Encryption is disabled": [
     "已禁用加密功能"
@@ -1124,15 +1112,6 @@ export default {
   ],
   "Enter a server URL": [
     "输入服务器 URL"
-  ],
-  "Enter or Tab to add": [
-    "按 Enter 或 Tab 可添加条目"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "按 Enter 或 Tab 键可添加条目，按 Backspace 或 Delete 键可去除条目，按方向键可切换条目"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "按 Enter 或 Tab 键可添加条目，按 Backspace 或 Delete 键可去除条目，按方向键可切换条目，按 Escape 键可退出"
   ],
   "Enter removes every value, Left arrow goes back to the text box.": [
     ""
@@ -1388,9 +1367,6 @@ export default {
   ],
   "If unsure, cancel and review [storage] settings.": [
     "如果存在疑问，请取消并查看[存储]设置。"
-  ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "如要禁用此项检查，请在内核命令行中指定 \"inst.ay_check=0\""
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "包含 %1$d 个附加软件集，需要 %2$s"
@@ -2058,9 +2034,6 @@ export default {
   "Options for partition %s": [
     "分区 %s 的选项"
   ],
-  "Package installation failed": [
-    "安装软件包失败"
-  ],
   "Parent device": [
     "父设备"
   ],
@@ -2114,9 +2087,6 @@ export default {
   ],
   "Password": [
     "口令"
-  ],
-  "Password Required": [
-    "需要口令"
   ],
   "Password and SSH Public Key": [
     "口令和 SSH 公钥"
@@ -2282,9 +2252,6 @@ export default {
   ],
   "Registration": [
     "注册"
-  ],
-  "Registration certificate": [
-    "注册证书"
   ],
   "Registration code": [
     "注册码"
@@ -2722,7 +2689,7 @@ export default {
     "TPM 密封过程要求新系统直接启动。"
   ],
   "Tab": [
-    ""
+    "选项卡"
   ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "请花点时间查看下方安装设置，并根据需要加以调整。"
@@ -3012,6 +2979,9 @@ export default {
   "Unable to modify the settings": [
     "无法修改设置"
   ],
+  "Unavailable": [
+    "不可用"
+  ],
   "Unexpected error": [
     "异常错误"
   ],
@@ -3029,9 +2999,6 @@ export default {
   ],
   "Unselect or activate them and try it again.": [
     "请将其取消选择或激活，然后重试。"
-  ],
-  "Unsupported AutoYaST elements": [
-    "不受支持的 AutoYaST 元素"
   ],
   "Unused space": [
     "未使用的空间"
@@ -3209,9 +3176,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "使用 %s 键盘布局"
-  ],
-  "Using [%s] keyboard layout": [
-    "使用 [%s] 键盘布局"
   ],
   "Using a hashed password.": [
     "正在使用经过哈希处理的口令。"

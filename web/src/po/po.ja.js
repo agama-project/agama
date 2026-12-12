@@ -207,6 +207,9 @@ export default {
   "(optional)": [
     "(任意)"
   ],
+  "(port of %s)": [
+    "(%s のポート)"
+  ],
   "(step %s of %s)": [
     "(ステップ %s / %s)"
   ],
@@ -564,9 +567,6 @@ export default {
   "Cancel connection": [
     "接続のキャンセル"
   ],
-  "Cannot apply configuration": [
-    "設定を適用できません"
-  ],
   "Cannot be changed in remote installation": [
     "リモートインストールの場合は変更できません"
   ],
@@ -664,13 +664,16 @@ export default {
     "モードを選択"
   ],
   "Choose a product": [
-    "利用可能な %d 個の製品の中から選択してください"
+    "製品を選択してください"
   ],
   "Choose a volume group to define logical volumes": [
     "論理ボリュームを設定するボリュームグループを選択してください"
   ],
   "Choose devices or enter their names.": [
     "デバイスを選択するかデバイス名を入力してください。"
+  ],
+  "Choose from %d available products": [
+    "利用可能な %d 個の製品の中から選択してください"
   ],
   "Choose whether to enable the root account.": [
     "root アカウントを有効化するかどうかを洗濯してください。"
@@ -816,11 +819,20 @@ export default {
   "Contrast": [
     "コントラスト"
   ],
+  "Controller": [
+    "コントローラ"
+  ],
+  "Copied": [
+    "コピーしました"
+  ],
+  "Copy to clipboard": [
+    "クリップボードにコピー"
+  ],
   "Copy to the clipboard": [
     "クリップボードにコピー"
   ],
-  "Could not authenticate against the server.": [
-    "サーバに対して認証できませんでした。"
+  "Could not authenticate against the server": [
+    "サーバに対して認証できませんでした"
   ],
   "Could not log in": [
     "ログインできませんでした"
@@ -1131,14 +1143,8 @@ export default {
   "Encrypt the system": [
     "システムの暗号化"
   ],
-  "Encrypted Device": [
-    "暗号化されたデバイス"
-  ],
   "Encryption": [
     "暗号化"
-  ],
-  "Encryption Password": [
-    "暗号化パスワード"
   ],
   "Encryption is disabled": [
     "暗号化は無効化されています"
@@ -1148,6 +1154,9 @@ export default {
   ],
   "Encryption is enabled using TPM unlocking": [
     "暗号化は TPM 解錠を利用して有効化されています"
+  ],
+  "Encryption password": [
+    "暗号化パスワード"
   ],
   "Encryption settings": [
     "暗号化の設定"
@@ -1170,15 +1179,6 @@ export default {
   "Enter a server URL": [
     "サーバ URL を入力してください"
   ],
-  "Enter or Tab to add": [
-    "Enter キーまたは Tab キーで追加します"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Enter キーまたは Tab キーで追加、 Backspace キーまたは Delete キーで削除、矢印キーで項目間を移動します"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Enter キーまたは Tab キーで追加、 Backspace キーまたは Delete キーで削除、矢印キーで項目間の移動、 Escape キーで終了します"
-  ],
   "Enter removes every value, Left arrow goes back to the text box.": [
     "Enter キーでそれぞれの値を削除, 左矢印キーでテキストボックスに戻ることができます。"
   ],
@@ -1196,6 +1196,15 @@ export default {
   ],
   "Enter takes a value back to the text box, Delete removes it, arrow keys move between values.": [
     "Enter キーを押すと値をテキストボックスに戻すことができます。 Delete キーで削除を、矢印キーで値の間を移動することができます。"
+  ],
+  "Enter to add": [
+    "Enter キーで追加します"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate": [
+    "Enter キーで追加、 Backspace キーまたは Delete キーで削除、矢印キーで項目間を移動します"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
+    "Enter キーで追加、 Backspace キーまたは Delete キーで削除、矢印キーで項目間の移動、 Escape キーで終了します"
   ],
   "Ethernet": [
     "イーサネット"
@@ -1443,7 +1452,7 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "不安な場合はいったんキャンセルして、 [ストレージ] 設定をご確認ください。"
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
     "このチェックを無効化したい場合は、カーネルのコマンドラインに \"inst.ay_check=0\" を指定してください"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
@@ -1679,6 +1688,9 @@ export default {
   ],
   "Loading data...": [
     "データを読み込んでいます..."
+  ],
+  "Loading terminal": [
+    "端末を読み込んでいます"
   ],
   "Loading the installation repositories...": [
     "インストール用リポジトリを読み込んでいます..."
@@ -1917,6 +1929,9 @@ export default {
   "No DASD devices found in this machine.": [
     "このマシンには DASD デバイスが見つかりませんでした。"
   ],
+  "No IP configuration for this protocol": [
+    "このプロトコルに対して IP 設定を行いません"
+  ],
   "No LVM volume groups are available for selection.": [
     "選択可能な LVM ボリュームグループがありません。"
   ],
@@ -2121,8 +2136,8 @@ export default {
   "Options for partition %s": [
     "パーティション %s のオプション"
   ],
-  "Package installation failed": [
-    "インストールのインストール失敗"
+  "Organization": [
+    "組織"
   ],
   "Parent device": [
     "親デバイス"
@@ -2178,9 +2193,6 @@ export default {
   "Password": [
     "パスワード"
   ],
-  "Password Required": [
-    "パスワードが必要です"
-  ],
   "Password and SSH Public Key": [
     "パスワードおよび SSH 公開鍵"
   ],
@@ -2198,6 +2210,9 @@ export default {
   ],
   "Password is required": [
     "パスワードを設定する必要があります"
+  ],
+  "Password needed": [
+    "パスワードが必要です"
   ],
   "Password visibility button": [
     "パスワード表示ボタン"
@@ -2345,9 +2360,6 @@ export default {
   ],
   "Registration": [
     "登録"
-  ],
-  "Registration certificate": [
-    "登録証明書"
   ],
   "Registration code": [
     "登録コード"
@@ -2814,6 +2826,9 @@ export default {
   "Target not found": [
     "ターゲットが見つかりません"
   ],
+  "Technical details": [
+    "技術詳細"
+  ],
   "Temporary name that may change after reboot or network changes": [
     "システムの再起動やネットワーク側の変更により変わりうる一時的な名前です"
   ],
@@ -3120,9 +3135,6 @@ export default {
   "Unselect or activate them and try it again.": [
     "これらのデバイスを選択から外すか、もしくは有効化してからやり直してください。"
   ],
-  "Unsupported AutoYaST elements": [
-    "サポートされていない AutoYaST 要素"
-  ],
   "Unused space": [
     "未使用の領域"
   ],
@@ -3302,9 +3314,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "%s キーボードレイアウトを使用しています"
-  ],
-  "Using [%s] keyboard layout": [
-    "[%s] キーボードレイアウトを使用しています"
   ],
   "Using a hashed password.": [
     "ハッシュ化されたパスワードを使用します。"

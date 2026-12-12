@@ -28,13 +28,13 @@ import {
   Connection,
   NetworkSystem,
   Device,
-  GeneralState,
   WifiNetworkStatus,
   DeviceState,
   WifiNetwork,
   ConnectionState,
   IPAddress,
   ConnectionMethod,
+  flattenConnections,
 } from "~/types/network";
 import { useInstallerClient } from "~/hooks/use-installer-client";
 import React, { useCallback } from "react";
@@ -54,12 +54,16 @@ function useSystem(): NetworkSystem {
 }
 
 /**
- * Returns the network connections.
+ * Returns the network connections, including the ports nested in bonds and
+ * bridges.
+ *
+ * Use `useSystem().connections` for the top-level ones only, with their ports
+ * nested in them.
  */
 const useConnections = (): Connection[] => {
   const { connections } = useSystem();
 
-  return connections;
+  return flattenConnections(connections);
 };
 
 /**
@@ -72,21 +76,13 @@ const useDevices = (): Device[] => {
 };
 
 /**
- * Returns the network devices.
- */
-const useState = (): GeneralState => {
-  const { state } = useSystem();
-
-  return state;
-};
-
-/**
  * Return the list of Wi-Fi networks.
  */
 const useWifiNetworks = () => {
   const knownSsids: string[] = [];
 
-  const { devices, connections, accessPoints, state } = useSystem();
+  const { devices, accessPoints, state } = useSystem();
+  const connections = useConnections();
 
   if (!state.wirelessEnabled) return [];
 
@@ -381,7 +377,6 @@ export {
   useSystem,
   useIpAddresses,
   useWifiNetworks,
-  useState,
   getNetworkStatus,
   getIpAddresses,
 };

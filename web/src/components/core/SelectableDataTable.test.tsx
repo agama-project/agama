@@ -20,7 +20,7 @@
  * find current contact information at www.suse.com.
  */
 
-import React from "react";
+import React, { useState } from "react";
 import { screen, within } from "@testing-library/react";
 import { plainRender } from "~/test-utils";
 import { SelectableDataTable } from "~/components/core";
@@ -164,6 +164,30 @@ describe("SelectableDataTable", () => {
     screen.getByRole("grid", { name: "Device selector" });
   });
 
+  it("keeps rows' cells at their top by default", () => {
+    plainRender(<SelectableDataTable {...props} className="custom" />);
+    const table = screen.getByRole("grid");
+    expect(table).toHaveClass("custom");
+    expect(table).not.toHaveClass("agm-table--vertically-centered-rows");
+    expect(table).not.toHaveClass("agm-table--vertically-centered-selection");
+  });
+
+  it("centers rows' cells vertically when asked to, keeping the given class names", () => {
+    plainRender(<SelectableDataTable {...props} className="custom" contentAlignment="center" />);
+    const table = screen.getByRole("grid");
+    expect(table).toHaveClass("custom", "agm-table--vertically-centered-rows");
+    expect(table).not.toHaveClass("agm-table--vertically-centered-selection");
+  });
+
+  it("centers only the selection control when asked to, keeping the given class names", () => {
+    plainRender(
+      <SelectableDataTable {...props} className="custom" contentAlignment="centerSelection" />,
+    );
+    const table = screen.getByRole("grid");
+    expect(table).toHaveClass("custom", "agm-table--vertically-centered-selection");
+    expect(table).not.toHaveClass("agm-table--vertically-centered-rows");
+  });
+
   it("renders the table headers", () => {
     plainRender(<SelectableDataTable {...props} />);
     const table = screen.getByRole("grid");
@@ -214,6 +238,21 @@ describe("SelectableDataTable", () => {
     const edit = within(menu).getByRole("menuitem", { name: "Edit /dev/sda" });
     await user.click(edit);
     expect(editFn).toHaveBeenCalled();
+  });
+
+  it("tells whether the actions menu of an item is open", async () => {
+    const { user } = plainRender(
+      <SelectableDataTable
+        {...props}
+        itemActions={(d) => [{ title: `Edit ${d.name}`, onClick: jest.fn() }]}
+        itemActionsLabel={(d) => `Actions for ${d.name}`}
+      />,
+    );
+
+    const toggle = screen.getByRole("button", { name: "Actions for /dev/sda" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
   });
 
   it("uses itemActionsComponent when provided instead of the default ActionsColumn", async () => {
@@ -303,6 +342,76 @@ describe("SelectableDataTable", () => {
     const table = screen.getByRole("grid");
     expect(within(table).queryAllByRole("radio")).toEqual([]);
     expect(within(table).queryAllByRole("checkbox")).toEqual([]);
+  });
+
+  describe("marking selected rows", () => {
+    // The checked control is the state; the selected look is a visual cue with
+    // no accessible counterpart, hence the class check.
+    const selectedRows = () =>
+      screen.getAllByRole("row").filter((row) => row.classList.contains("pf-m-selected"));
+
+    it("marks the row of the checked radio, and only that one", () => {
+      plainRender(<SelectableDataTable {...props} itemsSelected={[sda1]} />);
+      const sda1Row = screen.getByRole("row", { name: /dev\/sda1/ });
+      within(sda1Row).getByRole("radio", { checked: true });
+      expect(selectedRows()).toEqual([sda1Row]);
+    });
+
+    it("marks the rows of every checked checkbox, and only those", () => {
+      plainRender(
+        <SelectableDataTable {...props} selectionMode="multiple" itemsSelected={[sda, lv1]} />,
+      );
+      const sdaRow = screen.getByRole("row", { name: /dev\/sda / });
+      const lv1Row = screen.getByRole("row", { name: /Personal Data/ });
+      [sdaRow, lv1Row].forEach((row) => within(row).getByRole("checkbox", { checked: true }));
+      expect(selectedRows()).toEqual([sdaRow, lv1Row]);
+    });
+
+    it("marks no row when selection is not allowed", () => {
+      plainRender(<SelectableDataTable {...props} selectionMode="none" itemsSelected={[sda1]} />);
+      expect(selectedRows()).toEqual([]);
+    });
+
+    it("marks the rows select all checks, and none after select none", async () => {
+      const StatefulTable = () => {
+        const [selection, setSelection] = useState([]);
+        return (
+          <SelectableDataTable
+            {...props}
+            selectionMode="multiple"
+            allowSelectAll
+            itemsSelected={selection}
+            onSelectionChange={setSelection}
+          />
+        );
+      };
+      const { user } = plainRender(<StatefulTable />);
+      const selectAll = screen.getByRole("checkbox", { name: /select all/i });
+      // Select all checks the top level items, so those are the rows marked.
+      const checkedRows = () =>
+        screen
+          .getAllByRole("row")
+          .filter(
+            (row) =>
+              !within(row).queryByRole("checkbox", { name: /select all/i }) &&
+              within(row).queryByRole("checkbox", { checked: true }),
+          );
+
+      await user.click(selectAll);
+      expect(checkedRows()).toHaveLength(props.items.length);
+      expect(selectedRows()).toEqual(checkedRows());
+
+      await user.click(selectAll);
+      expect(selectedRows()).toEqual([]);
+    });
+
+    it("marks no row for an item that cannot be selected", () => {
+      const itemSelectable = (item) => item.isDrive;
+      plainRender(
+        <SelectableDataTable {...props} itemSelectable={itemSelectable} itemsSelected={[sda1]} />,
+      );
+      expect(selectedRows()).toEqual([]);
+    });
   });
 
   it.skip("renders nothing for actions column if actions is an empty collection", () => {

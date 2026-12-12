@@ -600,9 +600,6 @@ export default {
   "Cancel connection": [
     "Скасувати з'єднання"
   ],
-  "Cannot apply configuration": [
-    "Неможливо застосувати конфігурацію"
-  ],
   "Cannot be changed in remote installation": [
     "Неможливо змінити під час віддаленого встановлення"
   ],
@@ -700,11 +697,6 @@ export default {
   ],
   "Choose a mode": [
     "Виберіть режим"
-  ],
-  "Choose a product": [
-    "Виберіть %d продукт",
-    "Виберіть із %d доступних продуктів",
-    "Виберіть із %d доступних продуктів"
   ],
   "Choose a volume group to define logical volumes": [
     "Виберіть групу томів, щоб задати логічні томи"
@@ -858,11 +850,14 @@ export default {
   "Contrast": [
     "Контраст"
   ],
+  "Copied": [
+    ""
+  ],
   "Copy to the clipboard": [
     "Скопіювати в буфер обміну"
   ],
-  "Could not authenticate against the server.": [
-    "Не вдалося виконати автентифікацію на сервері."
+  "Could not authenticate against the server": [
+    "Не вдалося виконати автентифікацію на сервері"
   ],
   "Could not log in": [
     "Не вдалося увійти"
@@ -1173,14 +1168,8 @@ export default {
   "Encrypt the system": [
     "Зашифрувати систему"
   ],
-  "Encrypted Device": [
-    "Зашифрований пристрій"
-  ],
   "Encryption": [
     "Шифрування"
-  ],
-  "Encryption Password": [
-    "Пароль шифрування"
   ],
   "Encryption is disabled": [
     "Шифрування вимкнено"
@@ -1212,15 +1201,6 @@ export default {
   "Enter a server URL": [
     "Введіть URL сервера"
   ],
-  "Enter or Tab to add": [
-    "Натисніть Enter або Tab, щоб додати"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Натисніть Enter або Tab, щоб додати, Backspace або Delete, щоб видалити, клавіші зі стрілками для навігації"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Натисніть Enter або Tab, щоб додати, Backspace або Delete, щоб видалити, клавіші зі стрілками для переходу між записами, Escape для виходу"
-  ],
   "Enter removes every value, Left arrow goes back to the text box.": [
     "Клавіша «Enter» видаляє всі значення, стрілка вліво повертає курсор у текстове поле."
   ],
@@ -1238,6 +1218,15 @@ export default {
   ],
   "Enter takes a value back to the text box, Delete removes it, arrow keys move between values.": [
     "Клавіша Enter повертає значення у текстове поле, клавіша Delete видаляє його, а клавіші зі стрілками дозволяють переходити між значеннями."
+  ],
+  "Enter to add": [
+    "Натисніть Enter, щоб додати"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate": [
+    "Натисніть Enter, щоб додати, Backspace або Delete — щоб видалити, клавіші зі стрілками — для навігації"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
+    "Натисніть Enter, щоб додати, Backspace або Delete — щоб видалити, клавіші зі стрілками — для переходу між записами, Escape — щоб вийти"
   ],
   "Ethernet": [
     "Ethernet"
@@ -1491,9 +1480,6 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Якщо Ви не впевнені, скасуйте та перегляньте налаштування [storage]."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Якщо Ви хочете вимкнути цю перевірку, вкажіть \"inst.ay_check=0\" у командному рядку ядра"
-  ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Містить %1$d додатковий шаблон. Потрібно %2$s",
     "Містить %1$d додаткових шаблона. Потрібно %2$s",
@@ -1729,6 +1715,9 @@ export default {
   ],
   "Loading data...": [
     "Завантаження даних..."
+  ],
+  "Loading terminal": [
+    "Завантаження терміналу"
   ],
   "Loading the installation repositories...": [
     "Завантаження інсталяційних репозиторіїв..."
@@ -1971,6 +1960,9 @@ export default {
   "No DASD devices found in this machine.": [
     "У цій машині не знайдено пристроїв DASD."
   ],
+  "No IP configuration for this protocol": [
+    "Для цього протоколу не налаштовано IP-адресу"
+  ],
   "No LVM volume groups are available for selection.": [
     "Для вибору немає доступних груп томів LVM."
   ],
@@ -2175,9 +2167,6 @@ export default {
   "Options for partition %s": [
     "Параметри розділу %s"
   ],
-  "Package installation failed": [
-    "Не вдалося встановити пакунок"
-  ],
   "Parent device": [
     "Базовий пристрій"
   ],
@@ -2231,9 +2220,6 @@ export default {
   ],
   "Password": [
     "Пароль"
-  ],
-  "Password Required": [
-    "Потрібен пароль"
   ],
   "Password and SSH Public Key": [
     "Пароль та відкритий ключ SSH"
@@ -2399,9 +2385,6 @@ export default {
   ],
   "Registration": [
     "Реєстрація"
-  ],
-  "Registration certificate": [
-    "Реєстраційний сертифікат"
   ],
   "Registration code": [
     "Код реєстрації"
@@ -3200,9 +3183,6 @@ export default {
   "Unselect or activate them and try it again.": [
     "Скасуйте вибір або активуйте їх, а потім спробуйте знову."
   ],
-  "Unsupported AutoYaST elements": [
-    "Непідтримувані елементи AutoYaST"
-  ],
   "Unused space": [
     "Невикористаний простір"
   ],
@@ -3384,9 +3364,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "Використано %s розкладку клавіатури"
-  ],
-  "Using [%s] keyboard layout": [
-    "Використано розкладку клавіатури [%s]"
   ],
   "Using a hashed password.": [
     "Використовуючи хешований пароль."

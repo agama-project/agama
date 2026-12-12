@@ -82,10 +82,8 @@ export default function Questions(): React.ReactNode {
     QuestionComponent = LoadConfigRetryQuestion;
   }
 
-  // special popup for storage commit errors
-  if (questionClass === "storageCommitError") {
-    QuestionComponent = StorageCommitErrorQuestion;
-  }
+  // storageCommitError just needs the text and a technical details block,
+  // which GenericQuestion already provides via data.details
 
   // special popup for displaying pending issues blocking start of auto-installation
   if (questionClass === "autoinstallError") {

@@ -549,9 +549,6 @@ export default {
   "Cancel connection": [
     "Annulla connessione"
   ],
-  "Cannot apply configuration": [
-    "Impossibile applicare la configurazione"
-  ],
   "Cannot be changed in remote installation": [
     "Non può essere cambiato nell'installazione remota"
   ],
@@ -648,10 +645,6 @@ export default {
   ],
   "Choose a mode": [
     "Scegliere una modalità"
-  ],
-  "Choose a product": [
-    "Scegliere un prodotto",
-    "Scegliere tra i %d prodotti disponibili"
   ],
   "Choose a volume group to define logical volumes": [
     "Scegliere un gruppo di volumi per definire i volumi logici"
@@ -798,11 +791,11 @@ export default {
   "Contrast": [
     "Contrasto"
   ],
+  "Copied": [
+    ""
+  ],
   "Copy to the clipboard": [
     "Copia negli Appunti"
-  ],
-  "Could not authenticate against the server.": [
-    "Autenticazione non riuscita con il server."
   ],
   "Could not log in": [
     "Impossibile accedere"
@@ -1104,14 +1097,8 @@ export default {
   "Encrypt the system": [
     "Cifra il sistema"
   ],
-  "Encrypted Device": [
-    "Dispositivo criptato"
-  ],
   "Encryption": [
     "Cifratura"
-  ],
-  "Encryption Password": [
-    "Password di crittografia"
   ],
   "Encryption is disabled": [
     "Cifratura disabilitata"
@@ -1142,15 +1129,6 @@ export default {
   ],
   "Enter a server URL": [
     "Inserire un URL di server"
-  ],
-  "Enter or Tab to add": [
-    "Invio o Tab per aggiungere"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Invio o Tab per aggiungere, Backspace o Canc per rimuovere, tasti di direzione per spostarsi"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Invio o Tab per aggiungere, Backspace o Canc per rimuovere, tasti di direzione per spostarsi tra le voci, Esc per uscire"
   ],
   "Enter removes every value, Left arrow goes back to the text box.": [
     ""
@@ -1209,7 +1187,7 @@ export default {
     "FAT"
   ],
   "Failed": [
-    ""
+    "Non riuscito"
   ],
   "Failed to calculate a storage layout": [
     "Calcolo di un layout di memorizzazione non riuscito"
@@ -1409,9 +1387,6 @@ export default {
   ],
   "If unsure, cancel and review [storage] settings.": [
     "In caso di dubbi, annullare e rivedere le impostazioni di [memorizzazione]."
-  ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Per disabilitare questo controllo, specificare \"inst.ay_check=0\" nella riga di comando dei kernel"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Include %1$d pattern aggiuntivo. Richiede %2$s",
@@ -2082,9 +2057,6 @@ export default {
   "Options for partition %s": [
     "Opzioni per la partizione %s"
   ],
-  "Package installation failed": [
-    "Installazione del pacchetto non riuscita"
-  ],
   "Parent device": [
     "Dispositivo principale"
   ],
@@ -2138,9 +2110,6 @@ export default {
   ],
   "Password": [
     "Password"
-  ],
-  "Password Required": [
-    "Password richiesta"
   ],
   "Password and SSH Public Key": [
     "Password e chiave SSH pubblica"
@@ -2306,9 +2275,6 @@ export default {
   ],
   "Registration": [
     "Registrazione"
-  ],
-  "Registration certificate": [
-    "Certificato di registrazione"
   ],
   "Registration code": [
     "Codice di registrazione"
@@ -2751,7 +2717,7 @@ export default {
     "Il nuovo sistema deve essere avviato direttamente per permettere la sigillatura TPM."
   ],
   "Tab": [
-    ""
+    "Scheda"
   ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "Esaminare le impostazioni di seguito e modificarle secondo necessità."
@@ -3049,6 +3015,9 @@ export default {
   "Unable to modify the settings": [
     "Impossibile modificare le impostazioni"
   ],
+  "Unavailable": [
+    "Non disponibile"
+  ],
   "Unexpected error": [
     "Errore inaspettato"
   ],
@@ -3066,9 +3035,6 @@ export default {
   ],
   "Unselect or activate them and try it again.": [
     "Deseleziona o attivali per riprovare."
-  ],
-  "Unsupported AutoYaST elements": [
-    "Elementi AutoYaST non supportati"
   ],
   "Unused space": [
     "Spazio inutilizzato"
@@ -3247,9 +3213,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "È in uso il layout di tastiera %s"
-  ],
-  "Using [%s] keyboard layout": [
-    "Utilizzo del layout di tastiera [%s]"
   ],
   "Using a hashed password.": [
     "Utilizzo di una password con hash."

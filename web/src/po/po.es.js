@@ -582,9 +582,6 @@ export default {
   "Cancel connection": [
     "Cancelar conexión"
   ],
-  "Cannot apply configuration": [
-    "No se puede aplicar la configuración"
-  ],
   "Cannot be changed in remote installation": [
     "No se puede cambiar en instalación remota"
   ],
@@ -681,10 +678,6 @@ export default {
   ],
   "Choose a mode": [
     "Elegir un modo"
-  ],
-  "Choose a product": [
-    "Elija un producto",
-    "Elija entre %d productos disponibles"
   ],
   "Choose a volume group to define logical volumes": [
     "Borra el grupo de volúmenes para definir volúmenes lógicos"
@@ -837,11 +830,11 @@ export default {
   "Contrast": [
     "Contraste"
   ],
+  "Copied": [
+    ""
+  ],
   "Copy to the clipboard": [
     "Copiar en el portapapeles"
-  ],
-  "Could not authenticate against the server.": [
-    "No se pudo autenticar con el servidor."
   ],
   "Could not log in": [
     "No se pudo iniciar sesión"
@@ -1152,14 +1145,8 @@ export default {
   "Encrypt the system": [
     "Cifrar el sistema"
   ],
-  "Encrypted Device": [
-    "Dispositivo cifrado"
-  ],
   "Encryption": [
     "Cifrado"
-  ],
-  "Encryption Password": [
-    "Contraseña de cifrado"
   ],
   "Encryption is disabled": [
     "El cifrado está deshabilitado"
@@ -1190,15 +1177,6 @@ export default {
   ],
   "Enter a server URL": [
     "Introduzca una URL de servidor"
-  ],
-  "Enter or Tab to add": [
-    "Intro o Tabulador para añadir"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Intro o Tabulador para añadir, Atrás o Supr para eliminar, teclas de flecha para desplazarse"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Intro o Tabulador para añadir, Atrás o Supr para eliminar, teclas de flecha para desplazarse por las entradas, Esc para salir"
   ],
   "Enter removes every value, Left arrow goes back to the text box.": [
     "Enter elimina todos los valores, la flecha izquierda vuelve al cuadro de texto."
@@ -1463,9 +1441,6 @@ export default {
   ],
   "If unsure, cancel and review [storage] settings.": [
     "Si no está seguro, cancele y revise los ajustes [de almacenamiento]."
-  ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Si deseas desactivar esta verificación, especifica \"inst.ay_check=0\" en la línea de comandos del kernel"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Incluye %1$d patrón adicional. Requiere %2$s",
@@ -2145,9 +2120,6 @@ export default {
   "Options for partition %s": [
     "Opciones para la partición %s"
   ],
-  "Package installation failed": [
-    "Error en la instalación del paquete"
-  ],
   "Parent device": [
     "Dispositivo principal"
   ],
@@ -2201,9 +2173,6 @@ export default {
   ],
   "Password": [
     "Contraseña"
-  ],
-  "Password Required": [
-    "Se requiere contraseña"
   ],
   "Password and SSH Public Key": [
     "Contraseña y clave pública SSH"
@@ -2369,9 +2338,6 @@ export default {
   ],
   "Registration": [
     "Registro"
-  ],
-  "Registration certificate": [
-    "Certificado de registro"
   ],
   "Registration code": [
     "Código de registro"
@@ -2832,7 +2798,7 @@ export default {
     "El sellado TPM requiere que el nuevo sistema se inicie directamente."
   ],
   "Tab": [
-    ""
+    "Tab"
   ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "Tómate un momento para revisar la configuración de instalación a continuación y ajústala según sea necesario."
@@ -3151,9 +3117,6 @@ export default {
   "Unselect or activate them and try it again.": [
     "Deselecciónelos o actívelos y vuelva a intentarlo."
   ],
-  "Unsupported AutoYaST elements": [
-    "Elementos de AutoYaST no compatibles"
-  ],
   "Unused space": [
     "Espacio no utilizado"
   ],
@@ -3334,9 +3297,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "Usando distribución de teclado %s"
-  ],
-  "Using [%s] keyboard layout": [
-    "Usando distribución de teclado [%s]"
   ],
   "Using a hashed password.": [
     "Utiliza una contraseña con hash."

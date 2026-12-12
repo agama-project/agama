@@ -38,9 +38,9 @@ import configModel from "~/model/storage/config-model";
 import { STORAGE } from "~/routes/paths";
 import { _ } from "~/i18n";
 
-import MountPointField from "~/components/storage/shared/MountPointField";
-import SizeFields from "~/components/storage/shared/SizeFields";
-import FilesystemAdditionalFields from "~/components/storage/shared/FilesystemAdditionalFields";
+import MountPointField from "~/components/storage/shared/form/MountPointField";
+import SizeFields from "~/components/storage/shared/form/SizeFields";
+import FilesystemAdditionalFields from "~/components/storage/shared/form/FilesystemAdditionalFields";
 import LogicalVolumeSourceFields from "./LogicalVolumeSourceFields";
 import LogicalVolumeNameField from "./LogicalVolumeNameField";
 import FilesystemFields from "./FilesystemFields";
@@ -126,7 +126,7 @@ function LogicalVolumeFormContent({
   unusedMountPoints,
   config,
 }: LogicalVolumeFormContentQuery) {
-  const { id } = useParams();
+  const { id, deviceName } = useParams();
   const volumeGroupIndex = Number(id);
   const navigate = useNavigate();
   const addLogicalVolume = useAddLogicalVolume();
@@ -143,7 +143,6 @@ function LogicalVolumeFormContent({
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit<
     typeof defaultOptions.defaultValues
   >({
-    scrollOnSuccess: false,
     onSubmit: async (values) => {
       const payload = buildPayload(values);
 
@@ -163,7 +162,15 @@ function LogicalVolumeFormContent({
   });
 
   const form = useAppForm({
-    ...mergeFormDefaults(defaultOptions, toFormValues(initialLogicalVolume)),
+    /* Arriving to reuse a logical volume that is already on the volume group
+       starts the form with it chosen. Editing keeps what is stored, and a name
+       that cannot be reused is ignored. */
+    ...mergeFormDefaults(defaultOptions, {
+      ...toFormValues(initialLogicalVolume),
+      ...(!initialLogicalVolume && availableLogicalVolumes.some((lv) => lv.name === deviceName)
+        ? { target: deviceName }
+        : {}),
+    }),
     validators: {
       onSubmitAsync: async (ctx) => {
         const fieldErrors = validate(ctx.value, usedMountPoints);

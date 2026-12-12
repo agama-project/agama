@@ -21,13 +21,16 @@
  */
 
 import { formOptions } from "@tanstack/react-form";
-import { FILESYSTEM_TYPE, FILESYSTEM_ACTION, SIZE_MODE } from "~/components/storage/shared/fields";
+import {
+  FILESYSTEM_TYPE,
+  FILESYSTEM_ACTION,
+  SIZE_MODE,
+} from "~/components/storage/shared/form/fields";
 import type {
-  SizeMode,
   MountPointFields,
   FilesystemFields,
   SizeFields,
-} from "~/components/storage/shared/fields";
+} from "~/components/storage/shared/form/fields";
 
 /**
  * Re-exported so form-local code (components, validations, transformations,
@@ -40,7 +43,7 @@ import type {
  * (possibly derived from the shared one) without touching any consumer.
  */
 export { FILESYSTEM_TYPE, FILESYSTEM_ACTION, SIZE_MODE };
-export type { SizeMode, MountPointFields, FilesystemFields, SizeFields };
+export type { MountPointFields, FilesystemFields, SizeFields };
 
 /**
  * Determines if the form is configured to reuse an existing partition.

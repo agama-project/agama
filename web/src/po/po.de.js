@@ -219,6 +219,9 @@ export default {
   "(optional)": [
     "(optional)"
   ],
+  "(port of %s)": [
+    "(Port von %s)"
+  ],
   "(step %s of %s)": [
     "(Schritt %s von %s)"
   ],
@@ -582,9 +585,6 @@ export default {
   "Cancel connection": [
     "Verbindung abbrechen"
   ],
-  "Cannot apply configuration": [
-    "Konfiguration kann nicht angewendet werden"
-  ],
   "Cannot be changed in remote installation": [
     "Kann bei der Ferninstallation nicht geändert werden"
   ],
@@ -683,14 +683,16 @@ export default {
     "Wählen Sie einen Modus aus"
   ],
   "Choose a product": [
-    "Wählen Sie ein Produkt aus",
-    "Wählen Sie aus %d verfügbaren Produkten aus"
+    "Wählen Sie ein Produkt aus"
   ],
   "Choose a volume group to define logical volumes": [
     "Wählen Sie eine Volume-Gruppe aus, um logische Volumes zu definieren"
   ],
   "Choose devices or enter their names.": [
     "Geräte auswählen oder deren Namen eingeben."
+  ],
+  "Choose from %d available products": [
+    "Wählen Sie aus %d verfügbaren Produkten aus"
   ],
   "Choose whether to enable the root account.": [
     "Auswählen, ob das root-Konto aktiviert werden soll."
@@ -837,11 +839,20 @@ export default {
   "Contrast": [
     "Kontrast"
   ],
+  "Controller": [
+    "Controller"
+  ],
+  "Copied": [
+    "Kopiert"
+  ],
+  "Copy to clipboard": [
+    "In die Zwischenablage kopieren"
+  ],
   "Copy to the clipboard": [
     "In die Zwischenablage kopieren"
   ],
-  "Could not authenticate against the server.": [
-    "Die Authentifizierung beim Server war nicht möglich."
+  "Could not authenticate against the server": [
+    "Die Authentifizierung beim Server war nicht möglich"
   ],
   "Could not log in": [
     "Anmeldung nicht möglich"
@@ -1152,14 +1163,8 @@ export default {
   "Encrypt the system": [
     "System verschlüsseln"
   ],
-  "Encrypted Device": [
-    "Verschlüsseltes Gerät"
-  ],
   "Encryption": [
     "Verschlüsselung"
-  ],
-  "Encryption Password": [
-    "Verschlüsselungspasswort"
   ],
   "Encryption is disabled": [
     "Verschlüsselung ist deaktiviert"
@@ -1169,6 +1174,9 @@ export default {
   ],
   "Encryption is enabled using TPM unlocking": [
     "Verschlüsselung ist aktiviert unter Verwendung der TPM-Entsperrung"
+  ],
+  "Encryption password": [
+    "Verschlüsselungspasswort"
   ],
   "Encryption settings": [
     "Verschlüsselungseinstellungen"
@@ -1191,15 +1199,6 @@ export default {
   "Enter a server URL": [
     "Server-URL eingeben"
   ],
-  "Enter or Tab to add": [
-    "Eingabe oder Tab zum Hinzufügen"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Eingabe oder Tab zum Hinzufügen, Rücktaste oder Entf zum Löschen, Pfeiltasten zum Navigieren"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Eingabe oder Tab zum Hinzufügen, Rücktaste oder Entf zum Löschen, Pfeiltasten zum Navigieren zwischen den Einträgen, Esc zum Beenden"
-  ],
   "Enter removes every value, Left arrow goes back to the text box.": [
     "Mit der Eingabetaste werden alle Werte gelöscht, mit dem Pfeil nach links gelangt man zum Textfeld zurück."
   ],
@@ -1217,6 +1216,15 @@ export default {
   ],
   "Enter takes a value back to the text box, Delete removes it, arrow keys move between values.": [
     "Mit der Eingabetaste wird ein Wert in das Textfeld übernommen, mit der Entf-Taste wird er gelöscht, mit den Pfeiltasten kann man zwischen den Werten wechseln."
+  ],
+  "Enter to add": [
+    "Eingabe zum Hinzufügen"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate": [
+    "Eingabe zum Hinzufügen, Rücktaste oder Entf zum Entfernen, Pfeiltasten zum Navigieren"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
+    "Eingabe zum Hinzufügen, Rücktaste oder Entf zum Entfernen, Pfeiltasten zum Navigieren zwischen den Einträgen, Esc zum Beenden"
   ],
   "Ethernet": [
     "Ethernet"
@@ -1467,7 +1475,7 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Wenn Sie sich nicht sicher sind, brechen Sie den Vorgang ab und überprüfen Sie die [Speicher]einstellungen."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
     "Wenn Sie diese Überprüfung deaktivieren möchten, geben Sie bitte „inst.ay_check=0” in der Befehlszeile des Kernels an"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
@@ -1691,7 +1699,7 @@ export default {
     "Link"
   ],
   "Link up": [
-    ""
+    "Anschließen"
   ],
   "Linux command-line with administrative privileges on the installer system.": [
     "Linux-Befehlszeile mit Administratorrechten auf dem Installationssystem."
@@ -1704,6 +1712,9 @@ export default {
   ],
   "Loading data...": [
     "Daten werden gelesen ..."
+  ],
+  "Loading terminal": [
+    "Terminal wird geladen"
   ],
   "Loading the installation repositories...": [
     "Installations-Repositorien werden geladen ..."
@@ -1944,6 +1955,9 @@ export default {
   "No DASD devices found in this machine.": [
     "In dieser Maschine wurden keine DASD-Geräte gefunden."
   ],
+  "No IP configuration for this protocol": [
+    "Keine IP-Konfiguration für dieses Protokoll"
+  ],
   "No LVM volume groups are available for selection.": [
     "Es stehen keine LVM-Volume-Gruppen zur Auswahl."
   ],
@@ -2148,8 +2162,8 @@ export default {
   "Options for partition %s": [
     "Optionen für Partition %s"
   ],
-  "Package installation failed": [
-    "Paketinstallation fehlgeschlagen"
+  "Organization": [
+    "Organisation"
   ],
   "Parent device": [
     "Übergeordnetes Gerät"
@@ -2205,9 +2219,6 @@ export default {
   "Password": [
     "Passwort"
   ],
-  "Password Required": [
-    "Passwort erforderlich"
-  ],
   "Password and SSH Public Key": [
     "Passwort und öffentlicher SSH-Schlüssel"
   ],
@@ -2225,6 +2236,9 @@ export default {
   ],
   "Password is required": [
     "Passwort ist erforderlich"
+  ],
+  "Password needed": [
+    "Passwort erforderlich"
   ],
   "Password visibility button": [
     "Schaltfläche für die Sichtbarkeit des Passworts"
@@ -2372,9 +2386,6 @@ export default {
   ],
   "Registration": [
     "Registrierung"
-  ],
-  "Registration certificate": [
-    "Registrierungszertifikat"
   ],
   "Registration code": [
     "Registrierungscode"
@@ -2846,6 +2857,9 @@ export default {
   "Target not found": [
     "Ziel nicht gefunden"
   ],
+  "Technical details": [
+    "Technische Details"
+  ],
   "Temporary name that may change after reboot or network changes": [
     "Temporärer Name, der sich nach einem Neustart oder Netzwerkänderungen ändern kann"
   ],
@@ -3160,9 +3174,6 @@ export default {
   "Unselect or activate them and try it again.": [
     "Wählen Sie sie ab oder aktivieren Sie sie und versuchen Sie es erneut."
   ],
-  "Unsupported AutoYaST elements": [
-    "Nicht unterstützte AutoYaST-Elemente"
-  ],
   "Unused space": [
     "Ungenutzter Platz"
   ],
@@ -3343,9 +3354,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "Tastaturbelegung %s wird verwendet"
-  ],
-  "Using [%s] keyboard layout": [
-    "Tastaturbelegung [%s] wird verwendet"
   ],
   "Using a hashed password.": [
     "Verwendung eines gehashten Passworts."

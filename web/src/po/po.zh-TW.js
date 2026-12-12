@@ -531,9 +531,6 @@ export default {
   "Cancel connection": [
     "取消連接"
   ],
-  "Cannot apply configuration": [
-    "無法套用組態"
-  ],
   "Cannot be changed in remote installation": [
     "無法在遠端安裝中變更"
   ],
@@ -629,9 +626,6 @@ export default {
   ],
   "Choose a mode": [
     "選取模式"
-  ],
-  "Choose a product": [
-    "從 %d 個可用產品中選取"
   ],
   "Choose a volume group to define logical volumes": [
     "選取要定義邏輯磁碟區的磁碟區群組"
@@ -774,11 +768,11 @@ export default {
   "Contrast": [
     "對比度"
   ],
+  "Copied": [
+    ""
+  ],
   "Copy to the clipboard": [
     "複製到剪貼簿"
-  ],
-  "Could not authenticate against the server.": [
-    "無法向伺服器完成驗證。"
   ],
   "Could not log in": [
     "無法登入"
@@ -1080,14 +1074,8 @@ export default {
   "Encrypt the system": [
     "加密系統"
   ],
-  "Encrypted Device": [
-    "加密的裝置"
-  ],
   "Encryption": [
     "加密"
-  ],
-  "Encryption Password": [
-    "加密密碼"
   ],
   "Encryption is disabled": [
     "已停用加密功能"
@@ -1118,15 +1106,6 @@ export default {
   ],
   "Enter a server URL": [
     "輸入伺服器 URL"
-  ],
-  "Enter or Tab to add": [
-    "按 Enter 或 Tab 鍵可新增項目"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "按 Enter 或 Tab 鍵可新增項目，按 Backspace 或 Delete 鍵可移除項目，按方向鍵可導覽項目"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "按 Enter 或 Tab 鍵可新增項目，按 Backspace 或 Delete 鍵可移除項目，按方向鍵可導覽項目，按 Escape 鍵可結束"
   ],
   "Enter removes every value, Left arrow goes back to the text box.": [
     ""
@@ -1183,7 +1162,7 @@ export default {
     "FAT"
   ],
   "Failed": [
-    ""
+    "失敗"
   ],
   "Failed to calculate a storage layout": [
     "無法計算儲存配置"
@@ -1382,9 +1361,6 @@ export default {
   ],
   "If unsure, cancel and review [storage] settings.": [
     "如果存在疑問，請取消並檢查[儲存]設定。"
-  ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "若要停用此項檢查，請在核心指令列中指定 \"inst.ay_check=0\""
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "包含 %1$d 個額外模式，需要 %2$s"
@@ -2052,9 +2028,6 @@ export default {
   "Options for partition %s": [
     "分割區 %s 的選項"
   ],
-  "Package installation failed": [
-    "安裝套件失敗"
-  ],
   "Parent device": [
     "父裝置"
   ],
@@ -2108,9 +2081,6 @@ export default {
   ],
   "Password": [
     "密碼"
-  ],
-  "Password Required": [
-    "需要密碼"
   ],
   "Password and SSH Public Key": [
     "密碼和 SSH 公用金鑰"
@@ -2276,9 +2246,6 @@ export default {
   ],
   "Registration": [
     "註冊"
-  ],
-  "Registration certificate": [
-    "註冊證書"
   ],
   "Registration code": [
     "註冊代碼"
@@ -2716,7 +2683,7 @@ export default {
     "TPM 封存需要直接將新系統開機才能進行。"
   ],
   "Tab": [
-    ""
+    "標籤"
   ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "請花點時間檢查下方安裝設定，並根據需要予以調整。"
@@ -3006,6 +2973,9 @@ export default {
   "Unable to modify the settings": [
     "無法修改設定"
   ],
+  "Unavailable": [
+    "無法使用"
+  ],
   "Unexpected error": [
     "非預期的錯誤"
   ],
@@ -3023,9 +2993,6 @@ export default {
   ],
   "Unselect or activate them and try it again.": [
     "請將其取消選取或啟用，然後重試。"
-  ],
-  "Unsupported AutoYaST elements": [
-    "不受支援的 AutoYaST 元素"
   ],
   "Unused space": [
     "未使用的空間"
@@ -3203,9 +3170,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "使用 %s 鍵盤配置"
-  ],
-  "Using [%s] keyboard layout": [
-    "使用 [%s] 鍵盤配置"
   ],
   "Using a hashed password.": [
     "正在使用經過雜湊處理的密碼。"

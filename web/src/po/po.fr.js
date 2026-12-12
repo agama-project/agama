@@ -549,9 +549,6 @@ export default {
   "Cancel connection": [
     "Annuler connexion"
   ],
-  "Cannot apply configuration": [
-    "Impossible d'appliquer la configuration"
-  ],
   "Cannot be changed in remote installation": [
     "Ne peut être modifié dans l'installation à distance"
   ],
@@ -648,10 +645,6 @@ export default {
   ],
   "Choose a mode": [
     "Choisir un mode"
-  ],
-  "Choose a product": [
-    "Choisir un produit",
-    "Choisir parmi %d produits disponibles"
   ],
   "Choose a volume group to define logical volumes": [
     "Choisissez un groupe de volumes pour définir des volumes logiques"
@@ -798,11 +791,11 @@ export default {
   "Contrast": [
     "Contraste"
   ],
+  "Copied": [
+    ""
+  ],
   "Copy to the clipboard": [
     "Copier dans le presse-papiers"
-  ],
-  "Could not authenticate against the server.": [
-    "Impossible de s'authentifier auprès du serveur."
   ],
   "Could not log in": [
     "Impossible de se connecter"
@@ -1107,14 +1100,8 @@ export default {
   "Encrypt the system": [
     "Chiffrer le système"
   ],
-  "Encrypted Device": [
-    "Appareil chiffré"
-  ],
   "Encryption": [
     "Chiffrage"
-  ],
-  "Encryption Password": [
-    "Mot de passe de chiffrement"
   ],
   "Encryption is disabled": [
     "Le chiffrement est désactivé"
@@ -1145,15 +1132,6 @@ export default {
   ],
   "Enter a server URL": [
     "Spécifier une URL de serveur"
-  ],
-  "Enter or Tab to add": [
-    "Entrée ou Tab pour ajouter"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Entrée ou Tab pour ajouter, Retour arrière ou Supprimer pour retirer, touches fléchées pour naviguer"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Entrée ou Tab pour ajouter, Retour arrière ou Supprimer pour retirer, touches fléchées pour parcourir les entrées, Échap pour quitter"
   ],
   "Enter removes every value, Left arrow goes back to the text box.": [
     ""
@@ -1412,9 +1390,6 @@ export default {
   ],
   "If unsure, cancel and review [storage] settings.": [
     "En cas de doute, annulez et examinze les paramètres [stockage]."
-  ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Si vous voulez désactiver cette vérification, veuillez spécifier \"inst.ay_check=0\" en ligne de commande des noyaux"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Comprend %1$d modèle supplémentaire. Requiert %2$s",
@@ -2085,9 +2060,6 @@ export default {
   "Options for partition %s": [
     "Options pour partition %s"
   ],
-  "Package installation failed": [
-    "L'installation du paquet a échoué"
-  ],
   "Parent device": [
     "Périphérique parent"
   ],
@@ -2141,9 +2113,6 @@ export default {
   ],
   "Password": [
     "Mot de passe"
-  ],
-  "Password Required": [
-    "Mot de passe requis"
   ],
   "Password and SSH Public Key": [
     "Mot de passe et clé publique SSH"
@@ -2309,9 +2278,6 @@ export default {
   ],
   "Registration": [
     "Enregistrement"
-  ],
-  "Registration certificate": [
-    "Certificat d'enregistrement"
   ],
   "Registration code": [
     "Code d'inscription"
@@ -2754,7 +2720,7 @@ export default {
     "Le cryptage via TPM impose que le nouveau système soit démarré directement."
   ],
   "Tab": [
-    ""
+    "Tab"
   ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "Prenez un moment pour examiner les paramètres d’installation ci-dessous et les ajuster si nécessaire."
@@ -3052,6 +3018,9 @@ export default {
   "Unable to modify the settings": [
     "Impossible de modifier les paramètres"
   ],
+  "Unavailable": [
+    "Non disponible"
+  ],
   "Unexpected error": [
     "Erreur inattendue"
   ],
@@ -3069,9 +3038,6 @@ export default {
   ],
   "Unselect or activate them and try it again.": [
     "Désélectionnez ou activez-les puis réessayez."
-  ],
-  "Unsupported AutoYaST elements": [
-    "Éléments AutoYaST non pris en charge"
   ],
   "Unused space": [
     "Espace inutilisé"
@@ -3250,9 +3216,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "Utilisation de la disposition du clavier %s"
-  ],
-  "Using [%s] keyboard layout": [
-    "Utilisation de la disposition du clavier [%s]"
   ],
   "Using a hashed password.": [
     "En utilisant un mot de passe haché."
