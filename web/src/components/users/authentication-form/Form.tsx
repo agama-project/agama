@@ -27,6 +27,7 @@ import { useConfig, useUpdateConfig } from "~/hooks/model/config";
 import { useFormSubmit } from "~/hooks/use-form-submit";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { anyFieldChanged, mergeFormDefaults, useAppForm } from "~/hooks/form";
+import { useGoBack } from "~/hooks/navigation";
 import { _ } from "~/i18n";
 
 import FirstUserFields from "./FirstUserFields";
@@ -190,6 +191,8 @@ type AuthenticationFormProps = {
  * - First user: optionally define a first user with admin privileges
  * - Root authentication: choose authentication mode (none, password, SSH key, or both)
  *
+ * After a successful submit, or when nothing changed, it leaves the page.
+ *
  * ## Patterns Used
  *
  * ### withFrozenQuery (see withFrozenQuery.tsx)
@@ -203,10 +206,8 @@ type AuthenticationFormProps = {
  * user was editing.
  *
  * ### useFormSubmit (see useFormSubmit.tsx)
- * Encapsulates the submit lifecycle for forms that stay mounted:
- * - Deferred form.reset() after submit (workaround for TanStack Form #1681)
- * - Success/info alert via refs + Subscribe (no extra re-renders)
- * - Clean > dirty transition tracking to hide alert when user edits again
+ * Encapsulates the submit lifecycle: the validation error alert, via refs +
+ * Subscribe (no extra re-renders), and server errors as form-level errors.
  *
  * ### Field validation
  * Stays in useAppForm's validators.onSubmitAsync where TanStack Form expects it.
@@ -214,6 +215,7 @@ type AuthenticationFormProps = {
  */
 function AuthenticationForm({ user, root }: AuthenticationFormProps) {
   const updateConfig = useUpdateConfig();
+  const goBack = useGoBack();
 
   // useFormSubmit is initialized before useAppForm so we can pass onSubmitAsync
   // directly into the validators option — no mutation, no two-phase wiring.
@@ -235,6 +237,7 @@ function AuthenticationForm({ user, root }: AuthenticationFormProps) {
         .then(() => ({ patched: true as const }))
         .catch(({ message }) => ({ error: message }));
     },
+    onSuccess: goBack,
   });
 
   const form = useAppForm({
@@ -266,7 +269,7 @@ function AuthenticationForm({ user, root }: AuthenticationFormProps) {
           }
         </form.Subscribe>
 
-        {/* Success / no-changes / validation error alerts — managed by useFormSubmit */}
+        {/* Validation error alert, managed by useFormSubmit */}
         <AlertSubscribe form={form} />
 
         <FirstUserFields form={form} />

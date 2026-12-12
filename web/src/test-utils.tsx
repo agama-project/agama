@@ -551,8 +551,32 @@ const getAnnouncements = (): string[] =>
  */
 const outsideLiveRegions = { ignore: "[aria-live], script, style" };
 
+/**
+ * Sets the index of the current entry in the browser's Navigation API history,
+ * which jsdom does not provide. An index above 0 means there is an earlier
+ * page to go back to; `undefined` removes the API, as in browsers without it.
+ *
+ * @example
+ * ```ts
+ * mockHistoryIndex(1);
+ * afterEach(() => mockHistoryIndex(undefined));
+ * ```
+ */
+const mockHistoryIndex = (index: number | undefined) => {
+  if (index === undefined) {
+    delete (window as { navigation?: unknown }).navigation;
+    return;
+  }
+
+  Object.defineProperty(window, "navigation", {
+    value: { currentEntry: { index } },
+    configurable: true,
+  });
+};
+
 export {
   plainRender,
+  mockHistoryIndex,
   installerRender,
   installerRenderHook,
   createCallbackMock,

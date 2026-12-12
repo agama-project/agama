@@ -170,7 +170,6 @@ function LogicalVolumeFormContent({
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit<
     typeof defaultOptions.defaultValues
   >({
-    scrollOnSuccess: false,
     onSubmit: async (values) => {
       const payload = buildPayload(values);
 

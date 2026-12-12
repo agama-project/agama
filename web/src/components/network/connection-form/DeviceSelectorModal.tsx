@@ -251,6 +251,7 @@ export default function DeviceSelectorModal({
           allowSelectAll={isMultiple}
           sortedBy={sortedBy}
           updateSorting={setSortedBy}
+          contentAlignment="centerSelection"
         />
       </Stack>
     </Popup>

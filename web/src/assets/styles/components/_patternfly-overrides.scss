@@ -325,11 +325,21 @@ label.pf-m-disabled + .pf-v6-c-check__description {
 }
 
 .pf-v6-c-data-list li.pf-m-clickable {
-  --pf-v6-c-data-list__item--hover--BackgroundColor: var(--agm-t--action--background--color--hover);
+  --pf-v6-c-data-list__item--hover--BackgroundColor: var(
+    --agm-t--row--background--color--hover,
+    var(--agm-t--action--background--color--hover)
+  );
 }
 
 .pf-v6-c-modal-box {
   --pf-v6-c-modal-box__header--Gap: var(--pf-t--global--spacer--xs);
+
+  // Tables, tab bars and other components use the primary background color,
+  // while the modal box (the dialog) uses the floating one. Matching them
+  // avoids darker bands inside dialogs in dark and high contrast themes.
+  --pf-t--global--background--color--primary--default: var(
+    --pf-t--global--background--color--floating--default
+  );
 
   // Space between the footer buttons. By default it is PatternFly's gap
   // between actions, the same one alerts, cards, empty states and toolbars
@@ -480,13 +490,42 @@ label.pf-m-disabled + .pf-v6-c-check__description {
 // which is not the case for Agama tables. Hence this custom CSS to get the
 // visual feedback without the misleading affordance.
 //
-// Group title rows (agm-table-group__title-row) never light up.
-.pf-v6-c-table tbody tr:not(.agm-table-group__title-row):hover,
-.pf-v6-c-table tbody tr:not(.agm-table-group__title-row):has(:focus-visible),
+// Group title rows (agm-table-group__title-row) never light up, and selected
+// rows keep their color so the pointer never seems to clear a selection.
+.pf-v6-c-table tbody tr:not(.agm-table-group__title-row, .pf-m-selected):hover,
+.pf-v6-c-table tbody tr:not(.agm-table-group__title-row, .pf-m-selected):has(:focus-visible),
 .pf-v6-c-table
   tbody
-  tr:not(.agm-table-group__title-row):has(.pf-v6-c-menu-toggle[aria-expanded="true"]) {
-  background-color: var(--agm-t--action--background--color--hover);
+  tr:not(.agm-table-group__title-row, .pf-m-selected):has(
+    .pf-v6-c-menu-toggle[aria-expanded="true"]
+  ) {
+  background-color: var(
+    --agm-t--row--background--color--hover,
+    var(--agm-t--action--background--color--hover)
+  );
+}
+
+// Selected rows (e.g. a checked radio or an open entry) get their own color,
+// set through the table variables since the global behind them is shared with
+// buttons and menu items.
+.pf-v6-c-table {
+  --pf-v6-c-table__tr--m-selected--BackgroundColor: var(--agm-t--row--background--color--selected);
+}
+
+// A bar at the inline start tells selected rows apart from highlighted ones
+// when their colors are close. An inset shadow takes no room, so nothing shifts
+// (a pseudo-element on the row would become a cell). An empty first cell, the
+// expand toggle placeholder, has no width, so the bar goes on the next one.
+.pf-v6-c-table tbody tr.pf-m-selected > :is(:first-child:not(:empty), :first-child:empty + *) {
+  --agm-row-selected-bar: 3px;
+
+  box-shadow: inset var(--agm-row-selected-bar) 0 0
+    var(--agm-t--row--border--color--selected, var(--pf-t--global--color--brand--default));
+
+  &:dir(rtl) {
+    box-shadow: inset calc(var(--agm-row-selected-bar) * -1) 0 0
+      var(--agm-t--row--border--color--selected, var(--pf-t--global--color--brand--default));
+  }
 }
 
 // A list with an entry pinned to its foot scrolls a little further, so bringing

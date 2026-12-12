@@ -1,4 +1,47 @@
 -------------------------------------------------------------------
+Thu Dec 11 17:36:18 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Close the storage device selector without changing anything when
+  keeping the current device (gh#agama-project/agama#4370).
+
+-------------------------------------------------------------------
+Fri Dec 11 16:24:52 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Go back to the previous page after saving the localization,
+  system or authentication settings (gh#agama-project/agama#4355,
+  gh#agama-project/agama#4376).
+
+-------------------------------------------------------------------
+Fri Dec 11 13:38:18 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Mark the selected rows of selection tables with a tint and a bar,
+  and center the radio in network and storage selectors
+  (gh#agama-project/agama#4369).
+
+-------------------------------------------------------------------
+Fri Dec 11 12:59:23 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Rework the encryption page (gh#agama-project/agama#4373).
+
+-------------------------------------------------------------------
+Fri Dec 11 12:48:47 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Paint tables and tab bars in dialogs with the dialog color in dark
+  and high contrast themes (gh#agama-project/agama#4371).
+
+-------------------------------------------------------------------
+Fri Dec 11 12:43:17 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
+
+- Fixed a bug when reusing a partition or logical volume under some
+  circumstances (gh#agama-project/agama#4379).
+
+-------------------------------------------------------------------
+Wed Dec 9 17:37:39 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let products color highlighted table rows, and highlight rows
+  in high contrast themes (gh#agama-project/agama#4366).
+
+-------------------------------------------------------------------
 Wed Dec  9 14:30:21 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
 
 - Revamp the interface of the storage section (bsc#1291148,

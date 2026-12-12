@@ -164,6 +164,9 @@
   --agm-t--brand--text--color: #47190d;
   --agm-t--link--color: #bd3314; /* also used by link-style buttons, e.g. headings */
   --agm-t--action--background--color--hover: #ffefe9; /* hover / selection */
+  --agm-t--row--background--color--hover: #f5f5f5; /* highlighted rows (defaults to a fainter action hover) */
+  --agm-t--row--background--color--selected: #fff3ee; /* selected rows, e.g. a checked radio or an open entry */
+  --agm-t--row--border--color--selected: #bd3314; /* bar at their start (defaults to the brand color; transparent drops it) */
   --agm-t--focus--color: #fe7c3f; /* keyboard focus ring */
   --agm-t--focus--separator--color: #fff; /* hairline between the ring and a button fill (defaults to the surface) */
 
@@ -202,6 +205,9 @@
   --agm-t--brand--text--color: #47190d;
   --agm-t--link--color: #ffb184;
   --agm-t--action--background--color--hover: #3a2a1e;
+  --agm-t--row--background--color--hover: #2f2f2f;
+  --agm-t--row--background--color--selected: #47190d;
+  --agm-t--row--border--color--selected: #fe7c3f;
   --agm-t--focus--color: #fe7c3f;
   --agm-t--focus--separator--color: #1d1d1d;
 

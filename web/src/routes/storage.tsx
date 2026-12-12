@@ -23,7 +23,7 @@
 import React from "react";
 import { Route } from "~/types/routes";
 import BootSelectionPage from "~/components/storage/BootSelectionPage";
-import EncryptionSettingsPage from "~/components/storage/EncryptionSettingsPage";
+import EncryptionForm from "~/components/storage/encryption-form/Form";
 import StoragePage from "~/components/storage/StoragePage";
 import ISCSIPage from "~/components/storage/ISCSIPage";
 import FormattableDeviceForm from "~/components/storage/formattable-device-form/Form";
@@ -56,7 +56,7 @@ const routes = (): Route => ({
     },
     {
       path: PATHS.editEncryption,
-      element: <EncryptionSettingsPage />,
+      element: <EncryptionForm />,
     },
     {
       path: PATHS.formatDevice,
