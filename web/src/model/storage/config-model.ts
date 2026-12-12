@@ -54,6 +54,106 @@ function usedMountPaths(config: ConfigModel.Config): string[] {
   ];
 }
 
+/**
+ * What holds a mount path in the config, located the way the storage forms
+ * address it (`index` is the position in its collection):
+ *
+ * - "newPartition": a partition to be created on the device `deviceName`.
+ * - "existingPartition": the partition `partitionName`, reused on `deviceName`.
+ * - "newLogicalVolume": a logical volume to be created in the volume group
+ *   `deviceName`.
+ * - "existingLogicalVolume": the logical volume `logicalVolumeName`, reused in
+ *   the volume group `deviceName`.
+ * - "device": the whole drive or RAID `deviceName`, formatted with it.
+ */
+type MountPathHolder =
+  | {
+      kind: "newPartition";
+      collection: Partitionable.CollectionName;
+      index: number;
+      deviceName: string;
+    }
+  | {
+      kind: "existingPartition";
+      collection: Partitionable.CollectionName;
+      index: number;
+      deviceName: string;
+      partitionName: string;
+    }
+  | {
+      kind: "newLogicalVolume";
+      index: number;
+      deviceName: string;
+    }
+  | {
+      kind: "existingLogicalVolume";
+      index: number;
+      deviceName: string;
+      logicalVolumeName: string;
+    }
+  | {
+      kind: "device";
+      collection: Partitionable.CollectionName;
+      index: number;
+      deviceName: string;
+    };
+
+/** Finds what holds the given mount path, or null when nothing does. */
+function findMountPathHolder(
+  config: ConfigModel.Config,
+  mountPath: string,
+): MountPathHolder | null {
+  for (const collection of ["drives", "mdRaids"] as const) {
+    const devices = config[collection] || [];
+    for (const [index, device] of devices.entries()) {
+      const at = { collection, index, deviceName: device.name };
+      if (device.mountPath === mountPath) return { kind: "device", ...at };
+
+      const held = (device.partitions || []).find((p) => p.mountPath === mountPath);
+      if (!held) continue;
+      return held.name
+        ? { kind: "existingPartition", ...at, partitionName: held.name }
+        : { kind: "newPartition", ...at };
+    }
+  }
+
+  for (const [index, group] of (config.volumeGroups || []).entries()) {
+    const held = (group.logicalVolumes || []).find((l) => l.mountPath === mountPath);
+    if (!held) continue;
+    const at = { index, deviceName: group.vgName };
+    return held.name
+      ? { kind: "existingLogicalVolume", ...at, logicalVolumeName: held.name }
+      : { kind: "newLogicalVolume", ...at };
+  }
+
+  return null;
+}
+
+/**
+ * Frees the mount path the same way "Stop using" does in the UI:
+ *
+ * - A new partition or logical volume is dropped.
+ * - A reused partition or logical volume is no longer used by the new system.
+ * - A whole device is no longer formatted.
+ *
+ * Returns the config unchanged when nothing holds the mount path.
+ */
+function releaseMountPath(config: ConfigModel.Config, mountPath: string): ConfigModel.Config {
+  const holder = findMountPathHolder(config, mountPath);
+  if (!holder) return config;
+
+  switch (holder.kind) {
+    case "device":
+      return partitionable.setFilesystem(config, holder.collection, holder.index, {});
+    case "newLogicalVolume":
+    case "existingLogicalVolume":
+      return logicalVolume.remove(config, holder.deviceName, mountPath);
+    case "newPartition":
+    case "existingPartition":
+      return partition.remove(config, holder.collection, holder.index, mountPath);
+  }
+}
+
 function isTargetDevice(config: ConfigModel.Config, deviceName: string): boolean {
   const targetDevices = (config.volumeGroups || []).flatMap((v) => v.targetDevices || []);
   return targetDevices.includes(deviceName);
@@ -120,6 +220,8 @@ function isGrub2WithTpm(config: ConfigModel.Config): boolean {
 export default {
   clone,
   usedMountPaths,
+  findMountPathHolder,
+  releaseMountPath,
   isTargetDevice,
   setEncryption,
   devices,
@@ -138,4 +240,4 @@ export default {
   getBootloader,
   isGrub2WithTpm,
 };
-export type { ConfigModel, Data, Partitionable, DeviceCollection };
+export type { ConfigModel, Data, Partitionable, DeviceCollection, MountPathHolder };

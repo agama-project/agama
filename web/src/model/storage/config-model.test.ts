@@ -77,6 +77,129 @@ describe("configModel", () => {
     });
   });
 
+  describe("findMountPathHolder", () => {
+    const config: ConfigModel.Config = {
+      drives: [
+        {
+          name: "/dev/sda",
+          partitions: [{ mountPath: "/" }, { name: "/dev/sda2", mountPath: "/home" }],
+        },
+        { name: "/dev/sdb", mountPath: "/srv" },
+      ],
+      mdRaids: [{ name: "/dev/md0", partitions: [{ mountPath: "/data" }] }],
+      volumeGroups: [
+        {
+          vgName: "system",
+          targetDevices: [],
+          logicalVolumes: [{ mountPath: "/var" }, { name: "/dev/system/opt", mountPath: "/opt" }],
+        },
+      ],
+    };
+
+    it("finds a new partition, with where it is", () => {
+      expect(configModel.findMountPathHolder(config, "/")).toEqual({
+        kind: "newPartition",
+        collection: "drives",
+        index: 0,
+        deviceName: "/dev/sda",
+      });
+    });
+
+    it("finds a reused partition by its name", () => {
+      expect(configModel.findMountPathHolder(config, "/home")).toMatchObject({
+        kind: "existingPartition",
+        partitionName: "/dev/sda2",
+      });
+    });
+
+    it("finds a partition on a RAID", () => {
+      expect(configModel.findMountPathHolder(config, "/data")).toMatchObject({
+        kind: "newPartition",
+        collection: "mdRaids",
+        deviceName: "/dev/md0",
+      });
+    });
+
+    it("finds a whole formatted device", () => {
+      expect(configModel.findMountPathHolder(config, "/srv")).toEqual({
+        kind: "device",
+        collection: "drives",
+        index: 1,
+        deviceName: "/dev/sdb",
+      });
+    });
+
+    it("finds a new logical volume", () => {
+      expect(configModel.findMountPathHolder(config, "/var")).toMatchObject({
+        kind: "newLogicalVolume",
+        index: 0,
+        deviceName: "system",
+      });
+    });
+
+    it("finds a reused logical volume by its name", () => {
+      expect(configModel.findMountPathHolder(config, "/opt")).toMatchObject({
+        kind: "existingLogicalVolume",
+        deviceName: "system",
+        logicalVolumeName: "/dev/system/opt",
+      });
+    });
+
+    it("returns null when nothing holds the mount path", () => {
+      expect(configModel.findMountPathHolder(config, "/tmp")).toBeNull();
+    });
+  });
+
+  describe("releaseMountPath", () => {
+    const config: ConfigModel.Config = {
+      drives: [
+        {
+          name: "/dev/sda",
+          spacePolicy: "delete",
+          partitions: [{ mountPath: "/" }, { name: "/dev/sda2", mountPath: "/home" }],
+        },
+        { name: "/dev/sdb", mountPath: "/srv" },
+      ],
+      volumeGroups: [
+        {
+          vgName: "system",
+          targetDevices: [],
+          logicalVolumes: [{ mountPath: "/var" }, { name: "/dev/system/opt", mountPath: "/opt" }],
+        },
+      ],
+    };
+
+    it("drops a new partition", () => {
+      const released = configModel.releaseMountPath(config, "/");
+      expect(configModel.usedMountPaths(released)).not.toContain("/");
+    });
+
+    it("stops using a reused partition", () => {
+      const released = configModel.releaseMountPath(config, "/home");
+      expect(released.drives[0].partitions.map((p) => p.mountPath)).toEqual(["/"]);
+    });
+
+    it("drops a new logical volume", () => {
+      const released = configModel.releaseMountPath(config, "/var");
+      expect(released.volumeGroups[0].logicalVolumes.map((l) => l.mountPath)).toEqual(["/opt"]);
+    });
+
+    it("stops using a reused logical volume", () => {
+      const released = configModel.releaseMountPath(config, "/opt");
+      expect(released.volumeGroups[0].logicalVolumes.map((l) => l.mountPath)).toEqual(["/var"]);
+    });
+
+    it("stops formatting a whole device", () => {
+      const released = configModel.releaseMountPath(config, "/srv");
+      expect(released.drives[1]).toEqual({ name: "/dev/sdb" });
+    });
+
+    it("does not change the given config", () => {
+      configModel.releaseMountPath(config, "/");
+      expect(configModel.usedMountPaths(config)).toContain("/");
+    });
+  });
+
   describe("isTargetDevice", () => {
     it("returns true when device is in volumeGroup targetDevices", () => {
       const config: ConfigModel.Config = {
