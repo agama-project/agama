@@ -28,7 +28,6 @@ import PackageErrorQuestion from "~/components/questions/PackageErrorQuestion";
 import UnsupportedAutoYaST from "~/components/questions/UnsupportedAutoYaST";
 import RegistrationCertificateQuestion from "~/components/questions/RegistrationCertificateQuestion";
 import LoadConfigRetryQuestion from "~/components/questions/LoadConfigRetryQuestion";
-import StorageCommitErrorQuestion from "~/components/questions/StorageCommitErrorQuestion";
 import AutoinstallErrorQuestion from "~/components/questions/AutoinstallErrorQuestion";
 import { useQuestions, useQuestionsChanges } from "~/hooks/model/question";
 import { patchQuestion } from "~/api";
