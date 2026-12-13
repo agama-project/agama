@@ -146,14 +146,15 @@ impl UserQuestions {
             _ => (problem.details(), String::new()),
         };
 
-        let question_spec = QuestionSpec::new("AutoinstallNotStarted", &question_text, "loadConfigError")
-            .with_data(&[
-                ("details", &details),
-                ("error", &details),
-                ("issues", &issues_json),
-            ])
-            .with_action_ids(&["Ok"])
-            .with_default_action("Ok");
+        let question_spec =
+            QuestionSpec::new("AutoinstallNotStarted", &question_text, "loadConfigError")
+                .with_data(&[
+                    ("details", &details),
+                    ("error", &details),
+                    ("issues", &issues_json),
+                ])
+                .with_action_ids(&["Ok"])
+                .with_default_action("Ok");
 
         let question = self.questions.create_question(&question_spec).await?;
         let _answer = self.questions.get_answer(question.id).await?;
