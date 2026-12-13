@@ -146,7 +146,7 @@ impl UserQuestions {
             _ => (problem.details(), String::new()),
         };
 
-        let question_spec = QuestionSpec::new(&question_text, "autoinstallError")
+        let question_spec = QuestionSpec::new("AutoinstallNotStarted", &question_text, "loadConfigError")
             .with_data(&[
                 ("details", &details),
                 ("error", &details),
