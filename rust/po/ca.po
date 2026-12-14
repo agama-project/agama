@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:16+0000\n"
+"POT-Creation-Date: 2026-12-11 09:59+0000\n"
 "PO-Revision-Date: 2026-11-25 21:14+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -1124,11 +1124,11 @@ msgstr "Error:"
 msgid "Details:"
 msgstr "Detalls:"
 
-#: agama-utils/src/api/question.rs:342 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:344 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "No"
 
-#: agama-utils/src/api/question.rs:342 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:344 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Sí"
 

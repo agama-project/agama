@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:16+0000\n"
+"POT-Creation-Date: 2026-12-11 09:59+0000\n"
 "PO-Revision-Date: 2026-07-24 18:12+0000\n"
 "Last-Translator: Samanta Magalhaes <samanta_texttrans@outlook.com>\n"
 "Language-Team: Portuguese (Brazil) <https://l10n.opensuse.org/projects/agama/"
-"agama-rust-master/pt_BR/>\n"
+"agama-rust-sle-16-1/pt_BR/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1115,11 +1115,11 @@ msgstr "Erro:"
 msgid "Details:"
 msgstr "Detalhes:"
 
-#: agama-utils/src/api/question.rs:342 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:344 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Não"
 
-#: agama-utils/src/api/question.rs:342 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:344 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Sim"
 
