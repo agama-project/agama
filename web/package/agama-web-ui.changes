@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec 14 19:48:42 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Improve the styling of the product logo, also allowing themes to
+  influence its aspect ratio (gh#agama-project/agama#4387).
+
+-------------------------------------------------------------------
 Mon Dec 14 19:41:44 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Stop the header blinking on every page change in dark mode for

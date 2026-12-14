@@ -80,14 +80,6 @@ describe("ProductLogo", () => {
     expect(img).toHaveStyle({ width: "120px" });
   });
 
-  it("applies the themeable vertical align and max size roles", () => {
-    plainRender(<ProductLogo product={product} />);
-
-    const img = screen.getByRole("img", { hidden: true });
-    expect(img.style.verticalAlign).toBe("var(--agm-t--logo--align, middle)");
-    expect(img.style.maxInlineSize).toBe("var(--agm-t--logo--max-size, none)");
-  });
-
   describe("on the dark theme", () => {
     beforeEach(() => {
       mockIsDark = true;
