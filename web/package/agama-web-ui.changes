@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 14 14:52:57 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Go up to the storage or network page after saving one of their
+  forms when there is no earlier page to go back to
+  (gh#agama-project/agama#4376, gh#agama-project/agama#4394).
+
+-------------------------------------------------------------------
 Thu Dec 11 17:36:18 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Close the storage device selector without changing anything when
