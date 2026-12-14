@@ -21,7 +21,7 @@
  */
 
 import React, { useMemo } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams } from "react-router";
 import { ActionGroup, Alert, Form } from "@patternfly/react-core";
 import Page from "~/components/layout/Page";
 import ResourceNotFound from "~/components/core/ResourceNotFound";
@@ -29,6 +29,7 @@ import NestedContent from "~/components/core/NestedContent";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { useAppForm, mergeFormDefaults } from "~/hooks/form";
 import { useFormSubmit } from "~/hooks/use-form-submit";
+import { useGoBack } from "~/hooks/navigation";
 import {
   useConfigModel,
   useAddLogicalVolume,
@@ -128,7 +129,7 @@ function LogicalVolumeFormContent({
 }: LogicalVolumeFormContentQuery) {
   const { id, deviceName } = useParams();
   const volumeGroupIndex = Number(id);
-  const navigate = useNavigate();
+  const goBack = useGoBack();
   const addLogicalVolume = useAddLogicalVolume();
   const editLogicalVolume = useEditLogicalVolume();
 
@@ -153,12 +154,12 @@ function LogicalVolumeFormContent({
           addLogicalVolume(volumeGroupIndex, payload);
         }
 
-        navigate(-1);
         return { patched: true as const };
       } catch (error) {
         return { error: error instanceof Error ? error.message : String(error) };
       }
     },
+    onSuccess: goBack,
   });
 
   const form = useAppForm({

@@ -21,7 +21,7 @@
  */
 
 import React, { useMemo } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams } from "react-router";
 import { ActionGroup, Alert, Form } from "@patternfly/react-core";
 import Page from "~/components/layout/Page";
 import ResourceNotFound from "~/components/core/ResourceNotFound";
@@ -29,6 +29,7 @@ import NestedContent from "~/components/core/NestedContent";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { useAppForm, mergeFormDefaults } from "~/hooks/form";
 import { useFormSubmit } from "~/hooks/use-form-submit";
+import { useGoBack } from "~/hooks/navigation";
 import { useConfigModel, useSetFilesystem } from "~/hooks/model/storage/config-model";
 import configModel from "~/model/storage/config-model";
 import { createPartitionableLocation } from "~/components/storage/utils";
@@ -94,7 +95,7 @@ function FormattableDeviceFormContent({
   // Route params and mutations are not frozen: they don't feed defaultValues
   // and must always reflect the current state.
   const { collection, index } = useParams();
-  const navigate = useNavigate();
+  const goBack = useGoBack();
   const setFilesystem = useSetFilesystem();
 
   // Mount points already in use, excluding the current one when editing.
@@ -117,12 +118,12 @@ function FormattableDeviceFormContent({
 
       try {
         setFilesystem(location.collection, location.index, payload);
-        navigate(-1);
         return { patched: true as const };
       } catch (error) {
         return { error: error instanceof Error ? error.message : String(error) };
       }
     },
+    onSuccess: goBack,
   });
 
   const form = useAppForm({

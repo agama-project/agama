@@ -22,7 +22,7 @@
 
 import React from "react";
 import { screen, waitFor } from "@testing-library/react";
-import { installerRender, mockParams } from "~/test-utils";
+import { installerRender, mockHistoryIndex, mockNavigateFn, mockParams } from "~/test-utils";
 import PartitionForm from "./Form";
 
 // Mock scrollTo which is not available in jsdom
@@ -136,6 +136,10 @@ describe("PartitionForm", () => {
     };
   });
 
+  afterEach(() => {
+    mockHistoryIndex(undefined);
+  });
+
   describe("when creating a new partition", () => {
     it("renders partition configuration fields", () => {
       installerRender(<PartitionForm />);
@@ -185,7 +189,8 @@ describe("PartitionForm", () => {
       );
     });
 
-    it("calls addPartition on successful submission", async () => {
+    it("calls addPartition on successful submission and goes back", async () => {
+      mockHistoryIndex(1);
       const { user } = installerRender(<PartitionForm />);
       await user.type(screen.getByLabelText("Mount point"), "/home");
       await user.click(screen.getByRole("button", { name: "Accept" }));
@@ -196,6 +201,7 @@ describe("PartitionForm", () => {
           expect.objectContaining({ mountPath: "/home" }),
         );
       });
+      expect(mockNavigateFn).toHaveBeenCalledWith(-1);
     });
   });
 
@@ -589,6 +595,7 @@ describe("PartitionForm", () => {
       await user.type(screen.getByLabelText("Mount point"), "/home");
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await screen.findByText("Failed to add partition");
+      expect(mockNavigateFn).not.toHaveBeenCalled();
     });
   });
 });
