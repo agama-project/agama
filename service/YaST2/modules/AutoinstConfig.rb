@@ -11,13 +11,12 @@
 require "yast"
 
 module Yast
-  import "ServicesManagerTarget"
-
   class AutoinstConfigClass < Module
     attr_reader(:dont_edit)
 
     module Target
-      include ServicesManagerTargetClass::BaseTargets
+      GRAPHICAL = "graphical"
+      MULTIUSER = "multi-user"
     end
 
     DEFAULT_PROFILE_NAME = "autoinst.xml".freeze
