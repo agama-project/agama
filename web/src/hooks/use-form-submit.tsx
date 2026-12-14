@@ -22,6 +22,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { Alert } from "@patternfly/react-core";
+import { useGoBack } from "~/hooks/navigation";
 import { _, N_ } from "~/i18n";
 
 // Strings reserved for the translation freeze (unsaved-changes guard).
@@ -68,15 +69,10 @@ type Options<TValues> = {
    * Called after field validators have already passed (the caller composes
    * this into useAppForm's validators.onSubmitAsync after running validate()).
    * Responsible for building the patch and calling the API. Should NOT perform
-   * field validation nor leave the page: that belongs to `onSuccess`.
+   * field validation nor leave the page: the hook leaves it once the submit
+   * ends without errors.
    */
   onSubmit: (values: TValues, fieldMeta: FieldMeta) => Promise<SubmitResult>;
-
-  /**
-   * Called once the form finishes a submit without errors, including one with
-   * nothing to change. The place to leave the page.
-   */
-  onSuccess?: () => void;
 
   /** Alert title shown when form has validation errors. Defaults to a generic message. */
   errorTitle?: string;
@@ -108,8 +104,9 @@ function ScrollIntoView({ children }: React.PropsWithChildren) {
 /**
  * Hook that encapsulates the submit lifecycle of a form.
  *
- * The caller provides the business logic in `onSubmit` and, optionally, what
- * to do after a submit without errors in `onSuccess`. The hook returns:
+ * The caller provides the business logic in `onSubmit`. Once a submit ends
+ * without errors, including one with nothing to change, the hook leaves the
+ * page the way Back would (see useGoBack). The hook returns:
  *
  *  - `onSubmitAsync` to compose into useAppForm's validators.onSubmitAsync. It
  *    turns an `{ error }` result into a form-level error.
@@ -126,7 +123,6 @@ function ScrollIntoView({ children }: React.PropsWithChildren) {
  * @example
  * ```tsx
  * // 1. Initialize useFormSubmit first
- * const goBack = useGoBack();
  * const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit({
  *   onSubmit: async (values, fieldMeta) => {
  *     const patch = buildPatch(values, fieldMeta);
@@ -135,7 +131,6 @@ function ScrollIntoView({ children }: React.PropsWithChildren) {
  *       .then(() => ({ patched: true as const }))
  *       .catch(({ message }) => ({ error: message }));
  *   },
- *   onSuccess: goBack,
  * });
  *
  * // 2. Pass onSubmitAsync into useAppForm validators
@@ -164,7 +159,6 @@ function ScrollIntoView({ children }: React.PropsWithChildren) {
  */
 export function useFormSubmit<TValues>({
   onSubmit,
-  onSuccess,
   errorTitle = _("Fix the errors below and try again"),
 }: Options<TValues>) {
   /**
@@ -172,6 +166,8 @@ export function useFormSubmit<TValues>({
    * A ref, not state, to avoid extra re-renders from inside form.Subscribe.
    */
   const submitAttempted = useRef(false);
+
+  const goBack = useGoBack();
 
   /**
    * Previous dirty state, to detect clean to dirty transitions. The error
@@ -238,7 +234,7 @@ export function useFormSubmit<TValues>({
    * Returns an onSubmit handler for the <Form> element.
    *
    * Clears previous server errors, sets the flag checked by AlertSubscribe,
-   * triggers TanStack Form submission and calls `onSuccess` once it ends
+   * triggers TanStack Form submission and leaves the page once it ends
    * without errors.
    *
    * Receives the form instance at call time since it is created after this hook.
@@ -249,7 +245,7 @@ export function useFormSubmit<TValues>({
       form.setErrorMap({ onSubmit: { fields: {} } });
       submitAttempted.current = true;
       await form.handleSubmit();
-      if (form.state.isSubmitSuccessful) onSuccess?.();
+      if (form.state.isSubmitSuccessful) goBack();
     };
   }
 

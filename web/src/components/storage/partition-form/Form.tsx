@@ -30,7 +30,6 @@ import { createPartitionableLocation } from "~/components/storage/utils";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { useAppForm, mergeFormDefaults } from "~/hooks/form";
 import { useFormSubmit } from "~/hooks/use-form-submit";
-import { useGoBack } from "~/hooks/navigation";
 import { useDevice } from "~/hooks/model/system/storage";
 import {
   useConfigModel,
@@ -132,7 +131,6 @@ function PartitionFormContent({
   // Route params and mutations are not frozen: they don't feed defaultValues
   // and must always reflect the current state.
   const { collection, index, deviceName } = useParams();
-  const goBack = useGoBack();
   const addPartition = useAddPartition();
   const editPartition = useEditPartition();
 
@@ -174,7 +172,6 @@ function PartitionFormContent({
         return { error: error instanceof Error ? error.message : String(error) };
       }
     },
-    onSuccess: goBack,
   });
 
   const form = useAppForm({

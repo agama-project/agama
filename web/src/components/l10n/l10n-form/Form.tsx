@@ -25,7 +25,6 @@ import { ActionGroup, Alert, Form } from "@patternfly/react-core";
 import { patchConfig } from "~/api";
 import { useFormSubmit } from "~/hooks/use-form-submit";
 import { useAppForm } from "~/hooks/form";
-import { useGoBack } from "~/hooks/navigation";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { _ } from "~/i18n";
 
@@ -50,8 +49,6 @@ import type { L10nData } from "./queries";
  * lists and the current selection do not shift while the user is editing.
  */
 function L10nForm({ locales, keymaps, timezones, locale, keymap, timezone }: L10nData) {
-  const goBack = useGoBack();
-
   // useFormSubmit is initialized before useAppForm so onSubmitAsync can be
   // passed directly into the validators option.
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit<FormFields>({
@@ -64,7 +61,6 @@ function L10nForm({ locales, keymaps, timezones, locale, keymap, timezone }: L10
         .then(() => ({ patched: true as const }))
         .catch(({ message }) => ({ error: message }));
     },
-    onSuccess: goBack,
   });
 
   const form = useAppForm({

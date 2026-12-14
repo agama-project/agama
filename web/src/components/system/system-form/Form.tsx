@@ -28,7 +28,6 @@ import { useConfig } from "~/hooks/model/config";
 import { useProposal } from "~/hooks/model/proposal";
 import { useFormSubmit } from "~/hooks/use-form-submit";
 import { anyFieldChanged, useAppForm } from "~/hooks/form";
-import { useGoBack } from "~/hooks/navigation";
 import { _ } from "~/i18n";
 
 import HostnameFields from "./HostnameFields";
@@ -98,8 +97,6 @@ export default function SystemForm() {
   const ntpServers = ntp?.sources?.map((s) => s.address) || [];
   const usingTransientHostname = isEmpty(staticHostname) || isNullish(staticHostname);
 
-  const goBack = useGoBack();
-
   // useFormSubmit is initialized before useAppForm so we can pass onSubmitAsync
   // directly into the validators option — no mutation, no two-phase wiring.
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit<SystemFormValues>({
@@ -115,7 +112,6 @@ export default function SystemForm() {
         .then(() => ({ patched: true as const }))
         .catch(({ message }) => ({ error: message }));
     },
-    onSuccess: goBack,
   });
 
   const form = useAppForm({

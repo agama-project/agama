@@ -29,7 +29,6 @@ import NestedContent from "~/components/core/NestedContent";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { useAppForm, mergeFormDefaults } from "~/hooks/form";
 import { useFormSubmit } from "~/hooks/use-form-submit";
-import { useGoBack } from "~/hooks/navigation";
 import {
   useConfigModel,
   useAddLogicalVolume,
@@ -129,7 +128,6 @@ function LogicalVolumeFormContent({
 }: LogicalVolumeFormContentQuery) {
   const { id, deviceName } = useParams();
   const volumeGroupIndex = Number(id);
-  const goBack = useGoBack();
   const addLogicalVolume = useAddLogicalVolume();
   const editLogicalVolume = useEditLogicalVolume();
 
@@ -159,7 +157,6 @@ function LogicalVolumeFormContent({
         return { error: error instanceof Error ? error.message : String(error) };
       }
     },
-    onSuccess: goBack,
   });
 
   const form = useAppForm({

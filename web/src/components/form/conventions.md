@@ -1260,8 +1260,8 @@ a subset of) the form component's props.
 ### useFormSubmit
 
 A hook that encapsulates the submit lifecycle. The caller provides the business
-logic in `onSubmit` and, in `onSuccess`, what to do once a submit ends without
-errors (leaving the page, for settings forms); the hook owns the rest.
+logic in `onSubmit`; the hook owns the rest, including leaving the page once a
+submit ends without errors.
 
 **What it handles:**
 
@@ -1270,8 +1270,8 @@ errors (leaving the page, for settings forms); the hook owns the rest.
   submitted
 - Turning an `{ error }` result into a form-level error
 - Clearing previous server errors before each new submit attempt
-- Calling `onSuccess` only after the whole submit ends, never while validation
-  is still running
+- Leaving the page (see `useGoBack`) only after the whole submit ends without
+  errors, never while validation is still running
 
 Leaving is the confirmation: the form shows no success message, and the page
 the user lands on shows the saved values.
@@ -1319,7 +1319,6 @@ type SubmitResult =
 ```tsx
 function MySettingsForm({ someData }: Props) {
   const updateConfig = useUpdateConfig();
-  const goBack = useGoBack();
 
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit({
     onSubmit: async (values, fieldMeta) => {
@@ -1330,7 +1329,6 @@ function MySettingsForm({ someData }: Props) {
         .then(() => ({ patched: true as const }))
         .catch(({ message }) => ({ error: message }));
     },
-    onSuccess: goBack,
   });
 
   const form = useAppForm({

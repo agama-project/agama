@@ -27,7 +27,6 @@ import Page from "~/components/layout/Page";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { useAppForm, mergeFormDefaults } from "~/hooks/form";
 import { useFormSubmit } from "~/hooks/use-form-submit";
-import { useGoBack } from "~/hooks/navigation";
 import {
   useConfigModel,
   useIsTpmAvailable,
@@ -66,7 +65,6 @@ function useEncryptionFormContentQuery(): EncryptionFormContentQuery {
  * navigation are called internally and intentionally not frozen.
  */
 function EncryptionFormContent({ config, isTpmAvailable }: EncryptionFormContentQuery) {
-  const goBack = useGoBack();
   const setEncryption = useSetEncryption();
 
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit<
@@ -80,7 +78,6 @@ function EncryptionFormContent({ config, isTpmAvailable }: EncryptionFormContent
         return { error: error instanceof Error ? error.message : String(error) };
       }
     },
-    onSuccess: goBack,
   });
 
   const form = useAppForm({

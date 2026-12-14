@@ -27,7 +27,6 @@ import { useConfig, useUpdateConfig } from "~/hooks/model/config";
 import { useFormSubmit } from "~/hooks/use-form-submit";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { anyFieldChanged, mergeFormDefaults, useAppForm } from "~/hooks/form";
-import { useGoBack } from "~/hooks/navigation";
 import { _ } from "~/i18n";
 
 import FirstUserFields from "./FirstUserFields";
@@ -215,7 +214,6 @@ type AuthenticationFormProps = {
  */
 function AuthenticationForm({ user, root }: AuthenticationFormProps) {
   const updateConfig = useUpdateConfig();
-  const goBack = useGoBack();
 
   // useFormSubmit is initialized before useAppForm so we can pass onSubmitAsync
   // directly into the validators option — no mutation, no two-phase wiring.
@@ -237,7 +235,6 @@ function AuthenticationForm({ user, root }: AuthenticationFormProps) {
         .then(() => ({ patched: true as const }))
         .catch(({ message }) => ({ error: message }));
     },
-    onSuccess: goBack,
   });
 
   const form = useAppForm({

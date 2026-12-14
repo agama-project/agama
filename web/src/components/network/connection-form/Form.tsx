@@ -30,7 +30,6 @@ import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { useConnectionMutation } from "~/hooks/model/config/network";
 import { useAppForm, mergeFormDefaults } from "~/hooks/form";
 import { useFormSubmit } from "~/hooks/use-form-submit";
-import { useGoBack } from "~/hooks/navigation";
 import { NETWORK } from "~/routes/paths";
 import {
   connectionTypeLabel,
@@ -90,7 +89,6 @@ function ConnectionFormContent({
   nonPortDevices,
   systemConnections,
 }: ConnectionFormContentQuery) {
-  const goBack = useGoBack();
   const { mutateAsync: updateConnection } = useConnectionMutation();
   const isEditing = initialConnection !== null;
   // A connection is never bound to the loopback device: it is local to the
@@ -131,7 +129,6 @@ function ConnectionFormContent({
         return { error: e.message };
       }
     },
-    onSuccess: goBack,
   });
 
   const form = useAppForm({
