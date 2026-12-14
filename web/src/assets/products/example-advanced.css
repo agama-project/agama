@@ -106,11 +106,16 @@
   /* Product logo (see components/product/ProductLogo). Two size roles per
      usage context (each unset keeps that usage's own current default), plus
      a shared max inline size applied on top of whichever one resolves, and
-     vertical alignment (unset keeps the logo middle-aligned). */
+     vertical alignment (unset keeps the logo middle-aligned), and the shape
+     of the box the logo fits into. Unset keeps it square. A wide logo wants
+     a wider box, e.g. 3 / 1, and a larger size to stay legible. "auto" lets
+     the browser take the logo's own proportions, at the cost of no reserved
+     space until the file loads. */
   --agm-t--logo--size--header: 35px;
   --agm-t--logo--size--inline: 1.5em;
   --agm-t--logo--max-size: 48px;
   --agm-t--logo--align: middle;
+  --agm-t--logo--aspect-ratio: 1;
 
   /* Extra space between a radio label and the content below it (a description,
      a nested control, ...). Unset, that content follows the label by one step

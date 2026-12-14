@@ -41,12 +41,12 @@
 }
 
 // Product logo (rendered by the ProductLogo component): the logo roles a
-// product can set, and a square box the logo fits into. Its width is set per
-// instance.
+// product can set, including the shape of the box the logo fits into (square
+// unless the product says otherwise). Its width is set per instance.
 .agm-product-logo {
   vertical-align: var(--agm-t--logo--align, middle);
   max-inline-size: var(--agm-t--logo--max-size, none);
-  aspect-ratio: 1;
+  aspect-ratio: var(--agm-t--logo--aspect-ratio, 1);
   object-fit: contain;
 }
 
