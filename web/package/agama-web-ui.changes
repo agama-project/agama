@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec 14 09:32:07 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Remove unused options from the page container
+  (gh#agama-project/agama#4389).
+
+-------------------------------------------------------------------
 Thu Dec 11 17:36:18 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Close the storage device selector without changing anything when
