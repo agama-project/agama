@@ -1297,7 +1297,7 @@ const form = useAppForm({
     onSubmitAsync: async (ctx) => {
       const fieldErrors = validate(ctx.value); // field validation first
       if (fieldErrors) return fieldErrors;
-      return onSubmitAsync(ctx, form);         // business logic second
+      return onSubmitAsync(ctx);         // business logic second
     },
   },
 });
@@ -1337,7 +1337,7 @@ function MySettingsForm({ someData }: Props) {
       onSubmitAsync: async (ctx) => {
         const fieldErrors = validate(ctx.value);
         if (fieldErrors) return fieldErrors;
-        return onSubmitAsync(ctx, form);
+        return onSubmitAsync(ctx);
       },
     },
   });

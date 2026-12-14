@@ -249,7 +249,7 @@ function AuthenticationForm({ user, root }: AuthenticationFormProps) {
         if (fieldErrors) return fieldErrors;
 
         // Business logic: patch building + API call.
-        return onSubmitAsync(ctx, form);
+        return onSubmitAsync(ctx);
       },
     },
   });

@@ -178,7 +178,7 @@ function LogicalVolumeFormContent({
         const fieldErrors = validate(ctx.value, usedMountPoints);
         if (fieldErrors) return fieldErrors;
 
-        return onSubmitAsync(ctx, form);
+        return onSubmitAsync(ctx);
       },
     },
     listeners: {

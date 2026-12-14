@@ -197,7 +197,7 @@ function PartitionFormContent({
         if (fieldErrors) return fieldErrors;
 
         // Business logic: payload building + API call.
-        return onSubmitAsync(ctx, form);
+        return onSubmitAsync(ctx);
       },
     },
   });
