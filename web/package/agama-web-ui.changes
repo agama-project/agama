@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec 14 20:02:09 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Remove unused options from the page container
+  (gh#agama-project/agama#4389).
+
+-------------------------------------------------------------------
 Mon Dec 14 19:56:29 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Translate the breadcrumb of the language page
