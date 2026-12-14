@@ -103,7 +103,7 @@ fn holds(issue: &NetworkIssue, state: &NetworkState) -> bool {
 pub fn still_present(issues: &[NetworkIssue], state: &NetworkState) -> Vec<NetworkIssue> {
     issues
         .iter()
-        .filter(|p| is_about_config(p) || holds(p, state))
+        .filter(|i| is_about_config(i) || holds(i, state))
         .cloned()
         .collect()
 }
@@ -127,7 +127,7 @@ pub fn merge(
     };
     let mut issues: Vec<NetworkIssue> = old
         .iter()
-        .filter(|p| !is_about_config(p) && !replaced(p) && holds(p, state))
+        .filter(|i| !is_about_config(i) && !replaced(i) && holds(i, state))
         .cloned()
         .collect();
     issues.extend(new);
@@ -312,7 +312,7 @@ mod tests {
     fn classes(issues: &[NetworkIssue]) -> Vec<(NetworkIssueClass, Option<&str>)> {
         issues
             .iter()
-            .map(|p| (p.class, p.connection.as_deref()))
+            .map(|i| (i.class, i.connection.as_deref()))
             .collect()
     }
 

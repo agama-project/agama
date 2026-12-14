@@ -239,7 +239,7 @@ mod tests {
             .call(message::SetConfig::new(stacked_config()))
             .await?;
         let system = ctx.handler.call(message::GetSystem).await?;
-        let classes: Vec<_> = system.issues.iter().map(|p| p.class).collect();
+        let classes: Vec<_> = system.issues.iter().map(|i| i.class).collect();
         assert_eq!(classes, [NetworkIssueClass::ActivationFailed]);
 
         // A rejected configuration does not touch the network, so it is still there too.
@@ -248,7 +248,7 @@ mod tests {
         }))?;
         let _ = ctx.handler.call(message::SetConfig::new(rejected)).await;
         let system = ctx.handler.call(message::GetSystem).await?;
-        let classes: Vec<_> = system.issues.iter().map(|p| p.class).collect();
+        let classes: Vec<_> = system.issues.iter().map(|i| i.class).collect();
         assert_eq!(
             classes,
             [
@@ -262,7 +262,7 @@ mod tests {
             .call(message::SetConfig::new(stacked_config()))
             .await?;
         let system = ctx.handler.call(message::GetSystem).await?;
-        let classes: Vec<_> = system.issues.iter().map(|p| p.class).collect();
+        let classes: Vec<_> = system.issues.iter().map(|i| i.class).collect();
         assert_eq!(classes, [NetworkIssueClass::ActivationFailed]);
         Ok(())
     }
@@ -289,7 +289,7 @@ mod tests {
         ctx.handler.call(message::SetConfig::new(config)).await?;
 
         let system = ctx.handler.call(message::GetSystem).await?;
-        let classes: Vec<_> = system.issues.iter().map(|p| p.class).collect();
+        let classes: Vec<_> = system.issues.iter().map(|i| i.class).collect();
         assert_eq!(classes, [NetworkIssueClass::ActivationFailed]);
         Ok(())
     }
