@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec 14 19:41:44 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Stop the header blinking on every page change in dark mode for
+  products without a dark logo (gh#agama-project/agama#4385).
+
+-------------------------------------------------------------------
 Mon Dec 14 14:45:42 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Offer to take over a mount point already assigned to another
