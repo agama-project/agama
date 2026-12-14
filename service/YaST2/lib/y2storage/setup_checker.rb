@@ -26,10 +26,6 @@ require "y2storage/proposal_settings"
 require "y2storage/with_security_policies"
 require "y2storage/storage_manager"
 
-# This 'import' is necessary to load the control file (/etc/YaST/control.xml)
-# when running in an installed system. During installation, this module
-# is imported by WorkflowManager.
-Yast.import "ProductControl"
 Yast.import "Mode"
 
 module Y2Storage
