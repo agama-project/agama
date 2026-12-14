@@ -75,13 +75,8 @@ export default function ProductLogo({ product, width = "80px" }) {
         missingDarkVariants.add(icon);
         setUseDark(false);
       }}
-      style={{
-        verticalAlign: "var(--agm-t--logo--align, middle)",
-        maxInlineSize: "var(--agm-t--logo--max-size, none)",
-        width,
-        aspectRatio: 1,
-        objectFit: "contain",
-      }}
+      className="agm-product-logo"
+      style={{ width }}
     />
   );
 }
