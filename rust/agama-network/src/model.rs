@@ -1827,7 +1827,7 @@ impl TryFrom<NetworkState> for SystemInfo {
             connections,
             devices: state.devices,
             state: state.general_state.try_into()?,
-            problems: vec![],
+            issues: vec![],
         })
     }
 }

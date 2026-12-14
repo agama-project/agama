@@ -18,50 +18,50 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
-//! Problems found while applying the network configuration (see [Problem]).
+//! Issues found while applying the network configuration (see [NetworkIssue]).
 //!
 //! They let the user know that part of the configuration could not be applied, without blocking
-//! the installation as Agama issues do.
+//! the installation as the issues registered in `issue::Service` do.
 //!
 //! An apply leaves alone the connections that did not change, so it cannot tell whether an
-//! earlier problem about them is gone. Instead, a problem about a connection lasts until the
-//! connection reaches the state it failed to reach, the connection is gone, or a newer problem
-//! about it replaces it (see [merge] and [still_present]). The problems about the configuration as
+//! earlier issue about them is gone. Instead, an issue about a connection lasts until the
+//! connection reaches the state it failed to reach, the connection is gone, or a newer issue
+//! about it replaces it (see [merge] and [still_present]). The issues about the configuration as
 //! a whole only concern the last attempt to apply it.
 
 use crate::{
     error::NetworkStateError,
     model::{Connection, NetworkState},
     nm::model::NmDeviceStateReason,
-    types::{ConnectionState, Problem, ProblemClass},
+    types::{ConnectionState, NetworkIssue, NetworkIssueClass},
     NetworkAdapterError,
 };
 use gettextrs::gettext;
 use i18n_format::i18n_format;
 
-/// Whether the problem only concerns the last attempt to apply the configuration, rather than
+/// Whether the issue only concerns the last attempt to apply the configuration, rather than
 /// being about the state of a connection.
 ///
-/// That is the case of the problems about the configuration as a whole and of the removal
+/// That is the case of the issues about the configuration as a whole and of the removal
 /// ones: a connection that could not be removed is tried again by every attempt, which reports
 /// it again if it still fails, and nothing else tells that the connection is not to be removed.
-fn is_about_config(problem: &Problem) -> bool {
-    problem.connection.is_none()
+fn is_about_config(issue: &NetworkIssue) -> bool {
+    issue.connection.is_none()
         || matches!(
-            problem.class,
-            ProblemClass::ConfigRejected
-                | ProblemClass::ConfigNotApplied
-                | ProblemClass::RemoveFailed
+            issue.class,
+            NetworkIssueClass::ConfigRejected
+                | NetworkIssueClass::ConfigNotApplied
+                | NetworkIssueClass::RemoveFailed
         )
 }
 
-/// Whether two problems are about the same operation on the same connection, so the newer one
+/// Whether two issues are about the same operation on the same connection, so the newer one
 /// supersedes the older one.
 ///
 /// An activation failure and an activation timeout are the same operation, but a deactivation
 /// failure is not replaced by an activation attempt.
-fn supersedes(new: &Problem, old: &Problem) -> bool {
-    use ProblemClass::*;
+fn supersedes(new: &NetworkIssue, old: &NetworkIssue) -> bool {
+    use NetworkIssueClass::*;
     let family = |class| match class {
         ActivationFailed | ActivationTimeout => 0,
         DeactivationFailed => 1,
@@ -71,70 +71,74 @@ fn supersedes(new: &Problem, old: &Problem) -> bool {
     new.connection == old.connection && family(new.class) == family(old.class)
 }
 
-/// Whether a problem about a connection still holds in the given state.
+/// Whether an issue about a connection still holds in the given state.
 ///
-/// * `problem`: problem about a connection.
+/// * `issue`: issue about a connection.
 /// * `state`: current network state.
-fn holds(problem: &Problem, state: &NetworkState) -> bool {
-    let Some(conn) = problem
+fn holds(issue: &NetworkIssue, state: &NetworkState) -> bool {
+    let Some(conn) = issue
         .connection
         .as_deref()
         .and_then(|id| state.get_connection(id))
     else {
         return false;
     };
-    match problem.class {
-        ProblemClass::DeactivationFailed => conn.state != ConnectionState::Deactivated,
-        ProblemClass::ActivationFailed | ProblemClass::ActivationTimeout => {
+    match issue.class {
+        NetworkIssueClass::DeactivationFailed => conn.state != ConnectionState::Deactivated,
+        NetworkIssueClass::ActivationFailed | NetworkIssueClass::ActivationTimeout => {
             conn.state != ConnectionState::Activated
         }
-        // Problems about the configuration are handled by `is_about_config`.
-        ProblemClass::ConfigRejected
-        | ProblemClass::ConfigNotApplied
-        | ProblemClass::RemoveFailed => false,
+        // Issues about the configuration are handled by `is_about_config`.
+        NetworkIssueClass::ConfigRejected
+        | NetworkIssueClass::ConfigNotApplied
+        | NetworkIssueClass::RemoveFailed => false,
     }
 }
 
-/// Returns the problems that are still present in the given state, e.g. after a connection came
+/// Returns the issues that are still present in the given state, e.g. after a connection came
 /// up.
 ///
-/// * `problems`: current problems.
+/// * `issues`: current issues.
 /// * `state`: current network state.
-pub fn still_present(problems: &[Problem], state: &NetworkState) -> Vec<Problem> {
-    problems
+pub fn still_present(issues: &[NetworkIssue], state: &NetworkState) -> Vec<NetworkIssue> {
+    issues
         .iter()
         .filter(|p| is_about_config(p) || holds(p, state))
         .cloned()
         .collect()
 }
 
-/// Returns the problems after an attempt to apply the configuration.
+/// Returns the issues after an attempt to apply the configuration.
 ///
-/// The new problems replace the old ones about the configuration and about the same connections.
+/// The new issues replace the old ones about the configuration and about the same connections.
 /// The rest of the old ones are kept as long as they still hold.
 ///
-/// * `old`: problems before the attempt.
-/// * `new`: problems found by the attempt.
+/// * `old`: issues before the attempt.
+/// * `new`: issues found by the attempt.
 /// * `state`: network state after the attempt.
-pub fn merge(old: &[Problem], new: Vec<Problem>, state: &NetworkState) -> Vec<Problem> {
-    let replaced = |problem: &Problem| {
+pub fn merge(
+    old: &[NetworkIssue],
+    new: Vec<NetworkIssue>,
+    state: &NetworkState,
+) -> Vec<NetworkIssue> {
+    let replaced = |issue: &NetworkIssue| {
         new.iter()
-            .any(|n| !is_about_config(n) && supersedes(n, problem))
+            .any(|n| !is_about_config(n) && supersedes(n, issue))
     };
-    let mut problems: Vec<Problem> = old
+    let mut issues: Vec<NetworkIssue> = old
         .iter()
         .filter(|p| !is_about_config(p) && !replaced(p) && holds(p, state))
         .cloned()
         .collect();
-    problems.extend(new);
-    problems
+    issues.extend(new);
+    issues
 }
 
 /// The configuration was rejected, so the network keeps its previous state.
-pub fn config_rejected(error: &NetworkStateError) -> Problem {
-    let problem = match error.connection_id() {
-        Some(id) => Problem::new(
-            ProblemClass::ConfigRejected,
+pub fn config_rejected(error: &NetworkStateError) -> NetworkIssue {
+    let issue = match error.connection_id() {
+        Some(id) => NetworkIssue::new(
+            NetworkIssueClass::ConfigRejected,
             i18n_format!(
                 // TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
                 "The network configuration was not applied: the connection {0} is not valid",
@@ -142,27 +146,27 @@ pub fn config_rejected(error: &NetworkStateError) -> Problem {
             ),
         )
         .with_connection(id, None),
-        None => Problem::new(
-            ProblemClass::ConfigRejected,
+        None => NetworkIssue::new(
+            NetworkIssueClass::ConfigRejected,
             gettext("The network configuration was not applied, as it is not valid"),
         ),
     };
-    problem.with_details(error)
+    issue.with_details(error)
 }
 
 /// The configuration could not be written, so the network keeps its previous state.
-pub fn config_not_applied(error: &NetworkAdapterError) -> Problem {
-    Problem::new(
-        ProblemClass::ConfigNotApplied,
+pub fn config_not_applied(error: &NetworkAdapterError) -> NetworkIssue {
+    NetworkIssue::new(
+        NetworkIssueClass::ConfigNotApplied,
         gettext("The network configuration could not be applied"),
     )
     .with_details(error)
 }
 
 /// The connection could not be removed.
-pub fn remove_failed(conn: &Connection, error: impl ToString) -> Problem {
-    Problem::new(
-        ProblemClass::RemoveFailed,
+pub fn remove_failed(conn: &Connection, error: impl ToString) -> NetworkIssue {
+    NetworkIssue::new(
+        NetworkIssueClass::RemoveFailed,
         i18n_format!(
             // TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
             "The connection {0} could not be removed",
@@ -174,9 +178,9 @@ pub fn remove_failed(conn: &Connection, error: impl ToString) -> Problem {
 }
 
 /// The connection could not be activated.
-pub fn activation_failed(conn: &Connection, details: Option<String>) -> Problem {
-    let problem = Problem::new(
-        ProblemClass::ActivationFailed,
+pub fn activation_failed(conn: &Connection, details: Option<String>) -> NetworkIssue {
+    let issue = NetworkIssue::new(
+        NetworkIssueClass::ActivationFailed,
         i18n_format!(
             // TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
             "The connection {0} could not be activated",
@@ -185,17 +189,17 @@ pub fn activation_failed(conn: &Connection, details: Option<String>) -> Problem 
     )
     .with_connection(&conn.id, conn.bound_interface());
     match details {
-        Some(details) => problem.with_details(details),
-        None => problem,
+        Some(details) => issue.with_details(details),
+        None => issue,
     }
 }
 
 /// The connection could not be activated for the given reason.
 ///
 /// * `reason`: translated reason, e.g. "the cable is unplugged".
-fn activation_failed_because(conn: &Connection, reason: &str) -> Problem {
-    Problem::new(
-        ProblemClass::ActivationFailed,
+fn activation_failed_because(conn: &Connection, reason: &str) -> NetworkIssue {
+    NetworkIssue::new(
+        NetworkIssueClass::ActivationFailed,
         i18n_format!(
             // TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0", and {1} by
             // the reason, e.g. "the cable is unplugged".
@@ -210,7 +214,11 @@ fn activation_failed_because(conn: &Connection, reason: &str) -> Problem {
 ///
 /// NetworkManager only explains why the last device it checked does not fit, which names a
 /// device the connection has nothing to do with, so its message is kept as the details only.
-pub fn device_not_found(conn: &Connection, interface: &str, details: impl ToString) -> Problem {
+pub fn device_not_found(
+    conn: &Connection,
+    interface: &str,
+    details: impl ToString,
+) -> NetworkIssue {
     let reason = i18n_format!(
         // TRANSLATORS: reason why a network connection could not be activated; {0} is replaced
         // by a network device name, e.g. "eth1".
@@ -225,13 +233,13 @@ pub fn device_not_found(conn: &Connection, interface: &str, details: impl ToStri
 /// The connection was activated but its device failed for the given reason.
 ///
 /// * `reason`: NetworkManager's reason for the device to fail (see [NmDeviceStateReason]).
-pub fn device_failed(conn: &Connection, reason: u32) -> Problem {
+pub fn device_failed(conn: &Connection, reason: u32) -> NetworkIssue {
     let details = format!("NetworkManager device state reason: {reason}");
-    let problem = match device_failure_reason(reason) {
+    let issue = match device_failure_reason(reason) {
         Some(text) => activation_failed_because(conn, &text),
         None => return activation_failed(conn, Some(details)),
     };
-    problem
+    issue
         .with_connection(&conn.id, conn.bound_interface())
         .with_details(details)
 }
@@ -259,9 +267,9 @@ fn device_failure_reason(reason: u32) -> Option<String> {
 }
 
 /// The connection did not come up in time.
-pub fn activation_timeout(conn: &Connection) -> Problem {
-    Problem::new(
-        ProblemClass::ActivationTimeout,
+pub fn activation_timeout(conn: &Connection) -> NetworkIssue {
+    NetworkIssue::new(
+        NetworkIssueClass::ActivationTimeout,
         i18n_format!(
             // TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
             "The connection {0} did not come up in time",
@@ -272,9 +280,9 @@ pub fn activation_timeout(conn: &Connection) -> Problem {
 }
 
 /// The connection could not be deactivated.
-pub fn deactivation_failed(conn: &Connection, error: impl ToString) -> Problem {
-    Problem::new(
-        ProblemClass::DeactivationFailed,
+pub fn deactivation_failed(conn: &Connection, error: impl ToString) -> NetworkIssue {
+    NetworkIssue::new(
+        NetworkIssueClass::DeactivationFailed,
         i18n_format!(
             // TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
             "The connection {0} could not be deactivated",
@@ -301,85 +309,85 @@ mod tests {
         NetworkState::new(None, Default::default(), vec![], vec![], connections)
     }
 
-    fn classes(problems: &[Problem]) -> Vec<(ProblemClass, Option<&str>)> {
-        problems
+    fn classes(issues: &[NetworkIssue]) -> Vec<(NetworkIssueClass, Option<&str>)> {
+        issues
             .iter()
             .map(|p| (p.class, p.connection.as_deref()))
             .collect()
     }
 
     #[test]
-    fn test_merge_keeps_the_problems_that_still_hold() {
+    fn test_merge_keeps_the_issues_that_still_hold() {
         let eth0 = ethernet("eth0", ConnectionState::Deactivated);
         let eth1 = ethernet("eth1", ConnectionState::Activated);
         let old = vec![
             activation_failed(&eth0, None),
             activation_failed(&eth1, None),
-            Problem::new(ProblemClass::ConfigRejected, "rejected".to_string()),
+            NetworkIssue::new(NetworkIssueClass::ConfigRejected, "rejected".to_string()),
         ];
         let state = state_with(vec![eth0, eth1]);
 
-        let problems = merge(&old, vec![], &state);
+        let issues = merge(&old, vec![], &state);
 
         // eth1 came up and the rejection was about the previous attempt.
         assert_eq!(
-            classes(&problems),
-            [(ProblemClass::ActivationFailed, Some("eth0"))]
+            classes(&issues),
+            [(NetworkIssueClass::ActivationFailed, Some("eth0"))]
         );
     }
 
     #[test]
-    fn test_merge_replaces_the_problems_about_the_same_connection() {
+    fn test_merge_replaces_the_issues_about_the_same_connection() {
         let eth0 = ethernet("eth0", ConnectionState::Deactivated);
         let old = vec![activation_failed(&eth0, None)];
         let new = vec![activation_timeout(&eth0)];
         let state = state_with(vec![eth0]);
 
-        let problems = merge(&old, new, &state);
+        let issues = merge(&old, new, &state);
 
         assert_eq!(
-            classes(&problems),
-            [(ProblemClass::ActivationTimeout, Some("eth0"))]
+            classes(&issues),
+            [(NetworkIssueClass::ActivationTimeout, Some("eth0"))]
         );
     }
 
     #[test]
-    fn test_merge_drops_the_problems_about_gone_connections() {
+    fn test_merge_drops_the_issues_about_gone_connections() {
         let eth0 = ethernet("eth0", ConnectionState::Deactivated);
         let old = vec![activation_failed(&eth0, None), remove_failed(&eth0, "busy")];
 
-        let problems = merge(&old, vec![], &state_with(vec![]));
+        let issues = merge(&old, vec![], &state_with(vec![]));
 
-        assert!(problems.is_empty());
+        assert!(issues.is_empty());
     }
 
     #[test]
-    fn test_merge_keeps_problems_of_other_connections() {
+    fn test_merge_keeps_issues_of_other_connections() {
         let eth0 = ethernet("eth0", ConnectionState::Activated);
         let eth1 = ethernet("eth1", ConnectionState::Deactivated);
         let old = vec![activation_failed(&eth1, None)];
         let state = state_with(vec![eth0.clone(), eth1]);
 
-        // A new activation problem does not replace the one about another connection...
-        let problems = merge(&old, vec![activation_timeout(&eth0)], &state);
+        // A new activation issue does not replace the one about another connection...
+        let issues = merge(&old, vec![activation_timeout(&eth0)], &state);
         assert_eq!(
-            classes(&problems),
+            classes(&issues),
             [
-                (ProblemClass::ActivationFailed, Some("eth1")),
-                (ProblemClass::ActivationTimeout, Some("eth0"))
+                (NetworkIssueClass::ActivationFailed, Some("eth1")),
+                (NetworkIssueClass::ActivationTimeout, Some("eth0"))
             ]
         );
 
-        // ...but it replaces an older activation problem.
+        // ...but it replaces an older activation issue.
         let old = vec![activation_failed(&eth0, None)];
-        let problems = merge(
+        let issues = merge(
             &old,
             vec![activation_timeout(&eth0)],
             &state_with(vec![ethernet("eth0", ConnectionState::Deactivated)]),
         );
         assert_eq!(
-            classes(&problems),
-            [(ProblemClass::ActivationTimeout, Some("eth0"))]
+            classes(&issues),
+            [(NetworkIssueClass::ActivationTimeout, Some("eth0"))]
         );
     }
 
@@ -391,13 +399,13 @@ mod tests {
         eth0.set_down();
         let mut eth1 = ethernet("eth1", ConnectionState::Activated);
         eth1.set_up();
-        let problems = vec![
+        let issues = vec![
             activation_failed(&eth0, None),
             deactivation_failed(&eth1, "busy"),
         ];
         let state = state_with(vec![eth0, eth1]);
 
-        assert_eq!(still_present(&problems, &state).len(), 2);
+        assert_eq!(still_present(&issues, &state).len(), 2);
     }
 
     #[test]
@@ -405,21 +413,21 @@ mod tests {
         let eth0 = ethernet("eth0", ConnectionState::Activated);
         let mut eth1 = ethernet("eth1", ConnectionState::Activated);
         eth1.set_down();
-        let problems = vec![
+        let issues = vec![
             activation_failed(&eth0, None),
             deactivation_failed(&eth1, "busy"),
-            Problem::new(ProblemClass::ConfigRejected, "rejected".to_string()),
+            NetworkIssue::new(NetworkIssueClass::ConfigRejected, "rejected".to_string()),
         ];
         let state = state_with(vec![eth0, eth1]);
 
-        let problems = still_present(&problems, &state);
+        let issues = still_present(&issues, &state);
 
         // Only the activation is fixed; the rejection waits for the next attempt.
         assert_eq!(
-            classes(&problems),
+            classes(&issues),
             [
-                (ProblemClass::DeactivationFailed, Some("eth1")),
-                (ProblemClass::ConfigRejected, None)
+                (NetworkIssueClass::DeactivationFailed, Some("eth1")),
+                (NetworkIssueClass::ConfigRejected, None)
             ]
         );
     }
@@ -433,46 +441,46 @@ mod tests {
     #[test]
     fn test_device_failed_with_a_known_reason() {
         // NM_DEVICE_STATE_REASON_NO_SECRETS, e.g. a wrong wireless password.
-        let problem = device_failed(&wireless(), 7);
+        let issue = device_failed(&wireless(), 7);
 
-        assert_eq!(problem.class, ProblemClass::ActivationFailed);
+        assert_eq!(issue.class, NetworkIssueClass::ActivationFailed);
         assert_eq!(
-            problem.description,
+            issue.description,
             "The connection home could not be activated: \
              the password or other secrets are missing or wrong"
         );
-        assert_eq!(problem.connection.as_deref(), Some("home"));
-        assert_eq!(problem.device.as_deref(), Some("wlan0"));
+        assert_eq!(issue.connection.as_deref(), Some("home"));
+        assert_eq!(issue.device.as_deref(), Some("wlan0"));
         assert_eq!(
-            problem.details.as_deref(),
+            issue.details.as_deref(),
             Some("NetworkManager device state reason: 7")
         );
     }
 
     #[test]
     fn test_device_failed_with_an_unknown_reason() {
-        let problem = device_failed(&wireless(), 1000);
+        let issue = device_failed(&wireless(), 1000);
 
         assert_eq!(
-            problem.description,
+            issue.description,
             "The connection home could not be activated"
         );
-        assert_eq!(problem.connection.as_deref(), Some("home"));
+        assert_eq!(issue.connection.as_deref(), Some("home"));
         assert_eq!(
-            problem.details.as_deref(),
+            issue.details.as_deref(),
             Some("NetworkManager device state reason: 1000")
         );
     }
 
     #[test]
     fn test_device_not_found() {
-        let problem = device_not_found(&wireless(), "wlan1", "No suitable device found");
+        let issue = device_not_found(&wireless(), "wlan1", "No suitable device found");
 
         assert_eq!(
-            problem.description,
+            issue.description,
             "The connection home could not be activated: the device wlan1 was not found"
         );
-        assert_eq!(problem.device.as_deref(), Some("wlan1"));
-        assert_eq!(problem.details.as_deref(), Some("No suitable device found"));
+        assert_eq!(issue.device.as_deref(), Some("wlan1"));
+        assert_eq!(issue.details.as_deref(), Some("No suitable device found"));
     }
 }

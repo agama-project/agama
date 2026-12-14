@@ -18,19 +18,20 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
-//! Problems found while applying the network configuration.
+//! Issues found while applying the network configuration.
 //!
-//! Unlike Agama issues, they do not block the installation: they let the user know that part of
-//! the configuration could not be applied, e.g. a connection that does not come up.
+//! Unlike the issues registered in `issue::Service`, they do not block the installation: they let
+//! the user know that part of the configuration could not be applied, e.g. a connection that does
+//! not come up.
 
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-/// Kind of problem, for clients to tell them apart.
+/// Kind of issue, for clients to tell them apart.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
-#[schemars(rename = "network.ProblemClass")]
-pub enum ProblemClass {
+#[schemars(rename = "network.IssueClass")]
+pub enum NetworkIssueClass {
     /// The configuration is not valid, so the network keeps its previous state.
     ConfigRejected,
     /// The configuration could not be written, so the network keeps its previous state.
@@ -45,32 +46,32 @@ pub enum ProblemClass {
     DeactivationFailed,
 }
 
-/// A problem found while applying the network configuration.
+/// An issue found while applying the network configuration.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
-#[schemars(rename = "network.Problem")]
-pub struct Problem {
-    /// Kind of problem, for clients to tell them apart.
-    pub class: ProblemClass,
-    /// Translated description of the problem.
+#[schemars(rename = "network.Issue")]
+pub struct NetworkIssue {
+    /// Kind of issue, for clients to tell them apart.
+    pub class: NetworkIssueClass,
+    /// Translated description of the issue.
     pub description: String,
     /// Technical details, e.g. the error reported by NetworkManager.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub details: Option<String>,
-    /// ID of the connection the problem is about, if any.
+    /// ID of the connection the issue is about, if any.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub connection: Option<String>,
-    /// Name of the device the problem is about, if any.
+    /// Name of the device the issue is about, if any.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub device: Option<String>,
 }
 
-impl Problem {
-    /// Returns a problem.
+impl NetworkIssue {
+    /// Returns an issue.
     ///
-    /// * `class`: kind of problem.
+    /// * `class`: kind of issue.
     /// * `description`: translated description.
-    pub fn new(class: ProblemClass, description: String) -> Self {
+    pub fn new(class: NetworkIssueClass, description: String) -> Self {
         Self {
             class,
             description,
@@ -86,7 +87,7 @@ impl Problem {
         self
     }
 
-    /// Sets the connection and, when it is bound to one, the device the problem is about.
+    /// Sets the connection and, when it is bound to one, the device the issue is about.
     pub fn with_connection(mut self, id: &str, device: Option<&str>) -> Self {
         self.connection = Some(id.to_string());
         self.device = device.map(str::to_string);
