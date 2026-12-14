@@ -7,17 +7,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-26 11:36+0000\n"
-"PO-Revision-Date: 2026-06-25 09:55+0000\n"
-"Last-Translator: Sophie Leroy <sophie@stoquart.com>\n"
+"POT-Creation-Date: 2026-11-25 13:17+0000\n"
+"PO-Revision-Date: 2026-12-10 14:26+0000\n"
+"Last-Translator: anonymous <noreply@weblate.org>\n"
 "Language-Team: French <https://l10n.opensuse.org/projects/agama/agama-"
-"service-master/fr/>\n"
+"service-sle-16-1/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #. Implementation for the API method #Probe.
 #: service/lib/agama/dbus/storage/dasd.rb:65
@@ -43,39 +43,42 @@ msgid "Performing iSCSI discovery"
 msgstr "Configuration de iSCSI discovery"
 
 #. Implementation for the API method #Install.
-#: service/lib/agama/dbus/storage/manager.rb:192
+#.
+#. @raise [RuntimeError] If there is an unexpected error or the user decides to abort, see
+#. bsc#1280006.
+#: service/lib/agama/dbus/storage/manager.rb:195
 msgid "Preparing bootloader proposal"
 msgstr "Préparation du chargeur d'amorçage envisagé"
 
-#: service/lib/agama/dbus/storage/manager.rb:195
+#: service/lib/agama/dbus/storage/manager.rb:198
 msgid "Preparing the storage devices"
 msgstr "Préparation des périphériques de stockage"
 
-#: service/lib/agama/dbus/storage/manager.rb:198
+#: service/lib/agama/dbus/storage/manager.rb:202
 msgid "Writing bootloader sysconfig"
 msgstr "Écriture du sysconfig du chargeur d'amorçage"
 
 #. Implementation for the API method #Finish.
-#: service/lib/agama/dbus/storage/manager.rb:206
+#: service/lib/agama/dbus/storage/manager.rb:210
 msgid "Finishing installation"
 msgstr "Finalisation de l'installation"
 
 #. Implementation for the API method #Umount.
-#: service/lib/agama/dbus/storage/manager.rb:213
+#: service/lib/agama/dbus/storage/manager.rb:217
 msgid "Unmounting devices"
 msgstr "Démontage des appareils"
 
 #. after loading config try to apply it, so proper packages can be requested
 #. TODO: generate also new issue from configuration
-#: service/lib/agama/dbus/storage/manager.rb:252
+#: service/lib/agama/dbus/storage/manager.rb:256
 msgid "Activating storage devices"
 msgstr "Activation des périphériques de stockage"
 
-#: service/lib/agama/dbus/storage/manager.rb:255
+#: service/lib/agama/dbus/storage/manager.rb:259
 msgid "Probing storage devices"
 msgstr "Sonde les périphériques de stockage"
 
-#: service/lib/agama/dbus/storage/manager.rb:258
+#: service/lib/agama/dbus/storage/manager.rb:262
 msgid "Applying storage configuration"
 msgstr "Application de la configuration du stockage"
 
@@ -179,8 +182,8 @@ msgstr "Type de système de fichiers manquant pour '%s'"
 #, perl-brace-format
 msgid "The file system type '%{filesystem}' is not suitable for '%{path}'"
 msgstr ""
-"Le type de système de fichiers '%{filesystem}' n'est pas adapté pour '%"
-"{path}'"
+"Le type de système de fichiers '%{filesystem}' n'est pas adapté pour '%{path}"
+"'"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "pv1").
 #: service/lib/agama/storage/config_checkers/logical_volume.rb:100
@@ -442,7 +445,7 @@ msgstr ""
 #. Text of the reason preventing to shrink because there is no content.
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:151
+#: service/lib/agama/storage/device_shrinking.rb:157
 msgid ""
 "Neither a file system nor a storage system was detected on the device. In "
 "case the device does contain a file system or a storage system that is not "
@@ -456,7 +459,7 @@ msgstr ""
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:162
+#: service/lib/agama/storage/device_shrinking.rb:168
 msgid "Shrinking is not supported by this device"
 msgstr "Ce périphérique ne prend pas en charge la réduction"
 
@@ -485,8 +488,7 @@ msgstr "La configuration iSCSI est en cours d'ajustement"
 #. Step to configure the file-system snapshots
 #: service/lib/agama/storage/finisher.rb:200
 msgid "Configuring file systems snapshots"
-msgstr ""
-"Les instantanés des systèmes de fichiers sont en cours de configuration"
+msgstr "Les instantanés des systèmes de fichiers sont en cours de configuration"
 
 #. Returns an issue if there is no candidate device for installation
 #.
