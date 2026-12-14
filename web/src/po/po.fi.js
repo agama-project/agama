@@ -82,8 +82,8 @@ export default {
     "Uusia osioita luodaan kohteelle %s"
   ],
   "A new volume will be created for %s": [
-    "Uusi taltio tullaan luomaan kohteelle %s",
-    "Uusia taltioita tullaan luomaan kohteelle %s"
+    "Uusi taltio luodaan kohteelle %s",
+    "Uudet taltiot luodaan kohteelle %s"
   ],
   "A partition may be deleted": [
     "Osio saatetaan poistaa"
@@ -116,7 +116,7 @@ export default {
     "Aktivoi zFCP-levy"
   ],
   "Activate zFCP disks": [
-    "Aktivoi zFCP-levyt"
+    "Aktivoi zFCP-levyjä"
   ],
   "Activated": [
     "Aktivoitu"
@@ -170,7 +170,7 @@ export default {
     "Kaikki ristiriidat on ratkaistu, tai yhtään ei havaittu. Asennusta voidaan jatkaa turvallisesti."
   ],
   "All content not configured to be mounted will be deleted": [
-    "Poistetaan kaikki sisältö, jota ei ole asetettu liitettäväksi"
+    "Poistetaan kaikki sisältö, jota ei ole määritetty liitettäväksi"
   ],
   "All content will be deleted": [
     "Kaikki sisältö poistetaan"
@@ -295,7 +295,7 @@ export default {
     "Sido laitenimeen"
   ],
   "Binding": [
-    "Sidotaan"
+    "Sidonta"
   ],
   "Binding settings for '%s'": [
     "Sidotaan setuksia kohteelle ”%s”"
@@ -331,7 +331,7 @@ export default {
     "Muuta"
   ],
   "Change Language": [
-    "Vaihda Kieltä"
+    "Vaihda kieltä"
   ],
   "Change boot options": [
     "Muuta käynnistysvalintoja"
@@ -643,16 +643,16 @@ export default {
     "Yhteys katkaistu"
   ],
   "Discover": [
-    "Havaitse"
+    "Etsi"
   ],
   "Discover and connect to iSCSI targets": [
-    "Löydä ja yhdistä iSCSI-kohteita"
+    "Etsi ja yhdistä iSCSI-kohteita"
   ],
   "Discover iSCSI Targets": [
-    "Havaitse iSCSI-kohteita"
+    "Etsi iSCSI-kohteita"
   ],
   "Discover iSCSI targets": [
-    "Havaitaan iSCSI-kohteita"
+    "Etsi iSCSI-kohteita"
   ],
   "Disk": [
     "Levy"
@@ -748,7 +748,7 @@ export default {
     "Vanhentumispäivämäärä"
   ],
   "Ext2": [
-    ""
+    "Ext2"
   ],
   "Ext3": [
     "Ext3"
@@ -864,10 +864,10 @@ export default {
     "Yhdyskäytävän voi määrittää vain tilassa ”Manuaalinen”"
   ],
   "Go to network page": [
-    "Mene verkko-sivulle"
+    "Siirry verkko-sivulle"
   ],
   "Go to storage page": [
-    "Mene tallennustilasivulle"
+    "Siirry tallennustilasivulle"
   ],
   "Good signal": [
     "Hyvä signaali"
@@ -883,13 +883,13 @@ export default {
     "Piilota yksityiskohdat"
   ],
   "Hostname": [
-    "Isäntänimi"
+    "Verkkonimi"
   ],
   "Hostname could not be updated": [
-    "Verkkonimeä ei voi päivittää"
+    "Verkkonimeä ei voitu päivittää"
   ],
   "Hostname successfully updated": [
-    "Verkkonimi päivitetty"
+    "Verkkonimi päivitetty onnistuneesti"
   ],
   "I have read and accept the [license] for %s": [
     "Olen lukenut ja hyväksyn [käyttöoikeussopimuksen] tuotteelle %s"
@@ -998,9 +998,6 @@ export default {
   ],
   "Installing the system, please wait...": [
     "Asennetaan järjestelmää, ole hyvä ja odota..."
-  ],
-  "Interface": [
-    "Liitäntä"
   ],
   "Invalid storage settings": [
     "Virheelliset tallennustilan asetukset"
@@ -1138,7 +1135,7 @@ export default {
     "Minimikanava"
   ],
   "Mode": [
-    "Toimintatila"
+    "Tila"
   ],
   "Modify settings and physical volumes": [
     "Muuta asetuksia ja fyysisiä taltioita"
@@ -1182,10 +1179,10 @@ export default {
     "Liitospiste"
   ],
   "Mount point mode": [
-    "Liitospisteen toimintatila"
+    "Liitospisteen tila"
   ],
   "Mount point options": [
-    "Liitoskohdan valinnat"
+    "Liitospistevalinnat"
   ],
   "Mount point toggle": [
     "Liitospisteen kytkin"
@@ -1194,7 +1191,7 @@ export default {
     "Siirrä liitospisteitä"
   ],
   "Move the mount points currently configured at the selected disks to logical                   volumes of this volume group.": [
-    "Siirrä nykyisten valittujen levyjen asetettuja liitoskohtia tämän                   taltioryhmän loogisille taltioille."
+    "Siirrä valituille levyille tällä hetkellä määritetyt liitospisteet tämän taltioryhmän loogisiin taltioihin."
   ],
   "Multipath": [
     "Multipath"
@@ -1263,10 +1260,10 @@ export default {
     "Laitteita ei löytynyt"
   ],
   "No iSCSI Boot Firmware Table (iBFT) found. The initiator can be configured manually.": [
-    "iSCSI Boot Firmware Table (iBFT):tä ei löydy. Alullepanija (initiator) voidaan määrittää käsin."
+    "iSCSI Boot Firmware Tablea (iBFT) ei löytynyt. Alullepanija (initiator) voidaan määrittää käsin."
   ],
   "No iSCSI targets found.": [
-    "iSCSI-kohteita ei löydy."
+    "iSCSI-kohteita ei löytynyt."
   ],
   "No logical volumes are defined yet": [
     "Loogisia taltioita ei ole vielä määritetty"
@@ -1284,10 +1281,10 @@ export default {
     "Kiinteitä yhteyksiä ei löytynyt"
   ],
   "No zFCP controllers found.": [
-    "zFCP-ohjaimia ei löydy."
+    "zFCP-ohjaimia ei löytynyt."
   ],
   "No zFCP disks found.": [
-    "zFCP-levyjä ei löydy."
+    "zFCP-levyjä ei löytynyt."
   ],
   "None": [
     "Ei mitään"
@@ -1317,7 +1314,7 @@ export default {
     "Ei määritelty"
   ],
   "Not implemented yet (%s)": [
-    "Ei vielä toteutettu (%s)"
+    "Ei vielä toteutettu: (%s)"
   ],
   "Not possible with the current setup. Click to know more.": [
     "Tämä ei ole mahdollista tällä kokoonpanolla. Napsauta oppiaksesi lisää aiheesta."
@@ -1329,7 +1326,7 @@ export default {
     "Ei vielä valittu"
   ],
   "Not supported (%s)": [
-    "Ei tuettu (%s)"
+    "Ei tuettu: (%s)"
   ],
   "On boot": [
     "Käynnistyksessä"
@@ -1359,7 +1356,7 @@ export default {
     "Paketin asennus epäonnistui"
   ],
   "Partition Info": [
-    "Osion Tiedot"
+    "Osion tiedot"
   ],
   "Partitions needed for booting will also be adapted": [
     "Myös käynnistykseen tarvittavia osioita mukautetaan"
@@ -1470,7 +1467,7 @@ export default {
     "Kysmys"
   ],
   "Read zFCP devices": [
-    "Lue zFCP-laitteita"
+    "Tunnista zFCP-laitteet"
   ],
   "Reboot": [
     "Käynnistä uudelleen"
@@ -1644,7 +1641,7 @@ export default {
     "Valitse levy käynnistysosioiden määrittämiseksi"
   ],
   "Select what to do with each partition in order to find space for allocating the new system.": [
-    "Valitse mitä jokaiselle osiolle tehdään, jotta uuden järjestelmän käyttöön vapautuisi tilaa."
+    "Valitse mitä kullekin osiolle tehdään, jotta uuden järjestelmän käyttöön vapautuisi tilaa."
   ],
   "Select what to do with each partition.": [
     "Valitse mitä kullekin osiolle tehdään."
@@ -1671,7 +1668,7 @@ export default {
     "Aseta DIAG päälle"
   ],
   "Set a permanent hostname that won’t change with network updates.": [
-    "Aseta pysyvä isäntänimi joka ei muuta verkkopäivityksissä."
+    "Aseta pysyvä verkkonimi, joka ei muutu verkon päivitysten yhteydessä."
   ],
   "Setting up connection": [
     "Muodostetaan yhteyttä"
@@ -1717,7 +1714,7 @@ export default {
     "Koon tila"
   ],
   "Size modes": [
-    "Kokovalinnat"
+    "Kokotilat"
   ],
   "Skip to content": [
     "Siirry sisältöön"
@@ -1750,7 +1747,7 @@ export default {
     "Jotkin AutoYaST-profiilisi osat eivät ole tuettuja."
   ],
   "Some partitions may be deleted": [
-    "Osioita saatetaan poistaa"
+    "Joitain osioita saatetaan poistaa"
   ],
   "Some partitions may be shrunk": [
     "Joitain osioita saatetaan pienentää"
@@ -1814,7 +1811,7 @@ export default {
     "Yhteyttä käytetään vain asennuksen aikana, eikä se ole saatavilla asennetussa järjestelmässä."
   ],
   "The content may be deleted": [
-    "Sisältöä saatetaan poistaa"
+    "Sisältö saatetaan poistaa"
   ],
   "The current configuration will result in an attempt to create a %1$s of %2$s.": [
     "Nykyisillä asetuksilla %1$s / %2$s tullaan yrittämään luoda."
@@ -1948,7 +1945,7 @@ export default {
     "Salasanaa ei tarvita käynnistykseen ja tietoihin pääsyyn, jos TPM onnistuu varmistamaan järjestelmän eheyden. TPM-sinetöinti vaatii, että uuteen järjestelmään käynnistetään suoraan ensimmäisellä kerralla."
   ],
   "The product will be registered with \"%s\" hostname": [
-    "Tuote rekisteröidään isäntänimellä ”%s”"
+    "Tuote rekisteröidään verkkonimellä ”%s”"
   ],
   "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
     "Kohteen %1$s kokoa säädetään dynaamisesti järjestelmän RAM-muistin määrän ja kohteen %2$s erillisen tiedostojärjestelmän olemassaolon perusteella."
@@ -2040,7 +2037,7 @@ export default {
     "Tämä laajennus ei ole saatavilla palvelimella. Pyydä palvelimen ylläpitoa peilaamaan laajennus."
   ],
   "This hostname is dynamic and may change after a reboot or network update, as configured by the local network administrator.": [
-    "Tämä isäntänimi on dynaaminen ja voi muuttua uudelleenkäynnistyksen tai verkkopäivityksen jälkeen paikallisen verkon järjestelmänvalvojan määrittämien asetusten mukaisesti."
+    "Tämä verkkonimi on dynaaminen ja voi muuttua uudelleenkäynnistyksen tai verkkopäivityksen jälkeen paikallisen verkon järjestelmänvalvojan määrittämien asetusten mukaisesti."
   ],
   "This license is not available in %s.": [
     "Tätä lisenssiä ei ole saatavilla kielellä %s."
@@ -2076,7 +2073,7 @@ export default {
     "Tmpfs"
   ],
   "To ensure the new system is able to boot, the installer may need to create or configure some partitions in the appropriate disk.": [
-    "Jotta uusi järjestelmä pystyy käynnistymään, asennusohjelman on ehkä luotava tai määritettävä joitakin osioita kyseiselle levylle."
+    "Jotta uusi järjestelmä pystyy käynnistymään, asennusohjelman on ehkä luotava tai määritettävä joitain osioita kyseiselle levylle."
   ],
   "Transactional root file system": [
     "Transaktionaalinen juuritiedostojärjestelmä"
@@ -2112,10 +2109,10 @@ export default {
     "Enimmillään %s voidaan vapauttaa pienentämällä laitetta."
   ],
   "Update available disks and activate crypt devices": [
-    "Päivitä käytettävissä olevat levyt ja aktivoi salatut laitteet"
+    "Päivitä käytettävissä olevat levyt ja ota salauslaitteet käyttöön"
   ],
   "Updating the hostname now or later will not change the currently registered hostname.": [
-    "Isäntänimen päivittäminen nyt tai myöhemmin ei muuta tällä hetkellä rekisteröityä isäntänimeä."
+    "Verkkonimen päivittäminen nyt tai myöhemmin ei muuta tällä hetkellä rekisteröityä verkkonimeä."
   ],
   "Updating the initiator name": [
     "Päivitetään alullepanijan nimeä"
@@ -2178,7 +2175,7 @@ export default {
     "Käytä levyä %s LVM:n käyttöön ja lisäosioihin"
   ],
   "Use disk %s for LVM, additional partitions and booting": [
-    "Käytä levyä %s LVM:n käyttöön, lisäosioihin ja käynnistymiseen"
+    "Käytä levyä %s LVM:n käyttöön, lisäosioihin ja käynnistykseen"
   ],
   "Use disk %s for additional partitions": [
     "Käytä levyä %s llisäosioihin"
@@ -2247,7 +2244,7 @@ export default {
     "Käyttäjänimi"
   ],
   "Username suggestion dropdown": [
-    "Ehdotetun käyttäjänimen pudotusvalikko"
+    "Käyttäjänimiehdotusten pudotusvalikko"
   ],
   "Using [%s] keyboard": [
     "Käytetään [%s]-näppämistöä"
@@ -2310,7 +2307,7 @@ export default {
     "Voit jatkaa asennusta nykyisillä asetuksilla, tai saatat haluta hylätä määritykset ja aloittaa alusta yksinkertaisilla asetuksilla."
   ],
   "You cannot change it later. Go to the %s section if you want to modify it before proceeding with registration.": [
-    "Et voi muuttaa sitä myöhemmin. Mene %s-osioon, jos haluat muokata sitä ennen rekisteröinnin jatkamista."
+    "Et voi muuttaa sitä myöhemmin. Siirry %s-osioon, jos haluat muokata sitä ennen rekisteröinnin jatkamista."
   ],
   "You may want to discard the current settings and start from scratch with a simple configuration.": [
     "Saatat haluta hylätä nykyiset asetukset ja aloittaa alusta yksinkertaisilla asetuksilla."
@@ -2349,7 +2346,7 @@ export default {
     "automaattisesti valittu"
   ],
   "hostname": [
-    "isäntänimi"
+    "verkkonimi"
   ],
   "iBFT": [
     "iBFT"
@@ -2382,9 +2379,9 @@ export default {
     "zFCP"
   ],
   "zFCP Disk Activation": [
-    "zFCP-levyaktivointi"
+    "zFCP-levyjen aktivointi"
   ],
   "zFCP Disk activation form": [
-    "zFCP-levyaktivoinnin lomake"
+    "zFCP-levyn aktivointilomake"
   ]
 };

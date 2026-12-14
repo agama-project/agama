@@ -85,13 +85,13 @@ export default {
     "%s に対しては新しいボリュームを作成します"
   ],
   "A partition may be deleted": [
-    "パーティションを削除するかもしれません"
+    "パーティションが削除される可能性があります"
   ],
   "A partition may be shrunk": [
-    "パーティションを縮小するかもしれません"
+    "パーティションが縮小される可能性があります"
   ],
   "A partition will be deleted": [
-    "パーティションを削除する"
+    "パーティションを削除します"
   ],
   "Accept": [
     "受け入れる"
@@ -100,7 +100,7 @@ export default {
     "処理"
   ],
   "Actions": [
-    "処理"
+    "操作"
   ],
   "Activate": [
     "有効化"
@@ -169,10 +169,10 @@ export default {
     "すべての競合が解決されたか、競合が検出されませんでした。セットアップを安全に続行できます。"
   ],
   "All content not configured to be mounted will be deleted": [
-    "マウントするように設定していない全ての内容を削除する"
+    "マウントするように設定していない全ての内容を削除します"
   ],
   "All content will be deleted": [
-    "全ての内容を削除する"
+    "全ての内容を削除します"
   ],
   "All fields are required": [
     "全ての項目に入力する必要があります"
@@ -220,7 +220,7 @@ export default {
     "選択しているモードの場合、 1 つ以上のアドレスを設定しなければなりません"
   ],
   "At least one partition will be deleted": [
-    "少なくとも 1 つのパーティションを削除する"
+    "少なくとも 1 つのパーティションを削除します"
   ],
   "At this point you can power off the machine.": [
     "マシンの電源を切って問題ありません。"
@@ -541,7 +541,7 @@ export default {
     "現在の内容"
   ],
   "Current partitions will be kept": [
-    "現在のパーティションを維持する"
+    "現在のパーティションを維持します"
   ],
   "Custom": [
     "独自設定"
@@ -1540,7 +1540,7 @@ export default {
     "結果"
   ],
   "Reused partitions will not be shrunk": [
-    "再利用したパーティションは縮小しない"
+    "再利用したパーティションは縮小しません"
   ],
   "Review and fix": [
     "確認と修正"
@@ -1681,7 +1681,7 @@ export default {
     "設定"
   ],
   "Several partitions will be deleted": [
-    "いくつかのパーティションを削除する"
+    "いくつかのパーティションを削除します"
   ],
   "Show": [
     "表示"
@@ -1741,7 +1741,7 @@ export default {
     "ソフトウエア選択"
   ],
   "Some existing partitions may be shrunk": [
-    "いくつかの既存パーティションを縮小する"
+    "いくつかの既存パーティションが縮小される可能性があります"
   ],
   "Some installation repositories could not be loaded. The system cannot be installed without them.": [
     "インストール用リポジトリのうち、読み込めなかったものがあります。これらのリポジトリ無しにはシステムをインストールできません。"
@@ -1750,10 +1750,10 @@ export default {
     "お使いの AutoYaST プロファイルのうち、いくつかの要素がサポート対象外となっています。"
   ],
   "Some partitions may be deleted": [
-    "いくつかのパーティションを削除するかもしれません"
+    "いくつかのパーティションが削除される可能性があります"
   ],
   "Some partitions may be shrunk": [
-    "いくつかのパーティションを縮小するかもしれません"
+    "いくつかのパーティションが縮小される可能性があります"
   ],
   "Something went wrong": [
     "何らかの問題が発生しました"
@@ -1813,7 +1813,7 @@ export default {
     "接続をインストール時にのみ使用するものとし、インストール後は削除します。"
   ],
   "The content may be deleted": [
-    "内容が削除されるかもしれません"
+    "内容が削除される可能性があります"
   ],
   "The current configuration will result in an attempt to create a %1$s of %2$s.": [
     "現在の設定では %2$s の %1$s を作成する予定になります。"
@@ -2002,7 +2002,7 @@ export default {
     "インストール可能なディスクが見つかりません。"
   ],
   "There are not disks available for the installation. You may need to configure some device.": [
-    "インストールに利用できるディスクがありません。デバイスの設定を行う必要があるかもしれません。"
+    "インストールに利用できるディスクがありません。デバイスの設定を行う必要があると思われます。"
   ],
   "There are not usable partitions": [
     "利用可能なパーティションがありません"
@@ -2068,7 +2068,7 @@ export default {
     "tmpfs"
   ],
   "To ensure the new system is able to boot, the installer may need to create or configure some partitions in the appropriate disk.": [
-    "システムを起動できるようにするため、インストーラは適切なディスク内にいくつかの追加パーティションを作成もしくは設定する必要があるかもしれません。"
+    "新しいシステムを起動できるようにするため、インストーラは必要に応じて適切なディスク内に追加パーティションを作成もしくは設定します。"
   ],
   "Transactional root file system": [
     "トランザクション型のルートファイルシステム"
@@ -2311,7 +2311,7 @@ export default {
     "これらの設定を破棄してシンプルな設定からやり直すこともできます。"
   ],
   "You will connect to a public network without encryption. Your data may not be secure.": [
-    "暗号化されていない公衆ネットワークに接続しようとしています。通信の安全性が保てないかもしれません。"
+    "暗号化されていない公衆ネットワークに接続しようとしています。通信の安全性が保てない可能性があります。"
   ],
   "Your system is rebooting": [
     "システムを再起動しています"
