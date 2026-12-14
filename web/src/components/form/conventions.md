@@ -1882,9 +1882,7 @@ export const mountPointFieldMap = createFieldMap(mountPointDefaultValues);
 
 Inside the group, `group` replaces `form` (`group.AppField`, `group.Subscribe`,
 `group.setFieldValue`), and `group.Subscribe` sees only the group's values. A
-field group nested in another passes `form={group}` with its own map. A single
-shared field needs no group: write a field component used inside
-`form.AppField`.
+field group nested in another passes `form={group}` with its own map.
 
 ### Control fields (not part of the payload)
 
@@ -2480,6 +2478,6 @@ options={partitions.map(p => {
 - ✅ Conditional dropdowns pre-select first option via `listeners.onMount`
 - ✅ Dropdown options include descriptions with identifying information
 - ✅ Use ReadOnlyField (not FormGroup + Text) for non-editable informational text
-- ✅ All XFields components use the `withForm` pattern, or `withFieldGroup` when shared across forms
+- ✅ Field groups use `withForm`, or `withFieldGroup` when several forms share them
 - ✅ TRANSLATORS comments above all translatable strings
 - ✅ Follow mockup specifications exactly (ask before being creative)
