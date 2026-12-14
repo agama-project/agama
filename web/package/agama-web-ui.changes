@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec 14 09:32:07 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Translate the breadcrumb of the language page
+  (gh#agama-project/agama#4388).
+
+-------------------------------------------------------------------
 Thu Dec 11 17:36:18 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Close the storage device selector without changing anything when
