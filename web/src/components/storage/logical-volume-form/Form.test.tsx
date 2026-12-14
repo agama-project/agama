@@ -22,7 +22,7 @@
 
 import React from "react";
 import { screen, waitFor } from "@testing-library/react";
-import { installerRender, mockParams } from "~/test-utils";
+import { installerRender, mockParams, outsideLiveRegions } from "~/test-utils";
 
 // Mock scrollTo which is not available in jsdom
 Element.prototype.scrollTo = jest.fn();
@@ -54,6 +54,7 @@ let mockVolumeGroup: object | undefined;
 let mockAvailableLogicalVolumes: object[];
 let mockInitialLogicalVolume: object | null;
 let mockVolumeGroupConfig: object | null;
+let mockConfigModel: object;
 
 jest.mock("react-router", () => ({
   ...jest.requireActual("react-router"),
@@ -74,12 +75,13 @@ jest.mock("./transformations", () => ({
 }));
 
 jest.mock("~/hooks/model/storage/config-model", () => ({
-  useConfigModel: () => ({ drives: [], volumeGroups: [] }),
+  useConfigModel: () => mockConfigModel,
   useAddLogicalVolume: () => mockAddLogicalVolume,
   useEditLogicalVolume: () => mockEditLogicalVolume,
 }));
 
 jest.mock("~/hooks/model/system/storage", () => ({
+  useDevice: () => null,
   useVolumeTemplate: (mountPath: string) => {
     if (mountPath === "swap") {
       return {
@@ -121,6 +123,7 @@ describe("LogicalVolumeForm", () => {
     mockVolumeGroup = systemVolumeGroup;
     mockAvailableLogicalVolumes = [existingLogicalVolume];
     mockInitialLogicalVolume = null;
+    mockConfigModel = { drives: [], volumeGroups: [] };
   });
 
   describe("when the volume group config is missing", () => {
@@ -250,6 +253,82 @@ describe("LogicalVolumeForm", () => {
       await user.type(screen.getByLabelText("Mount point"), "/home");
       await user.tab();
       expect(screen.queryByText(/will be destroyed/)).not.toBeInTheDocument();
+    });
+  });
+
+  describe("when the mount point is already assigned elsewhere", () => {
+    beforeEach(() => {
+      mockConfigModel = {
+        drives: [
+          {
+            name: "/dev/vda",
+            partitions: [
+              {
+                mountPath: "/data",
+                filesystem: { default: false, type: "xfs" },
+                size: { default: false, min: 5 * 1024 * 1024 * 1024 },
+              },
+            ],
+          },
+        ],
+        volumeGroups: [],
+      };
+    });
+
+    const enterData = async (user) => {
+      await user.type(screen.getByLabelText("Mount point"), "/data");
+      await user.tab();
+    };
+
+    it("tells what holds it, once the mount point is entered", async () => {
+      const { user } = installerRender(<LogicalVolumeForm />);
+      await enterData(user);
+      screen.getByText('"/data" is already assigned to a new partition on vda', outsideLiveRegions);
+    });
+
+    it("offers to assign it to the logical volume being configured", async () => {
+      const { user } = installerRender(<LogicalVolumeForm />);
+      await enterData(user);
+      screen.getByRole("checkbox", {
+        name: 'Assign "/data" to this new logical volume instead',
+      });
+
+      await user.click(screen.getByLabelText("Logical volume"));
+      await user.click(screen.getByRole("option", { name: /data/ }));
+      screen.getByRole("checkbox", {
+        name: 'Assign "/data" to the logical volume data instead',
+      });
+    });
+
+    it("does not save without the choice", async () => {
+      const { user } = installerRender(<LogicalVolumeForm />);
+      await enterData(user);
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await screen.findByText("Already assigned to another device");
+      expect(mockAddLogicalVolume).not.toHaveBeenCalled();
+    });
+
+    it("comes after the name when the volume group is new", async () => {
+      mockVolumeGroup = undefined;
+      mockAvailableLogicalVolumes = [];
+      const { user } = installerRender(<LogicalVolumeForm />);
+      await enterData(user);
+      const name = screen.getByRole("textbox", { name: /Name/ });
+      const takeOver = screen.getByRole("checkbox", { name: / instead$/ });
+      expect(name.compareDocumentPosition(takeOver)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+
+    it("assigns it here when accepted with the choice", async () => {
+      const { user } = installerRender(<LogicalVolumeForm />);
+      await enterData(user);
+      await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await waitFor(() => {
+        expect(mockAddLogicalVolume).toHaveBeenCalledWith(
+          0,
+          expect.objectContaining({ mountPath: "/data" }),
+        );
+      });
     });
   });
 
