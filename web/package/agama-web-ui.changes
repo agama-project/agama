@@ -1,8 +1,32 @@
 -------------------------------------------------------------------
-Mon Dec 14 09:32:07 UTC 2026 - David Díaz <dgonzalez@suse.com>
+Mon Dec 14 20:02:09 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Remove unused options from the page container
   (gh#agama-project/agama#4389).
+
+-------------------------------------------------------------------
+Mon Dec 14 19:56:29 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Translate the breadcrumb of the language page
+  (gh#agama-project/agama#4388).
+
+-------------------------------------------------------------------
+Mon Dec 14 19:48:42 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Improve the styling of the product logo, also allowing themes to
+  influence its aspect ratio (gh#agama-project/agama#4387).
+
+-------------------------------------------------------------------
+Mon Dec 14 19:41:44 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Stop the header blinking on every page change in dark mode for
+  products without a dark logo (gh#agama-project/agama#4385).
+
+-------------------------------------------------------------------
+Mon Dec 14 14:45:42 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Offer to take over a mount point already assigned to another
+  device in the storage forms (gh#agama-project/agama#4281).
 
 -------------------------------------------------------------------
 Thu Dec 11 17:36:18 UTC 2026 - David Díaz <dgonzalez@suse.com>
