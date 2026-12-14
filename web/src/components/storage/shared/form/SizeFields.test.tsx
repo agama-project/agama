@@ -24,7 +24,7 @@ import React from "react";
 import { screen } from "@testing-library/react";
 import { installerRender } from "~/test-utils";
 import { useAppForm } from "~/hooks/form";
-import { sharedDefaultOptions, SIZE_MODE } from "./fields";
+import { sizeDefaultValues, sizeFieldMap, SIZE_MODE } from "./fields";
 import type { UseSolvedSizes } from "./SizeFields";
 import SizeFields from "./SizeFields";
 
@@ -49,14 +49,13 @@ const fakeUseSolvedSizes: UseSolvedSizes = (mountPoint) =>
 
 function TestForm({ defaultValues = {} }: { defaultValues?: object }) {
   const form = useAppForm({
-    ...sharedDefaultOptions,
     defaultValues: {
-      ...sharedDefaultOptions.defaultValues,
+      ...sizeDefaultValues,
       ...defaultValues,
     },
   });
 
-  return <SizeFields form={form} useSolvedSizes={fakeUseSolvedSizes} />;
+  return <SizeFields form={form} fields={sizeFieldMap} useSolvedSizes={fakeUseSolvedSizes} />;
 }
 
 describe("SizeFields", () => {

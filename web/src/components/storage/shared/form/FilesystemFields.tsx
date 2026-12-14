@@ -22,10 +22,15 @@
 
 import React, { useEffect, useMemo } from "react";
 import { unique, isEmpty } from "radashi";
-import { withForm } from "~/hooks/form";
+import { withFieldGroup } from "~/hooks/form";
 import FilesystemSelector from "./FilesystemSelector";
 import { buildFilesystemOptions } from "./helpers";
-import { sharedDefaultOptions, FILESYSTEM_TYPE, FILESYSTEM_ACTION } from "./fields";
+import {
+  filesystemDefaultValues,
+  filesystemFieldMap,
+  FILESYSTEM_TYPE,
+  FILESYSTEM_ACTION,
+} from "./fields";
 import { useVolumeTemplate } from "~/hooks/model/system/storage";
 import { _ } from "~/i18n";
 
@@ -69,15 +74,15 @@ type FilesystemFieldsContentProps = FilesystemFieldsProps & {
  * "Current" instead of silently formatting; a deliberate format choice is
  * never overridden.
  */
-const FilesystemFieldsContent = withForm({
-  ...sharedDefaultOptions,
+const FilesystemFieldsContent = withFieldGroup({
+  defaultValues: filesystemDefaultValues,
   props: {
     committedMountPoint: "",
     filesystem: "",
     filesystemAction: "",
   } as FilesystemFieldsContentProps,
   render: function Render({
-    form,
+    group,
     reusedDevice,
     committedMountPoint,
     filesystem,
@@ -118,7 +123,7 @@ const FilesystemFieldsContent = withForm({
         canKeepCurrentFilesystem &&
         filesystemAction === FILESYSTEM_ACTION.REUSE
       ) {
-        form.setFieldValue("filesystem", FILESYSTEM_ACTION.REUSE);
+        group.setFieldValue("filesystem", FILESYSTEM_ACTION.REUSE);
         return;
       }
 
@@ -128,13 +133,13 @@ const FilesystemFieldsContent = withForm({
 
       // Reset to "Default" without running the field listeners, so the
       // reuse-vs-format intent in filesystemAction survives the downgrade.
-      form.setFieldValue("filesystem", FILESYSTEM_TYPE.AUTO, { dontRunListeners: true });
-    }, [usableFilesystems, filesystem, filesystemAction, form, canKeepCurrentFilesystem]);
+      group.setFieldValue("filesystem", FILESYSTEM_TYPE.AUTO, { dontRunListeners: true });
+    }, [usableFilesystems, filesystem, filesystemAction, group, canKeepCurrentFilesystem]);
 
     return (
       <>
         <FilesystemSelector
-          form={form}
+          form={group}
           defaultFilesystem={defaultFilesystem}
           committedMountPoint={committedMountPoint}
           filesystemOptions={filesystemOptions}
@@ -143,7 +148,7 @@ const FilesystemFieldsContent = withForm({
           isFallback={isFallbackVolume}
         />
 
-        <form.AppField name="showMoreFilesystemSettings">
+        <group.AppField name="showMoreFilesystemSettings">
           {(field) => (
             <field.CheckboxField
               label={
@@ -152,7 +157,7 @@ const FilesystemFieldsContent = withForm({
               }
             />
           )}
-        </form.AppField>
+        </group.AppField>
       </>
     );
   },
@@ -173,17 +178,18 @@ const FilesystemFieldsContent = withForm({
  * @example
  * <FilesystemFields
  *   form={form}
+ *   fields={filesystemFieldMap}
  *   reusedDevice={device.partitions?.find((p) => p.name === name)}
  * />
  */
-const FilesystemFields = withForm({
-  ...sharedDefaultOptions,
+const FilesystemFields = withFieldGroup({
+  defaultValues: filesystemDefaultValues,
   props: {
     reusedDevice: undefined,
   } as FilesystemFieldsProps,
-  render: function Render({ form, reusedDevice }) {
+  render: function Render({ group, reusedDevice }) {
     return (
-      <form.Subscribe
+      <group.Subscribe
         selector={(s) => ({
           committedMountPoint: s.values.committedMountPoint,
           filesystem: s.values.filesystem,
@@ -192,14 +198,15 @@ const FilesystemFields = withForm({
       >
         {({ committedMountPoint, filesystem, filesystemAction }) => (
           <FilesystemFieldsContent
-            form={form}
+            form={group}
+            fields={filesystemFieldMap}
             reusedDevice={reusedDevice}
             committedMountPoint={committedMountPoint}
             filesystem={filesystem}
             filesystemAction={filesystemAction}
           />
         )}
-      </form.Subscribe>
+      </group.Subscribe>
     );
   },
 });

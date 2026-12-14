@@ -822,6 +822,8 @@ This keeps the initialization code clean and follows the same pattern across all
 
 2. **Does it need to access multiple fields from a specific form?**
    - Yes → Use `withForm` (field group pattern)
+   - Used by several forms? → Use `withFieldGroup` (see
+     [Sharing fields across forms](#sharing-fields-across-forms))
    - No → Continue
 
 3. **Is it the main form orchestrator?**
@@ -1856,6 +1858,34 @@ for divergence: if a form ever needs different values, its `fields.ts` can
 stop re-exporting and define its own version (possibly derived from the shared
 one) without touching any consumer.
 
+**Shared components rendering several fields use `withFieldGroup`**, not
+`withForm`. A `withForm` component is bound to one form's exact shape, so a
+form with more fields, or with its own listeners, does not type-check against
+it. A field group is bound only to the fields it renders, and any form holding
+those fields can pass itself along with a field map:
+
+```tsx
+// shared/form/MountPointField.tsx
+const MountPointField = withFieldGroup({
+  defaultValues: mountPointDefaultValues, // MountPointFields only
+  render: function Render({ group }) {
+    return <group.AppField name="mountPoint">{/* ... */}</group.AppField>;
+  },
+});
+
+// shared/form/fields.ts: every form uses the same names, so each field maps to itself
+export const mountPointFieldMap = createFieldMap(mountPointDefaultValues);
+
+// partition-form/Form.tsx (the map comes re-exported from ./fields)
+<MountPointField form={form} fields={mountPointFieldMap} suggestions={unusedMountPoints} />
+```
+
+Inside the group, `group` replaces `form` (`group.AppField`, `group.Subscribe`,
+`group.setFieldValue`), and `group.Subscribe` sees only the group's values. A
+field group nested in another passes `form={group}` with its own map. A single
+shared field needs no group: write a field component used inside
+`form.AppField`.
+
 ### Control fields (not part of the payload)
 
 Not every form field maps to a value the user is entering. Some fields exist
@@ -2450,6 +2480,6 @@ options={partitions.map(p => {
 - ✅ Conditional dropdowns pre-select first option via `listeners.onMount`
 - ✅ Dropdown options include descriptions with identifying information
 - ✅ Use ReadOnlyField (not FormGroup + Text) for non-editable informational text
-- ✅ All XFields components use `withForm` pattern
+- ✅ All XFields components use the `withForm` pattern, or `withFieldGroup` when shared across forms
 - ✅ TRANSLATORS comments above all translatable strings
 - ✅ Follow mockup specifications exactly (ask before being creative)

@@ -23,7 +23,7 @@
 import React from "react";
 import { withForm } from "~/hooks/form";
 import SharedFilesystemFields from "~/components/storage/shared/form/FilesystemFields";
-import { defaultOptions } from "./fields";
+import { defaultOptions, filesystemFieldMap } from "./fields";
 
 import type { Storage as System } from "~/model/system";
 
@@ -53,6 +53,7 @@ const FilesystemFields = withForm({
         {(target) => (
           <SharedFilesystemFields
             form={form}
+            fields={filesystemFieldMap}
             reusedDevice={volumeGroup?.logicalVolumes?.find((lv) => lv.name === target)}
           />
         )}

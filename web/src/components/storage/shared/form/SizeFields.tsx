@@ -25,9 +25,9 @@ import { sprintf } from "sprintf-js";
 import { Flex } from "@patternfly/react-core";
 import Text from "~/components/core/Text";
 import FieldNestedContent from "~/components/form/FieldNestedContent";
-import { withForm } from "~/hooks/form";
+import { withFieldGroup } from "~/hooks/form";
 import { useVolumeTemplate } from "~/hooks/model/system/storage";
-import { sharedDefaultOptions, SIZE_MODE, type SizeMode } from "./fields";
+import { sizeDefaultValues, sizeFieldMap, SIZE_MODE, type SizeMode } from "./fields";
 import { formattedPath } from "~/components/storage/utils";
 import { _, formatList } from "~/i18n";
 import { isEmpty } from "radashi";
@@ -319,14 +319,14 @@ function AutomaticSizeNote({
 /**
  * Inner component that renders size mode-specific inputs and info notes.
  */
-const SizeFieldsContent = withForm({
-  ...sharedDefaultOptions,
+const SizeFieldsContent = withFieldGroup({
+  defaultValues: sizeDefaultValues,
   props: {
     committedMountPoint: "",
     filesystem: "",
     sizeMode: SIZE_MODE.AUTO,
   } as SizeFieldsContentProps,
-  render: function Render({ form, committedMountPoint, filesystem, sizeMode, useSolvedSizes }) {
+  render: function Render({ group, committedMountPoint, filesystem, sizeMode, useSolvedSizes }) {
     switch (sizeMode) {
       case SIZE_MODE.AUTO:
         // Only AUTO consults the backend solver. It renders inside a local
@@ -347,9 +347,9 @@ const SizeFieldsContent = withForm({
       case SIZE_MODE.FIXED:
         return (
           <Flex direction={{ default: "column" }} gap={{ default: "gapSm" }}>
-            <form.AppField name="fixedSize">
+            <group.AppField name="fixedSize">
               {(field) => <field.TextField label={_("Value")} />}
-            </form.AppField>
+            </group.AppField>
             <SizeInputHelp singular />
           </Flex>
         );
@@ -358,12 +358,12 @@ const SizeFieldsContent = withForm({
         return (
           <Flex direction={{ default: "column" }} gap={{ default: "gapSm" }}>
             <Flex alignItems={{ default: "alignItemsFlexEnd" }} gap={{ default: "gapMd" }}>
-              <form.AppField name="rangeMinSize">
+              <group.AppField name="rangeMinSize">
                 {(field) => <field.TextField label={_("Minimum")} />}
-              </form.AppField>
-              <form.AppField name="rangeMaxSize">
+              </group.AppField>
+              <group.AppField name="rangeMaxSize">
                 {(field) => <field.TextField label={_("Maximum")} />}
-              </form.AppField>
+              </group.AppField>
             </Flex>
             <SizeInputHelp />
           </Flex>
@@ -372,9 +372,9 @@ const SizeFieldsContent = withForm({
       case SIZE_MODE.EXPAND:
         return (
           <Flex direction={{ default: "column" }} gap={{ default: "gapSm" }}>
-            <form.AppField name="expandMinSize">
+            <group.AppField name="expandMinSize">
               {(field) => <field.TextField label={_("Minimum")} />}
-            </form.AppField>
+            </group.AppField>
             <SizeInputHelp singular />
           </Flex>
         );
@@ -397,22 +397,22 @@ const SizeFieldsContent = withForm({
  * - Range: Two TextFields for minimum and maximum
  * - Expand if possible: TextField for minimum with helper text
  */
-const SizeFields = withForm({
-  ...sharedDefaultOptions,
+const SizeFields = withFieldGroup({
+  defaultValues: sizeDefaultValues,
   props: {
     useSolvedSizes: (() => null) as UseSolvedSizes,
   },
-  render: function Render({ form, useSolvedSizes }) {
+  render: function Render({ group, useSolvedSizes }) {
     return (
       <>
-        <form.Subscribe
+        <group.Subscribe
           selector={(s) => ({
             committedMountPoint: s.values.committedMountPoint,
             filesystem: s.values.filesystem,
           })}
         >
           {({ committedMountPoint, filesystem }) => (
-            <form.AppField name="sizeMode">
+            <group.AppField name="sizeMode">
               {(field) => (
                 <field.DropdownField label={_("Size")} options={getSizeModeOptions()}>
                   {(value) => {
@@ -421,7 +421,8 @@ const SizeFields = withForm({
                     return (
                       <FieldNestedContent>
                         <SizeFieldsContent
-                          form={form}
+                          form={group}
+                          fields={sizeFieldMap}
                           committedMountPoint={committedMountPoint}
                           filesystem={filesystem}
                           sizeMode={value}
@@ -432,9 +433,9 @@ const SizeFields = withForm({
                   }}
                 </field.DropdownField>
               )}
-            </form.AppField>
+            </group.AppField>
           )}
-        </form.Subscribe>
+        </group.Subscribe>
       </>
     );
   },

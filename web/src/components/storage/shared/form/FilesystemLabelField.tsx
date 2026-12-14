@@ -22,8 +22,8 @@
 
 import React from "react";
 import LabelText from "~/components/form/LabelText";
-import { withForm } from "~/hooks/form";
-import { sharedDefaultOptions } from "./fields";
+import { withFieldGroup } from "~/hooks/form";
+import { filesystemDefaultValues } from "./fields";
 import { _ } from "~/i18n";
 
 /**
@@ -35,23 +35,23 @@ import { _ } from "~/i18n";
  * TanStack Form field context.
  *
  * @example
- * <FilesystemLabelField form={form} />
+ * <FilesystemLabelField form={form} fields={filesystemFieldMap} />
  */
-const FilesystemLabelField = withForm({
-  ...sharedDefaultOptions,
+const FilesystemLabelField = withFieldGroup({
+  defaultValues: filesystemDefaultValues,
   props: {} as {
     /** Optional override for the field label. */
     label?: React.ReactNode;
   },
-  render: function Render({ form, label }) {
+  render: function Render({ group, label }) {
     return (
-      <form.AppField name="filesystemLabel">
+      <group.AppField name="filesystemLabel">
         {(field) => (
           <field.TextField
             label={label ?? <LabelText suffix={_("(optional)")}>{_("Label")}</LabelText>}
           />
         )}
-      </form.AppField>
+      </group.AppField>
     );
   },
 });

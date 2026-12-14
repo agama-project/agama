@@ -58,7 +58,13 @@ import {
   lvNameFromMountPoint,
 } from "./transformations";
 import { validate } from "./validations";
-import { defaultOptions, isReusingLogicalVolume } from "./fields";
+import {
+  defaultOptions,
+  isReusingLogicalVolume,
+  mountPointFieldMap,
+  sizeFieldMap,
+  filesystemFieldMap,
+} from "./fields";
 
 import type { ConfigModel as ConfigModelType } from "~/model/storage/config-model";
 import type { Storage as System } from "~/model/system";
@@ -199,7 +205,7 @@ function LogicalVolumeFormContent({
         <AlertSubscribe form={form} />
 
         {/* Mount point */}
-        <MountPointField form={form} suggestions={unusedMountPoints} />
+        <MountPointField form={form} fields={mountPointFieldMap} suggestions={unusedMountPoints} />
 
         {/* Re-sync the logical volume name when the committed mount point changes.
          * Rendered without UI: it only registers the field listener. */}
@@ -223,7 +229,7 @@ function LogicalVolumeFormContent({
         <form.Subscribe selector={(s) => s.values.target}>
           {(target) =>
             !isReusingLogicalVolume(target) && (
-              <SizeFields form={form} useSolvedSizes={useSolvedSizes} />
+              <SizeFields form={form} fields={sizeFieldMap} useSolvedSizes={useSolvedSizes} />
             )
           }
         </form.Subscribe>
@@ -236,7 +242,7 @@ function LogicalVolumeFormContent({
           {(showMore) =>
             showMore && (
               <NestedContent margin="mxLg">
-                <FilesystemAdditionalFields form={form} />
+                <FilesystemAdditionalFields form={form} fields={filesystemFieldMap} />
               </NestedContent>
             )
           }

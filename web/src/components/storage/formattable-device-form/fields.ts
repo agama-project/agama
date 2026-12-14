@@ -21,7 +21,12 @@
  */
 
 import { formOptions } from "@tanstack/react-form";
-import { FILESYSTEM_TYPE, FILESYSTEM_ACTION } from "~/components/storage/shared/form/fields";
+import {
+  FILESYSTEM_TYPE,
+  FILESYSTEM_ACTION,
+  mountPointFieldMap,
+  filesystemFieldMap,
+} from "~/components/storage/shared/form/fields";
 import type { MountPointFields, FilesystemFields } from "~/components/storage/shared/form/fields";
 
 /**
@@ -34,7 +39,7 @@ import type { MountPointFields, FilesystemFields } from "~/components/storage/sh
  * values, this module can stop re-exporting and define its own version
  * (possibly derived from the shared one) without touching any consumer.
  */
-export { FILESYSTEM_TYPE, FILESYSTEM_ACTION };
+export { FILESYSTEM_TYPE, FILESYSTEM_ACTION, mountPointFieldMap, filesystemFieldMap };
 export type { MountPointFields, FilesystemFields };
 
 /** Form field types */
