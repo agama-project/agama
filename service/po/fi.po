@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:47+0000\n"
-"PO-Revision-Date: 2026-12-05 17:13+0000\n"
+"POT-Creation-Date: 2026-12-09 10:55+0000\n"
+"PO-Revision-Date: 2026-12-10 20:14+0000\n"
 "Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/agama/agama-"
 "service-sle-16/fi/>\n"
@@ -463,7 +463,7 @@ msgstr "MD RAID -jäsenlaitetta aliaksella ”%s” ei ole"
 #. @return [Issue, nil]
 #: service/lib/agama/storage/config_checkers/md_raid.rb:110
 msgid "There is a MD RAID without level"
-msgstr "MD RAID ilman määritettyä tasoa havaittu"
+msgstr "Järjestelmässä on MD RAID ilman määritettyä tasoa"
 
 #. Issue if the MD RAID does not contain enough member devices.
 #.
@@ -591,7 +591,7 @@ msgstr "laite"
 #. @return [Issue, nil]
 #: service/lib/agama/storage/config_checkers/volume_group.rb:76
 msgid "There is a volume group without name"
-msgstr "Nimetön taltioryhmä löytynyt"
+msgstr "Järjestelmässä on nimetön taltioryhmä"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "pv1").
 #: service/lib/agama/storage/config_checkers/volume_group.rb:106
@@ -702,7 +702,7 @@ msgstr "Kirjaudutaan ulos iSCSI-kohteista"
 
 #: service/lib/agama/storage/iscsi/manager.rb:301
 msgid "Discover iSCSI targets"
-msgstr "Havaitaan iSCSI-kohteita"
+msgstr "Etsi iSCSI-kohteita"
 
 #: service/lib/agama/storage/iscsi/manager.rb:302
 msgid "Login iSCSI targets"
