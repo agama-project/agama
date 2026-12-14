@@ -147,26 +147,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "Mümkünse %3$s için %2$s'den %1$s oluşturulacak"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "Mümkünse %3$s için en az %2$s'lik bir %1$s oluşturulacak"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "Mümkünse %4$s için %2$s ile %3$s arasında bir boyuta sahip %1$s oluşturulacak"
-  ],
   "A file system will be used for the whole device": [
     "Tüm cihaz için bir dosya sistemi kullanılacak"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "Yeni %2$s için genel bir asgari %1$s boyutu kullanılacak"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "Yeni %2$s için %1$s genel boyutu kullanılacak"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "Yeni %3$s için %1$s ile %2$s arasında genel bir boyut aralığı kullanılacak"
   ],
   "A new partition will be created for %s": [
     "Yeni bölüm %s için oluşturulacak",
@@ -268,9 +250,6 @@ export default {
   "All the available zFCP controllers are already activated.": [
     ""
   ],
-  "Allow growing": [
-    "Büyümeye izin ver"
-  ],
   "Allow shrinking": [
     "Küçülmeye izin ver"
   ],
@@ -334,15 +313,6 @@ export default {
   ],
   "Back": [
     "Geri"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "Sistemdeki RAM miktarına bağlı olarak, %3$s için %1$s veya %2$s planlanacaktır"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "Sistemdeki RAM miktarına bağlı olarak, %3$s için en az %2$s'lik bir %1$s planlanacaktır"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Sistemdeki RAM miktarına bağlı olarak, %4$s için %2$s ile %3$s arasında bir boyuta sahip %1$s planlanacaktır."
   ],
   "Bcachefs": [
     "Bcachefs"
@@ -687,9 +657,6 @@ export default {
   "Default selection": [
     "Varsayılan seçim"
   ],
-  "Define a custom size": [
-    "Özel bir boyut tanımlayın"
-  ],
   "Define a new LVM on the disk": [
     "Diskte yeni bir LVM tanımlayın"
   ],
@@ -746,9 +713,6 @@ export default {
   ],
   "Discard changes": [
     "Değişiklikleri at"
-  ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Maksimum boyutu atın ve basitleştirilmiş yapılandırmayla devam edin"
   ],
   "Disconnect": [
     "Bağlantıyı kes"
@@ -1104,9 +1068,6 @@ export default {
   "If that is not intended, cancel and select a desktop in the [software] settings.": [
     "Eğer bu amaçlanmadıysa, işlemi iptal edin ve [software] ayarlarından bir masaüstü seçin."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Bu kontrolü devre dışı bırakmak istiyorsanız, lütfen çekirdek komut satırında \"inst.ay_check=0\" ifadesini belirtin"
-  ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "%1$d ek desen içerir. %2$s gerektirir",
     "%1$d ek desenler içerir. %2$s gerektirir"
@@ -1275,9 +1236,6 @@ export default {
   ],
   "Language and keyboard": [
     "Dil ve klavye"
-  ],
-  "Let the installer propose a sensible size": [
-    "Kurulumcunun makul bir boyut önermesine izin verin"
   ],
   "Level": [
     "Seviye"
@@ -2014,9 +1972,6 @@ export default {
   "Size": [
     "Boyut"
   ],
-  "Size modes": [
-    "Boyut modları"
-  ],
   "Skip to content": [
     "İçeriğe geç"
   ],
@@ -2162,15 +2117,6 @@ export default {
   "The connection will be used only during installation and not available in the installed system.": [
     "Bağlantı sadece kurulum sırasında kullanılacak olup, kurulu sistemde mevcut olmayacaktır."
   ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "Mevcut yapılandırma %2$s'nin %1$s'sini oluşturma girişimiyle sonuçlanacaktır."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "Mevcut yapılandırma en az %2$s değerinde bir %1$s oluşturma girişimine yol açacaktır."
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "Mevcut yapılandırma, %2$s ile %3$s arasında bir boyutta %1$s oluşturma girişimine yol açacaktır."
-  ],
   "The current file system will be mounted at %s": [
     "Mevcut dosya sistemi %s konumuna bağlanacak"
   ],
@@ -2223,9 +2169,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     ""
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "Ekstra boş alanı doldurmak için son boyut daha büyük olabilir."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Güvenilir Platform Modülünü (TPM) şifrelenmiş aygıtları kendiliğinden açacak biçimde yapılandırmanın son adımı, yeni sistemin ilk önyüklemesi sırasında gerçekleştirilecektir. Bunun çalışması için makine doğrudan yeni önyükleyiciye önyüklemelidir."
   ],
@@ -2268,42 +2211,6 @@ export default {
   ],
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Ürün depolarda bulunamadığından kurulum işlemine devam edilemiyor."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "%1$s için boyut, sistemdeki RAM miktarına ve %2$s için ayrı bir dosya sisteminin varlığına bağlı olarak dinamik olarak ayarlanacaktır."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "%1$s için boyut, sistemdeki RAM miktarına ve %2$s için ayrı dosya sistemlerinin varlığına bağlı olarak dinamik olarak ayarlanacaktır."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "%1$s için boyut, sistemdeki RAM miktarına, Btrfs anlık görüntülerinin kullanımına ve %2$s için ayrı bir dosya sisteminin varlığına bağlı olarak dinamik olarak ayarlanacaktır."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "%1$s için boyut, sistemdeki RAM miktarına, Btrfs anlık görüntülerinin kullanımına ve %2$s için ayrı dosya sistemlerinin varlığına bağlı olarak dinamik olarak ayarlanacaktır."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "%1$s için boyut, %2$s için ayrı bir dosya sisteminin varlığına bağlı olarak dinamik olarak ayarlanacaktır."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "%1$s için boyut, %2$s için ayrı dosya sistemlerinin varlığına bağlı olarak dinamik olarak ayarlanacaktır."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "%1$s için boyut, Btrfs anlık görüntülerinin kullanımına ve %2$s için ayrı bir dosya sisteminin varlığına bağlı olarak dinamik olarak ayarlanacaktır."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "%1$s için boyut, Btrfs anlık görüntülerinin kullanımına ve %2$s için ayrı dosya sistemlerinin varlığına bağlı olarak dinamik olarak ayarlanacaktır."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "%s boyutu, sistemdeki RAM miktarına ve Btrfs anlık görüntülerinin kullanımına bağlı olarak dinamik olarak ayarlanacaktır."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "%s boyutu, Btrfs anlık görüntülerinin kullanımına bağlı olarak dinamik olarak ayarlanacaktır."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "Boyut %s ile %s arasında bir aralık olarak yapılandırılmıştır, ancak bu arayüz belirli bir maksimum boyuta sahip aralıkları işleyemez."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "Boyut, GiB (2'nin kuvveti) veya GB (10'un kuvveti) biçiminde bir birimin izlediği bir sayı olmalıdır."
   ],
   "The storage configuration is valid (see result below) but uses elements not supported by this interface.": [
     "Depolama yapılandırması geçerli (aşağıdaki sonucu görün) ancak bu arayüz tarafından desteklenmeyen öğeler kullanıyor."
@@ -2571,9 +2478,6 @@ export default {
   "Using %s keyboard layout": [
     "%s klavye düzeni kullanılıyor"
   ],
-  "Using [%s] keyboard layout": [
-    "[%s] klavye düzeni kullanılıyor"
-  ],
   "Using a hashed password.": [
     "Karma şifre kullanımı."
   ],
@@ -2673,9 +2577,6 @@ export default {
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] açık"
   ],
-  "approx. %s": [
-    "yaklaşık %s"
-  ],
   "at least %s": [
     "en az %s"
   ],
@@ -2690,12 +2591,6 @@ export default {
   ],
   "immutable Btrfs": [
     ""
-  ],
-  "logical volume": [
-    "mantıksal alan"
-  ],
-  "partition": [
-    "bölümleme"
   ],
   "reset to defaults": [
     "öntanımlılara sıfırla"

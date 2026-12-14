@@ -193,26 +193,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "Si fuera posible, se creará una %1$s de %2$s para %3$s"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "Si fuera posible, se creará una %1$s de al menos %2$s para %3$s"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "Si fuera posible, se creará una %1$s de entre %2$s y %3$s para %4$s"
-  ],
   "A file system will be used for the whole device": [
     "Se usará un sistema de archivos para todo el dispositivo"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "Un tamaño mínimo genérico de %1$s se utilizará para el %2$s nuevo"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "Se utilizará un tamaño genérico de %1$s para el(la) nuevo(a) %2$s"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "Un intervalo de tamaño genérico entre %1$s y %2$s se utilizará para el nuevo %3$s"
   ],
   "A logical volume may be deleted": [
     "Un volumen lógico puede ser eliminado"
@@ -355,9 +337,6 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Todos los controladores zFCP disponibles ya están activados."
   ],
-  "Allow growing": [
-    "Permitir que crezca"
-  ],
   "Allow shrinking": [
     "Permitir que se reduzca"
   ],
@@ -458,15 +437,6 @@ export default {
   ],
   "Back": [
     "Retroceder"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "Según la cantidad de RAM en el sistema, se planificará un %1$s de %2$s para %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "En función de la cantidad de RAM en el sistema, se planificará un %1$s de al menos %2$s para %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "En función de la cantidad de RAM en el sistema, se planificará un %1$s con un tamaño entre %2$s y %3$s para %4$s"
   ],
   "Based on the mount point": [
     "Según el punto de montaje"
@@ -666,10 +636,6 @@ export default {
   ],
   "Choose a mode": [
     "Elegir un modo"
-  ],
-  "Choose a product": [
-    "Elija un producto",
-    "Elija entre %d productos disponibles"
   ],
   "Choose a volume group to define logical volumes": [
     "Borra el grupo de volúmenes para definir volúmenes lógicos"
@@ -918,9 +884,6 @@ export default {
   "Default selection": [
     "Selección predeterminada"
   ],
-  "Define a custom size": [
-    "Definir un tamaño personalizado"
-  ],
   "Define a new LVM on the disk": [
     "Defina un LVM nuevo en el disco"
   ],
@@ -989,9 +952,6 @@ export default {
   ],
   "Discard changes": [
     "Descartar cambios"
-  ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Descartar el tamaño máximo y continuar con la configuración simplificada"
   ],
   "Disconnect": [
     "Desconectar"
@@ -1419,9 +1379,6 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Si no está seguro, cancele y revise los ajustes [de almacenamiento]."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Si deseas desactivar esta verificación, especifica \"inst.ay_check=0\" en la línea de comandos del kernel"
-  ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Incluye %1$d patrón adicional. Requiere %2$s",
     "Incluye %1$d patrones adicionales. Requiere %2$s"
@@ -1620,9 +1577,6 @@ export default {
   ],
   "Language and region": [
     "Idioma y región"
-  ],
-  "Let the installer propose a sensible size": [
-    "Deje al instalador proponer un tamaño sensato"
   ],
   "Let the installer set the size": [
     "Dejar que el instalador defina el tamaño"
@@ -2603,9 +2557,6 @@ export default {
   "Size": [
     "Tamaño"
   ],
-  "Size modes": [
-    "Modos de tamaño"
-  ],
   "Skip to content": [
     "Saltar a contenido"
   ],
@@ -2790,15 +2741,6 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "La configuración actual se descartará y se aplicarán los ajustes por defecto del nuevo producto."
   ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "La configuración actual dará lugar a un intento de crear una %1$s de %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "La configuración actual dará lugar a un intento de crear una %1$s de al menos %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "La configuración actual dará lugar a un intento de crear una %1$s de entre %2$s y %3$s."
-  ],
   "The current file system will be mounted at %s": [
     "El sistema de archivos actual se montará en %s"
   ],
@@ -2860,9 +2802,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "El archivo %s contiene un registro de la actividad del instalador hasta el momento, lo que resulta útil para diagnosticar problemas de la instalación."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "El tamaño final puede ser más grande para aprovechar el espacio libre adicional."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "El último paso para configurar Trusted Platform Module (TPM) para abrir automáticamente dispositivos cifrados se llevará a cabo durante el primer inicio del nuevo sistema. Para que eso funcione, la máquina necesita iniciarse directamente con el nuevo cargador de arranque."
   ],
@@ -2911,42 +2850,6 @@ export default {
   ],
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "El producto no se encontró en los repositorios, por lo que no es posible continuar con la instalación."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "El tamaño para %1$s se ajustará dinámicamente según el total de RAM del sistema y la presencia de un sistema de archivos independiente para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "El tamaño para %1$s se ajustará dinámicamente según el total de RAM del sistema y la presencia de sistemas de archivos independientes para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "El tamaño para %1$s se ajustará dinámicamente según el total de RAM del sistema, el uso de instantáneas Btrfs y la presencia de un sistema de archivos independiente para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "El tamaño para %1$s se ajustará dinámicamente según el total de RAM del sistema, el uso de instantáneas Btrfs y la presencia de sistemas de archivos independientes para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "El tamaño de %1$s se ajustará dinámicamente según la presencia de un sistema de archivos independiente para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "El tamaño de %1$s se ajustará dinámicamente según la presencia de sistemas de archivos independientes para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "El tamaño para %1$s se ajustará dinámicamente según el uso de instantáneas Btrfs y la presencia de un sistema de archivos independiente para %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "El tamaño para %1$s se ajustará dinámicamente según el uso de instantáneas Btrfs y la presencia de sistemas de archivos independientes para %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "El tamaño para %s se ajustará dinámicamente según el total de RAM del sistema y el uso de instantáneas Btrfs."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "El tamaño de %s se ajustará dinámicamente según el uso de instantáneas Btrfs."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "El tamaño se configura como un intervalo entre %s y %s, pero esta interfaz no puede gestionar intervalos con un tamaño máximo determinado."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "El tamaño debe ser un número seguido de una unidad en formato GiB (potencia de 2) o GB (potencia de 10)."
   ],
   "The software selection could not be loaded.": [
     "La selección de software no pudo cargarse."
@@ -3275,9 +3178,6 @@ export default {
   "Using %s keyboard layout": [
     "Usando distribución de teclado %s"
   ],
-  "Using [%s] keyboard layout": [
-    "Usando distribución de teclado [%s]"
-  ],
   "Using a hashed password.": [
     "Utiliza una contraseña con hash."
   ],
@@ -3398,9 +3298,6 @@ export default {
   "[CAPS LOCK] is on": [
     "[BLOQ MAYÚS] está activado"
   ],
-  "approx. %s": [
-    "aprox. %s"
-  ],
   "at least %s": [
     "al menos %s"
   ],
@@ -3418,12 +3315,6 @@ export default {
   ],
   "immutable Btrfs": [
     "Btrfs inmutable"
-  ],
-  "logical volume": [
-    "volúmen lógico"
-  ],
-  "partition": [
-    "partición"
   ],
   "reset to defaults": [
     "restablecer valores predeterminados"
