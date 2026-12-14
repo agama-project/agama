@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec 14 08:48:49 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Stop the header blinking on every page change in dark mode for
+  products without a dark logo (gh#agama-project/agama#4385).
+
+-------------------------------------------------------------------
 Thu Dec 11 17:36:18 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Close the storage device selector without changing anything when
