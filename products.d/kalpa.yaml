@@ -34,8 +34,8 @@ translations:
       Escritorio de Plasma, aprovechándose de Flatpak para la entrega de
       aplicaciones, una base de sólo lectura y actualizaciones automáticas y
       atómicas para tu sistema
-    fi: Jatkuvasti päivittyvä, muuttumaton Plasma-työpöytää käyttävä
-      työpöytäjulkaisu, joka käyttää Flatpakia sovellustarjontaan,
+    fi: Jatkuvasti päivittyvä (rolling release), muuttumaton Plasma-työpöytää
+      käyttävä työpöytäjakelu, joka käyttää Flatpakia sovellustarjontaan,
       kirjoitussuojattua perustaa sekä automaattisia ja atomisia
       järjestelmäpäivityksiä
     fr: Produit de bureau immuable à publication continue, utilisant le bureau
