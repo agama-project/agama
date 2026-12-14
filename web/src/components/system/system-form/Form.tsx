@@ -106,11 +106,13 @@ export default function SystemForm() {
         ntp: buildNtpConfig(formValues, fieldMeta),
       });
 
-      if (isEmpty(config)) return { noChanges: true };
+      if (isEmpty(config)) return;
 
-      return patchConfig(config)
-        .then(() => ({ patched: true as const }))
-        .catch(({ message }) => ({ error: message }));
+      try {
+        await patchConfig(config);
+      } catch ({ message }) {
+        return message;
+      }
     },
   });
 

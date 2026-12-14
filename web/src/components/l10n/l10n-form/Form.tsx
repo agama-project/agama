@@ -55,11 +55,13 @@ function L10nForm({ locales, keymaps, timezones, locale, keymap, timezone }: L10
     onSubmit: async (formValues, fieldMeta) => {
       const l10n = buildL10nConfig(formValues, fieldMeta);
 
-      if (!l10n) return { noChanges: true };
+      if (!l10n) return;
 
-      return patchConfig({ l10n })
-        .then(() => ({ patched: true as const }))
-        .catch(({ message }) => ({ error: message }));
+      try {
+        await patchConfig({ l10n });
+      } catch ({ message }) {
+        return message;
+      }
     },
   });
 

@@ -111,14 +111,13 @@ function FormattableDeviceFormContent({
       const payload = buildPayload(values);
       const location = createPartitionableLocation(collection, index);
       if (!location) {
-        return { error: _("Invalid device location") };
+        return _("Invalid device location");
       }
 
       try {
         setFilesystem(location.collection, location.index, payload);
-        return { patched: true as const };
       } catch (error) {
-        return { error: error instanceof Error ? error.message : String(error) };
+        return error instanceof Error ? error.message : String(error);
       }
     },
   });

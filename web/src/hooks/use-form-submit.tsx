@@ -48,15 +48,6 @@ type FormInstance = {
 
 type FieldMeta = Record<string, { isDefaultValue?: boolean }>;
 
-/**
- * Result returned by the onSubmit callback.
- *
- * - `{ patched: true }`: the config is updated
- * - `{ noChanges: true }`: the submit succeeds but there is nothing to change
- * - `{ error: string }`: a server or API error happens
- */
-export type SubmitResult = { patched: true } | { noChanges: true } | { error: string };
-
 type OnSubmitAsyncCtx<TValues> = {
   value: TValues;
   formApi: { state: { fieldMeta: FieldMeta } };
@@ -71,8 +62,12 @@ type Options<TValues> = {
    * Responsible for building the patch and calling the API. Should NOT perform
    * field validation nor leave the page: the hook leaves it once the submit
    * ends without errors.
+   *
+   * Resolves to an error message when the submit fails (e.g. a server or API
+   * error), or to nothing when it works, including when there is nothing to
+   * change.
    */
-  onSubmit: (values: TValues, fieldMeta: FieldMeta) => Promise<SubmitResult>;
+  onSubmit: (values: TValues, fieldMeta: FieldMeta) => Promise<string | void>;
 
   /** Alert title shown when form has validation errors. Defaults to a generic message. */
   errorTitle?: string;
@@ -109,7 +104,7 @@ function ScrollIntoView({ children }: React.PropsWithChildren) {
  * page the way Back would (see useGoBack). The hook returns:
  *
  *  - `onSubmitAsync` to compose into useAppForm's validators.onSubmitAsync. It
- *    turns an `{ error }` result into a form-level error.
+ *    turns the error message returned by `onSubmit` into a form-level error.
  *  - `AlertSubscribe`, a component that renders the validation error alert;
  *    receives the form as a prop.
  *  - `formSubmitHandler`, a factory that returns the onSubmit handler for
@@ -126,10 +121,12 @@ function ScrollIntoView({ children }: React.PropsWithChildren) {
  * const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit({
  *   onSubmit: async (values, fieldMeta) => {
  *     const patch = buildPatch(values, fieldMeta);
- *     if (!patch) return { noChanges: true };
- *     return updateConfig(patch)
- *       .then(() => ({ patched: true as const }))
- *       .catch(({ message }) => ({ error: message }));
+ *     if (!patch) return;
+ *     try {
+ *       await updateConfig(patch);
+ *     } catch ({ message }) {
+ *       return message;
+ *     }
  *   },
  * });
  *
@@ -194,10 +191,10 @@ export function useFormSubmit<TValues>({
   ) => {
     submitAttempted.current = false;
 
-    const result = await onSubmit(value, formApi.state.fieldMeta);
+    const error = await onSubmit(value, formApi.state.fieldMeta);
 
-    if ("error" in result) {
-      return { form: result.error };
+    if (error) {
+      return { form: error };
     }
 
     return undefined;

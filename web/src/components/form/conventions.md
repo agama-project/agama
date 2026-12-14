@@ -1268,7 +1268,7 @@ submit ends without errors.
 - The validation error alert, rendered via refs + `Subscribe` (avoids re-render
   loops), hidden again when the user starts editing a form that was clean when
   submitted
-- Turning an `{ error }` result into a form-level error
+- Turning the error message `onSubmit` returns into a form-level error
 - Clearing previous server errors before each new submit attempt
 - Leaving the page (see `useGoBack`) only after the whole submit ends without
   errors, never while validation is still running
@@ -1305,14 +1305,9 @@ const form = useAppForm({
 hook init time, for the same reason — the form doesn't exist yet when the hook
 runs.
 
-**`SubmitResult` type:**
-
-```ts
-type SubmitResult =
-  | { patched: true } // config was updated
-  | { noChanges: true } // submit succeeded, nothing to change
-  | { error: string }; // API/server error
-```
+**What `onSubmit` returns:** an error message when the submit fails (e.g. a
+server or API error), or nothing when it works, including when there is nothing
+to change. Both kinds of success end the same way: the page is left.
 
 **Full usage:**
 
@@ -1323,11 +1318,13 @@ function MySettingsForm({ someData }: Props) {
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit({
     onSubmit: async (values, fieldMeta) => {
       const patch = buildPatch(values, fieldMeta);
-      if (!patch) return { noChanges: true };
+      if (!patch) return;
 
-      return updateConfig(patch)
-        .then(() => ({ patched: true as const }))
-        .catch(({ message }) => ({ error: message }));
+      try {
+        await updateConfig(patch);
+      } catch ({ message }) {
+        return message;
+      }
     },
   });
 

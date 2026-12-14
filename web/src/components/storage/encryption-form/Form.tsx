@@ -73,9 +73,8 @@ function EncryptionFormContent({ config, isTpmAvailable }: EncryptionFormContent
     onSubmit: async (values) => {
       try {
         setEncryption(buildPayload(values));
-        return { patched: true as const };
       } catch (error) {
-        return { error: error instanceof Error ? error.message : String(error) };
+        return error instanceof Error ? error.message : String(error);
       }
     },
   });

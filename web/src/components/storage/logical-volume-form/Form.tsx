@@ -151,10 +151,8 @@ function LogicalVolumeFormContent({
         } else {
           addLogicalVolume(volumeGroupIndex, payload);
         }
-
-        return { patched: true as const };
       } catch (error) {
-        return { error: error instanceof Error ? error.message : String(error) };
+        return error instanceof Error ? error.message : String(error);
       }
     },
   });

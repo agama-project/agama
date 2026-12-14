@@ -152,7 +152,7 @@ function PartitionFormContent({
       const payload = buildPayload(values);
       const partitionableLocation = createPartitionableLocation(collection, index);
       if (!partitionableLocation) {
-        return { error: _("Invalid partition location") };
+        return _("Invalid partition location");
       }
 
       try {
@@ -166,10 +166,8 @@ function PartitionFormContent({
         } else {
           addPartition(partitionableLocation.collection, partitionableLocation.index, payload);
         }
-
-        return { patched: true as const };
       } catch (error) {
-        return { error: error instanceof Error ? error.message : String(error) };
+        return error instanceof Error ? error.message : String(error);
       }
     },
   });

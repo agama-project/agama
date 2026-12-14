@@ -124,9 +124,8 @@ function ConnectionFormContent({
     onSubmit: async (values) => {
       try {
         await updateConnection(buildPayload(values, initialConnection, isPort));
-        return { patched: true as const };
       } catch (e) {
-        return { error: e.message };
+        return e.message;
       }
     },
   });
