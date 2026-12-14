@@ -539,6 +539,19 @@ const getAnnouncements = (): string[] =>
     .filter((text) => text !== "");
 
 /**
+ * Text query options that leave ARIA live regions out of the search.
+ *
+ * Use it when the same text is both shown and announced, so a query matches
+ * only what is on the page.
+ *
+ * @example
+ * ```ts
+ * screen.getByText('"/home" is already assigned to vda2', outsideLiveRegions);
+ * ```
+ */
+const outsideLiveRegions = { ignore: "[aria-live], script, style" };
+
+/**
  * Sets the index of the current entry in the browser's Navigation API history,
  * which jsdom does not provide. An index above 0 means there is an earlier
  * page to go back to; `undefined` removes the API, as in browsers without it.
@@ -576,6 +589,7 @@ export {
   resetLocalStorage,
   getColumnValues,
   getAnnouncements,
+  outsideLiveRegions,
   mockProgresses,
   mockStage,
   mockTasks,
