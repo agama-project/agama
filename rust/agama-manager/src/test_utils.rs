@@ -20,7 +20,10 @@
 
 //! This module implements a set of utilities for tests.
 
-use crate::{hardware, Service};
+use crate::{
+    bootloader, hardware, hostname, iscsi, l10n, network, proxy, s390, security, software, storage,
+    Service,
+};
 use agama_bootloader::test_utils::start_service as start_bootloader_service;
 use agama_hostname::test_utils::start_service as start_hostname_service;
 use agama_iscsi::test_utils::start_service as start_iscsi_service;
@@ -34,8 +37,37 @@ use agama_storage::test_utils::start_service as start_storage_service;
 use agama_utils::{actor::Handler, api::event, issue, progress, question};
 use std::path::PathBuf;
 
+/// Handlers of the services started for testing.
+///
+/// They allow tests to talk to any of the services at any point. Prefer using the manager to
+/// change the configuration and use the rest of the handlers to inspect the resulting state.
+#[derive(Clone)]
+pub struct TestServices {
+    pub manager: Handler<Service>,
+    pub bootloader: Handler<bootloader::Service>,
+    pub hostname: Handler<hostname::Service>,
+    pub iscsi: Handler<iscsi::Service>,
+    pub l10n: Handler<l10n::Service>,
+    pub network: Handler<network::Service>,
+    pub proxy: Handler<proxy::Service>,
+    pub s390: Handler<s390::Service>,
+    // TODO: the software service starts its own security service, so this is not the instance
+    // used by the software service. Pass this one to `start_software_service` instead.
+    pub security: Handler<security::Service>,
+    pub software: Handler<software::Service>,
+    pub storage: Handler<storage::Service>,
+    pub issues: Handler<issue::Service>,
+    pub progress: Handler<progress::Service>,
+    pub questions: Handler<question::Service>,
+}
+
 /// Starts a testing manager service.
 pub async fn start_service(events: event::Sender, dbus: zbus::Connection) -> Handler<Service> {
+    start_services(events, dbus).await.manager
+}
+
+/// Starts a testing manager service and returns the handlers of all the services.
+pub async fn start_services(events: event::Sender, dbus: zbus::Connection) -> TestServices {
     let fixtures = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../test/share");
     let issues = issue::Service::starter(events.clone()).start();
     let questions = question::start(events.clone()).await.unwrap();
@@ -57,22 +89,51 @@ pub async fn start_service(events: event::Sender, dbus: zbus::Connection) -> Han
     )
     .await;
     let l10n = start_l10n_service(events.clone(), issues.clone()).await;
+    let hostname = start_hostname_service(events.clone(), issues.clone()).await;
+    let bootloader = start_bootloader_service(issues.clone(), dbus.clone()).await;
+    let network = start_network_service(events.clone(), progress.clone()).await;
+    let proxy = start_proxy_service(events.clone()).await;
+    let software = start_software_service(
+        events.clone(),
+        issues.clone(),
+        l10n.clone(),
+        progress.clone(),
+        questions.clone(),
+    )
+    .await;
 
-    Service::starter(questions.clone(), events.clone(), dbus.clone())
-        .with_hostname(start_hostname_service(events.clone(), issues.clone()).await)
+    let manager = Service::starter(questions.clone(), events, dbus)
+        .with_hostname(hostname.clone())
         .with_l10n(l10n.clone())
-        .with_storage(storage)
-        .with_iscsi(iscsi)
-        .with_s390(s390)
-        .with_bootloader(start_bootloader_service(issues.clone(), dbus.clone()).await)
-        .with_network(start_network_service(events.clone(), progress.clone()).await)
-        .with_proxy(start_proxy_service(events.clone()).await)
+        .with_storage(storage.clone())
+        .with_iscsi(iscsi.clone())
+        .with_s390(s390.clone())
+        .with_bootloader(bootloader.clone())
+        .with_network(network.clone())
+        .with_proxy(proxy.clone())
         .with_security(security.clone())
-        .with_software(start_software_service(events, issues, l10n, progress, questions).await)
+        .with_software(software.clone())
         .with_hardware(hardware::Registry::new_from_file(
             fixtures.join("lshw.json"),
         ))
         .start()
         .await
-        .expect("Could not spawn a testing manager service")
+        .expect("Could not spawn a testing manager service");
+
+    TestServices {
+        manager,
+        bootloader,
+        hostname,
+        iscsi,
+        l10n,
+        network,
+        proxy,
+        s390,
+        security,
+        software,
+        storage,
+        issues,
+        progress,
+        questions,
+    }
 }
