@@ -160,14 +160,11 @@ module Yast
     # Runs the given command
     #
     # It takes into account the object options when running the command.
-    # Note that `yast_popup` takes precedence over `yast_stdout`. So, when both options
-    # are active and the command fails, a popup error is shown instead of forcing a
-    # command output. Moreover, when any of such options is active, bang methods like
+    # When `yast_stdout` is active and the command fails, an empty output is forced.
+    # Moreover, when this option is active, bang methods like
     # {#on_target!} and {#locally!} do not raise an exception.
     #
     # @example
-    #
-    #   Yast::Execute.locally.stdout("false")   #=> error popup is shown
     #
     #   Yast::Execute.locally!("false")         #=> Cheetah::ExecutionFailed
     #   Yast::Execute.stdout.locally!("false")  #=> ""
@@ -178,9 +175,7 @@ module Yast
 
       block = proc { Cheetah.run(*new_args) }
 
-      if yast_popup?
-        popup_error(&block)
-      elsif yast_stdout?
+      if yast_stdout?
         force_stdout(&block)
       else
         block.call
@@ -212,33 +207,11 @@ module Yast
       opts.delete_if { |k, _| k.to_s.start_with?("yast") }
     end
 
-    # Whether `yast_popup` option is active
-    #
-    # @return [Boolean]
-    def yast_popup?
-      !!options[:yast_popup]
-    end
-
     # Whether `yast_stdout` option is active
     #
     # @return [Boolean]
     def yast_stdout?
       !!options[:yast_stdout]
-    end
-
-    # Runs the command and shows a popup when the command fails
-    def popup_error(&block)
-      block.call
-    rescue Cheetah::ExecutionFailed => e
-      Yast.import "Report"
-
-      Yast::Report.Error(
-        format(_(
-                 "Execution of command \"%{command}\" failed.\n"\
-                 "Exit code: %{exitcode}\n"\
-                 "Error output: %{stderr}"
-               ), command: e.commands.inspect, exitcode: e.status.exitstatus, stderr: e.stderr)
-      )
     end
 
     # Runs the command and returns an empty string when the command fails
