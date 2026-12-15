@@ -108,7 +108,6 @@ module Yast
       textdomain "iscsi-client"
 
       Yast.import "Service"
-      Yast.import "Popup"
       Yast.import "Hostname"
       Yast.import "Stage"
       Yast.import "ModuleLoading"
@@ -772,18 +771,8 @@ module Yast
         )
         if Ops.greater_than(Builtins.size(name_from_bios), 0) &&
             name_from_bios != @initiatorname
-          if !silent
-            Popup.Warning(
-              _(
-                "InitiatorName from iBFT and from <tt>/etc/iscsi/initiatorname.iscsi</tt>\n" \
-                  "differ. The old initiator name will be replaced by the value of iBFT and a \n" \
-                  "backup created. If you want to use a different initiator name, change it \n" \
-                  "in the BIOS.\n"
-              )
-            )
-          end
-          Builtins.y2milestone(
-            "replacing old name %1 by name %2 from iBFT",
+          Builtins.y2warning(
+            "Replacing initiator name %1 with iBFT BIOS name %2",
             @initiatorname,
             name_from_bios
           )
