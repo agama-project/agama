@@ -11,8 +11,6 @@ module Yast2
   # @note as the UI is not easy to test, it is recommended to run
   #   `examples/popup_series_tester.sh` after modifying this code,
   #   to tests common combinations of options.
-  # @note for RSpec tests, `require "yast2/popup_rspec"` for easier mocking
-  #   that still does argument verifications.
   class Popup
     class << self
       include Yast::I18n

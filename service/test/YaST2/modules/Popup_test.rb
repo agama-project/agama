@@ -21,7 +21,6 @@
 
 require_relative "../../test_helper"
 require "erb"
-require "yast2/popup_rspec"
 
 Yast.import "Popup"
 
@@ -165,12 +164,12 @@ describe Yast::Popup do
 
   describe ".TimedErrorAnyQuestion" do
     it "returns true when user click on yes" do
-      expect_to_show_popup_which_return(:yes)
+      allow(Yast2::Popup).to receive(:show).and_return(:yes)
       expect(subject.TimedErrorAnyQuestion("head", "msg", "yes", "no", :focus_no, 10)).to eq true
     end
 
     it "returns false when user click on no" do
-      expect_to_show_popup_which_return(:no)
+      allow(Yast2::Popup).to receive(:show).and_return(:no)
       expect(subject.TimedErrorAnyQuestion("head", "msg", "yes", "no", :focus_no, 10)).to eq false
     end
   end
