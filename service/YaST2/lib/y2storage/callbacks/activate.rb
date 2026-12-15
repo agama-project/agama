@@ -19,7 +19,6 @@
 
 require "yast"
 require "yast2/popup"
-require "y2storage/dialogs/callbacks/activate_luks"
 require "y2storage/callbacks/issues_callback"
 require "y2storage/storage_env"
 require "y2storage/issue"
@@ -90,43 +89,10 @@ module Y2Storage
       def luks(info, attempt)
         log.info("Trying to open luks UUID: #{info.uuid} (#{attempt} attempts)")
 
-        return Storage::PairBoolString.new(false, "") if attempt == 1 && !activate_luks?
-
-        info_presenter = InfoPresenter.new(info)
-
-        luks_error(info_presenter, attempt) if attempt > 1
-
-        dialog = Dialogs::Callbacks::ActivateLuks.new(info_presenter, attempt,
-          always_skip: !activate_luks?)
-        result = dialog.run
-
-        activate = result == :accept
-        password = activate ? dialog.encryption_password : ""
-
-        @skip_decrypt = dialog.always_skip?
-
-        Storage::PairBoolString.new(activate, password)
+        Storage::PairBoolString.new(false, "")
       end
 
       private
-
-      # Error popup when the LUKS could not be activated
-      #
-      # @param info [InfoPresenter]
-      # @param attempt [Numeric] current attempt
-      def luks_error(info, attempt)
-        message = format(
-          _("The following encrypted device could not be activated (attempt number %{attempt}):\n\n" \
-            "%{info}\n\n" \
-            "Please, make sure you are entering the correct password."),
-          attempt: attempt - 1,
-          info:    info.to_text
-        )
-
-        Yast2::Popup.show(message, headline: :error, buttons: :ok)
-
-        nil
-      end
 
       # Creates a new issue from an error reported by libstorage-ng
       #
@@ -188,13 +154,6 @@ module Y2Storage
       # @return [Boolean]
       def forced_multipath?
         StorageEnv.instance.forced_multipath?
-      end
-
-      # Whether to try the LUKS activation
-      #
-      # @return [Boolean]
-      def activate_luks?
-        StorageEnv.instance.activate_luks? && !@skip_decrypt
       end
 
       # Auxiliary class to present LUKS info

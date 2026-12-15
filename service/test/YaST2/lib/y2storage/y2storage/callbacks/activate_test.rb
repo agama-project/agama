@@ -105,119 +105,20 @@ describe Y2Storage::Callbacks::Activate do
   end
 
   describe "#luks" do
-    before { mock_env(env_vars) }
-
-    let(:dialog) { instance_double(Y2Storage::Dialogs::Callbacks::ActivateLuks) }
-
-    before do
-      allow(dialog).to receive(:run).and_return(action)
-      allow(dialog).to receive(:encryption_password).and_return(encryption_password)
-      allow(dialog).to receive(:always_skip?).and_return(always_skip)
-      allow(Y2Storage::Dialogs::Callbacks::ActivateLuks).to receive(:new).and_return(dialog)
-
-      allow(Yast2::Popup).to receive(:show)
-    end
-
     let(:info) do
-      instance_double(Storage::LuksInfo, device_name: device_name, uuid: uuid, label: label, size: size)
+      instance_double(Storage::LuksInfo, device_name: "/dev/sda1", uuid: "11111111-1111-1111-1111-11111111", label: "", size: 1024)
     end
-
-    let(:device_name) { "/dev/sda1" }
-    let(:uuid) { "11111111-1111-1111-1111-11111111" }
-    let(:label) { "" }
-    let(:size) { 1024 }
 
     let(:attempts) { 1 }
-    let(:action) { nil }
-    let(:encryption_password) { "123456" }
-    let(:always_skip) { false }
-    let(:env_vars) { {} }
-
-    it "opens a dialog to request the password" do
-      expect(Y2Storage::Dialogs::Callbacks::ActivateLuks).to receive(:new) do |info, _, _|
-        expect(info).to be_a(Y2Storage::Callbacks::Activate::InfoPresenter)
-      end.and_return(dialog)
-
-      expect(dialog).to receive(:run).once
-
-      subject.luks(info, attempts)
-    end
 
     it "returns an object of the expected type" do
       expect(subject.luks(info, attempts)).to be_a(Storage::PairBoolString)
     end
 
-    context "when the dialog is accepted" do
-      let(:action) { :accept }
-
-      it "returns the pair (true, password)" do
-        result = subject.luks(info, attempts)
-        expect(result.first).to eq(true)
-        expect(result.second).to eq(encryption_password)
-      end
-    end
-
-    context "when the dialog is not accepted" do
-      let(:action) { :cancel }
-
-      it "returns the pair (false, \"\")" do
-        result = subject.luks(info, attempts)
-        expect(result.first).to eq(false)
-        expect(result.second).to eq("")
-      end
-    end
-
-    context "when there is another attempt (e.g., because wrong password)" do
-      let(:attempts) { 2 }
-
-      it "shows an error popup" do
-        expect(Yast2::Popup).to receive(:show) do |text, _|
-          expect(text).to match(/could not be activated/)
-          expect(text).to match(/sda1 \(1.00 KiB\)/)
-        end
-
-        subject.luks(info, attempts)
-      end
-
-      it "opens a dialog to request the password" do
-        expect(dialog).to receive(:run).once
-
-        subject.luks(info, attempts)
-      end
-    end
-
-    context "when the option for skipping decrypt was selected in the dialog" do
-      let(:always_skip) { true }
-
-      context "and there is a new attempt" do
-        let(:attempts) { 2 }
-
-        it "opens a dialog to request the password" do
-          expect(dialog).to receive(:run).once
-
-          subject.luks(info, attempts)
-        end
-      end
-
-      context "and there are more encrypted devices" do
-        it "does not ask to the user for the rest of encrypted devices" do
-          expect(dialog).to receive(:run).once
-
-          subject.luks(info, attempts)
-          subject.luks(info, attempts)
-        end
-      end
-    end
-
-    context "when YAST_ACTIVATE_LUKS was deactivated on boot" do
-      let(:env_vars) do
-        { "YAST_ACTIVATE_LUKS" => "0" }
-      end
-
-      it "does not ask the user" do
-        expect(dialog).to_not receive(:run)
-        subject.luks(info, attempts)
-      end
+    it "returns false as activation result" do
+      result = subject.luks(info, attempts)
+      expect(result.first).to eq(false)
+      expect(result.second).to eq("")
     end
   end
 
