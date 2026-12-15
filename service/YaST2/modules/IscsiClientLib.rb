@@ -1119,7 +1119,7 @@ module Yast
         if silent
           Builtins.y2milestone("Target connection failed %1", output["stderr"] || "")
         else
-          Report.Warning(_("Target connection failed.\n") + output["stderr"] || "")
+          Builtins.y2warning("Target connection failed: %1", output["stderr"] || "")
         end
         return false
       end
