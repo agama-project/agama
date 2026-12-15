@@ -1012,23 +1012,16 @@ describe Y2Storage::StorageManager do
   end
 
   describe "#activate" do
-    it "starts libstorage-ng activation using the default callbacks" do
-      expect(manager.storage).to receive(:activate).with(Y2Storage::Callbacks::Activate)
-      manager.activate
-    end
+    let(:callbacks) { double("callbacks", issues: Y2Issues::List.new) }
 
-    context "when callbacks are given" do
-      let(:custom_callbacks) { Y2Storage::Callbacks::Activate.new }
-
-      it "starts libstorage-ng activation using given callbacks" do
-        expect(manager.storage).to receive(:activate).with(custom_callbacks)
-        manager.activate(custom_callbacks)
-      end
+    it "starts libstorage-ng activation using given callbacks" do
+      expect(manager.storage).to receive(:activate).with(callbacks)
+      manager.activate(callbacks)
     end
 
     it "returns true if everything goes fine" do
       expect(manager.storage).to receive(:activate)
-      expect(manager.activate).to eq true
+      expect(manager.activate(callbacks)).to eq true
     end
 
     context "if libstorage-ng fails and the user decides to abort" do
@@ -1037,7 +1030,7 @@ describe Y2Storage::StorageManager do
       end
 
       it "returns false" do
-        expect(manager.activate).to eq false
+        expect(manager.activate(callbacks)).to eq false
       end
     end
   end

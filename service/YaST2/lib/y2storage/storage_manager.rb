@@ -128,12 +128,11 @@ module Y2Storage
     # technology is forwarded to the user using pop up dialogs. In addition,
     # errors reported by libstorage-ng are stored in the {#activate_issues} list.
     #
-    # @param callbacks [Callbacks::Activate, nil]
+    # @param callbacks [Object] callback object implementing libstorage-ng callbacks
     # @return [Boolean] whether activation was successful
-    def activate(callbacks = nil)
-      activate_callbacks = callbacks || Callbacks::Activate.new
-      @storage.activate(activate_callbacks)
-      @activate_issues = activate_callbacks.issues
+    def activate(callbacks)
+      @storage.activate(callbacks)
+      @activate_issues = callbacks.issues
       true
     rescue Storage::Exception
       false
