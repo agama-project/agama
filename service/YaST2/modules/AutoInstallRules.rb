@@ -28,7 +28,6 @@ module Yast
       Yast.import "Kernel"
       Yast.import "Mode"
       Yast.import "Profile"
-      Yast.import "Report"
       Yast.import "URL"
       Yast.import "IP"
       Yast.import "Hostname"
@@ -834,15 +833,7 @@ module Yast
           @tomerge.prepend("prefinal_autoinst.xml")
           ok = Merge(result_profile)
         else
-          Report.Error(
-            _(
-              "\n" \
-              "User-defined classes could not be retrieved.  Make sure all classes \n" \
-              "are defined correctly and available for this system via the network\n" \
-              "or locally. The system cannot be installed with the original control \n" \
-              "file without using classes.\n"
-            )
-          )
+          log.error("User-defined classes could not be retrieved")
 
           ok = false
           SCR.Execute(path(".target.bash"), "cp #{prefinal} #{result_profile}")
