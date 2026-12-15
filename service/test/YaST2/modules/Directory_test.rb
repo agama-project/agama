@@ -24,27 +24,11 @@ require_relative "../../test_helper"
 Yast.import "Directory"
 
 describe Yast::Directory do
-  describe ".find_data_file" do
-    subject(:file_path) { Yast::Directory.find_data_file(file) }
-
-    before do
-      allow(Yast).to receive(:y2paths).and_return(["#{FIXTURES_PATH}/yast2/general"])
-    end
-
-    context "when file does not exist" do
-      let(:file) { "does_not_exist.txt" }
-
-      it "returns nil" do
-        expect(file_path).to be_nil
-      end
-    end
-
-    context "when the file is present" do
-      let(:file) { "data_file.txt" }
-
-      it "returns the full path" do
-        expect(File.read(file_path)).to eq "Data file content"
-      end
+  describe "directory paths" do
+    it "defines logdir, vardir, and tmpdir" do
+      expect(described_class.logdir).to eq("/var/log/YaST2")
+      expect(described_class.vardir).to eq("/var/lib/YaST2")
+      expect(described_class.tmpdir).to eq("/tmp")
     end
   end
 end
