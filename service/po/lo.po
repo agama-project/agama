@@ -7,17 +7,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-26 11:36+0000\n"
-"PO-Revision-Date: 2026-08-19 16:13+0000\n"
-"Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
+"POT-Creation-Date: 2026-11-25 13:17+0000\n"
+"PO-Revision-Date: 2026-12-10 14:26+0000\n"
+"Last-Translator: anonymous <noreply@weblate.org>\n"
 "Language-Team: Lao <https://l10n.opensuse.org/projects/agama/agama-service-"
-"master/lo/>\n"
+"sle-16-1/lo/>\n"
 "Language: lo\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #. Implementation for the API method #Probe.
 #: service/lib/agama/dbus/storage/dasd.rb:65
@@ -43,39 +43,42 @@ msgid "Performing iSCSI discovery"
 msgstr "ກຳລັງດຳເນີນການຄົ້ນຫາ iSCSI"
 
 #. Implementation for the API method #Install.
-#: service/lib/agama/dbus/storage/manager.rb:192
+#.
+#. @raise [RuntimeError] If there is an unexpected error or the user decides to abort, see
+#. bsc#1280006.
+#: service/lib/agama/dbus/storage/manager.rb:195
 msgid "Preparing bootloader proposal"
 msgstr "ກຳລັງກະກຽມຂໍ້ສະເໜີບູດໂຫຼດເດີ"
 
-#: service/lib/agama/dbus/storage/manager.rb:195
+#: service/lib/agama/dbus/storage/manager.rb:198
 msgid "Preparing the storage devices"
 msgstr "ກຳລັງກະກຽມອຸປະກອນເກັບຂໍ້ມູນ"
 
-#: service/lib/agama/dbus/storage/manager.rb:198
+#: service/lib/agama/dbus/storage/manager.rb:202
 msgid "Writing bootloader sysconfig"
 msgstr "ກຳລັງຂຽນຄ່າ sysconfig ຂອງບູດໂຫຼດເດີ"
 
 #. Implementation for the API method #Finish.
-#: service/lib/agama/dbus/storage/manager.rb:206
+#: service/lib/agama/dbus/storage/manager.rb:210
 msgid "Finishing installation"
 msgstr "ກຳລັງສຳເລັດການຕິດຕັ້ງ"
 
 #. Implementation for the API method #Umount.
-#: service/lib/agama/dbus/storage/manager.rb:213
+#: service/lib/agama/dbus/storage/manager.rb:217
 msgid "Unmounting devices"
 msgstr "ກຳລັງຖອນການເຊື່ອມຕໍ່ອຸປະກອນ"
 
 #. after loading config try to apply it, so proper packages can be requested
 #. TODO: generate also new issue from configuration
-#: service/lib/agama/dbus/storage/manager.rb:252
+#: service/lib/agama/dbus/storage/manager.rb:256
 msgid "Activating storage devices"
 msgstr "ກຳລັງເປີດໃຊ້ງານອຸປະກອນເກັບຂໍ້ມູນ"
 
-#: service/lib/agama/dbus/storage/manager.rb:255
+#: service/lib/agama/dbus/storage/manager.rb:259
 msgid "Probing storage devices"
 msgstr "ກຳລັງກວດຫາອຸປະກອນເກັບຂໍ້ມູນ"
 
-#: service/lib/agama/dbus/storage/manager.rb:258
+#: service/lib/agama/dbus/storage/manager.rb:262
 msgid "Applying storage configuration"
 msgstr "ກຳລັງນຳໃຊ້ການກຳນົດຄ່າບ່ອນເກັບຂໍ້ມູນ"
 
@@ -105,7 +108,8 @@ msgstr "ອຸປະກອນທີ່ມີນາມແຝງ '%s' ບໍ່ສ
 msgid ""
 "The device with alias '%s' cannot be partitioned because it is used by other "
 "device"
-msgstr "ອຸປະກອນທີ່ມີນາມແຝງ '%s' ບໍ່ສາມາດແບ່ງພາທິຊັນໄດ້ ເພາະມັນຖືກໃຊ້ໂດຍອຸປະກອນອື່ນ"
+msgstr ""
+"ອຸປະກອນທີ່ມີນາມແຝງ '%s' ບໍ່ສາມາດແບ່ງພາທິຊັນໄດ້ ເພາະມັນຖືກໃຊ້ໂດຍອຸປະກອນອື່ນ"
 
 #. Error if a boot device is required and unknown.
 #.
@@ -246,8 +250,8 @@ msgid ""
 "The device '%{member_name}' cannot be deleted because it is part of the "
 "reused MD RAID '%{reused_name}'"
 msgstr ""
-"ອຸປະກອນ '%{member_name}' ບໍ່ສາມາດລຶບໄດ້ ເພາະມັນເປັນສ່ວນໜຶ່ງຂອງ MD RAID '%"
-"{reused_name}' ທີ່ນຳມາໃຊ້ໃໝ່"
+"ອຸປະກອນ '%{member_name}' ບໍ່ສາມາດລຶບໄດ້ ເພາະມັນເປັນສ່ວນໜຶ່ງຂອງ MD RAID '%{reused_name}"
+"' ທີ່ນຳມາໃຊ້ໃໝ່"
 
 #. TRANSLATORS: %{member_name} and %{reused_name} are replaced by device names (e.g.,
 #. "/dev/vda", "/dev/md0").
@@ -342,8 +346,8 @@ msgid ""
 "The device '%{member_name}' cannot be used because it is part of the reused "
 "MD RAID '%{reused_name}'"
 msgstr ""
-"ອຸປະກອນ '%{member_name}' ບໍ່ສາມາດໃຊ້ໄດ້ ເພາະມັນເປັນສ່ວນໜຶ່ງຂອງ MD RAID '%"
-"{reused_name}' ທີ່ນຳມາໃຊ້ໃໝ່"
+"ອຸປະກອນ '%{member_name}' ບໍ່ສາມາດໃຊ້ໄດ້ ເພາະມັນເປັນສ່ວນໜຶ່ງຂອງ MD RAID '%{reused_name}"
+"' ທີ່ນຳມາໃຊ້ໃໝ່"
 
 #. TRANSLATORS: %{member_name} and %{reused_name} are replaced by device names (e.g.,
 #. "/dev/vda", "/dev/md0").
@@ -401,8 +405,8 @@ msgid ""
 "The list of target devices for the volume group '%s' is mixing reused "
 "devices and new devices"
 msgstr ""
-"ລາຍຊື່ອຸປະກອນເປົ້າໝາຍສຳລັບ volume group '%s' ມີການປົນກັນລະຫວ່າງອຸປະກອນທີ່ນຳມາໃຊ້ໃໝ່ ແລະ "
-"ອຸປະກອນໃໝ່"
+"ລາຍຊື່ອຸປະກອນເປົ້າໝາຍສຳລັບ volume group '%s' ມີການປົນກັນລະຫວ່າງອຸປະກອນທີ່ນຳມາໃຊ້ໃໝ່ ແລະ ອຸປະກ"
+"ອນໃໝ່"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "disk1").
 #: service/lib/agama/storage/config_checkers/volume_group.rb:164
@@ -420,19 +424,19 @@ msgstr "ອຸປະກອນ '%s' ຖືກໃຊ້ຫຼາຍຄັ້ງເ
 #. Text of the reason preventing to shrink because there is no content.
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:151
+#: service/lib/agama/storage/device_shrinking.rb:157
 msgid ""
 "Neither a file system nor a storage system was detected on the device. In "
 "case the device does contain a file system or a storage system that is not "
 "supported, resizing will most likely cause data loss."
 msgstr ""
-"ບໍ່ພົບທັງລະບົບໄຟລ໌ ແລະ ລະບົບການເກັບຂໍ້ມູນໃນອຸປະກອນ. ໃນກໍລະນີທີ່ອຸປະກອນມີລະບົບໄຟລ໌ ຫຼື "
-"ລະບົບການເກັບຂໍ້ມູນທີ່ບໍ່ຮອງຮັບ, ການປ່ຽນຂະໜາດອາດຈະເຮັດໃຫ້ຂໍ້ມູນສູນຫາຍ."
+"ບໍ່ພົບທັງລະບົບໄຟລ໌ ແລະ ລະບົບການເກັບຂໍ້ມູນໃນອຸປະກອນ. ໃນກໍລະນີທີ່ອຸປະກອນມີລະບົບໄຟລ໌ ຫຼື ລະບົບການເກັບຂໍ້ມູນ"
+"ທີ່ບໍ່ຮອງຮັບ, ການປ່ຽນຂະໜາດອາດຈະເຮັດໃຫ້ຂໍ້ມູນສູນຫາຍ."
 
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:162
+#: service/lib/agama/storage/device_shrinking.rb:168
 msgid "Shrinking is not supported by this device"
 msgstr "ອຸປະກອນນີ້ບໍ່ຮອງຮັບການຫຍໍ້ຂະໜາດ"
 

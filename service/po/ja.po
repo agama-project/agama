@@ -7,17 +7,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-26 11:36+0000\n"
-"PO-Revision-Date: 2026-05-16 22:12+0000\n"
-"Last-Translator: Yasuhiko Kamata <belphegor@belbel.or.jp>\n"
+"POT-Creation-Date: 2026-11-25 13:17+0000\n"
+"PO-Revision-Date: 2026-12-10 14:26+0000\n"
+"Last-Translator: anonymous <noreply@weblate.org>\n"
 "Language-Team: Japanese <https://l10n.opensuse.org/projects/agama/agama-"
-"service-master/ja/>\n"
+"service-sle-16-1/ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.5\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #. Implementation for the API method #Probe.
 #: service/lib/agama/dbus/storage/dasd.rb:65
@@ -43,39 +43,42 @@ msgid "Performing iSCSI discovery"
 msgstr "iSCSI 検出を実行しています"
 
 #. Implementation for the API method #Install.
-#: service/lib/agama/dbus/storage/manager.rb:192
+#.
+#. @raise [RuntimeError] If there is an unexpected error or the user decides to abort, see
+#. bsc#1280006.
+#: service/lib/agama/dbus/storage/manager.rb:195
 msgid "Preparing bootloader proposal"
 msgstr "ブートローダの提案内容を準備しています"
 
-#: service/lib/agama/dbus/storage/manager.rb:195
+#: service/lib/agama/dbus/storage/manager.rb:198
 msgid "Preparing the storage devices"
 msgstr "ストレージデバイスを準備しています"
 
-#: service/lib/agama/dbus/storage/manager.rb:198
+#: service/lib/agama/dbus/storage/manager.rb:202
 msgid "Writing bootloader sysconfig"
 msgstr "ブートローダの sysconfig を書き込んでいます"
 
 #. Implementation for the API method #Finish.
-#: service/lib/agama/dbus/storage/manager.rb:206
+#: service/lib/agama/dbus/storage/manager.rb:210
 msgid "Finishing installation"
 msgstr "インストールを完了しています"
 
 #. Implementation for the API method #Umount.
-#: service/lib/agama/dbus/storage/manager.rb:213
+#: service/lib/agama/dbus/storage/manager.rb:217
 msgid "Unmounting devices"
 msgstr "マウントを解除しています"
 
 #. after loading config try to apply it, so proper packages can be requested
 #. TODO: generate also new issue from configuration
-#: service/lib/agama/dbus/storage/manager.rb:252
+#: service/lib/agama/dbus/storage/manager.rb:256
 msgid "Activating storage devices"
 msgstr "ストレージデバイスを有効化しています"
 
-#: service/lib/agama/dbus/storage/manager.rb:255
+#: service/lib/agama/dbus/storage/manager.rb:259
 msgid "Probing storage devices"
 msgstr "ストレージデバイスを検出しています"
 
-#: service/lib/agama/dbus/storage/manager.rb:258
+#: service/lib/agama/dbus/storage/manager.rb:262
 msgid "Applying storage configuration"
 msgstr "ストレージ設定を適用しています"
 
@@ -108,8 +111,8 @@ msgid ""
 "The device with alias '%s' cannot be partitioned because it is used by other "
 "device"
 msgstr ""
-"別名 '%s' が設定されているデバイスは、他のデバイスで使用されているため、パー"
-"ティション設定できません"
+"別名 '%s' が設定されているデバイスは、他のデバイスで使用されているため、"
+"パーティション設定できません"
 
 #. Error if a boot device is required and unknown.
 #.
@@ -243,8 +246,8 @@ msgid ""
 "The device '%{parent_name}' cannot be formatted because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"デバイス '%{parent_name}' は再利用した LVM ボリュームグループ '%"
-"{reused_name}' の物理ボリュームであるため、フォーマットできません"
+"デバイス '%{parent_name}' は再利用した LVM ボリュームグループ '%{reused_name}"
+"' の物理ボリュームであるため、フォーマットできません"
 
 #. Issue if the member device is deleted.
 #.
@@ -267,8 +270,8 @@ msgid ""
 "The device '%{member_name}' cannot be deleted because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%"
-"{reused_name}' の物理ボリュームであるため、削除できません"
+"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%{reused_name}"
+"' の物理ボリュームであるため、削除できません"
 
 #. Issue if the device member is resized.
 #.
@@ -291,8 +294,8 @@ msgid ""
 "The device '%{member_name}' cannot be resized because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%"
-"{reused_name}' の物理ボリュームであるため、サイズ変更できません"
+"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%{reused_name}"
+"' の物理ボリュームであるため、サイズ変更できません"
 
 #. Issue if the device member is formatted.
 #.
@@ -315,8 +318,8 @@ msgid ""
 "The device '%{member_name}' cannot be formatted because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%"
-"{reused_name}' の物理ボリュームであるため、フォーマットできません"
+"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%{reused_name}"
+"' の物理ボリュームであるため、フォーマットできません"
 
 #. Issue if the device member is partitioned.
 #.
@@ -339,8 +342,8 @@ msgid ""
 "The device '%{member_name}' cannot be partitioned because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%"
-"{reused_name}' の物理ボリュームであるため、パーティション設定できません"
+"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%{reused_name}"
+"' の物理ボリュームであるため、パーティション設定できません"
 
 #. Issue if the device member is used by other device (e.g., as target for physical volumes).
 #.
@@ -363,8 +366,8 @@ msgid ""
 "The device '%{member_name}' cannot be used because it is a physical volume "
 "of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%"
-"{reused_name}' の物理ボリュームであるため、使用できません"
+"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%{reused_name}"
+"' の物理ボリュームであるため、使用できません"
 
 #. @return [String]
 #: service/lib/agama/storage/config_checkers/search.rb:384
@@ -411,8 +414,8 @@ msgid ""
 "The list of target devices for the volume group '%s' is mixing reused "
 "devices and new devices"
 msgstr ""
-"ボリュームグループ '%s' に対するデバイス内に、再利用するデバイスと新規のデバ"
-"イスの両方が混在しています"
+"ボリュームグループ '%s' に対するデバイス内に、再利用するデバイスと新規の"
+"デバイスの両方が混在しています"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "disk1").
 #: service/lib/agama/storage/config_checkers/volume_group.rb:164
@@ -430,20 +433,20 @@ msgstr "デバイス '%s' は物理ボリュームとして複数回使用され
 #. Text of the reason preventing to shrink because there is no content.
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:151
+#: service/lib/agama/storage/device_shrinking.rb:157
 msgid ""
 "Neither a file system nor a storage system was detected on the device. In "
 "case the device does contain a file system or a storage system that is not "
 "supported, resizing will most likely cause data loss."
 msgstr ""
 "デバイス内にはファイルシステムとストレージシステムのどちらも検出されませんで"
-"した。サポート対象外のファイルシステムやストレージシステムをお使いの場合、サ"
-"イズの縮小を行うとデータが失われる危険性があります。"
+"した。サポート対象外のファイルシステムやストレージシステムをお使いの場合、"
+"サイズの縮小を行うとデータが失われる危険性があります。"
 
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:162
+#: service/lib/agama/storage/device_shrinking.rb:168
 msgid "Shrinking is not supported by this device"
 msgstr "このデバイスはサイズ縮小に対応していません"
 
