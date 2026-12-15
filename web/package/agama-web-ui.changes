@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec 15 08:19:30 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Go up to the storage or network page after saving one of their
+  forms when there is no earlier page to go back to
+  (gh#agama-project/agama#4376, gh#agama-project/agama#4394).
+
+-------------------------------------------------------------------
 Mon Dec 14 20:02:09 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Remove unused options from the page container

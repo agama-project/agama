@@ -22,7 +22,7 @@
 
 import React from "react";
 import { screen, waitFor } from "@testing-library/react";
-import { installerRender, mockNavigateFn } from "~/test-utils";
+import { installerRender, mockHistoryIndex, mockNavigateFn } from "~/test-utils";
 
 import type { UserEvent } from "@testing-library/user-event";
 import type { ConfigModel } from "~/model/storage/config-model";
@@ -69,6 +69,10 @@ describe("EncryptionForm", () => {
     mockUseIsTpmAvailable.mockReturnValue(true);
   });
 
+  afterEach(() => {
+    mockHistoryIndex(undefined);
+  });
+
   it("names the page in the breadcrumbs", () => {
     installerRender(<EncryptionForm />);
     screen.getByText("Configure encryption");
@@ -87,6 +91,7 @@ describe("EncryptionForm", () => {
     });
 
     it("saves LUKS2 encryption with the typed password and goes back", async () => {
+      mockHistoryIndex(1);
       const { user } = installerRender(<EncryptionForm />);
       await chooseMode(user, OPTION.luks2);
       await fillPasswords(user, "12345", "12345");

@@ -21,7 +21,7 @@
  */
 
 import React, { useMemo } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams } from "react-router";
 import { ActionGroup, Alert, Form } from "@patternfly/react-core";
 import { sprintf } from "sprintf-js";
 import Page from "~/components/layout/Page";
@@ -120,7 +120,6 @@ function FormattableDeviceFormContent({
   // Route params and mutations are not frozen: they don't feed defaultValues
   // and must always reflect the current state.
   const { collection, index } = useParams();
-  const navigate = useNavigate();
   const setFilesystem = useSetFilesystem();
 
   // Mount points already in use, excluding the current one when editing.
@@ -138,15 +137,13 @@ function FormattableDeviceFormContent({
       const payload = buildPayload(values);
       const location = createPartitionableLocation(collection, index);
       if (!location) {
-        return { error: _("Invalid device location") };
+        return _("Invalid device location");
       }
 
       try {
         setFilesystem(location.collection, location.index, payload);
-        navigate(-1);
-        return { patched: true as const };
       } catch (error) {
-        return { error: error instanceof Error ? error.message : String(error) };
+        return error instanceof Error ? error.message : String(error);
       }
     },
   });

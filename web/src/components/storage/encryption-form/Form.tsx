@@ -21,7 +21,6 @@
  */
 
 import React from "react";
-import { useNavigate } from "react-router";
 import { ActionGroup, Alert, Divider, Flex, Form } from "@patternfly/react-core";
 import { SubtleContent } from "~/components/core";
 import Page from "~/components/layout/Page";
@@ -66,7 +65,6 @@ function useEncryptionFormContentQuery(): EncryptionFormContentQuery {
  * navigation are called internally and intentionally not frozen.
  */
 function EncryptionFormContent({ config, isTpmAvailable }: EncryptionFormContentQuery) {
-  const navigate = useNavigate();
   const setEncryption = useSetEncryption();
 
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit<
@@ -75,10 +73,8 @@ function EncryptionFormContent({ config, isTpmAvailable }: EncryptionFormContent
     onSubmit: async (values) => {
       try {
         setEncryption(buildPayload(values));
-        navigate(-1);
-        return { patched: true as const };
       } catch (error) {
-        return { error: error instanceof Error ? error.message : String(error) };
+        return error instanceof Error ? error.message : String(error);
       }
     },
   });
