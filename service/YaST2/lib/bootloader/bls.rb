@@ -13,6 +13,7 @@ module Bootloader
   # e.g. by grub2-bls and systemd-boot
   class Bls
     include Yast::Logger
+    extend Yast::Logger
     extend Yast::I18n
 
     SDBOOTUTIL = "/usr/bin/sdbootutil"
@@ -124,14 +125,7 @@ module Bootloader
     end
 
     def self.ask_for_fido2_key(device_name)
-      Yast::Popup.Message(
-        format(_(
-          "Please ensure that a FIDO2 Key is connected to your system in order to " \
-          "enroll the authentication for device %{device}.\n" \
-          "You will be asked to push the FIDO2 key button twice for " \
-          "transfering the information."
-        ), device: device_name)
-      )
+      log.info("Waiting for FIDO2 key confirmation for #{device_name}")
     end
   end
 end
