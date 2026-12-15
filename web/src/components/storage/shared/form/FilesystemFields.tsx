@@ -44,6 +44,11 @@ type FilesystemFieldsProps = {
    * volume group's logical volumes).
    */
   reusedDevice?: System.Device;
+  /**
+   * Content shown between the file system selector and the option to define
+   * more file system settings, such as a notice about the mount point.
+   */
+  afterSelector?: React.ReactNode;
 };
 
 type FilesystemFieldsContentProps = FilesystemFieldsProps & {
@@ -84,6 +89,7 @@ const FilesystemFieldsContent = withFieldGroup({
   render: function Render({
     group,
     reusedDevice,
+    afterSelector,
     committedMountPoint,
     filesystem,
     filesystemAction,
@@ -148,6 +154,8 @@ const FilesystemFieldsContent = withFieldGroup({
           isFallback={isFallbackVolume}
         />
 
+        {afterSelector}
+
         <group.AppField name="showMoreFilesystemSettings">
           {(field) => (
             <field.CheckboxField
@@ -187,7 +195,7 @@ const FilesystemFields = withFieldGroup({
   props: {
     reusedDevice: undefined,
   } as FilesystemFieldsProps,
-  render: function Render({ group, reusedDevice }) {
+  render: function Render({ group, reusedDevice, afterSelector }) {
     return (
       <group.Subscribe
         selector={(s) => ({
@@ -201,6 +209,7 @@ const FilesystemFields = withFieldGroup({
             form={group}
             fields={filesystemFieldNames}
             reusedDevice={reusedDevice}
+            afterSelector={afterSelector}
             committedMountPoint={committedMountPoint}
             filesystem={filesystem}
             filesystemAction={filesystemAction}

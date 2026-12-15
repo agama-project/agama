@@ -29,6 +29,8 @@ import type { Storage as System } from "~/model/system";
 
 type FilesystemFieldsProps = {
   device: System.Device;
+  /** Content shown between the file system selector and its extra settings. */
+  afterSelector?: React.ReactNode;
 };
 
 /**
@@ -43,9 +45,14 @@ const FilesystemFields = withForm({
   props: {
     device: {} as System.Device,
   } as FilesystemFieldsProps,
-  render: function Render({ form, device }) {
+  render: function Render({ form, device, afterSelector }) {
     return (
-      <SharedFilesystemFields form={form} fields={filesystemFieldNames} reusedDevice={device} />
+      <SharedFilesystemFields
+        form={form}
+        fields={filesystemFieldNames}
+        reusedDevice={device}
+        afterSelector={afterSelector}
+      />
     );
   },
 });

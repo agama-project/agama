@@ -75,7 +75,7 @@ export default function L10nPage() {
   const issues = useIssues("l10n");
 
   return (
-    <Page breadcrumbs={[{ label: "Language and region" }]}>
+    <Page breadcrumbs={[{ label: _("Language and region") }]}>
       <Page.Content>
         <InstallerL10nSettingsInfo />
         <IssuesAlert issues={issues} />
