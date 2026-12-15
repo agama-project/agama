@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:05+0000\n"
-"PO-Revision-Date: 2026-11-25 20:05+0000\n"
+"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"PO-Revision-Date: 2026-12-11 21:14+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/ca/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
@@ -134,7 +134,7 @@ msgid "Please enter the root password:"
 msgstr "Si us plau, introduïu la contrasenya d'arrel:"
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
 msgstr "No autenticat a {0}"
 
@@ -982,8 +982,7 @@ msgstr "Confia-hi"
 msgid ""
 "The registration server uses a self-signed certificate. Do you want to trust "
 "the certificate?"
-msgstr ""
-"El servidor de registre usa un certificat autosignat. Voleu confiar-hi?"
+msgstr "El servidor de registre usa un certificat autosignat. Voleu confiar-hi?"
 
 #: agama-security/src/service.rs:234
 msgid "Self-signed certificate"
@@ -1190,15 +1189,15 @@ msgstr "Error:"
 msgid "Details:"
 msgstr "Detalls:"
 
-#: agama-utils/src/api/question.rs:252
+#: agama-utils/src/api/question.rs:254
 msgid "Question"
 msgstr "Qüestió"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "No"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Sí"
 
