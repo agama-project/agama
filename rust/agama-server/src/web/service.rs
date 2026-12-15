@@ -252,12 +252,12 @@ fn loggable_uri(uri: &Uri) -> &str {
 
     // decode the query the same way the authentication does (e.g., "%74oken" is "token");
     // if it cannot be parsed, play it safe and omit it
-    let has_token = Query::<Vec<(String, String)>>::try_from_uri(uri)
+    let hide_query = Query::<Vec<(String, String)>>::try_from_uri(uri)
         .map_or(true, |Query(params)| {
             params.iter().any(|(k, _)| k.eq_ignore_ascii_case("token"))
         });
 
-    if has_token {
+    if hide_query {
         uri.path()
     } else {
         uri.path_and_query().map_or(uri.path(), |pq| pq.as_str())
