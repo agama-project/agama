@@ -25,9 +25,6 @@ import {
   FILESYSTEM_TYPE,
   FILESYSTEM_ACTION,
   SIZE_MODE,
-  mountPointFieldNames,
-  filesystemFieldNames,
-  sizeFieldNames,
 } from "~/components/storage/shared/form/fields";
 import type {
   MountPointFields,
@@ -45,14 +42,7 @@ import type {
  * values, this module can stop re-exporting and define its own version
  * (possibly derived from the shared one) without touching any consumer.
  */
-export {
-  FILESYSTEM_TYPE,
-  FILESYSTEM_ACTION,
-  SIZE_MODE,
-  mountPointFieldNames,
-  filesystemFieldNames,
-  sizeFieldNames,
-};
+export { FILESYSTEM_TYPE, FILESYSTEM_ACTION, SIZE_MODE };
 export type { MountPointFields, FilesystemFields, SizeFields };
 
 /**

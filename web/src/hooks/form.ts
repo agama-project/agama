@@ -43,7 +43,7 @@ import TextField from "~/components/form/TextField";
  *
  * @see https://tanstack.com/form/latest/docs/framework/react/guides/form-composition
  */
-const { useAppForm, withForm, withFieldGroup } = createFormHook({
+const { useAppForm, withForm } = createFormHook({
   fieldContext,
   formContext,
   fieldComponents: {
@@ -213,7 +213,6 @@ export {
   useAppForm,
   usePristineSafeForm,
   withForm,
-  withFieldGroup,
   mergeFormDefaults,
   anyFieldChanged,
   useFieldContext,

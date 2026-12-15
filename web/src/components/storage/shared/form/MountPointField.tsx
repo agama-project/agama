@@ -21,8 +21,8 @@
  */
 
 import React from "react";
-import { withFieldGroup } from "~/hooks/form";
-import { mountPointDefaultValues } from "./fields";
+import { withForm } from "~/hooks/form";
+import { sharedDefaultOptions } from "./fields";
 import { _ } from "~/i18n";
 import { sprintf } from "sprintf-js";
 import { formattedPath } from "~/components/storage/utils";
@@ -63,10 +63,10 @@ const DefaultHelperText = (): React.ReactNode => {
  * and surfaces through the TanStack Form field context.
  *
  * @example
- * <MountPointField form={form} fields={mountPointFieldNames} suggestions={unusedMountPoints} />
+ * <MountPointField form={form} suggestions={unusedMountPoints} />
  */
-const MountPointField = withFieldGroup({
-  defaultValues: mountPointDefaultValues,
+const MountPointField = withForm({
+  ...sharedDefaultOptions,
   props: {
     /** Predefined mount points offered as suggestions. */
     suggestions: [] as string[],
@@ -77,19 +77,19 @@ const MountPointField = withFieldGroup({
     /** Optional override for the helper text. */
     helperText?: React.ReactNode;
   },
-  render: function Render({ group, suggestions, label, helperText }) {
+  render: function Render({ form, suggestions, label, helperText }) {
     return (
-      <group.AppField
+      <form.AppField
         name="mountPoint"
         listeners={{
           // Initialize committedMountPoint when the form loads (editing flow).
           onMount: ({ value }) => {
-            group.setFieldValue("committedMountPoint", value, { dontUpdateMeta: true });
+            form.setFieldValue("committedMountPoint", value, { dontUpdateMeta: true });
           },
           // Update committedMountPoint when the user finishes typing. Deferred to
           // avoid showing incomplete/misleading information while typing.
           onBlur: ({ value }) => {
-            group.setFieldValue("committedMountPoint", value, { dontUpdateMeta: true });
+            form.setFieldValue("committedMountPoint", value, { dontUpdateMeta: true });
           },
         }}
       >
@@ -101,11 +101,11 @@ const MountPointField = withFieldGroup({
             onSelect={(value) => {
               // Update committedMountPoint immediately when the user selects a
               // suggestion (click or Enter): the value is complete and intentional.
-              group.setFieldValue("committedMountPoint", value, { dontUpdateMeta: true });
+              form.setFieldValue("committedMountPoint", value, { dontUpdateMeta: true });
             }}
           />
         )}
-      </group.AppField>
+      </form.AppField>
     );
   },
 });

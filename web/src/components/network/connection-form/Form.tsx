@@ -147,7 +147,7 @@ function ConnectionFormContent({
         if (fieldErrors) return fieldErrors;
 
         // Business logic: payload building + API call.
-        return onSubmitAsync(ctx);
+        return onSubmitAsync(ctx, form);
       },
     },
     // On mount, auto-fill the name field (e.g., "Ethernet", "Bond 2") since

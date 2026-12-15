@@ -76,7 +76,7 @@ function L10nForm({ locales, keymaps, timezones, locale, keymap, timezone }: L10
         if (fieldErrors) return fieldErrors;
 
         // Business logic: patch building + API call.
-        return onSubmitAsync(ctx);
+        return onSubmitAsync(ctx, form);
       },
     },
   });

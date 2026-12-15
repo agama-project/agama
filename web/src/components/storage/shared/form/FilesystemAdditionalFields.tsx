@@ -22,9 +22,9 @@
 
 import React from "react";
 import LabelText from "~/components/form/LabelText";
-import { withFieldGroup } from "~/hooks/form";
+import { withForm } from "~/hooks/form";
 import FilesystemLabelField from "./FilesystemLabelField";
-import { filesystemDefaultValues, filesystemFieldNames, FILESYSTEM_ACTION } from "./fields";
+import { sharedDefaultOptions, FILESYSTEM_ACTION } from "./fields";
 import { _ } from "~/i18n";
 import Interpolate from "~/components/core/Interpolate";
 
@@ -40,26 +40,24 @@ const isNewFilesystem = (filesystem: string): boolean => {
  *
  * Displayed when user checks "Define more file system settings" checkbox.
  */
-const FilesystemAdditionalFields = withFieldGroup({
-  defaultValues: filesystemDefaultValues,
-  render: function Render({ group }) {
+const FilesystemAdditionalFields = withForm({
+  ...sharedDefaultOptions,
+  render: function Render({ form }) {
     return (
-      <group.Subscribe selector={(s) => ({ filesystem: s.values.filesystem })}>
+      <form.Subscribe selector={(s) => ({ filesystem: s.values.filesystem })}>
         {({ filesystem }) => (
           <>
-            {isNewFilesystem(filesystem) && (
-              <FilesystemLabelField form={group} fields={filesystemFieldNames} />
-            )}
-            <group.AppField name="mountOptions">
+            {isNewFilesystem(filesystem) && <FilesystemLabelField form={form} />}
+            <form.AppField name="mountOptions">
               {(field) => (
                 <field.ArrayField
                   label={<LabelText suffix={_("(optional)")}>{_("Mount options")}</LabelText>}
                   helperText={_("E.g. rw, noatime, umask=0666")}
                 />
               )}
-            </group.AppField>
+            </form.AppField>
             {isNewFilesystem(filesystem) && (
-              <group.AppField name="mkfsExtraArguments">
+              <form.AppField name="mkfsExtraArguments">
                 {(field) => (
                   <field.TextField
                     label={
@@ -79,11 +77,11 @@ const FilesystemAdditionalFields = withFieldGroup({
                     }
                   />
                 )}
-              </group.AppField>
+              </form.AppField>
             )}
           </>
         )}
-      </group.Subscribe>
+      </form.Subscribe>
     );
   },
 });

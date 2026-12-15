@@ -62,13 +62,7 @@ import {
   lvNameFromMountPoint,
 } from "./transformations";
 import { validate } from "./validations";
-import {
-  defaultOptions,
-  isReusingLogicalVolume,
-  mountPointFieldNames,
-  sizeFieldNames,
-  filesystemFieldNames,
-} from "./fields";
+import { defaultOptions, isReusingLogicalVolume } from "./fields";
 
 import type { ConfigModel as ConfigModelType } from "~/model/storage/config-model";
 import type { Storage as System } from "~/model/system";
@@ -205,7 +199,7 @@ function LogicalVolumeFormContent({
         const fieldErrors = validate(ctx.value, usedMountPoints, config);
         if (fieldErrors) return fieldErrors;
 
-        return onSubmitAsync(ctx);
+        return onSubmitAsync(ctx, form);
       },
     },
     listeners: {
@@ -226,7 +220,6 @@ function LogicalVolumeFormContent({
           holder && (
             <MountPointAssignment
               form={form}
-              fields={mountPointFieldNames}
               mountPoint={mountPoint}
               holder={holder}
               label={assignLabel(mountPoint, target)}
@@ -255,11 +248,7 @@ function LogicalVolumeFormContent({
         <AlertSubscribe form={form} />
 
         {/* Mount point */}
-        <MountPointField
-          form={form}
-          fields={mountPointFieldNames}
-          suggestions={unusedMountPoints}
-        />
+        <MountPointField form={form} suggestions={unusedMountPoints} />
 
         {/* Re-sync the logical volume name when the committed mount point changes.
          * Rendered without UI: it only registers the field listener. */}
@@ -292,7 +281,7 @@ function LogicalVolumeFormContent({
         <form.Subscribe selector={(s) => s.values.target}>
           {(target) =>
             !isReusingLogicalVolume(target) && (
-              <SizeFields form={form} fields={sizeFieldNames} useSolvedSizes={useSolvedSizes} />
+              <SizeFields form={form} useSolvedSizes={useSolvedSizes} />
             )
           }
         </form.Subscribe>
@@ -305,7 +294,7 @@ function LogicalVolumeFormContent({
           {(showMore) =>
             showMore && (
               <NestedContent margin="mxLg">
-                <FilesystemAdditionalFields form={form} fields={filesystemFieldNames} />
+                <FilesystemAdditionalFields form={form} />
               </NestedContent>
             )
           }

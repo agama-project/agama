@@ -691,9 +691,6 @@ in `form.AppField`** to register it for validation.
 **When to use**: Grouping related fields like IP settings, bond configuration, or
 password + confirmation pairs.
 
-**Shared by several forms?** Use `withFieldGroup` instead. See
-[Sharing fields across forms](#sharing-fields-across-forms).
-
 **How they're used**: Passed the form instance as a prop.
 
 ```typescript
@@ -857,9 +854,7 @@ This keeps the initialization code clean and follows the same pattern across all
    - No → Continue
 
 2. **Does it need to access multiple fields from a specific form?**
-   - Yes, for one form → Use `withForm` (field group pattern)
-   - Yes, shared by several forms → Use `withFieldGroup` (see
-     [Sharing fields across forms](#sharing-fields-across-forms))
+   - Yes → Use `withForm` (field group pattern)
    - No → Continue
 
 3. **Is it the main form orchestrator?**
@@ -1333,7 +1328,7 @@ const form = useAppForm({
     onSubmitAsync: async (ctx) => {
       const fieldErrors = validate(ctx.value); // field validation first
       if (fieldErrors) return fieldErrors;
-      return onSubmitAsync(ctx);                 // business logic second
+      return onSubmitAsync(ctx, form);         // business logic second
     },
   },
 });
@@ -1373,7 +1368,7 @@ function MySettingsForm({ someData }: Props) {
       onSubmitAsync: async (ctx) => {
         const fieldErrors = validate(ctx.value);
         if (fieldErrors) return fieldErrors;
-        return onSubmitAsync(ctx);
+        return onSubmitAsync(ctx, form);
       },
     },
   });
@@ -1894,41 +1889,19 @@ for divergence: if a form ever needs different values, its `fields.ts` can
 stop re-exporting and define its own version (possibly derived from the shared
 one) without touching any consumer.
 
-**Shared components that render several fields use `withFieldGroup`**, not
-`withForm`. A `withForm` component accepts only forms with exactly the fields
-it declares. A form with even one extra field is rejected by TypeScript. A
-`withFieldGroup` component declares only the fields it uses, and accepts any
-form that has them, whatever else the form holds. See
-[Reusing groups of fields in multiple forms](https://tanstack.com/form/latest/docs/framework/react/guides/form-composition#reusing-groups-of-fields-in-multiple-forms).
+The shared storage components use `withForm`, which accepts only forms with
+exactly the fields it declares. The storage forms have more fields, and pass
+TypeScript's checks only because they are untyped: each one passes itself to
+`onSubmitAsync`, which makes TypeScript type it as `any`.
 
-Besides the form, a field group needs a `fields` prop that says where its fields
-are in the form. The storage fields sit at the top level of every form, under
-the same names, so `fields` is a map where each name points to itself.
-`createFieldMap` builds that map from the group's default values. See
-[Mapping field group values to a different field](https://tanstack.com/form/latest/docs/framework/react/guides/form-composition#mapping-field-group-values-to-a-different-field).
-
-```tsx
-// shared/form/MountPointField.tsx: declares only the mount point fields
-const MountPointField = withFieldGroup({
-  defaultValues: mountPointDefaultValues,
-  render: function Render({ group }) {
-    return <group.AppField name="mountPoint">{/* ... */}</group.AppField>;
-  },
-});
-
-// shared/form/fields.ts: { mountPoint: "mountPoint", committedMountPoint: "committedMountPoint" }
-export const mountPointFieldNames = createFieldMap(mountPointDefaultValues);
-
-// partition-form/Form.tsx (the names come re-exported from ./fields)
-<MountPointField form={form} fields={mountPointFieldNames} suggestions={unusedMountPoints} />
-```
-
-Inside a field group, use `group` where a form component would use `form`
-(`group.AppField`, `group.Subscribe`, `group.setFieldValue`). It sees only the
-group's own fields. A group declares the fields it shows plus those it reads:
-`SizeFields` also declares the mount point and file system, which decide its
-options. To render one field group inside another, pass `form={group}` and the
-inner group's field names.
+[`withFieldGroup`](https://tanstack.com/form/latest/docs/framework/react/guides/form-composition#reusing-groups-of-fields-in-multiple-forms)
+would type them properly, and
+[commit 3feb8dcbf](https://github.com/agama-project/agama/commit/3feb8dcbf8be987424471eabe424e7e1ea5081fe)
+tried it. Each field group wraps every field and subscription in one more
+component, so the partition form re-rendered about 7% more components while
+being edited, with no measurable difference in time. TanStack Form v2
+redesigns field groups, so typing the storage forms waits for it instead of
+migrating twice.
 
 ### Control fields (not part of the payload)
 
@@ -2524,6 +2497,6 @@ options={partitions.map(p => {
 - ✅ Conditional dropdowns pre-select first option via `listeners.onMount`
 - ✅ Dropdown options include descriptions with identifying information
 - ✅ Use ReadOnlyField (not FormGroup + Text) for non-editable informational text
-- ✅ Field groups use `withForm`, or `withFieldGroup` when several forms share them
+- ✅ All XFields components use `withForm` pattern
 - ✅ TRANSLATORS comments above all translatable strings
 - ✅ Follow mockup specifications exactly (ask before being creative)

@@ -23,8 +23,8 @@
 import React from "react";
 import { Checkbox } from "@patternfly/react-core";
 import FieldNotice from "~/components/form/FieldNotice";
-import { withFieldGroup } from "~/hooks/form";
-import { mountPointDefaultValues } from "./fields";
+import { withForm } from "~/hooks/form";
+import { sharedDefaultOptions } from "./fields";
 import { holderTitle } from "./mount-point-holder";
 
 import type { MountPathHolder } from "~/model/storage/config-model";
@@ -51,15 +51,15 @@ type MountPointAssignmentProps = {
  * It is a {@link FieldNotice}, not a validation error: the mount point field
  * keeps its own error, shown on submit as usual.
  */
-const MountPointAssignment = withFieldGroup({
-  defaultValues: mountPointDefaultValues,
+const MountPointAssignment = withForm({
+  ...sharedDefaultOptions,
   props: {} as MountPointAssignmentProps,
-  render: function Render({ group, mountPoint, holder, label }) {
+  render: function Render({ form, mountPoint, holder, label }) {
     const title = holderTitle(mountPoint, holder);
 
     return (
       <FieldNotice title={title}>
-        <group.AppField name="reassignedMountPoint">
+        <form.AppField name="reassignedMountPoint">
           {/* Not CheckboxField: the field holds the mount point the
               choice is made for, not a yes or no. */}
           {(field) => (
@@ -70,7 +70,7 @@ const MountPointAssignment = withFieldGroup({
               onChange={(_event, checked) => field.handleChange(checked ? mountPoint : "")}
             />
           )}
-        </group.AppField>
+        </form.AppField>
       </FieldNotice>
     );
   },

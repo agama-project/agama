@@ -86,7 +86,7 @@ function EncryptionFormContent({ config, isTpmAvailable }: EncryptionFormContent
         const fieldErrors = validate(ctx.value);
         if (fieldErrors) return fieldErrors;
 
-        return onSubmitAsync(ctx);
+        return onSubmitAsync(ctx, form);
       },
     },
   });

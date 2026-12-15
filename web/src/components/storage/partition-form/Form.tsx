@@ -56,13 +56,7 @@ import {
 } from "./queries";
 import { buildPayload, toFormValues, useSolvedSizes } from "./transformations";
 import { validate } from "./validations";
-import {
-  defaultOptions,
-  isReusingPartition,
-  mountPointFieldNames,
-  sizeFieldNames,
-  filesystemFieldNames,
-} from "./fields";
+import { defaultOptions, isReusingPartition } from "./fields";
 
 import type { ConfigModel as ConfigModelType } from "~/model/storage/config-model";
 import type { Storage as System } from "~/model/system";
@@ -223,7 +217,7 @@ function PartitionFormContent({
         if (fieldErrors) return fieldErrors;
 
         // Business logic: payload building + API call.
-        return onSubmitAsync(ctx);
+        return onSubmitAsync(ctx, form);
       },
     },
   });
@@ -250,11 +244,7 @@ function PartitionFormContent({
         <AlertSubscribe form={form} />
 
         {/* Mount point */}
-        <MountPointField
-          form={form}
-          fields={mountPointFieldNames}
-          suggestions={unusedMountPoints}
-        />
+        <MountPointField form={form} suggestions={unusedMountPoints} />
 
         {/* Partition */}
         <PartitionFields
@@ -275,7 +265,6 @@ function PartitionFormContent({
                   {(partitionName) => (
                     <MountPointAssignment
                       form={form}
-                      fields={mountPointFieldNames}
                       mountPoint={mountPoint}
                       holder={holder}
                       label={assignLabel(mountPoint, partitionName)}
@@ -290,9 +279,7 @@ function PartitionFormContent({
         {/* Size (only for new partitions) */}
         <form.Subscribe selector={(s) => s.values.name}>
           {(name) =>
-            !isReusingPartition(name) && (
-              <SizeFields form={form} fields={sizeFieldNames} useSolvedSizes={useSolvedSizes} />
-            )
+            !isReusingPartition(name) && <SizeFields form={form} useSolvedSizes={useSolvedSizes} />
           }
         </form.Subscribe>
 
@@ -309,7 +296,7 @@ function PartitionFormContent({
           {({ showMore }) =>
             showMore && (
               <NestedContent margin="mxLg">
-                <FilesystemAdditionalFields form={form} fields={filesystemFieldNames} />
+                <FilesystemAdditionalFields form={form} />
               </NestedContent>
             )
           }

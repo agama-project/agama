@@ -23,7 +23,7 @@
 import React from "react";
 import { withForm } from "~/hooks/form";
 import SharedFilesystemFields from "~/components/storage/shared/form/FilesystemFields";
-import { defaultOptions, filesystemFieldNames } from "./fields";
+import { defaultOptions } from "./fields";
 
 import type { Storage as System } from "~/model/system";
 
@@ -47,12 +47,7 @@ const FilesystemFields = withForm({
   } as FilesystemFieldsProps,
   render: function Render({ form, device, afterSelector }) {
     return (
-      <SharedFilesystemFields
-        form={form}
-        fields={filesystemFieldNames}
-        reusedDevice={device}
-        afterSelector={afterSelector}
-      />
+      <SharedFilesystemFields form={form} reusedDevice={device} afterSelector={afterSelector} />
     );
   },
 });

@@ -44,7 +44,7 @@ import FilesystemFields from "./FilesystemFields";
 import { useDeviceModelFromParams, useDeviceFromParams, useUnusedMountPoints } from "./queries";
 import { buildPayload, toFormValues } from "./transformations";
 import { validate } from "./validations";
-import { defaultOptions, mountPointFieldNames, filesystemFieldNames } from "./fields";
+import { defaultOptions } from "./fields";
 
 import type { Partitionable } from "~/model/storage/config-model";
 import type { Storage as System } from "~/model/system";
@@ -155,7 +155,7 @@ function FormattableDeviceFormContent({
         const fieldErrors = validate(ctx.value, usedMountPoints, config);
         if (fieldErrors) return fieldErrors;
 
-        return onSubmitAsync(ctx);
+        return onSubmitAsync(ctx, form);
       },
     },
   });
@@ -182,11 +182,7 @@ function FormattableDeviceFormContent({
         <AlertSubscribe form={form} />
 
         {/* Mount point */}
-        <MountPointField
-          form={form}
-          fields={mountPointFieldNames}
-          suggestions={unusedMountPoints}
-        />
+        <MountPointField form={form} suggestions={unusedMountPoints} />
 
         {/* Filesystem, with what the mount point is already assigned to, if
             anything, right after the file system selector: the device is
@@ -202,7 +198,6 @@ function FormattableDeviceFormContent({
                   holder && (
                     <MountPointAssignment
                       form={form}
-                      fields={mountPointFieldNames}
                       mountPoint={mountPoint}
                       holder={holder}
                       label={assignLabel(mountPoint, collection, deviceModel?.name ?? "")}
@@ -219,7 +214,7 @@ function FormattableDeviceFormContent({
           {(showMore) =>
             showMore && (
               <NestedContent margin="mxLg">
-                <FilesystemAdditionalFields form={form} fields={filesystemFieldNames} />
+                <FilesystemAdditionalFields form={form} />
               </NestedContent>
             )
           }

@@ -138,7 +138,7 @@ function ScrollIntoView({ children }: React.PropsWithChildren) {
  *     onSubmitAsync: async (ctx) => {
  *       const fieldErrors = validate(ctx.value); // field validation first
  *       if (fieldErrors) return fieldErrors;
- *       return onSubmitAsync(ctx);                 // business logic second
+ *       return onSubmitAsync(ctx, form);          // business logic second
  *     },
  *   },
  * });
@@ -178,8 +178,18 @@ export function useFormSubmit<TValues>({
    *
    * Runs the caller's business logic and returns a server error, if any, as a
    * form-level error.
+   *
+   * The second argument is unused. Callers still pass the form: referring to
+   * the form inside its own useAppForm options makes TypeScript type it as
+   * `any`. The storage forms rely on that: the shared storage fields accept
+   * only a form with exactly their own fields. The argument goes away once
+   * those shared fields accept forms with more fields.
    */
-  const onSubmitAsync = async ({ value, formApi }: OnSubmitAsyncCtx<TValues>) => {
+  const onSubmitAsync = async (
+    { value, formApi }: OnSubmitAsyncCtx<TValues>,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    form: FormInstance,
+  ) => {
     submitAttempted.current = false;
 
     const error = await onSubmit(value, formApi.state.fieldMeta);

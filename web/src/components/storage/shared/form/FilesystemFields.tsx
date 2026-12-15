@@ -22,15 +22,10 @@
 
 import React, { useEffect, useMemo } from "react";
 import { unique, isEmpty } from "radashi";
-import { withFieldGroup } from "~/hooks/form";
+import { withForm } from "~/hooks/form";
 import FilesystemSelector from "./FilesystemSelector";
 import { buildFilesystemOptions } from "./helpers";
-import {
-  filesystemDefaultValues,
-  filesystemFieldNames,
-  FILESYSTEM_TYPE,
-  FILESYSTEM_ACTION,
-} from "./fields";
+import { sharedDefaultOptions, FILESYSTEM_TYPE, FILESYSTEM_ACTION } from "./fields";
 import { useVolumeTemplate } from "~/hooks/model/system/storage";
 import { _ } from "~/i18n";
 
@@ -79,15 +74,15 @@ type FilesystemFieldsContentProps = FilesystemFieldsProps & {
  * "Current" instead of silently formatting; a deliberate format choice is
  * never overridden.
  */
-const FilesystemFieldsContent = withFieldGroup({
-  defaultValues: filesystemDefaultValues,
+const FilesystemFieldsContent = withForm({
+  ...sharedDefaultOptions,
   props: {
     committedMountPoint: "",
     filesystem: "",
     filesystemAction: "",
   } as FilesystemFieldsContentProps,
   render: function Render({
-    group,
+    form,
     reusedDevice,
     afterSelector,
     committedMountPoint,
@@ -129,7 +124,7 @@ const FilesystemFieldsContent = withFieldGroup({
         canKeepCurrentFilesystem &&
         filesystemAction === FILESYSTEM_ACTION.REUSE
       ) {
-        group.setFieldValue("filesystem", FILESYSTEM_ACTION.REUSE);
+        form.setFieldValue("filesystem", FILESYSTEM_ACTION.REUSE);
         return;
       }
 
@@ -139,13 +134,13 @@ const FilesystemFieldsContent = withFieldGroup({
 
       // Reset to "Default" without running the field listeners, so the
       // reuse-vs-format intent in filesystemAction survives the downgrade.
-      group.setFieldValue("filesystem", FILESYSTEM_TYPE.AUTO, { dontRunListeners: true });
-    }, [usableFilesystems, filesystem, filesystemAction, group, canKeepCurrentFilesystem]);
+      form.setFieldValue("filesystem", FILESYSTEM_TYPE.AUTO, { dontRunListeners: true });
+    }, [usableFilesystems, filesystem, filesystemAction, form, canKeepCurrentFilesystem]);
 
     return (
       <>
         <FilesystemSelector
-          form={group}
+          form={form}
           defaultFilesystem={defaultFilesystem}
           committedMountPoint={committedMountPoint}
           filesystemOptions={filesystemOptions}
@@ -156,7 +151,7 @@ const FilesystemFieldsContent = withFieldGroup({
 
         {afterSelector}
 
-        <group.AppField name="showMoreFilesystemSettings">
+        <form.AppField name="showMoreFilesystemSettings">
           {(field) => (
             <field.CheckboxField
               label={
@@ -165,7 +160,7 @@ const FilesystemFieldsContent = withFieldGroup({
               }
             />
           )}
-        </group.AppField>
+        </form.AppField>
       </>
     );
   },
@@ -186,18 +181,17 @@ const FilesystemFieldsContent = withFieldGroup({
  * @example
  * <FilesystemFields
  *   form={form}
- *   fields={filesystemFieldNames}
  *   reusedDevice={device.partitions?.find((p) => p.name === name)}
  * />
  */
-const FilesystemFields = withFieldGroup({
-  defaultValues: filesystemDefaultValues,
+const FilesystemFields = withForm({
+  ...sharedDefaultOptions,
   props: {
     reusedDevice: undefined,
   } as FilesystemFieldsProps,
-  render: function Render({ group, reusedDevice, afterSelector }) {
+  render: function Render({ form, reusedDevice, afterSelector }) {
     return (
-      <group.Subscribe
+      <form.Subscribe
         selector={(s) => ({
           committedMountPoint: s.values.committedMountPoint,
           filesystem: s.values.filesystem,
@@ -206,8 +200,7 @@ const FilesystemFields = withFieldGroup({
       >
         {({ committedMountPoint, filesystem, filesystemAction }) => (
           <FilesystemFieldsContent
-            form={group}
-            fields={filesystemFieldNames}
+            form={form}
             reusedDevice={reusedDevice}
             afterSelector={afterSelector}
             committedMountPoint={committedMountPoint}
@@ -215,7 +208,7 @@ const FilesystemFields = withFieldGroup({
             filesystemAction={filesystemAction}
           />
         )}
-      </group.Subscribe>
+      </form.Subscribe>
     );
   },
 });

@@ -20,7 +20,7 @@
  * find current contact information at www.suse.com.
  */
 
-import { createFieldMap } from "@tanstack/react-form";
+import { formOptions } from "@tanstack/react-form";
 
 /**
  * Field shapes shared by the storage forms (partition, logical volume, and
@@ -28,9 +28,8 @@ import { createFieldMap } from "@tanstack/react-form";
  *
  * Each storage form declares its own `defaultOptions` with the full set of
  * fields it needs. The shared presentation components in this directory are
- * field groups (`withFieldGroup`) bound to the subsets below, so any form whose
- * values include those fields can render them, passing the matching field map
- * (e.g. `<MountPointField form={form} fields={mountPointFieldNames} />`).
+ * bound (via `withForm`) to the minimal subset below so they can be reused
+ * across every form whose values include these fields.
  *
  * Validation never lives here: it stays in each form's own `validations.ts`,
  * which can reuse the helpers in `shared/validation-helpers.ts`.
@@ -153,30 +152,20 @@ export type SizeFields = {
 };
 
 /**
- * Default values of the shared field groups. They tell each group which fields
- * it works with. The starting values come from each storage form's own
- * `fields.ts`.
+ * Minimal default values used to bind the shared presentation components to a
+ * form shape. Storage forms spread their own super-set of fields on top of
+ * these in their `defaultValues`.
  */
-export const mountPointDefaultValues: MountPointFields = {
+export const sharedDefaultValues: MountPointFields & FilesystemFields & SizeFields = {
   mountPoint: "",
   committedMountPoint: "",
   reassignedMountPoint: "",
-};
-
-/** The file system fields, plus the mount point they depend on. */
-export const filesystemDefaultValues: MountPointFields & FilesystemFields = {
-  ...mountPointDefaultValues,
   filesystem: FILESYSTEM_TYPE.AUTO,
   filesystemAction: FILESYSTEM_ACTION.REUSE,
   filesystemLabel: "",
   mkfsExtraArguments: "",
   mountOptions: [],
   showMoreFilesystemSettings: false,
-};
-
-/** The size fields, plus the mount point and file system they depend on. */
-export const sizeDefaultValues: MountPointFields & FilesystemFields & SizeFields = {
-  ...filesystemDefaultValues,
   sizeMode: SIZE_MODE.AUTO,
   fixedSize: "",
   rangeMinSize: "",
@@ -184,13 +173,4 @@ export const sizeDefaultValues: MountPointFields & FilesystemFields & SizeFields
   expandMinSize: "",
 };
 
-/**
- * The names of the form fields each shared field group uses, to pass as its
- * `fields` prop. Every storage form uses the same names at the top level, so
- * each name points to itself.
- *
- * @see https://tanstack.com/form/latest/docs/framework/react/guides/form-composition#mapping-field-group-values-to-a-different-field
- */
-export const mountPointFieldNames = createFieldMap(mountPointDefaultValues);
-export const filesystemFieldNames = createFieldMap(filesystemDefaultValues);
-export const sizeFieldNames = createFieldMap(sizeDefaultValues);
+export const sharedDefaultOptions = formOptions({ defaultValues: sharedDefaultValues });
