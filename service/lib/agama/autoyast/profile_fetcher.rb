@@ -174,7 +174,6 @@ module Agama
 
       def import_yast
         Yast.import "AutoinstConfig"
-        Yast.import "AutoinstScripts"
         Yast.import "Profile"
         Yast.import "ProfileLocation"
         require "agama/autoyast/report_patching"
