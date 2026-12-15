@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:05+0000\n"
+"POT-Creation-Date: 2026-12-11 14:57+0000\n"
 "PO-Revision-Date: 2026-11-27 17:17+0000\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -131,7 +131,7 @@ msgid "Please enter the root password:"
 msgstr "Prosím, zadajte heslo správcu systému:"
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
 msgstr "Bez overenia v {0}"
 
@@ -1173,15 +1173,15 @@ msgstr "Chyba:"
 msgid "Details:"
 msgstr "Podrobnosti:"
 
-#: agama-utils/src/api/question.rs:252
+#: agama-utils/src/api/question.rs:254
 msgid "Question"
 msgstr "Otázka"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Nie"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Áno"
 

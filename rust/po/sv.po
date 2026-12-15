@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:05+0000\n"
-"PO-Revision-Date: 2026-11-26 07:14+0000\n"
+"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"PO-Revision-Date: 2026-12-11 21:13+0000\n"
 "Last-Translator: Luna  Jernberg <bittin@opensuse.org>\n"
 "Language-Team: Swedish <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/sv/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
@@ -133,7 +133,7 @@ msgid "Please enter the root password:"
 msgstr "Vänligen ange root-lösenord:"
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
 msgstr "Inte autentiserad i {0}"
 
@@ -341,8 +341,8 @@ msgid ""
 "\"agama config\" commands."
 msgstr ""
 "Schema finns tillgängligt på /usr/share/agama/openapi/nightly/schemas/"
-"config.schema.json. Obs: Validering utförs alltid som en del av alla andra "
-"”agama config\" kommandon."
+"config.schema.json. Obs: Validering utförs alltid som en del av alla andra ”"
+"agama config\" kommandon."
 
 #. TRANSLATORS: CLI help for: agama config validate <URL_OR_PATH>
 #: agama-cli/src/config.rs:129
@@ -1183,15 +1183,15 @@ msgstr "Fel:"
 msgid "Details:"
 msgstr "Detaljer:"
 
-#: agama-utils/src/api/question.rs:252
+#: agama-utils/src/api/question.rs:254
 msgid "Question"
 msgstr "Fråga"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Nej"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Ja"
 

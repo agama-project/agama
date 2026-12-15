@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 12:57+0000\n"
-"PO-Revision-Date: 2026-02-23 22:04+0000\n"
+"POT-Creation-Date: 2026-12-11 14:58+0000\n"
+"PO-Revision-Date: 2026-12-11 21:13+0000\n"
 "Last-Translator: Efstathios Iosifidis <eiosifidis@yandex.com>\n"
 "Language-Team: Greek <https://l10n.opensuse.org/projects/agama/agama-service-"
 "master/el/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #. Keep in sync with real Yast2::Popup
 #. at first construct agama question to display.
@@ -188,8 +188,8 @@ msgstr "Δεν υπάρχει συσκευή εκκίνησης με το ψευ
 msgid ""
 "No passphrase provided (required for using the method '%{crypt_method}')."
 msgstr ""
-"Δεν δόθηκε συνθηματικό (απαιτείται για τη χρήση της μεθόδου '%"
-"{crypt_method}')."
+"Δεν δόθηκε συνθηματικό (απαιτείται για τη χρήση της μεθόδου '%{crypt_method}"
+"')."
 
 #. TRANSLATORS: %{crypt_method} is the identifier of the method to encrypt the device
 #. (e.g., "luks1", "random swap").
@@ -494,21 +494,15 @@ msgstr ""
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
 #: service/lib/agama/storage/device_shrinking.rb:157
-msgid ""
-"Neither a file system nor a storage system was detected on the device. In "
-"case the device does contain a file system or a storage system that is not "
-"supported, resizing will most likely cause data loss."
+msgid "No content was detected on the device."
 msgstr ""
-"Δεν ανιχνεύθηκε ούτε σύστημα αρχείων ούτε σύστημα αποθήκευσης στη συσκευή. "
-"Σε περίπτωση που η συσκευή περιέχει σύστημα αρχείων ή σύστημα αποθήκευσης "
-"που δεν υποστηρίζεται, η αλλαγή μεγέθους πιθανότατα θα προκαλέσει απώλεια "
-"δεδομένων."
 
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:168
-msgid "Shrinking is not supported by this device"
+#: service/lib/agama/storage/device_shrinking.rb:166
+#, fuzzy
+msgid "Shrinking is not supported by this device."
 msgstr "Η συρρίκνωση δεν υποστηρίζεται από αυτή τη συσκευή"
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
@@ -616,6 +610,16 @@ msgstr "Η συσκευή εκκίνησης δεν μπορεί να επιλε
 #, fuzzy, c-format
 msgid "The zFCP device %s cannot be deactivated"
 msgstr "Η συσκευή εκκίνησης δεν μπορεί να επιλεγεί αυτόματα"
+
+#~ msgid ""
+#~ "Neither a file system nor a storage system was detected on the device. In "
+#~ "case the device does contain a file system or a storage system that is "
+#~ "not supported, resizing will most likely cause data loss."
+#~ msgstr ""
+#~ "Δεν ανιχνεύθηκε ούτε σύστημα αρχείων ούτε σύστημα αποθήκευσης στη "
+#~ "συσκευή. Σε περίπτωση που η συσκευή περιέχει σύστημα αρχείων ή σύστημα "
+#~ "αποθήκευσης που δεν υποστηρίζεται, η αλλαγή μεγέθους πιθανότατα θα "
+#~ "προκαλέσει απώλεια δεδομένων."
 
 #, perl-brace-format
 #~ msgid "Found unsupported elements in the AutoYaST profile: %{keys}."

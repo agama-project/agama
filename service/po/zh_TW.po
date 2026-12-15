@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 12:57+0000\n"
-"PO-Revision-Date: 2026-06-25 09:55+0000\n"
+"POT-Creation-Date: 2026-12-11 14:58+0000\n"
+"PO-Revision-Date: 2026-12-11 21:12+0000\n"
 "Last-Translator: Grace Yu <grace.yu@excel-gits.com>\n"
 "Language-Team: Chinese (Taiwan) <https://l10n.opensuse.org/projects/agama/"
 "agama-service-master/zh_TW/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #. Keep in sync with real Yast2::Popup
 #. at first construct agama question to display.
@@ -285,8 +285,8 @@ msgid ""
 "The device '%{parent_name}' cannot be formatted because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"無法格式化裝置 '%{parent_name}'，因為它是複用 LVM 磁碟區群組 '%"
-"{reused_name}' 的實體磁碟區"
+"無法格式化裝置 '%{parent_name}'，因為它是複用 LVM 磁碟區群組 '%{reused_name}"
+"' 的實體磁碟區"
 
 #. Issue if the member device is deleted.
 #.
@@ -297,8 +297,7 @@ msgstr ""
 msgid ""
 "The device '%{member_name}' cannot be deleted because it is part of the "
 "reused MD RAID '%{reused_name}'"
-msgstr ""
-"無法刪除裝置 '%{member_name}'，因為它是複用 MD RAID '%{reused_name}' 的一部分"
+msgstr "無法刪除裝置 '%{member_name}'，因為它是複用 MD RAID '%{reused_name}' 的一部分"
 
 #. TRANSLATORS: %{member_name} and %{reused_name} are replaced by device names (e.g.,
 #. "/dev/vda", "/dev/md0").
@@ -356,8 +355,8 @@ msgid ""
 "The device '%{member_name}' cannot be formatted because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"無法格式化裝置 '%{member_name}'，因為它是複用 LVM 磁碟區群組 '%"
-"{reused_name}' 的實體磁碟區"
+"無法格式化裝置 '%{member_name}'，因為它是複用 LVM 磁碟區群組 '%{reused_name}"
+"' 的實體磁碟區"
 
 #. Issue if the device member is partitioned.
 #.
@@ -392,8 +391,7 @@ msgstr ""
 msgid ""
 "The device '%{member_name}' cannot be used because it is part of the reused "
 "MD RAID '%{reused_name}'"
-msgstr ""
-"無法使用裝置 '%{member_name}'，因為它是複用 MD RAID '%{reused_name}' 的一部分"
+msgstr "無法使用裝置 '%{member_name}'，因為它是複用 MD RAID '%{reused_name}' 的一部分"
 
 #. TRANSLATORS: %{member_name} and %{reused_name} are replaced by device names (e.g.,
 #. "/dev/vda", "/dev/md0").
@@ -469,19 +467,15 @@ msgstr "裝置 '%s' 多次用做實體磁碟區的目標裝置"
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
 #: service/lib/agama/storage/device_shrinking.rb:157
-msgid ""
-"Neither a file system nor a storage system was detected on the device. In "
-"case the device does contain a file system or a storage system that is not "
-"supported, resizing will most likely cause data loss."
+msgid "No content was detected on the device."
 msgstr ""
-"在裝置上未偵測到檔案系統和儲存系統。如果裝置確實包含不受支援的檔案系統或儲存"
-"系統，調整大小很可能會導致資料遺失。"
 
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:168
-msgid "Shrinking is not supported by this device"
+#: service/lib/agama/storage/device_shrinking.rb:166
+#, fuzzy
+msgid "Shrinking is not supported by this device."
 msgstr "此裝置不支援縮小操作"
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
@@ -584,6 +578,14 @@ msgstr "無法啟用 zFCP 裝置 %s"
 #, c-format
 msgid "The zFCP device %s cannot be deactivated"
 msgstr "無法停用 zFCP 裝置 %s"
+
+#~ msgid ""
+#~ "Neither a file system nor a storage system was detected on the device. In "
+#~ "case the device does contain a file system or a storage system that is "
+#~ "not supported, resizing will most likely cause data loss."
+#~ msgstr ""
+#~ "在裝置上未偵測到檔案系統和儲存系統。如果裝置確實包含不受支援的檔案系統或儲"
+#~ "存系統，調整大小很可能會導致資料遺失。"
 
 #, perl-brace-format
 #~ msgid "Found unsupported elements in the AutoYaST profile: %{keys}."

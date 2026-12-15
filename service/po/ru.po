@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 12:57+0000\n"
+"POT-Creation-Date: 2026-12-11 14:58+0000\n"
 "PO-Revision-Date: 2026-11-03 15:13+0000\n"
 "Last-Translator: Aleksey Fedorov <Aleksejfedorov963@gmail.com>\n"
 "Language-Team: Russian <https://l10n.opensuse.org/projects/agama/agama-"
@@ -489,21 +489,15 @@ msgstr ""
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
 #: service/lib/agama/storage/device_shrinking.rb:157
-msgid ""
-"Neither a file system nor a storage system was detected on the device. In "
-"case the device does contain a file system or a storage system that is not "
-"supported, resizing will most likely cause data loss."
+msgid "No content was detected on the device."
 msgstr ""
-"На устройстве не обнаружено ни файловой системы, ни системы хранения данных. "
-"Если устройство содержит файловую систему или систему хранения данных, "
-"которая не поддерживается, изменение размера, скорее всего, приведет к "
-"потере данных."
 
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:168
-msgid "Shrinking is not supported by this device"
+#: service/lib/agama/storage/device_shrinking.rb:166
+#, fuzzy
+msgid "Shrinking is not supported by this device."
 msgstr "Уменьшение размера не поддерживается этим устройством"
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
@@ -606,6 +600,16 @@ msgstr "Невозможно активировать устройство zFCP 
 #, c-format
 msgid "The zFCP device %s cannot be deactivated"
 msgstr "Невозможно деактивировать устройство zFCP %s"
+
+#~ msgid ""
+#~ "Neither a file system nor a storage system was detected on the device. In "
+#~ "case the device does contain a file system or a storage system that is "
+#~ "not supported, resizing will most likely cause data loss."
+#~ msgstr ""
+#~ "На устройстве не обнаружено ни файловой системы, ни системы хранения "
+#~ "данных. Если устройство содержит файловую систему или систему хранения "
+#~ "данных, которая не поддерживается, изменение размера, скорее всего, "
+#~ "приведет к потере данных."
 
 #~ msgid ""
 #~ "Bootloader installation failed. Do you want to retry, skip or abort the "
