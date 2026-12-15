@@ -123,7 +123,7 @@ describe("useRetarget", () => {
         volumeGroups: [{ vgName: "system", targetDevices: ["/dev/vda"] }],
       });
       installerRender(<Retarget entry={entry()} />);
-      screen.getByText("The LVM group 'system' will remain at vda");
+      screen.getByText('The LVM group "system" will remain at vda');
     });
 
     it("says the boot partitions are adapted too", () => {
