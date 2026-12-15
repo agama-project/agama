@@ -50,22 +50,42 @@ pub mod test_utils;
 #[cfg(test)]
 mod test {
     use crate::{
-        message,
+        bootloader, message,
         service::{Error, Service},
-        test_utils,
+        test_utils::{self, TestServices},
     };
     use agama_utils::{
         actor::Handler,
         api::{
             l10n,
-            software::{self, ProductConfig},
+            software::{self, PatternsConfig, ProductConfig},
             Config, Event,
         },
         test,
     };
-    use std::path::PathBuf;
+    use std::{path::PathBuf, time::Duration};
     use test_context::{test_context, AsyncTestContext};
-    use tokio::sync::broadcast;
+    use tokio::sync::broadcast::{self, error::RecvError};
+
+    /// Waits until the task with the given name finishes.
+    ///
+    /// Configuration tasks run in the background, so tests must subscribe to the events
+    /// (see [Context::subscribe]) *before* applying the configuration and then wait for the
+    /// tasks they depend on. It panics if the task does not finish in a reasonable time.
+    async fn wait_for_task(events: &mut broadcast::Receiver<Event>, name: &str) {
+        let wait = async {
+            loop {
+                match events.recv().await {
+                    Ok(Event::TaskFinished { task, .. }) if task.name == name => return,
+                    Ok(_) | Err(RecvError::Lagged(_)) => continue,
+                    Err(RecvError::Closed) => panic!("The events channel was closed"),
+                }
+            }
+        };
+        tokio::time::timeout(Duration::from_secs(10), wait)
+            .await
+            .unwrap_or_else(|_| panic!("Timeout waiting for the task '{name}' to finish"));
+    }
 
     async fn select_product(handler: &Handler<Service>) -> Result<(), Error> {
         let software = software::Config {
@@ -90,6 +110,15 @@ mod test {
 
     struct Context {
         handler: Handler<Service>,
+        services: TestServices,
+        events: broadcast::Sender<Event>,
+    }
+
+    impl Context {
+        /// Subscribes to the events. Do it before applying the configuration.
+        fn subscribe(&self) -> broadcast::Receiver<Event> {
+            self.events.subscribe()
+        }
     }
 
     impl AsyncTestContext for Context {
@@ -97,7 +126,7 @@ mod test {
             let share_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../test/share");
             std::env::set_var("AGAMA_SHARE_DIR", share_dir.display().to_string());
 
-            let (events_tx, mut events_rx) = broadcast::channel::<Event>(16);
+            let (events_tx, mut events_rx) = broadcast::channel::<Event>(256);
             let dbus = test::dbus::connection().await.unwrap();
 
             tokio::spawn(async move {
@@ -106,8 +135,12 @@ mod test {
                 }
             });
 
-            let handler = test_utils::start_service(events_tx, dbus).await;
-            Context { handler }
+            let services = test_utils::start_services(events_tx.clone(), dbus).await;
+            Context {
+                handler: services.manager.clone(),
+                services,
+                events: events_tx,
+            }
         }
     }
 
@@ -133,9 +166,11 @@ mod test {
             ..Default::default()
         };
 
+        let mut events = ctx.subscribe();
         ctx.handler
             .call(message::SetConfig::new(input_config.clone()))
             .await?;
+        wait_for_task(&mut events, "l10n_config").await;
 
         let config = ctx.handler.call(message::GetConfig).await?;
         assert_eq!(input_config.l10n.unwrap(), config.l10n.unwrap());
@@ -156,9 +191,11 @@ mod test {
             ..Default::default()
         };
 
+        let mut events = ctx.subscribe();
         ctx.handler
             .call(message::UpdateConfig::new(input_config.clone()))
             .await?;
+        wait_for_task(&mut events, "l10n_config").await;
 
         let config = ctx.handler.call(message::GetConfig).await?;
 
@@ -171,6 +208,73 @@ mod test {
         assert!(l10n_config.keymap.is_some());
         assert!(l10n_config.timezone.is_some());
 
+        Ok(())
+    }
+
+    async fn lsm_kernel_arg(ctx: &mut Context, patterns: &[&str]) -> Result<String, Error> {
+        // Selecting the product also runs the LSM task (the product preselects SELinux). Wait for
+        // it, so its event is not confused with the one from the configuration below.
+        let mut events = ctx.subscribe();
+        select_product(&ctx.handler).await?;
+        wait_for_task(&mut events, "lsm_config").await;
+
+        let mut events = ctx.subscribe();
+        let config = Config {
+            software: Some(software::Config {
+                software: Some(software::SoftwareConfig {
+                    patterns: Some(PatternsConfig::PatternsList(
+                        patterns.iter().map(|p| p.to_string()).collect(),
+                    )),
+                    ..Default::default()
+                }),
+                ..Default::default()
+            }),
+            ..Default::default()
+        };
+        ctx.handler.call(message::UpdateConfig::new(config)).await?;
+        wait_for_task(&mut events, "lsm_config").await;
+
+        let arg = ctx
+            .services
+            .bootloader
+            .call(bootloader::message::GetKernelArg {
+                id: "lsm".to_string(),
+            })
+            .await?;
+        Ok(arg.expect("The lsm kernel argument was not set"))
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
+    async fn test_lsm_selinux(ctx: &mut Context) -> Result<(), Error> {
+        assert_eq!(lsm_kernel_arg(ctx, &["selinux"]).await?, "security=selinux");
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
+    async fn test_lsm_apparmor(ctx: &mut Context) -> Result<(), Error> {
+        assert_eq!(
+            lsm_kernel_arg(ctx, &["apparmor"]).await?,
+            "security=apparmor"
+        );
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
+    async fn test_lsm_none(ctx: &mut Context) -> Result<(), Error> {
+        assert_eq!(lsm_kernel_arg(ctx, &["cockpit"]).await?, "security=");
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
+    async fn test_lsm_selinux_wins(ctx: &mut Context) -> Result<(), Error> {
+        assert_eq!(
+            lsm_kernel_arg(ctx, &["apparmor", "selinux"]).await?,
+            "security=selinux"
+        );
         Ok(())
     }
 
