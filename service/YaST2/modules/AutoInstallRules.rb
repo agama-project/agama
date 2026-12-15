@@ -29,7 +29,6 @@ module Yast
       Yast.import "Mode"
       Yast.import "Profile"
       Yast.import "Report"
-      Yast.import "Popup"
       Yast.import "URL"
       Yast.import "IP"
       Yast.import "Hostname"
@@ -417,8 +416,7 @@ module Yast
       begin
         @UserRules = XML.XMLToYCPFile(AutoinstConfig.local_rules_file)
       rescue XMLDeserializationError => e
-        message = _("Parsing the rules file failed. XML parser reports:\n")
-        Popup.Error(message + e.message)
+        log.error("Parsing rules file failed: #{e.message}")
         @UserRules = nil
       end
       Builtins.y2milestone("Rules: %1", @UserRules)
@@ -781,13 +779,7 @@ module Yast
 
     def read_xml(profile)
       if !Profile.ReadXML(profile)
-        Popup.Error(
-          _(
-            "Error while parsing the control file.\n" \
-            "Check the log files for more details or fix the\n" \
-            "control file and try again.\n"
-          )
-        )
+        log.error("Error while parsing control file #{profile}")
         return false
       end
 

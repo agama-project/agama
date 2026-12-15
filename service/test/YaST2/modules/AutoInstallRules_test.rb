@@ -202,9 +202,9 @@ describe Yast::AutoInstallRules do
       subject.Read
     end
 
-    it "shows an error popup when the XML is not valid" do
+    it "logs an error when the XML is not valid" do
       allow(Yast::XML).to receive(:XMLToYCPFile).and_raise(Yast::XMLDeserializationError)
-      expect(Yast::Popup).to receive(:Error)
+      expect(subject.log).to receive(:error).with(/Parsing rules file failed/)
 
       subject.Read
     end
