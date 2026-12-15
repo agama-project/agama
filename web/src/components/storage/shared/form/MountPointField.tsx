@@ -63,7 +63,7 @@ const DefaultHelperText = (): React.ReactNode => {
  * and surfaces through the TanStack Form field context.
  *
  * @example
- * <MountPointField form={form} fields={mountPointFieldMap} suggestions={unusedMountPoints} />
+ * <MountPointField form={form} fields={mountPointFieldNames} suggestions={unusedMountPoints} />
  */
 const MountPointField = withFieldGroup({
   defaultValues: mountPointDefaultValues,

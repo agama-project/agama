@@ -30,7 +30,7 @@ import { createFieldMap } from "@tanstack/react-form";
  * fields it needs. The shared presentation components in this directory are
  * field groups (`withFieldGroup`) bound to the subsets below, so any form whose
  * values include those fields can render them, passing the matching field map
- * (e.g. `<MountPointField form={form} fields={mountPointFieldMap} />`).
+ * (e.g. `<MountPointField form={form} fields={mountPointFieldNames} />`).
  *
  * Validation never lives here: it stays in each form's own `validations.ts`,
  * which can reuse the helpers in `shared/validation-helpers.ts`.
@@ -177,6 +177,6 @@ export const sizeDefaultValues: MountPointFields & FilesystemFields & SizeFields
  * Field maps to pass as `fields` to the field groups. Every storage form uses
  * the same field names, so each map points every field to itself.
  */
-export const mountPointFieldMap = createFieldMap(mountPointDefaultValues);
-export const filesystemFieldMap = createFieldMap(filesystemDefaultValues);
-export const sizeFieldMap = createFieldMap(sizeDefaultValues);
+export const mountPointFieldNames = createFieldMap(mountPointDefaultValues);
+export const filesystemFieldNames = createFieldMap(filesystemDefaultValues);
+export const sizeFieldNames = createFieldMap(sizeDefaultValues);

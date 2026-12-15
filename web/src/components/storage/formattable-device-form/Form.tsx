@@ -41,7 +41,7 @@ import FilesystemFields from "./FilesystemFields";
 import { useDeviceModelFromParams, useDeviceFromParams, useUnusedMountPoints } from "./queries";
 import { buildPayload, toFormValues } from "./transformations";
 import { validate } from "./validations";
-import { defaultOptions, mountPointFieldMap, filesystemFieldMap } from "./fields";
+import { defaultOptions, mountPointFieldNames, filesystemFieldNames } from "./fields";
 
 import type { Partitionable } from "~/model/storage/config-model";
 import type { Storage as System } from "~/model/system";
@@ -156,7 +156,11 @@ function FormattableDeviceFormContent({
         <AlertSubscribe form={form} />
 
         {/* Mount point */}
-        <MountPointField form={form} fields={mountPointFieldMap} suggestions={unusedMountPoints} />
+        <MountPointField
+          form={form}
+          fields={mountPointFieldNames}
+          suggestions={unusedMountPoints}
+        />
 
         {/* Filesystem */}
         <FilesystemFields form={form} device={systemDevice} />
@@ -166,7 +170,7 @@ function FormattableDeviceFormContent({
           {(showMore) =>
             showMore && (
               <NestedContent margin="mxLg">
-                <FilesystemAdditionalFields form={form} fields={filesystemFieldMap} />
+                <FilesystemAdditionalFields form={form} fields={filesystemFieldNames} />
               </NestedContent>
             )
           }

@@ -27,7 +27,7 @@ import Text from "~/components/core/Text";
 import FieldNestedContent from "~/components/form/FieldNestedContent";
 import { withFieldGroup } from "~/hooks/form";
 import { useVolumeTemplate } from "~/hooks/model/system/storage";
-import { sizeDefaultValues, sizeFieldMap, SIZE_MODE, type SizeMode } from "./fields";
+import { sizeDefaultValues, sizeFieldNames, SIZE_MODE, type SizeMode } from "./fields";
 import { formattedPath } from "~/components/storage/utils";
 import { _, formatList } from "~/i18n";
 import { isEmpty } from "radashi";
@@ -422,7 +422,7 @@ const SizeFields = withFieldGroup({
                       <FieldNestedContent>
                         <SizeFieldsContent
                           form={group}
-                          fields={sizeFieldMap}
+                          fields={sizeFieldNames}
                           committedMountPoint={committedMountPoint}
                           filesystem={filesystem}
                           sizeMode={value}

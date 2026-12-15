@@ -35,7 +35,7 @@ import { _ } from "~/i18n";
  * TanStack Form field context.
  *
  * @example
- * <FilesystemLabelField form={form} fields={filesystemFieldMap} />
+ * <FilesystemLabelField form={form} fields={filesystemFieldNames} />
  */
 const FilesystemLabelField = withFieldGroup({
   defaultValues: filesystemDefaultValues,

@@ -56,9 +56,9 @@ import { validate } from "./validations";
 import {
   defaultOptions,
   isReusingPartition,
-  mountPointFieldMap,
-  sizeFieldMap,
-  filesystemFieldMap,
+  mountPointFieldNames,
+  sizeFieldNames,
+  filesystemFieldNames,
 } from "./fields";
 
 import type { ConfigModel as ConfigModelType } from "~/model/storage/config-model";
@@ -224,7 +224,11 @@ function PartitionFormContent({
         <AlertSubscribe form={form} />
 
         {/* Mount point */}
-        <MountPointField form={form} fields={mountPointFieldMap} suggestions={unusedMountPoints} />
+        <MountPointField
+          form={form}
+          fields={mountPointFieldNames}
+          suggestions={unusedMountPoints}
+        />
 
         {/* Partition */}
         <PartitionFields
@@ -237,7 +241,7 @@ function PartitionFormContent({
         <form.Subscribe selector={(s) => s.values.name}>
           {(name) =>
             !isReusingPartition(name) && (
-              <SizeFields form={form} fields={sizeFieldMap} useSolvedSizes={useSolvedSizes} />
+              <SizeFields form={form} fields={sizeFieldNames} useSolvedSizes={useSolvedSizes} />
             )
           }
         </form.Subscribe>
@@ -255,7 +259,7 @@ function PartitionFormContent({
           {({ showMore }) =>
             showMore && (
               <NestedContent margin="mxLg">
-                <FilesystemAdditionalFields form={form} fields={filesystemFieldMap} />
+                <FilesystemAdditionalFields form={form} fields={filesystemFieldNames} />
               </NestedContent>
             )
           }

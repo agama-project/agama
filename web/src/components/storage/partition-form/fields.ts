@@ -25,9 +25,9 @@ import {
   FILESYSTEM_TYPE,
   FILESYSTEM_ACTION,
   SIZE_MODE,
-  mountPointFieldMap,
-  filesystemFieldMap,
-  sizeFieldMap,
+  mountPointFieldNames,
+  filesystemFieldNames,
+  sizeFieldNames,
 } from "~/components/storage/shared/form/fields";
 import type {
   MountPointFields,
@@ -49,9 +49,9 @@ export {
   FILESYSTEM_TYPE,
   FILESYSTEM_ACTION,
   SIZE_MODE,
-  mountPointFieldMap,
-  filesystemFieldMap,
-  sizeFieldMap,
+  mountPointFieldNames,
+  filesystemFieldNames,
+  sizeFieldNames,
 };
 export type { MountPointFields, FilesystemFields, SizeFields };
 

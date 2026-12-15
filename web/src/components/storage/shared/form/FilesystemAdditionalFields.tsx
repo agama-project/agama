@@ -24,7 +24,7 @@ import React from "react";
 import LabelText from "~/components/form/LabelText";
 import { withFieldGroup } from "~/hooks/form";
 import FilesystemLabelField from "./FilesystemLabelField";
-import { filesystemDefaultValues, filesystemFieldMap, FILESYSTEM_ACTION } from "./fields";
+import { filesystemDefaultValues, filesystemFieldNames, FILESYSTEM_ACTION } from "./fields";
 import { _ } from "~/i18n";
 import Interpolate from "~/components/core/Interpolate";
 
@@ -48,7 +48,7 @@ const FilesystemAdditionalFields = withFieldGroup({
         {({ filesystem }) => (
           <>
             {isNewFilesystem(filesystem) && (
-              <FilesystemLabelField form={group} fields={filesystemFieldMap} />
+              <FilesystemLabelField form={group} fields={filesystemFieldNames} />
             )}
             <group.AppField name="mountOptions">
               {(field) => (

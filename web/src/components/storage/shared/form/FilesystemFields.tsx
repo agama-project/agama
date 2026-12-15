@@ -27,7 +27,7 @@ import FilesystemSelector from "./FilesystemSelector";
 import { buildFilesystemOptions } from "./helpers";
 import {
   filesystemDefaultValues,
-  filesystemFieldMap,
+  filesystemFieldNames,
   FILESYSTEM_TYPE,
   FILESYSTEM_ACTION,
 } from "./fields";
@@ -178,7 +178,7 @@ const FilesystemFieldsContent = withFieldGroup({
  * @example
  * <FilesystemFields
  *   form={form}
- *   fields={filesystemFieldMap}
+ *   fields={filesystemFieldNames}
  *   reusedDevice={device.partitions?.find((p) => p.name === name)}
  * />
  */
@@ -199,7 +199,7 @@ const FilesystemFields = withFieldGroup({
         {({ committedMountPoint, filesystem, filesystemAction }) => (
           <FilesystemFieldsContent
             form={group}
-            fields={filesystemFieldMap}
+            fields={filesystemFieldNames}
             reusedDevice={reusedDevice}
             committedMountPoint={committedMountPoint}
             filesystem={filesystem}

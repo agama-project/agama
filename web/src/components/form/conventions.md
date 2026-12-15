@@ -1874,10 +1874,10 @@ const MountPointField = withFieldGroup({
 });
 
 // shared/form/fields.ts: every form uses the same names, so each field maps to itself
-export const mountPointFieldMap = createFieldMap(mountPointDefaultValues);
+export const mountPointFieldNames = createFieldMap(mountPointDefaultValues);
 
 // partition-form/Form.tsx (the map comes re-exported from ./fields)
-<MountPointField form={form} fields={mountPointFieldMap} suggestions={unusedMountPoints} />
+<MountPointField form={form} fields={mountPointFieldNames} suggestions={unusedMountPoints} />
 ```
 
 Inside the group, `group` replaces `form` (`group.AppField`, `group.Subscribe`,
