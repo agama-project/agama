@@ -343,26 +343,10 @@ module Yast
       current_bl = ::Bootloader::BootloaderFactory.current
       return if current_bl.read? || current_bl.proposed?
 
-      if Mode.config || (Stage.initial && !Mode.update)
+      if Stage.initial
         Propose()
       else
-        if Stage.initial && Mode.update
-          # SCR has been currently set to inst-sys. So we have
-          # set the SCR to installed system in order to read
-          # grub settings
-          old_SCR = WFM.SCRGetDefault
-          new_SCR = WFM.SCROpen("chroot=#{Yast::Installation.destdir}:scr",
-            false)
-          WFM.SCRSetDefault(new_SCR)
-        end
         Read()
-        if Stage.initial && Mode.update
-          # settings have been read from the target system
-          current_bl.read
-          # reset target system to inst-sys
-          WFM.SCRSetDefault(old_SCR)
-          WFM.SCRClose(new_SCR)
-        end
       end
     end
 

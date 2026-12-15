@@ -4,8 +4,6 @@ require "yast"
 require "bootloader/sysconfig"
 
 Yast.import "BootStorage"
-Yast.import "Mode"
-Yast.import "Package"
 
 module Bootloader
   # Represents base for all kinds of bootloaders
@@ -17,25 +15,17 @@ module Bootloader
 
       @read = false
       @proposed = false
-      @initial_sysconfig = Sysconfig.from_system
     end
 
-    # Prepares the system to (before write the configuration)
+    # Prepares the system (before write the configuration)
     #
-    # Writes the new sysconfig and, when the Mode.normal is set, tries to install the required
-    # packages. If user decides to cancel the installation, it restores the previous sysconfig.
+    # Writes the new sysconfig.
     #
-    # @return [Boolean] true whether the system could be prepared as expected;
-    #                   false when user cancel the installation of needed packages
+    # @return [Boolean] true whether the system could be prepared as expected
     def prepare
       write_sysconfig
 
-      return true unless Yast::Mode.normal
-      return true if Yast::Package.InstallAll(packages)
-
-      restore_initial_sysconfig
-
-      false
+      true
     end
 
     # writes configuration to target disk
@@ -105,15 +95,7 @@ module Bootloader
 
     # @return [Boolean] true when kexec-tools package should be included; false otherwise
     def include_kexec_tools_package?
-      !Yast::Mode.live_installation
-    end
-
-    # Writes the sysconfig readed in the initialization
-    #
-    # Useful to "rollback" sysconfig changes if something fails before finish writing the
-    # configuration
-    def restore_initial_sysconfig
-      @initial_sysconfig.write
+      true
     end
 
     def status_string(status)

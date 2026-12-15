@@ -22,7 +22,6 @@ module Bootloader
       # lazy load to avoid circular dependencies
       Yast.import "Arch"
       Yast.import "BootStorage"
-      Yast.import "Mode"
       @model = CFA::Grub2::DeviceMap.new
     end
 
@@ -66,11 +65,6 @@ module Bootloader
 
     def propose
       @model = CFA::Grub2::DeviceMap.new
-
-      if Yast::Mode.config
-        log.info("Skipping device map proposing in Config mode")
-        return
-      end
 
       fill_mapping
 

@@ -22,7 +22,6 @@ require "y2storage"
 
 Yast.import "Installation"
 Yast.import "FileUtils"
-Yast.import "Mode"
 
 module Y2Storage
   module Clients
@@ -45,8 +44,6 @@ module Y2Storage
       end
 
       def run
-        return :auto if Mode.update
-
         log.info("BEGIN of inst_prepdisk")
         if commit
           log.info("END of inst_prepdisk")

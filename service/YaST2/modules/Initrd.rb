@@ -43,7 +43,6 @@ module Yast
     def main
       Yast.import "Arch"
       Yast.import "Misc"
-      Yast.import "Mode"
       Yast.import "Stage"
       Yast.import "Directory"
 
@@ -107,7 +106,7 @@ module Yast
     def Read
       Reset()
       @was_read = true
-      return true if Stage.initial && !Mode.update # nothing to read
+      return true if Stage.initial # nothing to read
 
       # test for missing files - probably an error - should never occur
       if SCR.Read(path(".target.size"), "/etc/sysconfig/kernel") == -1
@@ -132,15 +131,12 @@ module Yast
     # write settings to sysconfig, rebuild initrd images
     # @return true on success
     def Write
-      Read() if !(@was_read || Mode.config)
-      Update() if Mode.update
+      Read() if !@was_read
       Builtins.y2milestone(
         "Initrd::Write called, changed: %1, list: %2",
         @changed,
         ListModules()
       )
-      # check whether it is neccessary to write initrd
-      return true if !@changed && Mode.normal
 
       modules_written = false
 
@@ -263,7 +259,7 @@ module Yast
     # List modules included in initrd
     # @return [Array] of strings with modulenames
     def ListModules
-      Read() if !(@was_read || Mode.config)
+      Read() if !@was_read
       Builtins.filter(@modules) { |m| Ops.get(@modules_to_store, m, false) }
     end
 
@@ -280,7 +276,7 @@ module Yast
         )
         @modules = Builtins.splitstring(tmp_mods, " ") if !tmp_mods.nil? && tmp_mods != ""
         @was_read = true
-      elsif !(@was_read || Mode.config)
+      elsif !@was_read
         Read()
       end
       if !Builtins.contains(ListModules(), modname) ||
@@ -315,20 +311,6 @@ module Yast
       else
         Builtins.y2milestone("Module %1 already present in initrd", modname)
       end
-      nil
-    end
-
-    # Update read settings to new version of configuration files
-    def Update
-      # add other required changes here
-      @modules = Builtins.filter(@modules) do |m|
-        !Builtins.contains(getModulesToSkip, m)
-      end
-      @modules_settings = Builtins.filter(@modules_settings) do |k, _v|
-        !Builtins.contains(getModulesToSkip, k)
-      end
-      @changed = true
-
       nil
     end
   end

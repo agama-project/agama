@@ -34,8 +34,6 @@ module Yast
     def main
       textdomain "base"
 
-      Yast.import "Mode"
-
       # Cache for MarkedAsBroken
       @broken_modules = nil
     end
@@ -70,7 +68,7 @@ module Yast
     # load a module if not already loaded by linuxrc
 
     def Load(modulename, moduleargs, vendorname, devicename, ask_before_loading, with_modprobe)
-      if modulename != "" && !Mode.test
+      if modulename != ""
         # always look whether the module is already loaded
         loaded_modules = Convert.to_map(SCR.Read(path(".proc.modules")))
         if Ops.greater_than(

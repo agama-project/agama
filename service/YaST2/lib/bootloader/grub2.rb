@@ -122,7 +122,7 @@ module Bootloader
       # other mode than autoyast on running system
       # both ppc and s390 have special devices for stage1 so it do not make sense
       # allow change of location to MBR or boot partition (bnc#879107)
-      no_location = simple_mode || Yast::Arch.ppc || Yast::Arch.s390 || Yast::Mode.config
+      no_location = simple_mode || Yast::Arch.ppc || Yast::Arch.s390
       result << url_location_summary unless no_location
 
       order_sum = disk_order_summary

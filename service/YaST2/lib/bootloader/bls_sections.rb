@@ -6,7 +6,6 @@ require "yast2/execute"
 require "bootloader/bls"
 
 Yast.import "Misc"
-Yast.import "Mode"
 Yast.import "Stage"
 
 module Bootloader
@@ -75,11 +74,7 @@ module Bootloader
                                  "Command `%{command}`.\n" \
                                  "Error output: %{stderr}"
                                ), command: e.commands.inspect, stderr: e.stderr)
-        if Yast::Stage.initial && Yast::Mode.update
-          log.warn(error_message)
-        else
-          log.error(error_message)
-        end
+        log.error(error_message)
       end
       return [] if output.nil?
 

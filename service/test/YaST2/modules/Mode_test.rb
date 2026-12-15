@@ -52,21 +52,6 @@ describe Yast::Mode do
     end
   end
 
-  describe "#SetTest" do
-    it "sets test mode to given one" do
-      Yast::Mode.SetTest("test")
-      expect(Yast::Mode.testMode).to eq("test")
-    end
-
-    context "when given test mode does not exist" do
-      it "changes the test mode but logs an error" do
-        expect(Yast::Builtins).to receive(:y2error).with("Unknown test mode %1", "unknown")
-        Yast::Mode.SetTest("unknown")
-        expect(Yast::Mode.testMode).to eq("unknown")
-      end
-    end
-  end
-
   describe "#SetUI" do
     it "sets the UI mode" do
       Yast::Mode.SetUI("dialog")
@@ -103,78 +88,12 @@ describe Yast::Mode do
       end
     end
 
-    context "when mode is 'live_installation'" do
-      let(:mode) { "live_installation" }
-
-      it "returns true" do
-        expect(Yast::Mode.installation).to eq(true)
-      end
-    end
-
-    context "when mode is not 'installation', 'autoinstallation' nor 'live_installation'" do
-      let(:mode) { "update" }
+    context "when mode is not 'installation' nor 'autoinstallation'" do
+      let(:mode) { "normal" }
 
       it "returns false" do
         expect(Yast::Mode.installation).to eq(false)
       end
-    end
-  end
-
-  describe "#live_installation" do
-    before do
-      Yast::Mode.SetMode(mode)
-    end
-
-    context "when mode is 'live_installation'" do
-      let(:mode) { "live_installation" }
-
-      it "returns true" do
-        expect(Yast::Mode.live_installation).to eq(true)
-      end
-    end
-
-    context "when mode is not 'live_installation'" do
-      let(:mode) { "installation" }
-
-      it "returns false" do
-        expect(Yast::Mode.live_installation).to eq(false)
-      end
-    end
-  end
-
-  describe "#update" do
-    before do
-      Yast::Mode.SetMode(mode)
-    end
-
-    context "when mode is 'update'" do
-      let(:mode) { "update" }
-
-      it "returns true" do
-        expect(Yast::Mode.update).to eq(true)
-      end
-    end
-
-    context "when mode is 'autoupgrade'" do
-      let(:mode) { "autoupgrade" }
-
-      it "returns true" do
-        expect(Yast::Mode.update).to eq(true)
-      end
-    end
-
-    context "when mode is not 'update' nor 'autoupgrade'" do
-      let(:mode) { "installation" }
-
-      it "returns false" do
-        expect(Yast::Mode.update).to eq(false)
-      end
-    end
-  end
-
-  describe "#Depeche" do
-    it "returns true :)" do
-      expect(Yast::Mode.Depeche).to eq(true)
     end
   end
 
@@ -196,28 +115,6 @@ describe Yast::Mode do
 
       it "returns false" do
         expect(Yast::Mode.normal).to eq(false)
-      end
-    end
-  end
-
-  describe "#repair" do
-    before do
-      Yast::Mode.SetMode(mode)
-    end
-
-    context "when mode is 'repair'" do
-      let(:mode) { "repair" }
-
-      it "returns true" do
-        expect(Yast::Mode.repair).to eq(true)
-      end
-    end
-
-    context "when mode is not 'repair'" do
-      let(:mode) { "other" }
-
-      it "returns false" do
-        expect(Yast::Mode.repair).to eq(false)
       end
     end
   end
@@ -244,28 +141,6 @@ describe Yast::Mode do
     end
   end
 
-  describe "#autoupgrade" do
-    before do
-      Yast::Mode.SetMode(mode)
-    end
-
-    context "when mode is 'autoupgrade'" do
-      let(:mode) { "autoupgrade" }
-
-      it "returns true" do
-        expect(Yast::Mode.autoupgrade).to eq(true)
-      end
-    end
-
-    context "when mode is not 'autoupgrade'" do
-      let(:mode) { "other" }
-
-      it "returns false" do
-        expect(Yast::Mode.autoupgrade).to eq(false)
-      end
-    end
-  end
-
   describe "#auto" do
     context "when Mode.autoinst is true" do
       before do
@@ -277,106 +152,13 @@ describe Yast::Mode do
       end
     end
 
-    context "when Mode.autoupgrade is true" do
-      before do
-        allow(Yast::Mode).to receive(:autoupgrade).and_return(true)
-      end
-
-      it "returns true" do
-        expect(Yast::Mode.auto).to eq(true)
-      end
-    end
-
-    context "when Mode.autoinst and Mode.autoupgrade are false" do
+    context "when Mode.autoinst is false" do
       before do
         allow(Yast::Mode).to receive(:autoinst).and_return(false)
-        allow(Yast::Mode).to receive(:autoupgrade).and_return(false)
       end
 
       it "returns false" do
         expect(Yast::Mode.auto).to eq(false)
-      end
-    end
-  end
-
-  describe "#config" do
-    before do
-      Yast::Mode.SetMode(mode)
-    end
-
-    context "when mode is 'autoinst_config'" do
-      let(:mode) { "autoinst_config" }
-
-      it "returns true" do
-        expect(Yast::Mode.config).to eq(true)
-      end
-    end
-
-    context "when mode is not 'autoinst_config'" do
-      let(:mode) { "other" }
-
-      it "returns false" do
-        expect(Yast::Mode.config).to eq(false)
-      end
-    end
-  end
-
-  describe "#test" do
-    before do
-      Yast::Mode.SetTest(mode)
-    end
-
-    context "when test mode is 'test'" do
-      let(:mode) { "test" }
-
-      it "returns true" do
-        expect(Yast::Mode.test).to eq(true)
-      end
-    end
-
-    context "when test mode is 'screenshot'" do
-      let(:mode) { "screenshot" }
-
-      it "returns true" do
-        expect(Yast::Mode.test).to eq(true)
-      end
-    end
-
-    context "when test mode is 'testsuite'" do
-      let(:mode) { "testsuite" }
-
-      it "returns true" do
-        expect(Yast::Mode.test).to eq(true)
-      end
-    end
-
-    context "when test mode is not 'test', 'screenshot' or 'testsuite'" do
-      let(:mode) { "other" }
-
-      it "returns false" do
-        expect(Yast::Mode.test).to eq(false)
-      end
-    end
-  end
-
-  describe "#testsuite" do
-    before do
-      Yast::Mode.SetTest(mode)
-    end
-
-    context "when test mode is 'testsuite'" do
-      let(:mode) { "testsuite" }
-
-      it "returns true" do
-        expect(Yast::Mode.testsuite).to eq(true)
-      end
-    end
-
-    context "when test mode is not 'testsuite'" do
-      let(:mode) { "other" }
-
-      it "returns false" do
-        expect(Yast::Mode.testsuite).to eq(false)
       end
     end
   end

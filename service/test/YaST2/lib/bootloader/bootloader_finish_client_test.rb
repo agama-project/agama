@@ -95,23 +95,6 @@ describe Bootloader::FinishClient do
       expect(subject.write).to eq true
     end
 
-    context "in Mode update" do
-      before do
-        Yast.import "Mode"
-
-        allow(Yast::Mode).to receive(:update).and_return(true)
-      end
-
-      it "does nothing if bootloader config is not read or proposed, so no changes done" do
-        allow(@current_bl).to receive(:read?).and_return(false)
-        allow(@current_bl).to receive(:proposed?).and_return(false)
-
-        expect(@system_bl).to_not receive(:write)
-
-        subject.write
-      end
-    end
-
     context "when merging the configuration fails with an exception" do
       before do
         allow(@system_bl).to receive(:merge)

@@ -16,7 +16,6 @@ require "yast2/execute"
 
 Yast.import "Arch"
 Yast.import "Misc"
-Yast.import "Mode"
 
 module Bootloader
   # Finish client for bootloader configuration
@@ -49,8 +48,6 @@ module Bootloader
       set_boot_msg
 
       bl_current = ::Bootloader::BootloaderFactory.current
-      # we do nothing in upgrade unless we have to change bootloader
-      return true if Yast::Mode.update && !bl_current.read? && !bl_current.proposed?
 
       # we do not manage bootloader, so relax :)
       return true if bl_current.name == "none"

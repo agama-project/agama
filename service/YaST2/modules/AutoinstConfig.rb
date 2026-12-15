@@ -26,7 +26,6 @@ module Yast
     def main
       textdomain "autoinst"
 
-      Yast.import "Misc"
       Yast.import "Mode"
       Yast.import "Installation"
       Yast.import "URL"
@@ -367,27 +366,13 @@ module Yast
     # Constructor
     # @return [void]
     def AutoinstConfig
-      if (Mode.autoinst || Mode.autoupgrade) && Stage.initial
+      if Mode.autoinst && Stage.initial
         autoinstall = SCR.Read(path(".etc.install_inf.AutoYaST"))
         if !autoinstall.nil? && Ops.is_string?(autoinstall)
           ParseCmdLine(Convert.to_string(autoinstall))
           Builtins.y2milestone("cmd line=%1", autoinstall)
           SetProtocolMessage()
         end
-      elsif Mode.config
-        # Load configuration data from /etc/sysconfig/autoinstall
-        @Repository = sysconfig_autoinstall("REPOSITORY", "/var/lib/autoinstall/repository/")
-        @classDir = sysconfig_autoinstall("CLASS_DIR", @Repository + "/classes")
-        tmp_dontmerge = sysconfig_autoinstall("XSLT_DONTMERGE", "addon,conf")
-        tmp_no_writenow = sysconfig_autoinstall("FORBID_WRITENOW",
-          "add-on,suse_register,partitioning,bootloader,general,report")
-
-        @dontmerge = Builtins.splitstring(tmp_dontmerge, ",")
-        @noWriteNow = Builtins.splitstring(tmp_no_writenow, ",")
-        @dont_edit = sysconfig_autoinstall("FORBID_EDIT").split(",")
-
-        # Set the defaults, just in case.
-        @Repository = "/var/lib/autoinstall/repository" if @Repository == "" || @Repository.nil?
       end
       # This probably gets never executed and it only breaks the commandline iface
       # by Mode::test() call which instantiates UI
@@ -489,20 +474,6 @@ module Yast
     publish function: :AutoinstConfig, type: "void ()"
     publish function: :MainHelp, type: "string ()"
     publish function: :check_second_stage_environment, type: "string ()"
-
-  private
-
-    # Reads configuration from /etc/sysconfig/autoinstall
-    #
-    # @param [String] option an option name string as can be found in /etc/sysconfig/autoinstall
-    # @param [String] default a default value for the option
-    # @return [String] option value or default
-    def sysconfig_autoinstall(option, default = "")
-      Misc.SysconfigRead(
-        path(".sysconfig.autoinstall.#{option}"),
-        default
-      )
-    end
   end
 
   AutoinstConfig = AutoinstConfigClass.new

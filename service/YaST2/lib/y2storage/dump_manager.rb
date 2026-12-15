@@ -158,12 +158,11 @@ module Y2Storage
       "devicegraph"
     end
 
-    # Return true if this is some installation mode: installation, update,
-    # AutoYaST.
+    # Return true if this is some installation mode: installation or AutoYaST.
     #
     # @return [Boolean]
     def installation?
-      Yast::Mode.installation || Yast::Mode.update
+      Yast::Mode.installation
     end
 
     # Return a suitable name for the devicegraph dump directory

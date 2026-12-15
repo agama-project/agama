@@ -34,7 +34,6 @@ module Yast
       textdomain "base"
 
       Yast.import "Misc"
-      Yast.import "Mode"
       Yast.import "Stage"
 
       # Map of all features
@@ -143,12 +142,6 @@ module Yast
     # @note This is a stable API function
     def Save
       InitFeatures(false)
-      if Mode.update # in case of update old file has different format
-        SCR.Execute(
-          path(".target.bash"),
-          "test -f /etc/YaST2/ProductFeatures && /bin/rm /etc/YaST2/ProductFeatures"
-        )
-      end
       Builtins.foreach(@features) do |group, options|
         Builtins.foreach(options) do |key, value|
           if Ops.is_map?(value) || Ops.is_list?(value) || Ops.is_symbol?(value)

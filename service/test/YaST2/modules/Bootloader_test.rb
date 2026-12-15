@@ -58,9 +58,6 @@ describe Yast::Bootloader do
   describe ".ReadOrProposeIfNeeded" do
     before do
       allow(Yast::Stage).to receive(:initial).and_return(false)
-      allow(Yast::Mode).to receive(:update).and_return(false)
-      allow(Yast::Mode).to receive(:config).and_return(false)
-
     end
 
     it "does nothing if already read" do
@@ -79,39 +76,17 @@ describe Yast::Bootloader do
       subject.ReadOrProposeIfNeeded
     end
 
-    it "propose in config mode" do
+    it "proposes configuration in initial stage" do
       expect(subject).to receive(:Propose)
       expect(subject).to_not receive(:Read)
-      allow(Yast::Mode).to receive(:config).and_return(true)
-
-      subject.ReadOrProposeIfNeeded
-    end
-
-    it "propose configuration in initial stage except update mode" do
-      expect(subject).to receive(:Propose)
-      expect(subject).to_not receive(:Read)
-      allow(Yast::Mode).to receive(:config).and_return(false)
-      allow(Yast::Mode).to receive(:update).and_return(false)
       allow(Yast::Stage).to receive(:initial).and_return(true)
 
       subject.ReadOrProposeIfNeeded
     end
 
-    it "reads configuration in normal stage" do
+    it "reads configuration in non-initial stage" do
       expect(subject).to_not receive(:Propose)
       expect(subject).to receive(:Read)
-
-      subject.ReadOrProposeIfNeeded
-    end
-
-    it "reads configuration in update mode" do
-      expect(subject).to_not receive(:Propose)
-      # switching SCR to Yast::Installation.destdir
-      expect(Yast::WFM).to receive(:SCROpen).with("chroot=#{Yast::Installation.destdir}:scr",
-        false)
-      expect(subject).to receive(:Read)
-      allow(Yast::Mode).to receive(:update).and_return(true)
-      allow(Yast::Stage).to receive(:initial).and_return(true)
 
       subject.ReadOrProposeIfNeeded
     end
