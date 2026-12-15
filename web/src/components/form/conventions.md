@@ -658,6 +658,9 @@ in `form.AppField`** to register it for validation.
 **When to use**: Grouping related fields like IP settings, bond configuration, or
 password + confirmation pairs.
 
+**Shared by several forms?** Use `withFieldGroup` instead. See
+[Sharing fields across forms](#sharing-fields-across-forms).
+
 **How they're used**: Passed the form instance as a prop.
 
 ```typescript
@@ -821,8 +824,8 @@ This keeps the initialization code clean and follows the same pattern across all
    - No → Continue
 
 2. **Does it need to access multiple fields from a specific form?**
-   - Yes → Use `withForm` (field group pattern)
-   - Used by several forms? → Use `withFieldGroup` (see
+   - Yes, for one form → Use `withForm` (field group pattern)
+   - Yes, shared by several forms → Use `withFieldGroup` (see
      [Sharing fields across forms](#sharing-fields-across-forms))
    - No → Continue
 
@@ -1297,7 +1300,7 @@ const form = useAppForm({
     onSubmitAsync: async (ctx) => {
       const fieldErrors = validate(ctx.value); // field validation first
       if (fieldErrors) return fieldErrors;
-      return onSubmitAsync(ctx);         // business logic second
+      return onSubmitAsync(ctx);                 // business logic second
     },
   },
 });
@@ -1858,31 +1861,41 @@ for divergence: if a form ever needs different values, its `fields.ts` can
 stop re-exporting and define its own version (possibly derived from the shared
 one) without touching any consumer.
 
-**Shared components rendering several fields use `withFieldGroup`**, not
-`withForm`. A `withForm` component is bound to one form's exact shape, so a
-form with more fields, or with its own listeners, does not type-check against
-it. A field group is bound only to the fields it renders, and any form holding
-those fields can pass itself along with a field map:
+**Shared components that render several fields use `withFieldGroup`**, not
+`withForm`. A `withForm` component accepts only forms with exactly the fields
+it declares. A form with even one extra field is rejected by TypeScript. A
+`withFieldGroup` component declares only the fields it uses, and accepts any
+form that has them, whatever else the form holds. See
+[Reusing groups of fields in multiple forms](https://tanstack.com/form/latest/docs/framework/react/guides/form-composition#reusing-groups-of-fields-in-multiple-forms).
+
+Besides the form, a field group needs a `fields` prop that says where its fields
+are in the form. The storage fields sit at the top level of every form, under
+the same names, so `fields` is a map where each name points to itself.
+`createFieldMap` builds that map from the group's default values. See
+[Mapping field group values to a different field](https://tanstack.com/form/latest/docs/framework/react/guides/form-composition#mapping-field-group-values-to-a-different-field).
 
 ```tsx
-// shared/form/MountPointField.tsx
+// shared/form/MountPointField.tsx: declares only the mount point fields
 const MountPointField = withFieldGroup({
-  defaultValues: mountPointDefaultValues, // MountPointFields only
+  defaultValues: mountPointDefaultValues,
   render: function Render({ group }) {
     return <group.AppField name="mountPoint">{/* ... */}</group.AppField>;
   },
 });
 
-// shared/form/fields.ts: every form uses the same names, so each field maps to itself
+// shared/form/fields.ts: { mountPoint: "mountPoint", committedMountPoint: "committedMountPoint" }
 export const mountPointFieldNames = createFieldMap(mountPointDefaultValues);
 
-// partition-form/Form.tsx (the map comes re-exported from ./fields)
+// partition-form/Form.tsx (the names come re-exported from ./fields)
 <MountPointField form={form} fields={mountPointFieldNames} suggestions={unusedMountPoints} />
 ```
 
-Inside the group, `group` replaces `form` (`group.AppField`, `group.Subscribe`,
-`group.setFieldValue`), and `group.Subscribe` sees only the group's values. A
-field group nested in another passes `form={group}` with its own map.
+Inside a field group, use `group` where a form component would use `form`
+(`group.AppField`, `group.Subscribe`, `group.setFieldValue`). It sees only the
+group's own fields. A group declares the fields it shows plus those it reads:
+`SizeFields` also declares the mount point and file system, which decide its
+options. To render one field group inside another, pass `form={group}` and the
+inner group's field names.
 
 ### Control fields (not part of the payload)
 

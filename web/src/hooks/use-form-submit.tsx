@@ -138,7 +138,7 @@ function ScrollIntoView({ children }: React.PropsWithChildren) {
  *     onSubmitAsync: async (ctx) => {
  *       const fieldErrors = validate(ctx.value); // field validation first
  *       if (fieldErrors) return fieldErrors;
- *       return onSubmitAsync(ctx);          // business logic second
+ *       return onSubmitAsync(ctx);                 // business logic second
  *     },
  *   },
  * });

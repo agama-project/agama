@@ -144,8 +144,9 @@ export type SizeFields = {
 };
 
 /**
- * Default values of the field groups. They only type the groups: each storage
- * form declares its own defaults in its `fields.ts`.
+ * Default values of the shared field groups. They tell each group which fields
+ * it works with. The starting values come from each storage form's own
+ * `fields.ts`.
  */
 export const mountPointDefaultValues: MountPointFields = {
   mountPoint: "",
@@ -174,8 +175,11 @@ export const sizeDefaultValues: MountPointFields & FilesystemFields & SizeFields
 };
 
 /**
- * Field maps to pass as `fields` to the field groups. Every storage form uses
- * the same field names, so each map points every field to itself.
+ * The names of the form fields each shared field group uses, to pass as its
+ * `fields` prop. Every storage form uses the same names at the top level, so
+ * each name points to itself.
+ *
+ * @see https://tanstack.com/form/latest/docs/framework/react/guides/form-composition#mapping-field-group-values-to-a-different-field
  */
 export const mountPointFieldNames = createFieldMap(mountPointDefaultValues);
 export const filesystemFieldNames = createFieldMap(filesystemDefaultValues);
