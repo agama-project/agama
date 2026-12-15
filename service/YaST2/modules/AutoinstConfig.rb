@@ -24,7 +24,6 @@ module Yast
     include Yast::Logger
 
     def main
-      Yast.import "UI"
       textdomain "autoinst"
 
       Yast.import "Misc"
@@ -32,8 +31,6 @@ module Yast
       Yast.import "Installation"
       Yast.import "URL"
       Yast.import "Stage"
-      Yast.import "Label"
-      Yast.import "Report"
 
       Yast.include self, "autoinstall/xml.rb"
 
@@ -251,7 +248,7 @@ module Yast
       parsed_url = URL.Parse(profile_location)
 
       if parsed_url["scheme"].nil? || parsed_url["scheme"] == ""
-        Report.Error(format(_("Invalid AutoYaST profile URL\n%{url}"), url: profile_location))
+        log.error("Invalid AutoYaST profile URL #{profile_location}")
         return false
       end
 
