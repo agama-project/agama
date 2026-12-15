@@ -39,7 +39,6 @@ Yast.import "Mode"
 Yast.import "Package"
 Yast.import "Report"
 Yast.import "Stage"
-Yast.import "UI"
 
 module Yast
   class BootloaderClass < Module
@@ -59,18 +58,6 @@ module Yast
 
       # old value of vga parameter of default bootloader section
       @old_vga = nil
-
-      # general functions
-
-      @test_abort = nil
-    end
-
-    # Check whether abort was pressed
-    # @return [Boolean] true if abort was pressed
-    def testAbort
-      return false if Mode.commandline
-
-      UI.PollInput == :abort
     end
 
     # NOTE: upstream's #Export/#Import (AutoYaST profile export/import) and the private
@@ -81,9 +68,6 @@ module Yast
     # @return [Boolean] true on success
     def Read
       log.info "Reading configuration"
-
-      return false if testAbort
-      return false if testAbort
 
       begin
         ::Bootloader::BootloaderFactory.current.read
