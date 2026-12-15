@@ -15,9 +15,6 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
-//! Integration tests for the terminal WebSocket.
-//!
-
 //! Tests for authenticating the WebSocket with the `token` query parameter
 //! (`GET /api/ws?token=<jwt>`), which browsers need because they cannot set
 //! the `Authorization` header when opening a WebSocket.

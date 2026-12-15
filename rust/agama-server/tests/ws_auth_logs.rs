@@ -15,9 +15,6 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
-//! Integration tests for the terminal WebSocket.
-//!
-
 //! Checks that the authentication token passed in the URL (`GET /api/ws?token=<jwt>`)
 //! does not end up in the request logs.
 //!
