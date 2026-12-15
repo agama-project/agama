@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:12:16 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Fix "agama" spec file to build on 32 bits ARM CPUs without
+  requiring libsuseconnect (bsc#1287606).
+
+-------------------------------------------------------------------
 Tue Dec 15 12:02:01 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
 
 - Enable apparmor if the pattern is installed unless the SELinux
