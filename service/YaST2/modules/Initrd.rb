@@ -41,10 +41,7 @@ module Yast
     include Yast::Logger
 
     def main
-      Yast.import "UI"
-
       Yast.import "Arch"
-      Yast.import "Label"
       Yast.import "Misc"
       Yast.import "Mode"
       Yast.import "Stage"
@@ -198,14 +195,13 @@ module Yast
           File.join(Directory.logdir, "y2logmkinitrd").shellescape
         )
       ) != 0
-        log = Convert.to_string(
+        mkinitrd_log = Convert.to_string(
           SCR.Read(
             path(".target.string"),
             Ops.add(Directory.logdir, "/y2logmkinitrd")
           )
         )
-        # error report
-        errorWithLogPopup(_("An error occurred during initrd creation."), log)
+        log.error("An error occurred during initrd creation: #{mkinitrd_log}")
       end
       @changed = false
       true
@@ -216,33 +212,6 @@ module Yast
     publish function: :Write, type: "boolean ()"
 
   private
-
-    # Display error popup with log
-    # FIXME: this is copy-paste from ../routines/popups.ycp
-    # @param [String] header string error header
-    # @param [String] log string logfile contents
-    def errorWithLogPopup(header, log)
-      log = "" if log.nil?
-      text = RichText(Opt(:plainText), log)
-      UI.OpenDialog(
-        Opt(:decorated),
-        VBox(
-          HSpacing(75),
-          # heading
-          Heading(header),
-          text, # e.g. `Richtext()
-          ButtonBox(
-            PushButton(Id(:ok_help), Opt(:default, :okButton), Label.OKButton)
-          )
-        )
-      )
-
-      UI.SetFocus(Id(:ok_help))
-      UI.UserInput
-      UI.CloseDialog
-
-      nil
-    end
 
     # Get the list of modules which don't belong to initrd
     # Initialize the list if was not initialized before according to the
