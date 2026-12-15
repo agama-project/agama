@@ -44,11 +44,11 @@ translations:
       proporciona actualizaciones transaccionales (atómicas) en un sistema de
       archivos raíz btrfs de solo lectura. Como distribución de actualización
       continua, el software siempre está actualizado.
-    fi: Nopea, pieni jakelu joka on suunniteltu konttityökuormien suorittamiseen
-      lisättynä automaattisella ylläpidolla ja päivityksillä. openSUSE MicroOS
-      tarjoaa transaktionaaliset (atomiset) päivitykset kirjoitussuojatussa
-      btrfs-juuritiedostojärjestelmässä. Jatkuvasti päivittyvänä jakeluna
-      ohjelmistot ovat aina ajan tasalla.
+    fi: Nopea ja pieni jakelu, joka on suunniteltu konttityökuormien ajamiseen
+      automatisoidulla hallinnalla sekä päivitysten asennuksella. openSUSE
+      MicroOS tarjoaa transaktionaaliset (atomiset) päivitykset
+      kirjoitussuojatussa btrfs-juuritiedostojärjestelmässä. Jatkuvasti
+      päivittyvänä (rolling release) jakeluna ohjelmisto on aina ajan tasalla.
     fr: Une petite distribution rapide conçue pour héberger des charges de travail
       de conteneurs avec une administration et des correctifs automatisés.
       openSUSE MicroOS fournit des mises à jour transactionnelles (atomiques)
@@ -103,6 +103,11 @@ translations:
       MicroOS poskytuje transakčné (atomické) aktualizácie na koreňovom
       súborovom systéme btrfs, ktorý je len na čítanie. Ako distribúcia s
       rolujúcim vydaním je softvér vždy aktuálny.
+    su: Distribusi anu gancang sarta ringkes, dirancang husus pikeun ngajalankeun
+      beban gawé kontainer kalawan administrasi jeung patching otomatis.
+      openSUSE MicroOS nyayogikeun apdet transaksional (atomik) dina sistem
+      berkas root btrfs anu sipatna read-only (ngan bisa dibaca). Salaku
+      distribusi rolling release, parangkat lunakna bakal salawasna panganyarna.
     sv: En snabb, liten distribution utformad för att vara värd för
       arbetsbelastningar i behållare med automatiserad administration och
       patchning. openSUSE MicroOS tillhandahåller transaktionella (atomära)

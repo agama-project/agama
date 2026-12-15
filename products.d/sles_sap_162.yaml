@@ -41,11 +41,10 @@ translations:
       implantaciones SAP, ya que prepara el proyecto SAP para el futuro, ofrece
       un funcionamiento ininterrumpido y minimiza los riesgos y costes
       operativos.
-    fi: Johtava tietoturvallisen ja luotettavan SAP-alustan käyttöjärjestelmä. SUSE
-      Linux Enterprise Server for SAP applications on hyväksytty
-      SAP-käyttöönottoihin, joka varmistaa SAP-projektin tulevaisuuden tarjoten
-      keskeytymätöntä liiketoimintaa ja minimoi operatiiviset riskit sekä
-      kustannukset.
+    fi: Johtava käyttöjärjestelmä tietoturvalliselle ja luotettavalle SAP-alustalle.
+      SAP-käyttöönottoihin suositeltu SUSE Linux Enterprise Server for SAP
+      Applications varmistaa SAP-projektin tulevaisuuden, takaa liiketoiminnan
+      jatkuvuuden ja minimoi toimintariskit sekä kustannukset.
     fr: Le système d’exploitation leader pour une plateforme SAP sécurisée et
       fiable. Approuvé pour les déploiements SAP, SUSE Linux Enterprise Server
       for SAP assure la pérennité du projet SAP, offre une continuité des
@@ -81,6 +80,11 @@ translations:
       SAP, SUSE Linux Enterprise Server pre aplikácie SAP zabezpečuje budúcnosť
       projektu SAP, poskytuje nepretržitý chod podniku a minimalizuje
       prevádzkové riziká a náklady.
+    su: Sistem operasi panghareupna pikeun platform SAP anu aman tur bisa
+      diandelkeun. Diarojong pisan pikeun pamasangan SAP, SUSE Linux Enterprise
+      Server for SAP applications ngajadikeun proyék SAP leuwih siap pikeun
+      mangsa hareup, ngajaga bisnis tetep lancar tanpa kendala, sarta ngirangan
+      résiko jeung biaya operasional.
     sv: Det ledande operativsystemet för en säker och pålitlig SAP-plattform.
       Godkänd för SAP utrullningar, SUSE Linux Enterprise Server för
       SAP-applikationer framtidssäkrar SAP-projektet, erbjuder oavbrutna affärer
@@ -104,8 +108,9 @@ translations:
         de: Standard
         el: Τυπικό
         es: Estándar
-        fi: Tavalinen
+        fi: Vakio
         fr: Standard
+        he: מערכת רגילה
         id: Standar
         it: Standard
         ja: 標準
@@ -113,10 +118,13 @@ translations:
         kab: Tizeɣt
         lo: ມາດຕະຖານ
         nb_NO: Standard
+        nl: Standaard
         pl: Standardowy
         pt_BR: Padrão
-        ru: Стандартная
+        ru: Стандартный
         sk: Štandardný
+        su: 'PENERJEMAH: Ngaran mode pamasangan pikeun produk "SUSE Linux Enterprise
+          Server 16.1".'
         sv: Standard
         tr: Standart
         uk: Стандартний
@@ -131,6 +139,7 @@ translations:
         es: Sistema estándar
         fi: Tavallinen järjestelmä
         fr: Système standard
+        he: מערכת רגילה
         id: Sistem standar
         it: Sistema standard
         ja: 標準システム
@@ -141,6 +150,8 @@ translations:
         pt_BR: Sistema padrão
         ru: Стандартная система
         sk: Štandardný systém
+        su: 'PENERJEMAH: Ngaran mode pamasangan pikeun produk "SUSE Linux Enterprise
+          Server 16.1".'
         sv: Standard system
         tr: Standart sistem
         uk: Стандартна система
@@ -156,6 +167,7 @@ translations:
         es: Inmutable
         fi: Muuttumaton
         fr: Immuable
+        he: מערכת חסינה
         id: Immutable
         it: Immutabile
         ja: 不変型
@@ -166,6 +178,8 @@ translations:
         pt_BR: Imutável
         ru: Неизменяемый
         sk: Nemenný
+        su: 'PENERJEMAH: Ngaran mode pamasangan pikeun produk "SUSE Linux Enterprise
+          Server 16.1".'
         sv: Oföränderlig
         tr: Değiştirilemez
         uk: Незмінний
@@ -180,6 +194,7 @@ translations:
         es: Sistema inmutable con actualizaciones atómicas
         fi: Muuttumaton järjestelmä atomisilla päivityksillä
         fr: Système immuable avec mises à jour atomiques
+        he: מערכת חסינה עם עדכונים שחלופיים
         id: Sistem immutable dengan pembaruan atomik
         it: Sistema immutabile con aggiornamenti atomici
         ja: 不可分な更新機能を持つ不変型システム
@@ -190,6 +205,8 @@ translations:
         pt_BR: Sistema imutável com atualizações atômicas
         ru: Неизменяемая система с атомарными обновлениями
         sk: Nemenný systém s atomickými aktualizáciami
+        su: 'PENERJEMAH: Ngaran mode pamasangan pikeun produk "SUSE Linux Enterprise
+          Server 16.1".'
         sv: Oföränderligt system med atomiska uppdateringar
         tr: Atomik güncellemelerle değiştirilemez sistem
         uk: Незмінна система з атомарними оновленнями
@@ -240,6 +257,9 @@ software:
     - sudo-policy-wheel-auth-self # explicit wheel group policy to conform new auth model
   optional_packages: []
   base_product: SLES_SAP
+
+boot:
+  default_efi_bootloader: "systemd-boot"
 
 modes:
   - id: standard

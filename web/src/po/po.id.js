@@ -3,6 +3,9 @@ export default {
     "plural-forms": (n) => 0,
     "language": "id"
   },
+  " (updated)": [
+    " (diperbarui)"
+  ],
   "\"%s\"": [
     "\"%s\""
   ],
@@ -36,9 +39,6 @@ export default {
   "%1$s and [%2$d more]": [
     "%1$s dan [%2$d lainnya]"
   ],
-  "%1$s at %2$s": [
-    "%1$s di %2$s"
-  ],
   "%1$s keyboard - %2$s timezone": [
     "Keyboard %1$s - zona waktu %2$s"
   ],
@@ -49,16 +49,19 @@ export default {
     "%1$s masih akan berisi grup LVM ‘%2$s’ dan partisi apa pun yang diperlukan untuk booting"
   ],
   "%1$s+%2$s+%3$s to move focus out": [
-    ""
+    "%1$s+%2$s+%3$s untuk memindahkan fokus keluar"
   ],
   "%1$s, %2$s and [%3$d more]": [
     "%1$s, %2$s dan [%3$d lainnya]"
   ],
   "%d Mb/s": [
-    ""
+    "%d Mb/s"
   ],
   "%d NTP server": [
     "%d server NTP"
+  ],
+  "%d additional partition": [
+    "%d partisi tambahan"
   ],
   "%d connections available": [
     "%d koneksi tersedia"
@@ -81,11 +84,29 @@ export default {
   "%d entries added, %d invalid.": [
     "%d entri ditambahkan, %d tidak valid."
   ],
+  "%d entries added, %d not available, %d duplicates skipped.": [
+    "%d entri ditambahkan, %d tidak tersedia, %d duplikat dilewati."
+  ],
+  "%d entries added, %d not available.": [
+    "%d entri ditambahkan, %d tidak tersedia."
+  ],
   "%d entries added.": [
     "%d entri ditambahkan."
   ],
+  "%d existing logical volume": [
+    "%d logical volume yang ada"
+  ],
+  "%d existing logical volume will be formatted": [
+    "%d logical volume yang ada akan diformat"
+  ],
+  "%d existing partition": [
+    "%d partisi yang ada"
+  ],
   "%d invalid entries removed.": [
     "%d entri tidak valid dihapus."
+  ],
+  "%d logical volume will be deleted": [
+    "%d logical volume akan dihapus"
   ],
   "%d matches the filter": [
     "%d cocok dengan filter"
@@ -93,8 +114,29 @@ export default {
   "%d mode available": [
     "%d mode tersedia"
   ],
+  "%d more": [
+    "%d lainnya"
+  ],
+  "%d new logical volume": [
+    "%d logical volume baru"
+  ],
+  "%d new partition": [
+    "%d partisi baru"
+  ],
+  "%d options available.": [
+    "%d pilihan tersedia."
+  ],
   "%d other mode available": [
     "%d mode lain tersedia"
+  ],
+  "%d partition may be shrunk": [
+    "Hingga %d partisi dapat diperkecil"
+  ],
+  "%d partition will be deleted": [
+    "%d partisi akan dihapus"
+  ],
+  "%d partition will be formatted": [
+    "%d partisi akan diformat"
   ],
   "%d pattern found": [
     "%d pola ditemukan"
@@ -105,11 +147,11 @@ export default {
   "%s (keep data)": [
     "%s (pertahankan data)"
   ],
-  "%s - %s": [
-    "%s - %s"
-  ],
   "%s Gb/s": [
-    ""
+    "%s Gb/s"
+  ],
+  "%s added but is invalid: %s. Select it to edit.": [
+    "%s ditambahkan tetapi tidak valid: %s. Pilih untuk mengeditnya."
   ],
   "%s added but is invalid: %s. Select to edit.": [
     "%s ditambahkan tetapi tidak valid: %s. Pilih untuk mengedit."
@@ -126,11 +168,20 @@ export default {
   "%s and %s": [
     "%s dan %s"
   ],
+  "%s as a new logical volume": [
+    "%s sebagai logical volume baru"
+  ],
+  "%s as a new partition": [
+    "%s sebagai partisi baru"
+  ],
+  "%s as an additional partition": [
+    "%s sebagai partisi tambahan"
+  ],
   "%s at portal %s does not exist or cannot be reached.": [
     "%s pada portal %s tidak ada atau tidak dapat dijangkau."
   ],
   "%s cannot be a port of itself": [
-    ""
+    "%s tidak dapat menjadi port bagi dirinya sendiri"
   ],
   "%s disk": [
     "%s diska"
@@ -138,14 +189,26 @@ export default {
   "%s entries": [
     "%s entri"
   ],
+  "%s file system.": [
+    "File system %s."
+  ],
+  "%s file system: [it will be deleted and its data lost].": [
+    "File system %s: [akan dihapus dan datanya hilang]."
+  ],
   "%s has been registered with below information.": [
     "%s telah terdaftar dengan informasi di bawah ini."
   ],
   "%s honors the browser and system preferences": [
     "%s mengikuti preferensi browser dan sistem"
   ],
+  "%s is already selected.": [
+    "%s sudah dipilih."
+  ],
   "%s is invalid: %s": [
     "%s tidak valid: %s"
+  ],
+  "%s is not available.": [
+    "%s tidak tersedia."
   ],
   "%s logo": [
     "logo %s"
@@ -153,20 +216,26 @@ export default {
   "%s moved to input for editing.": [
     "%s dipindahkan ke input untuk diedit."
   ],
+  "%s moved to the text box for editing.": [
+    "%s dipindahkan ke kotak teks untuk diedit."
+  ],
+  "%s on an existing logical volume": [
+    "%s pada logical volume yang ada"
+  ],
+  "%s on an existing partition": [
+    "%s pada partisi yang ada"
+  ],
   "%s removed.": [
     "%s dihapus."
   ],
   "%s shown in the list of options.": [
-    ""
+    "%s ditampilkan dalam daftar pilihan."
   ],
   "%s task active": [
     "%s tugas aktif"
   ],
   "%s will be created as a logical volume": [
     "%s akan dibuat sebagai volume logis"
-  ],
-  "%s will be created as a partition": [
-    "%s akan dibuat sebagai partisi"
   ],
   "%s will still contain the configured LVM groups and any partition needed to boot": [
     "%s masih akan berisi grup LVM yang dikonfigurasi dan partisi apa pun yang diperlukan untuk booting"
@@ -183,6 +252,9 @@ export default {
   "(optional)": [
     "(opsional)"
   ],
+  "(port of %s)": [
+    "(port %s)"
+  ],
   "(step %s of %s)": [
     "(langkah %s dari %s)"
   ],
@@ -195,53 +267,11 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "%1$s dari %2$s akan dibuat untuk %3$s jika memungkinkan"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "%1$s dengan minimal %2$s akan dibuat untuk %3$s jika memungkinkan"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "%1$s dengan ukuran antara %2$s dan %3$s akan dibuat untuk %4$s jika memungkinkan"
-  ],
-  "A file system will be used for the whole device": [
-    "Sistem berkas akan digunakan untuk seluruh perangkat"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "Ukuran minimum standar %1$s akan digunakan untuk %2$s yang baru"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "Ukuran standar %1$s akan digunakan untuk %2$s yang baru"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "Rentang ukuran umum antara %1$s dan %2$s akan digunakan untuk %3$s yang baru"
-  ],
-  "A logical volume may be deleted": [
-    "Sebuah volume logis mungkin akan dihapus"
-  ],
-  "A logical volume may be shrunk": [
-    "Sebuah volume logis mungkin akan diperkecil"
-  ],
-  "A logical volume will be deleted": [
-    "Sebuah volume logis akan dihapus"
-  ],
-  "A new logical volume will be created for %s": [
-    "Volume logis baru akan dibuat untuk %s"
-  ],
-  "A new partition will be created for %s": [
-    "Partisi baru akan dibuat untuk %s"
-  ],
-  "A partition may be deleted": [
-    "Sebuah partisi dapat dihapus"
-  ],
-  "A partition may be shrunk": [
-    "Partisi dapat diperkecil"
-  ],
-  "A partition will be deleted": [
-    "Partisi akan dihapus"
-  ],
   "Accept": [
     "Terima"
+  ],
+  "Accepted licenses": [
+    "Lisensi yang diterima"
   ],
   "Action": [
     "Tindakan"
@@ -249,11 +279,26 @@ export default {
   "Actions": [
     "Tindakan"
   ],
+  "Actions for %s": [
+    "Tindakan untuk %s"
+  ],
   "Actions for %s at portal %s": [
     "Tindakan untuk %s pada portal %s"
   ],
+  "Actions for all logical volumes": [
+    "Tindakan untuk semua logical volume"
+  ],
+  "Actions for all partitions": [
+    "Tindakan untuk semua partisi"
+  ],
   "Actions for the selected device:": [
     "Tindakan untuk %s perangkat yang dipilih:"
+  ],
+  "Actions for this configuration": [
+    "Tindakan untuk konfigurasi ini"
+  ],
+  "Actions on current content": [
+    "Tindakan pada konten saat ini"
   ],
   "Activate": [
     "Mengaktifkan"
@@ -288,9 +333,6 @@ export default {
   "Add LVM volume group": [
     "Tambahkan grup volume LVM"
   ],
-  "Add a partition or mount an existing one": [
-    "Tambahkan partisi atau mount partisi yang sudah ada"
-  ],
   "Add connection": [
     "Tambahkan koneksi"
   ],
@@ -300,17 +342,20 @@ export default {
   "Add logical volume": [
     "Tambahkan volume logis"
   ],
-  "Add or use logical volume": [
-    "Tambahkan atau gunakan volume logis"
+  "Add more devices": [
+    "Tambah perangkat lain"
   ],
-  "Add or use partition": [
-    "Tambahkan atau gunakan partisi"
+  "Add partition": [
+    "Tambah partisi"
   ],
   "Additional CHAP authentication performed by the initiator": [
     "Autentikasi CHAP tambahan dilakukan oleh initiator"
   ],
   "Additional format arguments": [
     "Argumen format tambahan"
+  ],
+  "Additional partitions to boot the system may be created if needed.": [
+    "Partisi tambahan untuk mem-boot sistem dapat dibuat jika diperlukan."
   ],
   "Additional patterns": [
     "Pola tambahan"
@@ -321,9 +366,6 @@ export default {
   "Address and gateway assigned from the network": [
     "Alamat dan gateway ditetapkan dari jaringan"
   ],
-  "Adjust the settings below to make the new system fit into the available space.": [
-    "Sesuaikan pengaturan di bawah ini agar sistem baru dapat disesuaikan dengan ruang yang tersedia."
-  ],
   "Administrator account": [
     "Akun administrator"
   ],
@@ -333,11 +375,11 @@ export default {
   "All background tasks completed": [
     "Semua tugas latar belakang selesai"
   ],
-  "All content not configured to be mounted will be deleted": [
-    "Semua konten yang tidak dikonfigurasi untuk di-mount akan dihapus"
+  "All data will be deleted": [
+    "Semua data akan dihapus"
   ],
-  "All content will be deleted": [
-    "Semua konten akan dihapus"
+  "All disk content will be deleted": [
+    "Seluruh isi disk akan dihapus"
   ],
   "All fields are required.": [
     "Semua bidang wajib diisi."
@@ -351,8 +393,14 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Semua pengontrol zFCP yang tersedia sudah diaktifkan."
   ],
-  "Allow growing": [
-    "Izinkan pertumbuhan"
+  "All the content of the device will be deleted": [
+    "Seluruh isi perangkat akan dihapus"
+  ],
+  "All values removed.": [
+    "Semua nilai dihapus."
+  ],
+  "All volume group content will be deleted": [
+    "Seluruh isi volume group akan dihapus"
   ],
   "Already using all available devices": [
     "Sudah menggunakan semua perangkat yang tersedia"
@@ -360,29 +408,47 @@ export default {
   "Already using all available disks": [
     "Sudah menggunakan semua disk yang tersedia"
   ],
-  "An existing logical volume will be used for %s": [
-    "Volume logis yang sudah ada akan digunakan untuk %s"
+  "Already using existing logical volumes": [
+    "Sudah menggunakan logical volume yang ada"
   ],
-  "An existing partition will be used for %s": [
-    "Partisi yang sudah ada akan digunakan untuk %s"
+  "Already using existing partitions": [
+    "Sudah menggunakan partisi yang ada"
+  ],
+  "An existing logical volume may be shrunk": [
+    "Logical volume yang ada dapat diperkecil"
   ],
   "Any existing data on %s will be destroyed when installation begins.": [
     "Semua data yang sudah ada pada %s akan dihapus saat instalasi dimulai."
   ],
-  "Any existing logical volume will be removed and all data in the volume group will be lost.": [
-    "Semua volume logis yang ada akan dihapus dan semua data dalam grup volume akan hilang."
-  ],
-  "Any existing partition will be removed and all data in the disk will be lost.": [
-    "Semua partisi yang ada akan dihapus dan semua data di disk akan hilang."
-  ],
-  "Any partition needed to boot will be configured.": [
-    "Partisi apa pun yang diperlukan untuk booting akan dikonfigurasi."
-  ],
   "Appearance": [
     "Tampilan"
   ],
+  "Applying the configuration implies allocating %s.": [
+    "Penerapan konfigurasi berarti mengalokasikan %s."
+  ],
+  "Applying the configuration implies allocating the boot partition and also %s.": [
+    "Penerapan konfigurasi berarti mengalokasikan partisi boot dan juga %s."
+  ],
+  "Applying the configuration will take [%d action] during final installation, [with potential data loss].": [
+    "Penerapan konfigurasi akan menjalankan [%d tindakan] selama instalasi akhir, [dengan potensi kehilangan data]."
+  ],
+  "Applying the configuration will take [%d action] during final installation, with no expected data loss.": [
+    "Penerapan konfigurasi akan menjalankan [%d tindakan] selama instalasi akhir, tanpa perkiraan kehilangan data."
+  ],
   "As required by the logical volumes": [
     "Sesuai kebutuhan logical volume"
+  ],
+  "Assign %1$s to %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the RAID %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the disk %2$s instead": [
+    ""
+  ],
+  "Assign a mount point": [
+    "Tetapkan titik mount"
   ],
   "At least one DNS search domain is required": [
     "Setidaknya satu domain pencarian DNS diperlukan"
@@ -407,12 +473,6 @@ export default {
   ],
   "At least one bridge port is required": [
     "Setidaknya satu port bridge diperlukan"
-  ],
-  "At least one logical volume will be deleted": [
-    "Setidaknya satu volume logis akan dihapus"
-  ],
-  "At least one partition will be deleted": [
-    "Setidaknya satu partisi akan dihapus"
   ],
   "Authentication": [
     "Autentikasi"
@@ -444,17 +504,11 @@ export default {
   "Automatic contrast": [
     "Kontras otomatis"
   ],
+  "BIOS boot partition": [
+    "Partisi BIOS boot"
+  ],
   "Back": [
     "Kembali"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "Berdasarkan jumlah RAM yang tersedia di sistem, %1$s dari %2$s akan dialokasikan untuk %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "Berdasarkan jumlah RAM yang tersedia di sistem, %1$s sebesar minimal %2$s akan dialokasikan untuk %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Berdasarkan jumlah RAM yang tersedia di sistem, sebuah %1$s dengan ukuran antara %2$s dan %3$s akan direncanakan untuk %4$s"
   ],
   "Based on the mount point": [
     "Berdasarkan mount point"
@@ -462,8 +516,20 @@ export default {
   "Bcachefs": [
     "Bcachefs"
   ],
-  "Before %s": [
-    "Sebelum %s"
+  "Bear in mind that using Btrfs snapshots results in a bigger auto-calculated size of the partition for %s.": [
+    "Perlu diingat bahwa penggunaan snapshot Btrfs menghasilkan ukuran partisi yang dihitung secara otomatis menjadi lebih besar untuk %s."
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system": [
+    "Perlu diingat bahwa ukuran beberapa partisi yang dihitung secara otomatis dipengaruhi oleh jumlah RAM pada sistem"
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system and, in the case of %s, by the usage of Btrfs snapshots.": [
+    "Perlu diingat bahwa ukuran beberapa partisi yang dihitung secara otomatis dipengaruhi oleh jumlah RAM pada sistem dan, untuk %s, oleh penggunaan snapshot Btrfs."
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for %s is influenced by the usage of Btrfs snapshots and the amount of RAM in the system.": [
+    "Perlu diingat bahwa ukuran partisi untuk %s yang dihitung secara otomatis dipengaruhi oleh penggunaan snapshot Btrfs dan jumlah RAM pada sistem."
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for '%s' is influenced by the amount of RAM in the system": [
+    "Perlu diingat bahwa ukuran partisi untuk '%s' yang dihitung secara otomatis dipengaruhi oleh jumlah RAM pada sistem"
   ],
   "Below %s devices are offline and cannot be formatted.": [
     "Di bawah ini, %s perangkat dalam keadaan luring dan tidak dapat diformat."
@@ -492,6 +558,18 @@ export default {
   "Bond ports": [
     "Port bond"
   ],
+  "Boot disk: %s": [
+    "Disk boot: %s"
+  ],
+  "Boot disk: [auto]": [
+    "Disk boot: [otomatis]"
+  ],
+  "Boot disk: [not configured]": [
+    "Disk boot: [belum dikonfigurasi]"
+  ],
+  "Boot disk: [not selected]": [
+    "Disk boot: [belum dipilih]"
+  ],
   "Boot options": [
     "Opsi boot"
   ],
@@ -506,6 +584,9 @@ export default {
   ],
   "Bridge ports": [
     "Port bridge"
+  ],
+  "Browse with details...": [
+    "Telusuri dengan detail..."
   ],
   "Btrfs": [
     "Btrfs"
@@ -555,11 +636,11 @@ export default {
   "Cancel connection": [
     "Batalkan koneksi"
   ],
-  "Cannot apply configuration": [
-    "Tidak dapat menerapkan konfigurasi"
-  ],
   "Cannot be changed in remote installation": [
     "Tidak dapat diubah dalam instalasi jarak jauh"
+  ],
+  "Cannot be shrunk": [
+    "Tidak dapat diperkecil"
   ],
   "Cannot connect": [
     "Tidak dapat terhubung"
@@ -576,14 +657,17 @@ export default {
   "Change Language": [
     "Ubah Bahasa"
   ],
+  "Change boot options": [
+    "Mengubah opsi boot"
+  ],
   "Change desktop": [
     "Ubah desktop"
   ],
-  "Change device menu": [
-    "Ubah menu perangkat"
-  ],
   "Change filters and try again.": [
     "Ganti filter dan coba lagi."
+  ],
+  "Change how the volume group will be created": [
+    "Ubah cara volume group akan dibuat"
   ],
   "Change keyboard": [
     "Ganti papan ketik"
@@ -600,38 +684,26 @@ export default {
   "Change product or mode": [
     "Ubah produk atau mode"
   ],
-  "Change the device to configure": [
-    "Ubah perangkat untuk dikonfigurasi"
+  "Change target disk": [
+    "Ubah disk target"
   ],
-  "Change the device to create %s": [
-    "Ubah perangkat untuk membuat %s"
-  ],
-  "Change the device to format as %s": [
-    "Ubah perangkat untuk diformat sebagai %s"
-  ],
-  "Change the device to install the system": [
-    "Ubah perangkat untuk menginstal sistem"
-  ],
-  "Change the file system or mount point": [
-    "Ubah sistem berkas atau titik mount"
+  "Change the partitions or adjust its size limits.": [
+    "Ubah partisi atau sesuaikan batas ukurannya."
   ],
   "Change to %s": [
     "Ubah ke %s"
   ],
-  "Change volume group menu": [
-    "Menu grup volume ubah"
-  ],
   "Changes could not be applied": [
     "Perubahan tidak dapat diterapkan"
   ],
-  "Changes in these settings will immediately update the 'Result' section below.": [
-    "Perubahan pada pengaturan ini akan segera memperbarui bagian 'Hasil' di bawah ini."
-  ],
-  "Changes successfully applied": [
-    "Perubahan berhasil diterapkan"
+  "Changing the partitions or adjusting its size limits.": [
+    "Mengubah partisi atau menyesuaikan batas ukurannya."
   ],
   "Changing the product will reset your current settings.": [
     "Mengubah produk akan mengatur ulang pengaturan Anda saat ini."
+  ],
+  "Changing the way the partitions are distributed on the different disks.": [
+    "Mengubah cara partisi didistribusikan pada disk yang berbeda."
   ],
   "Channel": [
     "Saluran"
@@ -645,6 +717,18 @@ export default {
   "Choose a RAID device to define partitions or to mount": [
     "Pilih perangkat RAID untuk mendefinisikan partisi atau untuk dipasang"
   ],
+  "Choose a different device to configure": [
+    "Pilih perangkat lain untuk dikonfigurasi"
+  ],
+  "Choose a different device to create %s": [
+    "Pilih perangkat lain untuk membuat %s"
+  ],
+  "Choose a different device to format as %s": [
+    "Pilih perangkat lain untuk diformat sebagai %s"
+  ],
+  "Choose a different device to install the system": [
+    "Pilih perangkat lain untuk memasang sistem"
+  ],
   "Choose a disk for placing the boot loader": [
     "Pilih disk untuk menempatkan boot loader"
   ],
@@ -655,10 +739,16 @@ export default {
     "Pilih mode"
   ],
   "Choose a product": [
-    "Pilih dari %d produk yang tersedia"
+    "Pilih produk"
   ],
   "Choose a volume group to define logical volumes": [
     "Pilih grup volume untuk mendefinisikan volume logis"
+  ],
+  "Choose devices or enter their names.": [
+    "Pilih perangkat atau masukkan namanya."
+  ],
+  "Choose from %d available products": [
+    "Pilih dari %d produk yang tersedia"
   ],
   "Choose whether to enable the root account.": [
     "Pilih apakah akan mengaktifkan akun root."
@@ -668,6 +758,9 @@ export default {
   ],
   "Chosen by name": [
     "Dipilih berdasarkan nama"
+  ],
+  "Clear all": [
+    "Hapus semua"
   ],
   "Clear all filters": [
     "Hapus semua filter"
@@ -693,6 +786,9 @@ export default {
   "Configuration from the network plus static addresses and gateway": [
     "Konfigurasi dari jaringan ditambah alamat statis dan gateway"
   ],
+  "Configuration pre-scripts have been executed and may have modified your system. You can reboot or shut down, but any changes made by these scripts will not be undone.": [
+    "Skrip prakonfigurasi telah dijalankan dan mungkin telah mengubah sistem Anda. Anda dapat memulai ulang atau mematikan sistem, tetapi perubahan yang dibuat oleh skrip tersebut tidak akan dibatalkan."
+  ],
   "Configuration read from the iSCSI Boot Firmware Table (iBFT). Initiator cannot be changed.": [
     "Konfigurasi dibaca dari iSCSI Boot Firmware Table (iBFT). Initiator tidak dapat diubah."
   ],
@@ -708,6 +804,9 @@ export default {
   "Configure device menu": [
     "Konfigurasi menu perangkat"
   ],
+  "Configure encryption": [
+    "Konfigurasikan enkripsi"
+  ],
   "Configure iSCSI": [
     "Konfigurasi iSCSI"
   ],
@@ -719,6 +818,15 @@ export default {
   ],
   "Configure the Network Time Protocol (NTP) servers used to set the system date and time.": [
     "Konfigurasikan server Protokol Waktu Jaringan (NTP) yang digunakan untuk mengatur tanggal dan waktu sistem."
+  ],
+  "Configure whether to delete or shrink logical volumes": [
+    "Konfigurasikan apakah logical volume akan dihapus atau diperkecil"
+  ],
+  "Configure whether to delete or shrink partitions": [
+    "Konfigurasikan apakah partisi akan dihapus atau diperkecil"
+  ],
+  "Configure which storage devices will be used to install and how": [
+    "Konfigurasikan perangkat penyimpanan yang akan digunakan untuk memasang sistem dan caranya"
   ],
   "Configure zFCP": [
     "Konfigurasikan zFCP"
@@ -789,6 +897,9 @@ export default {
   "Connection not found or lost": [
     "Koneksi tidak ditemukan atau terputus"
   ],
+  "Consider adjusting one or several of the following aspects.": [
+    "Pertimbangkan untuk menyesuaikan satu atau beberapa aspek berikut."
+  ],
   "Content": [
     "Konten"
   ],
@@ -798,17 +909,29 @@ export default {
   "Contrast": [
     "Kontras"
   ],
+  "Controller": [
+    "Pengendali"
+  ],
+  "Copied": [
+    "Tersalin"
+  ],
+  "Copy to clipboard": [
+    "Salin ke papan klip"
+  ],
   "Copy to the clipboard": [
     "Salin ke papan klip"
   ],
-  "Could not authenticate against the server.": [
-    "Tidak dapat mengautentikasi terhadap server."
+  "Could not authenticate against the server": [
+    "Tidak dapat melakukan autentikasi ke server"
   ],
   "Could not log in": [
     "Tidak dapat masuk"
   ],
-  "Create LVM volume group %s": [
-    "Buat grup volume LVM %s"
+  "Create": [
+    "Buat"
+  ],
+  "Create %s": [
+    "Buat %s"
   ],
   "Create LVM volume group on %s": [
     "Buat grup volume LVM di %s"
@@ -823,7 +946,7 @@ export default {
     "Buat grup volume LVM lain di %s"
   ],
   "Ctrl": [
-    ""
+    "Ctrl"
   ],
   "Curated sets of packages for common use cases and features to extend the system.": [
     "Kumpulan paket yang dikurasi untuk kasus penggunaan umum dan fitur untuk memperluas sistem."
@@ -831,23 +954,35 @@ export default {
   "Current": [
     "Saat ini"
   ],
-  "Current %s": [
-    "Saat ini %s"
-  ],
   "Current content": [
     "Konten saat ini"
   ],
-  "Current logical volumes will be kept": [
-    "Volume logis saat ini akan dipertahankan"
+  "Current logical volumes": [
+    "Logical volume saat ini"
   ],
-  "Current partitions will be kept": [
-    "Partisi saat ini akan tetap dipertahankan"
+  "Current partitions": [
+    "Partisi saat ini"
   ],
   "Current selection": [
     "Pilihan saat ini"
   ],
   "Custom": [
     "Khusus"
+  ],
+  "Customize how the disk will be used": [
+    "Sesuaikan cara disk akan digunakan"
+  ],
+  "Customize how the new volume group will be created and define its logical volumes.": [
+    "Sesuaikan cara volume group baru akan dibuat dan tentukan logical volume-nya."
+  ],
+  "Customize how the system will use this disk, any current content may be affected.": [
+    "Sesuaikan cara sistem menggunakan disk ini; konten yang ada saat ini mungkin terpengaruh."
+  ],
+  "Customize how the volume group will be used": [
+    "Sesuaikan cara volume group akan digunakan"
+  ],
+  "Customize how this disk will be used, existing partitions can be deleted or reduced to make space for the new system or can be used by it.": [
+    "Sesuaikan cara disk ini digunakan; partisi yang ada dapat dihapus atau diperkecil untuk memberi ruang bagi sistem baru, atau dapat digunakan olehnya."
   ],
   "DASD": [
     "DASD"
@@ -882,6 +1017,21 @@ export default {
   "Data collection may take a while. The download will start automatically once the file is ready.": [
     "Pengumpulan data mungkin memakan waktu beberapa saat. Unduhan akan dimulai secara otomatis setelah berkas siap."
   ],
+  "Data will be kept, not used by the new system.": [
+    "Data akan dipertahankan, tidak digunakan oleh sistem baru."
+  ],
+  "Data will be kept, up to %s may be freed for new logical volumes.": [
+    "Data akan dipertahankan, hingga %s dapat dibebaskan untuk logical volume baru."
+  ],
+  "Data will be kept, up to %s may be freed for new partitions.": [
+    "Data akan dipertahankan, hingga %s dapat dibebaskan untuk partisi baru."
+  ],
+  "Data will be lost, %s will be freed for new logical volumes.": [
+    "Data akan hilang, %s akan dibebaskan untuk logical volume baru."
+  ],
+  "Data will be lost, %s will be freed for new partitions.": [
+    "Data akan hilang, %s akan dibebaskan untuk partisi baru."
+  ],
   "Deactivate": [
     "Nonaktifkan"
   ],
@@ -903,9 +1053,6 @@ export default {
   "Default selection": [
     "Pilihan default"
   ],
-  "Define a custom size": [
-    "Tentukan ukuran kustom"
-  ],
   "Define a new LVM on the disk": [
     "Buat partisi LVM baru di disk"
   ],
@@ -915,14 +1062,38 @@ export default {
   "Define an administrator user": [
     "Tentukan pengguna administrator"
   ],
+  "Define logical volumes for the new system.": [
+    "Tentukan logical volume untuk sistem baru."
+  ],
   "Define more file system settings": [
     "Tetapkan lebih banyak pengaturan filesystem"
+  ],
+  "Define some partitions or format the whole device.": [
+    "Tentukan beberapa partisi atau format seluruh perangkat."
+  ],
+  "Define some partitions to be created, mounted or formatted during instalation, or set the device to be formatted with no partitions.": [
+    "Tentukan beberapa partisi yang akan dibuat, di-mount, atau diformat selama instalasi, atau atur perangkat agar diformat tanpa partisi."
+  ],
+  "Define some partitions, format the whole device or mount the existing %s file system.": [
+    "Tentukan beberapa partisi, format seluruh perangkat, atau mount file system %s yang ada."
+  ],
+  "Define the logical volumes, existing volumes can be deleted or reduced to make space for the new system or can be used by it.": [
+    "Tentukan logical volume; volume yang ada dapat dihapus atau dikurangi untuk memberi ruang bagi sistem baru, atau dapat digunakan olehnya."
   ],
   "Delete": [
     "Menghapus"
   ],
-  "Delete current content": [
-    "Hapus konten saat ini"
+  "Delete all logical volumes": [
+    "Hapus semua logical volume"
+  ],
+  "Delete all logical volumes with no mount point": [
+    "Hapus semua logical volume tanpa titik mount"
+  ],
+  "Delete all partitions": [
+    "Hapus semua partisi"
+  ],
+  "Delete all partitions with no mount point": [
+    "Hapus semua partisi tanpa titik mount"
   ],
   "Delete existing data and install %s?": [
     "Hapus data yang ada dan instal %s?"
@@ -945,9 +1116,6 @@ export default {
   "Device": [
     "Perangkat"
   ],
-  "Device %s menu": [
-    "Menu Perangkat %s"
-  ],
   "Device MAC address": [
     "Alamat MAC perangkat"
   ],
@@ -969,14 +1137,14 @@ export default {
   "Device not found": [
     "Perangkat tidak ditemukan"
   ],
+  "Devices of the installation": [
+    "Perangkat instalasi"
+  ],
   "Disabled": [
     "Dinonaktifkan"
   ],
   "Discard changes": [
     "Buang perubahan"
-  ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Buang ukuran maksimum dan lanjutkan dengan konfigurasi sederhana"
   ],
   "Disconnect": [
     "Putuskan sambungan"
@@ -1020,6 +1188,15 @@ export default {
   "Do not format %s and keep data": [
     "Jangan format %s dan pertahankan data"
   ],
+  "Do not modify": [
+    "Jangan ubah"
+  ],
+  "Do not modify logical volumes": [
+    "Jangan ubah logical volume"
+  ],
+  "Do not modify partitions": [
+    "Jangan ubah partisi"
+  ],
   "Do not register": [
     "Jangan daftarkan"
   ],
@@ -1027,7 +1204,13 @@ export default {
     "Jangan gunakan"
   ],
   "Down arrow for options, Enter to add": [
-    ""
+    "Panah bawah untuk menampilkan pilihan, Enter untuk menambahkan"
+  ],
+  "Down arrow for options, Enter to add, Delete to remove, arrow keys to navigate": [
+    "Panah bawah untuk menampilkan pilihan, Enter untuk menambahkan, Delete untuk menghapus, tombol panah untuk berpindah"
+  ],
+  "Down arrow opens the list of options.": [
+    "Tombol panah bawah membuka daftar pilihan."
   ],
   "Download configuration": [
     "Unduh konfigurasi"
@@ -1077,6 +1260,9 @@ export default {
   "E.g., example.com": [
     "Mis., example.com"
   ],
+  "EFI system partition": [
+    "Partisi sistem EFI"
+  ],
   "Edit": [
     "Edit"
   ],
@@ -1086,14 +1272,11 @@ export default {
   "Edit connection settings": [
     "Edit pengaturan koneksi"
   ],
-  "Edit volume group": [
-    "Edit grup volume"
+  "Edit the volume group": [
+    "Ubah volume group"
   ],
   "Email": [
     "Email"
-  ],
-  "Empty LVM volume group %s": [
-    "Kosongkan volume grup LVM %s"
   ],
   "Enable mutual verification": [
     "Aktifkan verifikasi mutual"
@@ -1101,35 +1284,38 @@ export default {
   "Enabled": [
     "Diaktifkan"
   ],
+  "Enabled with TPM unlocking": [
+    "Diaktifkan dengan pembukaan kunci TPM"
+  ],
   "Enabled with the system default settings": [
     "Diaktifkan dengan pengaturan bawaan sistem"
   ],
   "Encapsulation protocol": [
     "Protokol enkapsulasi"
   ],
-  "Encrypt the system": [
-    "Mengenkripsi sistem"
+  "Encrypt the information and use the TPM to decrypt automatically": [
+    "Enkripsi informasi dan gunakan TPM untuk mendekripsi secara otomatis"
   ],
-  "Encrypted Device": [
-    "Perangkat Terenkripsi"
+  "Encrypt the information, the password will be requested on each boot": [
+    "Enkripsi informasi, kata sandi akan diminta pada setiap boot"
   ],
   "Encryption": [
     "Enkripsi"
   ],
-  "Encryption Password": [
-    "Kata Sandi Enkripsi"
+  "Encryption could not be configured": [
+    "Enkripsi tidak dapat dikonfigurasi"
   ],
-  "Encryption is disabled": [
-    "Enkripsi dinonaktifkan"
+  "Encryption password": [
+    "Kata sandi enkripsi"
   ],
-  "Encryption is enabled": [
-    "Enkripsi diaktifkan"
+  "Encryption: [disabled]": [
+    "Enkripsi: [nonaktif]"
   ],
-  "Encryption is enabled using TPM unlocking": [
-    "Enkripsi diaktifkan menggunakan pembukaan kunci TPM"
+  "Encryption: [enabled]": [
+    "Enkripsi: [aktif]"
   ],
-  "Encryption settings": [
-    "Pengaturan enkripsi"
+  "Enter": [
+    "Enter"
   ],
   "Enter a hostname value.": [
     "Masukkan nilai nama host."
@@ -1146,35 +1332,41 @@ export default {
   "Enter a server URL": [
     "Masukkan URL server"
   ],
-  "Enter or Tab to add": [
-    "Masukkan atau tekan Tab untuk menambah"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Masukkan atau tekan Tab untuk menambah, Backspace atau Delete untuk menghapus, tombol panah untuk menavigasi"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Masukkan atau tekan Tab untuk menambah, Backspace atau Delete untuk menghapus, tombol panah untuk menavigasi entri, Escape untuk keluar"
-  ],
   "Enter removes every value, Left arrow goes back to the text box.": [
-    ""
+    "Enter menghapus semua nilai, panah kiri kembali ke kotak teks."
   ],
   "Enter selects or deselects an option, Escape closes the list.": [
-    ""
+    "Enter memilih atau membatalkan pilihan, Escape menutup daftar."
   ],
   "Enter shows a chosen value in the list or takes a written one back to the text box, Delete removes it, arrow keys move between values.": [
-    ""
+    "Enter menampilkan nilai yang dipilih dalam daftar atau mengembalikan nilai yang diketik ke kotak teks, Delete menghapusnya, tombol panah berpindah antarnilai."
   ],
   "Enter shows a value in the list, Delete removes it, arrow keys move between values.": [
-    ""
+    "Enter menampilkan nilai dalam daftar, Delete menghapusnya, tombol panah berpindah antarnilai."
   ],
   "Enter shows or hides the remaining values.": [
-    ""
+    "Enter menampilkan atau menyembunyikan nilai lainnya."
+  ],
+  "Enter takes a value back to the text box, Delete removes it, arrow keys move between values.": [
+    "Enter mengembalikan nilai ke kotak teks, Delete menghapusnya, tombol panah berpindah antarnilai."
+  ],
+  "Enter to add": [
+    "Tekan Enter untuk menambahkan"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate": [
+    "Tekan Enter untuk menambahkan, Backspace atau Delete untuk menghapus, tombol panah untuk berpindah"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
+    "Tekan Enter untuk menambahkan, Backspace atau Delete untuk menghapus, tombol panah untuk berpindah antarentri, Escape untuk keluar"
   ],
   "Ethernet": [
     "Ethernet"
   ],
   "ExFAT": [
     "ExFAT"
+  ],
+  "Exit installation": [
+    "Keluar dari instalasi"
   ],
   "Expand if possible": [
     "Perluas jika memungkinkan"
@@ -1210,10 +1402,13 @@ export default {
     "FAT"
   ],
   "Failed": [
-    ""
+    "Gagal"
   ],
   "Failed to calculate a storage layout": [
     "Gagal menghitung tata letak penyimpanan"
+  ],
+  "Failed to plan storage changes": [
+    "Gagal merencanakan perubahan penyimpanan"
   ],
   "File system": [
     "Sistem berkas"
@@ -1236,12 +1431,6 @@ export default {
   "Final layout": [
     "Tata letak akhir"
   ],
-  "Final structure of the system after installation.": [
-    "Struktur akhir sistem setelah pemasangan."
-  ],
-  "Find space in %s": [
-    "Temukan ruang di %s"
-  ],
   "Fix invalid settings before starting the installation.": [
     "Perbaiki pengaturan yang tidak valid sebelum memulai instalasi."
   ],
@@ -1257,23 +1446,26 @@ export default {
   "Format": [
     "Format"
   ],
-  "Format RAID %s": [
-    "Format RAID %s"
+  "Format %s": [
+    "Format %s"
+  ],
+  "Format device": [
+    "Format perangkat"
   ],
   "Format device %s": [
     "Format perangkat %s"
   ],
-  "Format disk %s": [
-    "Format disk %s"
+  "Format for %s": [
+    "Format untuk %s"
   ],
   "Format now": [
     "Format sekarang"
   ],
+  "Format or mount": [
+    "Format atau mount"
+  ],
   "Format selected devices?": [
     "Memformat perangkat yang dipilih?"
-  ],
-  "Format the whole device or mount an existing file system": [
-    "Memformat seluruh perangkat atau mount sistem berkas yang ada"
   ],
   "Formatted": [
     "Diformat"
@@ -1281,14 +1473,17 @@ export default {
   "Formatting devices": [
     "Memformat perangkat"
   ],
+  "Formatting it for %s": [
+    "Diformat untuk %s"
+  ],
   "Forward delay": [
     "Tunda penerusan"
   ],
   "Forward delay must be between 4 and 30 seconds": [
     "Tunda penerusan harus berada di antara 4 dan 30 detik"
   ],
-  "Full Disk Encryption (FDE) allows to protect the information stored at the new file systems, including data, programs, and system files.": [
-    "Enkripsi Disk Penuh (FDE) memungkinkan untuk melindungi informasi yang disimpan di sistem berkas baru, termasuk data, program, dan berkas sistem."
+  "Free space": [
+    "Ruang kosong"
   ],
   "Full name": [
     "Nama lengkap"
@@ -1298,9 +1493,6 @@ export default {
   ],
   "Gateway": [
     "Gateway"
-  ],
-  "Go to [installation] summary.": [
-    "Buka ringkasan [instalasi]."
   ],
   "Go to iSCSI": [
     "Buka iSCSI"
@@ -1332,6 +1524,12 @@ export default {
   "Hide %d subvolume action": [
     "Menyembunyikan tindakan subvolume %d"
   ],
+  "Hide details of existing logical volume": [
+    "Sembunyikan detail logical volume yang ada"
+  ],
+  "Hide details of existing partition": [
+    "Sembunyikan detail partisi yang ada"
+  ],
   "Hide technical details": [
     "Sembunyikan detail teknis"
   ],
@@ -1340,6 +1538,12 @@ export default {
   ],
   "High contrast": [
     "Kontras tinggi"
+  ],
+  "Hosting %d LVM volume group": [
+    "Menampung %d LVM volume group"
+  ],
+  "Hosting the volume group %s": [
+    "Menampung volume group %s"
   ],
   "Hostname": [
     "Nama Host"
@@ -1355,6 +1559,9 @@ export default {
   ],
   "Hostnames, IP addresses, or fully qualified domain names (FQDNs). E.g., pool.ntp.org": [
     "Nama host, alamat IP, atau nama domain lengkap (FQDN). Misalnya, pool.ntp.org"
+  ],
+  "I have read and accept the %s": [
+    "Saya telah membaca dan menyetujui %s"
   ],
   "I have read and accept the [license] for %s": [
     "Saya telah membaca dan menerima [lisensi] untuk %s"
@@ -1410,11 +1617,35 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Jika tidak yakin, batalkan dan tinjau pengaturan [storage]."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "Jika Anda ingin menonaktifkan pemeriksaan ini, harap tentukan \"inst.ay_check=0\" pada baris perintah kernel"
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
+    "Jika anda ingin menonaktifkan pemeriksaan ini, harap masukkan \"inst.ay_check=0\" di command-line kernel"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Menyertakan %1$d pola tambahan. Membutuhkan %2$s"
+  ],
+  "Includes %1$d destructive action affecting %2$s.": [
+    "Mencakup %1$d tindakan destruktif yang memengaruhi setidaknya %2$s."
+  ],
+  "Includes %d destructive action": [
+    "Mencakup %d tindakan destruktif"
+  ],
+  "Includes a non-destructive reduction of %1$d logical volume affecting %2$s.": [
+    "Mencakup pengurangan non-destruktif pada %1$d logical volume yang memengaruhi setidaknya %2$s."
+  ],
+  "Includes a non-destructive reduction of %1$d partition affecting %2$s.": [
+    "Mencakup pengurangan non-destruktif pada %1$d partisi yang memengaruhi setidaknya %2$s."
+  ],
+  "Includes a non-destructive reduction of %1$d partition and logical volume affecting %2$s.": [
+    "Mencakup pengurangan non-destruktif pada %1$d partisi dan logical volume yang memengaruhi setidaknya %2$s."
+  ],
+  "Includes a non-destructive reduction of %d logical volume.": [
+    "Mencakup pengurangan non-destruktif pada %d logical volume."
+  ],
+  "Includes a non-destructive reduction of %d partition and logical volume.": [
+    "Mencakup pengurangan non-destruktif pada %d partisi dan logical volume."
+  ],
+  "Includes a non-destructive reduction of %d partition.": [
+    "Mencakup pengurangan non-destruktif pada %d partisi."
   ],
   "Increase font size": [
     "Perbesar ukuran font"
@@ -1449,9 +1680,6 @@ export default {
   "Installation complete": [
     "Instalasi selesai"
   ],
-  "Installation devices": [
-    "Perangkat pemasangan"
-  ],
   "Installation failed": [
     "Instalasi gagal"
   ],
@@ -1475,6 +1703,12 @@ export default {
   ],
   "Installing a broken package affects system stability and is a big security risk!": [
     "Memasang paket yang rusak akan memengaruhi stabilitas sistem dan menimbulkan risiko keamanan yang besar!"
+  ],
+  "Installing into another disk or distributing the partitions over several disks.": [
+    "Memasang ke disk lain atau mendistribusikan partisi ke beberapa disk."
+  ],
+  "Installing the system": [
+    "Memasang sistem"
   ],
   "Interface": [
     "Antarmuka"
@@ -1527,6 +1761,9 @@ export default {
   "Invalid software selection": [
     "Pilihan perangkat lunak tidak valid"
   ],
+  "Invalid storage configuration": [
+    "Konfigurasi penyimpanan tidak valid"
+  ],
   "Invalid storage settings": [
     "Pengaturan penyimpanan tidak valid"
   ],
@@ -1554,15 +1791,6 @@ export default {
   "It is chosen for the LVM group '%s'": [
     "Ini dipilih untuk grup LVM '%s'"
   ],
-  "It is not possible to allocate space for %s.": [
-    "Tidak mungkin mengalokasikan ruang untuk %s."
-  ],
-  "It is not possible to allocate space for the boot partition and for %s.": [
-    "Tidak mungkin mengalokasikan ruang untuk partisi boot dan untuk %s."
-  ],
-  "It is not possible to install the system with the current configuration. Adjust the settings below.": [
-    "Tidak mungkin memasang sistem dengan konfigurasi saat ini. Sesuaikan pengaturan di bawah ini."
-  ],
   "It is offline and must be activated before formatting it.": [
     "Perangkat ini dalam keadaan luring dan harus diaktifkan terlebih dahulu sebelum diformat."
   ],
@@ -1572,8 +1800,14 @@ export default {
   "Keep %s": [
     "Pertahankan %s"
   ],
+  "Keep current data": [
+    "Pertahankan data saat ini"
+  ],
   "Keep editing": [
     "Lanjutkan mengedit"
+  ],
+  "Keep the new file systems unencrypted": [
+    "Biarkan file system baru tidak terenkripsi"
   ],
   "Keyboard": [
     "Papan ketik"
@@ -1590,8 +1824,23 @@ export default {
   "LVM": [
     "LVM"
   ],
+  "LVM physical volume": [
+    "LVM physical volume"
+  ],
+  "LVM physical volume for the volume group %s.": [
+    "LVM physical volume untuk volume group %s."
+  ],
+  "LVM physical volume: [the whole volume group %s will be deleted and its data lost].": [
+    "LVM physical volume: [seluruh volume group %s akan dihapus dan datanya hilang]."
+  ],
+  "LVM physical volumes will be added as partitions on %s.": [
+    "LVM physical volume akan ditambahkan sebagai partisi pada %s."
+  ],
   "LVM physical volumes will be added as partitions on the chosen disks.": [
     "LVM physical volume akan ditambahkan sebagai partisi pada disk yang dipilih."
+  ],
+  "LVM volume group": [
+    "LVM volume group"
   ],
   "Label": [
     "Label"
@@ -1609,10 +1858,7 @@ export default {
     "Bahasa dan wilayah"
   ],
   "Left arrow reaches the %d values already added.": [
-    ""
-  ],
-  "Let the installer propose a sensible size": [
-    "Biarkan penginstal mengusulkan ukuran yang masuk akal"
+    "Tombol panah kiri mengakses %d nilai yang sudah ditambahkan."
   ],
   "Let the installer set the size": [
     "Biarkan installer menetapkan ukurannya"
@@ -1633,13 +1879,16 @@ export default {
     "Skema warna terang"
   ],
   "Link": [
-    ""
+    "Koneksi"
   ],
   "Link up": [
-    ""
+    "Koneksi aktif"
   ],
   "Linux command-line with administrative privileges on the installer system.": [
     "Command-line Linux dengan hak administratif pada sistem installer."
+  ],
+  "Linux partition": [
+    "Partisi Linux"
   ],
   "Listening and learning time (4-30 seconds).": [
     "Waktu mendengarkan dan belajar (4-30 detik)."
@@ -1649,6 +1898,9 @@ export default {
   ],
   "Loading data...": [
     "Memuat data..."
+  ],
+  "Loading terminal": [
+    "Memuat terminal"
   ],
   "Loading the installation repositories...": [
     "Memuat repositori instalasi..."
@@ -1683,20 +1935,8 @@ export default {
   "Logical volumes": [
     "Volume logis"
   ],
-  "Logical volumes for %s": [
-    "Volume logis untuk %s"
-  ],
-  "Logical volumes that are not reused will be removed and that data will be lost.": [
-    "Volume logis yang tidak digunakan kembali akan dihapus dan datanya akan hilang."
-  ],
-  "Logical volumes that are not reused will be resized as needed.": [
-    "Volume logis yang tidak digunakan kembali akan diubah ukurannya sesuai kebutuhan."
-  ],
-  "Logical volumes that are not reused would be resized if needed.": [
-    "Volume logis yang tidak digunakan kembali akan diubah ukurannya jika diperlukan."
-  ],
-  "Logical volumes will be used and created for %s": [
-    "Volume logis akan digunakan dan dibuat untuk %s"
+  "Logical volumes for the new system": [
+    "Logical volume untuk sistem baru"
   ],
   "Login": [
     "Masuk"
@@ -1740,6 +1980,9 @@ export default {
   "Maximum is required": [
     "Nilai maksimum wajib diisi"
   ],
+  "May be used to boot the new system.": [
+    "Dapat digunakan untuk mem-boot sistem baru."
+  ],
   "Members": [
     "Anggota"
   ],
@@ -1770,8 +2013,11 @@ export default {
   "Model": [
     "Model"
   ],
-  "Modify settings and physical volumes": [
-    "Ubah pengaturan dan volume fisik"
+  "Modify how the logical volume is used": [
+    "Ubah cara logical volume digunakan"
+  ],
+  "Modify how the partition is used": [
+    "Ubah cara partisi digunakan"
   ],
   "More": [
     "Lainnya"
@@ -1788,23 +2034,11 @@ export default {
   "More storage options": [
     "Lebih banyak opsi penyimpanan"
   ],
-  "Moreover, the following partition will be created.": [
-    "Selain itu, partisi berikut akan dibuat."
+  "Mount %s": [
+    "Mount %s"
   ],
-  "Moreover, the following partition will be mounted.": [
-    "Selain itu, partisi berikut akan di-mount."
-  ],
-  "Moreover, the following partitions will be created or mounted": [
-    "Selain itu, partisi-partisi berikut akan dibuat atau di-mount"
-  ],
-  "Mount Point": [
-    "Mount Point"
-  ],
-  "Mount RAID %s": [
-    "Mount RAID %s"
-  ],
-  "Mount disk %s": [
-    "Kait diska %s"
+  "Mount at %s": [
+    "Mount di %s"
   ],
   "Mount options": [
     "Opsi mount"
@@ -1814,6 +2048,9 @@ export default {
   ],
   "Mount point is required": [
     "Mount point wajib diisi"
+  ],
+  "Mounting it at %s": [
+    "Di-mount di %s"
   ],
   "Move mount points": [
     "Pindahkan titik mount"
@@ -1829,6 +2066,12 @@ export default {
   ],
   "Must be smaller than maximum size": [
     "Harus lebih kecil dari ukuran maksimum"
+  ],
+  "Must match the password.": [
+    "Harus sama dengan kata sandi."
+  ],
+  "Must not be empty.": [
+    "Tidak boleh kosong."
   ],
   "NFS": [
     "NFS"
@@ -1881,11 +2124,23 @@ export default {
   "New partition. There are no available existing partitions on %s.": [
     "Partisi baru. Tidak ada partisi yang sudah ada dan tersedia pada %s."
   ],
+  "New partitions may be added as LVM physical volumes for %s.": [
+    "Partisi baru dapat ditambahkan sebagai LVM physical volume untuk %s."
+  ],
+  "New volume group": [
+    "Volume group baru"
+  ],
+  "Newly created": [
+    "Baru dibuat"
+  ],
   "No": [
     "Tidak"
   ],
   "No DASD devices found in this machine.": [
     "Tidak ada perangkat DASD yang ditemukan di mesin ini."
+  ],
+  "No IP configuration for this protocol": [
+    "Tidak ada konfigurasi IP untuk protokol ini"
   ],
   "No LVM volume groups are available for selection.": [
     "Tidak ada grup volume LVM yang tersedia untuk dipilih."
@@ -1899,20 +2154,20 @@ export default {
   "No Wi-Fi networks were found": [
     "Tidak ditemukan jaringan Wi-Fi"
   ],
-  "No additional logical volumes will be created": [
-    "Tidak ada volume logis tambahan yang akan dibuat"
-  ],
-  "No additional partitions will be created": [
-    "Tidak akan dibuat partisi tambahan"
+  "No actions planned yet.": [
+    "Belum ada tindakan yang direncanakan."
   ],
   "No additional patterns available": [
     "Tidak ada pola tambahan yang tersedia"
   ],
-  "No changes to apply": [
-    "Tidak ada perubahan yang diterapkan"
-  ],
   "No connections match filters": [
     "Tidak ada koneksi yang cocok dengan filter"
+  ],
+  "No content detected": [
+    "Tidak ada konten yang terdeteksi"
+  ],
+  "No content detected.": [
+    "Tidak ada konten yang terdeteksi."
   ],
   "No content found": [
     "Tidak ada konten yang ditemukan"
@@ -1929,6 +2184,9 @@ export default {
   "No desktops available": [
     "Tidak ada desktop yang tersedia"
   ],
+  "No device chosen yet for its physical volumes.": [
+    "Belum ada perangkat yang dipilih untuk physical volume-nya."
+  ],
   "No device is currently using this connection.": [
     "Tidak ada perangkat yang saat ini menggunakan koneksi ini."
   ],
@@ -1937,9 +2195,6 @@ export default {
   ],
   "No devices available": [
     "Tidak ada perangkat yang tersedia"
-  ],
-  "No devices configured yet": [
-    "Belum ada perangkat yang dikonfigurasi"
   ],
   "No devices found": [
     "Tidak ditemukan perangkat"
@@ -1956,6 +2211,9 @@ export default {
   "No disks found": [
     "Tidak ada disk ditemukan"
   ],
+  "No existing data": [
+    "Tidak ada data yang ada"
+  ],
   "No iSCSI Boot Firmware Table (iBFT) found. The initiator can be [configured manually.]": [
     "Tidak ada iSCSI Boot Firmware Table (iBFT) yang ditemukan. Initiator dapat [dikonfigurasi secara manual.]"
   ],
@@ -1963,10 +2221,22 @@ export default {
     "Belum ada informasi yang tersedia"
   ],
   "No link": [
-    ""
+    "Tidak ada koneksi"
   ],
-  "No partitions will be automatically configured for booting.": [
-    "Partisi tidak akan dikonfigurasi secara otomatis untuk booting."
+  "No logical volumes detected.": [
+    "Tidak ada logical volume yang terdeteksi."
+  ],
+  "No new logical volumes planned yet.": [
+    "Belum ada logical volume baru yang direncanakan."
+  ],
+  "No new partitions planned yet.": [
+    "Belum ada partisi baru yang direncanakan."
+  ],
+  "No options match": [
+    "Tidak ada pilihan yang cocok"
+  ],
+  "No options match.": [
+    "Tidak ada pilihan yang cocok."
   ],
   "No partitions will be automatically configured for booting. Use with caution.": [
     "Tidak ada partisi yang akan dikonfigurasi secara otomatis untuk booting. Gunakan dengan hati-hati."
@@ -1997,6 +2267,9 @@ export default {
   ],
   "No targets matches filters": [
     "Tidak ada target yang cocok dengan filter"
+  ],
+  "No usage defined yet": [
+    "Belum ada penggunaan yang ditentukan"
   ],
   "No valid address.": [
     "Tidak ada alamat yang valid."
@@ -2052,6 +2325,12 @@ export default {
   "Not used by this bridge": [
     "Tidak digunakan oleh bridge ini"
   ],
+  "Nothing yet": [
+    "Belum ada"
+  ],
+  "Nothing yet (skipped)": [
+    "Belum ada (dilewati)"
+  ],
   "Numeric identifier (0–4094)": [
     "Identifikator numerik (0–4094)"
   ],
@@ -2061,38 +2340,41 @@ export default {
   "On boot": [
     "Saat boot"
   ],
-  "Only reused logical volumes and space not assigned to any logical volume will be used.": [
-    "Hanya volume logis yang digunakan kembali dan ruang yang tidak ditetapkan ke volume logis mana pun yang akan digunakan."
+  "Once a product is selected, its language and region settings may offer more options to choose from.": [
+    "Setelah produk dipilih, pengaturan bahasa dan wilayahnya mungkin menyediakan lebih banyak pilihan."
   ],
-  "Only reused logical volumes will be used.": [
-    "Hanya volume logis yang digunakan kembali yang akan digunakan."
+  "Only the currently available space will be used for new partitions.": [
+    "Hanya ruang yang saat ini tersedia yang akan digunakan untuk partisi baru."
   ],
-  "Only reused partitions and space not assigned to any partition will be used.": [
-    "Hanya partisi yang digunakan kembali dan ruang yang tidak dialokasikan ke partisi mana pun yang akan digunakan."
-  ],
-  "Only reused partitions will be used.": [
-    "Hanya partisi yang telah digunakan kembali yang akan digunakan."
+  "Only the currently available space will be used for new volumes.": [
+    "Hanya ruang yang saat ini tersedia yang akan digunakan untuk volume baru."
   ],
   "Open terminal": [
     "Buka terminal"
   ],
   "Opens a dialog": [
-    ""
+    "Membuka dialog"
   ],
-  "Options for partition %s": [
-    "Opsi untuk partisi %s"
+  "Options": [
+    "Opsi"
   ],
-  "Package installation failed": [
-    "Pemasangan paket gagal"
+  "Organization": [
+    "Organisasi"
+  ],
+  "PReP boot partition": [
+    "Partisi PReP boot"
   ],
   "Parent device": [
     "Perangkat induk"
   ],
+  "Part of a RAID: [the whole RAID %s will be deleted and its data lost].": [
+    "Bagian dari RAID: [seluruh RAID %s akan dihapus dan datanya hilang]."
+  ],
+  "Part of the RAID %s.": [
+    "Bagian dari RAID %s."
+  ],
   "Partition": [
     "Partisi"
-  ],
-  "Partition %s": [
-    "Partisi %s"
   ],
   "Partition Info": [
     "Info Partisi"
@@ -2100,26 +2382,14 @@ export default {
   "Partition could not be configured": [
     "Partisi tidak dapat dikonfigurasi"
   ],
-  "Partitions": [
-    "Partisi"
+  "Partitions for the new system": [
+    "Partisi untuk sistem baru"
   ],
   "Partitions needed for booting will also be adapted": [
     "Partisi yang diperlukan untuk booting juga akan disesuaikan"
   ],
   "Partitions needed for booting will remain at %s": [
     "Partisi yang diperlukan untuk booting akan tetap berada di %s"
-  ],
-  "Partitions that are not reused will be removed and that data will be lost.": [
-    "Partisi yang tidak digunakan kembali akan dihapus dan data tersebut akan hilang."
-  ],
-  "Partitions that are not reused will be resized as needed.": [
-    "Partisi yang tidak digunakan kembali akan diubah ukurannya sesuai kebutuhan."
-  ],
-  "Partitions that are not reused would be resized if needed.": [
-    "Partisi yang tidak digunakan ulang akan diubah ukurannya jika diperlukan."
-  ],
-  "Partitions to boot will be set up if needed at %s.": [
-    "Partisi untuk booting akan disiapkan jika diperlukan di %s."
   ],
   "Partitions to boot will be set up if needed at the following device.": [
     "Partisi untuk booting akan disiapkan jika diperlukan pada perangkat berikut."
@@ -2130,17 +2400,8 @@ export default {
   "Partitions to boot will be set up if needed at the installation disk. Currently %1$s, based on the location of the %2$s file system.": [
     "Partisi untuk booting akan dibuat jika diperlukan pada disk instalasi. Saat ini %1$s, berdasarkan lokasi sistem berkas %2$s."
   ],
-  "Partitions to host \"system\" will be created if needed.": [
-    "Partisi untuk menampung “sistem” akan dibuat jika diperlukan."
-  ],
-  "Partitions will be used and created for %s": [
-    "Partisi akan digunakan dan dibuat untuk %s"
-  ],
   "Password": [
-    "Kata sandi"
-  ],
-  "Password Required": [
-    "Diperlukan Kata Sandi"
+    "kata sandi"
   ],
   "Password and SSH Public Key": [
     "Kata sandi dan Kunci Publik SSH"
@@ -2154,10 +2415,10 @@ export default {
   "Password input": [
     "Masukan kata sandi"
   ],
-  "Password is empty.": [
-    "Kata sandi kosong."
-  ],
   "Password is required": [
+    "Kata sandi diperlukan"
+  ],
+  "Password needed": [
     "Kata sandi diperlukan"
   ],
   "Password visibility button": [
@@ -2168,6 +2429,9 @@ export default {
   ],
   "Paste or enter one or more public SSH keys (e.g. ssh-ed25519 AAAA...)": [
     "Tempel atau masukkan satu atau lebih kunci publik SSH (misalnya ssh-ed25519 AAAA...)"
+  ],
+  "Path": [
+    "Path"
   ],
   "Patterns selection": [
     "Pemilihan pola"
@@ -2187,6 +2451,12 @@ export default {
   "Physical volumes may be created on some of the chosen disks based on the logical volumes total size.": [
     "Physical volume dapat dibuat pada beberapa disk yang dipilih berdasarkan total ukuran logical volume."
   ],
+  "Planned content": [
+    "Konten yang direncanakan"
+  ],
+  "Planned storage changes": [
+    "Perubahan penyimpanan yang direncanakan"
+  ],
   "Port": [
     "Port"
   ],
@@ -2198,6 +2468,15 @@ export default {
   ],
   "Potential data loss affecting at least %s": [
     "Potensi kehilangan data yang memengaruhi setidaknya %s"
+  ],
+  "Press %1$s or %2$s to type here, or %3$s to move on.": [
+    "Tekan %1$s atau %2$s untuk mengetik di sini, atau %3$s untuk melanjutkan."
+  ],
+  "Preview result": [
+    "Pratinjau hasil"
+  ],
+  "Preview result…": [
+    "Pratinjau hasil…"
   ],
   "Priority": [
     "Prioritas"
@@ -2213,6 +2492,9 @@ export default {
   ],
   "Product not found": [
     "Produk tidak ditemukan"
+  ],
+  "Properties": [
+    "Properti"
   ],
   "Protection for the information stored at the new file systems, including data, programs, and system files.": [
     "Perlindungan untuk informasi yang tersimpan pada sistem berkas baru, termasuk data, program, dan berkas sistem."
@@ -2250,6 +2532,12 @@ export default {
   "RAID": [
     "RAID"
   ],
+  "RAID device": [
+    "Perangkat RAID"
+  ],
+  "RAID member": [
+    "Anggota RAID"
+  ],
   "Range": [
     "Rentang"
   ],
@@ -2280,6 +2568,9 @@ export default {
   "Recommended": [
     "Direkomendasikan"
   ],
+  "Reformatted": [
+    "Diformat ulang"
+  ],
   "Refreshing data...": [
     "Menyegarkan data..."
   ],
@@ -2304,9 +2595,6 @@ export default {
   "Registration": [
     "Pendaftaran"
   ],
-  "Registration certificate": [
-    "Sertifikat pendaftaran"
-  ],
   "Registration code": [
     "Kode pendaftaran"
   ],
@@ -2324,6 +2612,9 @@ export default {
   ],
   "Remove %s": [
     "Hapus %s"
+  ],
+  "Remove all data": [
+    "Hapus semua data"
   ],
   "Remove the configuration for this disk": [
     "Hapus konfigurasi untuk disk ini"
@@ -2358,20 +2649,8 @@ export default {
   "Restore terminal": [
     "Pulihkan terminal"
   ],
-  "Result": [
-    "Hasil"
-  ],
-  "Result of applying the configuration described at the 'Settings' section above.": [
-    "Hasil penerapan konfigurasi yang dijelaskan pada bagian 'Pengaturan' di atas."
-  ],
   "Retrieving error details": [
     "Mengambil detail kesalahan"
-  ],
-  "Reused logical volumes will not be shrunk": [
-    "Volume logis yang digunakan kembali tidak akan diperkecil"
-  ],
-  "Reused partitions will not be shrunk": [
-    "Partisi yang digunakan kembali tidak akan diperkecil"
   ],
   "Root account": [
     "Akun root"
@@ -2451,6 +2730,9 @@ export default {
   "Select a mode and confirm your choice.": [
     "Pilih mode dan konfirmasi pilihan Anda."
   ],
+  "Select a network device": [
+    "Pilih perangkat jaringan"
+  ],
   "Select a product": [
     "Pilih produk"
   ],
@@ -2475,6 +2757,12 @@ export default {
   "Select at least one disk.": [
     "Pilih setidaknya satu disk."
   ],
+  "Select bond ports": [
+    "Pilih port bond"
+  ],
+  "Select bridge ports": [
+    "Pilih port bridge"
+  ],
   "Select device": [
     "Pilih perangkat"
   ],
@@ -2487,9 +2775,6 @@ export default {
   "Select one or more to extend the system.": [
     "Pilih satu atau lebih untuk memperluas sistem."
   ],
-  "Select or enter a mount point that is not already assigned to another device": [
-    "Pilih atau masukkan titik mount yang belum ditetapkan ke perangkat lain"
-  ],
   "Select or enter a valid mount point": [
     "Pilih atau masukkan titik mount yang valid"
   ],
@@ -2499,26 +2784,14 @@ export default {
   "Select the controllers to activate": [
     "Pilih pengontrol yang akan diaktifkan"
   ],
+  "Select the parent device": [
+    "Pilih perangkat induk"
+  ],
   "Select the zFCP controllers to activate:": [
     "Pilih pengontrol zFCP yang akan diaktifkan:"
   ],
-  "Select what to do with each logical volume in order to find space for allocating the new system.": [
-    "Pilih tindakan yang akan dilakukan pada setiap volume logis untuk menemukan ruang bagi alokasi sistem baru."
-  ],
-  "Select what to do with each logical volume.": [
-    "Pilih tindakan yang akan dilakukan pada setiap volume logis."
-  ],
-  "Select what to do with each partition in order to find space for allocating the new system.": [
-    "Pilih tindakan yang akan dilakukan pada setiap partisi untuk menemukan ruang yang cukup untuk mengalokasikan sistem baru."
-  ],
-  "Select what to do with each partition.": [
-    "Pilih apa yang akan dilakukan dengan setiap partisi."
-  ],
   "Selected disk cannot be changed": [
     "Disk yang dipilih tidak dapat diubah"
-  ],
-  "Selected volume group cannot be changed": [
-    "Grup volume yang dipilih tidak dapat diubah"
   ],
   "Server URL": [
     "URL Server"
@@ -2553,17 +2826,14 @@ export default {
   "Sets up both and use either to log in": [
     "Mengatur keduanya dan gunakan salah satu untuk login"
   ],
+  "Setting up the system boot": [
+    "Menyiapkan boot sistem"
+  ],
   "Settings": [
     "Pengaturan"
   ],
-  "Several logical volumes will be deleted": [
-    "Beberapa volume logis akan dihapus"
-  ],
-  "Several partitions will be deleted": [
-    "Beberapa partisi akan dihapus"
-  ],
   "Shift": [
-    ""
+    "Shift"
   ],
   "Show": [
     "Tampilkan"
@@ -2574,8 +2844,20 @@ export default {
   "Show configuration": [
     "Tampilkan konfigurasi"
   ],
-  "Show information about %s": [
-    "Menampilkan informasi tentang %s"
+  "Show details about the failed storage calculation.": [
+    "Tampilkan detail tentang kegagalan penghitungan penyimpanan."
+  ],
+  "Show details of existing logical volume": [
+    "Tampilkan detail logical volume yang ada"
+  ],
+  "Show details of existing partition": [
+    "Tampilkan detail partisi yang ada"
+  ],
+  "Show details…": [
+    "Tampilkan detail…"
+  ],
+  "Show issues…": [
+    "Tampilkan masalah…"
   ],
   "Show less": [
     "Tampilkan lebih sedikit"
@@ -2583,20 +2865,32 @@ export default {
   "Show more": [
     "Tampilkan lebih banyak"
   ],
+  "Show options": [
+    "Tampilkan pilihan"
+  ],
   "Show technical details": [
     "Tampilkan detail teknis"
   ],
   "Showing %d of %d values.": [
-    ""
+    "Menampilkan %d dari %d nilai."
   ],
   "Showing all %d values.": [
-    ""
+    "Menampilkan seluruh %d nilai."
   ],
-  "Shrink existing logical volumes": [
-    "Perkecil volume logis yang sudah ada"
+  "Shrink if needed": [
+    "Perkecil jika diperlukan"
   ],
-  "Shrink existing partitions": [
-    "Perkecil partisi yang ada"
+  "Shrink logical volumes if needed and possible": [
+    "Perkecil logical volume jika diperlukan dan memungkinkan"
+  ],
+  "Shrink partitions if needed and possible": [
+    "Perkecil partisi jika diperlukan dan memungkinkan"
+  ],
+  "Shrunk from %s": [
+    "Diperkecil dari %s"
+  ],
+  "Shut down": [
+    "Matikan"
   ],
   "Signal strength": [
     "Kekuatan sinyal"
@@ -2604,11 +2898,11 @@ export default {
   "Size": [
     "Ukuran"
   ],
-  "Size modes": [
-    "Mode ukuran"
-  ],
   "Skip to content": [
     "Lewati ke konten"
+  ],
+  "Skip to terminal": [
+    "Langsung ke terminal"
   ],
   "Software": [
     "Perangkat Lunak"
@@ -2640,26 +2934,20 @@ export default {
   "Some existing logical volumes may be shrunk": [
     "Beberapa volume logis yang sudah ada mungkin akan diperkecil"
   ],
-  "Some existing partitions may be shrunk": [
-    "Beberapa partisi yang sudah ada mungkin akan diperkecil"
-  ],
-  "Some logical volumes may be deleted": [
-    "Beberapa volume logis mungkin akan dihapus"
-  ],
-  "Some logical volumes may be shrunk": [
-    "Beberapa volume logis mungkin akan diperkecil"
+  "Some logical volumes may be reduced if needed": [
+    "Beberapa logical volume dapat dikurangi jika diperlukan"
   ],
   "Some of the elements in your AutoYaST profile are not supported.": [
     "Beberapa elemen dalam profil AutoYaST Anda tidak didukung."
   ],
-  "Some partitions may be deleted": [
-    "Beberapa partisi mungkin dihapus"
-  ],
-  "Some partitions may be shrunk": [
-    "Beberapa partisi mungkin dapat diperkecil"
+  "Some partitions may be reduced if needed": [
+    "Beberapa partisi dapat dikurangi jika diperlukan"
   ],
   "Something went wrong": [
     "Ada yang tidak beres"
+  ],
+  "Space": [
+    "Spasi"
   ],
   "Spanning Tree Protocol (STP)": [
     "Spanning Tree Protocol (STP)"
@@ -2703,14 +2991,17 @@ export default {
   "Step %1$d of %2$d": [
     "Langkah %1$d dari %2$d"
   ],
+  "Stop using": [
+    "Berhenti menggunakan"
+  ],
   "Storage": [
     "Penyimpanan"
   ],
-  "Structure of the new system, including disks to use and additional devices like LVM volume groups.": [
-    "Struktur sistem baru, termasuk disk yang akan digunakan dan perangkat tambahan seperti grup volume LVM."
-  ],
   "Swap": [
     "Swap"
+  ],
+  "Swap partition": [
+    "Partisi swap"
   ],
   "Switch to a different mode": [
     "Beralih ke mode yang berbeda"
@@ -2733,11 +3024,11 @@ export default {
   "System will have no network connections": [
     "Sistem tidak akan memiliki koneksi jaringan"
   ],
-  "TPM sealing requires the new system to be booted directly on its first run.": [
-    "Penyegelan TPM mengharuskan sistem baru di-boot langsung pada saat pertama kali dijalankan."
-  ],
   "TPM sealing requires the new system to be booted directly.": [
     "Penyegelan TPM mengharuskan sistem baru untuk di-boot secara langsung."
+  ],
+  "Tab": [
+    "Tab"
   ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "Luangkan waktu untuk meninjau pengaturan instalasi di bawah ini dan sesuaikan bila diperlukan."
@@ -2748,8 +3039,8 @@ export default {
   "Target not found": [
     "Target tidak ditemukan"
   ],
-  "Temporary name that may change after reboot or network changes": [
-    "Nama sementara yang dapat berubah setelah mulai ulang atau perubahan jaringan"
+  "Technical details": [
+    "Rincian teknis"
   ],
   "Terminal": [
     "Terminal"
@@ -2760,14 +3051,29 @@ export default {
   "The LVM group '%1$s' will remain at %2$s": [
     "Grup LVM ‘%1$s’ akan tetap berada di %2$s"
   ],
+  "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
+    "Trusted Platform Module (TPM) akan memverifikasi integritas sistem pada setiap boot lalu mendekripsi informasi."
+  ],
   "The [language and region] settings for the product may offer more options to choose from.": [
     "Pengaturan [bahasa dan wilayah] untuk produk mungkin menawarkan lebih banyak opsi untuk dipilih."
+  ],
+  "The configuration cannot be applied": [
+    "Konfigurasi tidak dapat diterapkan"
+  ],
+  "The configuration is not valid to install the system": [
+    "Konfigurasi tidak valid untuk memasang sistem"
   ],
   "The configuration is read-only.": [
     "Konfigurasi ini bersifat hanya-baca."
   ],
-  "The configuration must be adapted to address the following issue:": [
-    "Konfigurasi harus disesuaikan untuk mengatasi masalah berikut:"
+  "The configuration must be adapted to address the following issue.": [
+    "Konfigurasi harus disesuaikan untuk mengatasi masalah berikut."
+  ],
+  "The configuration will be applied during installation with no expected data loss": [
+    "Konfigurasi akan diterapkan saat instalasi tanpa perkiraan kehilangan data"
+  ],
+  "The configuration will be applied during installation with potential data loss": [
+    "Konfigurasi akan diterapkan saat instalasi dengan potensi kehilangan data"
   ],
   "The configured LVM groups will remain at %s": [
     "Grup LVM yang telah dikonfigurasi akan tetap berada di %s"
@@ -2787,53 +3093,26 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "Konfigurasi saat ini akan dibuang untuk menerapkan pengaturan default produk baru."
   ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "Konfigurasi saat ini akan mengakibatkan upaya untuk membuat %1$s dari %2$s."
+  "The current data and logical volumes will be kept": [
+    "Data dan logical volume saat ini akan dipertahankan"
   ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "Konfigurasi saat ini akan mengakibatkan upaya untuk membuat %1$s dengan jumlah minimal %2$s."
+  "The current data and partitions will be kept": [
+    "Data dan partisi saat ini akan dipertahankan"
   ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "Konfigurasi saat ini akan mengakibatkan upaya untuk membuat %1$s dengan ukuran antara %2$s dan %3$s."
-  ],
-  "The current file system will be mounted at %s": [
-    "Sistem berkas saat ini akan di-mount di %s"
+  "The current data will be kept": [
+    "Data saat ini akan dipertahankan"
   ],
   "The current storage configuration has the following issue:": [
     "Konfigurasi penyimpanan saat ini memiliki masalah sebagai berikut:"
   ],
-  "The data is kept, but the current logical volumes will be resized as needed.": [
-    "Data dipertahankan, tetapi volume logis saat ini akan diubah ukurannya sesuai kebutuhan."
-  ],
-  "The data is kept, but the current partitions will be resized as needed.": [
-    "Data tetap dipertahankan, tetapi partisi saat ini akan diubah ukurannya sesuai kebutuhan."
-  ],
-  "The data is kept. Only the space not assigned to any logical volume will be used.": [
-    "Data dipertahankan. Hanya ruang yang tidak ditetapkan ke volume logis mana pun yang akan digunakan."
-  ],
-  "The data is kept. Only the space not assigned to any partition will be used.": [
-    "Data tetap dipertahankan. Hanya ruang yang tidak ditetapkan ke partisi mana pun yang akan digunakan."
-  ],
-  "The device cannot be shrunk:": [
-    "Perangkat tidak dapat dikecilkan:"
-  ],
   "The device does not exist or is no longer available.": [
     "Perangkat tersebut tidak ada atau sudah tidak tersedia lagi."
   ],
-  "The device will be formatted": [
-    "Perangkat akan diformat"
+  "The device will be formatted and mounted at %s.": [
+    "Perangkat akan diformat dan di-mount di %s."
   ],
-  "The device will be formatted as %1$s and mounted at %2$s": [
-    "Perangkat akan diformat sebagai %1$s dan di-mount di %2$s"
-  ],
-  "The device will be mounted": [
-    "Perangkat akan di-mount"
-  ],
-  "The device will be mounted at %s.": [
-    "Perangkat akan dipasang di %s."
-  ],
-  "The device will be used by the new system.": [
-    "Perangkat tersebut akan digunakan oleh sistem baru."
+  "The device will be formatted as %1$s and mounted at %2$s.": [
+    "Perangkat akan diformat sebagai %1$s dan di-mount di %2$s."
   ],
   "The disk is used for LVM": [
     "Disk digunakan untuk LVM"
@@ -2847,6 +3126,12 @@ export default {
   "The encryption password did not work": [
     "Kata sandi enkripsi tidak berfungsi"
   ],
+  "The existing %1$s file system will be mounted at %2$s.": [
+    "File system %1$s yang ada akan di-mount di %2$s."
+  ],
+  "The existing file system will be mounted at %s.": [
+    "File system yang ada akan di-mount di %s."
+  ],
   "The extension has been registered with key %s.": [
     "Ekstensi telah terdaftar dengan kunci %s."
   ],
@@ -2856,26 +3141,8 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "Berkas %s berisi catatan aktivitas penginstal sejauh ini, berguna untuk mendiagnosis masalah instalasi."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "Ukuran akhir dapat dibuat lebih besar untuk mengisi ruang kosong yang tersisa."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Langkah terakhir untuk mengonfigurasi Trusted Platform Module (TPM) agar dapat membuka perangkat yang dienkripsi secara otomatis selama booting pertama dari sistem yang baru. Agar dapat berfungsi, mesin harus melakukan booting secara langsung ke boot loader yang baru."
-  ],
-  "The following actions will be performed in the system during installation.": [
-    "Tindakan berikut akan dilakukan dalam sistem selama proses instalasi."
-  ],
-  "The following logical volume will be created": [
-    "Volume logis berikut akan dibuat"
-  ],
-  "The following partition will be created.": [
-    "Partisi berikut akan dibuat."
-  ],
-  "The following partition will be mounted.": [
-    "Partisi berikut akan di-mount."
-  ],
-  "The following partitions will be created or mounted": [
-    "Partisi-partisi berikut akan dibuat atau di-mount"
   ],
   "The initiator name cannot be blank": [
     "Nama inisiator tidak boleh kosong"
@@ -2889,14 +3156,20 @@ export default {
   "The logical volume will also be deleted": [
     "Volume logis juga akan dihapus"
   ],
+  "The loopback device cannot be a port": [
+    "Perangkat loopback tidak dapat menjadi port"
+  ],
   "The modal selector offers a simplified interface designed for quick and straightforward use, without overwhelming the user.": [
     "Pemilih mode menawarkan antarmuka yang disederhanakan yang dirancang untuk penggunaan cepat dan mudah, tanpa membingungkan pengguna."
   ],
   "The password is weak": [
     "Kata sandi ini lemah"
   ],
-  "The password will not be needed to boot and access the data if the TPM can verify the integrity of the system.": [
-    "Kata sandi tidak akan diperlukan untuk mem-boot dan mengakses data jika TPM dapat memverifikasi integritas sistem."
+  "The password will be requested only if TPM unlocking fails.": [
+    "Kata sandi hanya akan diminta jika pembukaan kunci TPM gagal."
+  ],
+  "The planned changes are different since you last reviewed them.": [
+    "Perubahan yang direncanakan berbeda sejak terakhir kali Anda meninjaunya."
   ],
   "The product is already registered. Hostname changes will not affect the hostname stored at the registration server.": [
     "Produk sudah terdaftar. Perubahan nama host tidak akan memengaruhi nama host yang tersimpan di server pendaftaran."
@@ -2904,47 +3177,23 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Produk tidak ditemukan di repositori sehingga tidak memungkinkan untuk melanjutkan instalasi."
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan jumlah RAM dalam sistem dan keberadaan sistem berkas yang terpisah untuk %2$s."
+  "The settings used the TPM, which is not available on this system.": [
+    "Pengaturan menggunakan TPM, yang tidak tersedia pada sistem ini."
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan jumlah RAM dalam sistem dan keberadaan sistem berkas yang terpisah untuk %2$s."
+  "The size of some existing partitions may be reduced, keeping their data.": [
+    "Ukuran beberapa partisi yang ada dapat dikurangi dengan tetap mempertahankan datanya."
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan jumlah RAM dalam sistem, penggunaan snapshot Btrfs, dan keberadaan sistem berkas yang terpisah untuk %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan jumlah RAM dalam sistem, penggunaan snapshot Btrfs, dan keberadaan sistem berkas yang terpisah untuk %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan keberadaan sistem berkas terpisah untuk %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan keberadaan sistem berkas terpisah untuk %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan penggunaan snapshot Btrfs dan keberadaan sistem berkas yang terpisah untuk %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Ukuran untuk %1$s akan disesuaikan secara dinamis berdasarkan penggunaan snapshot Btrfs dan keberadaan sistem berkas yang terpisah untuk %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "Ukuran untuk %s akan disesuaikan secara dinamis berdasarkan jumlah RAM yang tersedia di sistem dan penggunaan snapshot Btrfs."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "Ukuran untuk %s akan disesuaikan secara dinamis berdasarkan penggunaan snapshot Btrfs."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "Ukuran dikonfigurasi sebagai rentang antara %s dan %s, tetapi antarmuka ini tidak dapat menangani rentang dengan ukuran maksimum yang ditentukan."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "Ukuran harus berupa angka diikuti dengan satuan dalam bentuk GiB (pangkat 2) atau GB (pangkat 10)."
+  "The size of some existing volumes may be reduced, keeping their data.": [
+    "Ukuran beberapa volume yang ada dapat dikurangi dengan tetap mempertahankan datanya."
   ],
   "The software selection could not be loaded.": [
     "Pemilihan perangkat lunak tidak dapat dimuat."
   ],
-  "The storage configuration is valid (see result below) but uses elements not supported by this interface.": [
-    "Konfigurasi penyimpanan valid (lihat hasil di bawah) tetapi menggunakan elemen yang tidak didukung oleh antarmuka ini."
+  "The space will be available for the new system": [
+    "Ruang akan tersedia untuk sistem baru"
+  ],
+  "The storage configuration is correct and the installation can proceed, but it uses elements not supported by this interface.": [
+    "Konfigurasi penyimpanan sudah benar dan instalasi dapat dilanjutkan, tetapi menggunakan elemen yang tidak didukung oleh antarmuka ini."
   ],
   "The storage configuration uses elements not supported by this interface.": [
     "Konfigurasi penyimpanan menggunakan elemen yang tidak didukung oleh antarmuka ini."
@@ -2952,14 +3201,20 @@ export default {
   "The system is rebooting": [
     "Sistem sedang dimulai ulang"
   ],
+  "The system is shutting down": [
+    "Sistem sedang dimatikan"
+  ],
   "The system will boot to a command-line interface.": [
     "Sistem akan boot ke antarmuka baris perintah."
   ],
   "The terminal requires a larger screen size": [
     "Terminal memerlukan ukuran layar yang lebih besar"
   ],
-  "The whole device will be used for %s": [
-    "Seluruh perangkat akan digunakan untuk %s"
+  "Their data will be lost and their space will be freed.": [
+    "Datanya akan hilang dan ruangnya akan dibebaskan."
+  ],
+  "Then %1$s+%2$s+%3$s to move out.": [
+    "Kemudian tekan %1$s+%2$s+%3$s untuk keluar."
   ],
   "There are %s deactivated zFCP controllers.": [
     "Terdapat %s pengontrol zFCP yang dinonaktifkan."
@@ -2975,12 +3230,6 @@ export default {
   ],
   "There are unsaved changes. If you leave now, your changes will be lost.": [
     "Ada perubahan yang belum disimpan. Jika Anda keluar sekarang, perubahan Anda akan hilang."
-  ],
-  "There is %d destructive action planned": [
-    "Ada %d tindakan destruktif yang direncanakan"
-  ],
-  "There is %d destructive action planned affecting %s": [
-    "Ada %d tindakan destruktif yang direncanakan yang akan mempengaruhi %s"
   ],
   "There is a deactivated zFCP controller.": [
     "Terdapat pengontrol zFCP yang dinonaktifkan."
@@ -3003,8 +3252,14 @@ export default {
   "This license is not available in %s.": [
     "Lisensi ini tidak tersedia di %s."
   ],
+  "This logical volume cannot be made smaller.": [
+    "Logical volume ini tidak dapat diperkecil."
+  ],
   "This might be due to network connectivity.": [
     "Ini mungkin disebabkan oleh konektivitas jaringan."
+  ],
+  "This partition cannot be made smaller.": [
+    "Partisi ini tidak dapat diperkecil."
   ],
   "This pattern strikes a balance between clarity and efficiency: the modal keeps things lightweight for simple selections, while the full view supports deeper exploration and more complex actions, specially for users with tons of devices.": [
     "Polanya ini menyeimbangkan antara kejelasan dan efisiensi: mode ini menjaga kesederhanaan untuk pemilihan yang sederhana, sementara tampilan penuh mendukung eksplorasi yang lebih mendalam dan tindakan yang lebih kompleks, terutama untuk pengguna yang memiliki banyak perangkat."
@@ -3017,9 +3272,6 @@ export default {
   ],
   "This product does not provide desktop environments.": [
     "Produk ini tidak menyediakan lingkungan desktop."
-  ],
-  "This uses existing logical volumes at the volume group": [
-    "Ini menggunakan volume logis yang sudah ada pada grup volume"
   ],
   "This uses existing partitions at the disk": [
     "Ini menggunakan partisi yang sudah ada di disk"
@@ -3042,6 +3294,9 @@ export default {
   "Tmpfs": [
     "Tmpfs"
   ],
+  "To boot the system, some existing partition may be used if possible and additional new partitions may be created.": [
+    "Untuk mem-boot sistem, beberapa partisi yang sudah ada dapat digunakan jika memungkinkan dan partisi baru tambahan dapat dibuat."
+  ],
   "To change that name, visit [system] section settings before registering.": [
     "Untuk mengubah nama tersebut, buka pengaturan bagian [sistem] sebelum mendaftar."
   ],
@@ -3060,17 +3315,23 @@ export default {
   "Try to deactivate again": [
     "Coba nonaktifkan lagi"
   ],
+  "Trying to find more space by configuring more partitions to be deleted or shrunk.": [
+    "Mencoba menemukan lebih banyak ruang dengan mengonfigurasi lebih banyak partisi untuk dihapus atau diperkecil."
+  ],
   "Type": [
     "Jenis"
   ],
   "Type to filter the options, or to write a value of your own.": [
-    ""
+    "Ketik untuk memfilter pilihan atau memasukkan nilai Anda sendiri."
   ],
   "Type to filter the options.": [
-    ""
+    "Ketik untuk memfilter pilihan."
   ],
   "Unable to modify the settings": [
     "Tidak dapat mengubah pengaturan"
+  ],
+  "Unavailable": [
+    "Tidak tersedia"
   ],
   "Unexpected error": [
     "Kesalahan tak terduga"
@@ -3082,7 +3343,7 @@ export default {
     "Kesalahan tidak diketahui"
   ],
   "Unmanaged": [
-    ""
+    "Tidak dikelola"
   ],
   "Unsaved changes": [
     "Perubahan belum disimpan"
@@ -3090,65 +3351,23 @@ export default {
   "Unselect or activate them and try it again.": [
     "Batalkan pilihan atau aktifkan, lalu coba lagi."
   ],
-  "Unsupported AutoYaST elements": [
-    "Elemen AutoYaST tidak didukung"
-  ],
   "Unused space": [
     "Ruang tidak terpakai"
   ],
-  "Up to %s can be recovered by shrinking the device.": [
-    "Hingga %s dapat dipulihkan dengan mengecilkan perangkat."
+  "Up to %s may be freed": [
+    "Hingga %s dapat dibebaskan"
   ],
   "Update available disks and activate crypt devices": [
     "Perbarui disk yang tersedia dan aktifkan perangkat enkripsi"
   ],
-  "Use LVM volume group %s": [
-    "Gunakan grup volume LVM %s"
+  "Usage": [
+    "Penggunaan"
   ],
-  "Use RAID %s": [
-    "Gunakan RAID %s"
-  ],
-  "Use RAID %s for LVM and additional partitions": [
-    "Gunakan RAID %s untuk LVM dan partisi tambahan"
-  ],
-  "Use RAID %s for LVM, additional partitions and booting": [
-    "Gunakan RAID %s untuk menginstal dan mem-boot"
-  ],
-  "Use RAID %s for additional partitions": [
-    "Gunakan RAID %s untuk partisi tambahan"
-  ],
-  "Use RAID %s for additional partitions and booting": [
-    "Gunakan RAID %s untuk partisi tambahan dan booting"
-  ],
-  "Use RAID %s to configure boot partitions": [
-    "Gunakan RAID %s untuk mengonfigurasi partisi boot"
-  ],
-  "Use RAID %s to host LVM": [
-    "Gunakan RAID %s untuk meng-host LVM"
-  ],
-  "Use RAID %s to host LVM and boot": [
-    "Gunakan RAID %s untuk meng-host LVM dan boot"
-  ],
-  "Use RAID %s to install": [
-    "Gunakan RAID %s untuk memasang"
-  ],
-  "Use RAID %s to install and boot": [
-    "Gunakan RAID %s untuk menginstal dan mem-boot"
-  ],
-  "Use RAID %s to install and host LVM": [
-    "Gunakan RAID %s untuk memasang dan meng-host LVM"
-  ],
-  "Use RAID %s to install, host LVM and boot": [
-    "Gunakan RAID %s untuk memasang, meng-host LVM, dan mem-boot"
-  ],
-  "Use actions below to set up your devices or click %s to start from scratch with the default configuration.": [
-    "Gunakan tindakan di bawah ini untuk mengatur perangkat Anda atau klik %s untuk memulai dari awal dengan konfigurasi default."
+  "Use \"%s\"": [
+    "Gunakan \"%s\""
   ],
   "Use all available space": [
     "Gunakan seluruh ruang yang tersedia"
-  ],
-  "Use available space": [
-    "Gunakan ruang yang tersedia"
   ],
   "Use current %s": [
     "Gunakan %s saat ini"
@@ -3162,47 +3381,14 @@ export default {
   "Use device %s": [
     "Gunakan perangkat %s"
   ],
-  "Use disk %s": [
-    "Gunakan disk %s"
-  ],
-  "Use disk %s for LVM and additional partitions": [
-    "Gunakan disk %s untuk LVM dan partisi tambahan"
-  ],
-  "Use disk %s for LVM, additional partitions and booting": [
-    "Gunakan disk %s untuk LVM, partisi tambahan, dan booting"
-  ],
-  "Use disk %s for additional partitions": [
-    "Gunakan disk %s untuk partisi tambahan"
-  ],
-  "Use disk %s for additional partitions and booting": [
-    "Gunakan disk %s untuk partisi tambahan dan booting"
-  ],
-  "Use disk %s to configure boot partitions": [
-    "Gunakan disk %s untuk mengonfigurasi partisi boot"
-  ],
-  "Use disk %s to host LVM": [
-    "Gunakan disk %s untuk meng-host LVM"
-  ],
-  "Use disk %s to host LVM and boot": [
-    "Gunakan disk %s untuk meng-host LVM dan boot"
-  ],
-  "Use disk %s to install": [
-    "Gunakan disk %s untuk memasang"
-  ],
-  "Use disk %s to install and boot": [
-    "Gunakan disk %s untuk menginstal dan mem-boot"
-  ],
-  "Use disk %s to install and host LVM": [
-    "Gunakan disk %s untuk menginstal dan menghosting LVM"
-  ],
-  "Use disk %s to install, host LVM and boot": [
-    "Gunakan disk %s untuk memasang, meng-host LVM, dan mem-boot"
-  ],
   "Use for installation only": [
     "Hanya digunakan untuk pemasangan"
   ],
   "Use for the selected product too": [
     "Gunakan juga untuk produk yang dipilih"
+  ],
+  "Use if needed": [
+    "Gunakan jika diperlukan"
   ],
   "Use product's default NTP servers": [
     "Gunakan server NTP bawaan produk"
@@ -3216,20 +3402,14 @@ export default {
   "Use the 802.1ad protocol explicitly.": [
     "Gunakan protokol 802.1ad secara eksplisit."
   ],
-  "Use the RAID without partitions": [
-    "Gunakan RAID tanpa partisi"
-  ],
-  "Use the Trusted Platform Module (TPM) to decrypt automatically on each boot": [
-    "Gunakan Modul Platform Tepercaya (TPM) untuk mendekripsi secara otomatis pada setiap boot"
-  ],
-  "Use the disk without partitions": [
-    "Gunakan disk tanpa partisi"
-  ],
   "Use the system default (802.1Q).": [
     "Gunakan default sistem (802.1Q)."
   ],
   "Use the tabs to browse disks, RAID devices and LVM volume groups.": [
     "Gunakan tab untuk menelusuri disk, perangkat RAID, dan grup volume LVM."
+  ],
+  "Use the tabs to browse the available devices.": [
+    "Gunakan tab untuk menelusuri perangkat yang tersedia."
   ],
   "Use these same settings for the selected product": [
     "Gunakan pengaturan yang sama untuk produk yang dipilih"
@@ -3238,7 +3418,16 @@ export default {
     "Gunakan ini untuk mereproduksi instalasi ini nanti menggunakan antarmuka baris perintah penginstal atau mode tanpa pengawasan."
   ],
   "Used by": [
-    ""
+    "Digunakan oleh"
+  ],
+  "Used by the new system, keeping or deleting data.": [
+    "Digunakan oleh sistem baru, dengan mempertahankan atau menghapus data."
+  ],
+  "Used disk": [
+    "Disk yang digunakan"
+  ],
+  "Used for": [
+    "Digunakan untuk"
   ],
   "User name": [
     "Nama pengguna"
@@ -3269,9 +3458,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "Menggunakan tata letak keyboard %s"
-  ],
-  "Using [%s] keyboard layout": [
-    "Menggunakan tata letak keyboard [%s]"
   ],
   "Using a hashed password.": [
     "Menggunakan kata sandi yang dienkripsi."
@@ -3315,20 +3501,14 @@ export default {
   "Volume %s": [
     "Volume %s"
   ],
-  "Volume group %s": [
-    "Grup volume %s"
-  ],
-  "Volume group %s menu": [
-    "Menu grup volume %s"
+  "Volume group": [
+    "Volume group"
   ],
   "Volume group '%s' already exists. Enter a different name.": [
     "Grup volume ‘%s’ sudah ada. Masukkan nama yang berbeda."
   ],
   "Volume groups cannot be formatted": [
     "Grup volume tidak dapat diformat"
-  ],
-  "Volumes %s": [
-    "Volume %s"
   ],
   "WPA & WPA2 Personal": [
     "WPA & WPA2 Pribadi"
@@ -3342,11 +3522,11 @@ export default {
   "Wait until current operations are completed.": [
     "Tunggu hingga operasi saat ini selesai."
   ],
-  "Waiting for information about storage configuration": [
-    "Menunggu informasi tentang konfigurasi penyimpanan"
-  ],
   "Waiting for proposal": [
     "Menunggu proposal"
+  ],
+  "What will happen": [
+    "Yang akan terjadi"
   ],
   "When ready, click on the [install] button at the end of the page.": [
     "Saat siap, klik tombol [instal] di akhir halaman."
@@ -3366,14 +3546,14 @@ export default {
   "Yes": [
     "Ya"
   ],
-  "You can proceed to install with the current settings or you may want to discard the configuration and start from scratch with a simple one.": [
-    "Anda dapat melanjutkan untuk memasang dengan pengaturan saat ini atau Anda mungkin ingin membatalkan konfigurasi dan memulai dari awal dengan yang sederhana."
-  ],
   "You can reboot the machine to log in to the new system.": [
     "Anda dapat me-reboot mesin untuk masuk ke sistem baru."
   ],
   "You can safely close this window.": [
     "Anda dapat menutup jendela ini dengan aman."
+  ],
+  "You can safely reboot or shut down the system. No changes have been made to your disks, and your current installation setup will be canceled.": [
+    "Anda dapat memulai ulang atau mematikan sistem dengan aman. Tidak ada perubahan pada disk Anda, dan pengaturan instalasi saat ini akan dibatalkan."
   ],
   "You may want to discard the current settings and start from scratch with a simple configuration.": [
     "Anda mungkin ingin menghapus pengaturan saat ini dan memulai dari awal dengan konfigurasi sederhana."
@@ -3387,11 +3567,128 @@ export default {
   "You will connect to a public network without encryption. Your data may not be secure.": [
     "Anda akan terhubung ke jaringan publik tanpa enkripsi. Data Anda mungkin tidak aman."
   ],
+  "[%1$d logical volume]: %2$d may be shrunk and %3$d will be mounted.": [
+    "[%1$d logical volume]: %2$d dapat diperkecil dan %3$d akan di-mount."
+  ],
+  "[%1$d logical volume]: %2$d may be shrunk.": [
+    "[%1$d logical volume]: %2$d dapat diperkecil."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d may be shrunk.": [
+    "[%1$d logical volume]: %2$d akan dihapus dan %3$d dapat diperkecil."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d will be formatted.": [
+    "[%1$d logical volume]: %2$d akan dihapus dan %3$d akan diformat."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d will be mounted.": [
+    "[%1$d logical volume]: %2$d akan dihapus dan %3$d akan di-mount."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "[%1$d logical volume]: %2$d akan dihapus, %3$d dapat diperkecil, dan %4$d akan di-mount."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "[%1$d logical volume]: %2$d akan dihapus, %3$d akan diformat, dan %4$d dapat diperkecil."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "[%1$d logical volume]: %2$d akan dihapus, %3$d akan diformat, dan %4$d akan di-mount."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "[%1$d logical volume]: %2$d akan dihapus, %3$d akan diformat, %4$d dapat diperkecil, dan %5$d akan di-mount."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted.": [
+    "[%1$d logical volume]: %2$d akan dihapus."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted and %3$d may be shrunk.": [
+    "[%1$d logical volume]: %2$d akan diformat dan %3$d dapat diperkecil."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted and %3$d will be mounted.": [
+    "[%1$d logical volume]: %2$d akan diformat dan %3$d akan di-mount."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "[%1$d logical volume]: %2$d akan diformat, %3$d dapat diperkecil, dan %4$d akan di-mount."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted.": [
+    "[%1$d logical volume]: %2$d akan diformat."
+  ],
+  "[%1$d logical volume]: %2$d will be mounted.": [
+    "[%1$d logical volume]: %2$d akan di-mount."
+  ],
+  "[%1$d logical volume]: it may be shrunk.": [
+    "[%1$d logical volume]: semuanya dapat diperkecil."
+  ],
+  "[%1$d logical volume]: it will be deleted.": [
+    "[%1$d logical volume]: semuanya akan dihapus."
+  ],
+  "[%1$d logical volume]: it will be formatted.": [
+    "[%1$d logical volume]: semuanya akan diformat."
+  ],
+  "[%1$d logical volume]: it will be kept.": [
+    "[%1$d logical volume]: semuanya akan dipertahankan."
+  ],
+  "[%1$d logical volume]: it will be mounted.": [
+    "[%1$d logical volume]: semuanya akan di-mount."
+  ],
+  "[%1$d partition]: %2$d may be shrunk and %3$d will be mounted.": [
+    "[%1$d partisi]: %2$d dapat diperkecil dan %3$d akan di-mount."
+  ],
+  "[%1$d partition]: %2$d may be shrunk.": [
+    "[%1$d partisi]: %2$d dapat diperkecil."
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d may be shrunk.": [
+    "[%1$d partisi]: %2$d akan dihapus dan %3$d dapat diperkecil."
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be formatted.": [
+    "[%1$d partisi]: %2$d akan dihapus dan %3$d akan diformat."
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be mounted.": [
+    "[%1$d partisi]: %2$d akan dihapus dan %3$d akan di-mount."
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "[%1$d partisi]: %2$d akan dihapus, %3$d dapat diperkecil, dan %4$d akan di-mount."
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "[%1$d partisi]: %2$d akan dihapus, %3$d akan diformat, dan %4$d dapat diperkecil."
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "[%1$d partisi]: %2$d akan dihapus, %3$d akan diformat, dan %4$d akan di-mount."
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "[%1$d partisi]: %2$d akan dihapus, %3$d akan diformat, %4$d dapat diperkecil, dan %5$d akan di-mount."
+  ],
+  "[%1$d partition]: %2$d will be deleted.": [
+    "[%1$d partisi]: %2$d akan dihapus."
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d may be shrunk.": [
+    "[%1$d partisi]: %2$d akan diformat dan %3$d dapat diperkecil."
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d will be mounted.": [
+    "[%1$d partisi]: %2$d akan diformat dan %3$d akan di-mount."
+  ],
+  "[%1$d partition]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "[%1$d partisi]: %2$d akan diformat, %3$d dapat diperkecil, dan %4$d akan di-mount."
+  ],
+  "[%1$d partition]: %2$d will be formatted.": [
+    "[%1$d partisi]: %2$d akan diformat."
+  ],
+  "[%1$d partition]: %2$d will be mounted.": [
+    "[%1$d partisi]: %2$d akan di-mount."
+  ],
+  "[%1$d partition]: it may be shrunk.": [
+    "[%1$d partisi]: semuanya dapat diperkecil."
+  ],
+  "[%1$d partition]: it will be deleted.": [
+    "[%1$d partisi]: semuanya akan dihapus."
+  ],
+  "[%1$d partition]: it will be formatted.": [
+    "[%1$d partisi]: semuanya akan diformat."
+  ],
+  "[%1$d partition]: it will be kept.": [
+    "[%1$d partisi]: semuanya akan dipertahankan."
+  ],
+  "[%1$d partition]: it will be mounted.": [
+    "[%1$d partisi]: semuanya akan di-mount."
+  ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] aktif"
-  ],
-  "approx. %s": [
-    "sekitar %s"
   ],
   "at least %s": [
     "setidaknya %s"
@@ -3402,6 +3699,9 @@ export default {
   "default size for %s": [
     "ukuran default untuk %s"
   ],
+  "encrypted": [
+    "dienkripsi"
+  ],
   "iBFT": [
     "iBFT"
   ],
@@ -3411,17 +3711,11 @@ export default {
   "immutable Btrfs": [
     "Btrfs immutable"
   ],
-  "logical volume": [
-    "volume logis"
-  ],
-  "partition": [
-    "partisi"
-  ],
-  "reset to defaults": [
-    "kembalikan ke default"
-  ],
   "size for %s with the current settings": [
     "ukuran untuk %s dengan pengaturan saat ini"
+  ],
+  "unrecognized": [
+    "tidak dikenali"
   ],
   "zFCP": [
     "zFCP"

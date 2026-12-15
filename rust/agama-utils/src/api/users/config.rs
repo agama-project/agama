@@ -18,6 +18,8 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
+use std::fmt;
+
 use merge::Merge;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -26,7 +28,7 @@ use serde::{Deserialize, Serialize};
 ///
 /// Holds the user settings for the installation.
 #[derive(Clone, Debug, Default, Merge, Serialize, Deserialize, PartialEq, JsonSchema)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 #[schemars(rename = "users.Config")]
 pub struct Config {
     #[merge(strategy = merge::option::overwrite_none)]
@@ -47,11 +49,7 @@ impl Config {
     }
 
     pub fn to_api(&self) -> Option<Config> {
-        if self.root.is_none() && self.first_user.is_none() {
-            return None;
-        }
-
-        Some(self.clone())
+        (self != &Self::default()).then(|| self.clone())
     }
 
     pub fn is_empty(&self) -> bool {
@@ -71,7 +69,7 @@ impl Config {
 ///
 /// Holds the settings for the first user.
 #[derive(Clone, Debug, Default, Merge, Serialize, Deserialize, PartialEq, JsonSchema)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 #[schemars(title = "First user settings")]
 pub struct FirstUserConfig {
     /// First user's full name
@@ -109,8 +107,8 @@ impl FirstUserConfig {
 /// Represents a user password.
 ///
 /// It holds the password and whether it is a hashed or a plain text password.
-#[derive(Clone, Debug, Merge, Serialize, Deserialize, PartialEq, JsonSchema)]
-#[serde(rename_all = "camelCase")]
+#[derive(Clone, Merge, Serialize, Deserialize, PartialEq, JsonSchema)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct UserPassword {
     /// User password
     #[schemars(example = &"nots3cr3t")]
@@ -120,6 +118,27 @@ pub struct UserPassword {
     #[merge(strategy = merge::bool::overwrite_false)]
     #[serde(default)]
     pub hashed_password: bool,
+}
+
+impl fmt::Debug for UserPassword {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            password,
+            hashed_password,
+        } = self;
+
+        f.debug_struct("UserPassword")
+            .field(
+                "password",
+                &if password.is_empty() {
+                    ""
+                } else {
+                    "[FILTERED]"
+                },
+            )
+            .field("hashed_password", hashed_password)
+            .finish()
+    }
 }
 
 impl UserPassword {
@@ -162,7 +181,7 @@ impl StringOrList {
 ///
 /// Holds the settings for the root user.
 #[derive(Clone, Debug, Default, Merge, Serialize, Deserialize, PartialEq, JsonSchema)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 #[schemars(title = "Root authentication settings")]
 pub struct RootUserConfig {
     /// Root user password
@@ -347,5 +366,23 @@ mod test {
             ..Default::default()
         };
         assert!(!with_ssh_keys_config.is_empty());
+    }
+
+    #[test]
+    fn test_user_password_debug() {
+        let pass = UserPassword {
+            password: "supersecret".to_string(),
+            hashed_password: false,
+        };
+        let debug_output = format!("{:?}", pass);
+        assert!(debug_output.contains("password: \"[FILTERED]\""));
+        assert!(!debug_output.contains("supersecret"));
+
+        let empty_pass = UserPassword {
+            password: "".to_string(),
+            hashed_password: false,
+        };
+        let empty_debug = format!("{:?}", empty_pass);
+        assert!(empty_debug.contains("password: \"\""));
     }
 }

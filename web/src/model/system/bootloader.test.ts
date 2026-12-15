@@ -69,18 +69,4 @@ describe("bootloaderSystem", () => {
       expect(bootloaderSystem.isTpmAvailable(system, "grub2")).toBe(false);
     });
   });
-
-  describe("isBls", () => {
-    it("returns true for grub2-bls", () => {
-      expect(bootloaderSystem.isBls("grub2-bls")).toBe(true);
-    });
-
-    it("returns true for systemd-boot", () => {
-      expect(bootloaderSystem.isBls("systemd-boot")).toBe(true);
-    });
-
-    it("returns false for grub2", () => {
-      expect(bootloaderSystem.isBls("grub2")).toBe(false);
-    });
-  });
 });

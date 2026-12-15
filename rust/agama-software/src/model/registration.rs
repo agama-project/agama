@@ -298,7 +298,6 @@ impl Registration {
 /// the registration parameters like the product and version, the registration code,
 /// the e-mail, etc.
 /// [Registration] object.
-#[derive(Debug)]
 pub struct RegistrationBuilder {
     root_dir: Utf8PathBuf,
     product: String,
@@ -472,7 +471,7 @@ pub fn should_trust_certificate(
         security_srv
             .call(security::message::CheckCertificate::new(
                 certificate,
-                "registration_server",
+                "registration_server".to_string(),
             ))
             .await
     });

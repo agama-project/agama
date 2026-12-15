@@ -1,0 +1,78 @@
+/*
+ * Copyright (c) [2026] SUSE LLC
+ *
+ * All Rights Reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
+ * more details.
+ *
+ * You should have received a copy of the GNU General Public License along
+ * with this program; if not, contact SUSE LLC.
+ *
+ * To contact SUSE LLC about this file by physical or electronic mail, you may
+ * find current contact information at www.suse.com.
+ */
+
+import React from "react";
+import { Divider, Flex, FlexItem } from "@patternfly/react-core";
+import spacingStyles from "@patternfly/react-styles/css/utilities/Spacing/spacing";
+import Link from "~/components/core/Link";
+import { STORAGE as PATHS } from "~/routes/paths";
+import { generateEncodedPath } from "~/utils";
+import { _ } from "~/i18n";
+import type { Entry } from "~/components/storage/device-details/entry";
+import type { DetailsSubject } from "~/components/storage/shared/use-device-details";
+
+export type PlannedActionsProps = {
+  entry: Entry;
+  /** Where the entry is in the storage configuration, used to add its parts. */
+  subject: DetailsSubject;
+  /** Additional actions, shown right after the one for adding an item. */
+  extraActions?: React.ReactNode;
+};
+
+/**
+ * The actions on what the user planned for a device: adding a partition or
+ * logical volume, plus any extra actions given.
+ */
+export default function PlannedActions({ entry, subject, extraActions }: PlannedActionsProps) {
+  const isVolumeGroup = entry.isVolumeGroup;
+
+  const addPath = isVolumeGroup
+    ? generateEncodedPath(PATHS.volumeGroup.logicalVolume.add, { id: String(subject.index) })
+    : generateEncodedPath(PATHS.addPartition, {
+        collection: subject.collection,
+        index: String(subject.index),
+      });
+
+  const addLabel = isVolumeGroup ? _("Add logical volume") : _("Add partition");
+
+  return (
+    <Flex
+      direction={{ default: "column" }}
+      gap={{ default: "gapMd" }}
+      className={spacingStyles.mtSm}
+    >
+      <Divider />
+      <Flex
+        gap={{ default: "gapLg" }}
+        flexWrap={{ default: "wrap" }}
+        alignItems={{ default: "alignItemsCenter" }}
+      >
+        <FlexItem>
+          <Link to={addPath} keepQuery variant="link" isInline>
+            {addLabel}
+          </Link>
+        </FlexItem>
+        {extraActions && <FlexItem>{extraActions}</FlexItem>}
+      </Flex>
+    </Flex>
+  );
+}

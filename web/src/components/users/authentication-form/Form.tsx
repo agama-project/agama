@@ -190,6 +190,8 @@ type AuthenticationFormProps = {
  * - First user: optionally define a first user with admin privileges
  * - Root authentication: choose authentication mode (none, password, SSH key, or both)
  *
+ * After a successful submit, or when nothing changed, it leaves the page.
+ *
  * ## Patterns Used
  *
  * ### withFrozenQuery (see withFrozenQuery.tsx)
@@ -203,10 +205,8 @@ type AuthenticationFormProps = {
  * user was editing.
  *
  * ### useFormSubmit (see useFormSubmit.tsx)
- * Encapsulates the submit lifecycle for forms that stay mounted:
- * - Deferred form.reset() after submit (workaround for TanStack Form #1681)
- * - Success/info alert via refs + Subscribe (no extra re-renders)
- * - Clean > dirty transition tracking to hide alert when user edits again
+ * Encapsulates the submit lifecycle: the validation error alert, via refs +
+ * Subscribe (no extra re-renders), and server errors as form-level errors.
  *
  * ### Field validation
  * Stays in useAppForm's validators.onSubmitAsync where TanStack Form expects it.
@@ -222,7 +222,7 @@ function AuthenticationForm({ user, root }: AuthenticationFormProps) {
       const userConfig = buildUserConfig(values, fieldMeta, user);
       const rootConfig = buildRootAuthConfig(values, fieldMeta, root);
 
-      if (!userConfig && !rootConfig) return { noChanges: true };
+      if (!userConfig && !rootConfig) return;
 
       // Build patch explicitly to preserve undefined values (express deletions).
       // shake happens inside useUpdateConfig as it is a transport concern.
@@ -231,9 +231,11 @@ function AuthenticationForm({ user, root }: AuthenticationFormProps) {
         ...(rootConfig !== undefined && { root: rootConfig.root }),
       };
 
-      return updateConfig(patch)
-        .then(() => ({ patched: true as const }))
-        .catch(({ message }) => ({ error: message }));
+      try {
+        await updateConfig(patch);
+      } catch ({ message }) {
+        return message;
+      }
     },
   });
 
@@ -266,7 +268,7 @@ function AuthenticationForm({ user, root }: AuthenticationFormProps) {
           }
         </form.Subscribe>
 
-        {/* Success / no-changes / validation error alerts — managed by useFormSubmit */}
+        {/* Validation error alert, managed by useFormSubmit */}
         <AlertSubscribe form={form} />
 
         <FirstUserFields form={form} />

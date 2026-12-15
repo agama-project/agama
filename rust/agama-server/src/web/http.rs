@@ -129,7 +129,9 @@ pub async fn login_from_query(
 
 pub async fn logout(_claims: TokenClaims) -> Result<impl IntoResponse, AuthError> {
     let mut headers = HeaderMap::new();
-    let cookie = "agamaToken=deleted; HttpOnly; Expires=Thu, 01 Jan 1970 00:00:00 GMT".to_string();
+    let cookie =
+        "agamaToken=deleted; HttpOnly; SameSite=Strict; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+            .to_string();
     headers.insert(
         header::SET_COOKIE,
         cookie.parse().expect("could not build a valid cookie"),
@@ -147,10 +149,13 @@ pub async fn session(_claims: TokenClaims) -> Result<(), AuthError> {
 /// It is a session token (no expiration date) so it should be gone
 /// when the browser is closed.
 ///
+/// Do not set the "Secure" attribute because Agama does not encrypt
+/// connections to localhost.
+///
 /// See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie
 /// for further information.
 ///
 /// * `token`: authentication token.
 fn auth_cookie_from_token(token: &AuthToken) -> String {
-    format!("agamaToken={}; HttpOnly", token)
+    format!("agamaToken={}; HttpOnly; SameSite=Strict", token)
 }

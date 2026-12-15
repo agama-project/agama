@@ -3,6 +3,9 @@ export default {
     "plural-forms": (n) => n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2,
     "language": "uk"
   },
+  " (updated)": [
+    ""
+  ],
   "\"%s\"": [
     "\"%s\""
   ],
@@ -38,9 +41,6 @@ export default {
     "%1$s та [ще %2$d]",
     "%1$s та [ще %2$d]"
   ],
-  "%1$s at %2$s": [
-    "%1$s на %2$s"
-  ],
   "%1$s keyboard - %2$s timezone": [
     "%1$s розкладка - %2$s часова зона"
   ],
@@ -53,7 +53,7 @@ export default {
     "%1$s, як і раніше, міститиме групу LVM '%2$s' і будь-який розділ, необхідний для завантаження"
   ],
   "%1$s+%2$s+%3$s to move focus out": [
-    ""
+    "%1$s+%2$s+%3$s, щоб перемістити фокус"
   ],
   "%1$s, %2$s and [%3$d more]": [
     "%1$s, %2$s та [ще %3$d]",
@@ -61,7 +61,7 @@ export default {
     "%1$s, %2$s та [ще %3$d]"
   ],
   "%d Mb/s": [
-    ""
+    "%d Mb/s"
   ],
   "%d NTP server": [
     "%d NTP сервер",
@@ -91,6 +91,12 @@ export default {
   "%d entries added, %d invalid.": [
     "Додано %d записів, %d недійсних."
   ],
+  "%d entries added, %d not available, %d duplicates skipped.": [
+    "Додано %d записів, %d недоступно, %d дублікатів пропущено."
+  ],
+  "%d entries added, %d not available.": [
+    "Додано %d записів, %d недоступно."
+  ],
   "%d entries added.": [
     "Додано %d записів."
   ],
@@ -106,6 +112,12 @@ export default {
     "Доступний %d режим",
     "Доступно %d режими",
     "Доступно %d режимів"
+  ],
+  "%d more": [
+    "ще %d"
+  ],
+  "%d options available.": [
+    "%d варіантів доступно."
   ],
   "%d other mode available": [
     "Доступно %d інший режим",
@@ -123,11 +135,11 @@ export default {
   "%s (keep data)": [
     "%s (зберегти дані)"
   ],
-  "%s - %s": [
-    "%s - %s"
-  ],
   "%s Gb/s": [
-    ""
+    "%s Gb/s"
+  ],
+  "%s added but is invalid: %s. Select it to edit.": [
+    "Додано %s, але неправильних: %s. Виберіть їх, щоб редагувати."
   ],
   "%s added but is invalid: %s. Select to edit.": [
     "Додано %s, але неправильних: %s. Виберіть, щоб редагувати."
@@ -148,7 +160,7 @@ export default {
     "%s на порталі %s не існує або недоступний."
   ],
   "%s cannot be a port of itself": [
-    ""
+    "%s не може бути портом самого себе"
   ],
   "%s disk": [
     "Диск %s"
@@ -156,14 +168,23 @@ export default {
   "%s entries": [
     "%s записів"
   ],
+  "%s file system: [it will be deleted and its data lost].": [
+    ""
+  ],
   "%s has been registered with below information.": [
     "%s було зареєстровано з наведеною нижче інформацією."
   ],
   "%s honors the browser and system preferences": [
     "%s враховує налаштування браузера та системи"
   ],
+  "%s is already selected.": [
+    "%s вже обрано."
+  ],
   "%s is invalid: %s": [
     "%s є недійсним: %s"
+  ],
+  "%s is not available.": [
+    "%s недоступний."
   ],
   "%s logo": [
     "Логотип %s"
@@ -171,11 +192,14 @@ export default {
   "%s moved to input for editing.": [
     "%s переміщено до поля введення для редагування."
   ],
+  "%s moved to the text box for editing.": [
+    "%s переміщено до текстового поля для редагування."
+  ],
   "%s removed.": [
     "%s вилучено."
   ],
   "%s shown in the list of options.": [
-    ""
+    "%s показано у списку варіантів."
   ],
   "%s task active": [
     "%s завдання активне",
@@ -186,11 +210,6 @@ export default {
     "%s буде створено як логічний том",
     "%s будуть створені як логічні томи",
     "%s будуть створені як логічні томи"
-  ],
-  "%s will be created as a partition": [
-    "%s буде створено як розділ",
-    "%s буде створено як розділи",
-    "%s буде створено як розділи"
   ],
   "%s will still contain the configured LVM groups and any partition needed to boot": [
     "%s все ще буде містити налаштовані групи LVM і будь-який розділ, необхідний для завантаження"
@@ -207,6 +226,9 @@ export default {
   "(optional)": [
     "(не обов'язково)"
   ],
+  "(port of %s)": [
+    "(порт із %s)"
+  ],
   "(step %s of %s)": [
     "(крок %s з %s)"
   ],
@@ -221,57 +243,11 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "Для %3$s буде створено розділ %1$s розміром %2$s, якщо це можливо"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "Для %3$s буде створено розділ %1$s розміром щонайменше %2$s, якщо це можливо"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "Для %4$s буде створено розділ %1$s розміром від %2$s до %3$s, якщо це можливо"
-  ],
-  "A file system will be used for the whole device": [
-    "Файлову систему буде використано для всього пристрою"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "Для нового розділу %2$s буде використано типовий мінімальний розмір %1$s"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "Для нового розділу %2$s буде використано %1$s"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "Для нового розділу %3$s буде використано типовий діапазон розмірів між %1$s і %2$s"
-  ],
-  "A logical volume may be deleted": [
-    "Логічний том можна видалити"
-  ],
-  "A logical volume may be shrunk": [
-    "Логічний том можна зменшити"
-  ],
-  "A logical volume will be deleted": [
-    "Логічний том буде видалений"
-  ],
-  "A new logical volume will be created for %s": [
-    "Для %s буде створено новий логічний том",
-    "Для %s будуть створені нові логічні томи",
-    "Для %s будуть створені нові логічні томи"
-  ],
-  "A new partition will be created for %s": [
-    "Для %s буде створено новий розділ",
-    "Для %s будуть створені нові розділи",
-    "Для %s будуть створені нові розділи"
-  ],
-  "A partition may be deleted": [
-    "Розділ може бути видалений"
-  ],
-  "A partition may be shrunk": [
-    "Розділ може бути зменшений"
-  ],
-  "A partition will be deleted": [
-    "Розділ буде видалений"
-  ],
   "Accept": [
     "Прийняти"
+  ],
+  "Accepted licenses": [
+    "Дозволені ліцензії"
   ],
   "Action": [
     "Дія"
@@ -323,9 +299,6 @@ export default {
   "Add LVM volume group": [
     "Додати групу томів LVM"
   ],
-  "Add a partition or mount an existing one": [
-    "Додати розділ або змонтувати наявний"
-  ],
   "Add connection": [
     "Додати з'єднання"
   ],
@@ -334,12 +307,6 @@ export default {
   ],
   "Add logical volume": [
     "Додати логічний том"
-  ],
-  "Add or use logical volume": [
-    "Додати або скористатись логічним томом"
-  ],
-  "Add or use partition": [
-    "Створити або використати розділ"
   ],
   "Additional CHAP authentication performed by the initiator": [
     "Додаткова аутентифікація CHAP, що виконується ініціатором"
@@ -356,9 +323,6 @@ export default {
   "Address and gateway assigned from the network": [
     "Адреса та шлюз, призначені мережею"
   ],
-  "Adjust the settings below to make the new system fit into the available space.": [
-    "Відрегулюйте наведені нижче налаштування, щоб нова система вписувалася в наявний простір."
-  ],
   "Administrator account": [
     "Обліковий запис адміністратора"
   ],
@@ -367,12 +331,6 @@ export default {
   ],
   "All background tasks completed": [
     "Усі фонові завдання виконано"
-  ],
-  "All content not configured to be mounted will be deleted": [
-    "Весь вміст, не налаштований на монтування, буде видалений"
-  ],
-  "All content will be deleted": [
-    "Весь вміст буде видалений"
   ],
   "All fields are required.": [
     "Всі поля обов'язкові."
@@ -386,11 +344,8 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Усі наявні контролери zFCP вже активовано."
   ],
-  "Allow growing": [
-    "Дозволити зростання"
-  ],
-  "Allow shrinking": [
-    "Дозволити стиснення"
+  "All values removed.": [
+    "Всі значення вилучено."
   ],
   "Already using all available devices": [
     "Вже використані всі наявні пристрої"
@@ -398,33 +353,33 @@ export default {
   "Already using all available disks": [
     "Вже використані всі наявні диски"
   ],
-  "An existing logical volume will be used for %s": [
-    "Для %s буде використано наявний логічний том",
-    "Для %s будуть використані наявні логічні томи",
-    "Для %s будуть використані наявні логічні томи"
-  ],
-  "An existing partition will be used for %s": [
-    "Для %s буде використано наявний розділ",
-    "Для %s будуть використані наявні розділи",
-    "Для %s будуть використані наявні розділи"
-  ],
   "Any existing data on %s will be destroyed when installation begins.": [
     "Усі наявні дані на %s будуть видалені після початку встановлення."
-  ],
-  "Any existing logical volume will be removed and all data in the volume group will be lost.": [
-    "Усі наявні логічні томи будуть видалені, а всі дані в групі томів будуть втрачені."
-  ],
-  "Any existing partition will be removed and all data in the disk will be lost.": [
-    "Всі розділи буде видалено, а всі дані на диску буде втрачено."
-  ],
-  "Any partition needed to boot will be configured.": [
-    "Усі розділи, необхідні для завантаження, буде налаштовано."
   ],
   "Appearance": [
     "Вигляд"
   ],
+  "Applying the configuration will take [%d action] during final installation, [with potential data loss].": [
+    "",
+    "",
+    ""
+  ],
+  "Applying the configuration will take [%d action] during final installation, with no expected data loss.": [
+    "",
+    "",
+    ""
+  ],
   "As required by the logical volumes": [
     "Відповідно до вимог логічних томів"
+  ],
+  "Assign %1$s to %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the RAID %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the disk %2$s instead": [
+    ""
   ],
   "At least one DNS search domain is required": [
     "Потрібен принаймні один домен для пошуку DNS"
@@ -449,12 +404,6 @@ export default {
   ],
   "At least one bridge port is required": [
     "Потрібен принаймні один порт-міст"
-  ],
-  "At least one logical volume will be deleted": [
-    "Буде видалено принаймні один логічний том"
-  ],
-  "At least one partition will be deleted": [
-    "Принаймні один розділ буде видалено"
   ],
   "Authentication": [
     "Аутентифікація"
@@ -489,23 +438,20 @@ export default {
   "Back": [
     "Назад"
   ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "На основі обсягу оперативної пам'яті в системі, для %3$s буде заплановано розділ %1$s розміром %2$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "На основі обсягу оперативної пам'яті в системі, для %3$s буде заплановано розділ %1$s розміром не менше %2$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Виходячи з обсягу оперативної пам'яті в системі, для %4$s буде заплановано розділ %1$s розміром від %2$s до %3$s"
-  ],
   "Based on the mount point": [
     "Залежно від точки монтування"
   ],
   "Bcachefs": [
     "Bcachefs"
   ],
-  "Before %s": [
-    "До %s"
+  "Bear in mind that using Btrfs snapshots results in a bigger auto-calculated size of the partition for %s.": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for '%s' is influenced by the amount of RAM in the system": [
+    ""
   ],
   "Below %s devices are offline and cannot be formatted.": [
     "Нижче показано %s пристроїв, що не підключені до мережі і не можуть бути відформатовані."
@@ -533,6 +479,9 @@ export default {
   ],
   "Bond ports": [
     "Порти прив'язки"
+  ],
+  "Boot disk: [auto]": [
+    ""
   ],
   "Boot options": [
     "Параметри завантаження"
@@ -600,9 +549,6 @@ export default {
   "Cancel connection": [
     "Скасувати з'єднання"
   ],
-  "Cannot apply configuration": [
-    "Неможливо застосувати конфігурацію"
-  ],
   "Cannot be changed in remote installation": [
     "Неможливо змінити під час віддаленого встановлення"
   ],
@@ -621,13 +567,13 @@ export default {
   "Change Language": [
     "Змінити мову"
   ],
+  "Change boot options": [
+    "Змінити параметри завантаження"
+  ],
   "Change desktop": [
     "Змінити робочий стіл",
     "Змінити робочі столи",
     "Змінити робочі столи"
-  ],
-  "Change device menu": [
-    "Меню зміни пристрою"
   ],
   "Change filters and try again.": [
     "Змініть фільтри та спробуйте ще раз."
@@ -647,38 +593,23 @@ export default {
   "Change product or mode": [
     "Змінити продукт або режим"
   ],
-  "Change the device to configure": [
-    "Змініть пристрій для налаштування"
-  ],
-  "Change the device to create %s": [
-    "Змініть пристрій для створення %s"
-  ],
-  "Change the device to format as %s": [
-    "Змініть пристрій для форматування як %s"
-  ],
-  "Change the device to install the system": [
-    "Змініть пристрій для встановлення системи"
-  ],
-  "Change the file system or mount point": [
-    "Змінити файлову систему або точку монтування"
+  "Change the partitions or adjust its size limits.": [
+    ""
   ],
   "Change to %s": [
     "Змінити на %s"
   ],
-  "Change volume group menu": [
-    "Змінити меню групи томів"
-  ],
   "Changes could not be applied": [
     "Зміни не вдалося застосувати"
   ],
-  "Changes in these settings will immediately update the 'Result' section below.": [
-    "Зміни в цих налаштуваннях негайно оновлять розділ «Результат» нижче."
-  ],
-  "Changes successfully applied": [
-    "Зміни успішно застосовано"
+  "Changing the partitions or adjusting its size limits.": [
+    ""
   ],
   "Changing the product will reset your current settings.": [
     "Зміна продукту призведе до скидання ваших поточних налаштувань."
+  ],
+  "Changing the way the partitions are distributed on the different disks.": [
+    ""
   ],
   "Channel": [
     "Канал"
@@ -702,12 +633,16 @@ export default {
     "Виберіть режим"
   ],
   "Choose a product": [
-    "Виберіть продукт",
-    "Виберіть із %d доступних продуктів",
-    "Виберіть із %d доступних продуктів"
+    "Виберіть продукт"
   ],
   "Choose a volume group to define logical volumes": [
     "Виберіть групу томів, щоб задати логічні томи"
+  ],
+  "Choose devices or enter their names.": [
+    "Виберіть пристрої або вкажіть їхні назви."
+  ],
+  "Choose from %d available products": [
+    "Оберіть один із %d доступних продуктів"
   ],
   "Choose whether to enable the root account.": [
     "Виберіть, чи потрібно ввімкнути обліковий запис root."
@@ -717,6 +652,9 @@ export default {
   ],
   "Chosen by name": [
     "Вибрано за назвою"
+  ],
+  "Clear all": [
+    "Очистити все"
   ],
   "Clear all filters": [
     "Очистити всі фільтри"
@@ -741,6 +679,9 @@ export default {
   ],
   "Configuration from the network plus static addresses and gateway": [
     "Налаштування через мережу, а також статичні адреси та шлюз"
+  ],
+  "Configuration pre-scripts have been executed and may have modified your system. You can reboot or shut down, but any changes made by these scripts will not be undone.": [
+    "Скрипти попередньої конфігурації вже виконано, і вони, можливо, внесли зміни до вашої системи. Ви можете перезавантажити систему або вимкнути її, але зміни, внесені цими скриптами, не будуть скасовані."
   ],
   "Configuration read from the iSCSI Boot Firmware Table (iBFT). Initiator cannot be changed.": [
     "Конфігурація зчитана з таблиці iSCSI Boot Firmware Table (iBFT). Ініціатор не може бути змінений."
@@ -768,6 +709,9 @@ export default {
   ],
   "Configure the Network Time Protocol (NTP) servers used to set the system date and time.": [
     "Налаштуйте сервери протоколу синхронізації часу (NTP), які використовуються для встановлення системної дати та часу."
+  ],
+  "Configure whether to delete or shrink partitions": [
+    ""
   ],
   "Configure zFCP": [
     "Налаштувати zFCP"
@@ -820,7 +764,7 @@ export default {
     "Вкладки підключених пристроїв"
   ],
   "Connecting": [
-    "З'єднання"
+    "З'єднуємо"
   ],
   "Connection failed": [
     "Збій підключення"
@@ -840,6 +784,9 @@ export default {
   "Connection not found or lost": [
     "З'єднання не знайдено або втрачено"
   ],
+  "Consider adjusting one or several of the following aspects.": [
+    ""
+  ],
   "Content": [
     "Вміст"
   ],
@@ -849,17 +796,23 @@ export default {
   "Contrast": [
     "Контраст"
   ],
+  "Controller": [
+    "Контро́лер"
+  ],
+  "Copied": [
+    "Скопійовано"
+  ],
+  "Copy to clipboard": [
+    "Скопіювати в буфер обміну"
+  ],
   "Copy to the clipboard": [
     "Скопіювати в буфер обміну"
   ],
-  "Could not authenticate against the server.": [
-    "Не вдалося виконати автентифікацію на сервері."
+  "Could not authenticate against the server": [
+    "Не вдалося виконати автентифікацію на сервері"
   ],
   "Could not log in": [
     "Не вдалося увійти"
-  ],
-  "Create LVM volume group %s": [
-    "Створити групу томів LVM %s"
   ],
   "Create LVM volume group on %s": [
     "Створити групу томів LVM на %s"
@@ -874,7 +827,7 @@ export default {
     "Створити ще одну групу томів LVM на %s"
   ],
   "Ctrl": [
-    ""
+    "Ctrl"
   ],
   "Curated sets of packages for common use cases and features to extend the system.": [
     "Підібрані набори пакетів для типових випадків використання та функцій для розширення можливостей системи."
@@ -882,23 +835,23 @@ export default {
   "Current": [
     "Поточне"
   ],
-  "Current %s": [
-    "Поточна %s"
-  ],
   "Current content": [
     "Поточний вміст"
-  ],
-  "Current logical volumes will be kept": [
-    "Поточні логічні томи будуть збережені"
-  ],
-  "Current partitions will be kept": [
-    "Поточні розділи буде збережено"
   ],
   "Current selection": [
     "Поточний вибір"
   ],
   "Custom": [
     "По-своєму"
+  ],
+  "Customize how the disk will be used": [
+    ""
+  ],
+  "Customize how the system will use this disk, any current content may be affected.": [
+    ""
+  ],
+  "Customize how this disk will be used, existing partitions can be deleted or reduced to make space for the new system or can be used by it.": [
+    ""
   ],
   "DASD": [
     "DASD"
@@ -933,6 +886,12 @@ export default {
   "Data collection may take a while. The download will start automatically once the file is ready.": [
     "Збір даних може зайняти деякий час. Завантаження почнеться автоматично, щойно файл буде готовий."
   ],
+  "Data will be kept, up to %s may be freed for new logical volumes.": [
+    ""
+  ],
+  "Data will be kept, up to %s may be freed for new partitions.": [
+    ""
+  ],
   "Deactivate": [
     "Деактивувати"
   ],
@@ -954,9 +913,6 @@ export default {
   "Default selection": [
     "Типовий вибір"
   ],
-  "Define a custom size": [
-    "Вказати власний розмір"
-  ],
   "Define a new LVM on the disk": [
     "Задати новий LVM на диску"
   ],
@@ -969,11 +925,14 @@ export default {
   "Define more file system settings": [
     "Задати додаткові параметри файлової системи"
   ],
+  "Define some partitions to be created, mounted or formatted during instalation, or set the device to be formatted with no partitions.": [
+    ""
+  ],
+  "Define the logical volumes, existing volumes can be deleted or reduced to make space for the new system or can be used by it.": [
+    ""
+  ],
   "Delete": [
     "Вилучити"
-  ],
-  "Delete current content": [
-    "Видалити поточний вміст"
   ],
   "Delete existing data and install %s?": [
     "Видалити наявні дані та встановити %s?"
@@ -995,9 +954,6 @@ export default {
   ],
   "Device": [
     "Пристрій"
-  ],
-  "Device %s menu": [
-    "Меню пристрою %s"
   ],
   "Device MAC address": [
     "MAC-адреса пристрою"
@@ -1025,9 +981,6 @@ export default {
   ],
   "Discard changes": [
     "Скасувати зміни"
-  ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Відмовтеся від максимального розміру і продовжте роботу зі спрощеною конфігурацією"
   ],
   "Disconnect": [
     "Роз'єднати"
@@ -1081,7 +1034,13 @@ export default {
     "Не використовувати"
   ],
   "Down arrow for options, Enter to add": [
-    ""
+    "Стрілка вниз — для перегляду варіантів, клавіша Enter — для додавання"
+  ],
+  "Down arrow for options, Enter to add, Delete to remove, arrow keys to navigate": [
+    "Стрілка вниз — для перегляду варіантів, клавіша Enter — для додавання, клавіша Delete — для видалення, клавіші зі стрілками — для навігації"
+  ],
+  "Down arrow opens the list of options.": [
+    "Стрілка вниз відкриває список варіантів."
   ],
   "Download configuration": [
     "Завантажити конфігурацію"
@@ -1140,14 +1099,8 @@ export default {
   "Edit connection settings": [
     "Змінити налаштування з'єднання"
   ],
-  "Edit volume group": [
-    "Змінити групу томів"
-  ],
   "Email": [
     "Електронна пошта"
-  ],
-  "Empty LVM volume group %s": [
-    "Очистити групу томів LVM %s"
   ],
   "Enable mutual verification": [
     "Увімкнути взаємну перевірку"
@@ -1161,29 +1114,17 @@ export default {
   "Encapsulation protocol": [
     "Протокол інкапсуляції"
   ],
-  "Encrypt the system": [
-    "Зашифрувати систему"
-  ],
-  "Encrypted Device": [
-    "Зашифрований пристрій"
+  "Encrypt the information, the password will be requested on each boot": [
+    ""
   ],
   "Encryption": [
     "Шифрування"
   ],
-  "Encryption Password": [
-    "Пароль шифрування"
+  "Encryption password": [
+    "Пароль для шифрування"
   ],
-  "Encryption is disabled": [
-    "Шифрування вимкнено"
-  ],
-  "Encryption is enabled": [
-    "Шифрування увімкнено"
-  ],
-  "Encryption is enabled using TPM unlocking": [
-    "Шифрування увімкнено за допомогою розблокування TPM"
-  ],
-  "Encryption settings": [
-    "Налаштування шифрування"
+  "Enter": [
+    "Enter"
   ],
   "Enter a hostname value.": [
     "Введіть значення імені хоста."
@@ -1200,35 +1141,41 @@ export default {
   "Enter a server URL": [
     "Введіть URL сервера"
   ],
-  "Enter or Tab to add": [
-    "Натисніть Enter або Tab, щоб додати"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Натисніть Enter або Tab, щоб додати, Backspace або Delete, щоб видалити, клавіші зі стрілками для навігації"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Натисніть Enter або Tab, щоб додати, Backspace або Delete, щоб видалити, клавіші зі стрілками для переходу між записами, Escape для виходу"
-  ],
   "Enter removes every value, Left arrow goes back to the text box.": [
-    ""
+    "Клавіша «Enter» видаляє всі значення, стрілка вліво повертає курсор у текстове поле."
   ],
   "Enter selects or deselects an option, Escape closes the list.": [
-    ""
+    "Клавіша Enter вмикає або вимикає вибір опції, а клавіша Escape закриває список."
   ],
   "Enter shows a chosen value in the list or takes a written one back to the text box, Delete removes it, arrow keys move between values.": [
-    ""
+    "Клавіша «Enter» вводить вибране значення зі списку або повертає введене значення у текстове поле, клавіша «Delete» видаляє його, а клавіші зі стрілками дозволяють переходити між значеннями."
   ],
   "Enter shows a value in the list, Delete removes it, arrow keys move between values.": [
-    ""
+    "Клавіша «Enter» відображає значення зі списку, клавіша «Delete» видаляє його, а клавіші зі стрілками дозволяють переходити між значеннями."
   ],
   "Enter shows or hides the remaining values.": [
-    ""
+    "Натисніть клавішу Enter, щоб показати або приховати решту значень."
+  ],
+  "Enter takes a value back to the text box, Delete removes it, arrow keys move between values.": [
+    "Клавіша Enter повертає значення у текстове поле, клавіша Delete видаляє його, а клавіші зі стрілками дозволяють переходити між значеннями."
+  ],
+  "Enter to add": [
+    "Натисніть Enter, щоб додати"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate": [
+    "Натисніть Enter, щоб додати, Backspace або Delete — щоб видалити, клавіші зі стрілками — для навігації"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
+    "Натисніть Enter, щоб додати, Backspace або Delete — щоб видалити, клавіші зі стрілками — для переходу між записами, Escape — щоб вийти"
   ],
   "Ethernet": [
     "Ethernet"
   ],
   "ExFAT": [
     "ExFAT"
+  ],
+  "Exit installation": [
+    "Вихід з програми встановлення"
   ],
   "Expand if possible": [
     "Розгорнути, якщо можливо"
@@ -1294,12 +1241,6 @@ export default {
   "Final layout": [
     "Кінцевий варіант"
   ],
-  "Final structure of the system after installation.": [
-    "Остаточна структура системи після встановлення."
-  ],
-  "Find space in %s": [
-    "Знайти місце в %s"
-  ],
   "Fix invalid settings before starting the installation.": [
     "Виправте неправильні налаштування перед початком встановлення."
   ],
@@ -1315,23 +1256,14 @@ export default {
   "Format": [
     "Формат"
   ],
-  "Format RAID %s": [
-    "Форматувати RAID-масив %s"
-  ],
   "Format device %s": [
     "Форматувати пристрій %s"
-  ],
-  "Format disk %s": [
-    "Форматувати диск %s"
   ],
   "Format now": [
     "Форматувати"
   ],
   "Format selected devices?": [
     "Відформатувати обрані пристрої?"
-  ],
-  "Format the whole device or mount an existing file system": [
-    "Відформатувати весь пристрій або змонтувати наявну файлову систему"
   ],
   "Formatted": [
     "Відформатовано"
@@ -1345,9 +1277,6 @@ export default {
   "Forward delay must be between 4 and 30 seconds": [
     "Затримка на вході повинна становити від 4 до 30 секунд"
   ],
-  "Full Disk Encryption (FDE) allows to protect the information stored at the new file systems, including data, programs, and system files.": [
-    "Повнодискове шифрування (FDE) дає змогу захистити інформацію, що зберігається на нових файлових системах, включно з даними, програмами та системними файлами."
-  ],
   "Full name": [
     "Повне ім'я"
   ],
@@ -1356,9 +1285,6 @@ export default {
   ],
   "Gateway": [
     "Шлюз"
-  ],
-  "Go to [installation] summary.": [
-    "Перейти до підсумків [встановлення]."
   ],
   "Go to iSCSI": [
     "Перейти до iSCSI"
@@ -1416,6 +1342,9 @@ export default {
   "Hostnames, IP addresses, or fully qualified domain names (FQDNs). E.g., pool.ntp.org": [
     "Назви хостів, IP-адреси або повні доменні імена (FQDN). Наприклад, pool.ntp.org"
   ],
+  "I have read and accept the %s": [
+    "Я ознайомився(лася) та погоджуюся з %s"
+  ],
   "I have read and accept the [license] for %s": [
     "Я прочитав і приймаю [license] на %s"
   ],
@@ -1470,13 +1399,33 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Якщо Ви не впевнені, скасуйте та перегляньте налаштування [storage]."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
     "Якщо Ви хочете вимкнути цю перевірку, вкажіть \"inst.ay_check=0\" у командному рядку ядра"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Містить %1$d додатковий шаблон. Потрібно %2$s",
     "Містить %1$d додаткових шаблона. Потрібно %2$s",
     "Містить %1$d додаткових шаблонів. Потрібно %2$s"
+  ],
+  "Includes a non-destructive reduction of %1$d partition and logical volume affecting %2$s.": [
+    "",
+    "",
+    ""
+  ],
+  "Includes a non-destructive reduction of %d logical volume.": [
+    "",
+    "",
+    ""
+  ],
+  "Includes a non-destructive reduction of %d partition and logical volume.": [
+    "",
+    "",
+    ""
+  ],
+  "Includes a non-destructive reduction of %d partition.": [
+    "",
+    "",
+    ""
   ],
   "Increase font size": [
     "Збільшити розмір шрифту"
@@ -1511,9 +1460,6 @@ export default {
   "Installation complete": [
     "Встановлення завершено"
   ],
-  "Installation devices": [
-    "Пристрої встановлення"
-  ],
   "Installation failed": [
     "Помилка встановлення"
   ],
@@ -1537,6 +1483,9 @@ export default {
   ],
   "Installing a broken package affects system stability and is a big security risk!": [
     "Встановлення пошкоджених пакунків впливає на стабільність системи і є великим ризиком для безпеки!"
+  ],
+  "Installing into another disk or distributing the partitions over several disks.": [
+    ""
   ],
   "Interface": [
     "Інтерфейс"
@@ -1616,15 +1565,6 @@ export default {
   "It is chosen for the LVM group '%s'": [
     "Його обрано для групи LVM '%s'"
   ],
-  "It is not possible to allocate space for %s.": [
-    "Неможливо виділити простір для %s."
-  ],
-  "It is not possible to allocate space for the boot partition and for %s.": [
-    "Неможливо виділити простір для завантажувального розділу і для %s."
-  ],
-  "It is not possible to install the system with the current configuration. Adjust the settings below.": [
-    "Неможливо встановити систему з поточною конфігурацією. Налаштуйте параметри нижче."
-  ],
   "It is offline and must be activated before formatting it.": [
     "Пристрій офлайн, перед форматуванням його необхідно активувати."
   ],
@@ -1671,10 +1611,7 @@ export default {
     "Мова і регіон"
   ],
   "Left arrow reaches the %d values already added.": [
-    ""
-  ],
-  "Let the installer propose a sensible size": [
-    "Дозволити інсталятору запропонувати розумний розмір"
+    "Стрілка вліво переходить до %d значень, які вже додано."
   ],
   "Let the installer set the size": [
     "Дозволити інсталятору встановити розмір"
@@ -1695,10 +1632,10 @@ export default {
     "Світла колірна гама"
   ],
   "Link": [
-    ""
+    "З'єднання"
   ],
   "Link up": [
-    ""
+    "Підключитися"
   ],
   "Linux command-line with administrative privileges on the installer system.": [
     "Командний рядок Linux із правами адміністратора в системі інсталятора."
@@ -1711,6 +1648,9 @@ export default {
   ],
   "Loading data...": [
     "Завантаження даних..."
+  ],
+  "Loading terminal": [
+    "Завантаження терміналу"
   ],
   "Loading the installation repositories...": [
     "Завантаження інсталяційних репозиторіїв..."
@@ -1744,21 +1684,6 @@ export default {
   ],
   "Logical volumes": [
     "Логічні томи"
-  ],
-  "Logical volumes for %s": [
-    "Логічні томи для %s"
-  ],
-  "Logical volumes that are not reused will be removed and that data will be lost.": [
-    "Логічні томи, не використані повторно, будуть видалені, а дані — втрачені."
-  ],
-  "Logical volumes that are not reused will be resized as needed.": [
-    "Розмір логічних томів, які не використовуються повторно, буде змінено за необхідності."
-  ],
-  "Logical volumes that are not reused would be resized if needed.": [
-    "Розмір логічних томів, які не використовуються повторно, у разі потреби буде змінено."
-  ],
-  "Logical volumes will be used and created for %s": [
-    "Буде використано та створено логічні томи для %s"
   ],
   "Login": [
     "Вхід"
@@ -1832,8 +1757,8 @@ export default {
   "Model": [
     "Модель"
   ],
-  "Modify settings and physical volumes": [
-    "Зміна налаштувань та фізичних томів"
+  "Modify how the partition is used": [
+    ""
   ],
   "More": [
     "Ще"
@@ -1849,28 +1774,6 @@ export default {
   ],
   "More storage options": [
     "Більше варіантів зберігання"
-  ],
-  "Moreover, the following partition will be created.": [
-    "Крім того, буде створено такий розділ.",
-    "Крім того, буде створено такі розділи.",
-    "Крім того, буде створено такі розділи."
-  ],
-  "Moreover, the following partition will be mounted.": [
-    "Крім того, буде змонтовано такий розділ.",
-    "Крім того, буде змонтовано такі розділи.",
-    "Крім того, буде змонтовано такі розділи."
-  ],
-  "Moreover, the following partitions will be created or mounted": [
-    "Крім того, буде створено або змонтовано такі розділи"
-  ],
-  "Mount Point": [
-    "Точка монтування"
-  ],
-  "Mount RAID %s": [
-    "Монтувати RAID-масив %s"
-  ],
-  "Mount disk %s": [
-    "Монтувати диск %s"
   ],
   "Mount options": [
     "Параметри монтування"
@@ -1895,6 +1798,9 @@ export default {
   ],
   "Must be smaller than maximum size": [
     "Повинен бути меншим за максимальний розмір"
+  ],
+  "Must not be empty.": [
+    ""
   ],
   "NFS": [
     "NFS"
@@ -1947,11 +1853,20 @@ export default {
   "New partition. There are no available existing partitions on %s.": [
     "Новий розділ. На %s немає жодних існуючих розділів."
   ],
+  "New partitions may be added as LVM physical volumes for %s.": [
+    ""
+  ],
+  "Newly created": [
+    ""
+  ],
   "No": [
     "Ні"
   ],
   "No DASD devices found in this machine.": [
     "У цій машині не знайдено пристроїв DASD."
+  ],
+  "No IP configuration for this protocol": [
+    "Для цього протоколу не налаштовано IP-адресу"
   ],
   "No LVM volume groups are available for selection.": [
     "Для вибору немає доступних груп томів LVM."
@@ -1965,17 +1880,8 @@ export default {
   "No Wi-Fi networks were found": [
     "Мережі Wi-Fi не знайдені"
   ],
-  "No additional logical volumes will be created": [
-    "Додаткових логічних томів не буде створено"
-  ],
-  "No additional partitions will be created": [
-    "Додаткові розділи не створюватимуться"
-  ],
   "No additional patterns available": [
     "Додаткових шаблонів немає"
-  ],
-  "No changes to apply": [
-    "Зміни відсутні"
   ],
   "No connections match filters": [
     "Жодне з'єднання не відповідає фільтрам"
@@ -2004,9 +1910,6 @@ export default {
   "No devices available": [
     "Нема доступних пристроїв"
   ],
-  "No devices configured yet": [
-    "Пристрої ще не налаштовані"
-  ],
   "No devices found": [
     "Пристроїв не знайдено"
   ],
@@ -2029,10 +1932,13 @@ export default {
     "Інформація ще не доступна"
   ],
   "No link": [
-    ""
+    "Немає з'єднання"
   ],
-  "No partitions will be automatically configured for booting.": [
-    "Для завантаження автоматично не буде налаштовано жодних розділів."
+  "No options match": [
+    "Не знайдено відповідних варіантів"
+  ],
+  "No options match.": [
+    "Жодного варіанту не знайдено."
   ],
   "No partitions will be automatically configured for booting. Use with caution.": [
     "Жоден розділ не буде автоматично налаштовано для завантаження. Використовуйте з обережністю."
@@ -2118,6 +2024,9 @@ export default {
   "Not used by this bridge": [
     "Цей міст його не використовує"
   ],
+  "Nothing yet (skipped)": [
+    ""
+  ],
   "Numeric identifier (0–4094)": [
     "Числовий ідентифікатор (від 0 до 4094)"
   ],
@@ -2130,17 +2039,8 @@ export default {
   "Once a product is selected, its language and region settings may offer more options to choose from.": [
     "Після вибору продукту в налаштуваннях мови та регіону можуть з’явитися додаткові варіанти на вибір."
   ],
-  "Only reused logical volumes and space not assigned to any logical volume will be used.": [
-    "Використовуватимуться лише повторно використані логічні томи та простір, який не виділено жодному логічному тому."
-  ],
-  "Only reused logical volumes will be used.": [
-    "Буде використано лише повторно використовувані логічні томи."
-  ],
-  "Only reused partitions and space not assigned to any partition will be used.": [
-    "Будуть використовуватися тільки повторно використовувані розділи і простір, не призначений жодному розділу."
-  ],
-  "Only reused partitions will be used.": [
-    "Буде використано лише повторно використовувані розділи."
+  "Only the currently available space will be used for new partitions.": [
+    ""
   ],
   "Open terminal": [
     "Відкрити термінал"
@@ -2148,20 +2048,17 @@ export default {
   "Opens a dialog": [
     "Відкриває діалогове вікно"
   ],
-  "Options for partition %s": [
-    "Параметри розділу %s"
-  ],
-  "Package installation failed": [
-    "Не вдалося встановити пакунок"
+  "Organization": [
+    "Організація"
   ],
   "Parent device": [
     "Базовий пристрій"
   ],
+  "Part of a RAID: [the whole RAID %s will be deleted and its data lost].": [
+    ""
+  ],
   "Partition": [
     "Розділ"
-  ],
-  "Partition %s": [
-    "Розділ %s"
   ],
   "Partition Info": [
     "Інформація про розділ"
@@ -2169,26 +2066,11 @@ export default {
   "Partition could not be configured": [
     "Не вдалося налаштувати розділ"
   ],
-  "Partitions": [
-    "Розділи"
-  ],
   "Partitions needed for booting will also be adapted": [
     "Розділи, необхідні для завантаження, також будуть адаптовані"
   ],
   "Partitions needed for booting will remain at %s": [
     "Розділи, необхідні для завантаження, залишаться на %s"
-  ],
-  "Partitions that are not reused will be removed and that data will be lost.": [
-    "Розділи, які не використовуються повторно, буде видалено, а дані втрачено."
-  ],
-  "Partitions that are not reused will be resized as needed.": [
-    "Розділи, які не використовуються повторно, будуть змінені в розмірі в міру необхідності."
-  ],
-  "Partitions that are not reused would be resized if needed.": [
-    "Розділи, які не використовуються повторно, за необхідності будуть змінені в розмірах."
-  ],
-  "Partitions to boot will be set up if needed at %s.": [
-    "Розділи для завантаження будуть налаштовані за необхідності в %s."
   ],
   "Partitions to boot will be set up if needed at the following device.": [
     "Розділи для завантаження будуть налаштовані за необхідності на наступному пристрої."
@@ -2199,17 +2081,8 @@ export default {
   "Partitions to boot will be set up if needed at the installation disk. Currently %1$s, based on the location of the %2$s file system.": [
     "Розділи для завантаження будуть налаштовані за необхідності на інсталяційному диску. Наразі %1$s, виходячи з розташування файлової системи %2$s."
   ],
-  "Partitions to host \"system\" will be created if needed.": [
-    "При необхідності будуть створені розділи для розміщення «system»."
-  ],
-  "Partitions will be used and created for %s": [
-    "Буде використано та створено розділи для %s"
-  ],
   "Password": [
     "Пароль"
-  ],
-  "Password Required": [
-    "Потрібен пароль"
   ],
   "Password and SSH Public Key": [
     "Пароль та відкритий ключ SSH"
@@ -2223,11 +2096,11 @@ export default {
   "Password input": [
     "Ввід пароля"
   ],
-  "Password is empty.": [
-    "Пароль порожній."
-  ],
   "Password is required": [
     "Потрібно ввести пароль"
+  ],
+  "Password needed": [
+    "Необхідний пароль"
   ],
   "Password visibility button": [
     "Кнопка виявлення пароля"
@@ -2237,6 +2110,9 @@ export default {
   ],
   "Paste or enter one or more public SSH keys (e.g. ssh-ed25519 AAAA...)": [
     "Вставте або введіть один або кілька відкритих ключів SSH (наприклад, ssh-ed25519 AAAA...)"
+  ],
+  "Path": [
+    ""
   ],
   "Patterns selection": [
     "Вибір шаблонів"
@@ -2268,6 +2144,15 @@ export default {
   "Potential data loss affecting at least %s": [
     "Потенційна втрата даних, що впливає щонайменше на %s"
   ],
+  "Press %1$s or %2$s to type here, or %3$s to move on.": [
+    "Натисніть %1$s або %2$s, щоб ввести текст у цьому полі, або %3$s, щоб перейти далі."
+  ],
+  "Preview result": [
+    ""
+  ],
+  "Preview result…": [
+    ""
+  ],
   "Priority": [
     "Пріоритет"
   ],
@@ -2282,6 +2167,9 @@ export default {
   ],
   "Product not found": [
     "Продукт не знайдено"
+  ],
+  "Properties": [
+    ""
   ],
   "Protection for the information stored at the new file systems, including data, programs, and system files.": [
     "Захист інформації, що зберігається на нових файлових системах, включно з даними, програмами та системними файлами."
@@ -2318,6 +2206,9 @@ export default {
   ],
   "RAID": [
     "RAID"
+  ],
+  "RAID member": [
+    ""
   ],
   "Range": [
     "Діапазон"
@@ -2373,9 +2264,6 @@ export default {
   "Registration": [
     "Реєстрація"
   ],
-  "Registration certificate": [
-    "Реєстраційний сертифікат"
-  ],
   "Registration code": [
     "Код реєстрації"
   ],
@@ -2393,6 +2281,9 @@ export default {
   ],
   "Remove %s": [
     "Видалити %s"
+  ],
+  "Remove all data": [
+    ""
   ],
   "Remove the configuration for this disk": [
     "Видалити конфігурацію для цього диска"
@@ -2427,20 +2318,8 @@ export default {
   "Restore terminal": [
     "Відновити термінал"
   ],
-  "Result": [
-    "Результат"
-  ],
-  "Result of applying the configuration described at the 'Settings' section above.": [
-    "Результат застосування конфігурації, описаної у розділі «Налаштування» вище."
-  ],
   "Retrieving error details": [
     "Отримання інформації про помилку"
-  ],
-  "Reused logical volumes will not be shrunk": [
-    "Повторно використані томи не будуть зменшені"
-  ],
-  "Reused partitions will not be shrunk": [
-    "Повторно використані розділи не будуть зменшені"
   ],
   "Root account": [
     "Обліковий запис root"
@@ -2549,6 +2428,12 @@ export default {
   "Select at least one disk.": [
     "Оберіть хоча б один диск."
   ],
+  "Select bond ports": [
+    "Оберіть порти зв’язку"
+  ],
+  "Select bridge ports": [
+    "Оберіть порти мосту"
+  ],
   "Select device": [
     "Оберіть пристрій"
   ],
@@ -2561,9 +2446,6 @@ export default {
   "Select one or more to extend the system.": [
     "Виберіть один або кілька варіантів, щоб розширити систему."
   ],
-  "Select or enter a mount point that is not already assigned to another device": [
-    "Виберіть або введіть точку монтування, яку ще не призначено іншому пристрою"
-  ],
   "Select or enter a valid mount point": [
     "Виберіть або введіть дійсну точку монтування"
   ],
@@ -2573,26 +2455,14 @@ export default {
   "Select the controllers to activate": [
     "Виберіть контролери, які потрібно активувати"
   ],
+  "Select the parent device": [
+    "Виберіть батьківський пристрій"
+  ],
   "Select the zFCP controllers to activate:": [
     "Виберіть контролери zFCP, які потрібно активувати:"
   ],
-  "Select what to do with each logical volume in order to find space for allocating the new system.": [
-    "Виберіть, що робити з кожним логічним томом, щоб знайти місце для розміщення нової системи."
-  ],
-  "Select what to do with each logical volume.": [
-    "Оберіть, що робити з кожним логічним томом."
-  ],
-  "Select what to do with each partition in order to find space for allocating the new system.": [
-    "Виберіть, що робити з кожним розділом, щоб знайти місце для розміщення нової системи."
-  ],
-  "Select what to do with each partition.": [
-    "Оберіть, що робити з кожним розділом."
-  ],
   "Selected disk cannot be changed": [
     "Обраний диск неможливо змінити"
-  ],
-  "Selected volume group cannot be changed": [
-    "Обрану групу томів неможливо змінити"
   ],
   "Server URL": [
     "URL сервера"
@@ -2627,17 +2497,14 @@ export default {
   "Sets up both and use either to log in": [
     "Налаштуйте обидва варіанти та використовуйте будь-який з них для входу"
   ],
+  "Setting up the system boot": [
+    ""
+  ],
   "Settings": [
     "Налаштування"
   ],
-  "Several logical volumes will be deleted": [
-    "Буде видалено кілька логічних томів"
-  ],
-  "Several partitions will be deleted": [
-    "Кілька розділів буде видалено"
-  ],
   "Shift": [
-    ""
+    "Shift"
   ],
   "Show": [
     "Показати"
@@ -2650,8 +2517,8 @@ export default {
   "Show configuration": [
     "Показати конфігурацію"
   ],
-  "Show information about %s": [
-    "Показати інформацію про %s"
+  "Show details about the failed storage calculation.": [
+    ""
   ],
   "Show less": [
     "Показати менше"
@@ -2659,20 +2526,26 @@ export default {
   "Show more": [
     "Показати більше"
   ],
+  "Show options": [
+    "Показати параметри"
+  ],
   "Show technical details": [
     "Показати технічні деталі"
   ],
   "Showing %d of %d values.": [
-    ""
+    "Показано %d з %d значень."
   ],
   "Showing all %d values.": [
+    "Показано всі значення %d."
+  ],
+  "Shrink if needed": [
     ""
   ],
-  "Shrink existing logical volumes": [
-    "Зменшення наявних логічних томів"
+  "Shrunk from %s": [
+    ""
   ],
-  "Shrink existing partitions": [
-    "Зменшення наявних розділів"
+  "Shut down": [
+    "Вимкнути"
   ],
   "Signal strength": [
     "Потужність сигналу"
@@ -2680,11 +2553,11 @@ export default {
   "Size": [
     "Розмір"
   ],
-  "Size modes": [
-    "Режими розміру"
-  ],
   "Skip to content": [
     "Перейти до вмісту"
+  ],
+  "Skip to terminal": [
+    "Перейти до терміналу"
   ],
   "Software": [
     "Програми"
@@ -2716,26 +2589,14 @@ export default {
   "Some existing logical volumes may be shrunk": [
     "Деякі наявні логічні томи можуть бути зменшені"
   ],
-  "Some existing partitions may be shrunk": [
-    "Деякі наявні розділи можуть бути зменшені"
-  ],
-  "Some logical volumes may be deleted": [
-    "Деякі логічні томи можуть бути видалені"
-  ],
-  "Some logical volumes may be shrunk": [
-    "Деякі логічні томи можуть бути зменшені"
-  ],
   "Some of the elements in your AutoYaST profile are not supported.": [
     "Деякі елементи у вашому профілі AutoYaST не підтримуються."
   ],
-  "Some partitions may be deleted": [
-    "Деякі розділи можуть бути видалені"
-  ],
-  "Some partitions may be shrunk": [
-    "Деякі розділи можуть бути зменшені"
-  ],
   "Something went wrong": [
     "Щось пішло не так"
+  ],
+  "Space": [
+    "Пробіл"
   ],
   "Spanning Tree Protocol (STP)": [
     "Протокол Spanning Tree (STP)"
@@ -2781,11 +2642,11 @@ export default {
   "Step %1$d of %2$d": [
     "Крок %1$d з %2$d"
   ],
+  "Stop using": [
+    ""
+  ],
   "Storage": [
     "Сховище"
-  ],
-  "Structure of the new system, including disks to use and additional devices like LVM volume groups.": [
-    "Структура нової системи, включаючи використовувані диски та додаткові пристрої, такі як групи томів LVM."
   ],
   "Swap": [
     "Swap"
@@ -2815,11 +2676,11 @@ export default {
   "System will have no network connections": [
     "Система не матиме мережевих підключень"
   ],
-  "TPM sealing requires the new system to be booted directly on its first run.": [
-    "Для запуску TPM-захисту необхідно, щоб нова система завантажилася безпосередньо під час першого запуску."
-  ],
   "TPM sealing requires the new system to be booted directly.": [
     "Запечатування TPM вимагає прямого завантаження нової системи."
+  ],
+  "Tab": [
+    "Tab"
   ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "Приділіть хвилинку, щоб переглянути налаштування інсталяції нижче та відкоригуйте їх за необхідності."
@@ -2830,8 +2691,8 @@ export default {
   "Target not found": [
     "Ціль не знайдена"
   ],
-  "Temporary name that may change after reboot or network changes": [
-    "Тимчасове ім'я, яке може змінитися після перезавантаження або змін у мережі"
+  "Technical details": [
+    "Технічні деталі"
   ],
   "Terminal": [
     "Термінал"
@@ -2842,16 +2703,14 @@ export default {
   "The LVM group '%1$s' will remain at %2$s": [
     "Група LVM '%1$s' залишиться на %2$s"
   ],
+  "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
+    ""
+  ],
   "The [language and region] settings for the product may offer more options to choose from.": [
     "У налаштуваннях [мови та регіону] для цього продукту може бути доступно більше варіантів на вибір."
   ],
   "The configuration is read-only.": [
     "Ця конфігурація доступна лише для читання."
-  ],
-  "The configuration must be adapted to address the following issue:": [
-    "Конфігурація повинна бути адаптована для вирішення такої проблеми:",
-    "Конфігурація повинна бути адаптована для вирішення наступних проблем:",
-    "Конфігурація повинна бути адаптована для вирішення наступних проблем:"
   ],
   "The configured LVM groups will remain at %s": [
     "Налаштовані групи LVM залишаться у %s"
@@ -2871,55 +2730,13 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "Поточна конфігурація буде скасована, щоб застосувати стандартні налаштування нового продукту."
   ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "Поточна конфігурація призведе до спроби утворення розділу %1$s розміром %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "Поточна конфігурація призведе до спроби утворення розділу %1$s розміром щонайменше %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "Поточна конфігурація призведе до спроби утворення розділу %1$s розміром від %2$s до %3$s."
-  ],
-  "The current file system will be mounted at %s": [
-    "Поточна файлова система буде змонтована за шляхом %s"
-  ],
   "The current storage configuration has the following issue:": [
     "Поточна конфігурація сховища має таку проблему:",
     "Поточна конфігурація сховища має такі проблеми:",
     "Поточна конфігурація сховища має такі проблеми:"
   ],
-  "The data is kept, but the current logical volumes will be resized as needed.": [
-    "Дані зберігаються, але розмір поточних логічних томів буде змінено в міру необхідності."
-  ],
-  "The data is kept, but the current partitions will be resized as needed.": [
-    "Дані зберігаються, але розмір поточних розділів буде змінено в міру необхідності."
-  ],
-  "The data is kept. Only the space not assigned to any logical volume will be used.": [
-    "Дані зберігаються. Використовуватиметься лише той простір, який не виділено для жодного логічного тому."
-  ],
-  "The data is kept. Only the space not assigned to any partition will be used.": [
-    "Дані зберігаються. Буде використано тільки простір, не відведений для будь-якого розділу."
-  ],
-  "The device cannot be shrunk:": [
-    "Пристрій не може бути зменшений:"
-  ],
   "The device does not exist or is no longer available.": [
     "Цей пристрій не існує або більше не доступний."
-  ],
-  "The device will be formatted": [
-    "Пристрій буде відформатований"
-  ],
-  "The device will be formatted as %1$s and mounted at %2$s": [
-    "Пристрій буде відформатовано як %1$s та змонтовано за шляхом %2$s"
-  ],
-  "The device will be mounted": [
-    "Пристрій буде змонтовано"
-  ],
-  "The device will be mounted at %s.": [
-    "Пристрій буде змонтовано у %s."
-  ],
-  "The device will be used by the new system.": [
-    "Пристрій буде використовуватися новою системою."
   ],
   "The disk is used for LVM": [
     "Диск використовують для LVM"
@@ -2942,32 +2759,8 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "Файл %s містить звіт про хід роботи інсталятора на даний момент, що може бути корисним для діагностики проблем під час інсталяції."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "Кінцевий розмір може бути більшим, щоб заповнити вільний простір."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Останній крок з налаштування модуля довіреної платформи (TPM) для автоматичного відкриття зашифрованих пристроїв відбудеться під час першого завантаження нової системи. Щоб це спрацювало, комп'ютер повинен завантажитися безпосередньо з новим завантажувачем."
-  ],
-  "The following actions will be performed in the system during installation.": [
-    "Під час інсталяції в системі будуть виконані наступні дії."
-  ],
-  "The following logical volume will be created": [
-    "Буде створено такий логічний том",
-    "Будуть створені такі логічні томи",
-    "Будуть створені такі логічні томи"
-  ],
-  "The following partition will be created.": [
-    "Буде створено такий розділ.",
-    "Будуть створені такі розділи.",
-    "Будуть створені такі розділи."
-  ],
-  "The following partition will be mounted.": [
-    "Буде змонтовано такий розділ.",
-    "Будуть змонтовані такі розділи.",
-    "Будуть змонтовані такі розділи."
-  ],
-  "The following partitions will be created or mounted": [
-    "Будуть створені або змонтовані такі розділи"
   ],
   "The initiator name cannot be blank": [
     "Ім'я ініціатора не може бути порожнім"
@@ -2983,14 +2776,20 @@ export default {
     "Логічні томи також будуть видалені",
     "Логічні томи також будуть видалені"
   ],
+  "The loopback device cannot be a port": [
+    "Пристрій зворотного зв’язку не може бути портом"
+  ],
   "The modal selector offers a simplified interface designed for quick and straightforward use, without overwhelming the user.": [
     "Модальний селектор пропонує спрощений інтерфейс, розроблений для швидкого і прямого використання, не перевантажуючи користувача."
   ],
   "The password is weak": [
     "Слабкий пароль"
   ],
-  "The password will not be needed to boot and access the data if the TPM can verify the integrity of the system.": [
-    "Пароль не знадобиться для завантаження системи та доступу до даних, якщо модуль TPM зможе перевірити цілісність системи."
+  "The password will be requested only if TPM unlocking fails.": [
+    ""
+  ],
+  "The planned changes are different since you last reviewed them.": [
+    ""
   ],
   "The product is already registered. Hostname changes will not affect the hostname stored at the registration server.": [
     "Продукт уже зареєстровано. Зміна назви хоста не вплине на назву хоста, збережену на сервері реєстрації."
@@ -2998,47 +2797,11 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Продукт не знайдено в репозиторіях, тому неможливо продовжити встановлення."
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися залежно від обсягу оперативної пам'яті в системі та наявності окремої файлової системи для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися залежно від обсягу оперативної пам'яті в системі та наявності окремих файлових систем для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися залежно від обсягу оперативної пам'яті в системі, використання знімків Btrfs і наявності окремої файлової системи для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися залежно від обсягу оперативної пам'яті в системі, використання знімків Btrfs і наявності окремих файлових систем для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися залежно від наявності окремої файлової системи для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися залежно від наявності окремих файлових систем для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Розмір для %1$s буде динамічно коригуватися на основі використання знімків Btrfs і наявності окремої файлової системи для %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Розмір для %1$s буде динамічно змінено на основі використання знімків Btrfs та наявності окремих файлових систем для %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "Розмір для %s буде динамічно коригуватися залежно від обсягу оперативної пам'яті в системі та використання знімків Btrfs."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "Розмір для %s буде динамічно коригуватися на основі використання знімків Btrfs."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "Розмір налаштовано як діапазон між %s і %s, але цей інтерфейс не може обробляти діапазони із заданим максимальним розміром."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "Розміри мають вводитися у вигляді чисел, за якими слідує одиниця виміру у вигляді GiB (кратно 2) або GB (кратно 10)."
+  "The size of some existing volumes may be reduced, keeping their data.": [
+    ""
   ],
   "The software selection could not be loaded.": [
     "Не вдалося завантажити вибране програмне забезпечення."
-  ],
-  "The storage configuration is valid (see result below) but uses elements not supported by this interface.": [
-    "Конфігурація сховища є правильною (див. результат нижче), але використовує елементи, які не підтримуються цим інтерфейсом."
   ],
   "The storage configuration uses elements not supported by this interface.": [
     "Конфігурація сховища використовує елементи, не підтримувані цим інтерфейсом."
@@ -3046,14 +2809,20 @@ export default {
   "The system is rebooting": [
     "Система перезапускається"
   ],
+  "The system is shutting down": [
+    "Система вимикається"
+  ],
   "The system will boot to a command-line interface.": [
     "Система завантажиться в режим командного рядка."
   ],
   "The terminal requires a larger screen size": [
     "Для цього терміналу потрібен екран більшого розміру"
   ],
-  "The whole device will be used for %s": [
-    "Весь пристрій буде використано для %s"
+  "Their data will be lost and their space will be freed.": [
+    ""
+  ],
+  "Then %1$s+%2$s+%3$s to move out.": [
+    "Потім %1$s+%2$s+%3$s, щоб перемістити фокус."
   ],
   "There are %s deactivated zFCP controllers.": [
     "Є %s вимкнених контролерів zFCP."
@@ -3069,16 +2838,6 @@ export default {
   ],
   "There are unsaved changes. If you leave now, your changes will be lost.": [
     "Є незбережені зміни. Якщо ви вийдете зараз, ваші зміни будуть втрачені."
-  ],
-  "There is %d destructive action planned": [
-    "Запланована %d руйнівна дія",
-    "Заплановано %d руйнівні дії",
-    "Заплановано %d руйнівних дій"
-  ],
-  "There is %d destructive action planned affecting %s": [
-    "Планується %d руйнівна дія, що вплине на %s",
-    "Планується %d руйнівні дії, що вплине на %s",
-    "Планується %d руйнівних дій, що вплине на %s"
   ],
   "There is a deactivated zFCP controller.": [
     "Є вимкнений контролер zFCP."
@@ -3116,9 +2875,6 @@ export default {
   "This product does not provide desktop environments.": [
     "Цей продукт не підтримує робочі середовища."
   ],
-  "This uses existing logical volumes at the volume group": [
-    "При цьому використовують існуючі логічні томи у групі томів"
-  ],
   "This uses existing partitions at the disk": [
     "Для цього використовуються наявні розділи на диску"
   ],
@@ -3140,6 +2896,9 @@ export default {
   "Tmpfs": [
     "Tmpfs"
   ],
+  "To boot the system, some existing partition may be used if possible and additional new partitions may be created.": [
+    ""
+  ],
   "To change that name, visit [system] section settings before registering.": [
     "Щоб змінити це ім’я, перед реєстрацією перейдіть до налаштувань розділу [system]."
   ],
@@ -3158,14 +2917,17 @@ export default {
   "Try to deactivate again": [
     "Спробуйте знову вимкнути"
   ],
+  "Trying to find more space by configuring more partitions to be deleted or shrunk.": [
+    ""
+  ],
   "Type": [
     "Тип"
   ],
   "Type to filter the options, or to write a value of your own.": [
-    ""
+    "Введіть текст, щоб відфільтрувати варіанти, або введіть власне значення."
   ],
   "Type to filter the options.": [
-    ""
+    "Введіть текст, щоб відфільтрувати варіанти."
   ],
   "Unable to modify the settings": [
     "Не вдається змінити налаштування"
@@ -3191,65 +2953,23 @@ export default {
   "Unselect or activate them and try it again.": [
     "Скасуйте вибір або активуйте їх, а потім спробуйте знову."
   ],
-  "Unsupported AutoYaST elements": [
-    "Непідтримувані елементи AutoYaST"
-  ],
   "Unused space": [
     "Невикористаний простір"
   ],
-  "Up to %s can be recovered by shrinking the device.": [
-    "До %s можна відновити шляхом стискання пристрою."
+  "Up to %s may be freed": [
+    ""
   ],
   "Update available disks and activate crypt devices": [
     "Оновлення доступних дисків і активація криптопристроїв"
   ],
-  "Use LVM volume group %s": [
-    "Використати групу томів LVM %s"
+  "Usage": [
+    "Використання"
   ],
-  "Use RAID %s": [
-    "Використати RAID-масив %s"
-  ],
-  "Use RAID %s for LVM and additional partitions": [
-    "Використати RAID-масив %s для LVM і додаткових розділів"
-  ],
-  "Use RAID %s for LVM, additional partitions and booting": [
-    "Використати RAID-масив %s для LVM, додаткових розділів та завантаження"
-  ],
-  "Use RAID %s for additional partitions": [
-    "Використати RAID-масив %s для додаткових розділів"
-  ],
-  "Use RAID %s for additional partitions and booting": [
-    "Використати RAID-масив %s для додаткових розділів і завантаження"
-  ],
-  "Use RAID %s to configure boot partitions": [
-    "Використати RAID-масив %s для налаштування завантажувальних розділів"
-  ],
-  "Use RAID %s to host LVM": [
-    "Використати RAID-масив %s для розміщення LVM"
-  ],
-  "Use RAID %s to host LVM and boot": [
-    "Використати RAID-масив %s для розміщення LVM і завантаження"
-  ],
-  "Use RAID %s to install": [
-    "Використати RAID-масив %s для встановлення"
-  ],
-  "Use RAID %s to install and boot": [
-    "Використати RAID-масив %s для встановлення та завантаження"
-  ],
-  "Use RAID %s to install and host LVM": [
-    "Використати RAID-масив %s для встановлення та розміщення LVM"
-  ],
-  "Use RAID %s to install, host LVM and boot": [
-    "Використати RAID-масив %s для встановлення, розміщення LVM та завантаження"
-  ],
-  "Use actions below to set up your devices or click %s to start from scratch with the default configuration.": [
-    "Виконайте наведені нижче дії, щоб налаштувати ваші пристрої, або натисніть %s, щоб почати з нуля з типовою конфігурацією."
+  "Use \"%s\"": [
+    "Використати \"%s\""
   ],
   "Use all available space": [
     "Використати весь доступний простір"
-  ],
-  "Use available space": [
-    "Використати вільний простір"
   ],
   "Use current %s": [
     "Використовувати поточний %s"
@@ -3263,47 +2983,14 @@ export default {
   "Use device %s": [
     "Використати пристрій %s"
   ],
-  "Use disk %s": [
-    "Використати диск %s"
-  ],
-  "Use disk %s for LVM and additional partitions": [
-    "Використати диск %s для LVM і додаткових розділів"
-  ],
-  "Use disk %s for LVM, additional partitions and booting": [
-    "Використати диск %s для LVM, додаткових розділів та завантаження"
-  ],
-  "Use disk %s for additional partitions": [
-    "Використати диск %s для додаткових розділів"
-  ],
-  "Use disk %s for additional partitions and booting": [
-    "Використати диск %s для додаткових розділів і завантаження"
-  ],
-  "Use disk %s to configure boot partitions": [
-    "Використати диск %s для налаштування завантажувальних розділів"
-  ],
-  "Use disk %s to host LVM": [
-    "Використати диск %s для розміщення LVM"
-  ],
-  "Use disk %s to host LVM and boot": [
-    "Використати диск %s для розміщення LVM і завантаження"
-  ],
-  "Use disk %s to install": [
-    "Використати диск %s для встановлення"
-  ],
-  "Use disk %s to install and boot": [
-    "Використати диск %s для встановлення та завантаження"
-  ],
-  "Use disk %s to install and host LVM": [
-    "Використати диск %s для встановлення та розміщення LVM"
-  ],
-  "Use disk %s to install, host LVM and boot": [
-    "Використати диск %s для встановлення, розміщення LVM та завантаження"
-  ],
   "Use for installation only": [
     "Використовувати тільки при встановленні"
   ],
   "Use for the selected product too": [
     "Використовувати також для обраного продукту"
+  ],
+  "Use if needed": [
+    ""
   ],
   "Use product's default NTP servers": [
     "Використовувати типові NTP-сервери продукту"
@@ -3316,15 +3003,6 @@ export default {
   ],
   "Use the 802.1ad protocol explicitly.": [
     "Використовувати протокол 802.1ad явно."
-  ],
-  "Use the RAID without partitions": [
-    "Використати RAID-масив без розділів"
-  ],
-  "Use the Trusted Platform Module (TPM) to decrypt automatically on each boot": [
-    "Використовуйте довірений платформний модуль (TPM) для автоматичного розшифрування під час кожного завантаження"
-  ],
-  "Use the disk without partitions": [
-    "Використати диск без розділів"
   ],
   "Use the system default (802.1Q).": [
     "Використовувати стандартні налаштування системи (802.1Q)."
@@ -3339,6 +3017,9 @@ export default {
     "Використовуйте це, щоб згодом відтворити цю інсталяцію за допомогою командного рядка інсталятора або в режимі автоматичної інсталяції."
   ],
   "Used by": [
+    "Задіяно"
+  ],
+  "Used by the new system, keeping or deleting data.": [
     ""
   ],
   "User name": [
@@ -3372,9 +3053,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "Використано %s розкладку клавіатури"
-  ],
-  "Using [%s] keyboard layout": [
-    "Використано розкладку клавіатури [%s]"
   ],
   "Using a hashed password.": [
     "Використовуючи хешований пароль."
@@ -3415,23 +3093,11 @@ export default {
   "View license": [
     "Переглянути ліцензію"
   ],
-  "Volume %s": [
-    "Том %s"
-  ],
-  "Volume group %s": [
-    "Група томів %s"
-  ],
-  "Volume group %s menu": [
-    "Меню групи томів %s"
-  ],
   "Volume group '%s' already exists. Enter a different name.": [
     "Група томів „%s“ вже існує. Введіть іншу назву."
   ],
   "Volume groups cannot be formatted": [
     "Групи томів не можна відформатувати"
-  ],
-  "Volumes %s": [
-    "Томи %s"
   ],
   "WPA & WPA2 Personal": [
     "WPA і WPA2 Personal"
@@ -3445,11 +3111,11 @@ export default {
   "Wait until current operations are completed.": [
     "Дочекайтеся завершення поточних операцій."
   ],
-  "Waiting for information about storage configuration": [
-    "Очікування інформації про конфігурацію сховища"
-  ],
   "Waiting for proposal": [
     "Очікування пропозиції"
+  ],
+  "What will happen": [
+    ""
   ],
   "When ready, click on the [install] button at the end of the page.": [
     "Коли все буде готово, натисніть кнопку [Встановити] внизу сторінки."
@@ -3469,14 +3135,14 @@ export default {
   "Yes": [
     "Так"
   ],
-  "You can proceed to install with the current settings or you may want to discard the configuration and start from scratch with a simple one.": [
-    "Ви можете продовжити інсталяцію з поточними налаштуваннями або відкинути конфігурацію і почати з чистого аркуша."
-  ],
   "You can reboot the machine to log in to the new system.": [
     "Ви можете перезавантажити пристрій, щоб увійти в нову систему."
   ],
   "You can safely close this window.": [
     "Ви можете сміливо закривати це вікно."
+  ],
+  "You can safely reboot or shut down the system. No changes have been made to your disks, and your current installation setup will be canceled.": [
+    "Ви можете сміливо перезавантажити або вимкнути систему. На ваших дисках не було внесено жодних змін, а поточна процедура встановлення буде скасована."
   ],
   "You may want to discard the current settings and start from scratch with a simple configuration.": [
     "Можливо, Ви захочете відкинути поточні налаштування і почати з чистого аркуша з простою конфігурацією."
@@ -3490,11 +3156,93 @@ export default {
   "You will connect to a public network without encryption. Your data may not be secure.": [
     "Ви підключитеся до публічної мережі без шифрування. Дані, передані через неї можуть бути незахищеними."
   ],
+  "[%1$d logical volume]: %2$d may be shrunk and %3$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d may be shrunk and %3$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d may be shrunk.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be formatted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d may be shrunk.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] увімкнений"
-  ],
-  "approx. %s": [
-    "прибл. %s"
   ],
   "at least %s": [
     "не менше %s"
@@ -3514,17 +3262,11 @@ export default {
   "immutable Btrfs": [
     "незмінна Btrfs"
   ],
-  "logical volume": [
-    "логічний том"
-  ],
-  "partition": [
-    "розділ"
-  ],
-  "reset to defaults": [
-    "скинути до типових налаштувань"
-  ],
   "size for %s with the current settings": [
     "розмір для %s з поточними налаштуваннями"
+  ],
+  "unrecognized": [
+    ""
   ],
   "zFCP": [
     "zFCP"

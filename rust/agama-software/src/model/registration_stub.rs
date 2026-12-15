@@ -70,7 +70,6 @@ impl Registration {
     }
 }
 
-#[derive(Debug)]
 pub struct RegistrationBuilder {}
 
 impl RegistrationBuilder {

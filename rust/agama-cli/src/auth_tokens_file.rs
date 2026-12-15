@@ -20,7 +20,7 @@
 
 use std::{
     collections::HashMap,
-    fs,
+    fmt, fs,
     io::{self, Write},
     os::unix::fs::OpenOptionsExt,
     path::{Path, PathBuf},
@@ -34,9 +34,18 @@ const AUTH_TOKENS_FILE: &str = ".local/share/agama/tokens.json";
 ///
 /// It contains the authentication tokens for each host. This file is not supposed
 /// to be modified by hand, but using the `agama auth` commands.
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct AuthTokensFile {
     tokens: HashMap<String, String>,
+}
+
+impl fmt::Debug for AuthTokensFile {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self { tokens } = self;
+        f.debug_struct("AuthTokensFile")
+            .field("hosts", &tokens.keys())
+            .finish()
+    }
 }
 
 impl AuthTokensFile {
@@ -58,8 +67,14 @@ impl AuthTokensFile {
 
     /// Reads the tokens file from the given path.
     pub fn read_from_path<P: AsRef<Path>>(path: P) -> io::Result<Self> {
-        let content = fs::read_to_string(&path)?;
-        let tokens: HashMap<String, String> = serde_json::from_str(&content).unwrap();
+        let path = path.as_ref();
+        let content = fs::read_to_string(path)?;
+        let tokens: HashMap<String, String> = serde_json::from_str(&content).map_err(|e| {
+            io::Error::new(
+                io::ErrorKind::InvalidData,
+                format!("{}: {e}", path.display()),
+            )
+        })?;
         Ok(Self { tokens })
     }
 
@@ -114,6 +129,7 @@ mod tests {
     use agama_lib::auth::AuthToken;
 
     use super::AuthTokensFile;
+    use std::io;
     use std::path::Path;
 
     #[test]
@@ -155,5 +171,24 @@ mod tests {
         file.write_to_path(&path2).unwrap();
 
         assert!(AuthTokensFile::read_from_path(path2).is_ok());
+    }
+
+    #[test]
+    fn test_auth_tokens_file_debug() {
+        let mut file = AuthTokensFile::default();
+        file.update_token("my-server.lan", &AuthToken::new("secret_token_123"));
+        let debug_output = format!("{:?}", file);
+        assert!(debug_output.contains("hosts: [\"my-server.lan\"]"));
+        assert!(!debug_output.contains("secret_token_123"));
+    }
+
+    #[test]
+    fn test_read_corrupted_file() {
+        let temp_file = tempfile::NamedTempFile::new().unwrap();
+        std::fs::write(temp_file.path(), "corrupted json").unwrap();
+
+        let err = AuthTokensFile::read_from_path(temp_file.path()).unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::InvalidData);
+        assert!(err.to_string().contains(temp_file.path().to_str().unwrap()));
     }
 }

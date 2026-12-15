@@ -109,9 +109,7 @@ describe Agama::Storage::Manager do
     let(:iscsi) { Agama::Storage::ISCSI::Manager.new }
 
     it "probes the storage devices" do
-      expect(y2storage_manager).to receive(:probe) do |callbacks|
-        expect(callbacks).to be_a(Y2Storage::Callbacks::UserProbe)
-      end
+      expect(y2storage_manager).to receive(:probe)
       storage.probe
     end
   end
@@ -398,6 +396,15 @@ describe Agama::Storage::Manager do
       expect_any_instance_of(Y2Storage::Clients::Finish).to receive(:write)
       expect_any_instance_of(Y2IscsiClient::FinishClient).to receive(:write)
       expect(Yast2::FsSnapshot).to receive(:configure_snapper)
+      storage.finish
+    end
+
+    it "passes questions_client to the Finisher" do
+      finisher = instance_double(Agama::Storage::Finisher, run: true)
+      expect(Agama::Storage::Finisher).to receive(:new)
+        .with(logger, anything, questions_client: questions_client)
+        .and_return(finisher)
+      expect(finisher).to receive(:run)
       storage.finish
     end
   end

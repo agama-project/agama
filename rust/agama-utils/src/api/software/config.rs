@@ -23,7 +23,7 @@ use merge::Merge;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use serde_with::skip_serializing_none;
-use std::collections::HashMap;
+use std::{collections::HashMap, fmt};
 use url::Url;
 
 /// User configuration for the localization of the target system.
@@ -43,8 +43,8 @@ pub struct Config {
 
 /// Addon settings for registration
 #[skip_serializing_none]
-#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, JsonSchema)]
-#[serde(rename_all = "camelCase")]
+#[derive(Clone, Default, Serialize, Deserialize, PartialEq, JsonSchema)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 #[schemars(title = "List of add-ons to activate")]
 pub struct AddonConfig {
     /// ID of the addon.
@@ -57,11 +57,30 @@ pub struct AddonConfig {
     pub registration_code: Option<String>,
 }
 
+impl fmt::Debug for AddonConfig {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            id,
+            version,
+            registration_code,
+        } = self;
+
+        f.debug_struct("AddonConfig")
+            .field("id", id)
+            .field("version", version)
+            .field(
+                "registration_code",
+                &registration_code.as_ref().map(|_| "[FILTERED]"),
+            )
+            .finish()
+    }
+}
+
 /// Software settings for installation
 #[skip_serializing_none]
-#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Merge, JsonSchema)]
-#[serde(rename_all = "camelCase")]
-#[schemars(deny_unknown_fields, title = "Product to install")]
+#[derive(Clone, Default, Serialize, Deserialize, PartialEq, Merge, JsonSchema)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[schemars(title = "Product to install")]
 #[merge(strategy = merge::option::overwrite_none)]
 pub struct ProductConfig {
     /// ID of the product to install (e.g., "SLES", "Tumbleweed", etc.).
@@ -86,20 +105,41 @@ pub struct ProductConfig {
     pub addons: Option<Vec<AddonConfig>>,
 }
 
+impl fmt::Debug for ProductConfig {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            id,
+            mode,
+            registration_code,
+            registration_email,
+            registration_url,
+            addons,
+        } = self;
+
+        f.debug_struct("ProductConfig")
+            .field("id", id)
+            .field("mode", mode)
+            .field(
+                "registration_code",
+                &registration_code.as_ref().map(|_| "[FILTERED]"),
+            )
+            .field("registration_email", registration_email)
+            .field("registration_url", registration_url)
+            .field("addons", addons)
+            .finish()
+    }
+}
+
 impl ProductConfig {
     pub fn is_empty(&self) -> bool {
-        self.id.is_none()
-            && self.registration_code.is_none()
-            && self.registration_email.is_none()
-            && self.registration_url.is_none()
-            && self.addons.is_none()
+        self == &Self::default()
     }
 }
 
 /// Software settings for installation
 #[skip_serializing_none]
 #[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Merge, JsonSchema)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 #[merge(strategy = merge::option::overwrite_none)]
 pub struct SoftwareConfig {
     /// List of user selected patterns to install.
@@ -136,6 +176,7 @@ impl Default for PatternsConfig {
 /// Modifications for the list of user-selected patterns to install
 #[skip_serializing_none]
 #[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, JsonSchema)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct PatternsMap {
     /// List of user-selected patterns to add to the list.
     pub add: Option<Vec<String>>,
@@ -160,23 +201,19 @@ impl From<HashMap<String, Vec<String>>> for PatternsConfig {
 }
 
 impl SoftwareConfig {
+    pub fn is_empty(&self) -> bool {
+        self == &Self::default()
+    }
+
     pub fn to_option(self) -> Option<Self> {
-        if self.patterns.is_none()
-            && self.packages.is_none()
-            && self.extra_repositories.is_none()
-            && self.only_required.is_none()
-        {
-            None
-        } else {
-            Some(self)
-        }
+        (!self.is_empty()).then_some(self)
     }
 }
 
 /// Parameters for creating new a repository
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize, JsonSchema)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct RepositoryConfig {
     /// repository alias. Has to be unique
     pub alias: String,
@@ -349,5 +386,55 @@ mod tests {
 
         assert_eq!(updated.product, original_clone.product);
         assert_eq!(updated.software, updated_clone.software);
+    }
+
+    #[test]
+    fn test_product_config_debug() {
+        let config = ProductConfig {
+            id: Some("SLES".to_string()),
+            mode: Some("standard".to_string()),
+            registration_code: Some("secret_code".to_string()),
+            registration_email: Some("user@example.com".to_string()),
+            registration_url: None,
+            addons: Some(vec![AddonConfig {
+                id: "sle-ha".to_string(),
+                version: Some("16.0".to_string()),
+                registration_code: Some("secret_addon_code".to_string()),
+            }]),
+        };
+
+        let debug_output = format!("{:?}", config);
+        assert!(debug_output.contains("registration_code: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("secret_code"));
+        assert!(!debug_output.contains("secret_addon_code"));
+
+        let config_no_code = ProductConfig {
+            registration_code: None,
+            addons: None,
+            ..Default::default()
+        };
+        let debug_output_no_code = format!("{:?}", config_no_code);
+        assert!(debug_output_no_code.contains("registration_code: None"));
+    }
+
+    #[test]
+    fn test_addon_config_debug() {
+        let addon = AddonConfig {
+            id: "sle-ha".to_string(),
+            version: Some("16.0".to_string()),
+            registration_code: Some("secret_addon_code".to_string()),
+        };
+
+        let debug_output = format!("{:?}", addon);
+        assert!(debug_output.contains("registration_code: Some(\"[FILTERED]\")"));
+        assert!(!debug_output.contains("secret_addon_code"));
+
+        let addon_no_code = AddonConfig {
+            id: "sle-ha".to_string(),
+            version: None,
+            registration_code: None,
+        };
+        let debug_output_no_code = format!("{:?}", addon_no_code);
+        assert!(debug_output_no_code.contains("registration_code: None"));
     }
 }

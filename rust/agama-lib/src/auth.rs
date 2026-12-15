@@ -63,8 +63,15 @@ use uuid::Uuid;
 pub struct AuthTokenError(#[from] jsonwebtoken::errors::Error);
 
 /// Represents an authentication token (JWT).
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, PartialEq)]
 pub struct AuthToken(pub String);
+
+impl fmt::Debug for AuthToken {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self(_token) = self;
+        f.debug_tuple("AuthToken").field(&"[FILTERED]").finish()
+    }
+}
 
 impl AuthToken {
     /// Creates a new token with the given content.
@@ -267,5 +274,13 @@ mod tests {
         let read_token = AuthToken::read(&path).unwrap();
         let decoded = read_token.claims("nots3cr3t");
         assert!(decoded.is_ok());
+    }
+
+    #[test]
+    fn test_auth_token_debug() {
+        let token = AuthToken::new("super_secret_jwt_string");
+        let debug_output = format!("{:?}", token);
+        assert_eq!(debug_output, "AuthToken(\"[FILTERED]\")");
+        assert!(!debug_output.contains("super_secret_jwt_string"));
     }
 }

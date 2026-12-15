@@ -3,6 +3,9 @@ export default {
     "plural-forms": (n) => 0,
     "language": "zh-TW"
   },
+  " (updated)": [
+    ""
+  ],
   "\"%s\"": [
     "\"%s\""
   ],
@@ -35,9 +38,6 @@ export default {
   ],
   "%1$s and [%2$d more]": [
     "%1$s 和[其他 %2$d 個]"
-  ],
-  "%1$s at %2$s": [
-    "%1$s (%2$s 上)"
   ],
   "%1$s keyboard - %2$s timezone": [
     "%1$s 鍵盤 - %2$s 時區"
@@ -105,9 +105,6 @@ export default {
   "%s (keep data)": [
     "%s (保留資料)"
   ],
-  "%s - %s": [
-    "%s - %s"
-  ],
   "%s Gb/s": [
     ""
   ],
@@ -138,6 +135,9 @@ export default {
   "%s entries": [
     "%s 項目"
   ],
+  "%s file system: [it will be deleted and its data lost].": [
+    ""
+  ],
   "%s has been registered with below information.": [
     "已註冊 %s，相關資訊如下。"
   ],
@@ -165,9 +165,6 @@ export default {
   "%s will be created as a logical volume": [
     "%s 將建立為邏輯磁碟區"
   ],
-  "%s will be created as a partition": [
-    "%s 將建立為分割區"
-  ],
   "%s will still contain the configured LVM groups and any partition needed to boot": [
     "%s 仍將包含設定的 LVM 群組和開機所需的任何分割區"
   ],
@@ -194,51 +191,6 @@ export default {
   ],
   "802.1ad": [
     "802.1ad"
-  ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "將建立一個 %1$s (%2$s)，以用於 %3$s (如果可能)"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "將建立一個 %1$s (至少 %2$s)，以用於 %3$s (如果可能)"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "將建立一個 %1$s (大小介於 %2$s 至 %3$s 之間)，以用於 %4$s (如果可能)"
-  ],
-  "A file system will be used for the whole device": [
-    "一個檔案系統將用於整部裝置"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "至少 %1$s 的通用大小將用於新 %2$s"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "%1$s 的通用大小將用於新 %2$s"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "介於 %1$s 至 %2$s 的通用大小將用於新 %3$s"
-  ],
-  "A logical volume may be deleted": [
-    "可能會刪除一個邏輯磁碟區"
-  ],
-  "A logical volume may be shrunk": [
-    "可能會縮小一個邏輯磁碟區"
-  ],
-  "A logical volume will be deleted": [
-    "將刪除一個邏輯磁碟區"
-  ],
-  "A new logical volume will be created for %s": [
-    "將會為 %s 建立新邏輯磁碟區"
-  ],
-  "A new partition will be created for %s": [
-    "將會為 %s 建立新分割區"
-  ],
-  "A partition may be deleted": [
-    "可能會刪除某個分割區"
-  ],
-  "A partition may be shrunk": [
-    "可能會縮小某個分割區"
-  ],
-  "A partition will be deleted": [
-    "將刪除某個分割區"
   ],
   "Accept": [
     "接受"
@@ -291,9 +243,6 @@ export default {
   "Add LVM volume group": [
     "新增 LVM 磁碟區群組"
   ],
-  "Add a partition or mount an existing one": [
-    "新增一個分割區或掛接一個現有分割區"
-  ],
   "Add connection": [
     "新增連接"
   ],
@@ -302,12 +251,6 @@ export default {
   ],
   "Add logical volume": [
     "新增邏輯磁碟區"
-  ],
-  "Add or use logical volume": [
-    "新增或使用邏輯磁碟區"
-  ],
-  "Add or use partition": [
-    "新增或使用分割區"
   ],
   "Additional CHAP authentication performed by the initiator": [
     "由發起者執行額外的 CHAP 驗證"
@@ -324,9 +267,6 @@ export default {
   "Address and gateway assigned from the network": [
     "由網路指定位址和閘道"
   ],
-  "Adjust the settings below to make the new system fit into the available space.": [
-    "請調整下面的設定，以使新系統適配可用空間。"
-  ],
   "Administrator account": [
     "管理員帳戶"
   ],
@@ -335,12 +275,6 @@ export default {
   ],
   "All background tasks completed": [
     "所有背景任務已執行完畢"
-  ],
-  "All content not configured to be mounted will be deleted": [
-    "將刪除未設定為待掛接的所有內容"
-  ],
-  "All content will be deleted": [
-    "將刪除所有內容"
   ],
   "All fields are required.": [
     "需要填寫所有欄位。"
@@ -354,41 +288,35 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "所有可用 zFCP 控制器均已啟用。"
   ],
-  "Allow growing": [
-    "允許增長"
-  ],
-  "Allow shrinking": [
-    "允許縮小"
-  ],
   "Already using all available devices": [
     "已在使用所有可用裝置"
   ],
   "Already using all available disks": [
     "已使用所有可用磁碟"
   ],
-  "An existing logical volume will be used for %s": [
-    "將會為 %s 使用現有邏輯磁碟區"
-  ],
-  "An existing partition will be used for %s": [
-    "將會為 %s 使用現有分割區"
-  ],
   "Any existing data on %s will be destroyed when installation begins.": [
     "安裝開始後，%s 上的所有現有資料都將被損毀。"
-  ],
-  "Any existing logical volume will be removed and all data in the volume group will be lost.": [
-    "將移除所有現有邏輯磁碟區，磁碟區群組內的所有資料都將遺失。"
-  ],
-  "Any existing partition will be removed and all data in the disk will be lost.": [
-    "將移除所有現有分割區，並且磁碟上的所有資料都將遺失。"
-  ],
-  "Any partition needed to boot will be configured.": [
-    "將設定開機所需的所有分割區。"
   ],
   "Appearance": [
     "外觀"
   ],
+  "Applying the configuration will take [%d action] during final installation, [with potential data loss].": [
+    ""
+  ],
+  "Applying the configuration will take [%d action] during final installation, with no expected data loss.": [
+    ""
+  ],
   "As required by the logical volumes": [
     "依據邏輯磁碟區的要求"
+  ],
+  "Assign %1$s to %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the RAID %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the disk %2$s instead": [
+    ""
   ],
   "At least one DNS search domain is required": [
     "必須至少指定一個 DNS 搜尋網域"
@@ -413,12 +341,6 @@ export default {
   ],
   "At least one bridge port is required": [
     "必須至少指定一個橋接埠"
-  ],
-  "At least one logical volume will be deleted": [
-    "將至少刪除一個邏輯磁碟區"
-  ],
-  "At least one partition will be deleted": [
-    "至少將刪除一個分割區"
   ],
   "Authentication": [
     "驗證"
@@ -453,23 +375,20 @@ export default {
   "Back": [
     "後退"
   ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "將根據系統中的 RAM 容量規劃一個 %1$s (%2$s)，以用於 %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "將根據系統中的 RAM 容量規劃一個 %1$s (至少 %2$s)，以用於 %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "將根據系統中的 RAM 容量規劃一個 %1$s (大小介於 %2$s 至 %3$s 之間)，以用於 %4$s"
-  ],
   "Based on the mount point": [
     "根據掛接點"
   ],
   "Bcachefs": [
     "Bcachefs"
   ],
-  "Before %s": [
-    "%s 前"
+  "Bear in mind that using Btrfs snapshots results in a bigger auto-calculated size of the partition for %s.": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for '%s' is influenced by the amount of RAM in the system": [
+    ""
   ],
   "Below %s devices are offline and cannot be formatted.": [
     "以下 %s 個裝置已離線，無法格式化。"
@@ -497,6 +416,9 @@ export default {
   ],
   "Bond ports": [
     "結合埠"
+  ],
+  "Boot disk: [auto]": [
+    ""
   ],
   "Boot options": [
     "開機選項"
@@ -561,9 +483,6 @@ export default {
   "Cancel connection": [
     "取消連接"
   ],
-  "Cannot apply configuration": [
-    "無法套用組態"
-  ],
   "Cannot be changed in remote installation": [
     "無法在遠端安裝中變更"
   ],
@@ -582,11 +501,11 @@ export default {
   "Change Language": [
     "變更語言"
   ],
+  "Change boot options": [
+    "變更開機選項"
+  ],
   "Change desktop": [
     "變更桌面"
-  ],
-  "Change device menu": [
-    "變更裝置功能表"
   ],
   "Change filters and try again.": [
     "請變更過濾器，然後重試。"
@@ -606,38 +525,23 @@ export default {
   "Change product or mode": [
     "變更產品或模式"
   ],
-  "Change the device to configure": [
-    "變更要設定的裝置"
-  ],
-  "Change the device to create %s": [
-    "變更用於建立 %s 的裝置"
-  ],
-  "Change the device to format as %s": [
-    "變更要格式化為 %s 的裝置"
-  ],
-  "Change the device to install the system": [
-    "變更用於安裝系統的裝置"
-  ],
-  "Change the file system or mount point": [
-    "變更檔案系統或掛接點"
+  "Change the partitions or adjust its size limits.": [
+    ""
   ],
   "Change to %s": [
     "變更為 %s"
   ],
-  "Change volume group menu": [
-    "變更磁碟區群組功能表"
-  ],
   "Changes could not be applied": [
     "無法套用變更"
   ],
-  "Changes in these settings will immediately update the 'Result' section below.": [
-    "如果變更這些設定，下方 '結果’ 區段的內容將立即更新。"
-  ],
-  "Changes successfully applied": [
-    "已成功套用變更"
+  "Changing the partitions or adjusting its size limits.": [
+    ""
   ],
   "Changing the product will reset your current settings.": [
     "變更產品將重設目前設定。"
+  ],
+  "Changing the way the partitions are distributed on the different disks.": [
+    ""
   ],
   "Channel": [
     "通道"
@@ -659,9 +563,6 @@ export default {
   ],
   "Choose a mode": [
     "選取模式"
-  ],
-  "Choose a product": [
-    "從 %d 個可用產品中選取"
   ],
   "Choose a volume group to define logical volumes": [
     "選取要定義邏輯磁碟區的磁碟區群組"
@@ -699,6 +600,9 @@ export default {
   "Configuration from the network plus static addresses and gateway": [
     "從網路取得組態，並加上靜態位址和閘道"
   ],
+  "Configuration pre-scripts have been executed and may have modified your system. You can reboot or shut down, but any changes made by these scripts will not be undone.": [
+    ""
+  ],
   "Configuration read from the iSCSI Boot Firmware Table (iBFT). Initiator cannot be changed.": [
     "已從 iSCSI 開機韌體表 (iBFT) 讀取組態。無法變更發起者。"
   ],
@@ -725,6 +629,9 @@ export default {
   ],
   "Configure the Network Time Protocol (NTP) servers used to set the system date and time.": [
     "組態用於設定系統日期和時間的網路時間通訊協定 (NTP) 伺服器。"
+  ],
+  "Configure whether to delete or shrink partitions": [
+    ""
   ],
   "Configure zFCP": [
     "設定 zFCP"
@@ -792,6 +699,9 @@ export default {
   "Connection not found or lost": [
     "未找到連接，或者連接中斷"
   ],
+  "Consider adjusting one or several of the following aspects.": [
+    ""
+  ],
   "Content": [
     "內容"
   ],
@@ -801,17 +711,14 @@ export default {
   "Contrast": [
     "對比度"
   ],
+  "Copied": [
+    ""
+  ],
   "Copy to the clipboard": [
     "複製到剪貼簿"
   ],
-  "Could not authenticate against the server.": [
-    "無法向伺服器完成驗證。"
-  ],
   "Could not log in": [
     "無法登入"
-  ],
-  "Create LVM volume group %s": [
-    "建立 LVM 磁碟區群組 %s"
   ],
   "Create LVM volume group on %s": [
     "在 %s 上建立 LVM 磁碟區群組"
@@ -834,23 +741,23 @@ export default {
   "Current": [
     "目前"
   ],
-  "Current %s": [
-    "目前 %s"
-  ],
   "Current content": [
     "目前內容"
-  ],
-  "Current logical volumes will be kept": [
-    "將保留目前的邏輯磁碟區"
-  ],
-  "Current partitions will be kept": [
-    "將保留目前的分割區"
   ],
   "Current selection": [
     "目前的選擇"
   ],
   "Custom": [
     "自訂"
+  ],
+  "Customize how the disk will be used": [
+    ""
+  ],
+  "Customize how the system will use this disk, any current content may be affected.": [
+    ""
+  ],
+  "Customize how this disk will be used, existing partitions can be deleted or reduced to make space for the new system or can be used by it.": [
+    ""
   ],
   "DASD": [
     "DASD"
@@ -885,6 +792,12 @@ export default {
   "Data collection may take a while. The download will start automatically once the file is ready.": [
     "資料收集可能需要一段時間，檔案就緒後將自動開始下載。"
   ],
+  "Data will be kept, up to %s may be freed for new logical volumes.": [
+    ""
+  ],
+  "Data will be kept, up to %s may be freed for new partitions.": [
+    ""
+  ],
   "Deactivate": [
     "停用"
   ],
@@ -906,9 +819,6 @@ export default {
   "Default selection": [
     "預設選擇"
   ],
-  "Define a custom size": [
-    "指定自訂大小"
-  ],
   "Define a new LVM on the disk": [
     "在該磁碟上定義新 LVM"
   ],
@@ -921,11 +831,14 @@ export default {
   "Define more file system settings": [
     "定義更多檔案系統設定"
   ],
+  "Define some partitions to be created, mounted or formatted during instalation, or set the device to be formatted with no partitions.": [
+    ""
+  ],
+  "Define the logical volumes, existing volumes can be deleted or reduced to make space for the new system or can be used by it.": [
+    ""
+  ],
   "Delete": [
     "刪除"
-  ],
-  "Delete current content": [
-    "刪除目前內容"
   ],
   "Delete existing data and install %s?": [
     "要刪除現有資料並安裝 %s 嗎？"
@@ -947,9 +860,6 @@ export default {
   ],
   "Device": [
     "裝置"
-  ],
-  "Device %s menu": [
-    "裝置 %s 功能表"
   ],
   "Device MAC address": [
     "裝置 MAC 位址"
@@ -977,9 +887,6 @@ export default {
   ],
   "Discard changes": [
     "丟棄變更"
-  ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "請忽略大小上限，繼續使用簡化組態"
   ],
   "Disconnect": [
     "中斷連接"
@@ -1089,14 +996,8 @@ export default {
   "Edit connection settings": [
     "編輯連接設定"
   ],
-  "Edit volume group": [
-    "編輯磁碟區群組"
-  ],
   "Email": [
     "電子郵件"
-  ],
-  "Empty LVM volume group %s": [
-    "清空 LVM 磁碟區群組 %s"
   ],
   "Enable mutual verification": [
     "啟用雙向驗證"
@@ -1110,29 +1011,14 @@ export default {
   "Encapsulation protocol": [
     "封裝通訊協定"
   ],
-  "Encrypt the system": [
-    "加密系統"
-  ],
-  "Encrypted Device": [
-    "加密的裝置"
+  "Encrypt the information, the password will be requested on each boot": [
+    ""
   ],
   "Encryption": [
     "加密"
   ],
-  "Encryption Password": [
-    "加密密碼"
-  ],
-  "Encryption is disabled": [
-    "已停用加密功能"
-  ],
-  "Encryption is enabled": [
-    "已啟用加密功能"
-  ],
-  "Encryption is enabled using TPM unlocking": [
-    "已透過 TPM 解鎖機制啟用加密功能"
-  ],
-  "Encryption settings": [
-    "加密設定"
+  "Enter": [
+    ""
   ],
   "Enter a hostname value.": [
     "請輸入主機名稱。"
@@ -1148,15 +1034,6 @@ export default {
   ],
   "Enter a server URL": [
     "輸入伺服器 URL"
-  ],
-  "Enter or Tab to add": [
-    "按 Enter 或 Tab 鍵可新增項目"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "按 Enter 或 Tab 鍵可新增項目，按 Backspace 或 Delete 鍵可移除項目，按方向鍵可導覽項目"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "按 Enter 或 Tab 鍵可新增項目，按 Backspace 或 Delete 鍵可移除項目，按方向鍵可導覽項目，按 Escape 鍵可結束"
   ],
   "Enter removes every value, Left arrow goes back to the text box.": [
     ""
@@ -1213,7 +1090,7 @@ export default {
     "FAT"
   ],
   "Failed": [
-    ""
+    "失敗"
   ],
   "Failed to calculate a storage layout": [
     "無法計算儲存配置"
@@ -1239,12 +1116,6 @@ export default {
   "Final layout": [
     "最終配置"
   ],
-  "Final structure of the system after installation.": [
-    "安裝完成後系統的最終結構。"
-  ],
-  "Find space in %s": [
-    "在 %s 中尋找可用空間"
-  ],
   "Fix invalid settings before starting the installation.": [
     "啟動安裝程序前，請修復無效設定。"
   ],
@@ -1260,23 +1131,14 @@ export default {
   "Format": [
     "格式化"
   ],
-  "Format RAID %s": [
-    "格式化 RAID %s"
-  ],
   "Format device %s": [
     "格式化裝置 %s"
-  ],
-  "Format disk %s": [
-    "格式化磁碟 %s"
   ],
   "Format now": [
     "立即格式化"
   ],
   "Format selected devices?": [
     "要格式化所選裝置？"
-  ],
-  "Format the whole device or mount an existing file system": [
-    "格式化整部裝置或掛接現有檔案系統"
   ],
   "Formatted": [
     "已格式化"
@@ -1290,9 +1152,6 @@ export default {
   "Forward delay must be between 4 and 30 seconds": [
     "轉遞延遲必須介於 4 到 30 秒之間"
   ],
-  "Full Disk Encryption (FDE) allows to protect the information stored at the new file systems, including data, programs, and system files.": [
-    "全磁碟加密 (FDE) 可用於保護儲存在新檔案系統中的資訊，包括資料、程式以及系統檔案。"
-  ],
   "Full name": [
     "全名"
   ],
@@ -1301,9 +1160,6 @@ export default {
   ],
   "Gateway": [
     "閘道"
-  ],
-  "Go to [installation] summary.": [
-    "前往[安裝]摘要頁面。"
   ],
   "Go to iSCSI": [
     "前往 iSCSI 頁面"
@@ -1413,11 +1269,20 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "如果存在疑問，請取消並檢查[儲存]設定。"
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
-    "若要停用此項檢查，請在核心指令列中指定 \"inst.ay_check=0\""
-  ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "包含 %1$d 個額外模式，需要 %2$s"
+  ],
+  "Includes a non-destructive reduction of %1$d partition and logical volume affecting %2$s.": [
+    ""
+  ],
+  "Includes a non-destructive reduction of %d logical volume.": [
+    ""
+  ],
+  "Includes a non-destructive reduction of %d partition and logical volume.": [
+    ""
+  ],
+  "Includes a non-destructive reduction of %d partition.": [
+    ""
   ],
   "Increase font size": [
     "增加字型大小"
@@ -1452,9 +1317,6 @@ export default {
   "Installation complete": [
     "安裝完成"
   ],
-  "Installation devices": [
-    "安裝裝置"
-  ],
   "Installation failed": [
     "安裝失敗"
   ],
@@ -1478,6 +1340,9 @@ export default {
   ],
   "Installing a broken package affects system stability and is a big security risk!": [
     "安裝已損毀的套件會影響系統穩定性，並會產生嚴重的安全性隱患！"
+  ],
+  "Installing into another disk or distributing the partitions over several disks.": [
+    ""
   ],
   "Interface": [
     "介面"
@@ -1557,15 +1422,6 @@ export default {
   "It is chosen for the LVM group '%s'": [
     "該裝置選定用於 LVM 群組 '%s'"
   ],
-  "It is not possible to allocate space for %s.": [
-    "無法為 %s 配置空間。"
-  ],
-  "It is not possible to allocate space for the boot partition and for %s.": [
-    "無法為開機分割區和 %s 配置空間。"
-  ],
-  "It is not possible to install the system with the current configuration. Adjust the settings below.": [
-    "無法採用目前組態安裝系統，請調整下面的設定。"
-  ],
   "It is offline and must be activated before formatting it.": [
     "該裝置已離線，必須將其啟用才能進行格式化。"
   ],
@@ -1613,9 +1469,6 @@ export default {
   ],
   "Left arrow reaches the %d values already added.": [
     ""
-  ],
-  "Let the installer propose a sensible size": [
-    "讓安裝程式建議適當的大小"
   ],
   "Let the installer set the size": [
     "由安裝程式設定大小"
@@ -1685,21 +1538,6 @@ export default {
   ],
   "Logical volumes": [
     "邏輯磁碟區"
-  ],
-  "Logical volumes for %s": [
-    "%s 的邏輯磁碟區"
-  ],
-  "Logical volumes that are not reused will be removed and that data will be lost.": [
-    "將移除不復用的邏輯磁碟區，其中的資料將會遺失。"
-  ],
-  "Logical volumes that are not reused will be resized as needed.": [
-    "將視需要調整不復用邏輯磁碟區的大小。"
-  ],
-  "Logical volumes that are not reused would be resized if needed.": [
-    "將根據需要調整不復用邏輯磁碟區的大小。"
-  ],
-  "Logical volumes will be used and created for %s": [
-    "將會為 %s 使用和建立多個邏輯磁碟區"
   ],
   "Login": [
     "登入"
@@ -1773,8 +1611,8 @@ export default {
   "Model": [
     "型號"
   ],
-  "Modify settings and physical volumes": [
-    "修改設定和實體磁碟區"
+  "Modify how the partition is used": [
+    ""
   ],
   "More": [
     "更多"
@@ -1790,24 +1628,6 @@ export default {
   ],
   "More storage options": [
     "更多儲存選項"
-  ],
-  "Moreover, the following partition will be created.": [
-    "此外還將建立以下分割區。"
-  ],
-  "Moreover, the following partition will be mounted.": [
-    "此外還將掛接以下分割區。"
-  ],
-  "Moreover, the following partitions will be created or mounted": [
-    "此外，將會建立或掛接以下分割區"
-  ],
-  "Mount Point": [
-    "掛接點"
-  ],
-  "Mount RAID %s": [
-    "掛接 RAID %s"
-  ],
-  "Mount disk %s": [
-    "掛接磁碟 %s"
   ],
   "Mount options": [
     "掛接選項"
@@ -1832,6 +1652,9 @@ export default {
   ],
   "Must be smaller than maximum size": [
     "必須小於最大大小"
+  ],
+  "Must not be empty.": [
+    ""
   ],
   "NFS": [
     "NFS"
@@ -1884,6 +1707,12 @@ export default {
   "New partition. There are no available existing partitions on %s.": [
     "新增分割區。%s 上沒有可用的現有分割區。"
   ],
+  "New partitions may be added as LVM physical volumes for %s.": [
+    ""
+  ],
+  "Newly created": [
+    ""
+  ],
   "No": [
     "否"
   ],
@@ -1902,17 +1731,8 @@ export default {
   "No Wi-Fi networks were found": [
     "未找到 WiFi 網路"
   ],
-  "No additional logical volumes will be created": [
-    "將不建立其他邏輯磁碟區"
-  ],
-  "No additional partitions will be created": [
-    "將不建立其他分割區"
-  ],
   "No additional patterns available": [
     "無額外模式可用"
-  ],
-  "No changes to apply": [
-    "沒有要套用的變更"
   ],
   "No connections match filters": [
     "沒有與過濾條件相符的連接"
@@ -1941,9 +1761,6 @@ export default {
   "No devices available": [
     "沒有可用的裝置"
   ],
-  "No devices configured yet": [
-    "尚未設定裝置"
-  ],
   "No devices found": [
     "未找到裝置"
   ],
@@ -1967,9 +1784,6 @@ export default {
   ],
   "No link": [
     ""
-  ],
-  "No partitions will be automatically configured for booting.": [
-    "將不自動設定任何開機分割區。"
   ],
   "No partitions will be automatically configured for booting. Use with caution.": [
     "系統將不會自動設定任何開機分割區。請謹慎使用。"
@@ -2055,6 +1869,9 @@ export default {
   "Not used by this bridge": [
     "此橋接器未使用"
   ],
+  "Nothing yet (skipped)": [
+    ""
+  ],
   "Numeric identifier (0–4094)": [
     "數字識別碼 (0–4094)"
   ],
@@ -2064,17 +1881,8 @@ export default {
   "On boot": [
     "開機時"
   ],
-  "Only reused logical volumes and space not assigned to any logical volume will be used.": [
-    "將會僅使用複用的邏輯磁碟區，以及未指定給任何邏輯磁碟區的空間。"
-  ],
-  "Only reused logical volumes will be used.": [
-    "將會僅使用複用的邏輯磁碟區。"
-  ],
-  "Only reused partitions and space not assigned to any partition will be used.": [
-    "將會僅使用複用的分割區及未指定給任何分割區的空間。"
-  ],
-  "Only reused partitions will be used.": [
-    "將會僅使用複用的分割區。"
+  "Only the currently available space will be used for new partitions.": [
+    ""
   ],
   "Open terminal": [
     "開啟終端機"
@@ -2082,20 +1890,14 @@ export default {
   "Opens a dialog": [
     ""
   ],
-  "Options for partition %s": [
-    "分割區 %s 的選項"
-  ],
-  "Package installation failed": [
-    "安裝套件失敗"
-  ],
   "Parent device": [
     "父裝置"
   ],
+  "Part of a RAID: [the whole RAID %s will be deleted and its data lost].": [
+    ""
+  ],
   "Partition": [
     "分割區"
-  ],
-  "Partition %s": [
-    "分割區 %s"
   ],
   "Partition Info": [
     "分割區資訊"
@@ -2103,26 +1905,14 @@ export default {
   "Partition could not be configured": [
     "無法設定分割區"
   ],
-  "Partitions": [
-    "分割區"
+  "Partitions for the new system": [
+    ""
   ],
   "Partitions needed for booting will also be adapted": [
     "開機所需的分割區也將進行調整"
   ],
   "Partitions needed for booting will remain at %s": [
     "開機所需的分割區將保留在 %s 中"
-  ],
-  "Partitions that are not reused will be removed and that data will be lost.": [
-    "將移除不複用的分割區，其中的資料將會遺失。"
-  ],
-  "Partitions that are not reused will be resized as needed.": [
-    "將視需要調整不複用分割區的大小。"
-  ],
-  "Partitions that are not reused would be resized if needed.": [
-    "將視需要調整不複用分割區的大小。"
-  ],
-  "Partitions to boot will be set up if needed at %s.": [
-    "將視需要在 %s 中設定開機分割區。"
   ],
   "Partitions to boot will be set up if needed at the following device.": [
     "將視需要在以下裝置上設定開機分割區。"
@@ -2133,17 +1923,8 @@ export default {
   "Partitions to boot will be set up if needed at the installation disk. Currently %1$s, based on the location of the %2$s file system.": [
     "將視需要根據 %2$s 檔案系統所在位置，在安裝磁碟 (目前為 %1$s) 中設定開機分割區。"
   ],
-  "Partitions to host \"system\" will be created if needed.": [
-    "如需代管 \"system\"，將自動建立相應分割區。"
-  ],
-  "Partitions will be used and created for %s": [
-    "將會為 %s 使用和建立多個分割區"
-  ],
   "Password": [
     "密碼"
-  ],
-  "Password Required": [
-    "需要密碼"
   ],
   "Password and SSH Public Key": [
     "密碼和 SSH 公用金鑰"
@@ -2157,9 +1938,6 @@ export default {
   "Password input": [
     "密碼輸入"
   ],
-  "Password is empty.": [
-    "密碼為空白。"
-  ],
   "Password is required": [
     "必須指定密碼"
   ],
@@ -2171,6 +1949,9 @@ export default {
   ],
   "Paste or enter one or more public SSH keys (e.g. ssh-ed25519 AAAA...)": [
     "粘貼或輸入一或多個 SSH 公用金鑰 (範例：ssh-ed25519 AAAA...)"
+  ],
+  "Path": [
+    ""
   ],
   "Patterns selection": [
     "模式選擇"
@@ -2202,6 +1983,15 @@ export default {
   "Potential data loss affecting at least %s": [
     "至少 %s 存在資料遺失風險"
   ],
+  "Press %1$s or %2$s to type here, or %3$s to move on.": [
+    ""
+  ],
+  "Preview result": [
+    ""
+  ],
+  "Preview result…": [
+    ""
+  ],
   "Priority": [
     "優先程度"
   ],
@@ -2216,6 +2006,9 @@ export default {
   ],
   "Product not found": [
     "未找到該產品"
+  ],
+  "Properties": [
+    ""
   ],
   "Protection for the information stored at the new file systems, including data, programs, and system files.": [
     "該機制用於保護儲存在新檔案系統中的資訊，包括資料、程式以及系統檔案。"
@@ -2252,6 +2045,9 @@ export default {
   ],
   "RAID": [
     "RAID"
+  ],
+  "RAID member": [
+    ""
   ],
   "Range": [
     "範圍"
@@ -2307,9 +2103,6 @@ export default {
   "Registration": [
     "註冊"
   ],
-  "Registration certificate": [
-    "註冊證書"
-  ],
   "Registration code": [
     "註冊代碼"
   ],
@@ -2327,6 +2120,9 @@ export default {
   ],
   "Remove %s": [
     "移除 %s"
+  ],
+  "Remove all data": [
+    ""
   ],
   "Remove the configuration for this disk": [
     "移除此磁碟的組態"
@@ -2361,20 +2157,8 @@ export default {
   "Restore terminal": [
     "還原終端機"
   ],
-  "Result": [
-    "結果"
-  ],
-  "Result of applying the configuration described at the 'Settings' section above.": [
-    "套用上方 '設定’ 區段所指定組態後的結果。"
-  ],
   "Retrieving error details": [
     "正在擷取錯誤詳細資料"
-  ],
-  "Reused logical volumes will not be shrunk": [
-    "將不縮小複用的邏輯磁碟區"
-  ],
-  "Reused partitions will not be shrunk": [
-    "將不縮小複用的分割區"
   ],
   "Root account": [
     "Root 帳戶"
@@ -2490,9 +2274,6 @@ export default {
   "Select one or more to extend the system.": [
     "請選取一或多個模式，以擴充系統功能。"
   ],
-  "Select or enter a mount point that is not already assigned to another device": [
-    "請選取或輸入尚未指定給其他裝置的掛接點"
-  ],
   "Select or enter a valid mount point": [
     "請選取或輸入有效的掛接點"
   ],
@@ -2505,23 +2286,8 @@ export default {
   "Select the zFCP controllers to activate:": [
     "選取要啟用的 zFCP 控制器："
   ],
-  "Select what to do with each logical volume in order to find space for allocating the new system.": [
-    "選擇如何處理每個邏輯磁碟區，以便為新系統配置空間。"
-  ],
-  "Select what to do with each logical volume.": [
-    "選取對每個邏輯磁碟區執行的動作。"
-  ],
-  "Select what to do with each partition in order to find space for allocating the new system.": [
-    "選擇如何處理每個分割區，以便為新系統配置空間。"
-  ],
-  "Select what to do with each partition.": [
-    "選取對每個分割區執行的動作。"
-  ],
   "Selected disk cannot be changed": [
     "無法變更所選磁碟"
-  ],
-  "Selected volume group cannot be changed": [
-    "無法變更所選磁碟區群組"
   ],
   "Server URL": [
     "伺服器 URL"
@@ -2556,14 +2322,11 @@ export default {
   "Sets up both and use either to log in": [
     "同時設定兩種方式，任選其一登入"
   ],
+  "Setting up the system boot": [
+    ""
+  ],
   "Settings": [
     "設定"
-  ],
-  "Several logical volumes will be deleted": [
-    "將刪除多個邏輯磁碟區"
-  ],
-  "Several partitions will be deleted": [
-    "將刪除多個分割區"
   ],
   "Shift": [
     ""
@@ -2577,8 +2340,8 @@ export default {
   "Show configuration": [
     "顯示組態"
   ],
-  "Show information about %s": [
-    "顯示 %s 的相關資訊"
+  "Show details about the failed storage calculation.": [
+    ""
   ],
   "Show less": [
     "顯示較少"
@@ -2595,20 +2358,23 @@ export default {
   "Showing all %d values.": [
     ""
   ],
-  "Shrink existing logical volumes": [
-    "縮小現有邏輯磁碟區"
+  "Shrink if needed": [
+    ""
   ],
-  "Shrink existing partitions": [
-    "縮小現有分割區"
+  "Shrink partitions if needed and possible": [
+    ""
+  ],
+  "Shrunk from %s": [
+    ""
+  ],
+  "Shut down": [
+    ""
   ],
   "Signal strength": [
     "訊號強度"
   ],
   "Size": [
     "大小"
-  ],
-  "Size modes": [
-    "大小模式"
   ],
   "Skip to content": [
     "跳到內容"
@@ -2643,26 +2409,14 @@ export default {
   "Some existing logical volumes may be shrunk": [
     "可能會縮小部分現有邏輯磁碟區"
   ],
-  "Some existing partitions may be shrunk": [
-    "可能會縮小部分現有分割區"
-  ],
-  "Some logical volumes may be deleted": [
-    "可能會刪除部分邏輯磁碟區"
-  ],
-  "Some logical volumes may be shrunk": [
-    "可能會縮小部分邏輯磁碟區"
-  ],
   "Some of the elements in your AutoYaST profile are not supported.": [
     "AutoYaST 設定檔中的某些元素不受支援。"
   ],
-  "Some partitions may be deleted": [
-    "可能會刪除某些分割區"
-  ],
-  "Some partitions may be shrunk": [
-    "可能會縮小某些分割區"
-  ],
   "Something went wrong": [
     "出了點問題"
+  ],
+  "Space": [
+    ""
   ],
   "Spanning Tree Protocol (STP)": [
     "生成樹通訊協定 (STP)"
@@ -2706,11 +2460,11 @@ export default {
   "Step %1$d of %2$d": [
     "第 %1$d 步，共 %2$d 步"
   ],
+  "Stop using": [
+    ""
+  ],
   "Storage": [
     "儲存"
-  ],
-  "Structure of the new system, including disks to use and additional devices like LVM volume groups.": [
-    "新系統的結構，包括要使用的磁碟和 LVM 磁碟區群組等其他裝置。"
   ],
   "Swap": [
     "Swap"
@@ -2736,11 +2490,11 @@ export default {
   "System will have no network connections": [
     "系統將不設定任何網路連接"
   ],
-  "TPM sealing requires the new system to be booted directly on its first run.": [
-    "TPM 封存機制要求新系統在首次執行時必須直接開機。"
-  ],
   "TPM sealing requires the new system to be booted directly.": [
     "TPM 封存需要直接將新系統開機才能進行。"
+  ],
+  "Tab": [
+    "標籤"
   ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "請花點時間檢查下方安裝設定，並根據需要予以調整。"
@@ -2751,9 +2505,6 @@ export default {
   "Target not found": [
     "未找到目標"
   ],
-  "Temporary name that may change after reboot or network changes": [
-    "臨時名稱，系統重新開機或網路變更後可能發生變化"
-  ],
   "Terminal": [
     "終端機"
   ],
@@ -2763,14 +2514,14 @@ export default {
   "The LVM group '%1$s' will remain at %2$s": [
     "LVM 群組 '%1$s' 將保留在 %2$s 中"
   ],
+  "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
+    ""
+  ],
   "The [language and region] settings for the product may offer more options to choose from.": [
     "產品的[語言和區域]設定可能會提供更多選項。"
   ],
   "The configuration is read-only.": [
     "該組態為唯讀模式。"
-  ],
-  "The configuration must be adapted to address the following issue:": [
-    "必須調整組態，以解決下列問題："
   ],
   "The configured LVM groups will remain at %s": [
     "設定的 LVM 群組將保留在 %s 中"
@@ -2790,53 +2541,11 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "將丟棄目前組態，以套用新產品的預設設定。"
   ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "目前的組態將會導致嘗試建立一個 %1$s (%2$s)。"
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "目前的組態將會導致嘗試建立一個 %1$s (至少 %2$s)。"
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "目前的組態將會導致嘗試建立一個 %1$s (大小介於 %2$s 至 %3$s 之間)。"
-  ],
-  "The current file system will be mounted at %s": [
-    "目前的檔案系統將掛接到 %s 上"
-  ],
   "The current storage configuration has the following issue:": [
     "目前的儲存組態存在以下問題："
   ],
-  "The data is kept, but the current logical volumes will be resized as needed.": [
-    "將會保留資料，但會視需要調整目前邏輯磁碟區的大小。"
-  ],
-  "The data is kept, but the current partitions will be resized as needed.": [
-    "將會保留資料，但會視需要調整目前分割區的大小。"
-  ],
-  "The data is kept. Only the space not assigned to any logical volume will be used.": [
-    "將會保留資料，並僅使用未指定給任何邏輯磁碟區的空間。"
-  ],
-  "The data is kept. Only the space not assigned to any partition will be used.": [
-    "將會保留資料，並僅使用未指定給任何分割區的空間。"
-  ],
-  "The device cannot be shrunk:": [
-    "無法縮小該裝置："
-  ],
   "The device does not exist or is no longer available.": [
     "該裝置不存在或不再可用。"
-  ],
-  "The device will be formatted": [
-    "將格式化該裝置"
-  ],
-  "The device will be formatted as %1$s and mounted at %2$s": [
-    "該裝置將格式化為 %1$s 並掛接到 %2$s 上"
-  ],
-  "The device will be mounted": [
-    "將掛接該裝置"
-  ],
-  "The device will be mounted at %s.": [
-    "該裝置將掛接到 %s 上。"
-  ],
-  "The device will be used by the new system.": [
-    "新系統將使用該裝置。"
   ],
   "The disk is used for LVM": [
     "此磁碟用於 LVM"
@@ -2859,26 +2568,8 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "檔案 %s 記錄了安裝程式截至目前的全部活動，可用於診斷安裝問題。"
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "最終大小可增大，以便使用額外的可用空間。"
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "設定可信平台模組 (TPM) 以自動開啟加密裝置的最後步驟，將會在新系統首次開機時進行。為了讓此程序順利執行，機器必須直接從新的開機載入程式開機。"
-  ],
-  "The following actions will be performed in the system during installation.": [
-    "安裝期間將在系統中執行以下動作。"
-  ],
-  "The following logical volume will be created": [
-    "將建立以下邏輯磁碟區"
-  ],
-  "The following partition will be created.": [
-    "將建立以下分割區。"
-  ],
-  "The following partition will be mounted.": [
-    "將掛接以下分割區。"
-  ],
-  "The following partitions will be created or mounted": [
-    "將建立或掛接以下分割區"
   ],
   "The initiator name cannot be blank": [
     "發起者名稱不能為空白"
@@ -2898,8 +2589,11 @@ export default {
   "The password is weak": [
     "密碼強度太弱"
   ],
-  "The password will not be needed to boot and access the data if the TPM can verify the integrity of the system.": [
-    "如果 TPM 可以驗證系統的完整性，則無需輸入密碼即可開機並存取資料。"
+  "The password will be requested only if TPM unlocking fails.": [
+    ""
+  ],
+  "The planned changes are different since you last reviewed them.": [
+    ""
   ],
   "The product is already registered. Hostname changes will not affect the hostname stored at the registration server.": [
     "該產品已註冊。變更主機名稱不會同步更新註冊伺服器中儲存的主機名稱。"
@@ -2907,47 +2601,11 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "在儲存庫中未找到該產品，無法繼續安裝。"
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "%1$s 的大小將會動態調整，考量因素包括系統中的 RAM 容量以及 %2$s 是否存在單獨的檔案系統。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "%1$s 的大小將會動態調整，考量因素包括系統中的 RAM 容量以及 %2$s 是否存在單獨的檔案系統。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "%1$s 的大小將會動態調整，考量因素包括系統中的 RAM 容量、Btrfs 快照的使用情況，以及 %2$s 是否存在單獨的檔案系統。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "%1$s 的大小將會動態調整，考量因素包括系統中的 RAM 容量、Btrfs 快照的使用情況，以及 %2$s 是否存在單獨的檔案系統。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "%1$s 的大小將會根據 %2$s 是否存在單獨的檔案系統動態調整。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "%1$s 的大小將會根據 %2$s 是否存在單獨的檔案系統動態調整。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "%1$s 的大小將會動態調整，考量因素包括 Btrfs 快照的使用情況以及 %2$s 是否存在單獨的檔案系統。"
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "%1$s 的大小將會動態調整，考量因素包括 Btrfs 快照的使用情況以及 %2$s 是否存在單獨的檔案系統。"
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "%s 的大小將會動態調整，考量因素包括系統中的 RAM 容量以及 Btrfs 快照的使用情況。"
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "%s 的大小將會根據 Btrfs 快照的使用情況動態調整。"
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "為大小設定了介於 %s 至 %s 的範圍，但此介面無法處理給定大小上限的範圍。"
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "大小必須為數字，且後跟 GiB (2 的次方) 或 GB (10 的次方) 形式的單位。"
+  "The size of some existing volumes may be reduced, keeping their data.": [
+    ""
   ],
   "The software selection could not be loaded.": [
     "無法載入軟體選擇。"
-  ],
-  "The storage configuration is valid (see result below) but uses elements not supported by this interface.": [
-    "該儲存組態有效 (請參閱下面的結果)，但使用了此介面不支援的元素。"
   ],
   "The storage configuration uses elements not supported by this interface.": [
     "儲存組態使用了此介面不支援的元素。"
@@ -2961,8 +2619,11 @@ export default {
   "The terminal requires a larger screen size": [
     "終端機需要更大的熒幕大小"
   ],
-  "The whole device will be used for %s": [
-    "整部裝置將用於 %s"
+  "Their data will be lost and their space will be freed.": [
+    ""
+  ],
+  "Then %1$s+%2$s+%3$s to move out.": [
+    ""
   ],
   "There are %s deactivated zFCP controllers.": [
     "存在 %s 個停用的 zFCP 控制器。"
@@ -2978,12 +2639,6 @@ export default {
   ],
   "There are unsaved changes. If you leave now, your changes will be lost.": [
     "存在未儲存的變更。如果您現在離開頁面，所有變更都將遺失。"
-  ],
-  "There is %d destructive action planned": [
-    "已規劃執行 %d 個破壞性動作"
-  ],
-  "There is %d destructive action planned affecting %s": [
-    "已規劃執行 %d 個會影響 %s 的破壞性動作"
   ],
   "There is a deactivated zFCP controller.": [
     "存在停用的 zFCP 控制器。"
@@ -3021,9 +2676,6 @@ export default {
   "This product does not provide desktop environments.": [
     "此產品未提供桌面環境。"
   ],
-  "This uses existing logical volumes at the volume group": [
-    "此設定會使用磁碟區群組中的現有邏輯磁碟區"
-  ],
   "This uses existing partitions at the disk": [
     "此設定會使用磁碟上的現有分割區"
   ],
@@ -3045,6 +2697,9 @@ export default {
   "Tmpfs": [
     "Tmpfs"
   ],
+  "To boot the system, some existing partition may be used if possible and additional new partitions may be created.": [
+    ""
+  ],
   "To change that name, visit [system] section settings before registering.": [
     "若要變更主機名稱，請在註冊前造訪[系統]區段的設定。"
   ],
@@ -3063,6 +2718,9 @@ export default {
   "Try to deactivate again": [
     "重新嘗試停用"
   ],
+  "Trying to find more space by configuring more partitions to be deleted or shrunk.": [
+    ""
+  ],
   "Type": [
     "類型"
   ],
@@ -3074,6 +2732,9 @@ export default {
   ],
   "Unable to modify the settings": [
     "無法修改設定"
+  ],
+  "Unavailable": [
+    "無法使用"
   ],
   "Unexpected error": [
     "非預期的錯誤"
@@ -3093,65 +2754,20 @@ export default {
   "Unselect or activate them and try it again.": [
     "請將其取消選取或啟用，然後重試。"
   ],
-  "Unsupported AutoYaST elements": [
-    "不受支援的 AutoYaST 元素"
-  ],
   "Unused space": [
     "未使用的空間"
   ],
-  "Up to %s can be recovered by shrinking the device.": [
-    "透過縮小裝置最多可回收 %s 的空間。"
+  "Up to %s may be freed": [
+    ""
   ],
   "Update available disks and activate crypt devices": [
     "更新可用磁碟並啟用加密裝置"
   ],
-  "Use LVM volume group %s": [
-    "使用 LVM 磁碟區群組 %s"
-  ],
-  "Use RAID %s": [
-    "使用 RAID %s"
-  ],
-  "Use RAID %s for LVM and additional partitions": [
-    "將 RAID %s 用於 LVM 及其他分割區"
-  ],
-  "Use RAID %s for LVM, additional partitions and booting": [
-    "將 RAID %s 用於 LVM、其他分割區及開機"
-  ],
-  "Use RAID %s for additional partitions": [
-    "將 RAID %s 用於其他分割區"
-  ],
-  "Use RAID %s for additional partitions and booting": [
-    "將 RAID %s 用於其他分割區及開機"
-  ],
-  "Use RAID %s to configure boot partitions": [
-    "使用 RAID %s 設定開機分割區"
-  ],
-  "Use RAID %s to host LVM": [
-    "使用 RAID %s 代管 LVM"
-  ],
-  "Use RAID %s to host LVM and boot": [
-    "使用 RAID %s 代管 LVM 及開機"
-  ],
-  "Use RAID %s to install": [
-    "使用 RAID %s 安裝"
-  ],
-  "Use RAID %s to install and boot": [
-    "使用 RAID %s 安裝及開機"
-  ],
-  "Use RAID %s to install and host LVM": [
-    "使用 RAID %s 安裝及代管 LVM"
-  ],
-  "Use RAID %s to install, host LVM and boot": [
-    "使用 RAID %s 安裝、代管 LVM 及開機"
-  ],
-  "Use actions below to set up your devices or click %s to start from scratch with the default configuration.": [
-    "使用下方動作設定您的裝置，或按一下 %s 以採用預設組態從頭開始。"
+  "Usage": [
+    ""
   ],
   "Use all available space": [
     "使用所有可用空間"
-  ],
-  "Use available space": [
-    "使用可用空間"
   ],
   "Use current %s": [
     "使用目前的 %s"
@@ -3165,47 +2781,14 @@ export default {
   "Use device %s": [
     "使用裝置 %s"
   ],
-  "Use disk %s": [
-    "使用磁碟 %s"
-  ],
-  "Use disk %s for LVM and additional partitions": [
-    "將磁碟 %s 用於 LVM 及其他分割區"
-  ],
-  "Use disk %s for LVM, additional partitions and booting": [
-    "將磁碟 %s 用於 LVM、其他分割區及開機"
-  ],
-  "Use disk %s for additional partitions": [
-    "將磁碟 %s 用於其他分割區"
-  ],
-  "Use disk %s for additional partitions and booting": [
-    "將磁碟 %s 用於其他分割區及開機"
-  ],
-  "Use disk %s to configure boot partitions": [
-    "使用磁碟 %s 設定開機分割區"
-  ],
-  "Use disk %s to host LVM": [
-    "使用磁碟 %s 代管 LVM"
-  ],
-  "Use disk %s to host LVM and boot": [
-    "使用磁碟 %s 代管 LVM 及開機"
-  ],
-  "Use disk %s to install": [
-    "使用磁碟 %s 安裝"
-  ],
-  "Use disk %s to install and boot": [
-    "使用磁碟 %s 安裝及開機"
-  ],
-  "Use disk %s to install and host LVM": [
-    "使用磁碟 %s 安裝及代管 LVM"
-  ],
-  "Use disk %s to install, host LVM and boot": [
-    "使用磁碟 %s 安裝、代管 LVM 及開機"
-  ],
   "Use for installation only": [
     "僅用於安裝"
   ],
   "Use for the selected product too": [
     "同時用於所選產品"
+  ],
+  "Use if needed": [
+    ""
   ],
   "Use product's default NTP servers": [
     "使用產品的預設 NTP 伺服器"
@@ -3218,15 +2801,6 @@ export default {
   ],
   "Use the 802.1ad protocol explicitly.": [
     "明確使用 802.1ad 通訊協定。"
-  ],
-  "Use the RAID without partitions": [
-    "使用無分割區的 RAID"
-  ],
-  "Use the Trusted Platform Module (TPM) to decrypt automatically on each boot": [
-    "使用可信平台模組 (TPM) 在每次開機時自動解密"
-  ],
-  "Use the disk without partitions": [
-    "使用無分割區的磁碟"
   ],
   "Use the system default (802.1Q).": [
     "使用系統預設值 (802.1Q)。"
@@ -3241,6 +2815,12 @@ export default {
     "您可以使用安裝程式指令列介面或無人值守模式，透過該設定重現此安裝過程。"
   ],
   "Used by": [
+    ""
+  ],
+  "Used by the new system, keeping or deleting data.": [
+    ""
+  ],
+  "Used for": [
     ""
   ],
   "User name": [
@@ -3272,9 +2852,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "使用 %s 鍵盤配置"
-  ],
-  "Using [%s] keyboard layout": [
-    "使用 [%s] 鍵盤配置"
   ],
   "Using a hashed password.": [
     "正在使用經過雜湊處理的密碼。"
@@ -3315,23 +2892,11 @@ export default {
   "View license": [
     "檢視授權合約"
   ],
-  "Volume %s": [
-    "磁碟區 %s"
-  ],
-  "Volume group %s": [
-    "磁碟區群組 %s"
-  ],
-  "Volume group %s menu": [
-    "磁碟區群組 %s 功能表"
-  ],
   "Volume group '%s' already exists. Enter a different name.": [
     "磁碟區群組 '%s' 已存在。請輸入其他名稱。"
   ],
   "Volume groups cannot be formatted": [
     "無法格式化磁碟區群組"
-  ],
-  "Volumes %s": [
-    "磁碟區 %s"
   ],
   "WPA & WPA2 Personal": [
     "WPA 與 WPA2 個人模式"
@@ -3345,11 +2910,11 @@ export default {
   "Wait until current operations are completed.": [
     "請等待目前操作執行完畢。"
   ],
-  "Waiting for information about storage configuration": [
-    "正在等待儲存組態資訊"
-  ],
   "Waiting for proposal": [
     "正在等待建議"
+  ],
+  "What will happen": [
+    ""
   ],
   "When ready, click on the [install] button at the end of the page.": [
     "準備就緒後，請按一下頁面底部的[安裝]按鈕。"
@@ -3369,14 +2934,14 @@ export default {
   "Yes": [
     "是"
   ],
-  "You can proceed to install with the current settings or you may want to discard the configuration and start from scratch with a simple one.": [
-    "您可以採用目前設定繼續安裝，也可以捨棄該組態，並採用簡單的組態從頭開始。"
-  ],
   "You can reboot the machine to log in to the new system.": [
     "您可以將機器重新開機以登入新系統。"
   ],
   "You can safely close this window.": [
     "您可安全關閉此視窗。"
+  ],
+  "You can safely reboot or shut down the system. No changes have been made to your disks, and your current installation setup will be canceled.": [
+    ""
   ],
   "You may want to discard the current settings and start from scratch with a simple configuration.": [
     "您可能需要捨棄目前設定，並採用簡單的組態從頭開始。"
@@ -3390,11 +2955,59 @@ export default {
   "You will connect to a public network without encryption. Your data may not be secure.": [
     "您將連接至未加密的公用網路。資料可能存在安全風險。"
   ],
+  "[%1$d logical volume]: %2$d may be shrunk and %3$d will be mounted.": [
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d may be shrunk and %3$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d may be shrunk.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be formatted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d may be shrunk.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    ""
+  ],
   "[CAPS LOCK] is on": [
     "已開啟 [大寫鎖定]"
-  ],
-  "approx. %s": [
-    "大約為 %s"
   ],
   "at least %s": [
     "至少 %s"
@@ -3414,17 +3027,11 @@ export default {
   "immutable Btrfs": [
     "不可變 Btrfs"
   ],
-  "logical volume": [
-    "邏輯磁碟區"
-  ],
-  "partition": [
-    "分割區"
-  ],
-  "reset to defaults": [
-    "重設為預設值"
-  ],
   "size for %s with the current settings": [
     "目前設定下 %s 的大小"
+  ],
+  "unrecognized": [
+    ""
   ],
   "zFCP": [
     "zFCP"

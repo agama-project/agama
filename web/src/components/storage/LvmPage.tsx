@@ -21,7 +21,7 @@
  */
 
 import React, { useState, useEffect, useMemo } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams, useNavigate, useLocation } from "react-router";
 import {
   ActionGroup,
   Alert,
@@ -41,6 +41,7 @@ import { useAvailableDevices } from "~/hooks/model/system/storage";
 import { deviceLabel } from "./utils";
 import { contentDescription, filesystemLabels, typeDescription } from "./utils/device";
 import { STORAGE } from "~/routes/paths";
+import { renamedGroupSearch } from "~/components/storage/shared/use-device-details";
 import { sprintf } from "sprintf-js";
 import { _, N_ } from "~/i18n";
 import { deviceSystems, isDrive, isMd } from "~/model/storage/device";
@@ -51,9 +52,9 @@ import {
   useAddVolumeGroup,
   useEditVolumeGroup,
 } from "~/hooks/model/storage/config-model";
+import Text from "~/components/core/Text";
 import type { ConfigModel, Data } from "~/model/storage/config-model";
 import type { Storage as System } from "~/model/system";
-import Text from "~/components/core/Text";
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const FUTURE = [
@@ -130,6 +131,7 @@ function UseNeededHelperText() {
 export default function LvmPage() {
   const { id: index } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const config = useConfigModel();
   const volumeGroup = useVolumeGroup(Number(index));
   const addVolumeGroup = useAddVolumeGroup();
@@ -194,7 +196,11 @@ export default function LvmPage() {
       editVolumeGroup(volumeGroup.vgName, data);
     }
 
-    navigate(STORAGE.root);
+    /* Back to the page as it was, the panel following a renamed group. */
+    const search = volumeGroup
+      ? renamedGroupSearch(location.search, volumeGroup.vgName, name)
+      : location.search;
+    navigate({ pathname: STORAGE.root, search });
   };
 
   return (

@@ -22,13 +22,8 @@
 
 import React from "react";
 import { screen } from "@testing-library/react";
-import { installerRender, mockNavigateFn } from "~/test-utils";
+import { installerRender, mockNavigateFn, mockHistoryIndex } from "~/test-utils";
 import CancelButton from "~/components/form/CancelButton";
-
-jest.mock("react-router", () => ({
-  ...jest.requireActual("react-router"),
-  useNavigate: () => mockNavigateFn,
-}));
 
 describe("CancelButton", () => {
   it("renders a Cancel button", () => {
@@ -36,9 +31,20 @@ describe("CancelButton", () => {
     screen.getByRole("button", { name: "Cancel" });
   });
 
-  it("navigates back when clicked", async () => {
+  afterEach(() => {
+    mockHistoryIndex(undefined);
+  });
+
+  it("navigates back when there is an earlier entry", async () => {
+    mockHistoryIndex(1);
     const { user } = installerRender(<CancelButton />);
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     expect(mockNavigateFn).toHaveBeenCalledWith(-1);
+  });
+
+  it("goes up to the parent page when opened directly", async () => {
+    const { user } = installerRender(<CancelButton />);
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(mockNavigateFn).toHaveBeenCalledWith("..", { replace: true });
   });
 });

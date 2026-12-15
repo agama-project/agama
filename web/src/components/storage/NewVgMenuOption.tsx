@@ -31,6 +31,7 @@ import {
   useConvertPartitionableToVolumeGroup,
 } from "~/hooks/model/storage/config-model";
 import configModel from "~/model/storage/config-model";
+import Icon from "~/components/layout/Icon";
 import type { ConfigModel } from "~/model/storage/config-model";
 
 export type NewVgMenuOptionProps = { device: ConfigModel.Drive | ConfigModel.MdRaid };
@@ -42,7 +43,9 @@ export default function NewVgMenuOption({ device }: NewVgMenuOptionProps): React
   if (device.filesystem) return;
 
   const vgs = configModel.partitionable.filterVolumeGroups(config, device);
-  const paths = device.partitions.filter((p) => !p.name).map((p) => formattedPath(p.mountPath));
+  const paths = (device.partitions || [])
+    .filter((p) => !p.name)
+    .map((p) => formattedPath(p.mountPath));
   const displayName = deviceBaseName(device, { truncate: true });
 
   const titleText = () => {
@@ -75,6 +78,7 @@ export default function NewVgMenuOption({ device }: NewVgMenuOptionProps): React
       component="a"
       onClick={() => convertToVg(device.name)}
       itemId="lvm"
+      icon={<Icon size="md" name="library_add" />}
       description={descriptionText()}
     >
       <Flex component="span" justifyContent={{ default: "justifyContentSpaceBetween" }}>

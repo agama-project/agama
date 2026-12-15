@@ -22,7 +22,13 @@
 
 import React from "react";
 import { screen, waitFor } from "@testing-library/react";
-import { installerRender, mockParams } from "~/test-utils";
+import {
+  installerRender,
+  mockHistoryIndex,
+  mockNavigateFn,
+  mockParams,
+  outsideLiveRegions,
+} from "~/test-utils";
 import PartitionForm from "./Form";
 
 // Mock scrollTo which is not available in jsdom
@@ -136,6 +142,10 @@ describe("PartitionForm", () => {
     };
   });
 
+  afterEach(() => {
+    mockHistoryIndex(undefined);
+  });
+
   describe("when creating a new partition", () => {
     it("renders partition configuration fields", () => {
       installerRender(<PartitionForm />);
@@ -185,7 +195,8 @@ describe("PartitionForm", () => {
       );
     });
 
-    it("calls addPartition on successful submission", async () => {
+    it("calls addPartition on successful submission and goes back", async () => {
+      mockHistoryIndex(1);
       const { user } = installerRender(<PartitionForm />);
       await user.type(screen.getByLabelText("Mount point"), "/home");
       await user.click(screen.getByRole("button", { name: "Accept" }));
@@ -196,6 +207,7 @@ describe("PartitionForm", () => {
           expect.objectContaining({ mountPath: "/home" }),
         );
       });
+      expect(mockNavigateFn).toHaveBeenCalledWith(-1);
     });
   });
 
@@ -250,8 +262,64 @@ describe("PartitionForm", () => {
     });
   });
 
+  describe("when arriving to reuse a partition already on the device", () => {
+    beforeEach(() => {
+      mockParams({ collection: "drives", index: "0", deviceName: "vdd1" });
+    });
+
+    it("starts with that partition chosen, rather than asking for it again", () => {
+      installerRender(<PartitionForm />);
+
+      expect(screen.getByLabelText("Partition")).toHaveTextContent(/vdd1/);
+      expect(screen.getByLabelText("File system")).toHaveTextContent(/Current/);
+    });
+
+    it("starts with a new partition when the one named cannot be reused", () => {
+      mockParams({ collection: "drives", index: "0", deviceName: "vdd9" });
+      installerRender(<PartitionForm />);
+
+      expect(screen.getByLabelText("Partition")).toHaveTextContent(/New partition/);
+    });
+
+    it("reuses it when accepted", async () => {
+      const { user } = installerRender(<PartitionForm />);
+      await user.type(screen.getByLabelText("Mount point"), "/data");
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+
+      await waitFor(() =>
+        expect(mockAddPartition).toHaveBeenCalledWith(
+          "drives",
+          0,
+          expect.objectContaining({ name: "vdd1", mountPath: "/data" }),
+        ),
+      );
+    });
+  });
+
   describe("partition selection", () => {
     it("lists available partitions for reuse", async () => {
+      const { user } = installerRender(<PartitionForm />);
+      await user.click(screen.getByLabelText("Partition"));
+      screen.getByRole("option", { name: /vdd1/ });
+      screen.getByRole("option", { name: /vdd2/ });
+    });
+
+    it("does not list partitions already reused by the configuration", async () => {
+      mockPartitionable.partitions = [
+        { name: "vdd1", mountPath: "/data", filesystem: { reuse: true } },
+      ];
+      const { user } = installerRender(<PartitionForm />);
+      await user.click(screen.getByLabelText("Partition"));
+      expect(screen.queryByRole("option", { name: /vdd1/ })).not.toBeInTheDocument();
+      screen.getByRole("option", { name: /vdd2/ });
+    });
+
+    it.each([
+      ["deleted", { delete: true }],
+      ["deleted if needed", { deleteIfNeeded: true }],
+      ["resized if needed", { resizeIfNeeded: true }],
+    ])("lists partitions configured to be %s but not reused yet", async (_, config) => {
+      mockPartitionable.partitions = [{ name: "vdd1", ...config }];
       const { user } = installerRender(<PartitionForm />);
       await user.click(screen.getByLabelText("Partition"));
       screen.getByRole("option", { name: /vdd1/ });
@@ -489,6 +557,130 @@ describe("PartitionForm", () => {
     });
   });
 
+  describe("when the mount point is already assigned elsewhere", () => {
+    beforeEach(() => {
+      mockConfigModel = {
+        drives: [mockPartitionable],
+        volumeGroups: [
+          {
+            vgName: "system",
+            targetDevices: [],
+            logicalVolumes: [
+              {
+                mountPath: "/data",
+                filesystem: { default: false, type: "btrfs", label: "data" },
+                size: { default: false, min: 5 * 1024 * 1024 * 1024 },
+              },
+            ],
+          },
+        ],
+      };
+    });
+
+    const enterData = async (user) => {
+      await user.type(screen.getByLabelText("Mount point"), "/data");
+      await user.tab();
+    };
+
+    it("says nothing while the mount point is being typed", async () => {
+      const { user } = installerRender(<PartitionForm />);
+      await user.type(screen.getByLabelText("Mount point"), "/data");
+      expect(screen.queryByText(/already assigned to/, outsideLiveRegions)).toBeNull();
+    });
+
+    it("tells what holds it, once the mount point is entered", async () => {
+      const { user } = installerRender(<PartitionForm />);
+      await enterData(user);
+      screen.getByText(
+        '"/data" is already assigned to a new logical volume in system',
+        outsideLiveRegions,
+      );
+    });
+
+    it("says it once for screen readers when it appears", async () => {
+      const { user } = installerRender(<PartitionForm />);
+      await enterData(user);
+      screen.getByText('"/data" is already assigned to a new logical volume in system', {
+        selector: "[aria-live]",
+      });
+    });
+
+    it("offers to discard those settings and assign it to the chosen partition", async () => {
+      const { user } = installerRender(<PartitionForm />);
+      await enterData(user);
+      const checkbox = screen.getByRole("checkbox", {
+        name: 'Assign "/data" to this new partition instead',
+      });
+      expect(checkbox).not.toBeChecked();
+
+      await user.click(screen.getByLabelText("Partition"));
+      await user.click(screen.getByRole("option", { name: /vdd1/ }));
+      screen.getByRole("checkbox", {
+        name: 'Assign "/data" to vdd1 instead',
+      });
+    });
+
+    it("does not save without the choice, with a short error", async () => {
+      const { user } = installerRender(<PartitionForm />);
+      await enterData(user);
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await screen.findByText("Already assigned to another device");
+      screen.getByText(
+        '"/data" is already assigned to a new logical volume in system',
+        outsideLiveRegions,
+      );
+      expect(mockAddPartition).not.toHaveBeenCalled();
+    });
+
+    it("assigns it here when accepted with the choice", async () => {
+      const { user } = installerRender(<PartitionForm />);
+      await enterData(user);
+      await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await waitFor(() => {
+        expect(mockAddPartition).toHaveBeenCalledWith(
+          "drives",
+          0,
+          expect.objectContaining({ mountPath: "/data" }),
+        );
+      });
+    });
+
+    it("does not apply the choice to another mount point", async () => {
+      const { user } = installerRender(<PartitionForm />);
+      await enterData(user);
+      await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
+      const input = screen.getByLabelText("Mount point");
+      await user.clear(input);
+      await user.type(input, "/srv");
+      await user.tab();
+      expect(screen.queryByText(/already assigned to/, outsideLiveRegions)).toBeNull();
+
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await waitFor(() => {
+        expect(mockAddPartition).toHaveBeenCalledWith(
+          "drives",
+          0,
+          expect.objectContaining({ mountPath: "/srv" }),
+        );
+      });
+    });
+
+    it("keeps the choice made for a mount point when coming back to it", async () => {
+      const { user } = installerRender(<PartitionForm />);
+      await enterData(user);
+      await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
+      const input = screen.getByLabelText("Mount point");
+      await user.clear(input);
+      await user.type(input, "/srv");
+      await user.tab();
+      await user.clear(input);
+      await user.type(input, "/data");
+      await user.tab();
+      expect(screen.getByRole("checkbox", { name: / instead$/ })).toBeChecked();
+    });
+  });
+
   describe("when editing an existing partition", () => {
     beforeEach(() => {
       mockParams({ collection: "drives", index: "0", partitionId: "/home" });
@@ -533,6 +725,7 @@ describe("PartitionForm", () => {
       await user.type(screen.getByLabelText("Mount point"), "/home");
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await screen.findByText("Failed to add partition");
+      expect(mockNavigateFn).not.toHaveBeenCalled();
     });
   });
 });

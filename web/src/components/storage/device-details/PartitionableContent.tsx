@@ -1,0 +1,89 @@
+/*
+ * Copyright (c) [2026] SUSE LLC
+ *
+ * All Rights Reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
+ * more details.
+ *
+ * You should have received a copy of the GNU General Public License along
+ * with this program; if not, contact SUSE LLC.
+ *
+ * To contact SUSE LLC about this file by physical or electronic mail, you may
+ * find current contact information at www.suse.com.
+ */
+
+import React from "react";
+import { Flex } from "@patternfly/react-core";
+import Link from "~/components/core/Link";
+import DetailsSectionPart from "~/components/storage/device-details/DetailsSectionPart";
+import PlannedActions from "~/components/storage/device-details/PlannedActions";
+import PlannedContentSection from "~/components/storage/device-details/PlannedContentSection";
+import UsedByStatement from "~/components/storage/device-details/UsedByStatement";
+import BootStatement from "~/components/storage/device-details/BootStatement";
+import { STORAGE as PATHS } from "~/routes/paths";
+import configModel from "~/model/storage/config-model";
+import { plannedOn } from "~/components/storage/device-details/planned";
+import { usersOf } from "~/components/storage/shared/users";
+import { useConfigModel } from "~/hooks/model/storage/config-model";
+import { useFlattenDevices as useSystemDevices } from "~/hooks/model/system/storage";
+import { _ } from "~/i18n";
+import type { Partitionable } from "~/model/storage/config-model";
+import type { DeviceDetailsBodyProps } from "~/components/storage/device-details/DeviceDetailsBody";
+
+/**
+ * How the new system uses a disk it partitions: the requested partitions, a
+ * paragraph for each other role (LVM, booting), and the actions.
+ */
+export default function PartitionableContent({
+  entry,
+  subject,
+}: DeviceDetailsBodyProps): React.ReactNode {
+  const config = useConfigModel();
+  const systemDevices = useSystemDevices();
+  const device = entry.config as Partitionable.Device;
+  const hasPlanned = plannedOn(entry).length > 0;
+  const isLvmSource = usersOf(config, systemDevices, device.name).length > 0;
+  const isBoot = configModel.boot.hasDevice(config, entry.config.name);
+
+  const changeBoot = isBoot && (
+    <Link to={PATHS.editBootDevice} keepQuery variant="link" isInline>
+      {_("Change boot options")}
+    </Link>
+  );
+
+  const hasNothingToSay = !hasPlanned && !isLvmSource && !isBoot;
+
+  return (
+    <Flex direction={{ default: "column" }} gap={{ default: "gapSm" }}>
+      {hasPlanned && (
+        <DetailsSectionPart>
+          <PlannedContentSection entry={entry} subject={subject} />
+        </DetailsSectionPart>
+      )}
+      {isLvmSource && (
+        <DetailsSectionPart>
+          <UsedByStatement entry={entry} />
+        </DetailsSectionPart>
+      )}
+      {isBoot && (
+        <DetailsSectionPart>
+          <BootStatement entry={entry} />
+        </DetailsSectionPart>
+      )}
+      {hasNothingToSay && (
+        <DetailsSectionPart>
+          <p>{_("No new partitions planned yet.")}</p>
+        </DetailsSectionPart>
+      )}
+      <PlannedActions entry={entry} subject={subject} extraActions={changeBoot} />
+    </Flex>
+  );
+}

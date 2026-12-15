@@ -36,10 +36,10 @@ translations:
       últimas versiones "estables" de todo el software en lugar de depender de
       rígidos ciclos de publicaciones periódicas. El proyecto hace esto para
       usuarios que desean el software estable más novedoso.
-    fi: Puhdas jatkuvasti (”rolling”) päivittyvä versio openSUSEsta, joka sisältää
-      uusimmat vakaat versiot kaikista ohjelmistoista, jäykkien julkaisusyklien
-      sijaan. Projekti tuottaa tätä julkaisua käyttäjille, jotka haluavat
-      käyttöönsä uusimmat ohjelmistot.
+    fi: openSUSE:n puhdas ”rolling release” -versio, joka sisältää kaikkien
+      ohjelmistojen uusimmat ”vakaat” versiot sen sijaan, että se noudattaisi
+      jäykkiä, säännöllisiä julkaisusyklejä. Projekti tarjoaa tämän vaihtoehdon
+      käyttäjille, jotka haluavat käyttöönsä uusimmat ohjelmistot.
     fr: Pure publication continue d'openSUSE contenant les dernières versions
       "stables" de tous les logiciels au lieu de se baser sur des cycles de
       publication périodiques et fixes. Le projet fait cela pour les
@@ -84,6 +84,10 @@ translations:
       verzie všetkého softvéru namiesto toho, aby sa spoliehala na striktné
       pravidelné cykly vydávania. Tento projekt je určený pre používateľov,
       ktorí chcú najnovšiu stabilnú verziu softvéru.
+    su: Versi rilis sinambung ti openSUSE nu eusina versi "stabil" nu pamungkas ti
+      sakabeh parangkat lunak jeung teu gumantung kana siklus rilis périodik nu
+      kaku. Proyek ieu dijieun jang minuhan kabutuhan pamaké nu hoyong parangkat
+      lunak stabil nu pamungkas.
     sv: En ren rullande släppversion av openSUSE som innehåller de senaste "stabila"
       versionerna av all programvara istället för att förlita sig på stela
       periodiska släppcykler. Projektet gör detta för användare som vill ha den
@@ -141,7 +145,7 @@ software:
       archs: armv6hl
     - url: https://download.opensuse.org/ports/zsystems/update/tumbleweed/
       archs: s390
-    - url: https://download.opensuse.org/ports/ppc/tumbleweed/repo/oss/
+    - url: https://download.opensuse.org/ports/ppc/update/tumbleweed/
       archs: ppc
     - url: https://download.opensuse.org/ports/riscv/tumbleweed/repo/oss/
       archs: riscv64
@@ -173,24 +177,36 @@ software:
   user_patterns:
     - name: basic_desktop
       desktop: true
-    - name: xfce_wayland
+    - name: gnome
+      desktop: true
+    - name: hyprland
       desktop: true
     - name: kde
-      desktop: true
-    - name: gnome
       desktop: true
     - name: lxqt_wayland
       desktop: true
     - name: openSUSEway
       desktop: true
-    - name: hyprland
+    - name: xfce_wayland
       desktop: true
     - cockpit
+    - container_runtime_podman
+    - dhcp_dns_server
+    - directory_server
+    - documentation
+    - file_server
+    - fips
+    - gateway_server
+    - kvm_server
+    - kvm_tools
+    - lamp_server
+    - mail_server
     - multimedia
     - office
+    - printing
     - name: selinux
       selected: true
-    - apparmor
+    - sw_management
   mandatory_packages:
     - NetworkManager
     - openSUSE-repos-Tumbleweed
@@ -202,7 +218,7 @@ boot:
   default_efi_bootloader: "systemd-boot"
 
 storage:
-  space_policy: delete
+  space_policy: resize
   volumes:
     - "/"
     - "swap"

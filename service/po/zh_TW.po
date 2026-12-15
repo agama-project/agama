@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-22 12:13+0000\n"
-"PO-Revision-Date: 2026-06-25 09:55+0000\n"
+"POT-Creation-Date: 2026-12-11 14:58+0000\n"
+"PO-Revision-Date: 2026-12-11 21:12+0000\n"
 "Last-Translator: Grace Yu <grace.yu@excel-gits.com>\n"
 "Language-Team: Chinese (Taiwan) <https://l10n.opensuse.org/projects/agama/"
 "agama-service-master/zh_TW/>\n"
@@ -17,7 +17,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.12.1\n"
+
+#. Keep in sync with real Yast2::Popup
+#. at first construct agama question to display.
+#. NOTE: timeout is not supported.
+#. FIXME: what to do with richtext?
+#: service/lib/agama/autoyast/report_patching.rb:56
+msgid "Question"
+msgstr ""
+
+#. NOTE: implement confirm if needed
+#: service/lib/agama/autoyast/report_patching.rb:101
+msgid "Password"
+msgstr ""
 
 #. Implementation for the API method #Probe.
 #: service/lib/agama/dbus/storage/dasd.rb:65
@@ -46,41 +59,77 @@ msgstr "執行 iSCSI 探查"
 #.
 #. @raise [RuntimeError] If there is an unexpected error or the user decides to abort, see
 #. bsc#1280006.
-#: service/lib/agama/dbus/storage/manager.rb:195
+#: service/lib/agama/dbus/storage/manager.rb:196
 msgid "Preparing bootloader proposal"
 msgstr "準備開機載入程式建議"
 
-#: service/lib/agama/dbus/storage/manager.rb:198
+#: service/lib/agama/dbus/storage/manager.rb:199
 msgid "Preparing the storage devices"
 msgstr "準備儲存裝置"
 
-#: service/lib/agama/dbus/storage/manager.rb:202
+#: service/lib/agama/dbus/storage/manager.rb:203
 msgid "Writing bootloader sysconfig"
 msgstr "寫入開機載入程式 sysconfig"
 
 #. Implementation for the API method #Finish.
-#: service/lib/agama/dbus/storage/manager.rb:210
+#.
+#. @raise [RuntimeError] If there is an unexpected error or the user decides to abort.
+#: service/lib/agama/dbus/storage/manager.rb:213
 msgid "Finishing installation"
 msgstr "完成安裝"
 
 #. Implementation for the API method #Umount.
-#: service/lib/agama/dbus/storage/manager.rb:217
+#: service/lib/agama/dbus/storage/manager.rb:221
 msgid "Unmounting devices"
 msgstr "卸載裝置"
 
 #. after loading config try to apply it, so proper packages can be requested
 #. TODO: generate also new issue from configuration
-#: service/lib/agama/dbus/storage/manager.rb:256
+#: service/lib/agama/dbus/storage/manager.rb:261
 msgid "Activating storage devices"
 msgstr "啟用儲存裝置"
 
-#: service/lib/agama/dbus/storage/manager.rb:259
+#: service/lib/agama/dbus/storage/manager.rb:264
 msgid "Probing storage devices"
 msgstr "查探儲存裝置"
 
-#: service/lib/agama/dbus/storage/manager.rb:262
+#: service/lib/agama/dbus/storage/manager.rb:267
 msgid "Applying storage configuration"
 msgstr "套用儲存組態"
+
+#. Issue if a BLS bootloader is selected on a non-EFI or unsupported system.
+#.
+#. @return [Issue, nil]
+#: service/lib/agama/storage/bootloader_config_checker.rb:63
+#, c-format
+msgid "The bootloader '%s' cannot be installed on a non-EFI system."
+msgstr ""
+
+#: service/lib/agama/storage/bootloader_config_checker.rb:71
+#, c-format
+msgid "The bootloader '%s' is not supported on this architecture."
+msgstr ""
+
+#. Question to ask for LUKS activation
+#.
+#. @return [QuestionWithPassword]
+#: service/lib/agama/storage/callbacks/activate_luks.rb:83
+msgid "Encrypted device"
+msgstr ""
+
+#. Question to ask for multipath activation
+#.
+#. @return [Question]
+#: service/lib/agama/storage/callbacks/activate_multipath.rb:74
+msgid "Multipath activation"
+msgstr ""
+
+#. Question to ask to continue
+#.
+#. @return [Question]
+#: service/lib/agama/storage/callbacks/commit_error.rb:81
+msgid "Storage error"
+msgstr ""
 
 #. Issue when the device has several users.
 #.
@@ -236,8 +285,8 @@ msgid ""
 "The device '%{parent_name}' cannot be formatted because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"無法格式化裝置 '%{parent_name}'，因為它是複用 LVM 磁碟區群組 '%"
-"{reused_name}' 的實體磁碟區"
+"無法格式化裝置 '%{parent_name}'，因為它是複用 LVM 磁碟區群組 '%{reused_name}"
+"' 的實體磁碟區"
 
 #. Issue if the member device is deleted.
 #.
@@ -248,8 +297,7 @@ msgstr ""
 msgid ""
 "The device '%{member_name}' cannot be deleted because it is part of the "
 "reused MD RAID '%{reused_name}'"
-msgstr ""
-"無法刪除裝置 '%{member_name}'，因為它是複用 MD RAID '%{reused_name}' 的一部分"
+msgstr "無法刪除裝置 '%{member_name}'，因為它是複用 MD RAID '%{reused_name}' 的一部分"
 
 #. TRANSLATORS: %{member_name} and %{reused_name} are replaced by device names (e.g.,
 #. "/dev/vda", "/dev/md0").
@@ -307,8 +355,8 @@ msgid ""
 "The device '%{member_name}' cannot be formatted because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"無法格式化裝置 '%{member_name}'，因為它是複用 LVM 磁碟區群組 '%"
-"{reused_name}' 的實體磁碟區"
+"無法格式化裝置 '%{member_name}'，因為它是複用 LVM 磁碟區群組 '%{reused_name}"
+"' 的實體磁碟區"
 
 #. Issue if the device member is partitioned.
 #.
@@ -343,8 +391,7 @@ msgstr ""
 msgid ""
 "The device '%{member_name}' cannot be used because it is part of the reused "
 "MD RAID '%{reused_name}'"
-msgstr ""
-"無法使用裝置 '%{member_name}'，因為它是複用 MD RAID '%{reused_name}' 的一部分"
+msgstr "無法使用裝置 '%{member_name}'，因為它是複用 MD RAID '%{reused_name}' 的一部分"
 
 #. TRANSLATORS: %{member_name} and %{reused_name} are replaced by device names (e.g.,
 #. "/dev/vda", "/dev/md0").
@@ -420,50 +467,71 @@ msgstr "裝置 '%s' 多次用做實體磁碟區的目標裝置"
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
 #: service/lib/agama/storage/device_shrinking.rb:157
-msgid ""
-"Neither a file system nor a storage system was detected on the device. In "
-"case the device does contain a file system or a storage system that is not "
-"supported, resizing will most likely cause data loss."
+msgid "No content was detected on the device."
 msgstr ""
-"在裝置上未偵測到檔案系統和儲存系統。如果裝置確實包含不受支援的檔案系統或儲存"
-"系統，調整大小很可能會導致資料遺失。"
 
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:168
-msgid "Shrinking is not supported by this device"
+#: service/lib/agama/storage/device_shrinking.rb:166
+#, fuzzy
+msgid "Shrinking is not supported by this device."
 msgstr "此裝置不支援縮小操作"
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
-#: service/lib/agama/storage/finisher.rb:126
+#: service/lib/agama/storage/finisher.rb:130
 msgid "Copying important installation files to the target system"
 msgstr "正在將重要安裝檔案複製到目標系統"
 
-#. Step to write the bootloader configuration
-#: service/lib/agama/storage/finisher.rb:161
+#. Constructor
+#.
+#. @param logger [Logger]
+#. @param questions_client [Agama::HTTP::Clients::Questions]
+#: service/lib/agama/storage/finisher.rb:174
 msgid "Installing bootloader"
 msgstr "正在安裝開機載入程式"
 
+#. Executes the bootloader installation.
+#.
+#. If the installation fails, it asks the user whether to retry,
+#. skip or abort the installation.
+#.
+#. @raise [StandardError] if the installation fails and the user chooses to abort.
+#: service/lib/agama/storage/finisher.rb:186
+#, fuzzy
+msgid "Writing bootloader configuration failed."
+msgstr "寫入開機載入程式 sysconfig"
+
+#. Asks the user whether to retry, skip, or abort the installation.
+#.
+#. @param exception [Exception] Exception with details of the problem
+#. @return [Symbol] Action chosen by the user (:retry, :skip, :abort)
+#: service/lib/agama/storage/finisher.rb:219
+msgid ""
+"It was not possible to install the bootloader. You can try again or skip the "
+"bootloader installation completely. If you skip the bootloader installation "
+"your system might not boot."
+msgstr ""
+
 #. Step to finish the Y2Storage configuration
-#: service/lib/agama/storage/finisher.rb:178
+#: service/lib/agama/storage/finisher.rb:245
 msgid "Adjusting storage configuration"
 msgstr "正在調整儲存組態"
 
 #. Step to finish the iSCSI configuration
-#: service/lib/agama/storage/finisher.rb:189
+#: service/lib/agama/storage/finisher.rb:259
 msgid "Adjusting iSCSI configuration"
 msgstr "正在調整 iSCSI 組態"
 
 #. Step to configure the file-system snapshots
-#: service/lib/agama/storage/finisher.rb:200
+#: service/lib/agama/storage/finisher.rb:271
 msgid "Configuring file systems snapshots"
 msgstr "正在設定檔案系統快照"
 
 #. Returns an issue if there is no candidate device for installation
 #.
 #. @return [Issue, nil]
-#: service/lib/agama/storage/manager.rb:316
+#: service/lib/agama/storage/manager.rb:323
 msgid "There is no suitable device for installation"
 msgstr "沒有可用於安裝的合適裝置"
 
@@ -482,12 +550,12 @@ msgid "A problem occurred while calculating the storage setup"
 msgstr "計算儲存設定時出現問題"
 
 #. Step to copy the installation logs
-#: service/lib/agama/storage/umounter.rb:112
+#: service/lib/agama/storage/umounter.rb:108
 msgid "Copying logs"
 msgstr "正在複製記錄"
 
 #. Step to unmount the target file-systems
-#: service/lib/agama/storage/umounter.rb:153
+#: service/lib/agama/storage/umounter.rb:149
 msgid "Unmounting storage devices"
 msgstr "正在卸載儲存裝置"
 
@@ -510,6 +578,14 @@ msgstr "無法啟用 zFCP 裝置 %s"
 #, c-format
 msgid "The zFCP device %s cannot be deactivated"
 msgstr "無法停用 zFCP 裝置 %s"
+
+#~ msgid ""
+#~ "Neither a file system nor a storage system was detected on the device. In "
+#~ "case the device does contain a file system or a storage system that is "
+#~ "not supported, resizing will most likely cause data loss."
+#~ msgstr ""
+#~ "在裝置上未偵測到檔案系統和儲存系統。如果裝置確實包含不受支援的檔案系統或儲"
+#~ "存系統，調整大小很可能會導致資料遺失。"
 
 #, perl-brace-format
 #~ msgid "Found unsupported elements in the AutoYaST profile: %{keys}."

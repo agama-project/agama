@@ -187,7 +187,7 @@ describe Agama::Storage::DeviceShrinking do
 
       it "returns the list of reasons" do
         expect(subject.unsupported_reasons).to contain_exactly(
-          /a file system nor a storage system was detected/
+          /No content was detected/
         )
       end
     end

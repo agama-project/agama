@@ -3,6 +3,9 @@ export default {
     "plural-forms": (n) => n != 1,
     "language": "de"
   },
+  " (updated)": [
+    ""
+  ],
   "\"%s\"": [
     "„%s“"
   ],
@@ -36,9 +39,6 @@ export default {
   "%1$s and [%2$d more]": [
     "%1$s und [%2$d weitere]",
     "%1$s und [%2$d weitere]"
-  ],
-  "%1$s at %2$s": [
-    "%1$s bei %2$s"
   ],
   "%1$s keyboard - %2$s timezone": [
     "Tastatur %1$s - Zeitzone %2$s"
@@ -126,9 +126,6 @@ export default {
   "%s (keep data)": [
     "%s (Daten beibehalten)"
   ],
-  "%s - %s": [
-    "%s - %s"
-  ],
   "%s Gb/s": [
     "%s Gb/s"
   ],
@@ -161,6 +158,9 @@ export default {
   ],
   "%s entries": [
     "%s Einträge"
+  ],
+  "%s file system: [it will be deleted and its data lost].": [
+    ""
   ],
   "%s has been registered with below information.": [
     "%s wurde mit den folgenden Informationen registriert."
@@ -200,10 +200,6 @@ export default {
     "%s wird als logisches Volume erstellt",
     "%s wird als logische Volumes erstellt"
   ],
-  "%s will be created as a partition": [
-    "%s wird als eine Partition erstellt",
-    "%s werden als Partitionen erstellt"
-  ],
   "%s will still contain the configured LVM groups and any partition needed to boot": [
     "%s wird weiterhin die konfigurierten LVM-Gruppen und alle zum Booten benötigten Partitionen enthalten"
   ],
@@ -219,6 +215,9 @@ export default {
   "(optional)": [
     "(optional)"
   ],
+  "(port of %s)": [
+    "(Port von %s)"
+  ],
   "(step %s of %s)": [
     "(Schritt %s von %s)"
   ],
@@ -231,53 +230,6 @@ export default {
   ],
   "802.1ad": [
     "802.1ad"
-  ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "Eine %1$s mit %2$s wird nach Möglichkeit für %3$s erstellt"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "Eine %1$s mit mindestens %2$s wird nach Möglichkeit für %3$s erstellt"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "Ein %1$s mit einer Größe zwischen %2$s und %3$s wird nach Möglichkeit für %4$s erstellt"
-  ],
-  "A file system will be used for the whole device": [
-    "Es wird ein Dateisystem für das gesamte Gerät verwendet"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "Eine generische Mindestgröße von %1$s wird für die neue %2$s verwendet"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "Für die neue %2$s wird eine generische Größe von %1$s verwendet"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "Ein generischer Größenbereich zwischen %1$s und %2$s wird für die neue %3$s verwendet"
-  ],
-  "A logical volume may be deleted": [
-    "Ein logisches Volume wird möglicherweise gelöscht"
-  ],
-  "A logical volume may be shrunk": [
-    "Ein logisches Volume wird möglicherweise verkleinert"
-  ],
-  "A logical volume will be deleted": [
-    "Ein logisches Volume wird gelöscht"
-  ],
-  "A new logical volume will be created for %s": [
-    "Ein neues logisches Volume wird für %s erstellt",
-    "Neue logische Volumes werden für %s erstellt"
-  ],
-  "A new partition will be created for %s": [
-    "Für %s wird eine neue Partition erstellt",
-    "Für %s werden neue Partitionen erstellt"
-  ],
-  "A partition may be deleted": [
-    "Eine Partition kann gelöscht werden"
-  ],
-  "A partition may be shrunk": [
-    "Eine Partition kann verkleinert werden"
-  ],
-  "A partition will be deleted": [
-    "Eine Partition wird gelöscht"
   ],
   "Accept": [
     "Annehmen"
@@ -334,9 +286,6 @@ export default {
   "Add LVM volume group": [
     "LVM-Volume-Gruppe hinzufügen"
   ],
-  "Add a partition or mount an existing one": [
-    "Eine Partition hinzufügen oder eine vorhandene Partition einhängen"
-  ],
   "Add connection": [
     "Verbindung hinzufügen"
   ],
@@ -345,12 +294,6 @@ export default {
   ],
   "Add logical volume": [
     "Logisches Volume hinzufügen"
-  ],
-  "Add or use logical volume": [
-    "Logisches Volume hinzufügen oder verwenden"
-  ],
-  "Add or use partition": [
-    "Partition hinzufügen oder verwenden"
   ],
   "Additional CHAP authentication performed by the initiator": [
     "Vom Initiator durchgeführte zusätzliche CHAP-Authentifizierung"
@@ -367,9 +310,6 @@ export default {
   "Address and gateway assigned from the network": [
     "Vom Netzwerk zugewiesene Adresse und Gateway"
   ],
-  "Adjust the settings below to make the new system fit into the available space.": [
-    "Passen Sie die Einstellungen unten an, damit das neue System in den verfügbaren Speicherplatz passt."
-  ],
   "Administrator account": [
     "Administratorkonto"
   ],
@@ -378,12 +318,6 @@ export default {
   ],
   "All background tasks completed": [
     "Alle Hintergrundaufgaben wurden abgeschlossen"
-  ],
-  "All content not configured to be mounted will be deleted": [
-    "Jeder Inhalt, der nicht zum Einhängen konfiguriert ist, wird gelöscht"
-  ],
-  "All content will be deleted": [
-    "Der gesamte Inhalt wird gelöscht"
   ],
   "All fields are required.": [
     "Alle Felder sind erforderlich."
@@ -400,43 +334,37 @@ export default {
   "All values removed.": [
     "Alle Werte entfernt."
   ],
-  "Allow growing": [
-    "Wachstum erlauben"
-  ],
-  "Allow shrinking": [
-    "Verkleinern erlauben"
-  ],
   "Already using all available devices": [
     "Alle verfügbaren Geräte werden bereits verwendet"
   ],
   "Already using all available disks": [
     "Alle verfügbaren Festplatten werden bereits verwendet"
   ],
-  "An existing logical volume will be used for %s": [
-    "Ein vorhandenes logisches Volume wird für %s verwendet",
-    "Vorhandene logische Volumes werden für %s verwendet"
-  ],
-  "An existing partition will be used for %s": [
-    "Eine vorhandene Partition wird für %s verwendet",
-    "Vorhandene Partitionen werden für %s verwendet"
-  ],
   "Any existing data on %s will be destroyed when installation begins.": [
     "Alle auf %s vorhandenen Daten werden bei Beginn der Installation zerstört."
-  ],
-  "Any existing logical volume will be removed and all data in the volume group will be lost.": [
-    "Jedes vorhandene logische Volume wird entfernt und alle Daten in der Volume-Gruppe gehen verloren."
-  ],
-  "Any existing partition will be removed and all data in the disk will be lost.": [
-    "Alle vorhandenen Partitionen werden entfernt und alle Daten auf der Festplatte gehen verloren."
-  ],
-  "Any partition needed to boot will be configured.": [
-    "Jede Partition, die zum Booten benötigt wird, wird konfiguriert."
   ],
   "Appearance": [
     "Aussehen"
   ],
+  "Applying the configuration will take [%d action] during final installation, [with potential data loss].": [
+    "",
+    ""
+  ],
+  "Applying the configuration will take [%d action] during final installation, with no expected data loss.": [
+    "",
+    ""
+  ],
   "As required by the logical volumes": [
     "Wie von den logischen Volumes verlangt"
+  ],
+  "Assign %1$s to %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the RAID %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the disk %2$s instead": [
+    ""
   ],
   "At least one DNS search domain is required": [
     "Mindestens eine DNS-Suchdomäne ist erforderlich"
@@ -461,12 +389,6 @@ export default {
   ],
   "At least one bridge port is required": [
     "Es ist mindestens ein Brückenport erforderlich"
-  ],
-  "At least one logical volume will be deleted": [
-    "Mindestens ein logisches Volume wird gelöscht"
-  ],
-  "At least one partition will be deleted": [
-    "Mindestens eine Partition wird gelöscht"
   ],
   "Authentication": [
     "Authentifizierung"
@@ -501,23 +423,20 @@ export default {
   "Back": [
     "Zurück"
   ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "Basierend auf der Menge an RAM im System wird ein %1$s von %2$s für %3$s geplant"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "Basierend auf der Menge an RAM im System wird ein %1$s mit mindestens %2$s für %3$s geplant"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Basierend auf der Menge an RAM im System wird ein %1$s mit einer Größe zwischen %2$s und %3$s für %4$s geplant"
-  ],
   "Based on the mount point": [
     "Auf Einhängepunkt basierend"
   ],
   "Bcachefs": [
     "Bcachefs"
   ],
-  "Before %s": [
-    "Vor %s"
+  "Bear in mind that using Btrfs snapshots results in a bigger auto-calculated size of the partition for %s.": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for '%s' is influenced by the amount of RAM in the system": [
+    ""
   ],
   "Below %s devices are offline and cannot be formatted.": [
     "Die folgenden %s Geräte sind offline und können nicht formatiert werden."
@@ -545,6 +464,9 @@ export default {
   ],
   "Bond ports": [
     "Bündelungsports"
+  ],
+  "Boot disk: [auto]": [
+    ""
   ],
   "Boot options": [
     "Boot-Optionen"
@@ -612,9 +534,6 @@ export default {
   "Cancel connection": [
     "Verbindung abbrechen"
   ],
-  "Cannot apply configuration": [
-    "Konfiguration kann nicht angewendet werden"
-  ],
   "Cannot be changed in remote installation": [
     "Kann bei der Ferninstallation nicht geändert werden"
   ],
@@ -633,12 +552,12 @@ export default {
   "Change Language": [
     "Sprache ändern"
   ],
+  "Change boot options": [
+    "Boot-Optionen ändern"
+  ],
   "Change desktop": [
     "Desktop ändern",
     "Desktops ändern"
-  ],
-  "Change device menu": [
-    "Gerätemenü ändern"
   ],
   "Change filters and try again.": [
     "Ändern Sie die Filter und versuchen Sie es erneut."
@@ -658,38 +577,23 @@ export default {
   "Change product or mode": [
     "Produkt oder Modus ändern"
   ],
-  "Change the device to configure": [
-    "Das Gerät ändern, das konfiguriert werden soll"
-  ],
-  "Change the device to create %s": [
-    "Gerät zum Erstellen von %s ändern"
-  ],
-  "Change the device to format as %s": [
-    "Zu formatierenden Gerät als %s ändern"
-  ],
-  "Change the device to install the system": [
-    "Das Gerät ändern, auf dem das System installiert werden soll"
-  ],
-  "Change the file system or mount point": [
-    "Dateisystem oder Einhängepunkt ändern"
+  "Change the partitions or adjust its size limits.": [
+    ""
   ],
   "Change to %s": [
     "Ändern zu %s"
   ],
-  "Change volume group menu": [
-    "Menü der Volume-Gruppe ändern"
-  ],
   "Changes could not be applied": [
     "Änderungen konnten nicht angewendet werden"
   ],
-  "Changes in these settings will immediately update the 'Result' section below.": [
-    "Änderungen an diesen Einstellungen werden sofort im Abschnitt ‚Ergebnis‘ unten aktualisiert."
-  ],
-  "Changes successfully applied": [
-    "Änderungen erfolgreich angewendet"
+  "Changing the partitions or adjusting its size limits.": [
+    ""
   ],
   "Changing the product will reset your current settings.": [
     "Wenn Sie das Produkt wechseln, werden Ihre aktuellen Einstellungen zurückgesetzt."
+  ],
+  "Changing the way the partitions are distributed on the different disks.": [
+    ""
   ],
   "Channel": [
     "Kanal"
@@ -713,14 +617,16 @@ export default {
     "Wählen Sie einen Modus aus"
   ],
   "Choose a product": [
-    "Wählen Sie ein Produkt aus",
-    "Wählen Sie aus %d verfügbaren Produkten aus"
+    "Wählen Sie ein Produkt aus"
   ],
   "Choose a volume group to define logical volumes": [
     "Wählen Sie eine Volume-Gruppe aus, um logische Volumes zu definieren"
   ],
   "Choose devices or enter their names.": [
     "Geräte auswählen oder deren Namen eingeben."
+  ],
+  "Choose from %d available products": [
+    "Wählen Sie aus %d verfügbaren Produkten aus"
   ],
   "Choose whether to enable the root account.": [
     "Auswählen, ob das root-Konto aktiviert werden soll."
@@ -758,6 +664,9 @@ export default {
   "Configuration from the network plus static addresses and gateway": [
     "Konfiguration über das Netzwerk sowie statische Adressen und Gateway"
   ],
+  "Configuration pre-scripts have been executed and may have modified your system. You can reboot or shut down, but any changes made by these scripts will not be undone.": [
+    "Die Konfigurations-Präskripte wurden ausgeführt und haben möglicherweise Änderungen an Ihrem System vorgenommen. Sie können den Computer neu starten oder herunterfahren, jedoch werden die durch diese Skripte vorgenommenen Änderungen nicht rückgängig gemacht."
+  ],
   "Configuration read from the iSCSI Boot Firmware Table (iBFT). Initiator cannot be changed.": [
     "Konfiguration aus der iSCSI-Boot-Firmware-Tabelle (iBFT) gelesen. Initiator kann nicht geändert werden."
   ],
@@ -784,6 +693,9 @@ export default {
   ],
   "Configure the Network Time Protocol (NTP) servers used to set the system date and time.": [
     "Konfigurieren Sie die NTP-Server (Network Time Protocol), die zur Einstellung von Datum und Uhrzeit des Systems verwendet werden."
+  ],
+  "Configure whether to delete or shrink partitions": [
+    ""
   ],
   "Configure zFCP": [
     "zFCP konfigurieren"
@@ -855,6 +767,9 @@ export default {
   "Connection not found or lost": [
     "Verbindung nicht gefunden oder verloren"
   ],
+  "Consider adjusting one or several of the following aspects.": [
+    ""
+  ],
   "Content": [
     "Inhalt"
   ],
@@ -864,17 +779,23 @@ export default {
   "Contrast": [
     "Kontrast"
   ],
+  "Controller": [
+    "Controller"
+  ],
+  "Copied": [
+    "Kopiert"
+  ],
+  "Copy to clipboard": [
+    "In die Zwischenablage kopieren"
+  ],
   "Copy to the clipboard": [
     "In die Zwischenablage kopieren"
   ],
-  "Could not authenticate against the server.": [
-    "Die Authentifizierung beim Server war nicht möglich."
+  "Could not authenticate against the server": [
+    "Die Authentifizierung beim Server war nicht möglich"
   ],
   "Could not log in": [
     "Anmeldung nicht möglich"
-  ],
-  "Create LVM volume group %s": [
-    "LVM-Volume-Gruppe %s erstellen"
   ],
   "Create LVM volume group on %s": [
     "LVM-Volume-Gruppe auf %s erstellen"
@@ -897,23 +818,23 @@ export default {
   "Current": [
     "Aktuell"
   ],
-  "Current %s": [
-    "Aktuell %s"
-  ],
   "Current content": [
     "Aktueller Inhalt"
-  ],
-  "Current logical volumes will be kept": [
-    "Aktuelle logische Volumes werden beibehalten"
-  ],
-  "Current partitions will be kept": [
-    "Aktuelle Partitionen werden beibehalten"
   ],
   "Current selection": [
     "Aktuelle Auswahl"
   ],
   "Custom": [
     "Benutzerdefiniert"
+  ],
+  "Customize how the disk will be used": [
+    ""
+  ],
+  "Customize how the system will use this disk, any current content may be affected.": [
+    ""
+  ],
+  "Customize how this disk will be used, existing partitions can be deleted or reduced to make space for the new system or can be used by it.": [
+    ""
   ],
   "DASD": [
     "DASD"
@@ -948,6 +869,12 @@ export default {
   "Data collection may take a while. The download will start automatically once the file is ready.": [
     "Die Datensammlung kann eine Weile dauern. Das Herunterladen beginnt automatisch, sobald die Datei bereitsteht."
   ],
+  "Data will be kept, up to %s may be freed for new logical volumes.": [
+    ""
+  ],
+  "Data will be kept, up to %s may be freed for new partitions.": [
+    ""
+  ],
   "Deactivate": [
     "Deaktivieren"
   ],
@@ -969,9 +896,6 @@ export default {
   "Default selection": [
     "Standardauswahl"
   ],
-  "Define a custom size": [
-    "Benutzerdefinierte Größe definieren"
-  ],
   "Define a new LVM on the disk": [
     "Einen neuen LVM auf der Festplatte definieren"
   ],
@@ -984,11 +908,14 @@ export default {
   "Define more file system settings": [
     "Weitere Dateisystemeinstellungen definieren"
   ],
+  "Define some partitions to be created, mounted or formatted during instalation, or set the device to be formatted with no partitions.": [
+    ""
+  ],
+  "Define the logical volumes, existing volumes can be deleted or reduced to make space for the new system or can be used by it.": [
+    ""
+  ],
   "Delete": [
     "Löschen"
-  ],
-  "Delete current content": [
-    "Aktuellen Inhalt löschen"
   ],
   "Delete existing data and install %s?": [
     "Vorhandene Daten löschen und %s installieren?"
@@ -1010,9 +937,6 @@ export default {
   ],
   "Device": [
     "Gerät"
-  ],
-  "Device %s menu": [
-    "Menü von Gerät %s"
   ],
   "Device MAC address": [
     "MAC-Adresse des Geräts"
@@ -1040,9 +964,6 @@ export default {
   ],
   "Discard changes": [
     "Änderungen verwerfen"
-  ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Die maximale Größe verwerfen und mit der vereinfachten Konfiguration fortfahren"
   ],
   "Disconnect": [
     "Trennen"
@@ -1161,14 +1082,8 @@ export default {
   "Edit connection settings": [
     "Verbindungseinstellungen bearbeiten"
   ],
-  "Edit volume group": [
-    "Volume-Gruppe bearbeiten"
-  ],
   "Email": [
     "E-Mail"
-  ],
-  "Empty LVM volume group %s": [
-    "LVM-Volume-Gruppe %s löschen"
   ],
   "Enable mutual verification": [
     "Gegenseitige Verifizierung aktivieren"
@@ -1182,29 +1097,17 @@ export default {
   "Encapsulation protocol": [
     "Kapselungsprotokoll"
   ],
-  "Encrypt the system": [
-    "System verschlüsseln"
-  ],
-  "Encrypted Device": [
-    "Verschlüsseltes Gerät"
+  "Encrypt the information, the password will be requested on each boot": [
+    ""
   ],
   "Encryption": [
     "Verschlüsselung"
   ],
-  "Encryption Password": [
+  "Encryption password": [
     "Verschlüsselungspasswort"
   ],
-  "Encryption is disabled": [
-    "Verschlüsselung ist deaktiviert"
-  ],
-  "Encryption is enabled": [
-    "Verschlüsselung ist aktiviert"
-  ],
-  "Encryption is enabled using TPM unlocking": [
-    "Verschlüsselung ist aktiviert unter Verwendung der TPM-Entsperrung"
-  ],
-  "Encryption settings": [
-    "Verschlüsselungseinstellungen"
+  "Enter": [
+    "Eingabetaste"
   ],
   "Enter a hostname value.": [
     "Geben Sie einen Hostnamenwert ein."
@@ -1221,15 +1124,6 @@ export default {
   "Enter a server URL": [
     "Server-URL eingeben"
   ],
-  "Enter or Tab to add": [
-    "Eingabe oder Tab zum Hinzufügen"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Eingabe oder Tab zum Hinzufügen, Rücktaste oder Entf zum Löschen, Pfeiltasten zum Navigieren"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Eingabe oder Tab zum Hinzufügen, Rücktaste oder Entf zum Löschen, Pfeiltasten zum Navigieren zwischen den Einträgen, Esc zum Beenden"
-  ],
   "Enter removes every value, Left arrow goes back to the text box.": [
     "Mit der Eingabetaste werden alle Werte gelöscht, mit dem Pfeil nach links gelangt man zum Textfeld zurück."
   ],
@@ -1240,16 +1134,31 @@ export default {
     "Mit der Eingabetaste wird ein ausgewählter Wert aus der Liste übernommen oder ein eingegebener Wert in das Textfeld übernommen, mit der Entf-Taste wird er gelöscht, mit den Pfeiltasten kann man zwischen den Werten wechseln."
   ],
   "Enter shows a value in the list, Delete removes it, arrow keys move between values.": [
-    ""
+    "Mit der Eingabetaste wird ein Wert in der Liste ausgewählt, mit der Entf-Taste wird er entfernt, mit den Pfeiltasten kann man zwischen den Werten wechseln."
   ],
   "Enter shows or hides the remaining values.": [
     "Mit der Eingabetaste werden die verbleibenden Werte ein- oder ausgeblendet."
+  ],
+  "Enter takes a value back to the text box, Delete removes it, arrow keys move between values.": [
+    "Mit der Eingabetaste wird ein Wert in das Textfeld übernommen, mit der Entf-Taste wird er gelöscht, mit den Pfeiltasten kann man zwischen den Werten wechseln."
+  ],
+  "Enter to add": [
+    "Eingabe zum Hinzufügen"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate": [
+    "Eingabe zum Hinzufügen, Rücktaste oder Entf zum Entfernen, Pfeiltasten zum Navigieren"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
+    "Eingabe zum Hinzufügen, Rücktaste oder Entf zum Entfernen, Pfeiltasten zum Navigieren zwischen den Einträgen, Esc zum Beenden"
   ],
   "Ethernet": [
     "Ethernet"
   ],
   "ExFAT": [
     "ExFAT"
+  ],
+  "Exit installation": [
+    "Installation beenden"
   ],
   "Expand if possible": [
     "Wenn möglich erweitern"
@@ -1313,12 +1222,6 @@ export default {
   "Final layout": [
     "Endgültige Anordnung"
   ],
-  "Final structure of the system after installation.": [
-    "Endgültige Struktur des Systems nach der Installation."
-  ],
-  "Find space in %s": [
-    "Speicherplatz in %s finden"
-  ],
   "Fix invalid settings before starting the installation.": [
     "Korrigieren Sie alle ungültigen Einstellungen, bevor Sie die Installation starten."
   ],
@@ -1334,23 +1237,14 @@ export default {
   "Format": [
     "Formatieren"
   ],
-  "Format RAID %s": [
-    "RAID %s formatieren"
-  ],
   "Format device %s": [
     "Gerät %s formatieren"
-  ],
-  "Format disk %s": [
-    "Laufwerk %s formatieren"
   ],
   "Format now": [
     "Jetzt formatieren"
   ],
   "Format selected devices?": [
     "Ausgewählte Geräte formatieren?"
-  ],
-  "Format the whole device or mount an existing file system": [
-    "Gesamtes Gerät formatieren oder ein vorhandenes Dateisystem einhängen"
   ],
   "Formatted": [
     "Formatiert"
@@ -1364,9 +1258,6 @@ export default {
   "Forward delay must be between 4 and 30 seconds": [
     "Weiterleitungsverzögerung muss zwischen 4 und 30 Sekunden liegen"
   ],
-  "Full Disk Encryption (FDE) allows to protect the information stored at the new file systems, including data, programs, and system files.": [
-    "Die vollständige Festplattenverschlüsselung (FDE) ermöglicht den Schutz der in den neuen Dateisystemen gespeicherten Informationen, einschließlich Daten, Programmen und Systemdateien."
-  ],
   "Full name": [
     "Vollständiger Name"
   ],
@@ -1375,9 +1266,6 @@ export default {
   ],
   "Gateway": [
     "Gateway"
-  ],
-  "Go to [installation] summary.": [
-    "Wechseln Sie zur Zusammenfassung der [Installation]."
   ],
   "Go to iSCSI": [
     "Zu iSCSI gehen"
@@ -1491,12 +1379,28 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Wenn Sie sich nicht sicher sind, brechen Sie den Vorgang ab und überprüfen Sie die [Speicher]einstellungen."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
     "Wenn Sie diese Überprüfung deaktivieren möchten, geben Sie bitte „inst.ay_check=0” in der Befehlszeile des Kernels an"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Enthält %1$d zusätzliches Muster. Erfordert %2$s",
     "Enthält %1$d zusätzliche Muster. Erfordert %2$s"
+  ],
+  "Includes a non-destructive reduction of %1$d partition and logical volume affecting %2$s.": [
+    "",
+    ""
+  ],
+  "Includes a non-destructive reduction of %d logical volume.": [
+    "",
+    ""
+  ],
+  "Includes a non-destructive reduction of %d partition and logical volume.": [
+    "",
+    ""
+  ],
+  "Includes a non-destructive reduction of %d partition.": [
+    "",
+    ""
   ],
   "Increase font size": [
     "Schriftgröße erhöhen"
@@ -1531,9 +1435,6 @@ export default {
   "Installation complete": [
     "Installation abgeschlossen"
   ],
-  "Installation devices": [
-    "Installationsgeräte"
-  ],
   "Installation failed": [
     "Installation fehlgeschlagen"
   ],
@@ -1557,6 +1458,9 @@ export default {
   ],
   "Installing a broken package affects system stability and is a big security risk!": [
     "Die Installation eines defekten Pakets beeinträchtigt die Systemstabilität und stellt ein großes Sicherheitsrisiko dar!"
+  ],
+  "Installing into another disk or distributing the partitions over several disks.": [
+    ""
   ],
   "Interface": [
     "Schnittstelle"
@@ -1636,15 +1540,6 @@ export default {
   "It is chosen for the LVM group '%s'": [
     "Es wird für die LVM-Gruppe ‚%s‘ ausgewählt"
   ],
-  "It is not possible to allocate space for %s.": [
-    "Es ist nicht möglich, Platz für %s zuzuweisen."
-  ],
-  "It is not possible to allocate space for the boot partition and for %s.": [
-    "Es ist nicht möglich, Platz für die Bootpartition und für %s zuzuweisen."
-  ],
-  "It is not possible to install the system with the current configuration. Adjust the settings below.": [
-    "Es ist nicht möglich, das System mit der aktuellen Konfiguration zu installieren. Passen Sie die Einstellungen unten an."
-  ],
   "It is offline and must be activated before formatting it.": [
     "Es ist offline und muss vor dem Formatieren aktiviert werden."
   ],
@@ -1693,9 +1588,6 @@ export default {
   "Left arrow reaches the %d values already added.": [
     "Mit dem Pfeil nach links gelangt man zu den bereits hinzugefügten %d Werten."
   ],
-  "Let the installer propose a sensible size": [
-    "Eine vernünftige Größe durch das Installationsprogramm vorschlagen lassen"
-  ],
   "Let the installer set the size": [
     "Größe durch das Installationsprogramm festlegen lassen"
   ],
@@ -1718,7 +1610,7 @@ export default {
     "Link"
   ],
   "Link up": [
-    ""
+    "Anschließen"
   ],
   "Linux command-line with administrative privileges on the installer system.": [
     "Linux-Befehlszeile mit Administratorrechten auf dem Installationssystem."
@@ -1731,6 +1623,9 @@ export default {
   ],
   "Loading data...": [
     "Daten werden gelesen ..."
+  ],
+  "Loading terminal": [
+    "Terminal wird geladen"
   ],
   "Loading the installation repositories...": [
     "Installations-Repositorien werden geladen ..."
@@ -1764,21 +1659,6 @@ export default {
   ],
   "Logical volumes": [
     "Logische Volumes"
-  ],
-  "Logical volumes for %s": [
-    "Logische Volumes für %s"
-  ],
-  "Logical volumes that are not reused will be removed and that data will be lost.": [
-    "Logische Volumes, die nicht wiederverwendet werden, werden entfernt und deren Daten gehen verloren."
-  ],
-  "Logical volumes that are not reused will be resized as needed.": [
-    "Die Größe von logischen Volumes, die nicht wiederverwendet werden, wird nach Bedarf geändert."
-  ],
-  "Logical volumes that are not reused would be resized if needed.": [
-    "Die Größe von logischen Volumes, die nicht wiederverwendet werden, würde bei Bedarf angepasst werden."
-  ],
-  "Logical volumes will be used and created for %s": [
-    "Logische Volumes werden für %s verwendet und erstellt"
   ],
   "Login": [
     "Anmelden"
@@ -1852,8 +1732,8 @@ export default {
   "Model": [
     "Modell"
   ],
-  "Modify settings and physical volumes": [
-    "Einstellungen und physikalische Volumes ändern"
+  "Modify how the partition is used": [
+    ""
   ],
   "More": [
     "Mehr"
@@ -1869,26 +1749,6 @@ export default {
   ],
   "More storage options": [
     "Weitere Speicherungsoptionen"
-  ],
-  "Moreover, the following partition will be created.": [
-    "Zudem wird die folgende Partition erstellt.",
-    "Zudem werden die folgenden Partitionen erstellt."
-  ],
-  "Moreover, the following partition will be mounted.": [
-    "Zudem wird die folgende Partition eingehängt.",
-    "Zudem werden die folgenden Partitionen eingehängt."
-  ],
-  "Moreover, the following partitions will be created or mounted": [
-    "Zudem werden die folgenden Partitionen erstellt oder eingehängt"
-  ],
-  "Mount Point": [
-    "Einhängepunkt"
-  ],
-  "Mount RAID %s": [
-    "RAID %s einhängen"
-  ],
-  "Mount disk %s": [
-    "Laufwerk %s einhängen"
   ],
   "Mount options": [
     "Einhängeoptionen"
@@ -1913,6 +1773,9 @@ export default {
   ],
   "Must be smaller than maximum size": [
     "Muss kleiner als die maximale Größe sein"
+  ],
+  "Must not be empty.": [
+    ""
   ],
   "NFS": [
     "NFS"
@@ -1965,11 +1828,17 @@ export default {
   "New partition. There are no available existing partitions on %s.": [
     "Neue Partition. Auf %s sind keine verfügbaren Partitionen vorhanden."
   ],
+  "New partitions may be added as LVM physical volumes for %s.": [
+    ""
+  ],
   "No": [
     "Nein"
   ],
   "No DASD devices found in this machine.": [
     "In dieser Maschine wurden keine DASD-Geräte gefunden."
+  ],
+  "No IP configuration for this protocol": [
+    "Keine IP-Konfiguration für dieses Protokoll"
   ],
   "No LVM volume groups are available for selection.": [
     "Es stehen keine LVM-Volume-Gruppen zur Auswahl."
@@ -1983,17 +1852,8 @@ export default {
   "No Wi-Fi networks were found": [
     "Keine Wi-Fi-Netzwerke gefunden"
   ],
-  "No additional logical volumes will be created": [
-    "Es werden keine zusätzlichen logischen Volumes erstellt"
-  ],
-  "No additional partitions will be created": [
-    "Es werden keine zusätzlichen Partitionen erstellt"
-  ],
   "No additional patterns available": [
     "Keine zusätzlichen Muster verfügbar"
-  ],
-  "No changes to apply": [
-    "Keine anzuwendenden Änderungen"
   ],
   "No connections match filters": [
     "Keine Verbindungen entsprechen den Filtern"
@@ -2021,9 +1881,6 @@ export default {
   ],
   "No devices available": [
     "Keine Geräte verfügbar"
-  ],
-  "No devices configured yet": [
-    "Noch keine Geräte konfiguriert"
   ],
   "No devices found": [
     "Keine Geräte gefunden"
@@ -2054,9 +1911,6 @@ export default {
   ],
   "No options match.": [
     "Keine Optionen passen."
-  ],
-  "No partitions will be automatically configured for booting.": [
-    "Es werden keine Partitionen automatisch für das Booten konfiguriert."
   ],
   "No partitions will be automatically configured for booting. Use with caution.": [
     "Es werden keine Partitionen automatisch für das Booten konfiguriert. Seien Sie vorsichtig."
@@ -2142,6 +1996,9 @@ export default {
   "Not used by this bridge": [
     "Wird von dieser Brücke nicht verwendet"
   ],
+  "Nothing yet (skipped)": [
+    ""
+  ],
   "Numeric identifier (0–4094)": [
     "Numerischer Bezeichner (0–4094)"
   ],
@@ -2154,17 +2011,8 @@ export default {
   "Once a product is selected, its language and region settings may offer more options to choose from.": [
     "Sobald ein Produkt ausgewählt wurde, stehen unter den Sprach- und Regionseinstellungen möglicherweise weitere Optionen zur Auswahl."
   ],
-  "Only reused logical volumes and space not assigned to any logical volume will be used.": [
-    "Es werden nur wiederverwendete logische Volumes und Speicherplatz, der keinem logischen Volume zugewiesen ist, verwendet."
-  ],
-  "Only reused logical volumes will be used.": [
-    "Es werden nur wiederverwendete logische Volumes verwendet."
-  ],
-  "Only reused partitions and space not assigned to any partition will be used.": [
-    "Es werden nur wiederverwendete Partitionen und Speicherplatz, der keiner Partition zugewiesen ist, verwendet."
-  ],
-  "Only reused partitions will be used.": [
-    "Es werden nur wiederverwendete Partitionen verwendet."
+  "Only the currently available space will be used for new partitions.": [
+    ""
   ],
   "Open terminal": [
     "Terminal öffnen"
@@ -2172,20 +2020,17 @@ export default {
   "Opens a dialog": [
     "Öffnet einen Dialog"
   ],
-  "Options for partition %s": [
-    "Optionen für Partition %s"
-  ],
-  "Package installation failed": [
-    "Paketinstallation fehlgeschlagen"
+  "Organization": [
+    "Organisation"
   ],
   "Parent device": [
     "Übergeordnetes Gerät"
   ],
+  "Part of a RAID: [the whole RAID %s will be deleted and its data lost].": [
+    ""
+  ],
   "Partition": [
     "Partition"
-  ],
-  "Partition %s": [
-    "Partition %s"
   ],
   "Partition Info": [
     "Partitionierungsinformationen"
@@ -2193,26 +2038,11 @@ export default {
   "Partition could not be configured": [
     "Partition konnte nicht konfiguriert werden"
   ],
-  "Partitions": [
-    "Partitionen"
-  ],
   "Partitions needed for booting will also be adapted": [
     "Zum Booten benötigte Partitionen werden ebenfalls angepasst"
   ],
   "Partitions needed for booting will remain at %s": [
     "Zum Booten benötigte Partitionen bleiben bei %s"
-  ],
-  "Partitions that are not reused will be removed and that data will be lost.": [
-    "Partitionen, die nicht wiederverwendet werden, werden entfernt und deren Daten gehen verloren."
-  ],
-  "Partitions that are not reused will be resized as needed.": [
-    "Die Größe von Partitionen, die nicht wiederverwendet werden, wird nach Bedarf geändert."
-  ],
-  "Partitions that are not reused would be resized if needed.": [
-    "Die Größe von Partitionen, die nicht wiederverwendet werden, wird bei Bedarf angepasst."
-  ],
-  "Partitions to boot will be set up if needed at %s.": [
-    "Partitionen zum Booten werden bei Bedarf unter %s eingerichtet."
   ],
   "Partitions to boot will be set up if needed at the following device.": [
     "Partitionen zum Booten werden bei Bedarf auf dem folgenden Gerät eingerichtet."
@@ -2223,17 +2053,8 @@ export default {
   "Partitions to boot will be set up if needed at the installation disk. Currently %1$s, based on the location of the %2$s file system.": [
     "Partitionen zum Booten werden bei Bedarf auf der Installationsfestplatte eingerichtet. Derzeit %1$s, basierend auf dem Speicherort des Dateisystems %2$s."
   ],
-  "Partitions to host \"system\" will be created if needed.": [
-    "Partitionen für den Host „system“ werden bei Bedarf erstellt."
-  ],
-  "Partitions will be used and created for %s": [
-    "Partitionen werden für %s verwendet und erstellt"
-  ],
   "Password": [
     "Passwort"
-  ],
-  "Password Required": [
-    "Passwort erforderlich"
   ],
   "Password and SSH Public Key": [
     "Passwort und öffentlicher SSH-Schlüssel"
@@ -2247,11 +2068,11 @@ export default {
   "Password input": [
     "Passworteingabe"
   ],
-  "Password is empty.": [
-    "Passwort ist leer."
-  ],
   "Password is required": [
     "Passwort ist erforderlich"
+  ],
+  "Password needed": [
+    "Passwort erforderlich"
   ],
   "Password visibility button": [
     "Schaltfläche für die Sichtbarkeit des Passworts"
@@ -2261,6 +2082,9 @@ export default {
   ],
   "Paste or enter one or more public SSH keys (e.g. ssh-ed25519 AAAA...)": [
     "Fügen oder geben Sie einen oder mehrere öffentliche SSH-Schlüssel ein (z. B. ssh-ed25519 AAAA...)"
+  ],
+  "Path": [
+    ""
   ],
   "Patterns selection": [
     "Musterauswahl"
@@ -2292,6 +2116,15 @@ export default {
   "Potential data loss affecting at least %s": [
     "Potenzieller Datenverlust, von dem mindestens %s betroffen sind"
   ],
+  "Press %1$s or %2$s to type here, or %3$s to move on.": [
+    "Drücken Sie %1$s oder %2$s, um hier zu tippen, oder %3$s, um weiterzumachen."
+  ],
+  "Preview result": [
+    ""
+  ],
+  "Preview result…": [
+    ""
+  ],
   "Priority": [
     "Priorität"
   ],
@@ -2306,6 +2139,9 @@ export default {
   ],
   "Product not found": [
     "Produkt nicht gefunden"
+  ],
+  "Properties": [
+    ""
   ],
   "Protection for the information stored at the new file systems, including data, programs, and system files.": [
     "Schutz für die in den neuen Dateisystemen gespeicherten Informationen, einschließlich Daten, Programme und Systemdateien."
@@ -2342,6 +2178,9 @@ export default {
   ],
   "RAID": [
     "RAID"
+  ],
+  "RAID member": [
+    ""
   ],
   "Range": [
     "Bereich"
@@ -2397,9 +2236,6 @@ export default {
   "Registration": [
     "Registrierung"
   ],
-  "Registration certificate": [
-    "Registrierungszertifikat"
-  ],
   "Registration code": [
     "Registrierungscode"
   ],
@@ -2417,6 +2253,9 @@ export default {
   ],
   "Remove %s": [
     "%s entfernen"
+  ],
+  "Remove all data": [
+    ""
   ],
   "Remove the configuration for this disk": [
     "Konfiguration für diese Festplatte entfernen"
@@ -2451,20 +2290,8 @@ export default {
   "Restore terminal": [
     "Terminal wiederherstellen"
   ],
-  "Result": [
-    "Ergebnis"
-  ],
-  "Result of applying the configuration described at the 'Settings' section above.": [
-    "Ergebnis der Anwendung der im Abschnitt ‚Einstellungen‘ oben beschriebenen Konfiguration."
-  ],
   "Retrieving error details": [
     "Fehlerdetails werden abgerufen"
-  ],
-  "Reused logical volumes will not be shrunk": [
-    "Wiederverwendete logische Volumes werden nicht verkleinert"
-  ],
-  "Reused partitions will not be shrunk": [
-    "Wiederverwendete Partitionen werden nicht verkleinert"
   ],
   "Root account": [
     "Root-Konto"
@@ -2572,6 +2399,12 @@ export default {
   "Select at least one disk.": [
     "Wählen Sie mindestens eine Festplatte aus."
   ],
+  "Select bond ports": [
+    "Bündelungsports auswählen"
+  ],
+  "Select bridge ports": [
+    "Brückenports auswählen"
+  ],
   "Select device": [
     "Gerät auswählen"
   ],
@@ -2583,9 +2416,6 @@ export default {
   ],
   "Select one or more to extend the system.": [
     "Wählen Sie eine oder mehrere aus, um das System zu erweitern."
-  ],
-  "Select or enter a mount point that is not already assigned to another device": [
-    "Wählen oder geben Sie einen Einhängepunkt ein, der nicht bereits einem anderen Gerät zugewiesen ist"
   ],
   "Select or enter a valid mount point": [
     "Gültigen Einhängepunkt auswählen oder eingeben"
@@ -2602,23 +2432,8 @@ export default {
   "Select the zFCP controllers to activate:": [
     "Wählen Sie die zu aktivierenden zFCP-Controller aus:"
   ],
-  "Select what to do with each logical volume in order to find space for allocating the new system.": [
-    "Wählen Sie für jedes logische Volume aus, was geschehen soll, um Speicherplatz für das neue System zu schaffen."
-  ],
-  "Select what to do with each logical volume.": [
-    "Wählen Sie aus, was mit jedem logischen Volume gemacht werden soll."
-  ],
-  "Select what to do with each partition in order to find space for allocating the new system.": [
-    "Wählen Sie aus, was mit jeder Partition geschehen soll, um Platz für das neue System zu finden."
-  ],
-  "Select what to do with each partition.": [
-    "Wählen Sie aus, was mit jeder Partition gemacht werden soll."
-  ],
   "Selected disk cannot be changed": [
     "Ausgewählte Festplatte kann nicht geändert werden"
-  ],
-  "Selected volume group cannot be changed": [
-    "Ausgewählte Volume-Gruppe kann nicht geändert werden"
   ],
   "Server URL": [
     "Server-URL"
@@ -2653,14 +2468,11 @@ export default {
   "Sets up both and use either to log in": [
     "Beide einrichten und eines davon zum Anmelden verwenden"
   ],
+  "Setting up the system boot": [
+    ""
+  ],
   "Settings": [
     "Einstellungen"
-  ],
-  "Several logical volumes will be deleted": [
-    "Mehrere logische Volumes werden gelöscht"
-  ],
-  "Several partitions will be deleted": [
-    "Mehrere Partitionen werden gelöscht"
   ],
   "Shift": [
     "Umschalt"
@@ -2675,8 +2487,8 @@ export default {
   "Show configuration": [
     "Konfiguration anzeigen"
   ],
-  "Show information about %s": [
-    "Informationen über %s anzeigen"
+  "Show details about the failed storage calculation.": [
+    ""
   ],
   "Show less": [
     "Weniger anzeigen"
@@ -2696,20 +2508,20 @@ export default {
   "Showing all %d values.": [
     "Alle %d Werte werden angezeigt."
   ],
-  "Shrink existing logical volumes": [
-    "Vorhandene logische Volumes verkleinern"
+  "Shrink if needed": [
+    ""
   ],
-  "Shrink existing partitions": [
-    "Vorhandene Partitionen verkleinern"
+  "Shrunk from %s": [
+    ""
+  ],
+  "Shut down": [
+    "Herunterfahren"
   ],
   "Signal strength": [
     "Signalstärke"
   ],
   "Size": [
     "Größe"
-  ],
-  "Size modes": [
-    "Größenmodi"
   ],
   "Skip to content": [
     "Zum Inhalt springen"
@@ -2747,26 +2559,14 @@ export default {
   "Some existing logical volumes may be shrunk": [
     "Einige vorhandene logische Volumes werden möglicherweise verkleinert"
   ],
-  "Some existing partitions may be shrunk": [
-    "Einige vorhandene Partitionen können verkleinert werden"
-  ],
-  "Some logical volumes may be deleted": [
-    "Einige logische Volumes werden möglicherweise gelöscht"
-  ],
-  "Some logical volumes may be shrunk": [
-    "Einige logische Volumes werden möglicherweise verkleinert"
-  ],
   "Some of the elements in your AutoYaST profile are not supported.": [
     "Einige der Elemente in Ihrem AutoYaST-Profil werden nicht unterstützt."
   ],
-  "Some partitions may be deleted": [
-    "Einige Partitionen können gelöscht werden"
-  ],
-  "Some partitions may be shrunk": [
-    "Einige Partitionen können verkleinert werden"
-  ],
   "Something went wrong": [
     "Etwas ist schiefgelaufen"
+  ],
+  "Space": [
+    "Leertaste"
   ],
   "Spanning Tree Protocol (STP)": [
     "Spanning Tree Protocol (STP)"
@@ -2811,11 +2611,11 @@ export default {
   "Step %1$d of %2$d": [
     "Schritt %1$d von %2$d"
   ],
+  "Stop using": [
+    ""
+  ],
   "Storage": [
     "Speicherung"
-  ],
-  "Structure of the new system, including disks to use and additional devices like LVM volume groups.": [
-    "Struktur des neuen Systems, einschließlich der zu verwendenden Festplatten und zusätzlichen Geräte wie LVM-Volume-Gruppen."
   ],
   "Swap": [
     "Auslagerung"
@@ -2843,11 +2643,11 @@ export default {
   "System will have no network connections": [
     "Das System hat keine Netzwerkverbindungen"
   ],
-  "TPM sealing requires the new system to be booted directly on its first run.": [
-    "Für die TPM-Versiegelung muss das neue System beim ersten Start direkt gebootet werden."
-  ],
   "TPM sealing requires the new system to be booted directly.": [
     "Bei der TPM-Versiegelung muss das neue System direkt gebootet werden."
+  ],
+  "Tab": [
+    "Tabulator"
   ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "Nehmen Sie sich einen Moment Zeit, um die folgenden Installationseinstellungen zu überprüfen und gegebenenfalls anzupassen."
@@ -2858,8 +2658,8 @@ export default {
   "Target not found": [
     "Ziel nicht gefunden"
   ],
-  "Temporary name that may change after reboot or network changes": [
-    "Temporärer Name, der sich nach einem Neustart oder Netzwerkänderungen ändern kann"
+  "Technical details": [
+    "Technische Details"
   ],
   "Terminal": [
     "Terminal"
@@ -2870,15 +2670,14 @@ export default {
   "The LVM group '%1$s' will remain at %2$s": [
     "Die LVM-Gruppe ‚%1$s‘ wird bei %2$s bleiben"
   ],
+  "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
+    ""
+  ],
   "The [language and region] settings for the product may offer more options to choose from.": [
     "Die Einstellungen für [Sprache und Region] des Produkts bieten möglicherweise weitere Auswahlmöglichkeiten."
   ],
   "The configuration is read-only.": [
     "Die Konfiguration ist nur lesbar."
-  ],
-  "The configuration must be adapted to address the following issue:": [
-    "Die Konfiguration muss angepasst werden, um das folgende Problem zu beheben:",
-    "Die Konfiguration muss angepasst werden, um die folgenden Probleme zu beheben:"
   ],
   "The configured LVM groups will remain at %s": [
     "Die konfigurierten LVM-Gruppen bleiben bei %s"
@@ -2898,54 +2697,12 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "Die aktuelle Konfiguration wird verworfen, damit die Standardeinstellungen des neuen Produkts angewendet werden."
   ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "Die aktuelle Konfiguration führt zu einem Versuch, ein %1$s von %2$s zu erstellen."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "Die aktuelle Konfiguration führt zu einem Versuch, eine %1$s mit mindestens %2$s zu erstellen."
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "Die aktuelle Konfiguration führt zu einem Versuch, ein %1$s mit einer Größe zwischen %2$s und %3$s zu erstellen."
-  ],
-  "The current file system will be mounted at %s": [
-    "Das aktuelle Dateisystem wird unter %s eingehängt"
-  ],
   "The current storage configuration has the following issue:": [
     "Die aktuelle Speicherungskonfiguration weist folgendes Problem auf:",
     "Die aktuelle Speicherungskonfiguration weist folgende Probleme auf:"
   ],
-  "The data is kept, but the current logical volumes will be resized as needed.": [
-    "Die Daten bleiben erhalten, aber die Größe der aktuellen logischen Volumes wird nach Bedarf geändert."
-  ],
-  "The data is kept, but the current partitions will be resized as needed.": [
-    "Die Daten bleiben erhalten, aber die Größe der aktuellen Partitionen wird nach Bedarf geändert."
-  ],
-  "The data is kept. Only the space not assigned to any logical volume will be used.": [
-    "Die Daten bleiben erhalten. Nur der Speicherplatz, der keinem logischen Volume zugewiesen ist, wird verwendet."
-  ],
-  "The data is kept. Only the space not assigned to any partition will be used.": [
-    "Die Daten werden beibehalten. Nur der Speicherplatz, der keiner Partition zugewiesen ist, wird verwendet."
-  ],
-  "The device cannot be shrunk:": [
-    "Das Gerät kann nicht verkleinert werden:"
-  ],
   "The device does not exist or is no longer available.": [
     "Das Gerät existiert nicht oder ist nicht mehr verfügbar."
-  ],
-  "The device will be formatted": [
-    "Das Gerät wird formatiert"
-  ],
-  "The device will be formatted as %1$s and mounted at %2$s": [
-    "Das Gerät wird als %1$s formatiert und unter %2$s eingehängt"
-  ],
-  "The device will be mounted": [
-    "Das Gerät wird eingehängt"
-  ],
-  "The device will be mounted at %s.": [
-    "Das Gerät wird unter %s eingehängt."
-  ],
-  "The device will be used by the new system.": [
-    "Das Gerät wird von dem neuen System verwendet."
   ],
   "The disk is used for LVM": [
     "Die Festplatte wird für LVM verwendet"
@@ -2968,29 +2725,8 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "Die Datei %s enthält eine Aufzeichnung der bisherigen Aktivitäten des Installationsprogramms und ist hilfreich bei der Diagnose von Installationsproblemen."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "Die endgültige Größe kann größer sein, um den zusätzlichen freien Platz zu füllen."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Der letzte Schritt zur Konfiguration des Trusted Platform Module (TPM) zum automatischen Öffnen verschlüsselter Geräte erfolgt beim ersten Booten des neuen Systems. Damit dies funktioniert, muss der Rechner direkt mit dem neuen Bootloader booten."
-  ],
-  "The following actions will be performed in the system during installation.": [
-    "Die folgenden Aktionen werden während der Installation im System durchgeführt."
-  ],
-  "The following logical volume will be created": [
-    "Das folgende logische Volume wird erstellt",
-    "Die folgenden logischen Volumes werden erstellt"
-  ],
-  "The following partition will be created.": [
-    "Die folgende Partition wird erstellt.",
-    "Die folgenden Partitionen werden erstellt."
-  ],
-  "The following partition will be mounted.": [
-    "Die folgende Partition wird eingehängt.",
-    "Die folgenden Partitionen werden eingehängt."
-  ],
-  "The following partitions will be created or mounted": [
-    "Die folgenden Partitionen werden erstellt oder eingehängt"
   ],
   "The initiator name cannot be blank": [
     "Der Initiatorname darf nicht leer sein"
@@ -3005,14 +2741,20 @@ export default {
     "Das logische Volume wird ebenfalls gelöscht",
     "Die logischen Volumes werden ebenfalls gelöscht"
   ],
+  "The loopback device cannot be a port": [
+    "Das Schleifenschaltungsgerät darf kein Port sein"
+  ],
   "The modal selector offers a simplified interface designed for quick and straightforward use, without overwhelming the user.": [
     "Die modale Auswahl bietet eine vereinfachte Schnittstelle, die für eine schnelle und unkomplizierte Nutzung ausgelegt ist, ohne den Benutzer zu überfordern."
   ],
   "The password is weak": [
     "Das Passwort ist schwach"
   ],
-  "The password will not be needed to boot and access the data if the TPM can verify the integrity of the system.": [
-    "Das Passwort ist nicht erforderlich, um das System zu starten und auf die Daten zuzugreifen, sofern das TPM die Integrität des Systems verifizieren kann."
+  "The password will be requested only if TPM unlocking fails.": [
+    ""
+  ],
+  "The planned changes are different since you last reviewed them.": [
+    ""
   ],
   "The product is already registered. Hostname changes will not affect the hostname stored at the registration server.": [
     "Das Produkt ist bereits registriert. Änderungen des Hostnamens haben keine Auswirkungen auf den beim Registrierungsserver gespeicherten Hostnamen."
@@ -3020,47 +2762,11 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Das Produkt wurde in den Repositorys nicht gefunden, daher kann die Installation nicht fortgesetzt werden."
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf der Menge an RAM im System und dem Vorhandensein eines separaten Dateisystems für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf der Menge an RAM im System und dem Vorhandensein von separaten Dateisystemen für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf der Menge an RAM im System, der Verwendung von Btrfs-Schnappschüssen und dem Vorhandensein eines separaten Dateisystems für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf der Menge an RAM im System, der Verwendung von Btrfs-Schnappschüssen und dem Vorhandensein von separaten Dateisystemen für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf dem Vorhandensein eines separaten Dateisystems für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf dem Vorhandensein von separaten Dateisystemen für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf der Verwendung von Btrfs-Schnappschüssen und dem Vorhandensein eines separaten Dateisystems für %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Die Größe für %1$s wird dynamisch angepasst, basierend auf der Verwendung von Btrfs-Schnappschüssen und dem Vorhandensein von separaten Dateisystemen für %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "Die Größe für %s wird dynamisch angepasst, basierend auf der Menge an RAM im System und der Verwendung von Btrfs-Schnappschüssen."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "Die Größe für %s wird dynamisch angepasst, basierend auf der Verwendung von Btrfs-Schnappschüssen."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "Die Größe ist als Bereich zwischen %s und %s konfiguriert, aber diese Schnittstelle kann keine Bereiche mit einer bestimmten maximalen Größe verarbeiten."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "Die Größe muss eine Zahl sein, gefolgt von einer Einheit der Form GiB (Potenz von 2) oder GB (Potenz von 10)."
+  "The size of some existing volumes may be reduced, keeping their data.": [
+    ""
   ],
   "The software selection could not be loaded.": [
     "Die Softwareauswahl konnte nicht geladen werden."
-  ],
-  "The storage configuration is valid (see result below) but uses elements not supported by this interface.": [
-    "Die Speicherungskonfiguration ist gültig (siehe Ergebnis unten), verwendet aber Elemente, die von dieser Schnittstelle nicht unterstützt werden."
   ],
   "The storage configuration uses elements not supported by this interface.": [
     "Die Speicherungskonfiguration verwendet Elemente, die von dieser Schnittstelle nicht unterstützt werden."
@@ -3068,14 +2774,20 @@ export default {
   "The system is rebooting": [
     "Das System wird neu gestartet"
   ],
+  "The system is shutting down": [
+    "Das System wird heruntergefahren"
+  ],
   "The system will boot to a command-line interface.": [
     "Das System startet mit einer Befehlszeilenschnittstelle."
   ],
   "The terminal requires a larger screen size": [
     "Das Terminal benötigt einen größeren Bildschirm"
   ],
-  "The whole device will be used for %s": [
-    "Das gesamte Gerät wird für %s verwendet"
+  "Their data will be lost and their space will be freed.": [
+    ""
+  ],
+  "Then %1$s+%2$s+%3$s to move out.": [
+    "Dann %1$s+%2$s+%3$s, um weiterzuziehen."
   ],
   "There are %s deactivated zFCP controllers.": [
     "Es gibt %s deaktivierte zFCP-Controller."
@@ -3091,14 +2803,6 @@ export default {
   ],
   "There are unsaved changes. If you leave now, your changes will be lost.": [
     "Es sind nicht gespeicherte Änderungen vorhanden. Wenn Sie die Seite jetzt verlassen, gehen die Änderungen verloren."
-  ],
-  "There is %d destructive action planned": [
-    "Es ist %d zerstörerische Aktion geplant",
-    "Es sind %d zerstörerische Aktionen geplant"
-  ],
-  "There is %d destructive action planned affecting %s": [
-    "Es ist %d zerstörerische Aktion geplant, die %s betrifft",
-    "Es sind %d zerstörerische Aktionen geplant, die %s betreffen"
   ],
   "There is a deactivated zFCP controller.": [
     "Es gibt einen deaktivierten zFCP-Controller."
@@ -3136,9 +2840,6 @@ export default {
   "This product does not provide desktop environments.": [
     "Dieses Produkt stellt keine Desktop-Umgebungen bereit."
   ],
-  "This uses existing logical volumes at the volume group": [
-    "Dadurch werden vorhandene logische Volumes bei der Volume-Gruppe verwendet"
-  ],
   "This uses existing partitions at the disk": [
     "Dies verwendet vorhandene Partitionen auf der Festplatte"
   ],
@@ -3160,6 +2861,9 @@ export default {
   "Tmpfs": [
     "Tmpfs"
   ],
+  "To boot the system, some existing partition may be used if possible and additional new partitions may be created.": [
+    ""
+  ],
   "To change that name, visit [system] section settings before registering.": [
     "Um diesen Namen zu ändern, rufen Sie vor der Registrierung die Einstellungen für den Abschnitt [System] auf."
   ],
@@ -3177,6 +2881,9 @@ export default {
   ],
   "Try to deactivate again": [
     "Deaktivieren erneut versuchen"
+  ],
+  "Trying to find more space by configuring more partitions to be deleted or shrunk.": [
+    ""
   ],
   "Type": [
     "Art"
@@ -3211,14 +2918,11 @@ export default {
   "Unselect or activate them and try it again.": [
     "Wählen Sie sie ab oder aktivieren Sie sie und versuchen Sie es erneut."
   ],
-  "Unsupported AutoYaST elements": [
-    "Nicht unterstützte AutoYaST-Elemente"
-  ],
   "Unused space": [
     "Ungenutzter Platz"
   ],
-  "Up to %s can be recovered by shrinking the device.": [
-    "Bis zu %s können durch Verkleinern des Geräts zurückgewonnen werden."
+  "Up to %s may be freed": [
+    ""
   ],
   "Update available disks and activate crypt devices": [
     "Verfügbare Festplatten aktualisieren und Kryptogeräte aktivieren"
@@ -3226,53 +2930,8 @@ export default {
   "Use \"%s\"": [
     "„%s“ verwenden"
   ],
-  "Use LVM volume group %s": [
-    "LVM-Volume-Gruppe %s verwenden"
-  ],
-  "Use RAID %s": [
-    "RAID %s verwenden"
-  ],
-  "Use RAID %s for LVM and additional partitions": [
-    "RAID %s für den LVM und zusätzliche Partitionen verwenden"
-  ],
-  "Use RAID %s for LVM, additional partitions and booting": [
-    "RAID %s für den LVM, zusätzliche Partitionen und zum Booten verwenden"
-  ],
-  "Use RAID %s for additional partitions": [
-    "RAID %s für zusätzliche Partitionen verwenden"
-  ],
-  "Use RAID %s for additional partitions and booting": [
-    "RAID %s für zusätzliche Partitionen und zum Booten verwenden"
-  ],
-  "Use RAID %s to configure boot partitions": [
-    "RAID %s zum Konfigurieren von Bootpartitionen verwenden"
-  ],
-  "Use RAID %s to host LVM": [
-    "RAID %s zum Hosten des LVM verwenden"
-  ],
-  "Use RAID %s to host LVM and boot": [
-    "RAID %s zum Hosten des LVM und zum Booten verwenden"
-  ],
-  "Use RAID %s to install": [
-    "RAID %s zum Installieren verwenden"
-  ],
-  "Use RAID %s to install and boot": [
-    "RAID %s zum Installieren und Booten verwenden"
-  ],
-  "Use RAID %s to install and host LVM": [
-    "RAID %s zum Installieren und Hosten des LVM verwenden"
-  ],
-  "Use RAID %s to install, host LVM and boot": [
-    "RAID %s zum Installieren, Hosten des LVM und Booten verwenden"
-  ],
-  "Use actions below to set up your devices or click %s to start from scratch with the default configuration.": [
-    "Verwenden Sie die nachstehenden Aktionen, um Ihre Geräte einzurichten, oder klicken Sie auf %s, um mit der Standardkonfiguration von vorn zu beginnen."
-  ],
   "Use all available space": [
     "Gesamten verfügbaren Speicherplatz verwenden"
-  ],
-  "Use available space": [
-    "Verfügbaren Speicherplatz verwenden"
   ],
   "Use current %s": [
     "\"%s\" (aktuell) verwenden"
@@ -3286,47 +2945,14 @@ export default {
   "Use device %s": [
     "Gerät %s verwenden"
   ],
-  "Use disk %s": [
-    "Laufwerk %s verwenden"
-  ],
-  "Use disk %s for LVM and additional partitions": [
-    "Laufwerk %s für den LVM und zusätzliche Partitionen verwenden"
-  ],
-  "Use disk %s for LVM, additional partitions and booting": [
-    "Laufwerk %s für den LVM, zusätzliche Partitionen und zum Booten verwenden"
-  ],
-  "Use disk %s for additional partitions": [
-    "Laufwerk %s für zusätzliche Partitionen verwenden"
-  ],
-  "Use disk %s for additional partitions and booting": [
-    "Laufwerk %s für zusätzliche Partitionen und zum Booten verwenden"
-  ],
-  "Use disk %s to configure boot partitions": [
-    "Laufwerk %s zur Konfiguration von Bootpartitionen verwenden"
-  ],
-  "Use disk %s to host LVM": [
-    "Laufwerk %s zum Hosten des LVM verwenden"
-  ],
-  "Use disk %s to host LVM and boot": [
-    "Laufwerk %s zum Hosten des LVM und Booten verwenden"
-  ],
-  "Use disk %s to install": [
-    "Laufwerk %s zum Installieren verwenden"
-  ],
-  "Use disk %s to install and boot": [
-    "Laufwerk %s zum Installieren und Booten verwenden"
-  ],
-  "Use disk %s to install and host LVM": [
-    "Laufwerk %s zum Installieren und Hosten von LVM verwenden"
-  ],
-  "Use disk %s to install, host LVM and boot": [
-    "Laufwerk %s zur Installation, zum Hosten von LVM und zum Booten verwenden"
-  ],
   "Use for installation only": [
     "Nur für die Installation verwenden"
   ],
   "Use for the selected product too": [
     "Auch für das ausgewählte Produkt verwenden"
+  ],
+  "Use if needed": [
+    ""
   ],
   "Use product's default NTP servers": [
     "Standard-NTP-Server des Produkts verwenden"
@@ -3339,15 +2965,6 @@ export default {
   ],
   "Use the 802.1ad protocol explicitly.": [
     "Protokoll 802.1ad ausdrücklich verwenden."
-  ],
-  "Use the RAID without partitions": [
-    "RAID ohne Partitionen verwenden"
-  ],
-  "Use the Trusted Platform Module (TPM) to decrypt automatically on each boot": [
-    "Das Trusted Platform Module (TPM) zur automatischen Entschlüsselung bei jedem Bootvorgang verwenden"
-  ],
-  "Use the disk without partitions": [
-    "Festplatte ohne Partitionen verwenden"
   ],
   "Use the system default (802.1Q).": [
     "Systemvorgabe (802.1Q) verwenden."
@@ -3363,6 +2980,9 @@ export default {
   ],
   "Used by": [
     "Verwendet von"
+  ],
+  "Used by the new system, keeping or deleting data.": [
+    ""
   ],
   "User name": [
     "Benutzername"
@@ -3394,9 +3014,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "Tastaturbelegung %s wird verwendet"
-  ],
-  "Using [%s] keyboard layout": [
-    "Tastaturbelegung [%s] wird verwendet"
   ],
   "Using a hashed password.": [
     "Verwendung eines gehashten Passworts."
@@ -3437,23 +3054,11 @@ export default {
   "View license": [
     "Lizenz ansehen"
   ],
-  "Volume %s": [
-    "Volume %s"
-  ],
-  "Volume group %s": [
-    "Volume-Gruppe %s"
-  ],
-  "Volume group %s menu": [
-    "Menü der Volume-Gruppe \"%s\""
-  ],
   "Volume group '%s' already exists. Enter a different name.": [
     "Volume-Gruppe ‚%s‘ existiert bereits. Geben Sie einen anderen Namen ein."
   ],
   "Volume groups cannot be formatted": [
     "Volume-Gruppen können nicht formatiert werden"
-  ],
-  "Volumes %s": [
-    "Volumes %s"
   ],
   "WPA & WPA2 Personal": [
     "WPA & WPA2 Personal"
@@ -3467,11 +3072,11 @@ export default {
   "Wait until current operations are completed.": [
     "Warten Sie, bis die aktuellen Vorgänge abgeschlossen sind."
   ],
-  "Waiting for information about storage configuration": [
-    "Warten auf Informationen zur Speicherkonfiguration"
-  ],
   "Waiting for proposal": [
     "Warten auf Vorschlag"
+  ],
+  "What will happen": [
+    ""
   ],
   "When ready, click on the [install] button at the end of the page.": [
     "Wenn Sie bereit sind, klicken Sie auf die Schaltfläche [Installieren] am Ende der Seite."
@@ -3491,14 +3096,14 @@ export default {
   "Yes": [
     "Ja"
   ],
-  "You can proceed to install with the current settings or you may want to discard the configuration and start from scratch with a simple one.": [
-    "Sie können die Installation mit den aktuellen Einstellungen fortsetzen, oder Sie können die Konfiguration verwerfen und mit einer einfachen Konfiguration neu beginnen."
-  ],
   "You can reboot the machine to log in to the new system.": [
     "Sie können den Rechner neu starten, um sich bei dem neuen System anzumelden."
   ],
   "You can safely close this window.": [
     "Sie können dieses Fenster gefahrlos schließen."
+  ],
+  "You can safely reboot or shut down the system. No changes have been made to your disks, and your current installation setup will be canceled.": [
+    "Sie können das System bedenkenlos neu starten oder herunterfahren. Es wurden keine Änderungen an Ihren Festplatten vorgenommen, und Ihre aktuelle Installation wird abgebrochen."
   ],
   "You may want to discard the current settings and start from scratch with a simple configuration.": [
     "Möglicherweise möchten Sie die aktuellen Einstellungen verwerfen und mit einer einfachen Konfiguration neu beginnen."
@@ -3512,11 +3117,76 @@ export default {
   "You will connect to a public network without encryption. Your data may not be secure.": [
     "Sie stellen eine Verbindung zu einem öffentlichen Netzwerk ohne Verschlüsselung her. Ihre Daten sind möglicherweise nicht sicher."
   ],
+  "[%1$d logical volume]: %2$d may be shrunk and %3$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d may be shrunk and %3$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d may be shrunk.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be formatted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d may be shrunk.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    ""
+  ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] ist eingeschaltet"
-  ],
-  "approx. %s": [
-    "ca. %s"
   ],
   "at least %s": [
     "mindestens %s"
@@ -3527,6 +3197,9 @@ export default {
   "default size for %s": [
     "Standardgröße für %s"
   ],
+  "encrypted": [
+    "verschlüsselt"
+  ],
   "iBFT": [
     "iBFT"
   ],
@@ -3536,17 +3209,11 @@ export default {
   "immutable Btrfs": [
     "unveränderliches Btrfs"
   ],
-  "logical volume": [
-    "logisches Volume"
-  ],
-  "partition": [
-    "Partition"
-  ],
-  "reset to defaults": [
-    "Auf Standardeinstellungen zurücksetzen"
-  ],
   "size for %s with the current settings": [
     "Größe für %s mit den aktuellen Einstellungen"
+  ],
+  "unrecognized": [
+    ""
   ],
   "zFCP": [
     "zFCP"

@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-22 12:12+0000\n"
-"PO-Revision-Date: 2026-03-11 07:04+0000\n"
-"Last-Translator: Timo Jyrinki <tjyrinki@suse.com>\n"
+"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"PO-Revision-Date: 2026-12-11 21:13+0000\n"
+"Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/fi/>\n"
 "Language: fi\n"
@@ -17,46 +17,59 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
-#: agama-autoinstall/src/auto_loader.rs:142
+#: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
 "Configuration cannot be applied because it is invalid or could not be "
 "reached."
 msgstr ""
+"Määritystä ei voida ottaa käyttöön, koska se on virheellinen tai sitä ei "
+"voitu tavoittaa."
 
-#: agama-autoinstall/src/questions.rs:47
-#, fuzzy
+#: agama-autoinstall/src/auto_loader.rs:169
+msgid "Configuration error"
+msgstr "Määritysvirhe"
+
+#: agama-autoinstall/src/questions.rs:49
 msgid "Reload configuration"
-msgstr "Luetaan asetuksia"
+msgstr "Lataa määritykset uudelleen"
 
-#: agama-autoinstall/src/questions.rs:48
+#: agama-autoinstall/src/questions.rs:50
 msgid "Skip and configure manually"
-msgstr ""
+msgstr "Ohita ja määritä manuaalisesti"
 
-#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:371
+#: agama-autoinstall/src/questions.rs:79 agama-cli/src/config.rs:372
 msgid "Found unsupported elements in the AutoYaST profile:"
-msgstr ""
+msgstr "AutoYaST-profiilista löytyi elementtejä, joita ei tueta:"
 
-#: agama-autoinstall/src/questions.rs:92
-#: agama-software/src/callbacks/install.rs:81
-msgid "Continue"
-msgstr "Jatka"
+#: agama-autoinstall/src/questions.rs:94
+msgid "Load the profile"
+msgstr "Lataa profiili"
 
-#: agama-autoinstall/src/questions.rs:93
-msgid "Abort"
-msgstr ""
+#: agama-autoinstall/src/questions.rs:95
+#: agama-software/src/callbacks/security.rs:120
+msgid "Skip"
+msgstr "Ohita"
+
+#: agama-autoinstall/src/questions.rs:97
+msgid "Unsupported AutoYaST elements"
+msgstr "Ei-tuetut AutoYaST-elementit"
 
 #. TRANSLATORS: {0} is a URL
-#: agama-autoinstall/src/scripts.rs:135
+#: agama-autoinstall/src/scripts.rs:136
 msgid ""
 "It was not possible to load the script from {0}. Do you want to try again?"
-msgstr ""
+msgstr "Skriptiä ei voitu ladata osoitteesta {0}. Haluatko yrittää uudelleen?"
+
+#: agama-autoinstall/src/scripts.rs:139
+msgid "Configuration script failed"
+msgstr "Määrityskomentosarja epäonnistui"
 
 #. TRANSLATORS: CLI help for: agama auth
 #: agama-cli/src/auth.rs:65
 msgid "Authenticate with Agama's server"
-msgstr ""
+msgstr "Todenna Agaman palvelimella"
 
 #. TRANSLATORS: CLI help for: agama auth (details)
 #: agama-cli/src/auth.rs:67
@@ -74,21 +87,35 @@ msgid ""
 "You can logout at any time by using the \"auth logout\" command, although "
 "this command does not affect the root user."
 msgstr ""
+"Ellet suorita tätä ohjelmaa root-käyttäjänä, sinun on todennettava itsesi "
+"Agaman palvelimella useimpia toimintoja varten. Voit kirjautua sisään "
+"määrittämällä root-salasanan komennon \"auth login\" kautta. Onnistuneen "
+"todennuksen jälkeen palvelin palauttaa JSON Web Tokenin (JWT), joka "
+"tallennetaan seuraavien pyyntöjen todentamista varten.\n"
+"\n"
+"Jos suoritat tämän ohjelman paikallisesti root-käyttäjänä, voit ohittaa "
+"todennusvaiheen, koska se käyttää automaattisesti päätunnusta osoitteessa /"
+"run/agama/token. Vain root-käyttäjällä on oltava pääsy tällaiseen "
+"tiedostoon.\n"
+"\n"
+"Voit kirjautua ulos milloin tahansa käyttämällä komentoa \"auth logout\", "
+"vaikka tämä komento ei vaikuta root-käyttäjään."
 
 #. TRANSLATORS: CLI help for: agama auth logout
 #: agama-cli/src/auth.rs:88
 msgid "Deauthenticate by removing the token"
-msgstr ""
+msgstr "Poista todennus poistamalla tunniste"
 
 #. TRANSLATORS: CLI help for: agama auth show
 #: agama-cli/src/auth.rs:93
+#, fuzzy
 msgid "Print the used token to the standard output"
-msgstr ""
+msgstr "Tulosta käytetty tunnus vakiolähtöön"
 
 #. TRANSLATORS: CLI help for: agama auth login
 #: agama-cli/src/auth.rs:99
 msgid "Authenticate with Agama's server and store the token"
-msgstr ""
+msgstr "Tunnistaudu Agaman palvelimelle ja tallenna tunniste"
 
 #. TRANSLATORS: CLI help for: agama auth login (details)
 #: agama-cli/src/auth.rs:101
@@ -98,21 +125,24 @@ msgid ""
 "token in .agama/agama-jwt. The token will be automatically sent to "
 "authenticate the following requests."
 msgstr ""
+"Tämä komento yrittää hakea salasanan vakiotulosta. Jos salasanaa ei löydy, "
+"se pyytää sitä käyttäjältä vuorovaikutteisesti. Kun kirjautuminen on "
+"onnistunut, se varastoi tunnuksen kansioon .agama/agama-jwt. Tunnus "
+"lähetetään automaattisesti seuraavien pyyntöjen todentamista varten."
 
 #: agama-cli/src/auth.rs:141
 msgid "Please enter the root password:"
-msgstr ""
+msgstr "Syötä pääkäyttäjän salasana:"
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
-msgstr ""
+msgstr "Ei todennettu {0}:ssa"
 
 #. TRANSLATORS: CLI help for: agama probe
 #: agama-cli/src/commands.rs:42
-#, fuzzy
 msgid "Analyze the system"
-msgstr "Valmistele järjestelmä"
+msgstr "Analysoi järjestelmä"
 
 #. TRANSLATORS: CLI help for: agama probe (details)
 #: agama-cli/src/commands.rs:44
@@ -122,11 +152,15 @@ msgid ""
 "devices, and more. The 'probe' command initiates this analysis process and "
 "returns immediately."
 msgstr ""
+"Agaman terminologiassa termi ”probing” viittaa järjestelmän ”analysointiin”. "
+"Tähän sisältyy muun muassa asennuslähteiden lukeminen ja tallennuslaitteiden "
+"analysointi. ”probe”-komento käynnistää tämän analysointiprosessin ja "
+"palauttaa tuloksen välittömästi."
 
 #. TRANSLATORS: CLI help for: agama install
 #: agama-cli/src/commands.rs:53
 msgid "Start the system installation"
-msgstr ""
+msgstr "Käynnistä järjestelmän asennus"
 
 #. TRANSLATORS: CLI help for: agama install (details)
 #: agama-cli/src/commands.rs:55
@@ -138,11 +172,17 @@ msgid ""
 "When the preconditions for the installation are not met, it informs the user "
 "and returns, making no changes to the system."
 msgstr ""
+"Tämä komento käynnistää asennusprosessin.  Huomaa, että kyseessä on "
+"järjestelmää muuttava toimenpide, sillä se alustaa tallennuslaitteet, "
+"asentaa paketit jne.\n"
+"\n"
+"Jos asennuksen edellytykset eivät täyty, komento ilmoittaa asiasta "
+"käyttäjälle ja palaa takaisin tekemättä muutoksia järjestelmään."
 
 #. TRANSLATORS: CLI help for: agama download
 #: agama-cli/src/commands.rs:78
 msgid "Download file from a given (AutoYaST) URL"
-msgstr ""
+msgstr "Lataa tiedosto annetusta (AutoYaST) URL-osoitteesta"
 
 #. TRANSLATORS: CLI help for: agama download (details)
 #: agama-cli/src/commands.rs:80
@@ -153,6 +193,11 @@ msgid ""
 "autoinstallation profiles. If you want to convert an AutoYaST profile, use "
 "\"agama config generate\"."
 msgstr ""
+"Tämän komennon tarkoituksena on ladata tiedostoja AutoYaST:n tukemien "
+"skeemojen (esim. device://) avulla. Sitä voidaan käyttää lisäskripttien, "
+"asetustiedostojen ja muiden vastaavien lataamiseen. Voit käyttää sitä Agama-"
+"automaattiasennusprofiilien lataamiseen. Jos haluat muuntaa AutoYaST-"
+"profiilin, käytä komentoa ”agama config generate”."
 
 #. TRANSLATORS: CLI help for: agama download <URL>
 #: agama-cli/src/commands.rs:94
@@ -160,17 +205,18 @@ msgid ""
 "URL reference pointing to file for download. If a relative URL is provided, "
 "it will be resolved against the current working directory"
 msgstr ""
+"Ladattavaan tiedostoon viittaava URL-osoite. Jos annetaan suhteellinen URL-"
+"osoite, se tulkitaan suhteessa tämänhetkiseen työskentelyhakemistoon"
 
 #. TRANSLATORS: CLI help for: agama download <DESTINATION>
 #: agama-cli/src/commands.rs:104
 msgid "File name"
-msgstr ""
+msgstr "Tiedostonimi"
 
 #. TRANSLATORS: CLI help for: agama finish
 #: agama-cli/src/commands.rs:111
-#, fuzzy
 msgid "Finish the installation"
-msgstr "Lasketaan ohjelmistoehdotusta"
+msgstr "Viimeistele asennus"
 
 #. TRANSLATORS: CLI help for: agama finish <METHOD>
 #: agama-cli/src/commands.rs:117
@@ -186,11 +232,23 @@ msgid ""
 "\n"
 "   poweroff - power off the installed machine."
 msgstr ""
+"Mitä tehdä asennuksen valmistuttua. Mahdolliset arvot:\n"
+"\n"
+"   stop – ei käynnistetä uudelleen, ja Agama-taustapalvelu jatkaa "
+"toimintaansa.\n"
+"\n"
+"   reboot – käynnistetään uudelleen asennettuun järjestelmään. Tämä on "
+"oletusarvo. Sen voi ohittaa asettamalla inst.finish-ytimen "
+"komentoriviparametrin.\n"
+"\n"
+"   halt – pysäytetään asennettu kone.\n"
+"\n"
+"   poweroff – sammutetaan asennettu kone."
 
 #. TRANSLATORS: CLI help for: agama monitor
 #: agama-cli/src/commands.rs:135
 msgid "Continuously monitors the Agama service until it finishes"
-msgstr ""
+msgstr "Valvoo Agama-palvelua jatkuvasti, kunnes se valmistuu"
 
 #. TRANSLATORS: CLI help for: agama status
 #: agama-cli/src/commands.rs:142
@@ -198,27 +256,28 @@ msgid ""
 "Prints the current state of the installation (e.g., waiting, blocked, "
 "running, or finished)"
 msgstr ""
+"Tulostaa asennuksen nykyisen tilan (esim. odottaa, estetty, käynnissä tai "
+"valmis)"
 
 #. TRANSLATORS: CLI help for: agama status --format <FORMAT>
 #: agama-cli/src/commands.rs:150
 msgid "Specify in which format status will be shown"
-msgstr ""
+msgstr "Määritä, missä muodossa tila näytetään"
 
 #. TRANSLATORS: CLI help for: agama events
 #: agama-cli/src/commands.rs:157
 msgid "Display Agama events"
-msgstr ""
+msgstr "Näytä Agama-tapahtumat"
 
 #. TRANSLATORS: CLI help for: agama events --pretty
 #: agama-cli/src/commands.rs:164
 msgid "Display the events in a more human-readable way"
-msgstr ""
+msgstr "Näytä tapahtumat helpommin luettavassa muodossa"
 
 #. TRANSLATORS: CLI help for: agama config
 #: agama-cli/src/config.rs:46
-#, fuzzy
 msgid "Inspect or change the installation settings"
-msgstr "Tallennetaan kotoistusasetuksia"
+msgstr "Tarkista tai muuta asennusasetuksia"
 
 #. TRANSLATORS: CLI help for: agama config (details)
 #: agama-cli/src/config.rs:48
@@ -230,22 +289,28 @@ msgid ""
 "If you want to change any configuration value, you can load a profile "
 "(complete or partial) using the \"load\" subcommand."
 msgstr ""
+"Voit tarkastella ja muuttaa asennusasetuksia komentoriviltä. ”show”-"
+"alikomento luo ”profiilin”, joka on JSON-dokumentti, jossa kuvataan nykyiset "
+"määritykset.\n"
+"\n"
+"Jos haluat muuttaa jotakin määritysarvoa, voit ladata profiilin (kokonaan "
+"tai osittain) ”load”-alikomennolla."
 
 #. TRANSLATORS: CLI help for: agama config load
 #: agama-cli/src/config.rs:64
 msgid "Read and load a profile"
-msgstr ""
+msgstr "Lue ja lataa profiili"
 
 #. TRANSLATORS: CLI help for: agama config load <URL_OR_PATH>
 #. TRANSLATORS: CLI help for: agama config generate <URL_OR_PATH>
 #: agama-cli/src/config.rs:70 agama-cli/src/config.rs:166
 msgid "JSON file: URL or path or `-` for standard input"
-msgstr ""
+msgstr "JSON-tiedosto: URL-osoite, polku tai `-` vakiosyötteelle"
 
 #. TRANSLATORS: CLI help for: agama config show
 #: agama-cli/src/config.rs:80
 msgid "Generate an installation profile with the current settings"
-msgstr ""
+msgstr "Luo asennusprofiili nykyisillä asetuksilla"
 
 #. TRANSLATORS: CLI help for: agama config show (details)
 #: agama-cli/src/config.rs:85
@@ -255,28 +320,39 @@ msgid ""
 "\n"
 "The output of command can be used as input for the \"agama config load\"."
 msgstr ""
+"On mahdollista, että monilla määritysasetuksilla ei ole arvoa. Kyseiset "
+"asetukset eivät sisälly tulosteeseen.\n"
+"\n"
+"Komennon tulostetta voidaan käyttää syötteenä ”agama config load” -"
+"toiminnolle."
 
 #. TRANSLATORS: CLI help for: agama config show --output <FILE_PATH>
 #: agama-cli/src/config.rs:103
 msgid "Save the output here (goes to stdout if not given)"
 msgstr ""
+"Tallenna tuloste tähän (jos kohdetta ei määritetä, ohjataan stdout-"
+"ulostuloon)"
 
 #. TRANSLATORS: CLI help for: agama config validate
 #: agama-cli/src/config.rs:110
 msgid "Validate a profile using JSON Schema"
-msgstr ""
+msgstr "Validoi profiili JSON-skeeman avulla"
 
 #. TRANSLATORS: CLI help for: agama config validate (details)
 #: agama-cli/src/config.rs:115
 msgid ""
-"Schema is available at /usr/share/agama/schema/profile.schema.json Note: "
-"validation is always done as part of all other \"agama config\" commands."
+"Schema is available at /usr/share/agama/openapi/nightly/schemas/"
+"config.schema.json Note: validation is always done as part of all other "
+"\"agama config\" commands."
 msgstr ""
+"Skeema on saatavilla osoitteessa /usr/share/agama/openapi/nightly/schemas/"
+"config.schema.json. Huomautus: validointi suoritetaan aina kaikkien muiden ”"
+"agama config” -komentojen yhteydessä."
 
 #. TRANSLATORS: CLI help for: agama config validate <URL_OR_PATH>
 #: agama-cli/src/config.rs:129
 msgid "JSON file, URL or path or `-` for standard input"
-msgstr ""
+msgstr "JSON-tiedosto, URL-osoite tai polku, tai `-` vakiosyötettä varten"
 
 #. TRANSLATORS: CLI help for: agama config validate --local
 #: agama-cli/src/config.rs:137
@@ -284,6 +360,8 @@ msgid ""
 "Run subcommands (if possible) in local mode - without trying to connect to "
 "remote agama server"
 msgstr ""
+"Suorita alikomennot (jos mahdollista) paikallisessa tilassa – yrittämättä "
+"muodostaa yhteyttä etä-Agama-palvelimeen"
 
 #. TRANSLATORS: CLI help for: agama config generate
 #: agama-cli/src/config.rs:144
@@ -291,6 +369,8 @@ msgid ""
 "Generate and print a native Agama JSON configuration from any kind and "
 "location"
 msgstr ""
+"Luo ja tulosta natiivi Agama JSON -konfiguraatio mistä tahansa lähteestä tai "
+"sijainnista"
 
 #. TRANSLATORS: CLI help for: agama config generate (details)
 #: agama-cli/src/config.rs:146
@@ -308,11 +388,23 @@ msgid ""
 "https://github.com/openSUSE/agama/blob/master/rust/agama-lib/share/examples/"
 "profile.jsonnet"
 msgstr ""
+"Tyypit:\n"
+"- JSON\n"
+"- Jsonnet, johon on lisätty laitteistotiedot\n"
+"- AutoYaST-profiili, joka sisältää ERB:n sekä sääntöjä/luokkia\n"
+"\n"
+"Sijainnit:\n"
+"- polku\n"
+"- URL-osoite (mukaan lukien AutoYaST-kohtaiset skeemat)\n"
+"\n"
+"Esimerkki Jsonnet-pohjaisesta profiilista löytyy osoitteesta\n"
+"https://github.com/openSUSE/agama/blob/master/rust/agama-lib/share/examples/"
+"profile.jsonnet"
 
 #. TRANSLATORS: CLI help for: agama config edit
 #: agama-cli/src/config.rs:172
 msgid "Edit and update installation option using an external editor"
-msgstr ""
+msgstr "Muokkaa ja päivitä asennusvaihtoehtoa ulkoisella muokkausohjelmalla"
 
 #. TRANSLATORS: CLI help for: agama config edit (details)
 #: agama-cli/src/config.rs:177
@@ -322,24 +414,28 @@ msgid ""
 "If an editor is not specified, it honors the EDITOR environment variable. It "
 "falls back to `/usr/bin/vi` as a last resort."
 msgstr ""
+"Muutoksia ei oteta käyttöön, jos editori sulkeutuu virhekoodin vuoksi.\n"
+"\n"
+"Jos editoria ei ole määritetty, ohjelma noudattaa EDITOR-ympäristömuuttujaa. "
+"Viimeisenä vaihtoehtona käytetään `/usr/bin/vi`-ohjelmaa."
 
 #. TRANSLATORS: CLI help for: agama config edit --editor <EDITOR>
 #: agama-cli/src/config.rs:194
 msgid "Editor command (including additional arguments if needed)"
-msgstr ""
+msgstr "Editor-komento (mukaan lukien tarvittaessa lisäargumentit)"
 
 #: agama-cli/src/config.rs:217
 msgid "It is not a valid JSON file"
-msgstr ""
+msgstr "Se ei ole kelvollinen JSON-tiedosto"
 
-#: agama-cli/src/config.rs:434
+#: agama-cli/src/config.rs:435
 msgid "Ignoring the changes because the editor was closed with an error code."
-msgstr ""
+msgstr "Muutokset ohitetaan, koska editori suljettiin virhekoodin vuoksi."
 
 #. TRANSLATORS: CLI help for: agama
 #: agama-cli/src/lib.rs:92
 msgid "Agama's command-line interface"
-msgstr ""
+msgstr "Agaman komentoriviliittymä"
 
 #. TRANSLATORS: CLI help for: agama (details)
 #: agama-cli/src/lib.rs:97
@@ -350,6 +446,10 @@ msgid ""
 "\n"
 "Please, use the \"help\" command to learn more."
 msgstr ""
+"Tämän ohjelman avulla voi tarkastella tai muuttaa Agaman asetuksia, "
+"käsitellä asennusprofiileja, käynnistää asennuksen, seurata prosessia jne.\n"
+"\n"
+"Käytä ”help”-komentoa saadaksesi lisätietoja."
 
 #. TRANSLATORS: CLI help for: agama --host <HOST>
 #: agama-cli/src/lib.rs:115
@@ -358,23 +458,27 @@ msgid ""
 "\n"
 "Examples: https://my-server.lan my-server.local localhost:10443"
 msgstr ""
+"URI, joka osoittaa Agaman etäisäntään.\n"
+"\n"
+"Esimerkkejä: https://my-server.lan my-server.local localhost:10443"
 
 #. TRANSLATORS: CLI help for: agama --insecure
 #: agama-cli/src/lib.rs:127
 msgid "Whether to accept invalid (self-signed, ...) certificates or not"
 msgstr ""
+"Hyväksytäänkö virheelliset (itse allekirjoitetut jne.) varmenteet vai ei"
 
 #. TRANSLATORS: CLI help for: agama --local
 #: agama-cli/src/lib.rs:135
 msgid ""
 "Some commands could be able to work even without connection to the agama "
 "server"
-msgstr ""
+msgstr "Jotkin komennot saattavat toimia jopa ilman yhteyttä Agama-palvelimeen"
 
 #. TRANSLATORS: CLI help for: agama logs
 #: agama-cli/src/logs.rs:31
 msgid "Collect the installer logs"
-msgstr ""
+msgstr "Kerää asennusohjelman lokitiedostot"
 
 #. TRANSLATORS: CLI help for: agama logs (details)
 #: agama-cli/src/logs.rs:36
@@ -383,11 +487,15 @@ msgid ""
 "inspection. The file includes system and Agama-specific logs and "
 "configuration files. They are crucial to troubleshoot and debug problems."
 msgstr ""
+"Asennusohjelman lokitiedostot tallennetaan pakattuun arkistoon myöhempää "
+"tarkastelua varten. Tiedosto sisältää järjestelmän ja Agama-ohjelmiston omia "
+"lokitiedostoja sekä asetustiedostoja. Ne ovat välttämättömiä ongelmien "
+"selvittämisessä ja vianetsinnässä."
 
 #. TRANSLATORS: CLI help for: agama logs store
 #: agama-cli/src/logs.rs:50
 msgid "Collect and store the logs in a tar archive"
-msgstr ""
+msgstr "Kerää ja tallenna lokit tar-arkistoon"
 
 #. TRANSLATORS: CLI help for: agama logs store --destination <DESTINATION>
 #: agama-cli/src/logs.rs:58
@@ -395,233 +503,245 @@ msgid ""
 "Path to destination directory and, optionally, the archive file name. The "
 "extension will be added automatically"
 msgstr ""
+"Polku kohdekansioon ja tarvittaessa arkistotiedoston nimi. Tiedostotunniste "
+"lisätään automaattisesti"
 
 #. TRANSLATORS: CLI help for: agama logs list
 #: agama-cli/src/logs.rs:65
 msgid "List the logs to collect"
-msgstr ""
+msgstr "Luettele kerättävät lokitiedostot"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:41
 msgid "Bootloader"
-msgstr ""
+msgstr "Käynnistyslataaja"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:43
+#, fuzzy
 msgid "Manager"
-msgstr ""
+msgstr "Hallinnoija"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:45
 msgid "Network"
-msgstr ""
+msgstr "Verkko"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:47
+#, fuzzy
 msgid "NTP"
-msgstr ""
+msgstr "NTP"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:49
 msgid "Hostname"
-msgstr ""
+msgstr "Verkkonimi"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:51
 msgid "Localization"
-msgstr ""
+msgstr "Kotoistaminen"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:53
-#, fuzzy
 msgid "Product"
-msgstr "tuote"
+msgstr "Tuote"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:55
 msgid "Remote Access"
-msgstr ""
+msgstr "Etäkäyttö"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:57
 msgid "Software"
-msgstr ""
+msgstr "Ohjelmisto"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:59
 msgid "Storage"
-msgstr ""
+msgstr "Tallennustila"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:61
 msgid "Files"
-msgstr ""
+msgstr "Tiedostot"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:63
 msgid "iSCSI"
-msgstr ""
+msgstr "iSCSI"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:65
+#, fuzzy
 msgid "DASD"
-msgstr ""
+msgstr "DASD"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:67
+#, fuzzy
 msgid "zFCP"
-msgstr ""
+msgstr "zFCP"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:69
 msgid "Users"
-msgstr ""
+msgstr "Käyttäjät"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:71
 msgid "Proxy"
-msgstr ""
+msgstr "Välityspalvelin"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:73
 msgid "Questions"
-msgstr ""
+msgstr "Kysymykset"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:75
 msgid "Security"
-msgstr ""
+msgstr "Tietoturva"
+
+#. TRANSLATORS: fallback for a scope not known to this client version
+#: agama-cli/src/monitor/ui.rs:77 agama-cli/src/monitor/ui/summary.rs:106
+msgid "Unknown"
+msgstr "Tuntematon"
 
 #: agama-cli/src/monitor/ui/content.rs:64
-#, fuzzy
 msgid "Installation complete."
-msgstr "Asenna ohjelmistoja"
+msgstr "Asennus on valmis."
 
 #: agama-cli/src/monitor/ui/content.rs:65
 msgid "You can reboot the machine to log in to the new system."
-msgstr ""
+msgstr "Voit käynnistää laitteen uudelleen kirjautuaksesi uuteen järjestelmään."
 
 #: agama-cli/src/monitor/ui/content.rs:68
-#, fuzzy
 msgid "Installation failed."
-msgstr "Asenna ohjelmistoja"
+msgstr "Asennus epäonnistui."
 
 #: agama-cli/src/monitor/ui/content.rs:69
 msgid "Use the \"agama logs\" command to collect the logs."
-msgstr ""
+msgstr "Käytä komentoa ”agama logs” lokitietojen keräämiseen."
 
 #: agama-cli/src/monitor/ui/content.rs:100
 msgid "Action needed:"
-msgstr ""
+msgstr "Tarvittava toimenpide:"
 
 #: agama-cli/src/monitor/ui/content.rs:108
 msgid "No product has been selected yet."
-msgstr ""
+msgstr "Yhtään tuotetta ei ole vielä valittu."
 
 #: agama-cli/src/monitor/ui/content.rs:172 agama-cli/src/status.rs:88
 msgid "Fix invalid settings before starting the installation:"
-msgstr ""
+msgstr "Korjaa virheelliset asetukset ennen asennuksen aloittamista:"
 
 #: agama-cli/src/monitor/ui/content.rs:193 agama-cli/src/status.rs:81
-#, fuzzy
 msgid "Ready to start the installation."
-msgstr "Lasketaan ohjelmistoehdotusta"
+msgstr "Valmis aloittamaan asennuksen."
 
 #: agama-cli/src/monitor/ui/content.rs:194
-#, fuzzy
 msgid "Starting the installation."
-msgstr "Lasketaan ohjelmistoehdotusta"
+msgstr "Aloitetaan asennus."
 
 #: agama-cli/src/monitor/ui/content.rs:210
 msgid "Step"
-msgstr ""
+msgstr "Vaihe"
 
 #: agama-cli/src/monitor/ui/content.rs:212
 msgid "of"
-msgstr ""
+msgstr "/"
 
 #. TRANSLATORS: additional data that question passed to user beside main question message
 #: agama-cli/src/monitor/ui/question.rs:307
 msgid "Technical details"
-msgstr ""
+msgstr "Tekniset tiedot"
 
 #. TRANSLATORS: CLI hint how to scroll through additional data
 #: agama-cli/src/monitor/ui/question.rs:317
 msgid "use PageUp/PageDown to scroll"
-msgstr ""
+msgstr "vieritä sivua PageUp/PageDown -näppäimillä"
 
 #: agama-cli/src/monitor/ui/question.rs:371
 msgid "Password"
-msgstr ""
+msgstr "Salasana"
 
 #: agama-cli/src/monitor/ui/question.rs:377
 msgid "Location"
-msgstr ""
+msgstr "Sijainti"
 
 #: agama-cli/src/monitor/ui/question.rs:383
 msgid "Value"
+msgstr "Arvo"
+
+#: agama-cli/src/monitor/ui/question.rs:413
+msgid ""
+"This question needs a kind of answer this client version does not support. "
+"Choosing an action below might not answer it as intended."
 msgstr ""
+"Tähän kysymykseen tarvitaan sellainen vastaus, jota tämä asiakasohjelman "
+"versio ei tue. Alla olevan toiminnon valitseminen ei välttämättä anna "
+"kysymykseen toivottua vastausta."
 
 #: agama-cli/src/monitor/ui/summary.rs:47
 msgid "Host: "
-msgstr ""
+msgstr "Isäntä: "
 
 #: agama-cli/src/monitor/ui/summary.rs:48
 msgid "Model: "
-msgstr ""
+msgstr "Malli: "
 
 #: agama-cli/src/monitor/ui/summary.rs:49
-#, fuzzy
 msgid "Product: "
-msgstr "tuote"
+msgstr "Tuote: "
 
 #: agama-cli/src/monitor/ui/summary.rs:50
 msgid "Stage: "
-msgstr ""
+msgstr "Vaihe: "
 
 #: agama-cli/src/monitor/ui/summary.rs:51
 msgid "Status: "
-msgstr ""
+msgstr "Tila: "
 
 #: agama-cli/src/monitor/ui/summary.rs:76
 msgid "Busy"
-msgstr ""
+msgstr "Varattu"
 
 #: agama-cli/src/monitor/ui/summary.rs:77
 #: agama-cli/src/monitor/ui/summary.rs:105
 msgid "Failed"
-msgstr ""
+msgstr "Epäonnistunut"
 
 #: agama-cli/src/monitor/ui/summary.rs:78
 msgid "Idle"
-msgstr ""
+msgstr "Joutilas"
 
 #: agama-cli/src/monitor/ui/summary.rs:79
 msgid "Waiting for user"
-msgstr ""
+msgstr "Odotetaan käyttäjää"
 
 #: agama-cli/src/monitor/ui/summary.rs:102
-#, fuzzy
 msgid "Installing"
-msgstr "Rekisteröidään järjestelmää"
+msgstr "Asennetaan"
 
 #: agama-cli/src/monitor/ui/summary.rs:103
-#, fuzzy
 msgid "Configuring"
-msgstr "Tehdään DASD-laitteiden asetuksia"
+msgstr "Määritetään"
 
 #: agama-cli/src/monitor/ui/summary.rs:104
 msgid "Finished"
-msgstr ""
+msgstr "Valmistunut"
 
-#: agama-cli/src/monitor/ui/summary.rs:118
+#: agama-cli/src/monitor/ui/summary.rs:119
 msgid "Not selected yet"
-msgstr ""
+msgstr "Ei vielä valittu"
 
 #. TRANSLATORS: CLI help for: agama questions
 #: agama-cli/src/questions.rs:33
 msgid "Handle installer questions"
-msgstr ""
+msgstr "Käsittele asennusohjelman kysymykset"
 
 #. TRANSLATORS: CLI help for: agama questions (details)
 #: agama-cli/src/questions.rs:35
@@ -633,17 +753,25 @@ msgid ""
 "\n"
 "This command allows answering such questions directly from the command-line."
 msgstr ""
+"Agama saattaa milloin tahansa vaatia käyttäjän toimia. Syitä voivat olla "
+"esimerkiksi puuttuvien tietojen antaminen (kuten tiedostojärjestelmän "
+"salauksen purkamiseen tarvittava salasana) tai päätös siitä, miten toimitaan "
+"virhetilanteessa (kuten kun yhteyttä asennuslähteeseen ei saada muodostettua)"
+".\n"
+"\n"
+"Tämän komennon avulla tällaisiin kysymyksiin voi vastata suoraan "
+"komentoriviltä."
 
 #. TRANSLATORS: CLI help for: agama questions mode
 #: agama-cli/src/questions.rs:49
 msgid "Set the mode for answering questions"
-msgstr ""
+msgstr "Aseta kysymyksiin vastaamisen tila"
 
 #. TRANSLATORS: CLI help for: agama questions list
 #: agama-cli/src/questions.rs:61
 msgid ""
 "Prints the list of questions that are waiting for an answer in JSON format"
-msgstr ""
+msgstr "Tulostaa luettelon vastauksia odottavista kysymyksistä JSON-muodossa"
 
 #. TRANSLATORS: CLI help for: agama questions ask
 #: agama-cli/src/questions.rs:66
@@ -651,11 +779,13 @@ msgid ""
 "Reads a question definition in JSON from stdin and prints the response when "
 "it is answered"
 msgstr ""
+"Lukee kysymysmäärittelyn JSON-muodossa stdin-syötteestä ja tulostaa "
+"vastauksen, kun kysymykseen on vastattu"
 
 #. TRANSLATORS: CLI help for: agama questions answers
 #: agama-cli/src/questions.rs:72
 msgid "Load predefined answers"
-msgstr ""
+msgstr "Lataa esimääritellyt vastaukset"
 
 #. TRANSLATORS: CLI help for: agama questions answers (details)
 #: agama-cli/src/questions.rs:77
@@ -666,47 +796,67 @@ msgid ""
 "Please check Agama documentation for more details and examples: https://"
 "github.com/openSUSE/agama/blob/master/doc/questions."
 msgstr ""
+"Sen avulla voidaan määrittää valmiita vastauksia tiettyihin kysymyksiin, "
+"jotta ne voidaan ohittaa interaktiivisessa tilassa tai muuttaa vastausta "
+"automaattisessa tilassa.\n"
+"\n"
+"Lisätietoja ja esimerkkejä löytyy Agaman ohjeista: https://github.com/"
+"openSUSE/agama/blob/master/doc/questions."
 
 #. TRANSLATORS: CLI help for: agama questions answers <PATH>
 #: agama-cli/src/questions.rs:94
 msgid "Path to a file containing the answers in JSON format"
-msgstr ""
+msgstr "Polku tiedostoon, joka sisältää vastaukset JSON-muodossa"
 
 #: agama-cli/src/status.rs:77
 msgid ""
 "The installation failed. Use the \"agama logs store\" command to get the "
 "logs to troubleshoot or share with support."
 msgstr ""
+"Asennus epäonnistui. Käytä komentoa ”agama logs store” saadaksesi lokit "
+"vianmääritystä varten tai jakaaksesi ne tukipalvelulle."
 
 #: agama-cli/src/status.rs:80
-#, fuzzy
 msgid "The installation finished successfully."
-msgstr "Asenna ohjelmistoja"
+msgstr "Asennus suoritettiin onnistuneesti."
 
 #: agama-cli/src/status.rs:82
-#, fuzzy
 msgid "The installation is in progress."
-msgstr "Asenna ohjelmistoja"
+msgstr "Asennus on käynnissä."
 
 #: agama-cli/src/status.rs:83
 msgid "The installer is preparing an installation proposal."
-msgstr ""
+msgstr "Asennusohjelma laatii asennusehdotusta."
 
 #: agama-cli/src/status.rs:85
 msgid ""
 "There are unanswered questions. Use the \"agama monitor\" command or the web "
 "user interface to answer them:"
 msgstr ""
+"Joitain kysymyksiä on vielä vastaamatta. Vastaa niihin käyttämällä ”agama "
+"monitor” -komentoa tai verkkokäyttöliittymää:"
+
+#: agama-files/src/runner.rs:152
+msgid "Failed to run a script"
+msgstr "Skriptin suorittaminen epäonnistui"
 
 #. TRANSLATORS: %s is replaced by the script name.
 #: agama-files/src/service.rs:183
 msgid "Failed to retrieve the script %s. Do you want to try again?"
-msgstr ""
+msgstr "Skriptiä %s ei voitu hakea. Haluatko yrittää uudelleen?"
+
+#: agama-files/src/service.rs:186
+msgid "Script fetching error"
+msgstr "Virhe skriptin noudossa"
 
 #. TRANSLATORS: %s is replaced by the script name.
-#: agama-files/src/service.rs:207
+#: agama-files/src/service.rs:208
 msgid "Failed to write the file %s. Do you want to try again?"
-msgstr ""
+msgstr "Tiedoston %s kirjoittaminen epäonnistui. Haluatko yrittää uudelleen?"
+
+#: agama-files/src/service.rs:210
+msgid "File write error"
+msgstr "Tiedoston kirjoitusvirhe"
 
 #: agama-manager/src/actions.rs:78
 msgid "Prepare the system"
@@ -718,179 +868,191 @@ msgstr "Asenna ohjelmistoja"
 
 #: agama-manager/src/actions.rs:80
 msgid "Configure the system"
-msgstr "Tee järjestelmän asetukset"
+msgstr "Määritä järjestelmän asetukset"
 
 #: agama-manager/src/actions.rs:94
-#, fuzzy
 msgid "Preparing storage"
-msgstr "Valmistellaan tallennustilaehdotusta"
+msgstr "Valmistellaan tallennustilaa"
 
 #: agama-manager/src/actions.rs:112
-#, fuzzy
 msgid "Running post-partitioning scripts"
-msgstr "Suoritetaan käyttäjään esiasennuskomentojonoja"
+msgstr "Suoritetaan osioinnin jälkeisiä komentosarjoja"
 
 #: agama-manager/src/actions.rs:137
-#, fuzzy
 msgid "Installing software"
-msgstr "Asenna ohjelmistoja"
+msgstr "Asennetaan ohjelmistoja"
 
-#: agama-manager/src/actions.rs:174
-#, fuzzy
+#: agama-manager/src/actions.rs:175
 msgid "Configuring the system"
-msgstr "Tee järjestelmän asetukset"
+msgstr "Määritetään järjestelmän asetuksia"
 
-#: agama-manager/src/actions.rs:242
+#: agama-manager/src/actions.rs:250
 msgid "Finishing installation"
-msgstr ""
+msgstr "Viimeistellään asennusta"
 
-#: agama-manager/src/actions.rs:271
-#, fuzzy
+#: agama-manager/src/actions.rs:279
 msgid "Finalize installation"
-msgstr "Lasketaan ohjelmistoehdotusta"
+msgstr "Viimeistele asennus"
 
-#: agama-manager/src/actions.rs:346
+#: agama-manager/src/actions.rs:354
 msgid "Storing questions settings"
-msgstr "Tallentaan kysymysasetuksia"
+msgstr "Tallennetaan kysymysasetuksia"
 
-#: agama-manager/src/actions.rs:357
-#, fuzzy
+#: agama-manager/src/actions.rs:365
 msgid "Importing user files and scripts"
-msgstr "Tuodaan käyttäjän tiedostoja"
+msgstr "Tuodaan käyttäjän tiedostoja ja skriptejä"
 
-#: agama-manager/src/actions.rs:371
+#: agama-manager/src/actions.rs:379
 msgid "Running user pre-installation scripts"
-msgstr "Suoritetaan käyttäjään esiasennuskomentojonoja"
+msgstr "Suoritetaan käyttäjän esiasennusskriptejä"
 
-#: agama-manager/src/actions.rs:386
+#: agama-manager/src/actions.rs:394
 msgid "Storing security settings"
 msgstr "Tallennetaan tietoturva-asetuksia"
 
-#: agama-manager/src/actions.rs:396
-#, fuzzy
+#: agama-manager/src/actions.rs:404
 msgid "Configuring remote access"
-msgstr "Tehdään DASD-laitteiden asetuksia"
+msgstr "Määritetään etäyhteyttä"
 
-#: agama-manager/src/actions.rs:406
+#: agama-manager/src/actions.rs:414
 msgid "Setting up the hostname"
-msgstr "Asetataan isäntänimi"
+msgstr "Asetetaan verkkonimi"
 
-#: agama-manager/src/actions.rs:416
+#: agama-manager/src/actions.rs:425
 msgid "Setting up the network proxy"
-msgstr "Asetetaan verkkovälipalvelinta"
+msgstr "Asetetaan verkkovälityspalvelin"
 
-#: agama-manager/src/actions.rs:427
-#, fuzzy
+#: agama-manager/src/actions.rs:436
 msgid "Setting up NTP"
-msgstr "Tehdään verkkoasetuksia"
+msgstr "Asetetaan NTP"
 
-#: agama-manager/src/actions.rs:437
+#: agama-manager/src/actions.rs:446
 msgid "Storing localization settings"
 msgstr "Tallennetaan kotoistusasetuksia"
 
-#: agama-manager/src/actions.rs:447
+#: agama-manager/src/actions.rs:456
 msgid "Storing users settings"
 msgstr "Tallennetaan käyttäjien asetuksia"
 
-#: agama-manager/src/actions.rs:557
+#: agama-manager/src/actions.rs:569
 msgid "Configuring iSCSI devices"
-msgstr "Tehdään iSCSI-laitteiden asetuksia"
+msgstr "Määritetään iSCSI-laitteita"
 
-#: agama-manager/src/actions.rs:582
-#, fuzzy
+#: agama-manager/src/actions.rs:594
 msgid "Configuring zFCP devices"
-msgstr "Tehdään iSCSI-laitteiden asetuksia"
+msgstr "Määritetään zFCP-laitteita"
 
-#: agama-manager/src/actions.rs:608
+#: agama-manager/src/actions.rs:620
 msgid "Configuring DASD devices"
-msgstr "Tehdään DASD-laitteiden asetuksia"
+msgstr "Määritetään DASD-laitteita"
 
-#: agama-manager/src/actions.rs:634
+#: agama-manager/src/actions.rs:646
 msgid "Setting up the network"
-msgstr "Tehdään verkkoasetuksia"
+msgstr "Määritetään verkkoa"
 
-#: agama-manager/src/actions.rs:664
+#: agama-manager/src/actions.rs:675
 msgid "Preparing the storage proposal"
 msgstr "Valmistellaan tallennustilaehdotusta"
 
-#: agama-manager/src/actions.rs:694
+#: agama-manager/src/actions.rs:705
 msgid "Storing bootloader settings"
-msgstr "Tallennetaan käynnistyslataimen asetuksia"
+msgstr "Tallennetaan käynnistyslataajan asetuksia"
 
-#: agama-manager/src/actions.rs:728
+#: agama-manager/src/actions.rs:739
 msgid "Preparing the software proposal"
 msgstr "Valmistellaan ohjelmistoehdotusta"
 
-#: agama-manager/src/actions.rs:758
-#, fuzzy
+#: agama-manager/src/actions.rs:769
 msgid "Configuring SELinux"
-msgstr "Tehdään DASD-laitteiden asetuksia"
+msgstr "Määritetään SELinuxia"
 
-#: agama-network/src/service.rs:511
-#, fuzzy
+#: agama-network/src/service.rs:163
 msgid "Writing network configuration"
-msgstr "Kirjoitetaan asetuksia"
+msgstr "Kirjoitetaan verkon määrityksiä"
 
-#: agama-network/src/service.rs:512
+#: agama-network/src/service.rs:164
 msgid "Syncing the network service state"
-msgstr ""
+msgstr "Synkronoidaan verkkopalvelun tilaa"
 
-#: agama-security/src/service.rs:225
+#: agama-security/src/service.rs:227
 msgid "Reject"
 msgstr "Hylkää"
 
-#: agama-security/src/service.rs:225
-#: agama-software/src/callbacks/security.rs:111
+#: agama-security/src/service.rs:227
+#: agama-software/src/callbacks/security.rs:120
 msgid "Trust"
 msgstr "Luota"
 
-#: agama-security/src/service.rs:226
+#: agama-security/src/service.rs:229
 msgid ""
-"Trying to import a self-signed certificate. Do you want to trust it and "
-"register the product?"
+"The registration server uses a self-signed certificate. Do you want to trust "
+"the certificate?"
 msgstr ""
-"Itse allekirjoitettua varmennetta yritetään tuoda. Haluatko luottaa siihen "
-"ja rekisteröidä tuotteen?"
+"Rekisteröintipalvelin käyttää itse allekirjoitettua varmennetta. Haluatko "
+"luottaa varmenteeseen?"
 
-#: agama-server/src/profile/web.rs:92
-#, fuzzy
+#: agama-security/src/service.rs:234
+msgid "Self-signed certificate"
+msgstr "Itse allekirjoitettu varmenne"
+
+#: agama-server/src/profile/web.rs:97
 msgid "Profile validation failed"
-msgstr "Asenna ohjelmistoja"
+msgstr "Profiilin vahvistus epäonnistui"
 
-#: agama-server/src/profile/web.rs:95
-#, fuzzy
+#: agama-server/src/profile/web.rs:100
 msgid "Could not retrieve profile"
-msgstr "Ohjelmalähteitä ei voi lukea"
-
-#: agama-server/src/profile/web.rs:98
-msgid "Invalid profile encoding"
-msgstr ""
+msgstr "Profiilia ei voitu hakea"
 
 #: agama-server/src/profile/web.rs:103
+msgid "Invalid profile encoding"
+msgstr "Profiilin koodaus on virheellinen"
+
+#: agama-server/src/profile/web.rs:108
 msgid "Invalid profile request"
-msgstr ""
+msgstr "Virheellinen profiilipyyntö"
 
-#: agama-server/src/profile/web.rs:106
+#: agama-server/src/profile/web.rs:111
 msgid "AutoYaST conversion failed"
-msgstr ""
+msgstr "AutoYaST-muunnos epäonnistui"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
+#: agama-software/src/callbacks/commit_download.rs:46
+msgid "Package download failed"
+msgstr "Paketin lataus epäonnistui"
+
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:95
 msgid "Ignore"
 msgstr "Ohita"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
-#: agama-software/src/callbacks/install.rs:81
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:93
 msgid "Retry"
 msgstr "Yritä uudelleen"
 
-#: agama-software/src/callbacks/install.rs:78
-msgid "There was a problem running a package script."
-msgstr "Pakettikomentojonoa suoritettaessa oli ongelma."
+#: agama-software/src/callbacks/install.rs:55
+msgid "Package installation error"
+msgstr "Paketin asennusvirhe"
+
+#: agama-software/src/callbacks/install.rs:83
+msgid ""
+"There was a problem running a package script. You can try running the script "
+"again or ignore the error and continue."
+msgstr ""
+"Pakettiskriptin suorittamisessa ilmeni ongelma. Voit yrittää suorittaa "
+"skriptin uudelleen tai ohittaa virheen ja jatkaa."
+
+#: agama-software/src/callbacks/install.rs:88
+msgid "Package script error"
+msgstr "Pakettiskriptin virhe"
+
+#: agama-software/src/callbacks/security.rs:68
+msgid "Unsigned file"
+msgstr "Allekirjoittamaton tiedosto"
 
 #. TRANSLATORS: substituting: key ID, (key name), fingerprint
-#: agama-software/src/callbacks/security.rs:104
+#: agama-software/src/callbacks/security.rs:113
 msgid ""
 "The key {0} ({1}) with fingerprint {2} is unknown. Do you want to trust this "
 "key?"
@@ -898,118 +1060,148 @@ msgstr ""
 "Avain {0} ({1}) sormenjäljellä {2} on tuntematon. Haluatko luottaa tähän "
 "avaimeen?"
 
-#: agama-software/src/callbacks/security.rs:111
-msgid "Skip"
-msgstr "Ohita tämä kohta"
+#: agama-software/src/callbacks/security.rs:119
+#: agama-software/src/callbacks/security.rs:160
+msgid "Unknown GPG key"
+msgstr "Tuntematon GPG-avain"
 
-#: agama-software/src/service.rs:295
+#: agama-software/src/callbacks/security.rs:203
+msgid "Signature check failed"
+msgstr "Allekirjoituksen tarkistus epäonnistui"
+
+#: agama-software/src/callbacks/security.rs:226
+msgid "Missing checksum"
+msgstr "Tarkistussumma puuttuu"
+
+#: agama-software/src/callbacks/security.rs:248
+msgid "Unknown checksum"
+msgstr "Tuntematon tarkistussumma"
+
+#: agama-software/src/callbacks/security.rs:267
+msgid "Wrong checksum"
+msgstr "Väärä tarkistussumma"
+
+#: agama-software/src/service.rs:297
 msgid ""
 "Due to an internal error, it was not possible to create a software proposal."
 msgstr "Ohjelmistoehdotusta ei voi luoda sisäisen virheen takia."
 
 #: agama-software/src/zypp_server.rs:300
 msgid "Starting packages installation"
-msgstr ""
+msgstr "Aloitetaan pakettien asennusta"
 
 #: agama-software/src/zypp_server.rs:313
-msgid "Packages download and installation failed. Would you like to retry?"
+msgid "Packages download and installation failed. Would you like to try again?"
 msgstr ""
+"Pakettien lataaminen ja asennus epäonnistuivat. Haluatko yrittää uudelleen?"
 
-#: agama-software/src/zypp_server.rs:367
+#: agama-software/src/zypp_server.rs:315
+msgid "Packages installation failed"
+msgstr "Pakettien asennus epäonnistui"
+
+#: agama-software/src/zypp_server.rs:373
 msgid "Updating the list of repositories"
-msgstr "Päivitetään ohjelmalähteiden luetteloa"
+msgstr "Päivitetään asennuslähteiden luetteloa"
 
-#: agama-software/src/zypp_server.rs:368
+#: agama-software/src/zypp_server.rs:374
 msgid "Refreshing metadata from the repositories"
-msgstr "Päivitetään metatietoja ohjelmalähteistä"
+msgstr "Virkistetään metatietoja asennuslähteistä"
 
-#: agama-software/src/zypp_server.rs:369
+#: agama-software/src/zypp_server.rs:375
 msgid "Calculating the software proposal"
 msgstr "Lasketaan ohjelmistoehdotusta"
 
-#: agama-software/src/zypp_server.rs:372
+#: agama-software/src/zypp_server.rs:378
 msgid "Registering the system"
 msgstr "Rekisteröidään järjestelmää"
 
 #. TRANSLATORS: %s is the alias of the repository.
-#: agama-software/src/zypp_server.rs:445
+#: agama-software/src/zypp_server.rs:456
 msgid "Could not remove the repository %s"
-msgstr "Ohjelmalähdettä %s ei voi poistaa"
+msgstr "Asennuslähdettä %s ei voitu poistaa"
 
-#: agama-software/src/zypp_server.rs:465
+#: agama-software/src/zypp_server.rs:477
 msgid "Could not read the repositories"
-msgstr "Ohjelmalähteitä ei voi lukea"
+msgstr "Asennuslähteitä ei voitu lukea"
 
-#: agama-software/src/zypp_server.rs:501
+#: agama-software/src/zypp_server.rs:513
 msgid ""
 "Failed to find the product in the repositories. You might need to register "
 "the system."
 msgstr ""
-"Tuotetta ei löydy ohjelmalähteistä. Järjestelmä tulee mahdollisesti "
+"Tuotetta ei löytynyt asennuslähteistä. Järjestelmä tulee mahdollisesti "
 "rekisteröidä."
 
-#: agama-software/src/zypp_server.rs:504
+#: agama-software/src/zypp_server.rs:516
 msgid "Failed to find the product in the repositories."
-msgstr "Tuotetta ei löydy ohjelmalähteistä."
+msgstr "Tuotetta ei löytynyt asennuslähteistä."
 
-#: agama-software/src/zypp_server.rs:567
+#: agama-software/src/zypp_server.rs:579
 msgid "There are conflicts in the software selection"
-msgstr "Ohjelmistoasetuksissa on ristiriitoja"
+msgstr "Ohjelmistovalinnoissa on ristiriitoja"
 
 #. TRANSLATORS: the first %s is the kind of resolvable (e.g., "package")
 #. and the second %s is the name of the resolvable.
-#: agama-software/src/zypp_server.rs:594
+#: agama-software/src/zypp_server.rs:606
 msgid "Could not select %s '%s' for installation"
-msgstr "Asennukseen ei voi valita: %s ”%s”"
+msgstr "Asennukseen ei voitu valita: %s ”%s”"
 
-#: agama-software/src/zypp_server.rs:1012
+#: agama-software/src/zypp_server.rs:1024
 msgid "Failed to register the system"
-msgstr "Järjestelmä rekisteröinti ei onnistu"
+msgstr "Järjestelmän rekisteröinti ei onnistunut"
 
 #: agama-users/src/service.rs:177
 msgid ""
 "Defining a user, setting the root password or a SSH public key is required"
 msgstr ""
-"Määritetään käyttäjää, pääkäyttäjän salasana tai julkinen SSH-avain vaaditaan"
+"Käyttäjän määrittäminen, pääkäyttäjän salasanan tai SSH-julkisen avaimen "
+"asettaminen vaaditaan"
 
 #: agama-users/src/service.rs:190
 msgid "First user information is incomplete"
-msgstr "Ensimmäisen käyttäjän tiedot eivät ole riittävät"
+msgstr "Ensimmäisen käyttäjän tiedot ovat puutteelliset"
 
-#: agama-utils/src/api/problem_details.rs:120
-#, fuzzy
+#: agama-utils/src/api/problem_details.rs:129
 msgid "Schema validation failed"
-msgstr "Asenna ohjelmistoja"
-
-#: agama-utils/src/api/problem_details.rs:122
-msgid "The provided configuration does not match the required schema"
-msgstr ""
+msgstr "Skeeman validointi epäonnistui"
 
 #: agama-utils/src/api/problem_details.rs:131
+msgid "The provided configuration does not match the required schema"
+msgstr "Annettu konfiguraatio ei vastaa vaadittua skeemaa"
+
+#: agama-utils/src/api/problem_details.rs:140
 msgid "Invalid JSON"
-msgstr ""
+msgstr "Virheellinen JSON"
 
-#: agama-utils/src/api/problem_details.rs:139
+#: agama-utils/src/api/problem_details.rs:148
 msgid "Internal server error"
-msgstr ""
+msgstr "Palvelimen sisäinen virhe"
 
-#: agama-utils/src/api/problem_details.rs:147
+#: agama-utils/src/api/problem_details.rs:156
 msgid "Unauthorized"
-msgstr ""
+msgstr "Ei valtuutettu"
 
 #: agama-utils/src/api/problem_details.rs:205
+msgid "An error occurred that this client version doesn't recognize"
+msgstr "Tapahtui virhe, jota tämä asiakasohjelman versio ei tunnista"
+
+#: agama-utils/src/api/problem_details.rs:221
 msgid "Error:"
-msgstr ""
+msgstr "Virhe:"
 
-#: agama-utils/src/api/problem_details.rs:208
+#: agama-utils/src/api/problem_details.rs:224
 msgid "Details:"
-msgstr ""
+msgstr "Tiedot:"
 
-#: agama-utils/src/api/question.rs:342 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:254
+msgid "Question"
+msgstr "Kysymys"
+
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Ei"
 
-#: agama-utils/src/api/question.rs:342 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Kyllä"
 
@@ -1019,11 +1211,20 @@ msgstr "paketti"
 
 #: agama-utils/src/resolvable.rs:66
 msgid "pattern"
-msgstr "kuvio"
+msgstr "ohjelmistoryhmä"
 
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "tuote"
+
+#~ msgid "Continue"
+#~ msgstr "Jatka"
+
+#~ msgid "Abort"
+#~ msgstr "Keskeytä"
+
+#~ msgid "There was a problem running a package script."
+#~ msgstr "Pakettikomentojonoa suoritettaessa oli ongelma."
 
 #, fuzzy
 #~ msgid "Installation is being proposed."

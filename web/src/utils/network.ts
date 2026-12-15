@@ -36,6 +36,7 @@ import {
   IPAddress,
   Route,
   SecurityProtocols,
+  portName,
 } from "~/types/network";
 import { _, N_, formatNumber } from "~/i18n";
 import type { MarkedString, TranslatedString } from "~/i18n";
@@ -284,16 +285,6 @@ const DNS_SEARCH_DOMAIN_RE =
 /** Returns true if the value is a valid DNS search domain or hostname. */
 const isValidDNSSearchDomain = (value: string): boolean => DNS_SEARCH_DOMAIN_RE.test(value);
 
-const isValidIpPrefix = (value: IPAddress["prefix"]) => {
-  const prefix = String(value);
-
-  if (prefix.match(/^\d+$/)) {
-    return parseInt(prefix) <= 32;
-  } else {
-    return ipaddr.IPv4.isValidFourPartDecimal(prefix);
-  }
-};
-
 /**
  * Prefix for the given prefix or netmask
  *
@@ -310,45 +301,6 @@ const ipPrefixFor = (value: string | number): number => {
   } else {
     return ipaddr.IPv4.parse(value).prefixLengthFromSubnetMask();
   }
-};
-
-/**
- *  Converts an IP given in decimal format to text format
- *
- * FIXME: IPv6 is not supported yet.
- *
- * @param address - An IP Address as network byte-order
- * @return given address as string, when possible
- */
-const intToIPString = (address: number): string | null => {
-  const ip = ipaddr.parse(address.toString());
-  if ("octets" in ip) {
-    return ip.octets.reverse().join(".");
-  } else {
-    return null;
-  }
-};
-
-/** Convert a IP address from text to network byte-order
- *
- * FIXME: Currently it is assumed 'le' ordering which should be read from NetworkManager State
- *
- * @param text - string representing an IPv4 address
- * @return IP address as network byte-order
- */
-const stringToIPInt = (text: string): number => {
-  if (text === "") return 0;
-
-  const parts = text.split(".");
-  const bytes = parts.map((s) => parseInt(s.trim()));
-
-  let num = 0;
-  const shift = (b) => 0x100 * num + b;
-  for (const n of bytes.reverse()) {
-    num = shift(n);
-  }
-
-  return num;
 };
 
 /**
@@ -411,20 +363,6 @@ const buildRoutes = (rawRoutes?: APIRoute[]): Route[] => {
 };
 
 /**
- * Returns addresses IP addresses for given connection
- *
- * Looks for them in the associated device first, if any.
- */
-const connectionAddresses = (connection: Connection, devices: Device[]): string => {
-  const device = devices?.find(
-    ({ connection: deviceConnectionId }) => connection.id === deviceConnectionId,
-  );
-  const addresses = device ? device.addresses : connection.addresses;
-
-  return addresses?.map(formatIp).join(", ");
-};
-
-/**
  * Returns the connection a device name refers to, if there is one.
  *
  * The name is matched against the interface first and against the connection
@@ -450,7 +388,7 @@ const controllerOf = (name: string, connections: Connection[]): string | undefin
   const port = connectionForName(name, connections);
   const names = sift([name, port?.iface, port?.id]);
   const controller = connections.find((c) =>
-    (c.bond?.ports ?? c.bridge?.ports)?.some((p) => names.includes(p)),
+    (c.bond?.ports ?? c.bridge?.ports)?.some((p) => names.includes(portName(p))),
   );
 
   return controller && (controller.iface || controller.id);
@@ -559,7 +497,6 @@ export {
   isValidDNSSearchDomain,
   buildAddresses,
   buildRoutes,
-  connectionAddresses,
   connectionBindingMode,
   connectionForName,
   connectionStateLabel,
@@ -573,12 +510,9 @@ export {
   formatIp,
   formatLinkSpeed,
   generateConnectionName,
-  intToIPString,
   ipPrefixFor,
   isLoopback,
   isVirtual,
   isValidIp,
-  isValidIpPrefix,
   securityFromFlags,
-  stringToIPInt,
 };

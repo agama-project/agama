@@ -8,9 +8,9 @@
 //
 // Only the brand/accent is exposed to products: setting --agm-t--brand--color /
 // --agm-t--link--color brands it; unset keeps PF's accessible values (the
-// fallbacks below). Surfaces, text and borders always stay at PF's values. Two
-// blocks are needed because PF's light and dark HC values differ; keeping the
-// accent accessible is the product's responsibility.
+// fallbacks below). Surfaces, text, borders and the row colors always stay
+// at PF's values. Two blocks are needed because PF's light and dark HC values
+// differ; keeping the accent accessible is the product's responsibility.
 
 :root:where(.pf-v6-theme-high-contrast:not(.pf-v6-theme-dark)) {
   --pf-t--global--color--brand--default: var(
@@ -48,4 +48,16 @@
     --agm-t--link--color,
     var(--pf-t--global--dark--text--color--link--100)
   );
+}
+
+// Rows keep PatternFly's colors and accessible accent whatever the product sets:
+// this selector outweighs product color blocks, which match high contrast too.
+:root.pf-v6-theme-high-contrast {
+  --agm-t--row--background--color--hover: var(
+    --pf-t--global--background--color--action--plain--hover
+  );
+  --agm-t--row--background--color--selected: var(
+    --pf-t--global--background--color--action--plain--clicked
+  );
+  --agm-t--row--border--color--selected: var(--pf-t--global--color--brand--default);
 }

@@ -6,6 +6,6 @@
   <service>
     <type>_https._tcp</type>
     <subtype>_agama._sub._https._tcp</subtype>
-    <port>433</port>
+    <port>443</port>
   </service>
 </service-group>

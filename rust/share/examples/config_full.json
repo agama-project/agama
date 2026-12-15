@@ -1,6 +1,7 @@
 {
   "$schema": "file:///usr/share/agama/openapi/nightly/schemas/config.schema.json",
   "bootloader": {
+    "type": "systemd-boot",
     "stopOnBootMenu": true,
     "timeout": 10,
     "extraKernelParams": "quiet splash console=ttyS0",
@@ -23,9 +24,7 @@
     "gopher": "http://proxy.example.com:8080",
     "socks": "socks://proxy.example.com:1080",
     "socks5": "socks5://proxy.example.com:1080",
-    "noProxy": "localhost,127.0.0.1,.example.com",
-    "user": "proxyuser",
-    "password": "proxypassword"
+    "noProxy": "localhost,127.0.0.1,.example.com"
   },
   "security": {
     "sslCertificates": [

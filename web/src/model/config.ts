@@ -49,17 +49,4 @@ type Config = {
   scripts?: object;
 };
 
-export type {
-  Config,
-  Hostname,
-  Product,
-  L10n,
-  Network,
-  Ntp,
-  Storage,
-  ISCSI,
-  DASD,
-  ZFCP,
-  User,
-  Root,
-};
+export type { Config, Product, ISCSI, DASD, ZFCP, User, Root };

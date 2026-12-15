@@ -22,7 +22,13 @@
 
 import React from "react";
 import { screen, waitFor } from "@testing-library/react";
-import { installerRender, mockNavigateFn, mockParams } from "~/test-utils";
+import {
+  installerRender,
+  mockHistoryIndex,
+  mockNavigateFn,
+  mockParams,
+  outsideLiveRegions,
+} from "~/test-utils";
 import FormattableDeviceForm from "./Form";
 
 import type { Storage as System } from "~/model/system";
@@ -95,6 +101,10 @@ describe("FormattableDeviceForm", () => {
     };
   });
 
+  afterEach(() => {
+    mockHistoryIndex(undefined);
+  });
+
   describe("when the device is not found", () => {
     it("shows a resource not found message if the route params are invalid", () => {
       mockParams({ collection: "wrong", index: "0" });
@@ -106,6 +116,86 @@ describe("FormattableDeviceForm", () => {
       mockSystemDevice = undefined;
       installerRender(<FormattableDeviceForm />);
       screen.getByText("Go to storage page");
+    });
+  });
+
+  describe("when the mount point is already assigned elsewhere", () => {
+    beforeEach(() => {
+      mockConfigModel = {
+        drives: [mockDeviceModel, { name: "/dev/vdb", mountPath: "/data", partitions: [] }],
+        volumeGroups: [
+          {
+            vgName: "system",
+            targetDevices: [],
+            logicalVolumes: [
+              {
+                mountPath: "/srv",
+                filesystem: { default: false, type: "btrfs" },
+                size: { default: false, min: 5 * 1024 * 1024 * 1024 },
+              },
+            ],
+          },
+        ],
+      };
+    });
+
+    const enter = async (user, mountPoint: string) => {
+      await user.type(screen.getByLabelText("Mount point"), mountPoint);
+      await user.tab();
+    };
+
+    it("offers to assign it to the device, right after the file system", async () => {
+      const { user } = installerRender(<FormattableDeviceForm />);
+      await enter(user, "/srv");
+      screen.getByText(
+        '"/srv" is already assigned to a new logical volume in system',
+        outsideLiveRegions,
+      );
+      const [takeOver, defineMore] = screen.getAllByRole("checkbox");
+      expect(takeOver).toHaveAccessibleName('Assign "/srv" to the disk vdd instead');
+      expect(defineMore).toHaveAccessibleName(/Define more file system settings/);
+    });
+
+    it("names the disk when a whole disk holds it", async () => {
+      const { user } = installerRender(<FormattableDeviceForm />);
+      await enter(user, "/data");
+      screen.getByText('"/data" is already assigned to vdb', outsideLiveRegions);
+    });
+
+    it("takes it from a whole disk when accepted with the choice", async () => {
+      const { user } = installerRender(<FormattableDeviceForm />);
+      await enter(user, "/data");
+      await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await waitFor(() => {
+        expect(mockSetFilesystem).toHaveBeenCalledWith(
+          "drives",
+          0,
+          expect.objectContaining({ mountPath: "/data" }),
+        );
+      });
+    });
+
+    it("does not save without the choice", async () => {
+      const { user } = installerRender(<FormattableDeviceForm />);
+      await enter(user, "/srv");
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await screen.findByText("Already assigned to another device");
+      expect(mockSetFilesystem).not.toHaveBeenCalled();
+    });
+
+    it("assigns it to the device when accepted with the choice", async () => {
+      const { user } = installerRender(<FormattableDeviceForm />);
+      await enter(user, "/srv");
+      await user.click(screen.getByRole("checkbox", { name: / instead$/ }));
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await waitFor(() => {
+        expect(mockSetFilesystem).toHaveBeenCalledWith(
+          "drives",
+          0,
+          expect.objectContaining({ mountPath: "/srv" }),
+        );
+      });
     });
   });
 
@@ -127,6 +217,7 @@ describe("FormattableDeviceForm", () => {
     });
 
     it("submits the filesystem config and navigates back", async () => {
+      mockHistoryIndex(1);
       const { user } = installerRender(<FormattableDeviceForm />);
       await user.type(screen.getByLabelText("Mount point"), "/home");
       await user.click(screen.getByRole("button", { name: "Accept" }));
@@ -138,6 +229,14 @@ describe("FormattableDeviceForm", () => {
         ),
       );
       expect(mockNavigateFn).toHaveBeenCalledWith(-1);
+    });
+
+    it("goes up to the storage page after saving when opened directly", async () => {
+      const { user } = installerRender(<FormattableDeviceForm />);
+      await user.type(screen.getByLabelText("Mount point"), "/home");
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await waitFor(() => expect(mockSetFilesystem).toHaveBeenCalled());
+      expect(mockNavigateFn).toHaveBeenCalledWith("..", { replace: true });
     });
 
     it("submits the selected filesystem type and label", async () => {
@@ -339,7 +438,7 @@ describe("FormattableDeviceForm", () => {
       const { user } = installerRender(<FormattableDeviceForm />);
       await user.type(screen.getByLabelText("Mount point"), "/data");
       await user.click(screen.getByRole("button", { name: "Accept" }));
-      await screen.findByText(/already assigned to another device/);
+      await screen.findByText("Already assigned to another device");
       expect(mockSetFilesystem).not.toHaveBeenCalled();
     });
 

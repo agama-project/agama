@@ -310,8 +310,13 @@ impl ZyppServer {
             }
 
             let text =
-                gettext("Packages download and installation failed. Would you like to retry?");
-            let question_spec = QuestionSpec::new(&text, "retryInstallation").with_yes_no_actions();
+                gettext("Packages download and installation failed. Would you like to try again?");
+            let question_spec = QuestionSpec::new(
+                &gettext("Packages installation failed"),
+                &text,
+                "retryInstallation",
+            )
+            .with_yes_no_actions();
             // TODO: it would be nice if we can in backend split between auto selected option and focused option
             // TODO: if needed we would need to extend C API to get more details about failure
             let answer = ask_software_question(&question, question_spec);
@@ -340,6 +345,7 @@ impl ZyppServer {
                 url: repo.url,
                 enabled: repo.enabled,
                 priority: None,
+                autorefresh: repo.autorefresh,
             })
             .collect();
 
@@ -420,11 +426,16 @@ impl ZyppServer {
             .filter(|r| !aliases.contains(&r.alias))
             .collect();
         for repo in &to_add {
-            let result =
-                zypp.add_repository(&repo.alias, &repo.url, repo.priority, |percent, alias| {
+            let result = zypp.add_repository(
+                &repo.alias,
+                &repo.url,
+                repo.priority,
+                repo.autorefresh,
+                |percent, alias| {
                     tracing::info!("Adding repository {} ({}%)", alias, percent);
                     true
-                });
+                },
+            );
 
             if let Err(error) = result {
                 let message = format!("Could not add the repository {}", repo.alias);
@@ -461,6 +472,7 @@ impl ZyppServer {
             security,
         );
 
+        let repo_refresh_failed = result.is_err();
         if let Err(error) = result {
             let message = gettext("Could not read the repositories");
             issues
@@ -511,29 +523,29 @@ impl ZyppServer {
         }
 
         for (name, r#type, selection) in &state.resolvables.to_vec() {
-            match selection {
-                ResolvableSelection::AutoSelected { skip_if_missing } => {
-                    issues.software.append(&mut self.select_resolvable(
-                        zypp,
-                        name,
-                        *r#type,
-                        zypp_agama::ResolvableSelected::Installation,
-                        *skip_if_missing,
-                    ));
-                }
-                ResolvableSelection::Selected => {
-                    issues.software.append(&mut self.select_resolvable(
-                        zypp,
-                        name,
-                        *r#type,
-                        zypp_agama::ResolvableSelected::User,
-                        false,
-                    ));
-                }
+            let mut resolvable_issues = match selection {
+                ResolvableSelection::AutoSelected { skip_if_missing } => self.select_resolvable(
+                    zypp,
+                    name,
+                    *r#type,
+                    zypp_agama::ResolvableSelected::Installation,
+                    *skip_if_missing,
+                ),
+                ResolvableSelection::Selected => self.select_resolvable(
+                    zypp,
+                    name,
+                    *r#type,
+                    zypp_agama::ResolvableSelected::User,
+                    false,
+                ),
                 // the removal is handled in a separate iteration to unselect resolvables selected
                 // by dependencies
-                ResolvableSelection::Removed => {}
+                ResolvableSelection::Removed => vec![],
             };
+
+            if !repo_refresh_failed {
+                issues.software.append(&mut resolvable_issues);
+            }
         }
 
         if let Some(proposal) = l10n {
@@ -745,7 +757,7 @@ impl ZyppServer {
     fn modify_zypp_conf(&self) {
         // write only if different from default
         if self.only_required {
-            let contents = "# Use only hard dependencies as configured in installer\nsolver.onlyRequires = true\n";
+            let contents = "# Use only hard dependencies as configured in installer\n[main]\nsolver.onlyRequires = true\n";
             let path = self.install_dir.join("etc/zypp/zypp.conf.d/installer.conf");
             let write_result = std::fs::write(path.as_path(), contents);
             if write_result.is_err() {

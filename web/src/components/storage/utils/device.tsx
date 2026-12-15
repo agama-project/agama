@@ -20,12 +20,13 @@
  * find current contact information at www.suse.com.
  */
 
-import { _ } from "~/i18n";
+import { _, n_, formatList } from "~/i18n";
 import { sprintf } from "sprintf-js";
 import { compact } from "~/utils";
-import type { Storage as System } from "~/model/system";
 import { isEmpty } from "radashi";
-import { baseName } from "~/components/storage/utils";
+import { baseName, deviceSize } from "~/components/storage/utils";
+import type { Storage as System } from "~/model/system";
+import type { ConfigModel } from "~/model/storage/config-model";
 
 const driveTypeDescription = (device: System.Device): string => {
   if (device.drive.type === "multipath") {
@@ -80,9 +81,12 @@ const volumeGroupContentDescription = (device: System.Device): string => {
   if (isEmpty(device.logicalVolumes)) return _("No content found");
 
   const lv_names = device.logicalVolumes.map((l) => baseName(l.name));
-  if (lv_names.length === 1) return sprintf(_("Volume %s"), lv_names[0]);
 
-  return sprintf(_("Volumes %s"), lv_names.join(", "));
+  return sprintf(
+    // TRANSLATORS: %s is a list of logical volume names, such as "home, root and swap"
+    n_("Volume %s", "Volumes %s", lv_names.length),
+    formatList(lv_names),
+  );
 };
 
 /*
@@ -131,4 +135,35 @@ const filesystemLabels = (device: System.Device): string[] => {
   return label ? [label] : [];
 };
 
-export { typeDescription, contentDescription, filesystemLabels };
+/** A short description of a drive: its model, or its kind when the model is unknown. */
+const driveDescription = (device: System.Device): string | undefined => {
+  const model = device.drive?.model;
+  if (model && model.length) return model;
+
+  return typeDescription(device);
+};
+
+/**
+ * The size and description shown with the name of an LVM volume group, as for
+ * a disk. A group the installation creates is marked as new and has no size.
+ */
+const volumeGroupFacts = (
+  group: ConfigModel.VolumeGroup,
+  device: System.Device | null,
+): { size?: string; description?: string } => {
+  const size = group.name ? device?.volumeGroup?.size : undefined;
+  const desc = group.name ? _("Volume group") : _("New volume group");
+
+  return {
+    size: size === undefined ? undefined : deviceSize(size),
+    description: desc,
+  };
+};
+
+export {
+  typeDescription,
+  contentDescription,
+  driveDescription,
+  volumeGroupFacts,
+  filesystemLabels,
+};

@@ -32,6 +32,7 @@ import {
   TdProps,
   TreeRowWrapper,
 } from "@patternfly/react-table";
+import { css } from "@patternfly/react-styles";
 import { TranslatedString } from "~/i18n";
 
 export type TreeTableColumn = {
@@ -47,6 +48,11 @@ type TreeTableProps = {
   /* eslint-disable @typescript-eslint/no-explicit-any */
   itemChildren?: (item: any) => any[];
   rowClassNames?: (item: object) => string;
+  /**
+   * Whether row cells are centered vertically instead of top aligned, for rows
+   * where some cells span several lines. Defaults to false.
+   */
+  hasVerticallyCenteredRows?: boolean;
 } & Omit<TableProps, "isTreeTable">;
 
 /**
@@ -59,6 +65,8 @@ export default function TreeTable({
   itemChildren = () => [],
   expandedItems = [],
   rowClassNames = () => "",
+  hasVerticallyCenteredRows = false,
+  className,
   ...tableProps
 }: TreeTableProps) {
   const [expanded, setExpanded] = useState(expandedItems);
@@ -128,7 +136,13 @@ export default function TreeTable({
   };
 
   return (
-    <Table variant="compact" {...tableProps} isTreeTable data-type="agama/tree-table">
+    <Table
+      variant="compact"
+      className={css(className, hasVerticallyCenteredRows && "agm-table--vertically-centered-rows")}
+      {...tableProps}
+      isTreeTable
+      data-type="agama/tree-table"
+    >
       <Thead noWrap>
         <Tr>
           {columns.map((c, i) => (

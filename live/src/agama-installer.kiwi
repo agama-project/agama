@@ -3,7 +3,7 @@
 <!-- OBS-Profiles: @BUILD_FLAVOR@ -->
 <!-- OBS-Milestone: %current_milestone -->
 
-<image schemaversion="7.5" name="agama-installer">
+<image schemaversion="8.3" name="agama-installer">
     <description type="system">
         <author>YaST Team</author>
         <contact>yast2-maintainers@suse.de</contact>
@@ -77,6 +77,7 @@
     <packages type="image">
         <package name="avahi"/>
         <package name="bind-utils"/>
+        <package name="curl"/>
         <package name="systemd"/>
         <package name="combustion"/>
         <package name="procps"/>
@@ -128,7 +129,7 @@
         <package name="checkmedia"/>
         <package name="libtss2-tcti-device0"/>
         <package name="jq"/>
-        <package name="yast2-schema"/>
+        <package name="agama-autoyast-schema"/>
         <package name="qrencode"/>
         <package name="qemu-guest-agent" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
         <package name="aaa_base-extras"/>
@@ -149,6 +150,8 @@
         <!-- and s390 specific plymouth bsc#1248507 -->
         <package name="blog-plymouth" arch="s390x" />
 
+        <!-- a11y: braille display support -->
+        <package name="brltty"/>
     </packages>
 
     <!-- the kernel packages -->
@@ -156,7 +159,7 @@
         <package name="kernel-default"/>
     </packages>
     <packages type="image" profiles="SUSE_SLE_NV_16.2">
-        <package name="kernel-nvidia"/>
+        <package name="kernel-nvidia64kb"/>
         <package name="kernel-firmware-nvidia"/>
     </packages>
     <packages type="image" profiles="Leap_16.2">
@@ -178,6 +181,16 @@
         <package name="gnome-session-wayland" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
         <package name="gnome-kiosk" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
         <package name="spice-vdagent" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
+        <!-- a11y: desktop tools -->
+        <package name="orca" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
+        <package name="at-spi2-core" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
+        <package name="speech-dispatcher" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
+        <package name="speech-dispatcher-module-espeak" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
+        <!-- needed for Orca/speech-dispatcher to produce sound, do not rely on
+             them being pulled in transitively by some other package -->
+        <package name="alsa" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
+        <package name="alsa-utils" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
+        <package name="alsa-ucm-conf" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
     </packages>
 
     <!-- common packages for openSUSE Tumbleweed and Leap distributions -->

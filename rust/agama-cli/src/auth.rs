@@ -149,7 +149,11 @@ async fn login(client: AuthHTTPClient, password: String) -> anyhow::Result<()> {
     // 1) ask web server for JWT
     let res = client.authenticate(password).await?;
     let token = AuthToken::new(&res);
-    let mut hosts_config = AuthTokensFile::read().unwrap_or_default();
+    let mut hosts_config = match AuthTokensFile::read() {
+        Ok(file) => file,
+        Err(e) if e.kind() == io::ErrorKind::NotFound => AuthTokensFile::default(),
+        Err(e) => return Err(e.into()),
+    };
     let hostname = client.api.base_url.host_str().unwrap_or("localhost");
     hosts_config.update_token(hostname, &token);
     Ok(hosts_config.write()?)
@@ -158,9 +162,13 @@ async fn login(client: AuthHTTPClient, password: String) -> anyhow::Result<()> {
 /// Releases JWT
 fn logout(client: AuthHTTPClient) -> anyhow::Result<()> {
     let hostname = client.api.base_url.host_str().unwrap_or("localhost");
-    if let Ok(mut file) = AuthTokensFile::read() {
-        file.remove_host(hostname);
-        file.write()?;
+    match AuthTokensFile::read() {
+        Ok(mut file) => {
+            file.remove_host(hostname);
+            file.write()?;
+        }
+        Err(e) if e.kind() == io::ErrorKind::NotFound => {}
+        Err(e) => return Err(e.into()),
     }
     Ok(())
 }
@@ -168,11 +176,15 @@ fn logout(client: AuthHTTPClient) -> anyhow::Result<()> {
 /// Shows stored JWT on stdout
 fn show(url: &Url) -> anyhow::Result<()> {
     let hostname = url.host_str().unwrap_or("localhost");
-    if let Ok(file) = AuthTokensFile::read() {
-        if let Some(token) = file.get_token(hostname) {
-            println!("{}", token.as_str());
-            return Ok(());
+    match AuthTokensFile::read() {
+        Ok(file) => {
+            if let Some(token) = file.get_token(hostname) {
+                println!("{}", token.as_str());
+                return Ok(());
+            }
         }
+        Err(e) if e.kind() == io::ErrorKind::NotFound => {}
+        Err(e) => return Err(e.into()),
     }
 
     // TRANSLATORS: {0} is a host name

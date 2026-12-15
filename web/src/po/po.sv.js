@@ -3,6 +3,9 @@ export default {
     "plural-forms": (n) => n != 1,
     "language": "sv"
   },
+  " (updated)": [
+    " (uppdaterad)"
+  ],
   "\"%s\"": [
     "\"%s\""
   ],
@@ -37,9 +40,6 @@ export default {
     "%1$s och [%2$d mer]",
     "%1$s och [%2$d mera]"
   ],
-  "%1$s at %2$s": [
-    "%1$s på %2$s"
-  ],
   "%1$s keyboard - %2$s timezone": [
     "%1$s tangentbord - %2$s tidszon"
   ],
@@ -63,6 +63,10 @@ export default {
   "%d NTP server": [
     "%d NTP server",
     "%d NTP-servrar"
+  ],
+  "%d additional partition": [
+    "%d ytterligare partition",
+    "%d ytterligare partitioner"
   ],
   "%d connections available": [
     "%d anslutningar tillgängliga"
@@ -95,8 +99,24 @@ export default {
   "%d entries added.": [
     "%d poster tillagda."
   ],
+  "%d existing logical volume": [
+    "%d befintlig logisk volym",
+    "%d befintliga logiska volymer"
+  ],
+  "%d existing logical volume will be formatted": [
+    "%d befintlig logisk volym kommer att formateras",
+    "%d befintliga logiska volymer kommer att formateras"
+  ],
+  "%d existing partition": [
+    "%d befintlig partition",
+    "%d befintliga partitioner"
+  ],
   "%d invalid entries removed.": [
     "%d ogiltiga poster borttagna."
+  ],
+  "%d logical volume will be deleted": [
+    "%d logisk volym kommer att tas bort",
+    "%d logiska volymer kommer att tas bort"
   ],
   "%d matches the filter": [
     "%d matchar filtret",
@@ -109,12 +129,32 @@ export default {
   "%d more": [
     "%d mer"
   ],
+  "%d new logical volume": [
+    "%d ny logisk volym",
+    "%d nya logiska volymer"
+  ],
+  "%d new partition": [
+    "%d ny partition",
+    "%d nya partitioner"
+  ],
   "%d options available.": [
-    "%d alternativ tillgängliga"
+    "%d alternativ tillgängliga."
   ],
   "%d other mode available": [
     "%d annat läge tillgängligt",
     "%d andra lägen tillgängliga"
+  ],
+  "%d partition may be shrunk": [
+    "%d partition kan krympas",
+    "Upp till %d partitioner kan krympas"
+  ],
+  "%d partition will be deleted": [
+    "%d partition kommer att raderas",
+    "%d partitioner kommer att raderas"
+  ],
+  "%d partition will be formatted": [
+    "%d partition kommer att formateras",
+    "%d partitioner kommer att formateras"
   ],
   "%d pattern found": [
     "%d mönster hittades",
@@ -125,9 +165,6 @@ export default {
   ],
   "%s (keep data)": [
     "%s (behåll data)"
-  ],
-  "%s - %s": [
-    "%s - %s"
   ],
   "%s Gb/s": [
     "%s Gb/s"
@@ -150,6 +187,18 @@ export default {
   "%s and %s": [
     "%s och %s"
   ],
+  "%s as a new logical volume": [
+    "%s som en ny logisk volym",
+    "%s som nya logiska volymer"
+  ],
+  "%s as a new partition": [
+    "%s som en ny partition",
+    "%s som nya partitioner"
+  ],
+  "%s as an additional partition": [
+    "%s som en ytterligare partition",
+    "%s som flera ytterligare partitioner"
+  ],
   "%s at portal %s does not exist or cannot be reached.": [
     "%s vid portal %s existerar inte eller kan inte nås."
   ],
@@ -161,6 +210,12 @@ export default {
   ],
   "%s entries": [
     "%s poster"
+  ],
+  "%s file system.": [
+    "%s filsystem."
+  ],
+  "%s file system: [it will be deleted and its data lost].": [
+    "%s filsystem: [det kommer att raderas och dess data går förlorad]."
   ],
   "%s has been registered with below information.": [
     "%s har registrerats med uppgifterna nedan."
@@ -186,6 +241,14 @@ export default {
   "%s moved to the text box for editing.": [
     "%s flyttad till textrutan för redigering."
   ],
+  "%s on an existing logical volume": [
+    "%s på en befintlig logisk volym",
+    "%s på befintliga logiska volymer"
+  ],
+  "%s on an existing partition": [
+    "%s på en befintlig partition",
+    "%s på befintliga partitioner"
+  ],
   "%s removed.": [
     "%s borttagen."
   ],
@@ -199,10 +262,6 @@ export default {
   "%s will be created as a logical volume": [
     "%s kommer att skapas som en logisk volym",
     "%s kommer att skapas som flera logiska volymer"
-  ],
-  "%s will be created as a partition": [
-    "%s kommer att skapas som en partition",
-    "%s kommer att skapa partitioner på"
   ],
   "%s will still contain the configured LVM groups and any partition needed to boot": [
     "%s kommer fortfarande att innehålla de konfigurerade LVM-grupperna och alla partitioner som behövs för att starta systemet"
@@ -219,6 +278,9 @@ export default {
   "(optional)": [
     "(valfritt)"
   ],
+  "(port of %s)": [
+    "(port av %s)"
+  ],
   "(step %s of %s)": [
     "(steg %s av %s)"
   ],
@@ -231,53 +293,6 @@ export default {
   ],
   "802.1ad": [
     "802.1ad"
-  ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "En %1$s av %2$s kommer att skapas för %3$s om möjligt"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "En %1$s på minst %2$s kommer att skapas för %3$s om möjligt"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "En %1$s med en storlek mellan %2$s och %3$s kommer att skapas för %4$s om möjligt"
-  ],
-  "A file system will be used for the whole device": [
-    "Ett filsystem kommer att användas för hela enheten"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "En generisk minimistorlek av%1$s kommer att användas för den nya %2$s"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "En generisk storlek av %1$s kommer att användas för den nya %2$s"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "Ett generiskt storleksintervall mellan %1$s och %2$s kommer att användas för den nya %3$s"
-  ],
-  "A logical volume may be deleted": [
-    "En logisk volym kan tas bort"
-  ],
-  "A logical volume may be shrunk": [
-    "En logisk volym kan komma att krympas"
-  ],
-  "A logical volume will be deleted": [
-    "En logiska volym kommer att raderas"
-  ],
-  "A new logical volume will be created for %s": [
-    "En ny logisk volym kommer att skapas för %s",
-    "Nya logiska volymer kommer att skapas för %s"
-  ],
-  "A new partition will be created for %s": [
-    "En ny partition kommer att skapas för %s",
-    "Flera nya partitioner kommer att skapas för %s"
-  ],
-  "A partition may be deleted": [
-    "En partition kan tas bort"
-  ],
-  "A partition may be shrunk": [
-    "En partition kan krympas"
-  ],
-  "A partition will be deleted": [
-    "En partition kommer att raderas"
   ],
   "Accept": [
     "Acceptera"
@@ -297,9 +312,21 @@ export default {
   "Actions for %s at portal %s": [
     "Åtgärder för %s vid portal %s"
   ],
+  "Actions for all logical volumes": [
+    "Åtgärder för alla logiska volymer"
+  ],
+  "Actions for all partitions": [
+    "Åtgärder för alla partitioner"
+  ],
   "Actions for the selected device:": [
     "Åtgärder för den valda enheten:",
     "Åtgärder för det %s valda enheterna:"
+  ],
+  "Actions for this configuration": [
+    "Åtgärder för denna konfiguration"
+  ],
+  "Actions on current content": [
+    "Åtgärder för nuvarande innehåll"
   ],
   "Activate": [
     "Aktivera"
@@ -334,9 +361,6 @@ export default {
   "Add LVM volume group": [
     "Lägg till LVM volymgrupp"
   ],
-  "Add a partition or mount an existing one": [
-    "Lägg till en partition eller montera en befintlig"
-  ],
   "Add connection": [
     "Lägg till anslutning"
   ],
@@ -346,17 +370,20 @@ export default {
   "Add logical volume": [
     "Lägg till logisk volym"
   ],
-  "Add or use logical volume": [
-    "Lägg till eller använd logisk volym"
+  "Add more devices": [
+    "Lägg till mer enheter"
   ],
-  "Add or use partition": [
-    "Lägg till eller använd en partition"
+  "Add partition": [
+    "Lägg till partition"
   ],
   "Additional CHAP authentication performed by the initiator": [
     "Ytterligare CHAP-autentisering utförd av initiativtagaren"
   ],
   "Additional format arguments": [
     "Ytterligare formateringsargument"
+  ],
+  "Additional partitions to boot the system may be created if needed.": [
+    "Ytterligare partitioner för att starta systemet kan skapas vid behov."
   ],
   "Additional patterns": [
     "Ytterligare mönster"
@@ -367,9 +394,6 @@ export default {
   "Address and gateway assigned from the network": [
     "Adress och gateway tilldelad från nätverket"
   ],
-  "Adjust the settings below to make the new system fit into the available space.": [
-    "Justera inställningarna nedan för att få det nya systemet att passa in i det tillgängliga utrymmet."
-  ],
   "Administrator account": [
     "Administratörskonto"
   ],
@@ -379,11 +403,11 @@ export default {
   "All background tasks completed": [
     "Alla bakgrundsuppgifter är slutförda"
   ],
-  "All content not configured to be mounted will be deleted": [
-    "Allt innehåll som inte är konfigurerat för montering kommer att raderas"
+  "All data will be deleted": [
+    "All data kommer att raderas"
   ],
-  "All content will be deleted": [
-    "Allt innehåll kommer att raderas"
+  "All disk content will be deleted": [
+    "Allt innehåll på disken kommer att raderas"
   ],
   "All fields are required.": [
     "Alla fält krävs."
@@ -397,14 +421,14 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Alla tillgängliga zFCP-styrenheter är redan aktiverade."
   ],
+  "All the content of the device will be deleted": [
+    "Allt innehåll på enheten kommer att raderas"
+  ],
   "All values removed.": [
     "Alla värden har tagits bort."
   ],
-  "Allow growing": [
-    "Tillåt växande"
-  ],
-  "Allow shrinking": [
-    "Tillåt krympning"
+  "All volume group content will be deleted": [
+    "Allt innehåll i volymgruppen kommer att raderas"
   ],
   "Already using all available devices": [
     "Använder redan alla tillgängliga enheter"
@@ -412,31 +436,49 @@ export default {
   "Already using all available disks": [
     "Använder redan alla tillgängliga diskar"
   ],
-  "An existing logical volume will be used for %s": [
-    "En existerande logisk volym kommer att användas för %s",
-    "Flera existerande logiska volymer kommer att användas för %s"
+  "Already using existing logical volumes": [
+    "Använder redan befintliga logiska volymer"
   ],
-  "An existing partition will be used for %s": [
-    "En befintlig partition kommer att användas för %s",
-    "Flera befintliga partitioner kommer att användas för %s"
+  "Already using existing partitions": [
+    "Använder redan befintliga partitioner"
+  ],
+  "An existing logical volume may be shrunk": [
+    "En befintlig logisk volym kan krympas"
   ],
   "Any existing data on %s will be destroyed when installation begins.": [
     "All befintlig data på %s kommer att förstöras när installationen påbörjas."
   ],
-  "Any existing logical volume will be removed and all data in the volume group will be lost.": [
-    "Alla befintliga logiska volymer kommer att tas bort och all data i volymgruppen kommer att gå förlorad."
-  ],
-  "Any existing partition will be removed and all data in the disk will be lost.": [
-    "Alla befintliga partitioner kommer att tas bort och all data på disken kommer att gå förlorad."
-  ],
-  "Any partition needed to boot will be configured.": [
-    "Alla partitioner som behövs för uppstart kommer att konfigureras."
-  ],
   "Appearance": [
     "Utseende"
   ],
+  "Applying the configuration implies allocating %s.": [
+    "Att tillämpa konfigurationen innebär att allokera %s."
+  ],
+  "Applying the configuration implies allocating the boot partition and also %s.": [
+    "Att tillämpa konfigurationen innebär att allokera uppstartpartitionen samt %s."
+  ],
+  "Applying the configuration will take [%d action] during final installation, [with potential data loss].": [
+    "Att tillämpa konfigurationen kommer att innebära [%d åtgärd] under den slutgiltiga installationen, [med risk för dataförlust].",
+    "Att tillämpa konfigurationen kommer att innebära [%d åtgärder] under den slutgiltiga installationen, [med risk för dataförlust]."
+  ],
+  "Applying the configuration will take [%d action] during final installation, with no expected data loss.": [
+    "Tillämpning av konfigurationen kommer att innebära [%d åtgärd] under slutinstallationen; ingen dataförlust förväntas.",
+    "Tillämpning av konfigurationen kommer att innebära [%d åtgärder] under slutinstallationen; ingen dataförlust förväntas."
+  ],
   "As required by the logical volumes": [
     "Som krävs av de logiska volymerna"
+  ],
+  "Assign %1$s to %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the RAID %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the disk %2$s instead": [
+    ""
+  ],
+  "Assign a mount point": [
+    "Tilldela en monteringspunkt"
   ],
   "At least one DNS search domain is required": [
     "Åtminstone en DNS-sökdomän krävs"
@@ -461,12 +503,6 @@ export default {
   ],
   "At least one bridge port is required": [
     "Åtminstone minst en bryggport krävs"
-  ],
-  "At least one logical volume will be deleted": [
-    "Minst en logisk volym kommer att raderas"
-  ],
-  "At least one partition will be deleted": [
-    "Minst en partition kommer att tas bort"
   ],
   "Authentication": [
     "Autentisering"
@@ -498,17 +534,11 @@ export default {
   "Automatic contrast": [
     "Automatisk kontrast"
   ],
+  "BIOS boot partition": [
+    "BIOS uppstartspartition"
+  ],
   "Back": [
     "Bakåt"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "Baserat på mängden RAM i systemet, kommer en %1$s av %2$s att planeras för %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "Baserat på mängden RAM i systemet, kommer en %1$s på minst %2$s att planeras för %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Baserat på mängden RAM i systemet, kommer en %1$s med en storlek mellan %2$s och %3$s att planeras för %4$s"
   ],
   "Based on the mount point": [
     "Baserat på monteringspunkt"
@@ -516,8 +546,20 @@ export default {
   "Bcachefs": [
     "Bcachefs"
   ],
-  "Before %s": [
-    "Före %s"
+  "Bear in mind that using Btrfs snapshots results in a bigger auto-calculated size of the partition for %s.": [
+    "Tänk på att användning av Btrfs-ögonblicksavbilder leder till en större, automatiskt beräknad storlek på partitionen för %s."
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system": [
+    "Tänk på att de automatiskt beräknade storlekarna för vissa partitioner påverkas av mängden RAM-minne i systemet"
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system and, in the case of %s, by the usage of Btrfs snapshots.": [
+    "Tänk på att de automatiskt beräknade storlekarna för vissa partitioner påverkas av mängden RAM-minne i systemet och, när det gäller %s, av användningen av Btrfs-ögonblicksavbilder."
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for %s is influenced by the usage of Btrfs snapshots and the amount of RAM in the system.": [
+    "Tänk på att de automatiskt beräknade storlekarna för partitionen för %s påverkas av användningen av Btrfs-ögonblicksavbilder och mängden RAM-minne i systemet."
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for '%s' is influenced by the amount of RAM in the system": [
+    "Tänk på att de automatiskt beräknade storlekarna för partitionen för ”%s” påverkas av mängden RAM-minne i systemet"
   ],
   "Below %s devices are offline and cannot be formatted.": [
     "Nedanstående %s enheter är offline och kan inte formateras."
@@ -545,6 +587,18 @@ export default {
   ],
   "Bond ports": [
     "Bond portar"
+  ],
+  "Boot disk: %s": [
+    "Uppstartsdisk: %s"
+  ],
+  "Boot disk: [auto]": [
+    "Uppstartsdisk: [automatisk]"
+  ],
+  "Boot disk: [not configured]": [
+    "Uppstartsdisk: [ej konfigurerad]"
+  ],
+  "Boot disk: [not selected]": [
+    "Uppstartsdisk: [inte vald]"
   ],
   "Boot options": [
     "Uppstartsalternativ"
@@ -612,11 +666,11 @@ export default {
   "Cancel connection": [
     "Avbryt anslutning"
   ],
-  "Cannot apply configuration": [
-    "Kunde inte tillämpa konfiguration"
-  ],
   "Cannot be changed in remote installation": [
     "Kan inte ändras i fjärrinstallation"
+  ],
+  "Cannot be shrunk": [
+    "Kan inte krympas"
   ],
   "Cannot connect": [
     "Kan inte ansluta"
@@ -633,15 +687,18 @@ export default {
   "Change Language": [
     "Ändra språk"
   ],
+  "Change boot options": [
+    "Ändra uppstartsalternativ"
+  ],
   "Change desktop": [
     "Ändra skrivbord",
     "Ändra flera skrivbord"
   ],
-  "Change device menu": [
-    "Ändra enhetsmeny"
-  ],
   "Change filters and try again.": [
     "Ändra filter och försök igen."
+  ],
+  "Change how the volume group will be created": [
+    "Ändra hur volymgrupp ska skapas"
   ],
   "Change keyboard": [
     "Ändra tangentbordslayout"
@@ -658,38 +715,26 @@ export default {
   "Change product or mode": [
     "Ändra produkt eller läge"
   ],
-  "Change the device to configure": [
-    "Ändra enhet som ska konfigureras"
+  "Change target disk": [
+    "Ändra måldisk"
   ],
-  "Change the device to create %s": [
-    "Ändra enhet för att skapa %s"
-  ],
-  "Change the device to format as %s": [
-    "Ändra enheten till formatet %s"
-  ],
-  "Change the device to install the system": [
-    "Ändra enhet för att installera systemet"
-  ],
-  "Change the file system or mount point": [
-    "Ändra filsystemet eller monteringspunkten"
+  "Change the partitions or adjust its size limits.": [
+    "Ändra partitionerna eller justera deras storleksgränser."
   ],
   "Change to %s": [
     "Ändra till %s"
   ],
-  "Change volume group menu": [
-    "Ändra volymgruppsmeny"
-  ],
   "Changes could not be applied": [
     "Ändringar kunde inte tillämpas"
   ],
-  "Changes in these settings will immediately update the 'Result' section below.": [
-    "Ändringar i dessa inställningar kommer omedelbart att uppdatera avsnittet \"Resultat\" nedan."
-  ],
-  "Changes successfully applied": [
-    "Ändringarna har tillämpats framgångsrikt"
+  "Changing the partitions or adjusting its size limits.": [
+    "Ändring av partitioner eller justering av deras storleksgränser."
   ],
   "Changing the product will reset your current settings.": [
     "Om du ändrar produkten återställs dina nuvarande inställningar."
+  ],
+  "Changing the way the partitions are distributed on the different disks.": [
+    "Att ändra hur partitionerna är fördelade på de olika diskarna."
   ],
   "Channel": [
     "Kanal"
@@ -703,6 +748,18 @@ export default {
   "Choose a RAID device to define partitions or to mount": [
     "Välj en RAID enhet för att definiera partitioner eller för att montera"
   ],
+  "Choose a different device to configure": [
+    "Välj en annan enhet att konfigurera"
+  ],
+  "Choose a different device to create %s": [
+    "Välj en annan enhet för att skapa %s"
+  ],
+  "Choose a different device to format as %s": [
+    "Välj en annan enhet att formatera som %s"
+  ],
+  "Choose a different device to install the system": [
+    "Välj en annan enhet för att installera systemet"
+  ],
   "Choose a disk for placing the boot loader": [
     "Välj en disk för att placera uppstartsladdaren"
   ],
@@ -713,14 +770,16 @@ export default {
     "Välj ett läge"
   ],
   "Choose a product": [
-    "Välj en produkt",
-    "Välj från %d tillgängliga produkter"
+    "Välj en produkt"
   ],
   "Choose a volume group to define logical volumes": [
     "Välj en volymgrupp för att definera dess logiska volymer"
   ],
   "Choose devices or enter their names.": [
     "Välj enheter eller ange deras namn."
+  ],
+  "Choose from %d available products": [
+    "Välj från %d tillgängliga produkter"
   ],
   "Choose whether to enable the root account.": [
     "Välj huruvida du vill aktivera root-kontot."
@@ -758,6 +817,9 @@ export default {
   "Configuration from the network plus static addresses and gateway": [
     "Konfiguration från nätverket plus statiska adresser och gateway"
   ],
+  "Configuration pre-scripts have been executed and may have modified your system. You can reboot or shut down, but any changes made by these scripts will not be undone.": [
+    "Förkonfigurationsskript har körts och kan ha ändrat ditt system. Du kan starta om eller stänga av datorn, men eventuella ändringar som gjorts av dessa skript kommer inte att återställas."
+  ],
   "Configuration read from the iSCSI Boot Firmware Table (iBFT). Initiator cannot be changed.": [
     "Konfiguration läst från iSCSI Boot Firmware Table (iBFT). Initieraren kan inte ändras."
   ],
@@ -773,6 +835,9 @@ export default {
   "Configure device menu": [
     "Konfigurera enhetsmeny"
   ],
+  "Configure encryption": [
+    "Konfigurera kryptering"
+  ],
   "Configure iSCSI": [
     "Konfigurera iSCSI"
   ],
@@ -784,6 +849,15 @@ export default {
   ],
   "Configure the Network Time Protocol (NTP) servers used to set the system date and time.": [
     "Konfigurera NTP-servrarna (Network Time Protocol) som används för att ställa in systemets datum och tid."
+  ],
+  "Configure whether to delete or shrink logical volumes": [
+    "Konfigurera huruvida logiska volymer ska tas bort eller krympas"
+  ],
+  "Configure whether to delete or shrink partitions": [
+    "Konfigurera huruvida partitioner ska tas bort eller krympas"
+  ],
+  "Configure which storage devices will be used to install and how": [
+    "Konfigurera vilka lagringsenheter som ska användas för installationen, och hur"
   ],
   "Configure zFCP": [
     "Konfigurera zFCP"
@@ -855,6 +929,9 @@ export default {
   "Connection not found or lost": [
     "Anslutningen hittades inte eller förlorades"
   ],
+  "Consider adjusting one or several of the following aspects.": [
+    "Överväg att justera en eller flera av följande aspekter."
+  ],
   "Content": [
     "Innehåll"
   ],
@@ -864,17 +941,29 @@ export default {
   "Contrast": [
     "Kontrast"
   ],
+  "Controller": [
+    "Styrenhet"
+  ],
+  "Copied": [
+    "Kopierat"
+  ],
+  "Copy to clipboard": [
+    "Kopiera till urklipp"
+  ],
   "Copy to the clipboard": [
     "Kopiera till urklipp"
   ],
-  "Could not authenticate against the server.": [
-    "Kunde inte autentisera mot servern."
+  "Could not authenticate against the server": [
+    "Kunde inte autentisera mot servern"
   ],
   "Could not log in": [
     "Kunde inte logga in"
   ],
-  "Create LVM volume group %s": [
-    "Skapa LVM volymgrupp %s"
+  "Create": [
+    "Skapa"
+  ],
+  "Create %s": [
+    "Skapa %s"
   ],
   "Create LVM volume group on %s": [
     "Skapa LVM volymgrupp på %s"
@@ -897,23 +986,35 @@ export default {
   "Current": [
     "Nuvarande"
   ],
-  "Current %s": [
-    "Nuvarande %s"
-  ],
   "Current content": [
     "Nuvarande innehåll"
   ],
-  "Current logical volumes will be kept": [
-    "Nuvarande logiska volymer kommer att behållas"
+  "Current logical volumes": [
+    "Nuvarande logiska volymer"
   ],
-  "Current partitions will be kept": [
-    "Nuvarande partitioner kommer att behållas"
+  "Current partitions": [
+    "Nuvarande partitioner"
   ],
   "Current selection": [
     "Nuvarande val"
   ],
   "Custom": [
     "Anpassad"
+  ],
+  "Customize how the disk will be used": [
+    "Anpassa hur disken ska användas"
+  ],
+  "Customize how the new volume group will be created and define its logical volumes.": [
+    "Anpassa hur den nya volymgruppen ska skapas och definiera dess logiska volymer."
+  ],
+  "Customize how the system will use this disk, any current content may be affected.": [
+    "Anpassa hur systemet ska använda den här disken; befintligt innehåll kan komma att påverkas."
+  ],
+  "Customize how the volume group will be used": [
+    "Anpassa hur volymgruppen ska användas"
+  ],
+  "Customize how this disk will be used, existing partitions can be deleted or reduced to make space for the new system or can be used by it.": [
+    "Anpassa hur den här disken ska användas, befintliga partitioner kan tas bort eller minskas för att skapa utrymme för det nya systemet eller användas av det."
   ],
   "DASD": [
     "DASD"
@@ -948,6 +1049,21 @@ export default {
   "Data collection may take a while. The download will start automatically once the file is ready.": [
     "Datainsamling kan ta en stund. Nedladdningen startar automatiskt när filen är redo."
   ],
+  "Data will be kept, not used by the new system.": [
+    "Data kommer att bevaras, men inte användas av det nya systemet."
+  ],
+  "Data will be kept, up to %s may be freed for new logical volumes.": [
+    "Data kommer att behållas; upp till %s kan frigöras för nya logiska volymer."
+  ],
+  "Data will be kept, up to %s may be freed for new partitions.": [
+    "Data kommer att bevaras; upp till %s kan frigöras för nya partitioner."
+  ],
+  "Data will be lost, %s will be freed for new logical volumes.": [
+    "Data kommer att gå förlorad, %s kommer att frigöras för nya logiska volymer."
+  ],
+  "Data will be lost, %s will be freed for new partitions.": [
+    "Data kommer att gå förlorad, %s kommer att frigöras för nya partitioner."
+  ],
   "Deactivate": [
     "Inaktivera"
   ],
@@ -969,9 +1085,6 @@ export default {
   "Default selection": [
     "Standard val"
   ],
-  "Define a custom size": [
-    "Definiera en anpassad storlek"
-  ],
   "Define a new LVM on the disk": [
     "Definiera en ny LVM på disken"
   ],
@@ -981,14 +1094,38 @@ export default {
   "Define an administrator user": [
     "Definiera en administratörsanvändare"
   ],
+  "Define logical volumes for the new system.": [
+    "Definiera logiska volymer för det nya systemet."
+  ],
   "Define more file system settings": [
     "Definiera mer filsysteminställningar"
+  ],
+  "Define some partitions or format the whole device.": [
+    "Definiera några partitioner eller formatera hela enheten."
+  ],
+  "Define some partitions to be created, mounted or formatted during instalation, or set the device to be formatted with no partitions.": [
+    "Definiera partitioner som ska skapas, monteras eller formateras under installationen, eller ange att enheten ska formateras utan partitioner."
+  ],
+  "Define some partitions, format the whole device or mount the existing %s file system.": [
+    "Definiera partitioner, formatera hela enheten eller montera det befintliga filsystemet %s."
+  ],
+  "Define the logical volumes, existing volumes can be deleted or reduced to make space for the new system or can be used by it.": [
+    "Definiera de logiska volymerna; befintliga volymer kan tas bort eller minskas för att frigöra utrymme åt det nya systemet, eller så kan de användas av detta."
   ],
   "Delete": [
     "Ta bort"
   ],
-  "Delete current content": [
-    "Radera nuvarande innehåll"
+  "Delete all logical volumes": [
+    "Ta bort alla logiska volymer"
+  ],
+  "Delete all logical volumes with no mount point": [
+    "Ta bort alla logiska volymer som saknar monteringspunkt"
+  ],
+  "Delete all partitions": [
+    "Ta bort alla partitioner"
+  ],
+  "Delete all partitions with no mount point": [
+    "Ta bort alla partitioner utan monteringspunkt"
   ],
   "Delete existing data and install %s?": [
     "Radera existerande data och installera %s?"
@@ -1011,9 +1148,6 @@ export default {
   "Device": [
     "Enhet"
   ],
-  "Device %s menu": [
-    "Enhets %s-meny"
-  ],
   "Device MAC address": [
     "Enhetens MAC-adress"
   ],
@@ -1035,14 +1169,14 @@ export default {
   "Device not found": [
     "Enhet hittades inte"
   ],
+  "Devices of the installation": [
+    "Installationens enheter"
+  ],
   "Disabled": [
     "Inaktiverat"
   ],
   "Discard changes": [
     "Förkasta ändringar"
-  ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Kassera den maximala storleken och fortsätt med förenklad konfiguration"
   ],
   "Disconnect": [
     "Koppla ifrån"
@@ -1089,6 +1223,12 @@ export default {
   "Do not modify": [
     "Modifiera inte"
   ],
+  "Do not modify logical volumes": [
+    "Modifera inte logiska volymer"
+  ],
+  "Do not modify partitions": [
+    "Modifiera inte partitioner"
+  ],
   "Do not register": [
     "Registrera inte"
   ],
@@ -1102,7 +1242,7 @@ export default {
     "Nedåtpil för alternativ, Enter för att lägga till, Delete för att ta bort, piltangenter för att navigera"
   ],
   "Down arrow opens the list of options.": [
-    "Nedåtpil  öppnar listan med alternativ."
+    "Nedåtpil öppnar listan med alternativ."
   ],
   "Download configuration": [
     "Ladda ner konfiguration"
@@ -1152,6 +1292,9 @@ export default {
   "E.g., example.com": [
     "T.ex. exempel.com"
   ],
+  "EFI system partition": [
+    "EFI system partition"
+  ],
   "Edit": [
     "Redigera"
   ],
@@ -1161,14 +1304,11 @@ export default {
   "Edit connection settings": [
     "Redigera anslutningsinställningar"
   ],
-  "Edit volume group": [
-    "Redigera volymgrupp"
+  "Edit the volume group": [
+    "Redigera volymgruppen"
   ],
   "Email": [
     "E-post"
-  ],
-  "Empty LVM volume group %s": [
-    "Tom LVM volymgrupp %s"
   ],
   "Enable mutual verification": [
     "Aktivera ömsesidig verifiering"
@@ -1176,35 +1316,38 @@ export default {
   "Enabled": [
     "Aktiverad"
   ],
+  "Enabled with TPM unlocking": [
+    "Aktiverat med TPM-upplåsning"
+  ],
   "Enabled with the system default settings": [
     "Aktiverat med systemets standardinställningar"
   ],
   "Encapsulation protocol": [
     "Inkapslingsprotokoll"
   ],
-  "Encrypt the system": [
-    "Kryptera systemet"
+  "Encrypt the information and use the TPM to decrypt automatically": [
+    "Kryptera informationen och använd TPM för att dekryptera automatiskt"
   ],
-  "Encrypted Device": [
-    "Krypterad enhet"
+  "Encrypt the information, the password will be requested on each boot": [
+    "Kryptera informationen; lösenordet kommer att efterfrågas vid varje uppstart"
   ],
   "Encryption": [
     "Kryptering"
   ],
-  "Encryption Password": [
+  "Encryption could not be configured": [
+    "Kryptering kunde inte konfigureras"
+  ],
+  "Encryption password": [
     "Krypteringslösenord"
   ],
-  "Encryption is disabled": [
-    "Kryptering är inaktiverat"
+  "Encryption: [disabled]": [
+    "Kryptering: [inaktiverad]"
   ],
-  "Encryption is enabled": [
-    "Kryptering är aktiverat"
+  "Encryption: [enabled]": [
+    "Kryptering: [aktiverad]"
   ],
-  "Encryption is enabled using TPM unlocking": [
-    "Kryptering är aktiverad med TPM-upplåsning"
-  ],
-  "Encryption settings": [
-    "Krypteringsinställningar"
+  "Enter": [
+    "Enter"
   ],
   "Enter a hostname value.": [
     "Ange ett värdnamn värde."
@@ -1220,15 +1363,6 @@ export default {
   ],
   "Enter a server URL": [
     "Ange en server URL"
-  ],
-  "Enter or Tab to add": [
-    "Enter eller Tabb för att lägga till"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate": [
-    "Enter eller Tabb för att lägga till, Backspace eller Delete för att ta bort, piltangenterna för att navigera"
-  ],
-  "Enter or Tab to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
-    "Enter eller Tabb för att lägga till, Backspace eller Delete för att ta bort, piltangenter för att navigera i poster, Escape för att avsluta"
   ],
   "Enter removes every value, Left arrow goes back to the text box.": [
     "Enter tar bort alla värden, vänsterpil går tillbaka till textrutan."
@@ -1248,11 +1382,23 @@ export default {
   "Enter takes a value back to the text box, Delete removes it, arrow keys move between values.": [
     "Enter för tillbaka ett värde till textrutan, Delete tar bort det och piltangenterna flyttar markören mellan värdena."
   ],
+  "Enter to add": [
+    "Enter för att lägga till"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate": [
+    "Enter för att lägga till, Backspace eller Delete för att ta bort, piltangenterna för att navigera"
+  ],
+  "Enter to add, Backspace or Delete to remove, arrow keys to navigate entries, Escape to exit": [
+    "Enter för att lägga till, Backspace eller Delete för att ta bort, piltangenter för att navigera i poster, Escape för att avsluta"
+  ],
   "Ethernet": [
     "Ethernet"
   ],
   "ExFAT": [
     "ExFAT"
+  ],
+  "Exit installation": [
+    "Avsluta installation"
   ],
   "Expand if possible": [
     "Expandera om möjligt"
@@ -1295,6 +1441,9 @@ export default {
   "Failed to calculate a storage layout": [
     "Misslyckades att beräkna en lagringslayout"
   ],
+  "Failed to plan storage changes": [
+    "Misslyckades med att planera lagringsändringar"
+  ],
   "File system": [
     "Filsystem"
   ],
@@ -1316,12 +1465,6 @@ export default {
   "Final layout": [
     "Slutgiltig layout"
   ],
-  "Final structure of the system after installation.": [
-    "Systemets slutgiltiga struktur efter installation."
-  ],
-  "Find space in %s": [
-    "Hitta utrymme på %s"
-  ],
   "Fix invalid settings before starting the installation.": [
     "Åtgärda ogiltiga inställningar innan installationen påbörjas."
   ],
@@ -1337,23 +1480,26 @@ export default {
   "Format": [
     "Formatera"
   ],
-  "Format RAID %s": [
-    "Formatera RAID %s"
+  "Format %s": [
+    "Formatera %s"
+  ],
+  "Format device": [
+    "Formatera enhet"
   ],
   "Format device %s": [
     "Formatera enhet %s"
   ],
-  "Format disk %s": [
-    "Formatera disk %s"
+  "Format for %s": [
+    "Formatera för %s"
   ],
   "Format now": [
     "Formatera nu"
   ],
+  "Format or mount": [
+    "Formatera eller montera"
+  ],
   "Format selected devices?": [
     "Formatera valda enheter?"
-  ],
-  "Format the whole device or mount an existing file system": [
-    "Formatera hela enheten eller montera ett befintligt filsystem"
   ],
   "Formatted": [
     "Formaterad"
@@ -1361,14 +1507,17 @@ export default {
   "Formatting devices": [
     "Formaterar enheter"
   ],
+  "Formatting it for %s": [
+    "Formaterar för %s"
+  ],
   "Forward delay": [
     "Forward delay"
   ],
   "Forward delay must be between 4 and 30 seconds": [
     "Forward delay måste vara mellan 4 och 30 sekunder"
   ],
-  "Full Disk Encryption (FDE) allows to protect the information stored at the new file systems, including data, programs, and system files.": [
-    "Heldiskkryptering (FDE) gör det möjligt att skydda informationen som lagras i de nya filsystemen, inklusive data, program och systemfiler."
+  "Free space": [
+    "Ledigt utrymme"
   ],
   "Full name": [
     "Fullständigt namn"
@@ -1378,9 +1527,6 @@ export default {
   ],
   "Gateway": [
     "Gateway"
-  ],
-  "Go to [installation] summary.": [
-    "Gå till [Installation]sammanfattning."
   ],
   "Go to iSCSI": [
     "Gå till iSCSI"
@@ -1413,6 +1559,14 @@ export default {
     "Dölj %d undervolym åtgärd",
     "Dölj %d undervolymer åtgärder"
   ],
+  "Hide details of existing logical volume": [
+    "Dölj detaljer för befintlig logisk volym",
+    "Dölj detaljer för befintliga logiska volymer"
+  ],
+  "Hide details of existing partition": [
+    "Dölj detaljer för befintlig partition",
+    "Dölj detaljer för befintliga partitioner"
+  ],
   "Hide technical details": [
     "Dölj tekniska detaljer"
   ],
@@ -1421,6 +1575,14 @@ export default {
   ],
   "High contrast": [
     "Hög kontrast"
+  ],
+  "Hosting %d LVM volume group": [
+    "Värd för %d LVM-volymgrupp",
+    "Värd för %d LVM-volymgruppen"
+  ],
+  "Hosting the volume group %s": [
+    "Värd för volymgrupp %s",
+    "Värd för volymgruppen %s"
   ],
   "Hostname": [
     "Värdnamn"
@@ -1494,12 +1656,44 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Om du är osäker, avbryt och granska inställningarna för [lagring]."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
     "Om du vill inaktivera den här kontrollen, ange \"inst.ay_check=0\" på kärnans kommandorad"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
     "Inkluderar %1$d ytterligt mönster. Kräver %2$s",
     "Inkluderar %1$d ytterligare mönster. Kräver %2$s"
+  ],
+  "Includes %1$d destructive action affecting %2$s.": [
+    "Inkluderar %d destruktiv åtgärd som påverkar %s",
+    "Inkluderar %d destruktiva åtgärder som påverkar %s"
+  ],
+  "Includes %d destructive action": [
+    "Inkluderar %d destruktiv åtgärd",
+    "Inkluderar %d destruktiva åtgärder"
+  ],
+  "Includes a non-destructive reduction of %1$d logical volume affecting %2$s.": [
+    "Innefattar en icke-förstörande minskning av den logiska volymen som påverkar %2$s.",
+    "Innefattar en icke-förstörande minskning av de logiska volymerna som påverkar %2$s."
+  ],
+  "Includes a non-destructive reduction of %1$d partition affecting %2$s.": [
+    "Inkluderar en icke-förstörande minskning av partition %1$d som påverkar %2$s.",
+    "Inkluderar flera icke-förstörande minskningar av partitioner %1$d som påverkar %2$s."
+  ],
+  "Includes a non-destructive reduction of %1$d partition and logical volume affecting %2$s.": [
+    "Innefattar en icke-förstörande minskning av partitionen och den logiska volymen %1$d, vilket påverkar %2$s.",
+    "Innefattar en icke-förstörande minskning av partionerna och dom logiska volymerna %1$d, vilket påverkar %2$s."
+  ],
+  "Includes a non-destructive reduction of %d logical volume.": [
+    "Innefattar en icke-förstörande minskning av %d logisk volym.",
+    "Innefattar en icke-förstörande minskning av %d logiska volymer."
+  ],
+  "Includes a non-destructive reduction of %d partition and logical volume.": [
+    "Inkluderar en icke-förstörande minskning av partitionen och den logiska volymen %d.",
+    "Inkluderar en icke-förstörande minskning av partitionerna och dom logiska volymerna %d."
+  ],
+  "Includes a non-destructive reduction of %d partition.": [
+    "Inkluderar en icke-förstörande minskning av %d partitionen.",
+    "Inkluderar en icke-förstörande minskning av %d partitioner."
   ],
   "Increase font size": [
     "Öka teckenstorleken"
@@ -1534,9 +1728,6 @@ export default {
   "Installation complete": [
     "Installationen slutfördes"
   ],
-  "Installation devices": [
-    "Installations enheter"
-  ],
   "Installation failed": [
     "Installation misslyckades"
   ],
@@ -1560,6 +1751,12 @@ export default {
   ],
   "Installing a broken package affects system stability and is a big security risk!": [
     "Att installera ett trasigt paket påverkar systemets stabilitet och är en stor säkerhetsrisk!"
+  ],
+  "Installing into another disk or distributing the partitions over several disks.": [
+    "Installation på en annan disk eller fördelning av partitionerna över flera diskar."
+  ],
+  "Installing the system": [
+    "Installation av systemet"
   ],
   "Interface": [
     "Gränssnitt"
@@ -1612,6 +1809,9 @@ export default {
   "Invalid software selection": [
     "Ogiltigt programval"
   ],
+  "Invalid storage configuration": [
+    "Ogiltig lagringskonfiguration"
+  ],
   "Invalid storage settings": [
     "Ogiltiga lagringsinställningar"
   ],
@@ -1639,15 +1839,6 @@ export default {
   "It is chosen for the LVM group '%s'": [
     "Den är vald för LVM-gruppen '%s'"
   ],
-  "It is not possible to allocate space for %s.": [
-    "Det går inte att allokera utrymme för %s."
-  ],
-  "It is not possible to allocate space for the boot partition and for %s.": [
-    "Det går inte att allokera utrymme för uppstartspartitionen och för %s."
-  ],
-  "It is not possible to install the system with the current configuration. Adjust the settings below.": [
-    "Det är inte möjligt att installera systemet med den aktuella konfigurationen. Justera inställningarna nedan."
-  ],
   "It is offline and must be activated before formatting it.": [
     "Den är offline och måste aktiveras innan den formateras."
   ],
@@ -1657,8 +1848,14 @@ export default {
   "Keep %s": [
     "Behåll %s"
   ],
+  "Keep current data": [
+    "Behåll nuvarande data"
+  ],
   "Keep editing": [
     "Fortsätt redigera"
+  ],
+  "Keep the new file systems unencrypted": [
+    "Håll de nya filsystemen okrypterade"
   ],
   "Keyboard": [
     "Tangentbord"
@@ -1675,8 +1872,24 @@ export default {
   "LVM": [
     "LVM"
   ],
+  "LVM physical volume": [
+    "LVM fysisk volym"
+  ],
+  "LVM physical volume for the volume group %s.": [
+    "LVM-fysisk volym för volymgruppen %s."
+  ],
+  "LVM physical volume: [the whole volume group %s will be deleted and its data lost].": [
+    "LVM-fysisk volym: [hela volymgruppen %s kommer att raderas och dess data går förlorad]."
+  ],
+  "LVM physical volumes will be added as partitions on %s.": [
+    "Fysiska LVM-volymer kommer att läggas till som partitioner på %s."
+  ],
   "LVM physical volumes will be added as partitions on the chosen disks.": [
     "LVM fysiska volymer kommer att läggas till som partitioner på de valda diskarna."
+  ],
+  "LVM volume group": [
+    "LVM volymgrupp",
+    "LVM volymgrupper"
   ],
   "Label": [
     "Etikett"
@@ -1695,9 +1908,6 @@ export default {
   ],
   "Left arrow reaches the %d values already added.": [
     "Vänsterpil når de värden (%d) som redan har lagts till."
-  ],
-  "Let the installer propose a sensible size": [
-    "Låt installationsprogrammet föreslå en vettig storlek"
   ],
   "Let the installer set the size": [
     "Låt installationsprogrammet ställa in storleken"
@@ -1726,6 +1936,9 @@ export default {
   "Linux command-line with administrative privileges on the installer system.": [
     "Linux-kommandorad med administratörsbehörigheter på installationssystemet."
   ],
+  "Linux partition": [
+    "Linux partition"
+  ],
   "Listening and learning time (4-30 seconds).": [
     "Lyssnings och inlärningstid (4–30 sekunder)."
   ],
@@ -1734,6 +1947,9 @@ export default {
   ],
   "Loading data...": [
     "Laddar data..."
+  ],
+  "Loading terminal": [
+    "Laddar terminal"
   ],
   "Loading the installation repositories...": [
     "Laddar installationsförråd..."
@@ -1768,20 +1984,8 @@ export default {
   "Logical volumes": [
     "Logiska volymer"
   ],
-  "Logical volumes for %s": [
-    "Logiska volymer för %s"
-  ],
-  "Logical volumes that are not reused will be removed and that data will be lost.": [
-    "Logiska volymer som inte återanvänds kommer att tas bort och den informationen kommer att gå förlorad."
-  ],
-  "Logical volumes that are not reused will be resized as needed.": [
-    "Logiska volymer som inte återanvänds kommer att ändra storlek efter behov."
-  ],
-  "Logical volumes that are not reused would be resized if needed.": [
-    "Logiska volymer som inte återanvänds kommer att ändra storlek vid behov."
-  ],
-  "Logical volumes will be used and created for %s": [
-    "Logiska volymer kommer att användas och skapas för %s"
+  "Logical volumes for the new system": [
+    "Logiska volymer för det nya systemet"
   ],
   "Login": [
     "Logga in"
@@ -1825,6 +2029,9 @@ export default {
   "Maximum is required": [
     "Maximum krävs"
   ],
+  "May be used to boot the new system.": [
+    "Kan användas för att starta det nya systemet."
+  ],
   "Members": [
     "Medlemmar"
   ],
@@ -1855,8 +2062,11 @@ export default {
   "Model": [
     "Modell"
   ],
-  "Modify settings and physical volumes": [
-    "Modifiera inställningar och fysiska volymer"
+  "Modify how the logical volume is used": [
+    "Modifera hur den logiska volymen används"
+  ],
+  "Modify how the partition is used": [
+    "Modifera hur partitionen används"
   ],
   "More": [
     "Mer"
@@ -1873,25 +2083,11 @@ export default {
   "More storage options": [
     "Mer lagringsalternativ"
   ],
-  "Moreover, the following partition will be created.": [
-    "Dessutom kommer följande partition att skapas.",
-    "Dessutom kommer följande partitioner att skapas."
+  "Mount %s": [
+    "Montera %s"
   ],
-  "Moreover, the following partition will be mounted.": [
-    "Dessutom kommer följande partition att monteras.",
-    "Dessutom kommer följande partitioner att monteras."
-  ],
-  "Moreover, the following partitions will be created or mounted": [
-    "Dessutom kommer följande partitioner att skapas eller monteras"
-  ],
-  "Mount Point": [
-    "Monteringspunkt"
-  ],
-  "Mount RAID %s": [
-    "Montera RAID %s"
-  ],
-  "Mount disk %s": [
-    "Montera disk %s"
+  "Mount at %s": [
+    "Montera på %s"
   ],
   "Mount options": [
     "Monteringsalternativ"
@@ -1901,6 +2097,9 @@ export default {
   ],
   "Mount point is required": [
     "Monteringspunkt krävs"
+  ],
+  "Mounting it at %s": [
+    "Monterar den på %s"
   ],
   "Move mount points": [
     "Flytta monteringspunkter"
@@ -1916,6 +2115,12 @@ export default {
   ],
   "Must be smaller than maximum size": [
     "Måste vara mindre än maximal storlek"
+  ],
+  "Must match the password.": [
+    "Måste matcha lösenordet."
+  ],
+  "Must not be empty.": [
+    "Får inte vara tom."
   ],
   "NFS": [
     "NFS"
@@ -1968,11 +2173,23 @@ export default {
   "New partition. There are no available existing partitions on %s.": [
     "Ny partition. Det finns inga tillgängliga befintliga partitioner på %s."
   ],
+  "New partitions may be added as LVM physical volumes for %s.": [
+    "Nya partitioner kan läggas till som fysiska LVM-volymer för %s."
+  ],
+  "New volume group": [
+    "Ny volymgrupp"
+  ],
+  "Newly created": [
+    "Nyligen skapad"
+  ],
   "No": [
     "Nej"
   ],
   "No DASD devices found in this machine.": [
     "Inga DASD-enheter hittades i den här maskinen."
+  ],
+  "No IP configuration for this protocol": [
+    "Ingen IP-konfiguration för detta protokoll"
   ],
   "No LVM volume groups are available for selection.": [
     "Inga LVM-volymgrupper är tillgängliga för val."
@@ -1986,20 +2203,20 @@ export default {
   "No Wi-Fi networks were found": [
     "Inga Wi-Fi-nätverk hittades"
   ],
-  "No additional logical volumes will be created": [
-    "Inga ytterligare logiska volymer kommer att skapas"
-  ],
-  "No additional partitions will be created": [
-    "Inga ytterligare partitioner kommer att skapas"
+  "No actions planned yet.": [
+    "Inga åtgärder planerade än."
   ],
   "No additional patterns available": [
     "Inga ytterligare mönster tillgängliga"
   ],
-  "No changes to apply": [
-    "Inga ändringar att tillämpa"
-  ],
   "No connections match filters": [
     "Inga anslutningar matchar filtren"
+  ],
+  "No content detected": [
+    "Inget innehåll upptäckt"
+  ],
+  "No content detected.": [
+    "Inget innehåll hittades."
   ],
   "No content found": [
     "Inget innehåll hittades"
@@ -2016,6 +2233,9 @@ export default {
   "No desktops available": [
     "Inga skrivbordsmiljöer tillgängliga"
   ],
+  "No device chosen yet for its physical volumes.": [
+    "Ingen enhet har ännu valts för dess fysiska volymer."
+  ],
   "No device is currently using this connection.": [
     "Ingen enhet använder för närvarande den här anslutningen."
   ],
@@ -2024,9 +2244,6 @@ export default {
   ],
   "No devices available": [
     "Inga enheter tillgängliga"
-  ],
-  "No devices configured yet": [
-    "Inga enheter har konfigurerats ännu"
   ],
   "No devices found": [
     "Inga enheter hittades"
@@ -2043,6 +2260,9 @@ export default {
   "No disks found": [
     "Inga diskar hittades"
   ],
+  "No existing data": [
+    "Ingen existerande data"
+  ],
   "No iSCSI Boot Firmware Table (iBFT) found. The initiator can be [configured manually.]": [
     "Ingen iSCSI Boot Firmware Table (iBFT) hittades. Initieraren kan [konfigureras manuellt.]"
   ],
@@ -2052,14 +2272,20 @@ export default {
   "No link": [
     "Ingen länk"
   ],
+  "No logical volumes detected.": [
+    "Inga logiska volymer hittades."
+  ],
+  "No new logical volumes planned yet.": [
+    "Inga nya logiska volymer planerade än."
+  ],
+  "No new partitions planned yet.": [
+    "Inga nya partitioner planerade än."
+  ],
   "No options match": [
     "Inga alternativ matchar"
   ],
   "No options match.": [
     "Inga alternativ matchar."
-  ],
-  "No partitions will be automatically configured for booting.": [
-    "Inga partitioner kommer att konfigureras automatiskt för uppstart."
   ],
   "No partitions will be automatically configured for booting. Use with caution.": [
     "Inga partitioner kommer att konfigureras automatiskt för uppstart. Använd med försiktighet."
@@ -2090,6 +2316,9 @@ export default {
   ],
   "No targets matches filters": [
     "Inga mål matchar filterna"
+  ],
+  "No usage defined yet": [
+    "Ingen användning definierad än"
   ],
   "No valid address.": [
     "Ingen giltig adress."
@@ -2145,6 +2374,12 @@ export default {
   "Not used by this bridge": [
     "Används inte av denna brygga"
   ],
+  "Nothing yet": [
+    "Ingenting ännu"
+  ],
+  "Nothing yet (skipped)": [
+    "Inget ännu (hoppade över)"
+  ],
   "Numeric identifier (0–4094)": [
     "Numerisk identifierare (0–4094)"
   ],
@@ -2157,17 +2392,11 @@ export default {
   "Once a product is selected, its language and region settings may offer more options to choose from.": [
     "När en produkt har valts kan dess språk och regioninställningar erbjuda fler alternativ att välja mellan."
   ],
-  "Only reused logical volumes and space not assigned to any logical volume will be used.": [
-    "Endast återanvända logiska volymer och utrymme som inte är tilldelat någon logisk volym kommer att användas."
+  "Only the currently available space will be used for new partitions.": [
+    "Endast det för närvarande tillgängliga utrymmet kommer att användas för nya partitioner."
   ],
-  "Only reused logical volumes will be used.": [
-    "Endast återanvända logiska volymer kommer att användas."
-  ],
-  "Only reused partitions and space not assigned to any partition will be used.": [
-    "Endast återanvända partitioner och utrymme som inte är tilldelat någon partition kommer att användas."
-  ],
-  "Only reused partitions will be used.": [
-    "Endast återanvända partitioner kommer att användas."
+  "Only the currently available space will be used for new volumes.": [
+    "Endast det utrymme som för närvarande finns tillgängligt kommer att användas för nya volymer."
   ],
   "Open terminal": [
     "Öppna terminal"
@@ -2175,20 +2404,26 @@ export default {
   "Opens a dialog": [
     "Öppnar en dialogruta"
   ],
-  "Options for partition %s": [
-    "Alternativ för partition %s"
+  "Options": [
+    "Alternativ"
   ],
-  "Package installation failed": [
-    "Paket installation misslyckades"
+  "Organization": [
+    "Organisation"
+  ],
+  "PReP boot partition": [
+    "PReP uppstartspartition"
   ],
   "Parent device": [
     "Överordnad enhet"
   ],
+  "Part of a RAID: [the whole RAID %s will be deleted and its data lost].": [
+    "Del av en RAID: [hela RAID-enheten %s kommer att raderas och dess data går förlorad]."
+  ],
+  "Part of the RAID %s.": [
+    "Del av RAID %s."
+  ],
   "Partition": [
     "Partition"
-  ],
-  "Partition %s": [
-    "Partition %s"
   ],
   "Partition Info": [
     "Partitionsinformation"
@@ -2196,26 +2431,14 @@ export default {
   "Partition could not be configured": [
     "Partition kunde inte konfigureras"
   ],
-  "Partitions": [
-    "Partitioner"
+  "Partitions for the new system": [
+    "Partitioner för det nya systemet"
   ],
   "Partitions needed for booting will also be adapted": [
     "Partitioner som behövs för uppstart kommer också att anpassas"
   ],
   "Partitions needed for booting will remain at %s": [
     "Partitioner för uppstart kommer att finnas kvar på %s"
-  ],
-  "Partitions that are not reused will be removed and that data will be lost.": [
-    "Partitioner som inte återanvänds kommer att tas bort och den informationen kommer att gå förlorad."
-  ],
-  "Partitions that are not reused will be resized as needed.": [
-    "Partitioner som inte återanvänds kommer att ändra storlek efter behov."
-  ],
-  "Partitions that are not reused would be resized if needed.": [
-    "Partitioner som inte återanvänds kan ändras i storlek vid behov."
-  ],
-  "Partitions to boot will be set up if needed at %s.": [
-    "Partitioner att starta kommer att konfigureras vid behov på %s."
   ],
   "Partitions to boot will be set up if needed at the following device.": [
     "Partitioner att starta från kommer att konfigureras om det behövs på följande enhet."
@@ -2226,17 +2449,8 @@ export default {
   "Partitions to boot will be set up if needed at the installation disk. Currently %1$s, based on the location of the %2$s file system.": [
     "Partitioner att starta från kommer att konfigureras vid behov på installationsdisken. För närvarande %1$s, baserat på platsen för filsystemet %2$s."
   ],
-  "Partitions to host \"system\" will be created if needed.": [
-    "Partitioner för att vara värd för \"systemet\" kommer att skapas vid behov."
-  ],
-  "Partitions will be used and created for %s": [
-    "Partitioner kommer att användas och skapas för %s"
-  ],
   "Password": [
     "Lösenord"
-  ],
-  "Password Required": [
-    "Lösenord krävs"
   ],
   "Password and SSH Public Key": [
     "Lösenord och publik SSH nyckel"
@@ -2250,10 +2464,10 @@ export default {
   "Password input": [
     "Lösenordsinmatning"
   ],
-  "Password is empty.": [
-    "Lösenord är tomt."
-  ],
   "Password is required": [
+    "Lösenord krävs"
+  ],
+  "Password needed": [
     "Lösenord krävs"
   ],
   "Password visibility button": [
@@ -2264,6 +2478,9 @@ export default {
   ],
   "Paste or enter one or more public SSH keys (e.g. ssh-ed25519 AAAA...)": [
     "Klistra in eller ange en eller flera publika SSH-nycklar (t.ex. ssh-ed25519 AAAA...)"
+  ],
+  "Path": [
+    "Sökväg"
   ],
   "Patterns selection": [
     "Mönster val"
@@ -2283,6 +2500,12 @@ export default {
   "Physical volumes may be created on some of the chosen disks based on the logical volumes total size.": [
     "Fysiska volymer kan skapas på några av de valda diskarna baserat på den totala storleken på de logiska volymerna."
   ],
+  "Planned content": [
+    "Planerat innehåll"
+  ],
+  "Planned storage changes": [
+    "Planerade lagringsändringar"
+  ],
   "Port": [
     "Port"
   ],
@@ -2294,6 +2517,15 @@ export default {
   ],
   "Potential data loss affecting at least %s": [
     "Potentiell dataförlust som påverkar minst %s"
+  ],
+  "Press %1$s or %2$s to type here, or %3$s to move on.": [
+    "Tryck på %1$s eller %2$s för att skriva här, eller %3$s för att gå vidare."
+  ],
+  "Preview result": [
+    "Förhandsgranska resultat"
+  ],
+  "Preview result…": [
+    "Förhandsgranska resultat…"
   ],
   "Priority": [
     "Prioritet"
@@ -2309,6 +2541,9 @@ export default {
   ],
   "Product not found": [
     "Produkt hittades inte"
+  ],
+  "Properties": [
+    "Egenskaper"
   ],
   "Protection for the information stored at the new file systems, including data, programs, and system files.": [
     "Skydd för informationen som lagras i de nya filsystemen, inklusive data, program och systemfiler."
@@ -2346,6 +2581,13 @@ export default {
   "RAID": [
     "RAID"
   ],
+  "RAID device": [
+    "RAID enhet",
+    "RAID enheter"
+  ],
+  "RAID member": [
+    "RAID medlem"
+  ],
   "Range": [
     "Räckvidd"
   ],
@@ -2376,6 +2618,9 @@ export default {
   "Recommended": [
     "Rekommenderad"
   ],
+  "Reformatted": [
+    "Omformaterad"
+  ],
   "Refreshing data...": [
     "Uppdaterar data..."
   ],
@@ -2400,9 +2645,6 @@ export default {
   "Registration": [
     "Registrering"
   ],
-  "Registration certificate": [
-    "Registreringscertifikat"
-  ],
   "Registration code": [
     "Registreringskod"
   ],
@@ -2420,6 +2662,9 @@ export default {
   ],
   "Remove %s": [
     "Ta bort %s"
+  ],
+  "Remove all data": [
+    "Ta bort all data"
   ],
   "Remove the configuration for this disk": [
     "Ta bort konfigurationen för den här disken"
@@ -2454,20 +2699,8 @@ export default {
   "Restore terminal": [
     "Återställ terminal"
   ],
-  "Result": [
-    "Resultat"
-  ],
-  "Result of applying the configuration described at the 'Settings' section above.": [
-    "Resultat av att tillämpa konfigurationen som beskrivs i avsnittet \"Inställningar\" ovan."
-  ],
   "Retrieving error details": [
     "Hämtar feldetaljer"
-  ],
-  "Reused logical volumes will not be shrunk": [
-    "Återanvända logiska volymer kommer inte att krympas"
-  ],
-  "Reused partitions will not be shrunk": [
-    "Återanvända partitioner kommer inte att krympas"
   ],
   "Root account": [
     "Root konto"
@@ -2593,9 +2826,6 @@ export default {
   "Select one or more to extend the system.": [
     "Välj en eller flera för att utöka systemet."
   ],
-  "Select or enter a mount point that is not already assigned to another device": [
-    "Välj eller ange en monteringspunkt som inte redan är tilldelad en annan enhet"
-  ],
   "Select or enter a valid mount point": [
     "Välj eller ange en giltig monteringspunkt"
   ],
@@ -2611,23 +2841,8 @@ export default {
   "Select the zFCP controllers to activate:": [
     "Välj de zFCP-styrenheter som ska aktiveras:"
   ],
-  "Select what to do with each logical volume in order to find space for allocating the new system.": [
-    "Välj vad som ska göras med varje logisk volym för att hitta utrymme för att allokera det nya systemet."
-  ],
-  "Select what to do with each logical volume.": [
-    "Välj vad som ska göras med varje logisk volym."
-  ],
-  "Select what to do with each partition in order to find space for allocating the new system.": [
-    "Välj vad som ska göras med varje partition för att hitta utrymme för att allokera det nya systemet."
-  ],
-  "Select what to do with each partition.": [
-    "Välj vad som ska göras med varje partition."
-  ],
   "Selected disk cannot be changed": [
     "Vald disk kan inte ändras"
-  ],
-  "Selected volume group cannot be changed": [
-    "Vald volymgrupp kan inte ändras"
   ],
   "Server URL": [
     "Server URL"
@@ -2662,14 +2877,11 @@ export default {
   "Sets up both and use either to log in": [
     "Konfigurerar båda och använder endera för att logga in"
   ],
+  "Setting up the system boot": [
+    "Konfigurera systemuppstarten"
+  ],
   "Settings": [
     "Inställningar"
-  ],
-  "Several logical volumes will be deleted": [
-    "Flera logiska volymer kommer att raderas"
-  ],
-  "Several partitions will be deleted": [
-    "Flera partitioner kommer att tas bort"
   ],
   "Shift": [
     "Shift"
@@ -2684,8 +2896,22 @@ export default {
   "Show configuration": [
     "Visa konfiguration"
   ],
-  "Show information about %s": [
-    "Visa information om %s"
+  "Show details about the failed storage calculation.": [
+    "Visa detaljer om den misslyckade lagringsberäkningen."
+  ],
+  "Show details of existing logical volume": [
+    "Visa detaljer för befintlig logisk volym",
+    "Visa detaljer för befintliga logiska volymer"
+  ],
+  "Show details of existing partition": [
+    "Visa detaljer för befintlig partition",
+    "Visa detaljer för befintliga partitioner"
+  ],
+  "Show details…": [
+    "Visa detaljer…"
+  ],
+  "Show issues…": [
+    "Visa problem…"
   ],
   "Show less": [
     "Visa mindre"
@@ -2705,20 +2931,26 @@ export default {
   "Showing all %d values.": [
     "Visar alla %d värden."
   ],
-  "Shrink existing logical volumes": [
-    "Krymp existerande logiska volymer"
+  "Shrink if needed": [
+    "Krymp vid behov"
   ],
-  "Shrink existing partitions": [
-    "Krymp existerande partitioner"
+  "Shrink logical volumes if needed and possible": [
+    "Krymp logiska volymer om det behövs och är möjligt"
+  ],
+  "Shrink partitions if needed and possible": [
+    "Krymp partitioner om det behövs och är möjligt"
+  ],
+  "Shrunk from %s": [
+    "Krympt från %s"
+  ],
+  "Shut down": [
+    "Stäng av"
   ],
   "Signal strength": [
     "Signalstyrka"
   ],
   "Size": [
     "Storlek"
-  ],
-  "Size modes": [
-    "Storlekslägen"
   ],
   "Skip to content": [
     "Hoppa till innehåll"
@@ -2756,26 +2988,20 @@ export default {
   "Some existing logical volumes may be shrunk": [
     "Vissa existerande logiska volymer kan komma att krympas"
   ],
-  "Some existing partitions may be shrunk": [
-    "Vissa befintliga partitioner kan krympas"
-  ],
-  "Some logical volumes may be deleted": [
-    "Vissa logiska volymer kan komma att raderas"
-  ],
-  "Some logical volumes may be shrunk": [
-    "Vissa logiska volymer kan komma att krympas"
+  "Some logical volumes may be reduced if needed": [
+    "Vissa logiska volymer kan minskas vid behov"
   ],
   "Some of the elements in your AutoYaST profile are not supported.": [
     "En del av elementen i din AutoYaST-profil stöds inte."
   ],
-  "Some partitions may be deleted": [
-    "Vissa partitioner kan tas bort"
-  ],
-  "Some partitions may be shrunk": [
-    "Vissa partitioner kan krympas"
+  "Some partitions may be reduced if needed": [
+    "Vissa partitioner kan minskas vid behov"
   ],
   "Something went wrong": [
     "Något gick fel"
+  ],
+  "Space": [
+    "Mellanslag"
   ],
   "Spanning Tree Protocol (STP)": [
     "Spanning Tree-protokoll (STP)"
@@ -2820,14 +3046,17 @@ export default {
   "Step %1$d of %2$d": [
     "Steg %1$d av %2$d"
   ],
+  "Stop using": [
+    "Sluta använda"
+  ],
   "Storage": [
     "Lagring"
   ],
-  "Structure of the new system, including disks to use and additional devices like LVM volume groups.": [
-    "Det nya systemets struktur, inklusive diskar att använda och ytterligare enheter som LVM-volymgrupper."
-  ],
   "Swap": [
     "Swap"
+  ],
+  "Swap partition": [
+    "Swap partition"
   ],
   "Switch to a different mode": [
     "Växla till ett annat läge"
@@ -2852,11 +3081,11 @@ export default {
   "System will have no network connections": [
     "Systemet kommer inte att ha några nätverksanslutningar"
   ],
-  "TPM sealing requires the new system to be booted directly on its first run.": [
-    "TPM-försegling kräver att det nya systemet startas direkt vid första körningen."
-  ],
   "TPM sealing requires the new system to be booted directly.": [
     "TPM-försegling kräver att det nya systemet startas upp direkt."
+  ],
+  "Tab": [
+    "Tabb"
   ],
   "Take a moment to review the installation settings below and adjust them as needed.": [
     "Ta en stund för att granska installationsinställningarna nedan och justera dem efter behov."
@@ -2867,8 +3096,8 @@ export default {
   "Target not found": [
     "Målet hittades inte"
   ],
-  "Temporary name that may change after reboot or network changes": [
-    "Temporärt namn som kan ändras efter omstart eller nätverksändringar"
+  "Technical details": [
+    "Tekniska detaljer"
   ],
   "Terminal": [
     "Terminal"
@@ -2879,15 +3108,30 @@ export default {
   "The LVM group '%1$s' will remain at %2$s": [
     "LVM-gruppen '%1$s' kommer att vara kvar på %2$s"
   ],
+  "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
+    "TPM (Trusted Platform Module) verifierar systemets integritet vid varje uppstart och dekrypterar sedan informationen."
+  ],
   "The [language and region] settings for the product may offer more options to choose from.": [
     "[språk och region] inställningar för produkten kan erbjuda fler alternativ att välja mellan."
+  ],
+  "The configuration cannot be applied": [
+    "Konfigurationen kan inte tillämpas"
+  ],
+  "The configuration is not valid to install the system": [
+    "Konfigurationen är inte giltig för installation av systemet"
   ],
   "The configuration is read-only.": [
     "Konfigurationen är skrivskyddad."
   ],
-  "The configuration must be adapted to address the following issue:": [
-    "Konfigurationen måste anpassas för att åtgärda följande problem:",
-    "Konfigurationen måste anpassas för att åtgärda dessa följande problem:"
+  "The configuration must be adapted to address the following issue.": [
+    "Konfigurationen måste anpassas för att åtgärda följande problem.",
+    "Konfigurationerna måste anpassas för att åtgärda följande problem."
+  ],
+  "The configuration will be applied during installation with no expected data loss": [
+    "Konfigurationen kommer att tillämpas under installationen, utan förväntad dataförlust."
+  ],
+  "The configuration will be applied during installation with potential data loss": [
+    "Konfigurationen kommer att tillämpas under installationen, vilket kan leda till dataförlust."
   ],
   "The configured LVM groups will remain at %s": [
     "De konfigurerade LVM-grupperna kommer att finnas kvar på %s"
@@ -2907,54 +3151,27 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "Den nuvarande konfigurationen kommer att kasseras för att tillämpa standardinställningarna för den nya produkten."
   ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "Den nuvarande konfigurationen kommer att resultera i ett försök att skapa en %1$s på %2$s."
+  "The current data and logical volumes will be kept": [
+    "Nuvarande data och logiska volymer kommer att behållas"
   ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "Den nuvarande konfigurationen kommer att resultera i ett försök att skapa en %1$s på minst %2$s."
+  "The current data and partitions will be kept": [
+    "Nuvarande data och partitioner kommer att behållas"
   ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "Den nuvarande konfigurationen kommer att resultera i ett försök att skapa en %1$s med en storlek mellan %2$s och %3$s."
-  ],
-  "The current file system will be mounted at %s": [
-    "Det nuvarande filsystemet kommer att monteras på %s"
+  "The current data will be kept": [
+    "Nuvarande data kommer att sparas"
   ],
   "The current storage configuration has the following issue:": [
     "Den nuvarande lagringskonfigurationen har följande problem:",
     "Det nuvarande lagringskonfigurationerna har följande problem:"
   ],
-  "The data is kept, but the current logical volumes will be resized as needed.": [
-    "Data behålls, men de aktuella logiska volymerna kommer att ändra storlek efter behov."
-  ],
-  "The data is kept, but the current partitions will be resized as needed.": [
-    "Data bevaras, men storleken på de aktuella partitionerna kommer att ändras efter behov."
-  ],
-  "The data is kept. Only the space not assigned to any logical volume will be used.": [
-    "Data sparas. Endast det utrymme som inte är tilldelat någon logisk volym kommer att användas."
-  ],
-  "The data is kept. Only the space not assigned to any partition will be used.": [
-    "Data bevaras. Endast det utrymme som inte är tilldelat någon partition kommer att användas."
-  ],
-  "The device cannot be shrunk:": [
-    "Enheten kan inte krympas:"
-  ],
   "The device does not exist or is no longer available.": [
     "Enheten finns inte eller är inte längre tillgänglig."
   ],
-  "The device will be formatted": [
-    "Enheten kommer att formateras"
+  "The device will be formatted and mounted at %s.": [
+    "Enheten kommer att formateras som och monteras på %s."
   ],
-  "The device will be formatted as %1$s and mounted at %2$s": [
-    "Enheten kommer att formateras som %1$s och monteras på %2$s"
-  ],
-  "The device will be mounted": [
-    "Enheten kommer att monteras"
-  ],
-  "The device will be mounted at %s.": [
-    "Enheten kommer att monteras på %s."
-  ],
-  "The device will be used by the new system.": [
-    "Enheten kommer att användas av det nya systemet."
+  "The device will be formatted as %1$s and mounted at %2$s.": [
+    "Enheten kommer att formateras som %1$s och monteras på %2$s."
   ],
   "The disk is used for LVM": [
     "Disken används för LVM"
@@ -2968,6 +3185,12 @@ export default {
   "The encryption password did not work": [
     "Krypteringslösenordet fungerade inte"
   ],
+  "The existing %1$s file system will be mounted at %2$s.": [
+    "Det nuvarande filsystemet %1$s kommer att monteras på %2$s."
+  ],
+  "The existing file system will be mounted at %s.": [
+    "Det nuvarande filsystemet kommer att monteras på %s."
+  ],
   "The extension has been registered with key %s.": [
     "Tillägget har registrerats med nyckeln %s."
   ],
@@ -2977,29 +3200,8 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "filen %s innehåller en registrering av installationsprogrammets aktivitet hittills, användbar för att diagnostisera installationsproblem."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "Den slutliga storleken kan bli större för att fylla det extra fria utrymmet."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Det sista steget för att konfigurera Trusted Platform Module (TPM) för att automatiskt öppna krypterade enheter kommer att ske under den första uppstarten av det nya systemet. För att det ska fungera måste maskinen startas direkt till den nya uppstartshanteraren."
-  ],
-  "The following actions will be performed in the system during installation.": [
-    "Följande åtgärder kommer att utföras i systemet under installationen."
-  ],
-  "The following logical volume will be created": [
-    "Följande logiska volym kommer att skapas",
-    "Följande logiska volymer kommer också att skapas"
-  ],
-  "The following partition will be created.": [
-    "Följande partition kommer att skapas.",
-    "Följande partitioner kommer att skapas."
-  ],
-  "The following partition will be mounted.": [
-    "Följande partition kommer att monteras.",
-    "Följande partitioner kommer att monteras."
-  ],
-  "The following partitions will be created or mounted": [
-    "Följande partitioner kommer att skapas eller monteras"
   ],
   "The initiator name cannot be blank": [
     "Initiatornamnet kan inte vara tomt"
@@ -3023,8 +3225,11 @@ export default {
   "The password is weak": [
     "Lösenordet är svagt"
   ],
-  "The password will not be needed to boot and access the data if the TPM can verify the integrity of the system.": [
-    "Lösenordet behövs inte för att starta och komma åt data om TPM:n kan verifiera systemets integritet."
+  "The password will be requested only if TPM unlocking fails.": [
+    "Lösenordet efterfrågas endast om upplåsning via TPM misslyckas."
+  ],
+  "The planned changes are different since you last reviewed them.": [
+    "De planerade ändringarna är annorlunda jämfört med när du senast granskade dem."
   ],
   "The product is already registered. Hostname changes will not affect the hostname stored at the registration server.": [
     "Produkten är redan registrerad. Ändringar av värdnamn påverkar inte värdnamnet som lagras på registreringsservern."
@@ -3032,47 +3237,23 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Produkten hittades inte i förrådet så det är inte möjligt att fortsätta med installationen."
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på mängden RAM i systemet och förekomsten av ett separat filsystem för %2$s."
+  "The settings used the TPM, which is not available on this system.": [
+    "Inställningarna använde TPM, vilket inte är tillgängligt på det här systemet."
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på mängden RAM i systemet och förekomsten av separata filsystem för %2$s."
+  "The size of some existing partitions may be reduced, keeping their data.": [
+    "Storleken på vissa befintliga partitioner kan minskas, varvid deras data bevaras."
   ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på mängden RAM i systemet, användningen av Btrfs-ögonblicksavbilder och förekomsten av ett separat filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på mängden RAM i systemet, användningen av Btrfs-ögonblicksavbilder och förekomsten av separata filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på närvaron av ett separat filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på närvaron av separata filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på användningen av Btrfs-ögonblicksavbilder och närvaron av ett separat filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på användningen av Btrfs-ögonblicksavbilder och förekomsten av separata filsystem för %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "Storleken för %s kommer att justeras dynamiskt baserat på mängden RAM i systemet och användningen av Btrfs-ögonblicksavbilder."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "Storleken för %s kommer att justeras dynamiskt baserat på användningen av Btrfs-ögonblicksavbilder."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "Storleken är konfigurerad som ett intervall mellan %s och %s, men det här gränssnittet kan inte hantera intervall med en given maxstorlek."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "Storleken måste vara ett tal följt av en enhet av formen GiB (potens 2) eller GB (potens 10)."
+  "The size of some existing volumes may be reduced, keeping their data.": [
+    "Storleken på vissa befintliga volymer kan minskas, samtidigt som deras data bevaras."
   ],
   "The software selection could not be loaded.": [
     "Programvalet kunde inte laddas."
   ],
-  "The storage configuration is valid (see result below) but uses elements not supported by this interface.": [
-    "Lagringskonfigurationen är giltig (se resultat nedan) men använder element som inte stöds av detta gränssnitt."
+  "The space will be available for the new system": [
+    "Utrymmet kommer att finnas tillgängligt för det nya systemet."
+  ],
+  "The storage configuration is correct and the installation can proceed, but it uses elements not supported by this interface.": [
+    "Lagringskonfigurationen är korrekt och installationen kan fortsätta, men den använder element som inte stöds av detta gränssnitt."
   ],
   "The storage configuration uses elements not supported by this interface.": [
     "Lagringskonfigurationen använder element som inte stöds av detta gränssnitt."
@@ -3080,14 +3261,20 @@ export default {
   "The system is rebooting": [
     "Systemet startar om"
   ],
+  "The system is shutting down": [
+    "Systemet stängs av"
+  ],
   "The system will boot to a command-line interface.": [
     "Systemet kommer att starta till ett kommandoradsgränssnitt."
   ],
   "The terminal requires a larger screen size": [
     "Terminalen kräver en större skärmstorlek"
   ],
-  "The whole device will be used for %s": [
-    "Hela enheten kommer att användas för %s"
+  "Their data will be lost and their space will be freed.": [
+    "Deras data kommer att gå förlorad och deras utrymme kommer att frigöras."
+  ],
+  "Then %1$s+%2$s+%3$s to move out.": [
+    "Sedan %1$s+%2$s+%3$s för att flytta ut."
   ],
   "There are %s deactivated zFCP controllers.": [
     "Det finns %s inaktiverade zFCP-styrenheter."
@@ -3103,14 +3290,6 @@ export default {
   ],
   "There are unsaved changes. If you leave now, your changes will be lost.": [
     "Det finns osparade ändringar. Om du lämnar nu kommer dina ändringar att gå förlorade."
-  ],
-  "There is %d destructive action planned": [
-    "Det finns en %d destruktiv åtgärd planerad",
-    "Det finns flera %d destruktiva åtgärder planerade"
-  ],
-  "There is %d destructive action planned affecting %s": [
-    "Det finns %d planerade destruktiva åtgärder som påverkar %s",
-    "Det finns flera %d planerade destruktiva åtgärder som påverkar %s"
   ],
   "There is a deactivated zFCP controller.": [
     "Det finns en inaktiverad zFCP-styrenhet."
@@ -3133,8 +3312,14 @@ export default {
   "This license is not available in %s.": [
     "Den här licensen är inte tillgänglig i %s."
   ],
+  "This logical volume cannot be made smaller.": [
+    "Denna logiska volym kan inte göras mindre."
+  ],
   "This might be due to network connectivity.": [
     "Detta kan bero på nätverksanslutningen."
+  ],
+  "This partition cannot be made smaller.": [
+    "Den här partitionen kan inte göras mindre."
   ],
   "This pattern strikes a balance between clarity and efficiency: the modal keeps things lightweight for simple selections, while the full view supports deeper exploration and more complex actions, specially for users with tons of devices.": [
     "Detta mönster skapar en balans mellan tydlighet och effektivitet: modalvyn gör det lätt för enkla val, medan helvyn stöder djupare utforskning och mer komplexa åtgärder, särskilt för användare med massor av enheter."
@@ -3147,9 +3332,6 @@ export default {
   ],
   "This product does not provide desktop environments.": [
     "Den här produkten tillhandahåller inte skrivbordsmiljöer."
-  ],
-  "This uses existing logical volumes at the volume group": [
-    "Detta använder befintliga logiska volymer i volymgrupp"
   ],
   "This uses existing partitions at the disk": [
     "Detta använder befintliga partitioner på disken"
@@ -3172,6 +3354,9 @@ export default {
   "Tmpfs": [
     "Tmpfs"
   ],
+  "To boot the system, some existing partition may be used if possible and additional new partitions may be created.": [
+    "För att starta systemet kan en befintlig partition användas om möjligt, och ytterligare nya partitioner kan skapas."
+  ],
   "To change that name, visit [system] section settings before registering.": [
     "För att ändra namnet, besök inställningarna i [system] innan du registrerar systemet."
   ],
@@ -3189,6 +3374,9 @@ export default {
   ],
   "Try to deactivate again": [
     "Försök att avaktivera igen"
+  ],
+  "Trying to find more space by configuring more partitions to be deleted or shrunk.": [
+    "Försöker frigöra mer utrymme genom att konfigurera fler partitioner för borttagning eller krympning."
   ],
   "Type": [
     "Typ"
@@ -3209,7 +3397,7 @@ export default {
     "Oväntat fel"
   ],
   "Unknown": [
-    "Okänt"
+    "Okänd"
   ],
   "Unknown error": [
     "Okänt fel"
@@ -3223,68 +3411,23 @@ export default {
   "Unselect or activate them and try it again.": [
     "Avmarkera eller aktivera dem och försök igen."
   ],
-  "Unsupported AutoYaST elements": [
-    "Ostödda AutoYaST-element"
-  ],
   "Unused space": [
     "Oanvänt utrymme"
   ],
-  "Up to %s can be recovered by shrinking the device.": [
-    "Upp till %s kan återställas genom att krympa enheten."
+  "Up to %s may be freed": [
+    "Upp till %s kan frigöras"
   ],
   "Update available disks and activate crypt devices": [
     "Uppdatera tillgängliga diskar och aktivera krypteringsenheter"
   ],
+  "Usage": [
+    "Användning"
+  ],
   "Use \"%s\"": [
     "Använd\" %s\""
   ],
-  "Use LVM volume group %s": [
-    "Använd LVM volymgrupp %s"
-  ],
-  "Use RAID %s": [
-    "Använd RAID %s"
-  ],
-  "Use RAID %s for LVM and additional partitions": [
-    "Använd RAID %s för LVM och ytterligare partitioner"
-  ],
-  "Use RAID %s for LVM, additional partitions and booting": [
-    "Använd RAID %s för LVM, ytterligare partitioner och uppstart"
-  ],
-  "Use RAID %s for additional partitions": [
-    "Använd RAID %s för ytterligare partitioner"
-  ],
-  "Use RAID %s for additional partitions and booting": [
-    "Använd RAID %s för ytterligare partitioner och uppstart"
-  ],
-  "Use RAID %s to configure boot partitions": [
-    "Använd RAID %s för att konfigurera uppstartspartitioner"
-  ],
-  "Use RAID %s to host LVM": [
-    "Använd RAID %s för att vara värd för LVM"
-  ],
-  "Use RAID %s to host LVM and boot": [
-    "Använd RAID %s för att vara värd för LVM och uppstart"
-  ],
-  "Use RAID %s to install": [
-    "Använd RAID %s för att installera"
-  ],
-  "Use RAID %s to install and boot": [
-    "Använd RAID %s för installation och uppstart"
-  ],
-  "Use RAID %s to install and host LVM": [
-    "Använd RAID %s för att installera och vara värd för LVM"
-  ],
-  "Use RAID %s to install, host LVM and boot": [
-    "Använd RAID %s för att installera, värd LVM och uppstart"
-  ],
-  "Use actions below to set up your devices or click %s to start from scratch with the default configuration.": [
-    "Använd åtgärderna nedan för att ställa in dina enheter eller klicka på %s för att börja från början med standardkonfigurationen."
-  ],
   "Use all available space": [
     "Använd allt tillgängligt utrymme"
-  ],
-  "Use available space": [
-    "Använd tillgängligt utrymme"
   ],
   "Use current %s": [
     "Använd nuvarande %s"
@@ -3298,47 +3441,14 @@ export default {
   "Use device %s": [
     "Använd enhet %s"
   ],
-  "Use disk %s": [
-    "Använd disk %s"
-  ],
-  "Use disk %s for LVM and additional partitions": [
-    "Använd disk %s för LVM och ytterligare partitioner"
-  ],
-  "Use disk %s for LVM, additional partitions and booting": [
-    "Använd disk %s för LVM, ytterligare partitioner och uppstart"
-  ],
-  "Use disk %s for additional partitions": [
-    "Använd disk %s för ytterligare partitioner"
-  ],
-  "Use disk %s for additional partitions and booting": [
-    "Använd disk %s för ytterligare partitioner och uppstart"
-  ],
-  "Use disk %s to configure boot partitions": [
-    "Använd disk %s för att konfigurera uppstartspartitioner"
-  ],
-  "Use disk %s to host LVM": [
-    "Använd disk %s för att vara värd för LVM"
-  ],
-  "Use disk %s to host LVM and boot": [
-    "Använd disk %s för att vara värd för LVM och uppstart"
-  ],
-  "Use disk %s to install": [
-    "Använd disk %s för att installera"
-  ],
-  "Use disk %s to install and boot": [
-    "Använd disk %s för installation och uppstart"
-  ],
-  "Use disk %s to install and host LVM": [
-    "Använd disk %s för att installera och vara värd för LVM"
-  ],
-  "Use disk %s to install, host LVM and boot": [
-    "Använd disk %s för att installera, värd LVM och uppstart"
-  ],
   "Use for installation only": [
     "Använd för installation endast"
   ],
   "Use for the selected product too": [
     "Använd även för den valda produkten"
+  ],
+  "Use if needed": [
+    "Använd vid behov"
   ],
   "Use product's default NTP servers": [
     "Använd produktens standard-NTP-servrar"
@@ -3352,20 +3462,14 @@ export default {
   "Use the 802.1ad protocol explicitly.": [
     "Använd 802.1ad protokollet explicit."
   ],
-  "Use the RAID without partitions": [
-    "Använd RAID utan partitioner"
-  ],
-  "Use the Trusted Platform Module (TPM) to decrypt automatically on each boot": [
-    "Använd Trusted Platform Module (TPM) för att dekryptera automatiskt vid varje uppstart"
-  ],
-  "Use the disk without partitions": [
-    "Använd disk utan partitioner"
-  ],
   "Use the system default (802.1Q).": [
     "Använd systemets standardinställning (802.1Q)."
   ],
   "Use the tabs to browse disks, RAID devices and LVM volume groups.": [
     "Använd flikarna för att bläddra bland diskar, RAID-enheter och LVM-volymgrupper."
+  ],
+  "Use the tabs to browse the available devices.": [
+    "Använd flikarna för att bläddra bland tillgängliga enheter."
   ],
   "Use these same settings for the selected product": [
     "Använd samma inställningar för den valda produkten"
@@ -3375,6 +3479,16 @@ export default {
   ],
   "Used by": [
     "Används av"
+  ],
+  "Used by the new system, keeping or deleting data.": [
+    "Används av det nya systemet, för att behålla eller radera data."
+  ],
+  "Used disk": [
+    "Använd disk",
+    "Använda diskar"
+  ],
+  "Used for": [
+    "Används för"
   ],
   "User name": [
     "Användarnamn"
@@ -3406,9 +3520,6 @@ export default {
   ],
   "Using %s keyboard layout": [
     "Använder %s tangentbordslayout"
-  ],
-  "Using [%s] keyboard layout": [
-    "Använder [%s] tangentbordslayout"
   ],
   "Using a hashed password.": [
     "Använder ett hashat lösenord."
@@ -3450,22 +3561,17 @@ export default {
     "Visa licens"
   ],
   "Volume %s": [
-    "Volym %s"
+    "Volym %s",
+    "Volymer %s"
   ],
-  "Volume group %s": [
-    "Volymgrupp %s"
-  ],
-  "Volume group %s menu": [
-    "Volymgrupp %s meny"
+  "Volume group": [
+    "Volymgrupp"
   ],
   "Volume group '%s' already exists. Enter a different name.": [
     "Volymgrupp '%s' existerar redan. Ange ett annat namn."
   ],
   "Volume groups cannot be formatted": [
     "Volymgrupper kan inte formateras"
-  ],
-  "Volumes %s": [
-    "Volymer %s"
   ],
   "WPA & WPA2 Personal": [
     "WPA & WPA2 Personal"
@@ -3479,11 +3585,11 @@ export default {
   "Wait until current operations are completed.": [
     "Vänta tills de aktuella operationerna är slutförda."
   ],
-  "Waiting for information about storage configuration": [
-    "Väntar på information om lagringskonfiguration"
-  ],
   "Waiting for proposal": [
     "Väntar på förslag"
+  ],
+  "What will happen": [
+    "Vad kommer att hända"
   ],
   "When ready, click on the [install] button at the end of the page.": [
     "När du är redo, klicka på [installera] knappen längst ner på sidan."
@@ -3503,14 +3609,14 @@ export default {
   "Yes": [
     "Ja"
   ],
-  "You can proceed to install with the current settings or you may want to discard the configuration and start from scratch with a simple one.": [
-    "Du kan fortsätta att installera med de aktuella inställningarna eller så kanske du vill kasta konfigurationen och börja från början med en enkel konfiguration."
-  ],
   "You can reboot the machine to log in to the new system.": [
     "Du kan starta om maskinen för att logga in på det nya systemet."
   ],
   "You can safely close this window.": [
     "Du kan säkert stänga det här fönstret."
+  ],
+  "You can safely reboot or shut down the system. No changes have been made to your disks, and your current installation setup will be canceled.": [
+    "Du kan säkert starta om eller stänga av systemet. Inga ändringar har gjorts på dina diskar, och din nuvarande installationskonfiguration kommer att avbrytas."
   ],
   "You may want to discard the current settings and start from scratch with a simple configuration.": [
     "Du kanske vill ignorera de nuvarande inställningarna och börja från början med en enkel konfiguration."
@@ -3524,11 +3630,168 @@ export default {
   "You will connect to a public network without encryption. Your data may not be secure.": [
     "Du kommer att ansluta till ett offentligt nätverk utan kryptering. Dina data kanske inte är säkra."
   ],
+  "[%1$d logical volume]: %2$d may be shrunk and %3$d will be mounted.": [
+    "[%1$d logisk volym]: %2$d kan krympas och %3$d kommer att monteras.",
+    "[%1$d logiska volymer]: %2$d kan krympas och %3$d kommer att monteras."
+  ],
+  "[%1$d logical volume]: %2$d may be shrunk.": [
+    "[%1$d logisk volym]: %2$d kan krympas.",
+    "[%1$d logisk volymer]: %2$d kan krympas."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d may be shrunk.": [
+    "[%1$d logisk volym]: %2$d kommer att tas bort och %3$d kan komma att krympas.",
+    "[%1$d logiska volymer]: %2$d kommer att tas bort och %3$d kan komma att krympas."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d will be formatted.": [
+    "[%1$d logisk volym]: %2$d kommer att tas bort och %3$d kommer att formateras.",
+    "[%1$d logiska volymer]: %2$d kommer att tas bort och %3$d kommer att formateras."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d will be mounted.": [
+    "[%1$d logisk volym]: %2$d kommer att tas bort och %3$d kommer att monteras.",
+    "[%1$d logiska volymer]: %2$d kommer att tas bort och %3$d kommer att monteras."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "[%1$d logisk volym]: %2$d kommer att tas bort, %3$d kan komma att krympas och %4$d kommer att monteras.",
+    "[%1$d logiska volymer]: %2$d kommer att tas bort, %3$d kan komma att krympas och %4$d kommer att monteras."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "[%1$d logisk volym]: %2$d kommer att tas bort, %3$d kommer att formateras och %4$d kan komma att krympas.",
+    "[%1$d logiska volymer]: %2$d kommer att tas bort, %3$d kommer att formateras och %4$d kan komma att krympas."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "[%1$d logisk volym]: %2$d kommer att tas bort, %3$d kommer att formateras och %4$d kommer att monteras.",
+    "[%1$d logiska volymer]: %2$d kommer att tas bort, %3$d kommer att formateras och %4$d kommer att monteras."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "[%1$d logisk volym]: %2$d kommer att tas bort, %3$d kommer att formateras, %4$d kan komma att krympas och %5$d kommer att monteras.",
+    "[%1$d logiska volymer]: %2$d kommer att tas bort, %3$d kommer att formateras, %4$d kan komma att krympas och %5$d kommer att monteras."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted.": [
+    "[%1$d logisk volym]: %2$d kommer att tas bort",
+    "[%1$d logiska volymer]: %2$d dom kommer att tas bort"
+  ],
+  "[%1$d logical volume]: %2$d will be formatted and %3$d may be shrunk.": [
+    "[%1$d logisk volym]: %2$d kommer att formateras och %3$d kan komma att krympas.",
+    "[%1$d logiska volymer]: %2$d kommer att formateras och %3$d kan komma att krympas."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted and %3$d will be mounted.": [
+    "[%1$d logisk volym]: %2$d kommer att formateras och %3$d kommer att monteras.",
+    "[%1$d logiska volymer]: %2$d kommer att formateras och %3$d kommer att monteras."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "[%1$d logisk volym]: %2$d kommer att formateras, %3$d kan komma att krympas och %4$d kommer att monteras.",
+    "[%1$d logiska volymer]: %2$d kommer att formateras, %3$d kan komma att krympas och %4$d kommer att monteras."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted.": [
+    "[%1$d logisk volym]: %2$d kommer att formateras",
+    "[%1$d logisk volymer]: %2$d kommer att formateras"
+  ],
+  "[%1$d logical volume]: %2$d will be mounted.": [
+    "[%1$d logisk volym]: %2$d kommer att monteras.",
+    "[%1$d logiska volymer]: %2$d kommer att monteras."
+  ],
+  "[%1$d logical volume]: it may be shrunk.": [
+    "[%1$d logisk volym]: den kan krympas.",
+    "[%1$d logiska volymer]: dom kan krympas."
+  ],
+  "[%1$d logical volume]: it will be deleted.": [
+    "[%1$d logisk volym]: den kommer att tas bort.",
+    "[%1$d logiska volymer]: dom kommer att tas bort."
+  ],
+  "[%1$d logical volume]: it will be formatted.": [
+    "[%1$d logisk volym]: den kommer att formateras.",
+    "[%1$d logiska volymer]: dom kommer att formateras."
+  ],
+  "[%1$d logical volume]: it will be kept.": [
+    "[%1$d logisk volym]: den kommer att behållas.",
+    "[%1$d logiska volymer]: dom kommer att behållas."
+  ],
+  "[%1$d logical volume]: it will be mounted.": [
+    "[%1$d logisk volym]: den kommer att monteras.",
+    "[%1$d logisk volymer]: dom kommer att monteras."
+  ],
+  "[%1$d partition]: %2$d may be shrunk and %3$d will be mounted.": [
+    "[%1$d-partition]: %2$d kan krympas och %3$d kommer att monteras.",
+    "[%1$d-partitioner]: %2$d kan krympas och %3$d kommer att monteras."
+  ],
+  "[%1$d partition]: %2$d may be shrunk.": [
+    "[%1$d-partition]: %2$d kan krympas.",
+    "[%1$d-partitioner]: %2$d kan krympas."
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d may be shrunk.": [
+    "[%1$d partition] :%2$d kommer att tas bort och %3$d kan komma att krympas.",
+    "[%1$d partitioner] :%2$d kommer att tas bort och %3$d kan komma att krympas."
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be formatted.": [
+    "[%1$d partition]: %2$d kommer att raderas och %3$d kommer att formateras.",
+    "[%1$d partitioner]: %2$d kommer att raderas och %3$d kommer att formateras."
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be mounted.": [
+    "[%1$d partition]: %2$d kommer att raderas och %3$d kommer att monteras.",
+    "[%1$d partitioner]: %2$d kommer att raderas och %3$d kommer att monteras."
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "[%1$d partition]: %2$d kommer att tas bort, %3$d kan komma att krympas och %4$d kommer att monteras.",
+    "[%1$d partitioner]: %2$d kommer att tas bort, %3$d kan komma att krympas och %4$d kommer att monteras."
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "[%1$d partition]: %2$d kommer att tas bort, %3$d kommer att formateras och %4$d kan komma att krympas.",
+    "[%1$d partitioner]: %2$d kommer att tas bort, %3$d kommer att formateras och %4$d kan komma att krympas."
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "[%1$d partition]: %2$d kommer att tas bort, %3$d kommer att formateras och %4$d kommer att monteras.",
+    "[%1$d partitioner]: %2$d kommer att tas bort, %3$d kommer att formateras och %4$d kommer att monteras."
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "[%1$d partition]: %2$d kommer att tas bort, %3$d kommer att formateras, %4$d kan komma att krympas och %5$d kommer att monteras.",
+    "[%1$d partitioner]: %2$d kommer att tas bort, %3$d kommer att formateras, %4$d kan komma att krympas och %5$d kommer att monteras."
+  ],
+  "[%1$d partition]: %2$d will be deleted.": [
+    "[%1$d partition]:%2$d kommer att raderas.",
+    "[%1$d partitioner]:%2$d kommer att raderas."
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d may be shrunk.": [
+    "[%1$d partition]: %2$d kommer att formateras och %3$d kan komma att krympas.",
+    "[%1$d partitioner]: %2$d kommer att formateras och %3$d kan komma att krympas."
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d will be mounted.": [
+    "[%1$d partition]: %2$d kommer att formateras och %3$d kommer att monteras.",
+    "[%1$d partitioner]: %2$d kommer att formateras och %3$d kommer att monteras."
+  ],
+  "[%1$d partition]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "[%1$d partition]: %2$d kommer att formateras, %3$d kan komma att krympas och %4$d kommer att monteras.",
+    "[%1$d partitioner]: %2$d kommer att formateras, %3$d kan komma att krympas och %4$d kommer att monteras."
+  ],
+  "[%1$d partition]: %2$d will be formatted.": [
+    "[%1$d partition]: %2$d kommer att formateras.",
+    "[%1$d partitioner]: %2$d kommer att formateras."
+  ],
+  "[%1$d partition]: %2$d will be mounted.": [
+    "[%1$d partition]: %2$d kommer att monteras.",
+    "[%1$d partitioner]: %2$d kommer att monteras."
+  ],
+  "[%1$d partition]: it may be shrunk.": [
+    "[%1$d partition]: den kan ha krympts.",
+    "[%1$d partitioner]: dom kan ha krympts."
+  ],
+  "[%1$d partition]: it will be deleted.": [
+    "[%1$d-partition]: den kommer att raderas.",
+    "[%1$d-partitioner]: dom kommer att raderas."
+  ],
+  "[%1$d partition]: it will be formatted.": [
+    "[%1$d partition]: den kommer att formateras.",
+    "[%1$d partitioner]: dom kommer att formateras."
+  ],
+  "[%1$d partition]: it will be kept.": [
+    "[%1$d partition]: den kommer att behållas.",
+    "[%1$d partitioner]: dom kommer att behållas."
+  ],
+  "[%1$d partition]: it will be mounted.": [
+    "[%1$d partition]: den kommer att monteras.",
+    "[%1$d partitioner]: dom kommer att monteras."
+  ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] är på"
-  ],
-  "approx. %s": [
-    "cirka. %s"
   ],
   "at least %s": [
     "åtminstone %s"
@@ -3539,6 +3802,9 @@ export default {
   "default size for %s": [
     "Standard storlek för %s"
   ],
+  "encrypted": [
+    "krypterad"
+  ],
   "iBFT": [
     "iBFT"
   ],
@@ -3548,17 +3814,11 @@ export default {
   "immutable Btrfs": [
     "oföränderlig Btrfs"
   ],
-  "logical volume": [
-    "logisk volym"
-  ],
-  "partition": [
-    "partition"
-  ],
-  "reset to defaults": [
-    "återställ till standard"
-  ],
   "size for %s with the current settings": [
     "storlek för %s med de nuvarande inställningarna"
+  ],
+  "unrecognized": [
+    "oigenkänd"
   ],
   "zFCP": [
     "zFCP"

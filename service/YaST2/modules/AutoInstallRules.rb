@@ -28,14 +28,12 @@ module Yast
       Yast.import "XML"
       Yast.import "Kernel"
       Yast.import "Mode"
-      Yast.import "Linuxrc"
       Yast.import "Profile"
       Yast.import "Label"
       Yast.import "Report"
       Yast.import "Popup"
       Yast.import "URL"
       Yast.import "IP"
-      Yast.import "Product"
       Yast.import "Hostname"
       Yast.import "OSRelease"
 
@@ -257,7 +255,9 @@ module Yast
       #
 
       @arch = Arch.architecture
-      @karch = Ops.get(Kernel.GetPackages, 0, "kernel-default")
+      # Not needed anymore. Use "kernel-default" to avoid dropping this ATTR (for compatibility
+      # reasons).
+      @karch = ["kernel-default"]
 
       Ops.set(@ATTR, "arch", @arch)
       Ops.set(@ATTR, "karch", @karch)
