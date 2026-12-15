@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 15 20:40:34 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Name the logical volume and its volume group when telling where
+  a mount point is already assigned (gh#agama-project/agama#4415).
+
+-------------------------------------------------------------------
 Tue Dec 15 08:19:30 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Go up to the storage or network page after saving one of their
