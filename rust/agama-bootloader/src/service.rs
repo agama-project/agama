@@ -140,6 +140,13 @@ impl MessageHandler<message::SetKernelArg> for Service {
     }
 }
 
+impl MessageHandler<message::GetKernelArg> for Service {
+    /// Returns the value of a kernel argument. Mainly used by tests.
+    async fn handle(&mut self, message: message::GetKernelArg) -> Result<Option<String>, Error> {
+        Ok(self.client.get_kernel_arg(&message.id).await?)
+    }
+}
+
 impl MessageHandler<message::SetLocale> for Service {
     async fn handle(&mut self, _message: message::SetLocale) -> Result<(), Error> {
         Ok(())

@@ -48,7 +48,7 @@ impl AsyncTestContext for Context {
         let dbus = test::dbus::connection().await.unwrap();
 
         let questions = question::start(events_tx.clone()).await.unwrap();
-        let manager = start_service(events_tx, dbus).await;
+        let (manager, _) = start_service(events_tx, dbus).await;
         let profile = profile_service().await;
 
         let service = server_with_state(ServerState::new(manager, questions), profile)
