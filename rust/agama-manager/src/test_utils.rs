@@ -43,7 +43,6 @@ use std::path::PathBuf;
 /// change the configuration and use the rest of the handlers to inspect the resulting state.
 #[derive(Clone)]
 pub struct TestServices {
-    pub manager: Handler<Service>,
     pub bootloader: Handler<bootloader::Service>,
     pub hostname: Handler<hostname::Service>,
     pub iscsi: Handler<iscsi::Service>,
@@ -62,12 +61,12 @@ pub struct TestServices {
 }
 
 /// Starts a testing manager service.
-pub async fn start_service(events: event::Sender, dbus: zbus::Connection) -> Handler<Service> {
-    start_services(events, dbus).await.manager
-}
-
-/// Starts a testing manager service and returns the handlers of all the services.
-pub async fn start_services(events: event::Sender, dbus: zbus::Connection) -> TestServices {
+///
+/// It returns the manager handler and the handlers of the rest of the services.
+pub async fn start_service(
+    events: event::Sender,
+    dbus: zbus::Connection,
+) -> (Handler<Service>, TestServices) {
     let fixtures = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../test/share");
     let issues = issue::Service::starter(events.clone()).start();
     let questions = question::start(events.clone()).await.unwrap();
@@ -120,8 +119,7 @@ pub async fn start_services(events: event::Sender, dbus: zbus::Connection) -> Te
         .await
         .expect("Could not spawn a testing manager service");
 
-    TestServices {
-        manager,
+    let services = TestServices {
         bootloader,
         hostname,
         iscsi,
@@ -135,5 +133,7 @@ pub async fn start_services(events: event::Sender, dbus: zbus::Connection) -> Te
         issues,
         progress,
         questions,
-    }
+    };
+
+    (manager, services)
 }

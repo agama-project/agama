@@ -135,9 +135,9 @@ mod test {
                 }
             });
 
-            let services = test_utils::start_services(events_tx.clone(), dbus).await;
+            let (handler, services) = test_utils::start_service(events_tx.clone(), dbus).await;
             Context {
-                handler: services.manager.clone(),
+                handler,
                 services,
                 events: events_tx,
             }
