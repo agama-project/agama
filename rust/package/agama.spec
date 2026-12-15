@@ -32,7 +32,7 @@ BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: libzypp-devel
-%ifnarch %ix86 s390 armv6 armv7
+%ifnarch %ix86 s390 %arm32
 BuildRequires: libsuseconnect
 %endif
 
