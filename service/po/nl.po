@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 12:57+0000\n"
-"PO-Revision-Date: 2025-07-02 06:59+0000\n"
-"Last-Translator: Natasha Ament <stacheldrahtje@gmail.com>\n"
+"POT-Creation-Date: 2026-12-11 14:58+0000\n"
+"PO-Revision-Date: 2026-12-11 21:11+0000\n"
+"Last-Translator: Natasha Ament <stacheldrahtje@ament-teusink.eu>\n"
 "Language-Team: Dutch <https://l10n.opensuse.org/projects/agama/agama-service-"
 "master/nl/>\n"
 "Language: nl\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #. Keep in sync with real Yast2::Popup
 #. at first construct agama question to display.
@@ -198,8 +198,7 @@ msgstr ""
 #: service/lib/agama/storage/config_checkers/encryption.rb:95
 #, fuzzy, perl-brace-format
 msgid "%{crypt_method} is not available in this system."
-msgstr ""
-"Encryptie methode '%{crypt_method}' is niet beschikbaar op dit systeem."
+msgstr "Encryptie methode '%{crypt_method}' is niet beschikbaar op dit systeem."
 
 #. TRANSLATORS: %{crypt_method} is the identifier of the method to encrypt the device
 #. (e.g., "luks1", "random swap").
@@ -231,8 +230,7 @@ msgstr "Ontbrekend bestandssysteem voor '%s'"
 #: service/lib/agama/storage/config_checkers/filesystem.rb:98
 #, perl-brace-format
 msgid "The file system type '%{filesystem}' is not suitable for '%{path}'"
-msgstr ""
-"Het bestandssysteemtype '%{filesystem}' is niet geschikt voor '%{path}'"
+msgstr "Het bestandssysteemtype '%{filesystem}' is niet geschikt voor '%{path}'"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "pv1").
 #: service/lib/agama/storage/config_checkers/logical_volume.rb:100
@@ -493,21 +491,15 @@ msgstr ""
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
 #: service/lib/agama/storage/device_shrinking.rb:157
-msgid ""
-"Neither a file system nor a storage system was detected on the device. In "
-"case the device does contain a file system or a storage system that is not "
-"supported, resizing will most likely cause data loss."
+msgid "No content was detected on the device."
 msgstr ""
-"Er is geen bestandssysteem of opslag systeem gedetecteerd op het apparaat. "
-"In het geval dat het apparaat wel een bestandssysteem of opslagsysteem dat "
-"niet wordt ondersteund, zal het aanpassen van de grootte zeer waarschijnlijk "
-"leiden tot gegevensverlies."
 
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:168
-msgid "Shrinking is not supported by this device"
+#: service/lib/agama/storage/device_shrinking.rb:166
+#, fuzzy
+msgid "Shrinking is not supported by this device."
 msgstr "Verkleinen wordt niet ondersteund door dit apparaat"
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
@@ -614,6 +606,16 @@ msgstr "Het opstart apparaat kan niet automatisch worden geselecteerd"
 #, fuzzy, c-format
 msgid "The zFCP device %s cannot be deactivated"
 msgstr "Het opstart apparaat kan niet automatisch worden geselecteerd"
+
+#~ msgid ""
+#~ "Neither a file system nor a storage system was detected on the device. In "
+#~ "case the device does contain a file system or a storage system that is "
+#~ "not supported, resizing will most likely cause data loss."
+#~ msgstr ""
+#~ "Er is geen bestandssysteem of opslag systeem gedetecteerd op het "
+#~ "apparaat. In het geval dat het apparaat wel een bestandssysteem of "
+#~ "opslagsysteem dat niet wordt ondersteund, zal het aanpassen van de "
+#~ "grootte zeer waarschijnlijk leiden tot gegevensverlies."
 
 #, perl-brace-format
 #~ msgid "Found unsupported elements in the AutoYaST profile: %{keys}."
