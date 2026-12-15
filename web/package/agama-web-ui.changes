@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 15 17:39:57 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Keep buttons that wait for something focusable: the install
+  button, the device selectors' confirm, the storage add device
+  item, unavailable question actions and the product selection
+  submit (gh#agama-project/agama#4412).
+
+-------------------------------------------------------------------
 Tue Dec 15 08:19:30 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Go up to the storage or network page after saving one of their
