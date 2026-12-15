@@ -150,16 +150,33 @@ function keepInView(flyout: HTMLElement) {
  *   item.
  * - A checked item only gets a check icon; exclusive choices are radio items
  *   that say whether they are checked.
+ * - An item with a description takes its whole text as its name; it is named
+ *   by its title and described by its description instead, so assistive
+ *   technologies tell them apart (e.g. "Select another disk, dimmed, Already
+ *   using all available disks").
  *
  * @see https://www.w3.org/WAI/ARIA/apg/patterns/menubar/
  */
 function useMenuItemAria(
   ref: React.RefObject<HTMLElement>,
-  { hasFlyout, isChecked }: { hasFlyout: boolean; isChecked?: boolean },
+  {
+    hasFlyout,
+    isChecked,
+    labelId,
+    descriptionId,
+  }: { hasFlyout: boolean; isChecked?: boolean; labelId?: string; descriptionId?: string },
 ) {
   useEffect(() => {
     const item = ref.current;
     if (!item) return;
+
+    if (labelId && descriptionId) {
+      item.setAttribute("aria-labelledby", labelId);
+      item.setAttribute("aria-describedby", descriptionId);
+    } else {
+      item.removeAttribute("aria-labelledby");
+      item.removeAttribute("aria-describedby");
+    }
 
     if (isChecked !== undefined) {
       item.setAttribute("role", "menuitemradio");
@@ -191,7 +208,7 @@ function useMenuItemAria(
       observer.disconnect();
       sizes?.disconnect();
     };
-  }, [ref, hasFlyout, isChecked]);
+  }, [ref, hasFlyout, isChecked, labelId, descriptionId]);
 }
 
 export function MenuButtonItem({
@@ -203,6 +220,7 @@ export function MenuButtonItem({
   children,
   to,
   keepQuery,
+  description,
   ...props
 }: React.PropsWithChildren<MenuButtonItemProps>): React.ReactNode {
   const itemId = useId();
@@ -212,7 +230,18 @@ export function MenuButtonItem({
 
   const innerRef = useRef<HTMLAnchorElement | HTMLButtonElement>(null);
   const hasFlyout = flyoutItems.length > 0;
-  useMenuItemAria(innerRef, { hasFlyout, isChecked });
+  /* An explicit label wins, as aria-labelledby would override it. */
+  const isDescribed = description != null && !props["aria-label"];
+  const labelId = isDescribed ? `${itemId}-label` : undefined;
+  const descriptionId = isDescribed ? `${itemId}-description` : undefined;
+  useMenuItemAria(innerRef, { hasFlyout, isChecked, labelId, descriptionId });
+
+  /* Inline wrappers, only to point at the title and the description. */
+  const content = isDescribed ? <span id={labelId}>{children}</span> : children;
+  const itemProps = {
+    ...props,
+    description: isDescribed ? <span id={descriptionId}>{description}</span> : description,
+  };
 
   const onDownClick = (event) => {
     event.stopPropagation();
@@ -224,7 +253,7 @@ export function MenuButtonItem({
       <MenuItem
         itemId={itemId}
         ref={innerRef}
-        {...props}
+        {...itemProps}
         /* Opens the fly-out rather than choosing anything, so the menu stays
            open. */
         onClick={(event) => event.stopPropagation()}
@@ -238,7 +267,7 @@ export function MenuButtonItem({
           </Menu>
         }
       >
-        {children}
+        {content}
       </MenuItem>
     );
   }
@@ -253,16 +282,17 @@ export function MenuButtonItem({
           onClick && onClick();
           to && navigate({ pathname: to, search: keepQuery ? location.search : "" });
         }}
-        {...props}
+        {...itemProps}
       >
-        {children}
+        {content}
       </MenuItem>
     );
   }
   return (
     <MenuItem
       itemId={itemId}
-      {...props}
+      ref={innerRef}
+      {...itemProps}
       onClick={onDownClick}
       direction="down"
       drilldownMenu={
@@ -279,7 +309,7 @@ export function MenuButtonItem({
         </DrilldownMenu>
       }
     >
-      {children}
+      {content}
     </MenuItem>
   );
 }
