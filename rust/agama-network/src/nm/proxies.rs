@@ -423,6 +423,14 @@ pub trait Device {
     /// GetAppliedConnection method
     fn get_applied_connection(&self, flags: u32) -> zbus::Result<(OwnedNestedHash, u64)>;
 
+    /// StateChanged signal
+    ///
+    /// Unlike the StateReason property, it is emitted for every transition, so the reason of a
+    /// short-lived state (e.g. "failed") is not lost.
+    #[zbus(signal, name = "StateChanged")]
+    fn device_state_changed(&self, new_state: u32, old_state: u32, reason: u32)
+        -> zbus::Result<()>;
+
     /// Reapply method
     fn reapply(
         &self,
