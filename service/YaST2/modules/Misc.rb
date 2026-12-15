@@ -32,66 +32,10 @@ require "yast"
 module Yast
   class MiscClass < Module
     def main
-      Yast.import "UI"
-
-      Yast.import "Mode"
-
       # Message after finishing installation and before the system
       # boots for the first time.
       #
       @boot_msg = ""
-    end
-
-    # @param [String] first  string  name of first file to try
-    # @param [String] second  string  name of second file to try
-    # @return  [Object]  content of file
-    #
-    # try to read first file, if it doesn't exist, read second
-    # files must reside below /usr/lib/YaST2
-    # files must have ycp syntax
-
-    # @param [Hash] hardware_entry  map  map of .probe entry
-    # @return  [String]  vendor and device name
-    #
-    # common function to extract 'name' of hardware
-
-    # @param [Hash] lmap  map  map of language codes and translations
-    #        e.g. $[ "default" : "Defaultstring", "de" : "German....", ...]
-    # @param [String] lang  string  language as ISO code, either 2 chars (de)
-    #        or 5 chars (de_DE)
-    # @return  [String]    translation
-    #
-    # Define a macro that looks up a localized string in a language map
-    # of the form $[ "default" : "Defaultstring", "de" : "German....", ...]
-
-    # SysconfigWrite()
-    # @param [Yast::Path] level  path behind .sysconfig for all values
-    # @param [Array<Array>] values  list of [ .NAME, value] lists
-    #
-    # @return [Boolean]    false if SCR::Write reported error
-    #
-    # write list of sysyconfig entries via rcconfig agent
-
-    def SysconfigWrite(level, values)
-      values = deep_copy(values)
-      result = true
-      level = if level == path(".")
-        path(".sysconfig")
-      else
-        Ops.add(path(".sysconfig"), level)
-      end
-
-      Builtins.foreach(values) do |entry|
-        if Builtins.size(entry) != 2
-          Builtins.y2error("bad entry in rc_write()")
-        elsif !SCR.Write(
-          Ops.add(level, Ops.get_path(entry, 0, path("."))),
-          Ops.get_string(entry, 1, "")
-        )
-          result = false
-        end
-      end
-      result
     end
 
     # MergeOptions
@@ -181,7 +125,6 @@ module Yast
     end
 
     publish variable: :boot_msg, type: "string"
-    publish function: :SysconfigWrite, type: "boolean (path, list <list>)"
     publish function: :SplitOptions, type: "map (string, map)"
     publish function: :SysconfigRead, type: "string (path, string)"
     publish function: :CustomSysconfigRead, type: "string (string, string, string)"
