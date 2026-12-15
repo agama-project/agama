@@ -76,9 +76,9 @@ module Bootloader
                                  "Error output: %{stderr}"
                                ), command: e.commands.inspect, stderr: e.stderr)
         if Yast::Stage.initial && Yast::Mode.update
-          Yast::Report.Warning(error_message)
+          log.warn(error_message)
         else
-          Yast::Report.Error(error_message)
+          log.error(error_message)
         end
       end
       return [] if output.nil?
