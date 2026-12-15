@@ -114,15 +114,15 @@ describe Y2Storage::Clients::InstPrepdisk do
       allow(Yast::FileUtils).to receive(:Exists).and_return(true)
     end
 
-    it "Does not show a warning dialog if the mount was successful" do
+    it "does not log a warning if the mount was successful" do
       allow(Yast::SCR).to receive(:Execute).and_return(true)
-      expect(Yast::Report).not_to receive(:Warning)
+      expect(client.log).not_to receive(:warn)
       client.send(:mount_in_target, "/proc", "proc", "")
     end
 
-    it "Shows a warning dialog if the mount failed" do
+    it "logs a warning if the mount failed" do
       allow(Yast::SCR).to receive(:Execute).and_return(false)
-      expect(Yast::Report).to receive(:Warning)
+      expect(client.log).to receive(:warn).with("Could not mount /proc")
       client.send(:mount_in_target, "/proc", "proc", "")
     end
   end
