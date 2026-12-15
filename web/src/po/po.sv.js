@@ -180,6 +180,9 @@ export default {
   "(optional)": [
     "(valfritt)"
   ],
+  "(port of %s)": [
+    "(port av %s)"
+  ],
   "(step %s of %s)": [
     "(steg %s av %s)"
   ],
@@ -193,26 +196,8 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A %1$s of %2$s will be created for %3$s if possible": [
-    "En %1$s av %2$s kommer att skapas för %3$s om möjligt"
-  ],
-  "A %1$s of at least %2$s will be created for %3$s if possible": [
-    "En %1$s på minst %2$s kommer att skapas för %3$s om möjligt"
-  ],
-  "A %1$s with a size between %2$s and %3$s will be created for %4$s if possible": [
-    "En %1$s med en storlek mellan %2$s och %3$s kommer att skapas för %4$s om möjligt"
-  ],
   "A file system will be used for the whole device": [
     "Ett filsystem kommer att användas för hela enheten"
-  ],
-  "A generic minimum size of %1$s will be used for the new %2$s": [
-    "En generisk minimistorlek av%1$s kommer att användas för den nya %2$s"
-  ],
-  "A generic size of %1$s will be used for the new %2$s": [
-    "En generisk storlek av %1$s kommer att användas för den nya %2$s"
-  ],
-  "A generic size range between %1$s and %2$s will be used for the new %3$s": [
-    "Ett generiskt storleksintervall mellan %1$s och %2$s kommer att användas för den nya %3$s"
   ],
   "A logical volume may be deleted": [
     "En logisk volym kan tas bort"
@@ -242,6 +227,9 @@ export default {
   ],
   "Accept": [
     "Acceptera"
+  ],
+  "Accepted licenses": [
+    "Accepterade licenser"
   ],
   "Action": [
     "Åtgärd"
@@ -355,9 +343,6 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Alla tillgängliga zFCP-styrenheter är redan aktiverade."
   ],
-  "Allow growing": [
-    "Tillåt växande"
-  ],
   "Allow shrinking": [
     "Tillåt krympning"
   ],
@@ -458,15 +443,6 @@ export default {
   ],
   "Back": [
     "Bakåt"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of %2$s will be planned for %3$s": [
-    "Baserat på mängden RAM i systemet, kommer en %1$s av %2$s att planeras för %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s of at least %2$s will be planned for %3$s": [
-    "Baserat på mängden RAM i systemet, kommer en %1$s på minst %2$s att planeras för %3$s"
-  ],
-  "Based on the amount of RAM in the system, a %1$s with a size between %2$s and %3$s will be planned for %4$s": [
-    "Baserat på mängden RAM i systemet, kommer en %1$s med en storlek mellan %2$s och %3$s att planeras för %4$s"
   ],
   "Based on the mount point": [
     "Baserat på monteringspunkt"
@@ -668,11 +644,13 @@ export default {
     "Välj ett läge"
   ],
   "Choose a product": [
-    "Välj en produkt",
-    "Välj från %d tillgängliga produkter"
+    "Välj en produkt"
   ],
   "Choose a volume group to define logical volumes": [
     "Välj en volymgrupp för att definera dess logiska volymer"
+  ],
+  "Choose from %d available products": [
+    "Välj från %d tillgängliga produkter"
   ],
   "Choose whether to enable the root account.": [
     "Välj huruvida du vill aktivera root-kontot."
@@ -816,6 +794,9 @@ export default {
   "Contrast": [
     "Kontrast"
   ],
+  "Controller": [
+    "Styrenhet"
+  ],
   "Copy to the clipboard": [
     "Kopiera till urklipp"
   ],
@@ -918,9 +899,6 @@ export default {
   "Default selection": [
     "Standard val"
   ],
-  "Define a custom size": [
-    "Definiera en anpassad storlek"
-  ],
   "Define a new LVM on the disk": [
     "Definiera en ny LVM på disken"
   ],
@@ -989,9 +967,6 @@ export default {
   ],
   "Discard changes": [
     "Förkasta ändringar"
-  ],
-  "Discard the maximum size and continue with simplified configuration": [
-    "Kassera den maximala storleken och fortsätt med förenklad konfiguration"
   ],
   "Disconnect": [
     "Koppla ifrån"
@@ -1362,6 +1337,9 @@ export default {
   "Hostnames, IP addresses, or fully qualified domain names (FQDNs). E.g., pool.ntp.org": [
     "Värdnamn, IP-adresser eller fullständigt kvalificerade domännamn (FQDN). T.ex. pool.ntp.org"
   ],
+  "I have read and accept the %s": [
+    "Jag har läst och accepterar %s"
+  ],
   "I have read and accept the [license] for %s": [
     "Jag har läst och accepterar [licensen] för %s"
   ],
@@ -1419,7 +1397,7 @@ export default {
   "If unsure, cancel and review [storage] settings.": [
     "Om du är osäker, avbryt och granska inställningarna för [lagring]."
   ],
-  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernels command-line": [
+  "If you want to disable this check, please specify \"inst.ay_check=0\" at kernel's command-line": [
     "Om du vill inaktivera den här kontrollen, ange \"inst.ay_check=0\" på kärnans kommandorad"
   ],
   "Includes %1$d additional pattern. Requires %2$s": [
@@ -1620,9 +1598,6 @@ export default {
   ],
   "Language and region": [
     "Språk och region"
-  ],
-  "Let the installer propose a sensible size": [
-    "Låt installationsprogrammet föreslå en vettig storlek"
   ],
   "Let the installer set the size": [
     "Låt installationsprogrammet ställa in storleken"
@@ -1889,6 +1864,9 @@ export default {
   ],
   "No DASD devices found in this machine.": [
     "Inga DASD-enheter hittades i den här maskinen."
+  ],
+  "No IP configuration for this protocol": [
+    "Ingen IP-konfiguration för detta protokoll"
   ],
   "No LVM volume groups are available for selection.": [
     "Inga LVM-volymgrupper är tillgängliga för val."
@@ -2603,9 +2581,6 @@ export default {
   "Size": [
     "Storlek"
   ],
-  "Size modes": [
-    "Storlekslägen"
-  ],
   "Skip to content": [
     "Hoppa till innehåll"
   ],
@@ -2790,15 +2765,6 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "Den nuvarande konfigurationen kommer att kasseras för att tillämpa standardinställningarna för den nya produkten."
   ],
-  "The current configuration will result in an attempt to create a %1$s of %2$s.": [
-    "Den nuvarande konfigurationen kommer att resultera i ett försök att skapa en %1$s på %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s of at least %2$s.": [
-    "Den nuvarande konfigurationen kommer att resultera i ett försök att skapa en %1$s på minst %2$s."
-  ],
-  "The current configuration will result in an attempt to create a %1$s with a size between %2$s and %3$s.": [
-    "Den nuvarande konfigurationen kommer att resultera i ett försök att skapa en %1$s med en storlek mellan %2$s och %3$s."
-  ],
   "The current file system will be mounted at %s": [
     "Det nuvarande filsystemet kommer att monteras på %s"
   ],
@@ -2860,9 +2826,6 @@ export default {
   "The file %s contains a record of the installer activity so far, useful to diagnose installation issues.": [
     "filen %s innehåller en registrering av installationsprogrammets aktivitet hittills, användbar för att diagnostisera installationsproblem."
   ],
-  "The final size can be bigger in order to fill the extra free space.": [
-    "Den slutliga storleken kan bli större för att fylla det extra fria utrymmet."
-  ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Det sista steget för att konfigurera Trusted Platform Module (TPM) för att automatiskt öppna krypterade enheter kommer att ske under den första uppstarten av det nya systemet. För att det ska fungera måste maskinen startas direkt till den nya uppstartshanteraren."
   ],
@@ -2911,42 +2874,6 @@ export default {
   ],
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Produkten hittades inte i förrådet så det är inte möjligt att fortsätta med installationen."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of a separate file system for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på mängden RAM i systemet och förekomsten av ett separat filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system and the presence of separate file systems for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på mängden RAM i systemet och förekomsten av separata filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på mängden RAM i systemet, användningen av Btrfs-ögonblicksavbilder och förekomsten av ett separat filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på mängden RAM i systemet, användningen av Btrfs-ögonblicksavbilder och förekomsten av separata filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of a separate file system for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på närvaron av ett separat filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the presence of separate file systems for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på närvaron av separata filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of a separate file system for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på användningen av Btrfs-ögonblicksavbilder och närvaron av ett separat filsystem för %2$s."
-  ],
-  "The size for %1$s will be dynamically adjusted based on the usage of Btrfs snapshots and the presence of separate file systems for %2$s.": [
-    "Storleken för %1$s kommer att justeras dynamiskt baserat på användningen av Btrfs-ögonblicksavbilder och förekomsten av separata filsystem för %2$s."
-  ],
-  "The size for %s will be dynamically adjusted based on the amount of RAM in the system and the usage of Btrfs snapshots.": [
-    "Storleken för %s kommer att justeras dynamiskt baserat på mängden RAM i systemet och användningen av Btrfs-ögonblicksavbilder."
-  ],
-  "The size for %s will be dynamically adjusted based on the usage of Btrfs snapshots.": [
-    "Storleken för %s kommer att justeras dynamiskt baserat på användningen av Btrfs-ögonblicksavbilder."
-  ],
-  "The size is configured as a range between %s and %s, but this interface cannot handle ranges with a given max size.": [
-    "Storleken är konfigurerad som ett intervall mellan %s och %s, men det här gränssnittet kan inte hantera intervall med en given maxstorlek."
-  ],
-  "The size must be a number followed by a unit of the form GiB (power of 2) or GB (power of 10).": [
-    "Storleken måste vara ett tal följt av en enhet av formen GiB (potens 2) eller GB (potens 10)."
   ],
   "The software selection could not be loaded.": [
     "Programvalet kunde inte laddas."
@@ -3098,7 +3025,7 @@ export default {
     "Avmarkera eller aktivera dem och försök igen."
   ],
   "Unsupported AutoYaST elements": [
-    "Ostödda AutoYaST-element"
+    "AutoYaST element som inte stöds"
   ],
   "Unused space": [
     "Oanvänt utrymme"
@@ -3275,9 +3202,6 @@ export default {
   "Using %s keyboard layout": [
     "Använder %s tangentbordslayout"
   ],
-  "Using [%s] keyboard layout": [
-    "Använder [%s] tangentbordslayout"
-  ],
   "Using a hashed password.": [
     "Använder ett hashat lösenord."
   ],
@@ -3398,9 +3322,6 @@ export default {
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] är på"
   ],
-  "approx. %s": [
-    "cirka. %s"
-  ],
   "at least %s": [
     "åtminstone %s"
   ],
@@ -3418,12 +3339,6 @@ export default {
   ],
   "immutable Btrfs": [
     "oföränderlig Btrfs"
-  ],
-  "logical volume": [
-    "logisk volym"
-  ],
-  "partition": [
-    "partition"
   ],
   "reset to defaults": [
     "återställ till standard"
