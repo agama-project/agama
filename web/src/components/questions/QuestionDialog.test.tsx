@@ -141,8 +141,8 @@ describe("QuestionDialog", () => {
     expect(question.answer).toEqual({ action: "proceed", value: "something" });
   });
 
-  it("renders disabled the actions the user cannot pick yet", () => {
-    installerRender(
+  it("keeps reachable but inert the actions the user cannot pick yet", async () => {
+    const { user } = installerRender(
       <QuestionDialog
         question={question}
         answerCallback={answerFn}
@@ -153,8 +153,11 @@ describe("QuestionDialog", () => {
       </QuestionDialog>,
     );
 
-    expect(screen.getByRole("button", { name: "Proceed" })).toHaveAttribute("disabled");
-    expect(screen.getByRole("button", { name: "Cancel" })).not.toHaveAttribute("disabled");
+    const proceed = screen.getByRole("button", { name: "Proceed" });
+    expect(proceed).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("button", { name: "Cancel" })).not.toHaveAttribute("aria-disabled");
+    await user.click(proceed);
+    expect(answerFn).not.toHaveBeenCalled();
   });
 
   describe("when the body renders a form", () => {
@@ -183,6 +186,15 @@ describe("QuestionDialog", () => {
 
       expect(question.answer).toEqual({ action: "proceed", value: "typed" });
       expect(answerFn).toHaveBeenCalledWith(question);
+    });
+
+    it("does not answer the question when the disabled primary action is clicked", async () => {
+      const { user } = renderQuestionWithForm(["proceed"]);
+
+      await user.click(screen.getByRole("button", { name: "Proceed" }));
+
+      expect(question.answer).toBeUndefined();
+      expect(answerFn).not.toHaveBeenCalled();
     });
 
     it("does not answer the question when the primary action is disabled", async () => {
