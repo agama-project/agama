@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:56:53 UTC 2026 - Michal Filka <mfilka@suse.com>
+
+- Version 26
+
+-------------------------------------------------------------------
 Tue Dec 15 16:12:16 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
 
 - Fix "agama" spec file to build on 32 bits ARM CPUs without
