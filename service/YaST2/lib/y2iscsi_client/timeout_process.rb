@@ -5,14 +5,13 @@
 require "yast"
 require "yast2/execute"
 
-Yast.import "Popup"
-
 # Namespace for the YaST2 iSCSI client
 module Y2IscsiClient
   # Runner class that execute command with given timeout
   module TimeoutProcess
     include Yast::I18n
     extend Yast::I18n
+    extend Yast::Logger
 
     # @param [Array<String>] command as list of arguments
     # @param [Integer] seconds timeout for command
@@ -33,10 +32,10 @@ module Y2IscsiClient
       case exit_status
       when 0 then [true, output]
       when 124, (128 + 9)
-        Yast::Popup.Error(_("Command timed out")) unless silent
+        log.error(_("Command timed out")) unless silent
         [false, output]
       else
-        Yast::Popup.Error(stderr) unless silent
+        log.error(stderr) unless silent
         [false, output]
       end
     end
