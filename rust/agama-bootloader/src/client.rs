@@ -66,6 +66,10 @@ pub trait BootloaderClient {
         id: String,
         value: String,
     ) -> ClientResult<BoxFuture<Result<(), Error>>>;
+    /// Gets the value of an extra kernel arg, if set.
+    ///
+    /// * `id`: identifier of the kernel argument.
+    async fn get_kernel_arg(&self, id: &str) -> ClientResult<Option<String>>;
 }
 
 // full config used on dbus which beside public config passes
@@ -152,5 +156,9 @@ impl BootloaderClient for Client {
     ) -> ClientResult<BoxFuture<Result<(), Error>>> {
         self.full_config.kernel_args.insert(id, value);
         self.send_config().await
+    }
+
+    async fn get_kernel_arg(&self, id: &str) -> ClientResult<Option<String>> {
+        Ok(self.full_config.kernel_args.get(id).cloned())
     }
 }
