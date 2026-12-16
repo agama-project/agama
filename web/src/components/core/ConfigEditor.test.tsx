@@ -21,8 +21,8 @@
  */
 
 import React from "react";
-import { fireEvent, screen, waitFor } from "@testing-library/react";
-import ConfigEditor from "./ConfigEditor";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import ConfigEditor, { ConfigEditorHandle } from "./ConfigEditor";
 import { plainRender } from "~/test-utils";
 
 const mockIsoTimestamp = jest.fn();
@@ -424,9 +424,15 @@ describe("ConfigEditor", () => {
         text: () => Promise.resolve(JSON.stringify(config)),
       } as Response);
 
+    const onOutdatedChange = jest.fn();
+    const editorRef = React.createRef<ConfigEditorHandle>();
+
     const renderLoaded = async (onChange?: (code: string) => void) => {
+      onOutdatedChange.mockClear();
       mockServerConfig(mockConfig);
-      const result = plainRender(<ConfigEditor onChange={onChange} />);
+      const result = plainRender(
+        <ConfigEditor ref={editorRef} onChange={onChange} onOutdatedChange={onOutdatedChange} />,
+      );
       await screen.findByLabelText("Configuration code");
       await waitFor(() => expect(mockEventHandler).toBeDefined());
       return result;
@@ -445,7 +451,7 @@ describe("ConfigEditor", () => {
           expect(screen.getByLabelText("Configuration code").textContent).toBe(newFormatted),
         );
         expect(onChange).toHaveBeenLastCalledWith(newFormatted);
-        expect(screen.queryByText(/changed outside of this editor/)).toBeNull();
+        expect(onOutdatedChange).not.toHaveBeenCalledWith(true);
       },
     );
 
@@ -457,7 +463,7 @@ describe("ConfigEditor", () => {
       mockEventHandler?.({ type: "ProposalChanged", scope: "l10n" });
       await waitFor(() => expect(fetchSpy.mock.calls.length).toBeGreaterThan(2));
 
-      expect(screen.queryByText(/changed outside of this editor/)).toBeNull();
+      expect(onOutdatedChange).not.toHaveBeenCalledWith(true);
       expect(screen.getByLabelText("Configuration code").textContent).toBe(
         '{"software":{"product":"Updated"}}',
       );
@@ -478,7 +484,7 @@ describe("ConfigEditor", () => {
       );
     });
 
-    it("keeps the user changes and offers reloading if the content was modified", async () => {
+    it("keeps the user changes and reports the outdated content if it was modified", async () => {
       const onChange = jest.fn();
       const { user } = await renderLoaded(onChange);
       await user.click(screen.getByRole("button", { name: "Update code" }));
@@ -486,29 +492,29 @@ describe("ConfigEditor", () => {
       mockServerConfig(newConfig);
       mockEventHandler?.({ type: "ConfigChanged", scope: "software" });
 
-      await screen.findByText(/changed outside of this editor/);
+      await waitFor(() => expect(onOutdatedChange).toHaveBeenLastCalledWith(true));
       expect(screen.getByLabelText("Configuration code").textContent).toBe(
         '{"software":{"product":"Updated"}}',
       );
 
-      await user.click(screen.getByRole("button", { name: "Reload it" }));
+      act(() => editorRef.current?.reload());
 
       expect(screen.getByLabelText("Configuration code").textContent).toBe(newFormatted);
       expect(onChange).toHaveBeenLastCalledWith(newFormatted);
-      expect(screen.queryByText(/changed outside of this editor/)).toBeNull();
+      expect(onOutdatedChange).toHaveBeenLastCalledWith(false);
     });
 
-    it("hides the warning when the server configuration goes back to the loaded one", async () => {
+    it("reports up to date content when the server configuration goes back to the loaded one", async () => {
       const { user } = await renderLoaded();
       await user.click(screen.getByRole("button", { name: "Update code" }));
 
       mockServerConfig(newConfig);
       mockEventHandler?.({ type: "ConfigChanged", scope: "software" });
-      await screen.findByText(/changed outside of this editor/);
+      await waitFor(() => expect(onOutdatedChange).toHaveBeenLastCalledWith(true));
 
       mockServerConfig(mockConfig);
       mockEventHandler?.({ type: "ConfigChanged", scope: "software" });
-      await waitFor(() => expect(screen.queryByText(/changed outside of this editor/)).toBeNull());
+      await waitFor(() => expect(onOutdatedChange).toHaveBeenLastCalledWith(false));
     });
   });
 });

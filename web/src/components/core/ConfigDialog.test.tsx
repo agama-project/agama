@@ -21,7 +21,7 @@
  */
 
 import React from "react";
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import ConfigDialog from "./ConfigDialog";
 import { plainRender } from "~/test-utils";
 
@@ -32,48 +32,67 @@ jest.mock("~/utils", () => ({
 }));
 
 // Monaco editor used in <ConfigEditor> is too heavy to render in tests
-jest.mock(
-  "~/components/core/ConfigEditor",
-  () =>
-    ({
-      onChange,
-      onValidationChange,
-    }: {
-      onChange?: (code: string) => void;
-      onValidationChange?: (isValid: boolean) => void;
-    }) => (
-      <div>
-        <div>ConfigEditor Mock</div>
-        <button
-          onClick={() => {
-            onChange?.('{"software":{"product":"Agama"}}');
-            onValidationChange?.(true);
-          }}
-          aria-label="Set Valid Config"
-        >
-          Set Valid
-        </button>
-        <button
-          onClick={() => {
-            onChange?.("{invalid-json}");
-            onValidationChange?.(false);
-          }}
-          aria-label="Set Invalid Config"
-        >
-          Set Invalid
-        </button>
-        <button
-          onClick={() => {
-            onChange?.('{"software":{"unknownProp":123}}');
-            onValidationChange?.(false);
-          }}
-          aria-label="Set Schema Invalid Config"
-        >
-          Set Schema Invalid
-        </button>
-      </div>
-    ),
-);
+const mockReload = jest.fn();
+jest.mock("~/components/core/ConfigEditor", () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { forwardRef, useImperativeHandle } = require("react");
+
+  return forwardRef(
+    (
+      {
+        onChange,
+        onValidationChange,
+        onOutdatedChange,
+      }: {
+        onChange?: (code: string) => void;
+        onValidationChange?: (isValid: boolean) => void;
+        onOutdatedChange?: (isOutdated: boolean) => void;
+      },
+      ref: React.Ref<unknown>,
+    ) => {
+      useImperativeHandle(ref, () => ({ reload: mockReload }));
+
+      return (
+        <div>
+          <div>ConfigEditor Mock</div>
+          <button
+            onClick={() => {
+              onChange?.('{"software":{"product":"Agama"}}');
+              onValidationChange?.(true);
+            }}
+            aria-label="Set Valid Config"
+          >
+            Set Valid
+          </button>
+          <button
+            onClick={() => {
+              onChange?.("{invalid-json}");
+              onValidationChange?.(false);
+            }}
+            aria-label="Set Invalid Config"
+          >
+            Set Invalid
+          </button>
+          <button
+            onClick={() => {
+              onChange?.('{"software":{"unknownProp":123}}');
+              onValidationChange?.(false);
+            }}
+            aria-label="Set Schema Invalid Config"
+          >
+            Set Schema Invalid
+          </button>
+          <button onClick={() => onOutdatedChange?.(true)} aria-label="Set Outdated">
+            Set Outdated
+          </button>
+          <button onClick={() => onOutdatedChange?.(false)} aria-label="Set Up To Date">
+            Set Up To Date
+          </button>
+        </div>
+      );
+    },
+  );
+});
 
 const mockPutConfig = jest.fn();
 jest.mock("~/api", () => ({
@@ -106,11 +125,17 @@ describe("ConfigDialog", () => {
     await screen.findByText("ConfigEditor Mock");
     const dialog = screen.getByRole("dialog", { name: "Configuration editor" });
 
+    expect(within(dialog).getAllByText(/All the installation settings/)).not.toHaveLength(0);
+
     await user.click(screen.getByRole("button", { name: "Maximize" }));
     expect(dialog).toHaveClass("agm-popup--maximized");
+    // the help texts are hidden to give more room to the editor
+    expect(within(dialog).queryByText(/All the installation settings/)).toBeNull();
+    expect(within(dialog).queryByText("Ctrl")).toBeNull();
 
     await user.click(screen.getByRole("button", { name: "Restore previous size" }));
     expect(dialog).not.toHaveClass("agm-popup--maximized");
+    within(dialog).getByText(/All the installation settings/);
   });
 
   it("shows the keyboard shortcuts of the editor as keys", async () => {
@@ -165,6 +190,25 @@ describe("ConfigDialog", () => {
 
     await user.click(screen.getByRole("button", { name: "Set Valid Config" }));
     expect(screen.queryByText("Fix the reported errors before applying.")).toBeNull();
+  });
+
+  it("shows the warnings next to the buttons in the dialog footer", async () => {
+    const { user } = renderConfigDialog();
+    await screen.findByText("ConfigEditor Mock");
+    const footer = screen.getByRole("button", { name: "Apply" }).parentElement as HTMLElement;
+    expect(within(footer).queryByText(/changed outside of this editor/)).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Set Schema Invalid Config" }));
+    expect(within(footer).getByText("Fix the reported errors before applying.")).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Set Outdated" }));
+    expect(within(footer).getByText(/changed outside of this editor/)).toBeVisible();
+
+    await user.click(within(footer).getByRole("button", { name: "Reload it" }));
+    expect(mockReload).toHaveBeenCalled();
+
+    await user.click(screen.getByRole("button", { name: "Set Up To Date" }));
+    expect(within(footer).queryByText(/changed outside of this editor/)).toBeNull();
   });
 
   it("applies valid config and closes dialog when Apply is clicked", async () => {

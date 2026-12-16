@@ -20,15 +20,13 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { Button, ExpandableSection, Spinner, Stack, StackItem } from "@patternfly/react-core";
 import { CodeEditor, CodeEditorControl, Language } from "@patternfly/react-code-editor";
 import FolderOpenIcon from "@patternfly/react-icons/dist/esm/icons/rh-ui-folder-open-icon";
 import * as monaco from "monaco-editor";
 import { loader } from "@monaco-editor/react";
 import { useInstallerClient } from "~/hooks/use-installer-client";
-import Interpolate from "~/components/core/Interpolate";
-import SmallWarning from "~/components/core/SmallWarning";
 import { useAppearance } from "~/context/appearance";
 import { ROOT } from "~/routes/paths";
 import { isoTimestamp } from "~/utils";
@@ -79,6 +77,18 @@ export type ConfigEditorProps = {
   onValidationChange?: (isValid: boolean) => void;
   /** Height of the editor, use "100%" to fill the available room */
   height?: string;
+  /**
+   * Called with `true` when the configuration was changed on the server while
+   * the user has unsaved changes in the editor (so it was not reloaded), and
+   * with `false` when that is no longer the case.
+   */
+  onOutdatedChange?: (isOutdated: boolean) => void;
+};
+
+/** Actions the editor offers to its parent component. */
+export type ConfigEditorHandle = {
+  /** Replaces the editor content with the newer configuration from the server. */
+  reload: () => void;
 };
 
 /**
@@ -99,11 +109,10 @@ const CONFIG_EVENTS = ["ConfigChanged", "ProposalChanged"];
  * Component showing the installation configuration in JSON format, with
  * options to copy, download, and edit the content with schema validation.
  */
-export default function Editor({
-  onChange,
-  onValidationChange,
-  height = "360px",
-}: ConfigEditorProps) {
+export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor(
+  { onChange, onValidationChange, height = "360px", onOutdatedChange },
+  ref,
+) {
   const { isDark } = useAppearance();
   const [config, setConfig] = useState<string | undefined>(undefined);
   const [schema, setSchema] = useState<object | null>(null);
@@ -216,6 +225,15 @@ export default function Editor({
     onChangeRef.current?.(pendingConfig);
     setPendingConfig(undefined);
   };
+
+  useImperativeHandle(ref, () => ({ reload: reloadConfig }));
+
+  const onOutdatedChangeRef = useRef(onOutdatedChange);
+  onOutdatedChangeRef.current = onOutdatedChange;
+  const isOutdated = pendingConfig !== undefined;
+  useEffect(() => {
+    onOutdatedChangeRef.current?.(isOutdated);
+  }, [isOutdated]);
 
   useEffect(() => {
     if (monacoInstance && schema) {
@@ -438,23 +456,6 @@ export default function Editor({
           </Stack>
         </ExpandableSection>
       )}
-      {pendingConfig !== undefined && (
-        <SmallWarning
-          text={
-            <Interpolate
-              sentence={_(
-                "The configuration was changed outside of this editor. [Reload it] to discard your changes.",
-              )}
-            >
-              {(text) => (
-                <Button variant="link" isInline onClick={reloadConfig}>
-                  {text}
-                </Button>
-              )}
-            </Interpolate>
-          }
-        />
-      )}
     </>
   );
-}
+});

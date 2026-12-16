@@ -20,22 +20,25 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { Suspense, useMemo, useState } from "react";
+import React, { Suspense, useMemo, useRef, useState } from "react";
 import {
   Alert,
   Bullseye,
+  Button,
   CodeBlock,
-  Content,
   ExpandableSection,
   Flex,
   Spinner,
 } from "@patternfly/react-core";
 import Popup from "~/components/core/Popup";
+import Interpolate from "~/components/core/Interpolate";
+import Text from "~/components/core/Text";
 import SmallWarning from "~/components/core/SmallWarning";
 import { keyNames, withKeys } from "~/components/core/keys";
 import { _ } from "~/i18n";
 import { putConfig } from "~/api";
 import type { AxiosError } from "axios";
+import type { ConfigEditorHandle } from "~/components/core/ConfigEditor";
 
 type ConfigDialogProps = {
   onClose: () => void;
@@ -73,6 +76,8 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
   const [isApplying, setIsApplying] = useState(false);
   const [isSchemaValid, setIsSchemaValid] = useState(true);
   const [isMaximized, setIsMaximized] = useState(false);
+  const [isOutdated, setIsOutdated] = useState(false);
+  const editorRef = useRef<ConfigEditorHandle>(null);
 
   const { ctrl, shift, space } = keyNames();
 
@@ -160,28 +165,57 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
             {_("Apply")}
           </Popup.PrimaryAction>
           <Popup.SecondaryAction onClick={onClose}>{_("Close")}</Popup.SecondaryAction>
+          {(!isSchemaValid || isOutdated) && (
+            <Flex direction={{ default: "column" }} gap={{ default: "gapXs" }}>
+              {!isSchemaValid && (
+                <SmallWarning text={_("Fix the reported errors before applying.")} />
+              )}
+              {isOutdated && (
+                <SmallWarning
+                  text={
+                    <Interpolate
+                      sentence={_(
+                        "The configuration was changed outside of this editor. [Reload it] to discard your changes.",
+                      )}
+                    >
+                      {(text) => (
+                        <Button variant="link" isInline onClick={() => editorRef.current?.reload()}>
+                          {text}
+                        </Button>
+                      )}
+                    </Interpolate>
+                  }
+                />
+              )}
+            </Flex>
+          )}
         </>
       }
     >
       <Flex direction={{ default: "column" }} gap={{ default: "gapSm" }}>
-        <Content component="p">
-          {_(
-            "All the installation settings in one place, in the profile format used for unattended installations. Includes options the other screens do not offer, without their guidance. Applying replaces the current settings.",
-          )}
-        </Content>
-        <Content component="p">
-          {withKeys(
-            // TRANSLATORS: hint about the keyboard shortcuts of the editor. %1$s
-            // and %2$s are the Ctrl and Space keys, pressed together, to
-            // complete the text. %3$s, %4$s and %5$s are the Ctrl, Shift and I
-            // keys, pressed together, to format the text. %6$s is the F1 key,
-            // listing the other commands. All of them are shown as keys.
-            _(
-              "Use %1$s+%2$s to trigger code completion and %3$s+%4$s+%5$s to reformat the document. Press %6$s to see more commands.",
-            ),
-            [ctrl, space, ctrl, shift, "I", "F1"],
-          )}
-        </Content>
+        {/* hide the description and help text when maximized to have more space for the editor itself */}
+        {!isMaximized && (
+          <>
+            <Text component="small" textStyle="fontSizeXs">
+              {_(
+                "All the installation settings in one place, in the profile format used for unattended installations. Includes options the other screens do not offer, without their guidance. Applying replaces the current settings.",
+              )}
+            </Text>
+            <Text component="small" textStyle="fontSizeXs">
+              {withKeys(
+                // TRANSLATORS: hint about the keyboard shortcuts of the editor. %1$s
+                // and %2$s are the Ctrl and Space keys, pressed together, to
+                // complete the text. %3$s, %4$s and %5$s are the Ctrl, Shift and I
+                // keys, pressed together, to format the text. %6$s is the F1 key,
+                // listing the other commands. All of them are shown as keys.
+                _(
+                  "Use %1$s+%2$s to trigger code completion and %3$s+%4$s+%5$s to reformat the document. Press %6$s to see more commands.",
+                ),
+                [ctrl, space, ctrl, shift, "I", "F1"],
+              )}
+            </Text>
+          </>
+        )}
         {error && (
           <Alert variant="danger" isInline title={error.title}>
             {error.details && (
@@ -200,12 +234,13 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
         )}
         <Suspense fallback={fallback}>
           <ConfigEditor
+            ref={editorRef}
+            onOutdatedChange={setIsOutdated}
             onChange={handleConfigChange}
             onValidationChange={setIsSchemaValid}
             height={isMaximized ? "100%" : undefined}
           />
         </Suspense>
-        {!isSchemaValid && <SmallWarning text={_("Fix the reported errors before applying.")} />}
       </Flex>
     </Popup>
   );
