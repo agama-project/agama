@@ -22,7 +22,6 @@ require "yast/i18n"
 
 Yast.import "Report"
 Yast.import "Mode"
-Yast.import "Label"
 
 module Y2Storage
   module Callbacks
@@ -109,14 +108,14 @@ module Y2Storage
       #
       # @return [String]
       def retry_button_label
-        Yast::Label.RetryButton
+        _("&Retry")
       end
 
       # Label for the abort button displayed by {#retry?}
       #
       # @return [String]
       def abort_button_label
-        Yast::Mode.installation ? Yast::Label.AbortInstallationButton : Yast::Label.AbortButton
+        _("&Abort Installation")
       end
 
       # Buttons to retry or abort

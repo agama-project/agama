@@ -42,7 +42,6 @@ module Yast
     include Yast::Logger
 
     def main
-      Yast.import "UI"
       textdomain "autoinst"
 
       Yast.import "AutoinstConfig"
@@ -50,7 +49,6 @@ module Yast
       Yast.import "Mode"
       Yast.import "Installation"
       Yast.import "Report"
-      Yast.import "Label"
       Yast.import "URL"
       Yast.import "InstURL"
 
