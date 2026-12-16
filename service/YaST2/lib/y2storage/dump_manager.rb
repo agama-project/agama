@@ -21,7 +21,6 @@ require "singleton"
 require "fileutils"
 require "yast"
 require "y2storage/devicegraph"
-require "y2storage/actions_presenter"
 require "y2storage/storage_manager"
 
 Yast.import "Mode"
@@ -95,8 +94,6 @@ module Y2Storage
 
       if dump_obj.is_a?(Y2Storage::Devicegraph)
         dump_devicegraph(dump_obj, file_base_name)
-      elsif dump_obj.is_a?(Y2Storage::ActionsPresenter)
-        dump_actions(dump_obj, file_base_name)
       elsif mocked_object?(dump_obj)
         log.warn("Not dumping #{dump_obj.class}")
       else
@@ -129,21 +126,6 @@ module Y2Storage
       dump_internal(devicegraph, file_base_name) do |file_base_path|
         devicegraph.save(file_base_path + ".xml")
         YamlWriter.write(devicegraph, file_base_path + ".yml", record_passwords: false)
-      end
-    end
-
-    # Dump actions from an ActionsPresenter. This works very much like dumping
-    # the devicegraph.
-    #
-    # @param actions_presenter [ActionsPresenter]
-    # @param file_base_name [String, nil] File base name to use.
-    #
-    # @return [String] file base name with numeric prefix actually used
-    #
-    def dump_actions(actions_presenter, file_base_name = nil)
-      file_base_name ||= "actions"
-      dump_internal(actions_presenter, file_base_name) do |file_path|
-        actions_presenter.save(file_path + ".txt")
       end
     end
 

@@ -210,11 +210,6 @@ describe Y2Storage::DumpManager do
         expect(dump?("01-probed")).to be true
       end
 
-      it "Correctly dumps an ActionsPresenter" do
-        expect(subject.dump(Y2Storage::ActionsPresenter.new(nil))).to eq "05-actions"
-        expect(File.exist?(base_dir + "/storage/05-actions.txt")).to be true
-      end
-
       it "Rejects unknown types" do
         expect { subject.dump(Object.new) }.to raise_error(ArgumentError)
       end
