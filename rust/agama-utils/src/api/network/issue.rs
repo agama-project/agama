@@ -26,6 +26,7 @@
 
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
+use std::fmt;
 
 /// Kind of issue, for clients to tell them apart.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
@@ -47,7 +48,7 @@ pub enum NetworkIssueClass {
 }
 
 /// An issue found while applying the network configuration.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 #[schemars(rename = "network.Issue")]
 pub struct NetworkIssue {
@@ -64,6 +65,28 @@ pub struct NetworkIssue {
     /// Name of the device the issue is about, if any.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub device: Option<String>,
+}
+
+// The details are free text coming from NetworkManager, so there is no way to be sure that they do
+// not contain anything confidential (e.g., a password). They are kept out of the logs.
+impl fmt::Debug for NetworkIssue {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Self {
+            class,
+            description,
+            details,
+            connection,
+            device,
+        } = self;
+
+        f.debug_struct("NetworkIssue")
+            .field("class", class)
+            .field("description", description)
+            .field("details", &details.as_ref().map(|_| "[FILTERED]"))
+            .field("connection", connection)
+            .field("device", device)
+            .finish()
+    }
 }
 
 impl NetworkIssue {
@@ -92,5 +115,29 @@ impl NetworkIssue {
         self.connection = Some(id.to_string());
         self.device = device.map(str::to_string);
         self
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_debug_filters_the_details() {
+        let issue = NetworkIssue::new(NetworkIssueClass::ActivationFailed, "failed".to_string())
+            .with_details("psk: s3cret")
+            .with_connection("wifi", Some("wlan0"));
+
+        let debug = format!("{issue:?}");
+        assert!(!debug.contains("s3cret"));
+        assert!(debug.contains("[FILTERED]"));
+        assert!(debug.contains("wifi"));
+    }
+
+    #[test]
+    fn test_debug_without_details() {
+        let issue = NetworkIssue::new(NetworkIssueClass::ActivationFailed, "failed".to_string());
+
+        assert!(format!("{issue:?}").contains("details: None"));
     }
 }

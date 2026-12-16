@@ -179,18 +179,6 @@ pub enum NmDeviceStateReason {
     SsidNotFound = 53,
 }
 
-#[derive(Debug, thiserror::Error, PartialEq)]
-#[error("Unsupported device state reason: {0}")]
-pub struct InvalidNmDeviceStateReason(u32);
-
-impl TryFrom<u32> for NmDeviceStateReason {
-    type Error = InvalidNmDeviceStateReason;
-
-    fn try_from(value: u32) -> Result<Self, Self::Error> {
-        Self::from_repr(value).ok_or(InvalidNmDeviceStateReason(value))
-    }
-}
-
 /// Connection type
 ///
 /// As we are just converting the number to its high-level representation,

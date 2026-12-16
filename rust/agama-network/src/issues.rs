@@ -249,7 +249,12 @@ pub fn device_failed(conn: &Connection, reason: u32) -> NetworkIssue {
 fn device_failure_reason(reason: u32) -> Option<String> {
     use NmDeviceStateReason::*;
     // TRANSLATORS: reasons why a network connection could not be activated.
-    let text = match NmDeviceStateReason::try_from(reason).ok()? {
+    let Some(reason) = NmDeviceStateReason::from_repr(reason) else {
+        // Most of the reasons are not mapped on purpose, but it is useful to know which one it was.
+        tracing::debug!("Unmapped NetworkManager device state reason: {reason}");
+        return None;
+    };
+    let text = match reason {
         ConfigFailed => gettext("the device could not be configured"),
         IpConfigUnavailable => gettext("no IP configuration could be obtained"),
         NoSecrets => gettext("the password or other secrets are missing or wrong"),
