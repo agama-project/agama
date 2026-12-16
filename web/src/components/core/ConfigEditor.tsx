@@ -379,6 +379,7 @@ export default function Editor({
           onEditorDidMount={(editor, monaco) => {
             setMonacoInstance(monaco);
             editorRef.current = editor;
+            editor.focus();
             const model = editor.getModel();
             const modelUri = model?.uri?.toString();
             editorModelUriRef.current = modelUri;
