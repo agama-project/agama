@@ -37,7 +37,6 @@ Yast.import "Initrd"
 Yast.import "Installation"
 Yast.import "Mode"
 Yast.import "Package"
-Yast.import "Report"
 Yast.import "Stage"
 
 module Yast
@@ -72,46 +71,17 @@ module Yast
       begin
         ::Bootloader::BootloaderFactory.current.read
       rescue ::Bootloader::UnsupportedBootloader => e
-        ret = Yast::Report.AnyQuestion(_("Unsupported Bootloader"),
-          _("Unsupported bootloader '%s' detected. Use proposal of supported configuration instead?") %
-            e.bootloader_name,
-          _("Use"),
-          _("Quit"),
-          :yes) # focus proposing new one
-        return false unless ret
+        log.warn("Unsupported bootloader #{e.bootloader_name} detected, using proposed configuration")
 
         ::Bootloader::BootloaderFactory.current = ::Bootloader::BootloaderFactory.proposed
         ::Bootloader::BootloaderFactory.current.propose
       rescue ::Bootloader::BrokenConfiguration, ::Bootloader::UnsupportedOption => e
-        msg = if e.is_a?(::Bootloader::BrokenConfiguration)
-          # TRANSLATORS: %s stands for readon why yast cannot process it
-          _("YaST cannot process current bootloader configuration (%s). " \
-            "Propose new configuration from scratch?") % e.reason
-        else
-          e.message
-        end
-
-        ret = Yast::Report.AnyQuestion(_("Unsupported Configuration"),
-          # TRANSLATORS: %s stands for readon why yast cannot process it
-          msg,
-          _("Propose"),
-          _("Quit"),
-          :yes) # focus proposing new one
-        return false unless ret
+        log.warn("Cannot process bootloader configuration (#{e.message}), proposing from scratch")
 
         ::Bootloader::BootloaderFactory.current = ::Bootloader::BootloaderFactory.proposed
         ::Bootloader::BootloaderFactory.current.propose
       rescue Errno::EACCES
-        # If the access to any needed file (e.g., grub.cfg when using GRUB bootloader) is not
-        # allowed, just abort the execution. Using Yast::Confirm.MustBeRoot early in the
-        # wizard/client is not enough since it allows continue.
-
-        Yast2::Popup.show(
-          # TRANSLATORS: pop-up message, beware the line breaks
-          _("The module is running without enough privileges to perform all possible actions.\n\n" \
-            "Cannot continue. Please, try again as root."),
-          headline: :error
-        )
+        log.error("Cannot read bootloader configuration: permission denied")
 
         return false
       end
