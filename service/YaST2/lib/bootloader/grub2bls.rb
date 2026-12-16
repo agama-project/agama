@@ -6,7 +6,6 @@ require "bootloader/bls"
 require "bootloader/bls_sections"
 
 Yast.import "Arch"
-Yast.import "Report"
 Yast.import "Stage"
 
 module Bootloader

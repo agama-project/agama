@@ -23,13 +23,7 @@ require_relative "../../../test_helper"
 
 require "yast2/execute"
 
-Yast.import "Report"
-
 describe Yast::Execute do
-  before do
-    allow(Yast::Report).to receive(:Error)
-  end
-
   it "sets yast logger as cheetah logger" do
     expect(Cheetah.default_options[:logger]).to eq Yast::Y2Logger.instance
   end
@@ -43,11 +37,6 @@ describe Yast::Execute do
       expect(Cheetah).to receive(:run).with("ls", "-a")
 
       subject.locally("ls", "-a")
-    end
-
-    it "report error if command execution failed" do
-      expect(Yast::Report).to receive(:Error)
-      subject.locally("false")
     end
 
     it "returns nil if command execution failed" do
@@ -82,11 +71,6 @@ describe Yast::Execute do
       expect(Cheetah).to receive(:run).with("ls", "-a", opts)
 
       subject.on_target("ls", "-a")
-    end
-
-    it "report error if command execution failed" do
-      expect(Yast::Report).to receive(:Error)
-      subject.on_target("false")
     end
 
     it "returns nil if command execution failed" do
@@ -129,22 +113,12 @@ describe Yast::Execute do
     end
 
     context "when chaining with #locally" do
-      it "report error if command execution failed" do
-        expect(Yast::Report).to receive(:Error)
-        subject.locally.stdout("false")
-      end
-
       it "returns nil if command execution failed" do
         expect(subject.locally.stdout("false")).to be_nil
       end
     end
 
     context "when chaining with #on_target" do
-      it "report error if command execution failed" do
-        expect(Yast::Report).to receive(:Error)
-        subject.on_target.stdout("false")
-      end
-
       it "returns nil if command execution failed" do
         expect(subject.on_target.stdout("false")).to be_nil
       end

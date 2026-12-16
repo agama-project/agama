@@ -8,7 +8,6 @@ require "bootloader/bls"
 require "bootloader/bls_sections"
 require "cfa/grub2/default"
 
-Yast.import "Report"
 Yast.import "Arch"
 Yast.import "ProductFeatures"
 Yast.import "BootStorage"

@@ -29,14 +29,6 @@ describe Y2Autoinstall::ScriptRunner do
   let(:script) { Y2Autoinstallation::PreScript.new(spec) }
   let(:spec) { { "filename" => "test.sh" } }
 
-  # Report.Error/Warning/Message would otherwise try to pop up a real UI dialog, which
-  # is not available (nor mocked) in Agama's test environment.
-  before do
-    allow(Yast::Report).to receive(:Error)
-    allow(Yast::Report).to receive(:Warning)
-    allow(Yast::Report).to receive(:Message)
-  end
-
   describe "#run" do
     let(:logs_content) { "logs content" }
 

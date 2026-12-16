@@ -19,8 +19,8 @@
 
 require "yast"
 require "yast/i18n"
+require "yast2/popup"
 
-Yast.import "Report"
 Yast.import "Mode"
 
 module Y2Storage
@@ -49,10 +49,10 @@ module Y2Storage
 
         headline = _("Accessing the Storage Subsystem Failed")
 
-        answer = Yast::Report.yesno_popup(message,
+        answer = Yast2::Popup.show(message,
           headline: headline,
-          buttons:  buttons,
-          focus:    focus_button)
+          buttons:  :yes_no,
+          focus:    focus_button) == :yes
 
         log.info "User answer: #{answer}"
 
@@ -102,27 +102,6 @@ module Y2Storage
             "Would you like to abort or try again?"
           )
         end
-      end
-
-      # Label for the retry button displayed by {#retry?}
-      #
-      # @return [String]
-      def retry_button_label
-        _("&Retry")
-      end
-
-      # Label for the abort button displayed by {#retry?}
-      #
-      # @return [String]
-      def abort_button_label
-        _("&Abort Installation")
-      end
-
-      # Buttons to retry or abort
-      #
-      # @return [Hash<Symbol, String>]
-      def buttons
-        { yes: retry_button_label, no: abort_button_label }
       end
 
       # Button with focus by default
