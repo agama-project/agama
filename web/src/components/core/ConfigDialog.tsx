@@ -32,6 +32,7 @@ import {
 } from "@patternfly/react-core";
 import Popup from "~/components/core/Popup";
 import SmallWarning from "~/components/core/SmallWarning";
+import { keyNames, withKeys } from "~/components/core/keys";
 import { _ } from "~/i18n";
 import { putConfig } from "~/api";
 import type { AxiosError } from "axios";
@@ -72,6 +73,8 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
   const [isApplying, setIsApplying] = useState(false);
   const [isSchemaValid, setIsSchemaValid] = useState(true);
   const [isMaximized, setIsMaximized] = useState(false);
+
+  const { ctrl, shift, space } = keyNames();
 
   const fallback = (
     <Bullseye>
@@ -161,9 +164,22 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
       }
     >
       <Flex direction={{ default: "column" }} gap={{ default: "gapSm" }}>
-        <Content>
+        <Content component="p">
           {_(
             "All the installation settings in one place, in the profile format used for unattended installations. Includes options the other screens do not offer, without their guidance. Applying replaces the current settings.",
+          )}
+        </Content>
+        <Content component="p">
+          {withKeys(
+            // TRANSLATORS: hint about the keyboard shortcuts of the editor. %1$s
+            // and %2$s are the Ctrl and Space keys, pressed together, to
+            // complete the text. %3$s, %4$s and %5$s are the Ctrl, Shift and I
+            // keys, pressed together, to format the text. %6$s is the F1 key,
+            // listing the other commands. All of them are shown as keys.
+            _(
+              "Use %1$s+%2$s to trigger code completion and %3$s+%4$s+%5$s to reformat the document. Press %6$s to see more commands.",
+            ),
+            [ctrl, space, ctrl, shift, "I", "F1"],
           )}
         </Content>
         {error && (

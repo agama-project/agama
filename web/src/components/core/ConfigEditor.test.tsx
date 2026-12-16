@@ -267,8 +267,8 @@ describe("ConfigEditor", () => {
 
   describe("opening a file", () => {
     // jsdom does not implement File#text()
-    const makeFile = (content: string, name: string) => {
-      const file = new File([content], name, { type: "application/json" });
+    const makeFile = (content: string, name: string, type = "application/json") => {
+      const file = new File([content], name, { type });
       Object.defineProperty(file, "text", {
         configurable: true,
         value: () => Promise.resolve(content),
@@ -311,6 +311,61 @@ describe("ConfigEditor", () => {
       await waitFor(() =>
         expect(screen.getByLabelText("Configuration code").textContent).toBe("{ not json"),
       );
+    });
+
+    describe("by dropping it on the editor", () => {
+      const drop = (files: File[], types = ["Files"]) =>
+        fireEvent.drop(screen.getByTestId("config-editor-drop-zone"), {
+          dataTransfer: { types, files },
+        });
+
+      it("loads the dropped JSON file into the editor", async () => {
+        const onChange = jest.fn();
+        await renderLoaded(onChange);
+
+        drop([makeFile('{"software":{"product":"Dropped"}}', "config.json")]);
+
+        const expected = JSON.stringify({ software: { product: "Dropped" } }, null, 2);
+        await waitFor(() =>
+          expect(screen.getByLabelText("Configuration code").textContent).toBe(expected),
+        );
+        expect(onChange).toHaveBeenLastCalledWith(expected);
+      });
+
+      it("ignores dropped files which are not JSON", async () => {
+        const onChange = jest.fn();
+        await renderLoaded(onChange);
+        onChange.mockClear();
+
+        drop([makeFile("hello", "notes.txt", "text/plain")]);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+
+        expect(screen.getByLabelText("Configuration code").textContent).toBe(original);
+        expect(onChange).not.toHaveBeenCalled();
+      });
+
+      it("ignores dropping something which is not a file", async () => {
+        await renderLoaded();
+
+        drop([], ["text/plain"]);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+
+        expect(screen.getByLabelText("Configuration code").textContent).toBe(original);
+      });
+
+      it("highlights the editor only while a file is dragged over it", async () => {
+        await renderLoaded();
+        const zone = screen.getByTestId("config-editor-drop-zone");
+
+        fireEvent.dragEnter(zone, { dataTransfer: { types: ["Files"] } });
+        expect(zone.querySelector(".agm-config-editor__drop-border")).not.toBeNull();
+
+        fireEvent.dragLeave(zone, { dataTransfer: { types: ["Files"] } });
+        expect(zone.querySelector(".agm-config-editor__drop-border")).toBeNull();
+
+        fireEvent.dragEnter(zone, { dataTransfer: { types: ["text/plain"] } });
+        expect(zone.querySelector(".agm-config-editor__drop-border")).toBeNull();
+      });
     });
 
     it("keeps the current content when no file is selected", async () => {

@@ -113,6 +113,15 @@ describe("ConfigDialog", () => {
     expect(dialog).not.toHaveClass("agm-popup--maximized");
   });
 
+  it("shows the keyboard shortcuts of the editor as keys", async () => {
+    renderConfigDialog();
+    await screen.findByText("ConfigEditor Mock");
+    const dialog = screen.getByRole("dialog", { name: "Configuration editor" });
+
+    const keys = Array.from(dialog.querySelectorAll("kbd")).map((k) => k.textContent);
+    expect(keys).toEqual(["Ctrl", "Space", "Ctrl", "Shift", "I", "F1"]);
+  });
+
   it("calls onClose when the close button is clicked", async () => {
     const { user } = renderConfigDialog();
     await screen.findByText("ConfigEditor Mock");

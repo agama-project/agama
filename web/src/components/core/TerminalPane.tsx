@@ -26,6 +26,7 @@ import TerminalShell, { TerminalCloseButton } from "~/components/core/TerminalSh
 import TerminalUnavailable from "~/components/core/TerminalUnavailable";
 import { TERMINAL_HINT_ID, TERMINAL_STOP_ID, useTerminal } from "~/context/terminal";
 import { useTerminalSession } from "~/hooks/use-terminal-session";
+import { keyNames, withKeys } from "~/components/core/keys";
 import { _ } from "~/i18n";
 
 const DEFAULT_FONT_SIZE = 14;
@@ -35,38 +36,6 @@ const FONT_SIZE_STEP = 2;
 
 /** Id of the text describing the focus stop; see {@link TerminalStopHint}. */
 const STOP_HINT_ID = "terminal-stop-hint";
-
-/**
- * Renders a sentence in which some words are keys the user has to press.
- *
- * `text` is a translatable pattern with positional placeholders (`%1$s`,
- * `%2$s`, ...), each replaced by the key at that position in `keys` and
- * wrapped in a `<kbd>`. Placeholders instead of splitting the sentence around
- * the keys, so translators can move them wherever their language needs.
- */
-const withKeys = (text: string, keys: string[]): React.ReactNode[] =>
-  text.split(/(%\d\$s)/).map((part, index) => {
-    const placeholder = /^%(\d)\$s$/.exec(part);
-    return placeholder ? <kbd key={index}>{keys[Number(placeholder[1]) - 1]}</kbd> : part;
-  });
-
-/**
- * Names of the keys mentioned in the hints below, as labeled on the keyboard.
- *
- * Read on each render so that they follow a change of language.
- */
-const keyNames = () => ({
-  // TRANSLATORS: the Control key, as labeled on the keyboard
-  ctrl: _("Ctrl"),
-  // TRANSLATORS: the Shift key, as labeled on the keyboard
-  shift: _("Shift"),
-  // TRANSLATORS: the Enter (or Return) key, as labeled on the keyboard
-  enter: _("Enter"),
-  // TRANSLATORS: the space bar, as labeled on the keyboard
-  space: _("Space"),
-  // TRANSLATORS: the tabulator key, as labeled on the keyboard
-  tab: _("Tab"),
-});
 
 type TerminalPaneProps = {
   /**

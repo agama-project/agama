@@ -110,6 +110,8 @@ export default function Editor({
   const [problems, setProblems] = useState<Problem[]>([]);
   const [isProblemsExpanded, setIsProblemsExpanded] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const dragDepthRef = useRef(0);
+  const [isDragOver, setIsDragOver] = useState(false);
   const client = useInstallerClient();
   // the configuration loaded from the server the last time, the editor content
   // is "modified" when it differs from it
@@ -226,11 +228,8 @@ export default function Editor({
     onChangeRef.current?.(newCode);
   };
 
-  const handleFileSelected = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const input = event.target;
-    const file = input.files?.[0];
-    // allow selecting the same file again later
-    input.value = "";
+  // Loads the content of the file into the editor, a missing file is ignored
+  const loadFile = async (file: File | undefined) => {
     // no file selected (e.g. the selection was canceled), keep the current content
     if (!file) return;
 
@@ -249,6 +248,54 @@ export default function Editor({
       // the file cannot be read, keep the current content
       console.error("Failed to read the file:", error);
     }
+  };
+
+  const handleFileSelected = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const input = event.target;
+    const file = input.files?.[0];
+    // allow selecting the same file again later
+    input.value = "";
+    loadFile(file);
+  };
+
+  // Only dragging files is handled, dragging a text inside the editor is left
+  // to the editor itself.
+  const isDraggingFiles = (event: React.DragEvent) =>
+    Array.from(event.dataTransfer?.types ?? []).includes("Files");
+
+  const handleDragEnter = (event: React.DragEvent) => {
+    if (!isDraggingFiles(event)) return;
+    dragDepthRef.current += 1;
+    setIsDragOver(true);
+  };
+
+  const handleDragOver = (event: React.DragEvent) => {
+    if (!isDraggingFiles(event)) return;
+    // allow dropping, do not let the editor handle it
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
+  const handleDragLeave = (event: React.DragEvent) => {
+    if (!isDraggingFiles(event)) return;
+    // leaving a child element triggers the event as well, count them
+    dragDepthRef.current = Math.max(0, dragDepthRef.current - 1);
+    if (dragDepthRef.current === 0) setIsDragOver(false);
+  };
+
+  const handleDrop = (event: React.DragEvent) => {
+    if (!isDraggingFiles(event)) return;
+    // do not let the browser open the file or the editor insert its name
+    event.preventDefault();
+    event.stopPropagation();
+    dragDepthRef.current = 0;
+    setIsDragOver(false);
+
+    const file = Array.from(event.dataTransfer.files).find(
+      (f) => f.type === "application/json" || f.name.toLowerCase().endsWith(".json"),
+    );
+    // dropping anything else than a JSON file keeps the current content
+    loadFile(file);
   };
 
   if (config === undefined) return <Spinner />;
@@ -271,92 +318,107 @@ export default function Editor({
 
   return (
     <>
-      <CodeEditor
-        isDarkTheme={isDark}
-        isCopyEnabled
-        isDownloadEnabled
-        copyButtonAriaLabel={_("Copy to the clipboard")}
-        copyButtonToolTipText={_("Copy to the clipboard")}
-        copyButtonSuccessTooltipText={_("Configuration added to clipboard")}
-        downloadButtonAriaLabel={_("Download configuration")}
-        downloadButtonToolTipText={_("Download configuration")}
-        downloadFileName={downloadFileName}
-        // PatternFly's built-in upload (isUploadEnabled) is not used, it replaces
-        // the editor with an empty state when the content is empty. The custom
-        // controls are rendered right after the built-in ones.
-        customControls={
-          <>
-            <CodeEditorControl
-              icon={<FolderOpenIcon />}
-              aria-label={_("Open file")}
-              tooltipProps={{ content: <div>{_("Open file")}</div>, position: "top" }}
-              onClick={() => fileInputRef.current?.click()}
-            />
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".json,application/json"
-              hidden
-              data-testid="config-file-input"
-              onChange={handleFileSelected}
-            />
-          </>
-        }
-        code={config}
-        onChange={handleCodeChange}
-        language={Language.json}
-        height={height}
-        // PatternFly merges this into its own monaco options, so settings it
-        // derives from props are preserved.
-        // Based on https://microsoft.github.io/monaco-editor/playground.html?source=v0.55.1#example-customizing-the-appearence-scrollbars
-        options={{
-          contextmenu: false,
-          scrollBeyondLastLine: false,
-          hideCursorInOverviewRuler: true,
-        }}
-        // Runs in addition to PatternFly's own mount logic (e.g. Shift+Tab focus handling).
-        onEditorDidMount={(editor, monaco) => {
-          setMonacoInstance(monaco);
-          editorRef.current = editor;
-          const model = editor.getModel();
-          const modelUri = model?.uri?.toString();
-          editorModelUriRef.current = modelUri;
-          if (schema) {
-            setMonacoSchema(monaco, schema, modelUri);
+      <div
+        className="agm-config-editor"
+        data-testid="config-editor-drop-zone"
+        // The capture phase is needed to handle the drop before the editor does.
+        onDragEnterCapture={handleDragEnter}
+        onDragOverCapture={handleDragOver}
+        onDragLeaveCapture={handleDragLeave}
+        onDropCapture={handleDrop}
+      >
+        {isDragOver && (
+          <svg className="agm-config-editor__drop-border" aria-hidden="true">
+            <rect />
+          </svg>
+        )}
+        <CodeEditor
+          isDarkTheme={isDark}
+          isCopyEnabled
+          isDownloadEnabled
+          copyButtonAriaLabel={_("Copy to the clipboard")}
+          copyButtonToolTipText={_("Copy to the clipboard")}
+          copyButtonSuccessTooltipText={_("Configuration added to clipboard")}
+          downloadButtonAriaLabel={_("Download configuration")}
+          downloadButtonToolTipText={_("Download configuration")}
+          downloadFileName={downloadFileName}
+          // PatternFly's built-in upload (isUploadEnabled) is not used, it replaces
+          // the editor with an empty state when the content is empty. The custom
+          // controls are rendered right after the built-in ones.
+          customControls={
+            <>
+              <CodeEditorControl
+                icon={<FolderOpenIcon />}
+                aria-label={_("Open file")}
+                tooltipProps={{ content: <div>{_("Open file")}</div>, position: "top" }}
+                onClick={() => fileInputRef.current?.click()}
+              />
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json,application/json"
+                hidden
+                data-testid="config-file-input"
+                onChange={handleFileSelected}
+              />
+            </>
           }
+          code={config}
+          onChange={handleCodeChange}
+          language={Language.json}
+          height={height}
+          // PatternFly merges this into its own monaco options, so settings it
+          // derives from props are preserved.
+          // Based on https://microsoft.github.io/monaco-editor/playground.html?source=v0.55.1#example-customizing-the-appearence-scrollbars
+          options={{
+            contextmenu: false,
+            scrollBeyondLastLine: false,
+            hideCursorInOverviewRuler: true,
+          }}
+          // Runs in addition to PatternFly's own mount logic (e.g. Shift+Tab focus handling).
+          onEditorDidMount={(editor, monaco) => {
+            setMonacoInstance(monaco);
+            editorRef.current = editor;
+            const model = editor.getModel();
+            const modelUri = model?.uri?.toString();
+            editorModelUriRef.current = modelUri;
+            if (schema) {
+              setMonacoSchema(monaco, schema, modelUri);
+            }
 
-          const checkMarkers = () => {
-            const currentModel = editor.getModel();
-            if (!currentModel || currentModel.isDisposed()) return;
-            const markers = monaco.editor.getModelMarkers({ resource: currentModel.uri });
-            const found = markers
-              .filter(
-                (m) =>
-                  m.severity === monaco.MarkerSeverity.Error ||
-                  m.severity === monaco.MarkerSeverity.Warning,
-              )
-              .sort((a, b) => a.startLineNumber - b.startLineNumber)
-              .map((m) => ({
-                line: m.startLineNumber,
-                column: m.startColumn,
-                message: m.message,
-              }));
-            setProblems(found);
-            onValidationChangeRef.current?.(found.length === 0);
-          };
+            const checkMarkers = () => {
+              const currentModel = editor.getModel();
+              if (!currentModel || currentModel.isDisposed()) return;
+              const markers = monaco.editor.getModelMarkers({ resource: currentModel.uri });
+              const found = markers
+                .filter(
+                  (m) =>
+                    m.severity === monaco.MarkerSeverity.Error ||
+                    m.severity === monaco.MarkerSeverity.Warning,
+                )
+                .sort((a, b) => a.startLineNumber - b.startLineNumber)
+                .map((m) => ({
+                  line: m.startLineNumber,
+                  column: m.startColumn,
+                  message: m.message,
+                }));
+              setProblems(found);
+              onValidationChangeRef.current?.(found.length === 0);
+            };
 
-          const disposable = monaco.editor.onDidChangeMarkers(() => {
+            const disposable = monaco.editor.onDidChangeMarkers(() => {
+              checkMarkers();
+            });
+
             checkMarkers();
-          });
 
-          checkMarkers();
-
-          editor.onDidDispose(() => {
-            editorRef.current = null;
-            disposable.dispose();
-          });
-        }}
-      />
+            editor.onDidDispose(() => {
+              editorRef.current = null;
+              disposable.dispose();
+            });
+          }}
+        />
+      </div>
       {problems.length > 0 && (
         <ExpandableSection
           isExpanded={isProblemsExpanded}

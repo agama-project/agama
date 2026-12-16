@@ -550,3 +550,55 @@ nav.agm-breadcrumb > ol > li > a {
     }
   }
 }
+
+// The configuration editor accepts dropping a JSON file, highlight the editor
+// while a file is dragged over it.
+.agm-config-editor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  // An overlay, an outline would be hidden below the editor background. It is
+  // an SVG because the dash offset of a stroke can be animated, unlike the one
+  // of a CSS border, which makes the dashes circle around the editor.
+  .agm-config-editor__drop-border {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+
+    rect {
+      x: var(--pf-t--global--border--width--strong);
+      y: var(--pf-t--global--border--width--strong);
+      width: calc(100% - 2 * var(--pf-t--global--border--width--strong));
+      height: calc(100% - 2 * var(--pf-t--global--border--width--strong));
+      rx: var(--pf-t--global--border--radius--small);
+      fill: none;
+      stroke: var(--pf-t--global--border--color--clicked);
+      stroke-dasharray: 8 8;
+      stroke-width: var(--pf-t--global--border--width--strong);
+      animation: agm-config-editor-dash 0.6s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      rect {
+        animation: none;
+      }
+    }
+  }
+}
+
+// One step is the length of a dash and its gap, so the loop is seamless.
+@keyframes agm-config-editor-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+// In a maximized dialog the editor grows to fill the room left.
+.agm-popup--maximized .agm-config-editor {
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
