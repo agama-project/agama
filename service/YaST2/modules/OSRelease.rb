@@ -26,7 +26,6 @@ require "yast"
 
 module Yast
   import "Misc"
-  import "Stage"
   import "FileUtils"
 
   class OSReleaseFileMissingError < StandardError

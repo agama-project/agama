@@ -28,17 +28,10 @@
 #
 # Functions for setting systemd options
 require "yast"
-require "shellwords"
 
 module Yast
   class SystemdClass < Module
     def main
-      Yast.import "FileUtils"
-
-      @systemd_path = "/usr/lib/systemd/systemd"
-      @default_target_symlink = "/etc/systemd/system/default.target"
-      @systemd_targets_dir = "/usr/lib/systemd/system"
-
       textdomain "base"
     end
 

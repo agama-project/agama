@@ -25,16 +25,6 @@ module Yast
       @installInf2Url = nil
     end
 
-    # Hide Password
-    # @param [String] url original URL
-    # @return [String] new URL with hidden password
-    def HidePassword(url)
-      Builtins.y2warning(
-        "InstURL::HidePassword() is obsoleted, use URL::HidePassword() instead"
-      )
-      URL.HidePassword(url)
-    end
-
     # check if SSL certificate check is enabled (default) or explicitely disabled by user
     #
     # This used to read the "ssl_verify" option from /etc/install.inf (written by linuxrc), which
@@ -125,7 +115,6 @@ module Yast
       URL.Build(parts)
     end
 
-    publish function: :HidePassword, type: "string (string)"
     publish function: :installInf2Url, type: "string (string)"
   end
 
