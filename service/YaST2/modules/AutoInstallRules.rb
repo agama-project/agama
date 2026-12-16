@@ -22,13 +22,9 @@ module Yast
 
       Yast.import "Arch"
       Yast.import "Stage"
-      Yast.import "Installation"
       Yast.import "AutoinstConfig"
       Yast.import "XML"
-      Yast.import "Kernel"
-      Yast.import "Mode"
       Yast.import "Profile"
-      Yast.import "URL"
       Yast.import "IP"
       Yast.import "Hostname"
       Yast.import "OSRelease"

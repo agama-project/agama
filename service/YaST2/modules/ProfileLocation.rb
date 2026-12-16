@@ -46,8 +46,6 @@ module Yast
 
       Yast.import "AutoinstConfig"
       Yast.import "AutoInstallRules"
-      Yast.import "Mode"
-      Yast.import "Installation"
       Yast.import "URL"
       Yast.import "InstURL"
 
