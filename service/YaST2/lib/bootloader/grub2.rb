@@ -12,7 +12,6 @@ require "bootloader/pmbr"
 
 Yast.import "Arch"
 Yast.import "BootStorage"
-Yast.import "HTML"
 
 module Bootloader
   # Represents non-EFI variant of GRUB2
@@ -302,7 +301,7 @@ module Bootloader
         # no location chosen, so warn user that it is problem unless he is sure
         msg = _("Warning: No location for boot code selected." \
                 "Unless you know what you are doing please select above location.")
-        line << "<li>" << Yast::HTML.Colorize(msg, "red") << "</li>"
+        line << "<li>" << msg << "</li>"
       end
 
       line << "</ul>"

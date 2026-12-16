@@ -16,7 +16,7 @@ describe Bootloader::NoneBootloader do
 
   describe "#summary" do
     it "returns array with single element" do
-      expect(subject.summary).to eq(["<font color=\"red\">Do not install any boot loader</font>"])
+      expect(subject.summary).to eq(["Do not install any boot loader"])
     end
   end
 
