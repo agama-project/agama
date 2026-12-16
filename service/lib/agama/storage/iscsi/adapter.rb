@@ -20,6 +20,7 @@
 # find current contact information at www.suse.com.
 
 require "agama/storage/iscsi/initiator"
+require "agama/storage/iscsi/multipath"
 require "agama/storage/iscsi/node"
 require "yast"
 require "yast2/execute"
@@ -116,8 +117,14 @@ module Agama
           startup ||= Yast::IscsiClientLib.default_startup_status
 
           Yast::IscsiClientLib.currentRecord = record_from(node)
-          Yast::IscsiClientLib.login_into_current(authentication(credentials), silent: true) &&
-            Yast::IscsiClientLib.setStartupStatus(startup)
+          success = Yast::IscsiClientLib.login_into_current(
+            authentication(credentials), silent: true
+          ) && Yast::IscsiClientLib.setStartupStatus(startup)
+          return false unless success
+
+          # Multipath is assumed for networked storage, see Multipath.
+          multipath.register_target(node.target)
+          true
         end
 
         # Closes an iSCSI session.
@@ -142,6 +149,11 @@ module Agama
         end
 
       private
+
+        # @return [Multipath]
+        def multipath
+          @multipath ||= Multipath.new
+        end
 
         # Creates an iSCSI authentication object.
         #
