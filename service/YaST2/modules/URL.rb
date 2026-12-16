@@ -42,7 +42,6 @@ module Yast
       textdomain "base"
 
       Yast.import "Hostname"
-      Yast.import "String"
       Yast.import "IP"
       Yast.import "URLRecode"
 
@@ -56,104 +55,6 @@ module Yast
       # for details see RFC2616 and RFC2396
       #
       @ValidChars = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.:_-/%@"
-
-      # Transform map used for (un)escaping characters in username/password part of an URL.
-      # It doesn't contain '%' because this character must be used in a particular
-      # order (the first or the last) during processing
-      @transform_map_passwd = {
-        ";" => "%3b",
-        "/" => "%2f",
-        "?" => "%3f",
-        ":" => "%3a",
-        "@" => "%40",
-        "&" => "%26",
-        "=" => "%3d",
-        "+" => "%2b",
-        "$" => "%24",
-        "," => "%2c",
-        " " => "%20"
-      }
-
-      # Transform map used for (un)escaping characters in file location part of an URL.
-      # It doesn't contain '%' because this character must be used in a particular
-      # order (the first or the last) during processing
-      @transform_map_filename = {
-        ";" => "%3b",
-        "?" => "%3f",
-        ":" => "%3a",
-        "@" => "%40",
-        "&" => "%26",
-        "=" => "%3d",
-        "+" => "%2b",
-        "$" => "%24",
-        "," => "%2c",
-        " " => "%20"
-      }
-
-      # Transform map used for (un)escaping characters in query part of a URL.
-      # It doesn't contain '%' because this character must be used in a particular
-      # order (the first or the last) during processing
-      @transform_map_query = {
-        ";" => "%3b",
-        "?" => "%3f",
-        "@" => "%40",
-        "+" => "%2b",
-        "$" => "%24",
-        "," => "%2c",
-        " " => "%20"
-      }
-    end
-
-    # Escape reserved characters in string used as a part of URL (e.g. '%25' => '%', '%40' => '@'...)
-    #
-    # @param [String] in input string to escape
-    # @param transformation map
-    # @return [String] unescaped string
-    #
-    # @example
-    #  URL::UnEscapeString ("http%3a%2f%2fsome.nice.url%2f%3awith%3a%2f%24p#ci%26l%2fch%40rs%2f", URL::transform_map_passwd)
-    #    -> http://some.nice.url/:with:/$p#ci&l/ch@rs/
-
-    def UnEscapeString(in_, transform)
-      transform = deep_copy(transform)
-      return "" if in_.nil? || in_ == ""
-
-      # replace the other reserved characters
-      Builtins.foreach(transform) do |tgt, src|
-        # replace both upper and lower case escape sequences
-        in_ = String.Replace(in_, Builtins.tolower(src), tgt)
-        in_ = String.Replace(in_, Builtins.toupper(src), tgt)
-      end
-
-      # replace % at the end
-      String.Replace(in_, "%25", "%")
-    end
-
-    # Escape reserved characters in string used as a part of URL (e.g. '%' => '%25', '@' => '%40'...)
-    #
-    # @param [String] in input string to escape
-    # @param transformation map
-    # @return [String] escaped string
-    #
-    # @example
-    #  URL::EscapeString ("http://some.nice.url/:with:/$p#ci&l/ch@rs/", URL::transform_map_passwd)
-    #    -> http%3a%2f%2fsome.nice.url%2f%3awith%3a%2f%24p#ci%26l%2fch%40rs%2f
-
-    def EscapeString(in_, transform)
-      transform = deep_copy(transform)
-      ret = ""
-
-      return ret if in_.nil? || in_ == ""
-
-      # replace % at first
-      ret = Builtins.mergestring(Builtins.splitstring(in_, "%"), "%25")
-
-      # replace the other reserved characters
-      Builtins.foreach(transform) do |src, tgt|
-        ret = Builtins.mergestring(Builtins.splitstring(ret, src), tgt)
-      end
-
-      ret
     end
 
     # Tokenize URL
@@ -467,58 +368,6 @@ module Yast
       url
     end
 
-    #  * Format URL - truncate the middle part of the directory to fit to the requested lenght.
-    #  *
-    #  * Elements in the middle of the path specification are replaced by ellipsis (...).
-    #  * The result migth be longer that requested size if other URL parts are longer than the requested size.
-    #  * If the requested size is greater than size of the full URL then full URL is returned.
-    #  * Only path element of the URL is changed the other parts are not modified (e.g. protocol name)
-    #  *
-    #  * @example FormatURL("http://download.opensuse.org/very/log/path/which/will/be/truncated/target_file", 45)
-    # &nbsp;&nbsp;&nbsp;&nbsp;-> "http://download.opensuse.org/.../target_file"
-    #  * @example FormatURL("http://download.opensuse.org/very/log/path/which/will/be/truncated/target_file", 60)
-    # &nbsp;&nbsp;&nbsp;&nbsp;-> "http://download.opensuse.org/very/.../be/truncated/target_file"
-    #  *
-    #  * @param tokens parsed URL
-    #  * @see Parse should be used to convert URL string to a map (tokens parameter)
-    #  * @param len requested maximum lenght of the output string
-    #  * @return string Truncated URL
-    def FormatURL(tokens, len)
-      tokens = deep_copy(tokens)
-      ret = Build(tokens)
-
-      # full URL is shorter than requested, no truncation needed
-      return ret if Ops.less_or_equal(Builtins.size(ret), len)
-
-      # it's too long, some parts must be removed
-      pth = Ops.get_string(tokens, "path", "")
-      Ops.set(tokens, "path", "")
-
-      no_path = Build(tokens)
-      # size for the directory part
-      dir_size = Ops.subtract(len, Builtins.size(no_path))
-
-      # remove the path in the middle
-      new_path = String.FormatFilename(pth, dir_size)
-
-      # build the url with the new path
-      Ops.set(tokens, "path", new_path)
-      Build(tokens)
-    end
-
-    # y2milestone("%1", Parse("http://a:b@www.suse.cz:33/ahoj/nekde?neco#blah"));
-    # y2milestone("%1", Parse("ftp://www.suse.cz/ah"));
-    # y2milestone("%1", Parse("ftp://www.suse.cz:22/ah"));
-    # y2milestone("%1", Parse("www.suse.cz/ah"));
-    #
-    # y2milestone("%1", Check("http://a:b@www.suse.cz:33/ahoj/nekde?neco#blah"));
-    # y2milestone("%1", Check("ftp://www.suse.cz/ah"));
-    # y2milestone("%1", Check("ftp://www.suse.cz:22/ah"));
-    # y2milestone("%1", Check("www.suse.cz/ah"));
-    # y2milestone("%1", Check("www.suse.cz ah"));
-    # y2milestone("%1", Check(""));
-    # y2milestone("%1", Check(nil));
-
     # Reads list of HTTP params and returns them as map.
     # (Useful also for cd:/, dvd:/, nfs:/ ... params)
     # Neither keys nor values are HTML-unescaped, see UnEscapeString().
@@ -619,17 +468,11 @@ module Yast
     end
 
     publish variable: :ValidChars, type: "string"
-    publish variable: :transform_map_passwd, type: "map <string, string>"
-    publish variable: :transform_map_filename, type: "map <string, string>"
-    publish variable: :transform_map_query, type: "map <string, string>"
-    publish function: :UnEscapeString, type: "string (string, map <string, string>)"
-    publish function: :EscapeString, type: "string (string, map <string, string>)"
     publish function: :MakeMapFromParams, type: "map <string, string> (string)"
     publish function: :MakeParamsFromMap, type: "string (map <string, string>)"
     publish function: :Parse, type: "map (string)"
     publish function: :Check, type: "boolean (string)"
     publish function: :Build, type: "string (map)"
-    publish function: :FormatURL, type: "string (map, integer)"
     publish function: :HidePassword, type: "string (string)"
 
   private

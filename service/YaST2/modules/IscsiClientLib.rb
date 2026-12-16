@@ -112,8 +112,6 @@ module Yast
       Yast.import "Stage"
       Yast.import "ModuleLoading"
       Yast.import "Mode"
-      Yast.import "String"
-      Yast.import "Arch"
 
       # For information about these variables, see the YARDoc documentation above
       @sessions = []
