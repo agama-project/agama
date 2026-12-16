@@ -43,14 +43,6 @@ module Yast
 
       @_checkgeneration = ""
 
-      @_has_pcmcia = nil
-
-      @_is_laptop = nil
-
-      @_is_uml = nil
-
-      @_has_smp = nil
-
       # Xen domain (dom0 or domU)
       @_is_xen = nil
 
@@ -88,27 +80,6 @@ module Yast
       architecture == "i386"
     end
 
-    # true for all 32bit sparc architectures
-    # @see #sparc
-    # @see #sparc64
-    def sparc32
-      architecture == "sparc"
-    end
-
-    # true for all 64bit sparc architectures
-    # @see #sparc
-    # @see #sparc32
-    def sparc64
-      architecture == "sparc64"
-    end
-
-    # true for all sparc architectures (32 or 64 bit)
-    # @see #sparc32
-    # @see #sparc64
-    def sparc
-      sparc32 || sparc64
-    end
-
     # true for all 32bit ppc architectures
     # @see #ppc
     # @see #ppc64
@@ -130,11 +101,6 @@ module Yast
       ppc32 || ppc64
     end
 
-    # true for all alpha architectures
-    def alpha
-      architecture == "alpha"
-    end
-
     # true for all 32bit S/390 architectures
     # @see #s390
     # @see #s390_64
@@ -154,12 +120,6 @@ module Yast
     # @see #s390_64
     def s390
       s390_32 || s390_64
-    end
-
-    # true for all IA64 (itanium) architectures
-    # @deprecated Itanium is no longer supported
-    def ia64
-      architecture == "ia64"
     end
 
     # true for all x86-64 (AMD Hammer) architectures
@@ -283,39 +243,6 @@ module Yast
       ppc && board_compatible == "PowerNV"
     end
 
-    # true for all "iSeries" ppc boards
-    def board_iseries
-      ppc && board_compatible == "iSeries"
-    end
-
-    # ************************************************************
-    # BIOS stuff
-
-    # true if the system supports PCMCIA
-    # But modern notebook computers do not have it. See also Bugzilla #151813#c10
-    # @see #is_laptop
-    # @return true if the system supports PCMCIA
-    def has_pcmcia
-      @_has_pcmcia = Convert.to_boolean(SCR.Read(path(".probe.has_pcmcia"))) if @_has_pcmcia.nil?
-      @_has_pcmcia
-    end
-
-    # true if the system runs on laptop
-    #
-    # @return if the system is a laptop
-    def is_laptop
-      if @_is_laptop.nil?
-        system = Convert.convert(
-          SCR.Read(path(".probe.system")),
-          from: "any",
-          to:   "list <map>"
-        )
-        formfactor = Ops.get_string(system, [0, "formfactor"], "")
-        @_is_laptop = formfactor == "laptop"
-      end
-      @_is_laptop
-    end
-
     # Whether the system is running over a virtualized environment
     #
     # @return [Boolean]
@@ -324,17 +251,6 @@ module Yast
 
       @_is_virtual = SCR.Read(path(".target.string"), "/proc/cpuinfo")
         .to_s.match?("^flags.*hypervisor.*\n")
-    end
-
-    # ************************************************************
-    # UML stuff
-
-    # true if UML
-    # @deprecated
-    # @return true if the system is UML
-    def is_uml
-      @_is_uml = Convert.to_boolean(SCR.Read(path(".probe.is_uml"))) if @_is_uml.nil?
-      @_is_uml
     end
 
     # ************************************************************
@@ -444,56 +360,6 @@ module Yast
       @_is_zvm
     end
 
-    # ************************************************************
-    # SMP stuff
-
-    # Set "Arch::has_smp ()". Since Alpha doesn't reliably probe smp,
-    # 'has_smp' must be set later with this function.
-    # @param [Boolean] is_smp true if has_smp should be true
-    # @example setSMP(true);
-    def setSMP(is_smp)
-      @_has_smp = is_smp
-
-      nil
-    end
-
-    # true if running on multiprocessor board. This only reflects the
-    # board, not the actual number of CPUs or the running kernel!
-    #
-    # @return true if running on multiprocessor board
-    def has_smp
-      @_has_smp = Convert.to_boolean(SCR.Read(path(".probe.has_smp"))) if @_has_smp.nil?
-      if alpha
-        # get smp for alpha from /etc/install.inf
-        setSMP(SCR.Read(path(".etc.install_inf.SMP")) == "1")
-      end
-      @_has_smp
-    end
-
-    # run X11 configuration after inital boot
-    # this is false in case of:
-    # installation on iSeries,
-    # installation on S390
-    #
-    # @return true when the X11 configuration is needed after inital boot
-    def x11_setup_needed
-      # disable X11 setup after initial boot
-      return false if board_iseries || s390
-
-      true
-    end
-
-    # Determines whether the system is running on WSL
-    #
-    # @return [Boolean] true if runs on WSL; false otherwise
-    def is_wsl
-      # As of 2020-07-24 /proc/sys/kernel/osrelease contains
-      # "4.4.0-19041-Microsoft" on wsl1 and
-      # "4.19.104-microsoft-standard" on wsl2.
-      # Match on lowercase  "-microsoft"
-      SCR.Read(path(".target.string"), "/proc/sys/kernel/osrelease").to_s.downcase.include?("-microsoft")
-    end
-
     # map the Arch.architecture to the arch expected by SCC
     RPM_ARCH = {
       "s390_32" => "s390",
@@ -505,34 +371,22 @@ module Yast
 
     publish function: :architecture, type: "string ()"
     publish function: :i386, type: "boolean ()"
-    publish function: :sparc32, type: "boolean ()"
-    publish function: :sparc64, type: "boolean ()"
-    publish function: :sparc, type: "boolean ()"
     publish function: :ppc32, type: "boolean ()"
     publish function: :ppc64, type: "boolean ()"
     publish function: :ppc, type: "boolean ()"
-    publish function: :alpha, type: "boolean ()"
     publish function: :s390_64, type: "boolean ()"
     publish function: :s390, type: "boolean ()"
-    publish function: :ia64, type: "boolean ()"
     publish function: :x86_64, type: "boolean ()"
     publish function: :arm, type: "boolean ()"
     publish function: :aarch64, type: "boolean ()"
     publish function: :riscv64, type: "boolean ()"
     publish function: :arch_short, type: "string ()"
-    publish function: :board_iseries, type: "boolean ()"
-    publish function: :has_pcmcia, type: "boolean ()"
-    publish function: :is_laptop, type: "boolean ()"
-    publish function: :is_uml, type: "boolean ()"
     publish function: :is_xen, type: "boolean ()"
     publish function: :is_xen0, type: "boolean ()"
     publish function: :is_xenU, type: "boolean ()"
     publish function: :paravirtualized_xen_guest?, type: "boolean ()"
     publish function: :is_kvm, type: "boolean ()"
     publish function: :is_zkvm, type: "boolean ()"
-    publish function: :has_smp, type: "boolean ()"
-    publish function: :x11_setup_needed, type: "boolean ()"
-    publish function: :is_wsl, type: "boolean ()"
   end
   # rubocop:enable Naming/VariableNumber
 
