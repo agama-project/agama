@@ -33,9 +33,6 @@ require "bootloader/systemdboot"
 
 Yast.import "Arch"
 Yast.import "BootStorage"
-Yast.import "Initrd"
-Yast.import "Installation"
-Yast.import "Mode"
 Yast.import "Stage"
 
 module Yast
@@ -88,30 +85,10 @@ module Yast
       true
     end
 
-    # Reset bootloader settings
-    def Reset
-      return if Mode.autoinst
-
-      log.info "Resetting configuration"
-
-      ::Bootloader::BootloaderFactory.clear_cache
-      if Stage.initial
-        config = ::Bootloader::BootloaderFactory.proposed
-        config.propose
-      else
-        config = ::Bootloader::BootloaderFactory.system
-        config.read
-      end
-      ::Bootloader::BootloaderFactory.current = config
-      nil
-    end
-
     # Propose bootloader settings
     def Propose
       log.info "Proposing configuration"
       ::Bootloader::BootloaderFactory.current.propose
-
-      log.info "Proposed settings: #{Export()}"
 
       nil
     end
@@ -272,7 +249,6 @@ module Yast
 
     publish :function => :Propose, :type => "void ()"
     publish :function => :Read, :type => "boolean ()"
-    publish :function => :Reset, :type => "void ()"
     publish :variable => :proposed_cfg_changed, :type => "boolean"
   end
 
