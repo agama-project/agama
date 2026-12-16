@@ -138,6 +138,8 @@ export default function Editor({ onChange, onValidationChange }: ConfigEditorPro
     onChangeRef.current?.(newCode);
   };
 
+  if (config === undefined) return <Spinner />;
+
   return (
     <CodeEditor
       isDarkTheme={isDark}
@@ -151,7 +153,6 @@ export default function Editor({ onChange, onValidationChange }: ConfigEditorPro
       downloadFileName={downloadFileName}
       code={config}
       onChange={handleCodeChange}
-      emptyState={<Spinner />}
       language={Language.json}
       height="360px"
       // PatternFly merges this into its own monaco options, so settings it
