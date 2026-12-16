@@ -7,8 +7,6 @@ require "bootloader/exceptions"
 require "bootloader/device_path"
 require "y2storage"
 
-Yast.import "Mode"
-
 module Bootloader
   # Class manages mapping between udev names of disks and partitions.
   class UdevMapping
@@ -62,7 +60,7 @@ module Bootloader
       dev_path = DevicePath.new(dev)
 
       # in installation do not care of uuids - not know at this time
-      return dev if Yast::Mode.installation && dev_path.uuid?
+      return dev if dev_path.uuid?
 
       device = staging.find_by_any_name(dev)
 

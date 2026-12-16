@@ -19,9 +19,7 @@ require "cfa/placer"
 Yast.import "Arch"
 Yast.import "BootArch"
 Yast.import "BootStorage"
-Yast.import "Mode"
 Yast.import "ProductFeatures"
-Yast.import "Stage"
 
 module Bootloader
   # Common base for GRUB2 specialized classes

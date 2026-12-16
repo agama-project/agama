@@ -5,10 +5,8 @@ require "bootloader/grub2base"
 require "bootloader/grub_install"
 require "bootloader/sysconfig"
 require "bootloader/pmbr"
-require "y2storage"
 
 Yast.import "Arch"
-Yast.import "BootStorage"
 
 module Bootloader
   # Represents grub2 bootloader with efi target

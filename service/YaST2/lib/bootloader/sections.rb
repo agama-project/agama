@@ -4,8 +4,6 @@ require "yast"
 require "yast2/execute"
 require "bootloader/exceptions"
 
-Yast.import "Stage"
-
 module Bootloader
   # Represents available sections and handling of default boot entry
   class Sections
