@@ -1246,24 +1246,6 @@ module Yast
       true
     end
 
-    def Overview
-      overview = _("Configuration summary...")
-      unless (@ay_settings || {}).empty?
-        overview = ""
-        initiatorname = @ay_settings.fetch("initiatorname", "")
-        targets = @ay_settings.fetch("targets", [])
-        unless initiatorname.empty?
-          overview << "<p><b>Initiatorname: </b>#{initiatorname}</p>"
-        end
-        unless targets.empty?
-          targets.each do |t|
-            overview << "<p>#{t["portal"]}, #{t["target"]}, #{t["iface"]}, #{t["startup"]}</p>"
-          end
-        end
-      end
-      overview
-    end
-
     def InitIface
       ret = "default"
       retcode = SCR.Execute(path(".target.bash_output"), GetAdmCmd("-m node -P 1"))
@@ -1323,27 +1305,6 @@ module Yast
       log.info "InitIfaceFile iface_file: #{@iface_file}"
 
       nil
-    end
-
-    def default_item
-      Item(Id(@offload[0][0]), @offload[0][1], @iface == @offload[0][0])
-    end
-
-    def all_item
-      Item(Id(@offload[1][0]), @offload[1][1], @iface == @offload[1][0])
-    end
-
-    def iface_items
-      if @iface_file.nil?
-        InitIfaceFile()
-        InitIface()
-      end
-
-      items = [default_item]
-      items << all_item if @iface_file.any?
-
-      @iface_file.each { |n, e| items << Item(Id(n), iface_label(e), @iface == n) }
-      items
     end
 
     # Modules to use for all the cards detected in the system and that support hardware
@@ -1474,8 +1435,6 @@ module Yast
     publish :function => :setServiceStatus, :type => "boolean ()"
     publish :function => :autoyastPrepare, :type => "boolean ()"
     publish :function => :autoyastWrite, :type => "boolean ()"
-    publish :function => :Overview, :type => "string ()"
-    publish :function => :iface_items, :type => "list <term> ()"
     publish :function => :GetOffloadModules, :type => "list <string> ()"
     publish :function => :LoadOffloadModules, :type => "list <string> ()"
     publish :function => :getCurrentNodeValues, :type => "map <string, any> ()"
@@ -1600,18 +1559,6 @@ module Yast
       log.info "IP Address for #{dev_name}: #{ipaddr}"
 
       ipaddr
-    end
-
-    def iface_label(data)
-      [data[:name], data[:ip]].compact.join(" - ")
-    end
-
-    def card_label(card, type_label)
-      dev_name = card[0]
-      hwaddr = card[1]
-      hwaddr = nil if hwaddr&.empty?
-
-      [dev_name, hwaddr, type_label].compact.join(" - ")
     end
 
     # Method to be called after an iBFT login, to mitigate some known timing issues.
