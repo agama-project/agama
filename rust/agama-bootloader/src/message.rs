@@ -29,5 +29,6 @@ define_message!(GetConfig -> Config);
 define_message!(GetProposal -> Option<Proposal>);
 define_message!(GetSystem -> Option<Value>);
 define_message!(SetConfig<T> { config: Option<T> } -> BoxFuture<Result<(), service::Error>>);
+define_message!(GetKernelArg { id: String } -> Option<String>);
 define_message!(SetKernelArg { id: String, value: String } -> ());
 define_message!(SetLocale { locale: String } -> ());
