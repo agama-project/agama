@@ -21,7 +21,7 @@
  */
 
 import React from "react";
-import { screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import ConfigEditor from "./ConfigEditor";
 import { plainRender } from "~/test-utils";
 
@@ -31,26 +31,60 @@ jest.mock("~/utils", () => ({
   isoTimestamp: () => mockIsoTimestamp(),
 }));
 
+let mockMarkers: object[] = [];
+const mockEditor = {
+  setPosition: jest.fn(),
+  revealPositionInCenter: jest.fn(),
+  focus: jest.fn(),
+  getModel: () => ({ uri: { toString: () => "inmemory://model/1" }, isDisposed: () => false }),
+  onDidDispose: jest.fn(),
+};
+const mockMonaco = {
+  MarkerSeverity: { Error: 8, Warning: 4, Info: 2 },
+  editor: {
+    getModelMarkers: () => mockMarkers,
+    onDidChangeMarkers: () => ({ dispose: jest.fn() }),
+  },
+};
+
 // Monaco editor is too heavy to render in tests; replace with a lightweight stub
 // that exposes the props we care about.
 jest.mock("@patternfly/react-code-editor", () => ({
+  CodeEditorControl: ({
+    onClick,
+    "aria-label": label,
+  }: {
+    onClick: () => void;
+    "aria-label": string;
+  }) => <button onClick={onClick} aria-label={label} />,
   CodeEditor: ({
     code,
+    customControls,
     downloadFileName,
     emptyState,
     onChange,
+    onEditorDidMount,
   }: {
     code?: string;
+    customControls?: React.ReactNode;
     downloadFileName: string;
     emptyState?: React.ReactNode;
     onChange?: (value: string) => void;
-  }) =>
-    code === undefined ? (
+    onEditorDidMount?: (editor: unknown, monaco: unknown) => void;
+  }) => {
+    React.useEffect(() => {
+      if (code === undefined) return;
+      onEditorDidMount?.(mockEditor, mockMonaco);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [code === undefined]);
+
+    return code === undefined ? (
       <>{emptyState}</>
     ) : (
       <div>
         <pre aria-label="Configuration code">{code}</pre>
         <div aria-label="Download filename">{downloadFileName}</div>
+        <div>{customControls}</div>
         <button
           onClick={() => onChange?.('{"software":{"product":"Updated"}}')}
           aria-label="Update code"
@@ -58,7 +92,8 @@ jest.mock("@patternfly/react-code-editor", () => ({
           Update
         </button>
       </div>
-    ),
+    );
+  },
   Language: { json: "json" },
 }));
 
@@ -69,6 +104,20 @@ jest.mock("@monaco-editor/react", () => ({
 }));
 
 jest.mock("monaco-editor", () => ({}));
+
+// the handler registered by the editor for the server events
+let mockEventHandler: ((event: unknown) => void) | undefined;
+const mockClient = {
+  onEvent: (handler: (event: unknown) => void) => {
+    mockEventHandler = handler;
+    return () => {
+      mockEventHandler = undefined;
+    };
+  },
+};
+jest.mock("~/hooks/use-installer-client", () => ({
+  useInstallerClient: () => mockClient,
+}));
 
 const mockConfig = { software: { product: "Agama" } };
 
@@ -155,5 +204,240 @@ describe("ConfigEditor", () => {
 
     await user.click(screen.getByRole("button", { name: "Update code" }));
     expect(mockOnChange).toHaveBeenCalledWith('{"software":{"product":"Updated"}}');
+  });
+
+  describe("when the content has validation problems", () => {
+    beforeEach(() => {
+      fetchSpy.mockResolvedValue({
+        ok: true,
+        text: () => Promise.resolve(JSON.stringify(mockConfig)),
+      } as Response);
+    });
+
+    afterEach(() => {
+      mockMarkers = [];
+    });
+
+    it("does not show any problem list if there are no problems", async () => {
+      mockMarkers = [];
+      renderConfigEditorDialog();
+      await screen.findByLabelText("Configuration code");
+      expect(screen.queryByRole("button", { name: /errors?$/ })).toBeNull();
+    });
+
+    it("shows the problems collapsed by default and expands them on demand", async () => {
+      mockMarkers = [
+        { severity: 8, startLineNumber: 9, startColumn: 4, message: "Must not be empty." },
+        { severity: 8, startLineNumber: 3, startColumn: 7, message: "Must be true or false." },
+        { severity: 2, startLineNumber: 5, message: "Just a hint." },
+      ];
+      const { user } = renderConfigEditorDialog();
+
+      const toggle = await screen.findByRole("button", { name: "Show 2 errors" });
+      expect(screen.queryByText("Line 3:")).not.toBeVisible();
+
+      await user.click(toggle);
+      await screen.findByRole("button", { name: "Hide 2 errors" });
+      const items = screen.getAllByText(/^Line \d+:/);
+      expect(items.map((i) => i.textContent)).toEqual(["Line 3:", "Line 9:"]);
+      screen.getByText(/Must be true or false\./);
+      screen.getByText(/Must not be empty\./);
+    });
+
+    it("moves the cursor to the problem position when clicking the line link", async () => {
+      mockMarkers = [
+        { severity: 8, startLineNumber: 3, startColumn: 7, message: "Must be true or false." },
+      ];
+      const { user } = renderConfigEditorDialog();
+
+      await user.click(await screen.findByRole("button", { name: "Show 1 error" }));
+      await user.click(screen.getByRole("button", { name: "Line 3:" }));
+
+      expect(mockEditor.setPosition).toHaveBeenCalledWith({ lineNumber: 3, column: 7 });
+      expect(mockEditor.revealPositionInCenter).toHaveBeenCalledWith({ lineNumber: 3, column: 7 });
+      expect(mockEditor.focus).toHaveBeenCalled();
+    });
+
+    it("uses the singular form for a single problem", async () => {
+      mockMarkers = [{ severity: 8, startLineNumber: 1, message: "Oops." }];
+      renderConfigEditorDialog();
+      await screen.findByRole("button", { name: "Show 1 error" });
+    });
+  });
+
+  describe("opening a file", () => {
+    // jsdom does not implement File#text()
+    const makeFile = (content: string, name: string) => {
+      const file = new File([content], name, { type: "application/json" });
+      Object.defineProperty(file, "text", {
+        configurable: true,
+        value: () => Promise.resolve(content),
+      });
+      return file;
+    };
+
+    const original = JSON.stringify(mockConfig, null, 2);
+
+    const renderLoaded = async (onChange?: (code: string) => void) => {
+      fetchSpy.mockResolvedValue({
+        ok: true,
+        text: () => Promise.resolve(JSON.stringify(mockConfig)),
+      } as Response);
+      const result = plainRender(<ConfigEditor onChange={onChange} />);
+      await screen.findByLabelText("Configuration code");
+      return result;
+    };
+
+    it("loads the content of the selected JSON file into the editor", async () => {
+      const onChange = jest.fn();
+      const { user } = await renderLoaded(onChange);
+      const file = makeFile('{"software":{"product":"Other"}}', "config.json");
+
+      await user.upload(screen.getByTestId("config-file-input"), file);
+
+      const expected = JSON.stringify({ software: { product: "Other" } }, null, 2);
+      await waitFor(() =>
+        expect(screen.getByLabelText("Configuration code").textContent).toBe(expected),
+      );
+      expect(onChange).toHaveBeenLastCalledWith(expected);
+    });
+
+    it("loads a file with invalid JSON as it is", async () => {
+      const { user } = await renderLoaded();
+      const file = makeFile("{ not json", "broken.json");
+
+      await user.upload(screen.getByTestId("config-file-input"), file);
+
+      await waitFor(() =>
+        expect(screen.getByLabelText("Configuration code").textContent).toBe("{ not json"),
+      );
+    });
+
+    it("keeps the current content when no file is selected", async () => {
+      const onChange = jest.fn();
+      const { user } = await renderLoaded(onChange);
+      onChange.mockClear();
+      const input = screen.getByTestId("config-file-input") as HTMLInputElement;
+
+      // the selection was canceled: a change event without any file
+      fireEvent.change(input, { target: { files: [] } });
+      await user.click(screen.getByRole("button", { name: "Open file" }));
+
+      expect(screen.getByLabelText("Configuration code").textContent).toBe(original);
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it("keeps the current content when the file cannot be read", async () => {
+      jest.spyOn(global.console, "error").mockImplementation(() => {});
+      const { user } = await renderLoaded();
+      const file = makeFile("{}", "config.json");
+      Object.defineProperty(file, "text", {
+        value: () => Promise.reject(new Error("denied")),
+      });
+
+      await user.upload(screen.getByTestId("config-file-input"), file);
+
+      await waitFor(() => expect(console.error).toHaveBeenCalled());
+      expect(screen.getByLabelText("Configuration code").textContent).toBe(original);
+      jest.spyOn(global.console, "error").mockRestore();
+    });
+  });
+
+  describe("when the configuration is changed on the server", () => {
+    const newConfig = { software: { product: "Changed" } };
+    const newFormatted = JSON.stringify(newConfig, null, 2);
+
+    const mockServerConfig = (config: object) =>
+      fetchSpy.mockResolvedValue({
+        ok: true,
+        text: () => Promise.resolve(JSON.stringify(config)),
+      } as Response);
+
+    const renderLoaded = async (onChange?: (code: string) => void) => {
+      mockServerConfig(mockConfig);
+      const result = plainRender(<ConfigEditor onChange={onChange} />);
+      await screen.findByLabelText("Configuration code");
+      await waitFor(() => expect(mockEventHandler).toBeDefined());
+      return result;
+    };
+
+    it.each(["ConfigChanged", "ProposalChanged"])(
+      "reloads the content on the %s event if it was not modified",
+      async (type) => {
+        const onChange = jest.fn();
+        await renderLoaded(onChange);
+
+        mockServerConfig(newConfig);
+        mockEventHandler?.({ type, scope: "software" });
+
+        await waitFor(() =>
+          expect(screen.getByLabelText("Configuration code").textContent).toBe(newFormatted),
+        );
+        expect(onChange).toHaveBeenLastCalledWith(newFormatted);
+        expect(screen.queryByText(/changed outside of this editor/)).toBeNull();
+      },
+    );
+
+    it("does nothing if the event did not change the configuration", async () => {
+      const { user } = await renderLoaded();
+      // modify the content, the warning must not be displayed either
+      await user.click(screen.getByRole("button", { name: "Update code" }));
+
+      mockEventHandler?.({ type: "ProposalChanged", scope: "l10n" });
+      await waitFor(() => expect(fetchSpy.mock.calls.length).toBeGreaterThan(2));
+
+      expect(screen.queryByText(/changed outside of this editor/)).toBeNull();
+      expect(screen.getByLabelText("Configuration code").textContent).toBe(
+        '{"software":{"product":"Updated"}}',
+      );
+    });
+
+    it("ignores unrelated events", async () => {
+      await renderLoaded();
+      const calls = fetchSpy.mock.calls.length;
+
+      mockServerConfig(newConfig);
+      mockEventHandler?.({ type: "IssuesChanged", scope: "software" });
+
+      // let any pending promise settle
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(fetchSpy.mock.calls.length).toBe(calls);
+      expect(screen.getByLabelText("Configuration code").textContent).toBe(
+        JSON.stringify(mockConfig, null, 2),
+      );
+    });
+
+    it("keeps the user changes and offers reloading if the content was modified", async () => {
+      const onChange = jest.fn();
+      const { user } = await renderLoaded(onChange);
+      await user.click(screen.getByRole("button", { name: "Update code" }));
+
+      mockServerConfig(newConfig);
+      mockEventHandler?.({ type: "ConfigChanged", scope: "software" });
+
+      await screen.findByText(/changed outside of this editor/);
+      expect(screen.getByLabelText("Configuration code").textContent).toBe(
+        '{"software":{"product":"Updated"}}',
+      );
+
+      await user.click(screen.getByRole("button", { name: "Reload it" }));
+
+      expect(screen.getByLabelText("Configuration code").textContent).toBe(newFormatted);
+      expect(onChange).toHaveBeenLastCalledWith(newFormatted);
+      expect(screen.queryByText(/changed outside of this editor/)).toBeNull();
+    });
+
+    it("hides the warning when the server configuration goes back to the loaded one", async () => {
+      const { user } = await renderLoaded();
+      await user.click(screen.getByRole("button", { name: "Update code" }));
+
+      mockServerConfig(newConfig);
+      mockEventHandler?.({ type: "ConfigChanged", scope: "software" });
+      await screen.findByText(/changed outside of this editor/);
+
+      mockServerConfig(mockConfig);
+      mockEventHandler?.({ type: "ConfigChanged", scope: "software" });
+      await waitFor(() => expect(screen.queryByText(/changed outside of this editor/)).toBeNull());
+    });
   });
 });

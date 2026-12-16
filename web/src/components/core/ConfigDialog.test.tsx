@@ -98,7 +98,19 @@ describe("ConfigDialog", () => {
   it("renders the dialog with the correct title", async () => {
     renderConfigDialog();
     await screen.findByText("ConfigEditor Mock");
-    screen.getByRole("dialog", { name: "Installation settings in JSON format" });
+    screen.getByRole("dialog", { name: "Configuration editor" });
+  });
+
+  it("can be maximized and restored to the previous size", async () => {
+    const { user } = renderConfigDialog();
+    await screen.findByText("ConfigEditor Mock");
+    const dialog = screen.getByRole("dialog", { name: "Configuration editor" });
+
+    await user.click(screen.getByRole("button", { name: "Maximize" }));
+    expect(dialog).toHaveClass("agm-popup--maximized");
+
+    await user.click(screen.getByRole("button", { name: "Restore previous size" }));
+    expect(dialog).not.toHaveClass("agm-popup--maximized");
   });
 
   it("calls onClose when the close button is clicked", async () => {
@@ -132,6 +144,18 @@ describe("ConfigDialog", () => {
     await user.click(screen.getByRole("button", { name: "Set Schema Invalid Config" }));
     const applyButton = screen.getByRole("button", { name: "Apply" });
     expect(applyButton).toBeDisabled();
+  });
+
+  it("shows a hint to fix the errors only while there are validation errors", async () => {
+    const { user } = renderConfigDialog();
+    await screen.findByText("ConfigEditor Mock");
+    expect(screen.queryByText("Fix the reported errors before applying.")).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Set Schema Invalid Config" }));
+    screen.getByText("Fix the reported errors before applying.");
+
+    await user.click(screen.getByRole("button", { name: "Set Valid Config" }));
+    expect(screen.queryByText("Fix the reported errors before applying.")).toBeNull();
   });
 
   it("applies valid config and closes dialog when Apply is clicked", async () => {

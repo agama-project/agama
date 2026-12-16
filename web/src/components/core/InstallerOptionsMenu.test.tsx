@@ -97,7 +97,7 @@ describe("InstallerOptionsMenu", () => {
       const { user } = installerRender(<InstallerOptionsMenu />);
       await user.click(screen.getByRole("button", { name: /More options/i }));
       const menu = screen.getByRole("menu");
-      await user.click(screen.getByRole("menuitem", { name: /Show configuration/i }));
+      await user.click(screen.getByRole("menuitem", { name: /Configuration editor/i }));
       expect(menu).not.toBeVisible();
     });
   });
@@ -126,7 +126,7 @@ describe("InstallerOptionsMenu", () => {
     it("renders the 'Download config' link", async () => {
       const { user } = installerRender(<InstallerOptionsMenu />);
       await user.click(screen.getByRole("button", { name: /More options/i }));
-      screen.getByRole("menuitem", { name: /Show configuration/i });
+      screen.getByRole("menuitem", { name: /Configuration editor/i });
     });
 
     it("renders the 'Download logs' link", async () => {

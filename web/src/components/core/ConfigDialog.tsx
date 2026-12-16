@@ -31,6 +31,7 @@ import {
   Spinner,
 } from "@patternfly/react-core";
 import Popup from "~/components/core/Popup";
+import SmallWarning from "~/components/core/SmallWarning";
 import { _ } from "~/i18n";
 import { putConfig } from "~/api";
 import type { AxiosError } from "axios";
@@ -70,6 +71,7 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
   const [error, setError] = useState<ErrorState | null>(null);
   const [isApplying, setIsApplying] = useState(false);
   const [isSchemaValid, setIsSchemaValid] = useState(true);
+  const [isMaximized, setIsMaximized] = useState(false);
 
   const fallback = (
     <Bullseye>
@@ -140,9 +142,11 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
     <Popup
       isOpen
       // TRANSLATORS: dialog title
-      title={_("Installation settings in JSON format")}
+      title={_("Configuration editor")}
       onClose={onClose}
       variant="medium"
+      isMaximized={isMaximized}
+      onToggleMaximize={() => setIsMaximized((value) => !value)}
       actions={
         <>
           <Popup.PrimaryAction
@@ -159,7 +163,7 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
       <Flex direction={{ default: "column" }} gap={{ default: "gapSm" }}>
         <Content>
           {_(
-            "Use this to reproduce this installation later using the installer command-line interface or the unattended mode.",
+            "All the installation settings in one place, in the profile format used for unattended installations. Includes options the other screens do not offer, without their guidance. Applying replaces the current settings.",
           )}
         </Content>
         {error && (
@@ -179,8 +183,13 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
           </Alert>
         )}
         <Suspense fallback={fallback}>
-          <ConfigEditor onChange={handleConfigChange} onValidationChange={setIsSchemaValid} />
+          <ConfigEditor
+            onChange={handleConfigChange}
+            onValidationChange={setIsSchemaValid}
+            height={isMaximized ? "100%" : undefined}
+          />
         </Suspense>
+        {!isSchemaValid && <SmallWarning text={_("Fix the reported errors before applying.")} />}
       </Flex>
     </Popup>
   );

@@ -15,7 +15,9 @@ const webpack = require("webpack");
 const production = process.env.NODE_ENV === "production";
 const development = !production;
 
-const ReactRefreshWebpackPlugin = development ? require("@pmmmwh/react-refresh-webpack-plugin") : null;
+const ReactRefreshWebpackPlugin = development
+  ? require("@pmmmwh/react-refresh-webpack-plugin")
+  : null;
 const ReactRefreshTypeScript = development ? require("react-refresh-typescript") : null;
 const ForkTsCheckerWebpackPlugin = development ? require("fork-ts-checker-webpack-plugin") : null;
 
@@ -116,6 +118,20 @@ module.exports = {
   },
   devServer: {
     hot: true,
+    client: {
+      overlay: {
+        errors: true,
+        warnings: false,
+        // The PatternFly code editor re-layouts Monaco from its ResizeObserver
+        // callback when it is resized (e.g. maximizing the config dialog). The
+        // browser then reports this harmless notification, which is not an
+        // application error, so do not cover the page with it.
+        runtimeErrors: (error) =>
+          !/ResizeObserver loop (completed with undelivered notifications|limit exceeded)/.test(
+            error?.message ?? "",
+          ),
+      },
+    },
     proxy: [
       {
         context: ["/api/ws"],

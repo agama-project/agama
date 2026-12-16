@@ -21,14 +21,19 @@
  */
 
 import React, { useEffect, useRef, useState } from "react";
-import { Spinner } from "@patternfly/react-core";
-import { CodeEditor, Language } from "@patternfly/react-code-editor";
+import { Button, ExpandableSection, Spinner, Stack, StackItem } from "@patternfly/react-core";
+import { CodeEditor, CodeEditorControl, Language } from "@patternfly/react-code-editor";
+import FolderOpenIcon from "@patternfly/react-icons/dist/esm/icons/rh-ui-folder-open-icon";
 import * as monaco from "monaco-editor";
 import { loader } from "@monaco-editor/react";
+import { useInstallerClient } from "~/hooks/use-installer-client";
+import Interpolate from "~/components/core/Interpolate";
+import SmallWarning from "~/components/core/SmallWarning";
 import { useAppearance } from "~/context/appearance";
 import { ROOT } from "~/routes/paths";
 import { isoTimestamp } from "~/utils";
-import { _ } from "~/i18n";
+import { sprintf } from "sprintf-js";
+import { _, n_ } from "~/i18n";
 
 type MonacoWithJson = typeof monaco & {
   languages?: {
@@ -63,20 +68,59 @@ const setMonacoSchema = (monacoInstance: unknown, schemaObj: object, modelUri?: 
     ],
   });
 };
+type Problem = {
+  line: number;
+  column: number;
+  message: string;
+};
+
 export type ConfigEditorProps = {
   onChange?: (code: string) => void;
   onValidationChange?: (isValid: boolean) => void;
+  /** Height of the editor, use "100%" to fill the available room */
+  height?: string;
 };
+
+/**
+ * Reads the current configuration from the server, pretty printed.
+ */
+const fetchConfig = async (): Promise<string> => {
+  const response = await fetch(ROOT.config);
+  const text = await response.text();
+  return JSON.stringify(JSON.parse(text), null, 2);
+};
+
+// Events which mean that the configuration might have been changed by someone
+// else. Most of the services report a changed configuration (applied by the
+// "config" API, the command line, etc.) with the proposal event.
+const CONFIG_EVENTS = ["ConfigChanged", "ProposalChanged"];
 
 /**
  * Component showing the installation configuration in JSON format, with
  * options to copy, download, and edit the content with schema validation.
  */
-export default function Editor({ onChange, onValidationChange }: ConfigEditorProps) {
+export default function Editor({
+  onChange,
+  onValidationChange,
+  height = "360px",
+}: ConfigEditorProps) {
   const { isDark } = useAppearance();
   const [config, setConfig] = useState<string | undefined>(undefined);
   const [schema, setSchema] = useState<object | null>(null);
+  const [problems, setProblems] = useState<Problem[]>([]);
+  const [isProblemsExpanded, setIsProblemsExpanded] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const client = useInstallerClient();
+  // the configuration loaded from the server the last time, the editor content
+  // is "modified" when it differs from it
+  const loadedConfigRef = useRef<string | undefined>(undefined);
+  // newer configuration from the server which was not loaded because the user
+  // has modified the editor content
+  const [pendingConfig, setPendingConfig] = useState<string | undefined>(undefined);
+  const configRef = useRef<string | undefined>(undefined);
+  configRef.current = config;
   const [monacoInstance, setMonacoInstance] = useState<unknown>(null);
+  const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
   const editorModelUriRef = useRef<string | undefined>(undefined);
   // CodeEditor appends the extension based on the language, so it must be omitted here.
   const [downloadFileName, setDownloadFileName] = useState("agama-config");
@@ -93,14 +137,14 @@ export default function Editor({ onChange, onValidationChange }: ConfigEditorPro
   useEffect(() => {
     const loadConfigAndSchema = async () => {
       try {
-        const response = await fetch(ROOT.config);
-        const text = await response.text();
-        const formatted = JSON.stringify(JSON.parse(text), null, 2);
+        const formatted = await fetchConfig();
+        loadedConfigRef.current = formatted;
         setConfig(formatted);
         onChangeRef.current?.(formatted);
         setDownloadFileName(`agama-config-${isoTimestamp()}`);
       } catch (error) {
         console.error("Failed to load config:", error);
+        loadedConfigRef.current = "";
         setConfig("");
         onChangeRef.current?.("");
       }
@@ -127,6 +171,50 @@ export default function Editor({ onChange, onValidationChange }: ConfigEditorPro
     loadConfigAndSchema();
   }, []);
 
+  // Watch the server events and keep the editor up to date with the configuration
+  useEffect(() => {
+    if (!client) return;
+
+    return client.onEvent(async (event) => {
+      if (!CONFIG_EVENTS.includes(event?.type)) return;
+      // the initial configuration has not been loaded yet
+      if (loadedConfigRef.current === undefined) return;
+
+      let latest: string;
+      try {
+        latest = await fetchConfig();
+      } catch (error) {
+        console.error("Failed to reload config:", error);
+        return;
+      }
+
+      // the event did not change the configuration (e.g. a proposal change)
+      if (latest === loadedConfigRef.current) {
+        setPendingConfig(undefined);
+        return;
+      }
+
+      if (configRef.current === loadedConfigRef.current) {
+        // not modified by the user, reload it automatically
+        loadedConfigRef.current = latest;
+        setPendingConfig(undefined);
+        setConfig(latest);
+        onChangeRef.current?.(latest);
+      } else {
+        // the user has changes, do not overwrite them without asking
+        setPendingConfig(latest);
+      }
+    });
+  }, [client]);
+
+  const reloadConfig = () => {
+    if (pendingConfig === undefined) return;
+    loadedConfigRef.current = pendingConfig;
+    setConfig(pendingConfig);
+    onChangeRef.current?.(pendingConfig);
+    setPendingConfig(undefined);
+  };
+
   useEffect(() => {
     if (monacoInstance && schema) {
       setMonacoSchema(monacoInstance, schema, editorModelUriRef.current);
@@ -138,66 +226,172 @@ export default function Editor({ onChange, onValidationChange }: ConfigEditorPro
     onChangeRef.current?.(newCode);
   };
 
+  const handleFileSelected = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const input = event.target;
+    const file = input.files?.[0];
+    // allow selecting the same file again later
+    input.value = "";
+    // no file selected (e.g. the selection was canceled), keep the current content
+    if (!file) return;
+
+    try {
+      const text = await file.text();
+      let content = text;
+      try {
+        // pretty print valid JSON, keep anything else untouched so the editor
+        // can point to the syntax errors
+        content = JSON.stringify(JSON.parse(text), null, 2);
+      } catch {
+        // not a valid JSON, load it as it is
+      }
+      handleCodeChange(content);
+    } catch (error) {
+      // the file cannot be read, keep the current content
+      console.error("Failed to read the file:", error);
+    }
+  };
+
   if (config === undefined) return <Spinner />;
 
+  const goToProblem = ({ line, column }: Problem) => {
+    const editor = editorRef.current;
+    if (!editor) return;
+    editor.setPosition({ lineNumber: line, column });
+    editor.revealPositionInCenter({ lineNumber: line, column });
+    editor.focus();
+  };
+
+  const toggleText = (isExpanded: boolean) =>
+    sprintf(
+      isExpanded
+        ? n_("Hide %d error", "Hide %d errors", problems.length)
+        : n_("Show %d error", "Show %d errors", problems.length),
+      problems.length,
+    );
+
   return (
-    <CodeEditor
-      isDarkTheme={isDark}
-      isCopyEnabled
-      isDownloadEnabled
-      copyButtonAriaLabel={_("Copy to the clipboard")}
-      copyButtonToolTipText={_("Copy to the clipboard")}
-      copyButtonSuccessTooltipText={_("Configuration added to clipboard")}
-      downloadButtonAriaLabel={_("Download configuration")}
-      downloadButtonToolTipText={_("Download configuration")}
-      downloadFileName={downloadFileName}
-      code={config}
-      onChange={handleCodeChange}
-      language={Language.json}
-      height="360px"
-      // PatternFly merges this into its own monaco options, so settings it
-      // derives from props are preserved.
-      // Based on https://microsoft.github.io/monaco-editor/playground.html?source=v0.55.1#example-customizing-the-appearence-scrollbars
-      options={{
-        contextmenu: false,
-        scrollBeyondLastLine: false,
-        hideCursorInOverviewRuler: true,
-      }}
-      // Runs in addition to PatternFly's own mount logic (e.g. Shift+Tab
-      // focus handling). Disables the command palette, based on
-      // https://microsoft.github.io/monaco-editor/playground.html?source=v0.55.1#example-interacting-with-the-editor-listening-to-key-events
-      onEditorDidMount={(editor, monaco) => {
-        editor.addCommand(monaco.KeyCode.F1, () => null);
-        setMonacoInstance(monaco);
-        const model = editor.getModel();
-        const modelUri = model?.uri?.toString();
-        editorModelUriRef.current = modelUri;
-        if (schema) {
-          setMonacoSchema(monaco, schema, modelUri);
+    <>
+      <CodeEditor
+        isDarkTheme={isDark}
+        isCopyEnabled
+        isDownloadEnabled
+        copyButtonAriaLabel={_("Copy to the clipboard")}
+        copyButtonToolTipText={_("Copy to the clipboard")}
+        copyButtonSuccessTooltipText={_("Configuration added to clipboard")}
+        downloadButtonAriaLabel={_("Download configuration")}
+        downloadButtonToolTipText={_("Download configuration")}
+        downloadFileName={downloadFileName}
+        // PatternFly's built-in upload (isUploadEnabled) is not used, it replaces
+        // the editor with an empty state when the content is empty. The custom
+        // controls are rendered right after the built-in ones.
+        customControls={
+          <>
+            <CodeEditorControl
+              icon={<FolderOpenIcon />}
+              aria-label={_("Open file")}
+              tooltipProps={{ content: <div>{_("Open file")}</div>, position: "top" }}
+              onClick={() => fileInputRef.current?.click()}
+            />
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json,application/json"
+              hidden
+              data-testid="config-file-input"
+              onChange={handleFileSelected}
+            />
+          </>
         }
+        code={config}
+        onChange={handleCodeChange}
+        language={Language.json}
+        height={height}
+        // PatternFly merges this into its own monaco options, so settings it
+        // derives from props are preserved.
+        // Based on https://microsoft.github.io/monaco-editor/playground.html?source=v0.55.1#example-customizing-the-appearence-scrollbars
+        options={{
+          contextmenu: false,
+          scrollBeyondLastLine: false,
+          hideCursorInOverviewRuler: true,
+        }}
+        // Runs in addition to PatternFly's own mount logic (e.g. Shift+Tab focus handling).
+        onEditorDidMount={(editor, monaco) => {
+          setMonacoInstance(monaco);
+          editorRef.current = editor;
+          const model = editor.getModel();
+          const modelUri = model?.uri?.toString();
+          editorModelUriRef.current = modelUri;
+          if (schema) {
+            setMonacoSchema(monaco, schema, modelUri);
+          }
 
-        const checkMarkers = () => {
-          const currentModel = editor.getModel();
-          if (!currentModel || currentModel.isDisposed()) return;
-          const markers = monaco.editor.getModelMarkers({ resource: currentModel.uri });
-          const hasProblems = markers.some(
-            (m) =>
-              m.severity === monaco.MarkerSeverity.Error ||
-              m.severity === monaco.MarkerSeverity.Warning,
-          );
-          onValidationChangeRef.current?.(!hasProblems);
-        };
+          const checkMarkers = () => {
+            const currentModel = editor.getModel();
+            if (!currentModel || currentModel.isDisposed()) return;
+            const markers = monaco.editor.getModelMarkers({ resource: currentModel.uri });
+            const found = markers
+              .filter(
+                (m) =>
+                  m.severity === monaco.MarkerSeverity.Error ||
+                  m.severity === monaco.MarkerSeverity.Warning,
+              )
+              .sort((a, b) => a.startLineNumber - b.startLineNumber)
+              .map((m) => ({
+                line: m.startLineNumber,
+                column: m.startColumn,
+                message: m.message,
+              }));
+            setProblems(found);
+            onValidationChangeRef.current?.(found.length === 0);
+          };
 
-        const disposable = monaco.editor.onDidChangeMarkers(() => {
+          const disposable = monaco.editor.onDidChangeMarkers(() => {
+            checkMarkers();
+          });
+
           checkMarkers();
-        });
 
-        checkMarkers();
-
-        editor.onDidDispose(() => {
-          disposable.dispose();
-        });
-      }}
-    />
+          editor.onDidDispose(() => {
+            editorRef.current = null;
+            disposable.dispose();
+          });
+        }}
+      />
+      {problems.length > 0 && (
+        <ExpandableSection
+          isExpanded={isProblemsExpanded}
+          onToggle={(_event, expanded) => setIsProblemsExpanded(expanded)}
+          toggleText={toggleText(isProblemsExpanded)}
+        >
+          <Stack>
+            {problems.map((p, i) => (
+              <StackItem key={i}>
+                <Button variant="link" isInline onClick={() => goToProblem(p)}>
+                  {sprintf(_("Line %d:"), p.line)}
+                </Button>{" "}
+                {p.message}
+              </StackItem>
+            ))}
+          </Stack>
+        </ExpandableSection>
+      )}
+      {pendingConfig !== undefined && (
+        <SmallWarning
+          text={
+            <Interpolate
+              sentence={_(
+                "The configuration was changed outside of this editor. [Reload it] to discard your changes.",
+              )}
+            >
+              {(text) => (
+                <Button variant="link" isInline onClick={reloadConfig}>
+                  {text}
+                </Button>
+              )}
+            </Interpolate>
+          }
+        />
+      )}
+    </>
   );
 }
