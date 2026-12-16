@@ -21,12 +21,20 @@
  */
 
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { Button, ExpandableSection, Spinner, Stack, StackItem } from "@patternfly/react-core";
+import {
+  Button,
+  ExpandableSection,
+  Label,
+  Spinner,
+  Stack,
+  StackItem,
+} from "@patternfly/react-core";
 import { CodeEditor, CodeEditorControl, Language } from "@patternfly/react-code-editor";
 import FolderOpenIcon from "@patternfly/react-icons/dist/esm/icons/rh-ui-folder-open-icon";
 import * as monaco from "monaco-editor";
 import { loader } from "@monaco-editor/react";
 import { useInstallerClient } from "~/hooks/use-installer-client";
+import { JSONNET_LANGUAGE_ID, registerJsonnet } from "~/components/core/jsonnet-language";
 import { useAppearance } from "~/context/appearance";
 import { ROOT } from "~/routes/paths";
 import { isoTimestamp } from "~/utils";
@@ -72,6 +80,21 @@ type Problem = {
   message: string;
 };
 
+/** Type of the content in the editor, it depends on the last loaded file. */
+export type ConfigFileType = "json" | "jsonnet";
+
+const FILE_TYPE_LABELS: Record<ConfigFileType, string> = {
+  json: "JSON",
+  jsonnet: "Jsonnet",
+};
+
+// Monaco has no Jsonnet support, add the syntax highlighting
+registerJsonnet(monaco);
+
+const isJsonnetFile = (file: File) => file.name.toLowerCase().endsWith(".jsonnet");
+const isJsonFile = (file: File) =>
+  file.type === "application/json" || file.name.toLowerCase().endsWith(".json");
+
 export type ConfigEditorProps = {
   onChange?: (code: string) => void;
   onValidationChange?: (isValid: boolean) => void;
@@ -83,6 +106,14 @@ export type ConfigEditorProps = {
    * with `false` when that is no longer the case.
    */
   onOutdatedChange?: (isOutdated: boolean) => void;
+  /**
+   * Called with the type of the content when it changes. The content is JSON
+   * unless a Jsonnet file was opened, which needs to be evaluated on the server
+   * before using it.
+   */
+  onFileTypeChange?: (type: ConfigFileType) => void;
+  /** Whether the content cannot be modified, e.g. while it is being applied */
+  isReadOnly?: boolean;
 };
 
 /** Actions the editor offers to its parent component. */
@@ -110,7 +141,14 @@ const CONFIG_EVENTS = ["ConfigChanged", "ProposalChanged"];
  * options to copy, download, and edit the content with schema validation.
  */
 export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor(
-  { onChange, onValidationChange, height = "360px", onOutdatedChange },
+  {
+    onChange,
+    onValidationChange,
+    height = "360px",
+    onOutdatedChange,
+    onFileTypeChange,
+    isReadOnly = false,
+  },
   ref,
 ) {
   const { isDark } = useAppearance();
@@ -127,6 +165,7 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
   const loadedConfigRef = useRef<string | undefined>(undefined);
   // newer configuration from the server which was not loaded because the user
   // has modified the editor content
+  const [fileType, setFileType] = useState<ConfigFileType>("json");
   const [pendingConfig, setPendingConfig] = useState<string | undefined>(undefined);
   const configRef = useRef<string | undefined>(undefined);
   configRef.current = config;
@@ -209,6 +248,7 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
         // not modified by the user, reload it automatically
         loadedConfigRef.current = latest;
         setPendingConfig(undefined);
+        setFileType("json");
         setConfig(latest);
         onChangeRef.current?.(latest);
       } else {
@@ -219,8 +259,9 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
   }, [client]);
 
   const reloadConfig = () => {
-    if (pendingConfig === undefined) return;
+    if (isReadOnly || pendingConfig === undefined) return;
     loadedConfigRef.current = pendingConfig;
+    setFileType("json");
     setConfig(pendingConfig);
     onChangeRef.current?.(pendingConfig);
     setPendingConfig(undefined);
@@ -230,6 +271,12 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
 
   const onOutdatedChangeRef = useRef(onOutdatedChange);
   onOutdatedChangeRef.current = onOutdatedChange;
+  const onFileTypeChangeRef = useRef(onFileTypeChange);
+  onFileTypeChangeRef.current = onFileTypeChange;
+  useEffect(() => {
+    onFileTypeChangeRef.current?.(fileType);
+  }, [fileType]);
+
   const isOutdated = pendingConfig !== undefined;
   useEffect(() => {
     onOutdatedChangeRef.current?.(isOutdated);
@@ -249,18 +296,23 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
   // Loads the content of the file into the editor, a missing file is ignored
   const loadFile = async (file: File | undefined) => {
     // no file selected (e.g. the selection was canceled), keep the current content
-    if (!file) return;
+    if (!file || isReadOnly) return;
 
     try {
       const text = await file.text();
       let content = text;
-      try {
-        // pretty print valid JSON, keep anything else untouched so the editor
-        // can point to the syntax errors
-        content = JSON.stringify(JSON.parse(text), null, 2);
-      } catch {
-        // not a valid JSON, load it as it is
+      const type: ConfigFileType = isJsonnetFile(file) ? "jsonnet" : "json";
+      // Jsonnet is not a JSON, it is evaluated on the server, keep it untouched
+      if (type === "json") {
+        try {
+          // pretty print valid JSON, keep anything else untouched so the editor
+          // can point to the syntax errors
+          content = JSON.stringify(JSON.parse(text), null, 2);
+        } catch {
+          // not a valid JSON, load it as it is
+        }
       }
+      setFileType(type);
       handleCodeChange(content);
     } catch (error) {
       // the file cannot be read, keep the current content
@@ -310,9 +362,9 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
     setIsDragOver(false);
 
     const file = Array.from(event.dataTransfer.files).find(
-      (f) => f.type === "application/json" || f.name.toLowerCase().endsWith(".json"),
+      (f) => isJsonFile(f) || isJsonnetFile(f),
     );
-    // dropping anything else than a JSON file keeps the current content
+    // dropping anything else than a JSON or Jsonnet file keeps the current content
     loadFile(file);
   };
 
@@ -352,6 +404,7 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
         )}
         <CodeEditor
           isDarkTheme={isDark}
+          isReadOnly={isReadOnly}
           isCopyEnabled
           isDownloadEnabled
           copyButtonAriaLabel={_("Copy to the clipboard")}
@@ -369,12 +422,13 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
                 icon={<FolderOpenIcon />}
                 aria-label={_("Open file")}
                 tooltipProps={{ content: <div>{_("Open file")}</div>, position: "top" }}
+                isDisabled={isReadOnly}
                 onClick={() => fileInputRef.current?.click()}
               />
               <input
                 ref={fileInputRef}
                 type="file"
-                accept=".json,application/json"
+                accept=".json,.jsonnet,application/json"
                 hidden
                 data-testid="config-file-input"
                 onChange={handleFileSelected}
@@ -383,7 +437,16 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
           }
           code={config}
           onChange={handleCodeChange}
-          language={Language.json}
+          // the Language enum does not know the Jsonnet, the editor accepts any language id
+          language={(fileType === "jsonnet" ? JSONNET_LANGUAGE_ID : Language.json) as Language}
+          // PatternFly types it as a string, but it renders any React node
+          headerMainContent={
+            (
+              <Label isCompact variant="outline">
+                {FILE_TYPE_LABELS[fileType]}
+              </Label>
+            ) as unknown as string
+          }
           height={height}
           // PatternFly merges this into its own monaco options, so settings it
           // derives from props are preserved.

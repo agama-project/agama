@@ -60,6 +60,18 @@ const solveStorageModel = (model: ConfigModel.Config): Promise<ConfigModel.Confi
 
 const putConfig = (config: Config): Response => put("/api/config", config);
 
+/**
+ * Evaluates a Jsonnet profile on the server.
+ *
+ * @param profile - the Jsonnet source code
+ * @returns the resulting configuration
+ */
+const evaluateJsonnet = async (profile: string): Promise<Config> => {
+  const { data } = await post("/api/private/profile/evaluate", { profile });
+  // the server returns the JSON as a text, it might be already parsed
+  return typeof data === "string" ? JSON.parse(data) : data;
+};
+
 const putStorageModel = (model: ConfigModel.Config) => put("/api/private/storage_model", model);
 
 const patchConfig = (config: Config) => patch("/api/config", { update: config });
@@ -113,6 +125,7 @@ export {
   getStorageModel,
   solveStorageModel,
   putConfig,
+  evaluateJsonnet,
   putStorageModel,
   patchConfig,
   patchQuestion,

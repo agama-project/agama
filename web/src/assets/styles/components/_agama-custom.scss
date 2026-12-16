@@ -597,6 +597,13 @@ nav.agm-breadcrumb > ol > li > a {
   }
 }
 
+// The file type badge is displayed at the end of the editor header
+.agm-config-editor .pf-v6-c-code-editor__header-main {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
 // In a maximized dialog the editor grows to fill the room left.
 .agm-popup--maximized .agm-config-editor {
   flex: 1 1 auto;

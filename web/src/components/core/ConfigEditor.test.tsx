@@ -53,14 +53,19 @@ jest.mock("@patternfly/react-code-editor", () => ({
   CodeEditorControl: ({
     onClick,
     "aria-label": label,
+    isDisabled,
   }: {
     onClick: () => void;
     "aria-label": string;
-  }) => <button onClick={onClick} aria-label={label} />,
+    isDisabled?: boolean;
+  }) => <button onClick={onClick} aria-label={label} disabled={isDisabled} />,
   CodeEditor: ({
     code,
     customControls,
     downloadFileName,
+    headerMainContent,
+    isReadOnly,
+    language,
     emptyState,
     onChange,
     onEditorDidMount,
@@ -68,6 +73,9 @@ jest.mock("@patternfly/react-code-editor", () => ({
     code?: string;
     customControls?: React.ReactNode;
     downloadFileName: string;
+    headerMainContent?: React.ReactNode;
+    isReadOnly?: boolean;
+    language?: string;
     emptyState?: React.ReactNode;
     onChange?: (value: string) => void;
     onEditorDidMount?: (editor: unknown, monaco: unknown) => void;
@@ -84,6 +92,9 @@ jest.mock("@patternfly/react-code-editor", () => ({
       <div>
         <pre aria-label="Configuration code">{code}</pre>
         <div aria-label="Download filename">{downloadFileName}</div>
+        <div aria-label="File type">{headerMainContent}</div>
+        <div aria-label="Language">{language}</div>
+        <div aria-label="Read only">{String(!!isReadOnly)}</div>
         <div>{customControls}</div>
         <button
           onClick={() => onChange?.('{"software":{"product":"Updated"}}')}
@@ -94,7 +105,7 @@ jest.mock("@patternfly/react-code-editor", () => ({
       </div>
     );
   },
-  Language: { json: "json" },
+  Language: { json: "json", plaintext: "plaintext" },
 }));
 
 jest.mock("@monaco-editor/react", () => ({
@@ -318,6 +329,100 @@ describe("ConfigEditor", () => {
       expect(onChange).toHaveBeenLastCalledWith(expected);
     });
 
+    describe("when the editor is read only", () => {
+      const renderReadOnly = async () => {
+        fetchSpy.mockResolvedValue({
+          ok: true,
+          text: () => Promise.resolve(JSON.stringify(mockConfig)),
+        } as Response);
+        const onChange = jest.fn();
+        const result = plainRender(<ConfigEditor onChange={onChange} isReadOnly />);
+        await screen.findByLabelText("Configuration code");
+        onChange.mockClear();
+        return { ...result, onChange };
+      };
+
+      it("makes the code editor read only", async () => {
+        await renderReadOnly();
+        expect(screen.getByLabelText("Read only")).toHaveTextContent("true");
+      });
+
+      it("does not allow opening a file", async () => {
+        const { onChange } = await renderReadOnly();
+        expect(screen.getByRole("button", { name: "Open file" })).toBeDisabled();
+
+        fireEvent.change(screen.getByTestId("config-file-input"), {
+          target: { files: [makeFile('{"a":1}', "config.json")] },
+        });
+        await new Promise((resolve) => setTimeout(resolve, 0));
+
+        expect(screen.getByLabelText("Configuration code").textContent).toBe(original);
+        expect(onChange).not.toHaveBeenCalled();
+      });
+
+      it("ignores dropped files", async () => {
+        const { onChange } = await renderReadOnly();
+
+        fireEvent.drop(screen.getByTestId("config-editor-drop-zone"), {
+          dataTransfer: { types: ["Files"], files: [makeFile('{"a":1}', "config.json")] },
+        });
+        await new Promise((resolve) => setTimeout(resolve, 0));
+
+        expect(screen.getByLabelText("Configuration code").textContent).toBe(original);
+        expect(onChange).not.toHaveBeenCalled();
+      });
+    });
+
+    it("shows the file type in the header", async () => {
+      const { user } = await renderLoaded();
+      expect(screen.getByLabelText("File type")).toHaveTextContent("JSON");
+      expect(screen.getByLabelText("Language")).toHaveTextContent("json");
+
+      await user.upload(
+        screen.getByTestId("config-file-input"),
+        makeFile("{ software: { product: 'X' } }", "config.jsonnet", ""),
+      );
+
+      await waitFor(() => expect(screen.getByLabelText("File type")).toHaveTextContent("Jsonnet"));
+      expect(screen.getByLabelText("Language")).toHaveTextContent("jsonnet");
+    });
+
+    it("loads a Jsonnet file untouched and reports its type", async () => {
+      const onChange = jest.fn();
+      const onFileTypeChange = jest.fn();
+      fetchSpy.mockResolvedValue({
+        ok: true,
+        text: () => Promise.resolve(JSON.stringify(mockConfig)),
+      } as Response);
+      const { user } = plainRender(
+        <ConfigEditor onChange={onChange} onFileTypeChange={onFileTypeChange} />,
+      );
+      await screen.findByLabelText("Configuration code");
+      const source = "local product = 'Agama';\n{ software: { product } }";
+
+      await user.upload(
+        screen.getByTestId("config-file-input"),
+        makeFile(source, "profile.jsonnet", ""),
+      );
+
+      await waitFor(() =>
+        expect(screen.getByLabelText("Configuration code").textContent).toBe(source),
+      );
+      expect(onChange).toHaveBeenLastCalledWith(source);
+      expect(onFileTypeChange).toHaveBeenLastCalledWith("jsonnet");
+    });
+
+    it("loads a JSON file after a Jsonnet one and switches the type back", async () => {
+      const { user } = await renderLoaded();
+      const input = screen.getByTestId("config-file-input");
+
+      await user.upload(input, makeFile("{}", "profile.jsonnet", ""));
+      await waitFor(() => expect(screen.getByLabelText("File type")).toHaveTextContent("Jsonnet"));
+
+      await user.upload(input, makeFile('{"a":1}', "config.json"));
+      await waitFor(() => expect(screen.getByLabelText("File type")).toHaveTextContent("JSON"));
+    });
+
     it("loads a file with invalid JSON as it is", async () => {
       const { user } = await renderLoaded();
       const file = makeFile("{ not json", "broken.json");
@@ -346,6 +451,17 @@ describe("ConfigEditor", () => {
           expect(screen.getByLabelText("Configuration code").textContent).toBe(expected),
         );
         expect(onChange).toHaveBeenLastCalledWith(expected);
+      });
+
+      it("loads a dropped Jsonnet file", async () => {
+        await renderLoaded();
+
+        drop([makeFile("{ a: 1 }", "profile.jsonnet", "")]);
+
+        await waitFor(() =>
+          expect(screen.getByLabelText("Configuration code").textContent).toBe("{ a: 1 }"),
+        );
+        expect(screen.getByLabelText("File type")).toHaveTextContent("Jsonnet");
       });
 
       it("ignores dropped files which are not JSON", async () => {

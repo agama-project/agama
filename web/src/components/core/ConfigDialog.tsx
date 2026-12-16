@@ -36,9 +36,9 @@ import Text from "~/components/core/Text";
 import SmallWarning from "~/components/core/SmallWarning";
 import { keyNames, withKeys } from "~/components/core/keys";
 import { _ } from "~/i18n";
-import { putConfig } from "~/api";
+import { evaluateJsonnet, putConfig } from "~/api";
 import type { AxiosError } from "axios";
-import type { ConfigEditorHandle } from "~/components/core/ConfigEditor";
+import type { ConfigEditorHandle, ConfigFileType } from "~/components/core/ConfigEditor";
 
 type ConfigDialogProps = {
   onClose: () => void;
@@ -77,6 +77,7 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
   const [isSchemaValid, setIsSchemaValid] = useState(true);
   const [isMaximized, setIsMaximized] = useState(false);
   const [isOutdated, setIsOutdated] = useState(false);
+  const [fileType, setFileType] = useState<ConfigFileType>("json");
   const editorRef = useRef<ConfigEditorHandle>(null);
 
   const { ctrl, shift, space } = keyNames();
@@ -89,13 +90,15 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
 
   const isJsonValid = useMemo(() => {
     if (configCode === undefined || configCode.trim() === "") return false;
+    // Jsonnet is evaluated on the server, there is nothing to check here
+    if (fileType === "jsonnet") return true;
     try {
       JSON.parse(configCode);
       return true;
     } catch {
       return false;
     }
-  }, [configCode]);
+  }, [configCode, fileType]);
 
   const handleConfigChange = (newCode: string) => {
     setConfigCode(newCode);
@@ -108,8 +111,9 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
     if (configCode === undefined) return;
     setError(null);
     try {
-      const parsed = JSON.parse(configCode);
       setIsApplying(true);
+      const parsed =
+        fileType === "jsonnet" ? await evaluateJsonnet(configCode) : JSON.parse(configCode);
       await putConfig(parsed);
       onClose();
     } catch (e: unknown) {
@@ -236,6 +240,8 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
           <ConfigEditor
             ref={editorRef}
             onOutdatedChange={setIsOutdated}
+            onFileTypeChange={setFileType}
+            isReadOnly={isApplying}
             onChange={handleConfigChange}
             onValidationChange={setIsSchemaValid}
             height={isMaximized ? "100%" : undefined}
