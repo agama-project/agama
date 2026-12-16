@@ -205,10 +205,7 @@ module Yast
       # get setup data from linuxrc
       # check setup/descr/info for CD type
 
-      if Stage.cont
-        @destdir = "/"
-        @scr_destdir = "/"
-      elsif Stage.initial
+      if Stage.initial
         @destdir = "/mnt"
         @scr_destdir = "/mnt"
       elsif WFM.scr_chrooted?

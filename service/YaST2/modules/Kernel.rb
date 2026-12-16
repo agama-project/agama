@@ -116,7 +116,7 @@ module Yast
     # @return [void]
     def ParseInstallationKernelCmdline
       @cmdline_parsed = true
-      return if !(Stage.initial || Stage.cont)
+      return unless Stage.initial
 
       # Check if /etc/install.inf exists
       tmp = if !SCR.Dir(path(".etc.install_inf")).empty?
