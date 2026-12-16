@@ -50,7 +50,7 @@ module Y2IscsiClient
     end
 
     def modes
-      [:installation, :update, :autoinst]
+      [:installation, :autoinst]
     end
 
     def write
