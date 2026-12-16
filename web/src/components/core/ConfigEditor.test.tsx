@@ -56,11 +56,17 @@ jest.mock("@patternfly/react-code-editor", () => ({
     onClick,
     "aria-label": label,
     isDisabled,
+    icon,
   }: {
     onClick: () => void;
     "aria-label": string;
     isDisabled?: boolean;
-  }) => <button onClick={onClick} aria-label={label} disabled={isDisabled} />,
+    icon?: React.ReactNode;
+  }) => (
+    <button onClick={onClick} aria-label={label} disabled={isDisabled}>
+      {icon}
+    </button>
+  ),
   CodeEditor: ({
     code,
     customControls,
@@ -476,6 +482,26 @@ describe("ConfigEditor", () => {
         expect(screen.queryByText("The file is valid, it can be applied.")).toBeNull();
         expect(screen.queryByRole("button", { name: /errors?$/ })).toBeNull();
       });
+    });
+
+    it("shows a spinner instead of the validate icon while validating", async () => {
+      fetchSpy.mockResolvedValue({
+        ok: true,
+        text: () => Promise.resolve(JSON.stringify(mockConfig)),
+      } as Response);
+      const { user, rerender } = plainRender(<ConfigEditor onValidate={jest.fn()} />);
+      await screen.findByLabelText("Configuration code");
+      await user.upload(
+        screen.getByTestId("config-file-input"),
+        makeFile("{}", "profile.jsonnet", ""),
+      );
+      await screen.findByRole("button", { name: "Validate" });
+      expect(screen.queryByRole("progressbar", { name: "Validating" })).toBeNull();
+
+      rerender(<ConfigEditor onValidate={jest.fn()} isValidating />);
+
+      screen.getByRole("progressbar", { name: "Validating" });
+      expect(screen.getByRole("button", { name: "Validate" })).toBeDisabled();
     });
 
     it("loads a Jsonnet file untouched and reports its type", async () => {

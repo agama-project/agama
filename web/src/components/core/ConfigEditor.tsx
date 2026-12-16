@@ -487,7 +487,14 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
               )}
               {fileType === "jsonnet" && onValidate && (
                 <CodeEditorControl
-                  icon={<CheckCircleIcon />}
+                  // an inline spinner has the size of the icon (1em)
+                  icon={
+                    isValidating ? (
+                      <Spinner isInline aria-label={_("Validating")} />
+                    ) : (
+                      <CheckCircleIcon />
+                    )
+                  }
                   aria-label={_("Validate")}
                   tooltipProps={{
                     content: <div>{_("Validate the file on the server")}</div>,
