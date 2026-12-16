@@ -36,7 +36,6 @@ Yast.import "BootStorage"
 Yast.import "Initrd"
 Yast.import "Installation"
 Yast.import "Mode"
-Yast.import "Package"
 Yast.import "Stage"
 
 module Yast
@@ -115,37 +114,6 @@ module Yast
       log.info "Proposed settings: #{Export()}"
 
       nil
-    end
-
-    # Write bootloader settings to disk
-    # @return [Boolean] true on success
-    def Write
-      ReadOrProposeIfNeeded()
-
-      mark_as_changed
-
-      log.info "Writing bootloader configuration"
-
-      # Prepare system
-      if !::Bootloader::BootloaderFactory.current.prepare
-        log.error("System could not be prepared successfully, required packages were not installed")
-        Yast2::Popup.show(_("Cannot continue without install required packages"))
-        return false
-      end
-
-      transactional = Package.IsTransactionalSystem
-
-      # Create initrd
-      write_initrd || log.error("Error occurred while creating initrd") if !transactional
-
-      # Save boot loader configuration
-      ::Bootloader::BootloaderFactory.current.write(etc_only: transactional)
-      if transactional
-        # all writing to target is done in specific transactional command
-        Yast::Execute.on_target!("transactional-update", "--continue", "bootloader")
-      end
-
-      true
     end
 
     FLAVOR_KERNEL_LINE_MAP = {
@@ -302,29 +270,9 @@ module Yast
       end
     end
 
-  private
-
-    def mark_as_changed
-      # always run mkinitrd at the end of S/390 installation (bsc#933177)
-      # otherwise cio_ignore settings are not honored in initrd
-      Initrd.changed = true if Arch.s390 && Stage.initial
-    end
-
-    NONSPLASH_VGA_VALUES = ["", "false", "ask"].freeze
-
-    # regenerates initrd if needed
-    # @return boolean true if succeed
-    def write_initrd
-      return true unless Initrd.changed
-
-      # save initrd
-      Initrd.Write
-    end
-
     publish :function => :Propose, :type => "void ()"
     publish :function => :Read, :type => "boolean ()"
     publish :function => :Reset, :type => "void ()"
-    publish :function => :Write, :type => "boolean ()"
     publish :variable => :proposed_cfg_changed, :type => "boolean"
   end
 
