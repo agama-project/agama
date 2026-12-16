@@ -33,22 +33,8 @@ module Yast
 
       Yast.include self, "autoinstall/xml.rb"
 
-      @runModule = ""
-
-      # Profile Repository
-      @Repository = ""
-
       @ProfileEncrypted = false
       @ProfilePassword = ""
-
-      # Package Repository
-      @PackageRepository = ""
-
-      # Classes
-      @classDir = ""
-
-      # Current file name
-      @currentFile = ""
 
       #
       # Temporary directory for storing profile before installation starts
@@ -87,11 +73,6 @@ module Yast
       @xml_tmpfile = Ops.add(@tmpDir, "/autoinst.xml")
 
       #
-      # Final location for retrieved system profile
-      #
-      @xml_file = Ops.add(@cache, "/installedSystem.xml")
-
-      #
       # Direcotry for runtime operation data
       #
       @runtime_dir = "/var/lib/autoinstall"
@@ -111,13 +92,6 @@ module Yast
       #
       @modified_profile = Ops.add(@profile_dir, "/modified.xml")
 
-      @autoconf_file = Ops.add(@runtime_dir, "/autoconf/autoconf.xml")
-
-      #
-      # Parsed data from XML control in YCP format
-      #
-      @parsedControlFile = Ops.add(@cache, "/autoinst.ycp")
-
       @remote_rules_location = "rules/rules.xml"
       @local_rules_location = Ops.add(@tmpDir, "/rules")
       @local_rules_file = Ops.add(@local_rules_location, "/rules.xml")
@@ -134,22 +108,9 @@ module Yast
       @pass = ""
 
       #
-      # Default systemd target
-      #
-      @default_target = Target::GRAPHICAL
-
-      #
-      # Confirm installation
-      #
-      @Confirm = true
-
-      #
       # S390
       #
       @cio_ignore = true
-
-      # Running autoyast second_stage
-      @second_stage = true
 
       @OriginalURI = ""
 
@@ -160,55 +121,8 @@ module Yast
       #
       @dontmerge = []
 
-      # the "writo setting now" button is disabled for there modules
-      #
-      #
-      @noWriteNow = []
-
-      # Edit button is disabled for these modules
-      @dont_edit = []
-
-      #
-      # Halt after initial phase
-      #
-      @Halt = false
-
-      #
-      # Dont Hard Reboot
-      #
-      @ForceBoot = false
-
-      #
-      # Show Reboot Message
-      #
-      @RebootMsg = false
-
-      #
-      # AutoYaST profile is stored in the root partition (for upgrade)
-      #
-      @ProfileInRootPart = false
-
-      #
-      # remote profile (invented for pre-probing of s390)
-      # in case of a remote profile, the profile can be fetched
-      # before the probing stage DASD module can has run
-      #
-      @remoteProfile = true
-      @Proposals = []
-
       Yast.include self, "autoinstall/io.rb"
       AutoinstConfig()
-    end
-
-    def getProposalList
-      deep_copy(@Proposals)
-    end
-
-    def setProposalList(l)
-      l = deep_copy(l)
-      @Proposals = deep_copy(l)
-
-      nil
     end
 
     # Updates or extends the profile location according to defaults
@@ -336,33 +250,6 @@ module Yast
       nil
     end
 
-    # Save Configuration global settings
-    # @return  [void]
-    def Save
-      # Write sysconfig variables.
-      Builtins.y2milestone("Saving configuration data")
-
-      SCR.Write(path(".sysconfig.autoinstall.REPOSITORY"), @Repository)
-      SCR.Write(path(".sysconfig.autoinstall.CLASS_DIR"), @classDir)
-
-      nil
-    end
-
-    # escape a string so it can be passed to a shell
-    # @return escaped string string
-    def ShellEscape(s)
-      i = 0
-      res = ""
-
-      while Ops.less_than(i, Builtins.size(s))
-        c = Builtins.substring(s, i, 1)
-        c = Ops.add("\\", c) if c == "\"" || c == "$" || c == "\\" || c == "`"
-        res = Ops.add(res, c)
-        i = Ops.add(i, 1)
-      end
-      res
-    end
-
     # Constructor
     # @return [void]
     def AutoinstConfig
@@ -374,34 +261,7 @@ module Yast
           SetProtocolMessage()
         end
       end
-      # This probably gets never executed and it only breaks the commandline iface
-      # by Mode::test() call which instantiates UI
-      # else if (Mode::test () && Mode::normal ())
-      # {
-      #     local_rules_file = (string)WFM::Args(1);
-      # }
       nil
-    end
-
-    def MainHelp
-      _(
-        "<h3>AutoYaST Configuration Management System</h3>\n" \
-        "<p>Almost all resources of the control file can be\n" \
-        "configured using the configuration management system.</p>\n"
-      ) +
-        _(
-          "<p>Most of the modules used to create the configuration are identical " \
-          "to those available\n" \
-          "through the YaST Control Center. Instead of configuring this system, the data\n" \
-          "entered is collected and exported to the control file that can be used to\n" \
-          "install another system using AutoYaST.\n" \
-          "</p>\n"
-        ) +
-        _(
-          "<p>In addition to the existing and familiar modules,\n" \
-          "new interfaces were created for special and complex configurations, including\n" \
-          "partitioning, general options, and software.</p>\n"
-        )
     end
 
     # Profile path during installation
@@ -418,13 +278,8 @@ module Yast
       File.join(profile_dir, "pre-autoinst.xml")
     end
 
-    publish variable: :runModule, type: "string"
-    publish variable: :Repository, type: "string"
     publish variable: :ProfileEncrypted, type: "boolean"
     publish variable: :ProfilePassword, type: "string"
-    publish variable: :PackageRepository, type: "string"
-    publish variable: :classDir, type: "string"
-    publish variable: :currentFile, type: "string"
     publish variable: :tmpDir, type: "string"
     publish variable: :var_dir, type: "string"
     publish variable: :scripts_dir, type: "string"
@@ -433,13 +288,10 @@ module Yast
     publish variable: :destdir, type: "string"
     publish variable: :cache, type: "string"
     publish variable: :xml_tmpfile, type: "string"
-    publish variable: :xml_file, type: "string"
     publish variable: :runtime_dir, type: "string"
     publish variable: :files_dir, type: "string"
     publish variable: :profile_dir, type: "string"
     publish variable: :modified_profile, type: "string"
-    publish variable: :autoconf_file, type: "string"
-    publish variable: :parsedControlFile, type: "string"
     publish variable: :remote_rules_location, type: "string"
     publish variable: :local_rules_location, type: "string"
     publish variable: :local_rules_file, type: "string"
@@ -451,29 +303,13 @@ module Yast
     publish variable: :port, type: "string"
     publish variable: :user, type: "string"
     publish variable: :pass, type: "string"
-    publish variable: :default_target, type: "string"
-    publish variable: :Confirm, type: "boolean"
     publish variable: :cio_ignore, type: "boolean"
-    publish variable: :second_stage, type: "boolean"
     publish variable: :OriginalURI, type: "string"
     publish variable: :message, type: "string"
     publish variable: :dontmerge, type: "list <string>"
-    publish variable: :noWriteNow, type: "list <string>"
-    publish variable: :Halt, type: "boolean"
-    publish variable: :ForceBoot, type: "boolean"
-    publish variable: :RebootMsg, type: "boolean"
-    publish variable: :ProfileInRootPart, type: "boolean"
-    publish variable: :remoteProfile, type: "boolean"
-    publish variable: :Proposals, type: "list <string>"
-    publish function: :getProposalList, type: "list <string> ()"
-    publish function: :setProposalList, type: "void (list <string>)"
     publish function: :ParseCmdLine, type: "boolean (string)"
     publish function: :SetProtocolMessage, type: "void ()"
-    publish function: :Save, type: "void ()"
-    publish function: :ShellEscape, type: "string (string)"
     publish function: :AutoinstConfig, type: "void ()"
-    publish function: :MainHelp, type: "string ()"
-    publish function: :check_second_stage_environment, type: "string ()"
   end
 
   AutoinstConfig = AutoinstConfigClass.new
