@@ -97,7 +97,7 @@ function action(vol: Planned, entry: Entry) {
   }
 
   if (entry.isVolumeGroup) {
-    // TRANSLATORS: refers to an LVM logical volume, %s is its escaped name
+    // TRANSLATORS: refers to an LVM logical volume, %s is its name, such as "root"
     return sprintf(_("Create %s"), formattedName((vol as ConfigModel.LogicalVolume).lvName));
   }
 

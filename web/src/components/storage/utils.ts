@@ -375,8 +375,8 @@ const formattedPath = (path: string): string => {
 };
 
 /**
- * Formats the name of a volume group, a logical volume or a RAID within a
- * sentence in a i18n-friendly way.
+ * Formats the name of a device (a volume group, a logical volume, a RAID or a
+ * partition) within a sentence in an i18n-friendly way.
  */
 const formattedName = (name: string): string => {
   // TRANSLATORS: sub-string used to represent a name like "system" or "md0". %s is replaced by the

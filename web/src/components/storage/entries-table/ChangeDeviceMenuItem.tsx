@@ -82,13 +82,13 @@ const Description = ({ modelDevice, actionDescription }: DescriptionProps) => {
       }
       if (isExplicitBoot) {
         return sprintf(
-          // TRANSLATORS: %s is the name of the LVM
+          // TRANSLATORS: %s is a volume group name, such as "system"
           _("It is chosen for booting and for the LVM group %s"),
           formattedName(vgName),
         );
       }
 
-      // TRANSLATORS: %s is the name of the LVM
+      // TRANSLATORS: %s is a volume group name, such as "system"
       return sprintf(_("It is chosen for the LVM group %s"), formattedName(vgName));
     }
 
