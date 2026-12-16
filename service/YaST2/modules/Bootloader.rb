@@ -117,24 +117,6 @@ module Yast
       nil
     end
 
-    # Display bootloader summary
-    # @return a list of summary lines
-    def Summary(simple_mode: false)
-      # kokso: additional warning that root partition is nfs type -> bootloader will not be installed
-      if BootStorage.boot_filesystem.is?(:nfs)
-        log.info "Bootloader::Summary() -> Boot partition is nfs type, bootloader will not be installed."
-        return [_("The boot partition is of type NFS. Bootloader cannot be installed.")]
-      end
-
-      ::Bootloader::BootloaderFactory.current.summary(simple_mode: simple_mode)
-    end
-
-    # Update the whole configuration
-    # @return [Boolean] true on success
-    def Update
-      Write() # write also reads the configuration and updates it
-    end
-
     # Write bootloader settings to disk
     # @return [Boolean] true on success
     def Write
@@ -343,17 +325,7 @@ module Yast
     publish :function => :Read, :type => "boolean ()"
     publish :function => :Reset, :type => "void ()"
     publish :function => :Write, :type => "boolean ()"
-    publish :function => :getDefaultSection, :type => "string ()"
-    publish :function => :getLoaderType, :type => "string ()"
     publish :variable => :proposed_cfg_changed, :type => "boolean"
-    publish :function => :blRead, :type => "boolean (boolean, boolean)"
-    publish :function => :blSave, :type => "boolean (boolean, boolean, boolean)"
-    publish :function => :blWidgetMaps, :type => "map <string, map <string, any>> ()"
-    publish :function => :blDialogs, :type => "map <string, symbol ()> ()"
-    publish :variable => :test_abort, :type => "boolean ()"
-    publish :function => :Summary, :type => "list <string> ()"
-    publish :function => :Update, :type => "boolean ()"
-    publish :function => :WriteInstallation, :type => "boolean ()"
   end
 
   Bootloader = BootloaderClass.new
