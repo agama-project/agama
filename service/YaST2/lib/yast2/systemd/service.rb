@@ -73,7 +73,6 @@ module Yast2
     #    service = Yast2::Systemd::Service.find('sshd', :type=>'Type')
     #    service.properties.type  # 'simple'
     class Service < Unit
-      Yast.import "Stage"
       include Yast::Logger
 
       UNIT_SUFFIX = ".service".freeze
@@ -99,36 +98,8 @@ module Yast2
 
         # @param service_names [Array<String>] "foo" or "foo.service"
         # @param propmap [Yast2::Systemd::UnitPropMap]
-        # @return [Array<Service,nil>] `nil` if a service is not found,
-        #   [] if this helper cannot be used:
-        #   either we're in the inst-sys without systemctl,
-        #   or it has returned fewer services than requested
-        #   (and we cannot match them up)
-        def find_many_at_once(service_names, propmap = UnitPropMap.new)
-          return [] if Yast::Stage.initial
-
-          snames = service_names.map { |n| n + UNIT_SUFFIX unless n.end_with?(UNIT_SUFFIX) }
-          snames_s = snames.join(" ")
-          pnames_s = UnitPropMap::DEFAULT.merge(propmap).values.join(",")
-          out = Systemctl.execute("show  --property=#{pnames_s} #{snames_s}")
-          log.error "returned #{out.exit}, #{out.stderr}" unless out.exit.zero? && out.stderr.empty?
-          property_texts = out.stdout.split("\n\n")
-          return [] unless snames.size == property_texts.size
-
-          snames.zip(property_texts).each_with_object([]) do |(name, property_text), memo|
-            service = new(name, propmap, property_text)
-            memo << service unless service.not_found?
-          end
-        end
-
-        # @param service_names [Array<String>] "foo" or "foo.service"
-        # @param propmap [Yast2::Systemd::UnitPropMap]
         # @return [Array<Service,nil>] `nil` if not found
         def find_many(service_names, propmap = UnitPropMap.new)
-          services = find_many_at_once(service_names, propmap)
-          return services unless services.empty?
-
-          log.info "Retrying one by one"
           service_names.map { |n| find(n, propmap) }
         end
 

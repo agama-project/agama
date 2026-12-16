@@ -73,7 +73,6 @@ module Installation
 
     USABLE_WORKFLOWS = [
       :installation,
-      :live_installation,
       :autoinst
     ].freeze
 
