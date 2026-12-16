@@ -36,9 +36,13 @@ import Text from "~/components/core/Text";
 import SmallWarning from "~/components/core/SmallWarning";
 import { keyNames, withKeys } from "~/components/core/keys";
 import { _ } from "~/i18n";
-import { evaluateJsonnet, putConfig } from "~/api";
+import { evaluateJsonnet, putConfig, validateConfig } from "~/api";
 import type { AxiosError } from "axios";
-import type { ConfigEditorHandle, ConfigFileType } from "~/components/core/ConfigEditor";
+import type {
+  ConfigEditorHandle,
+  ConfigFileType,
+  ValidationResult,
+} from "~/components/core/ConfigEditor";
 
 type ConfigDialogProps = {
   onClose: () => void;
@@ -77,10 +81,13 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
   const [isSchemaValid, setIsSchemaValid] = useState(true);
   const [isMaximized, setIsMaximized] = useState(false);
   const [isOutdated, setIsOutdated] = useState(false);
+  const [isValidating, setIsValidating] = useState(false);
+  // result of validating the Jsonnet file on the server
+  const [validationResult, setValidationResult] = useState<ValidationResult | undefined>();
   const [fileType, setFileType] = useState<ConfigFileType>("json");
   const editorRef = useRef<ConfigEditorHandle>(null);
 
-  const { ctrl, shift, space } = keyNames();
+  const { ctrl, space } = keyNames();
 
   const fallback = (
     <Bullseye>
@@ -102,14 +109,61 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
 
   const handleConfigChange = (newCode: string) => {
     setConfigCode(newCode);
+    setValidationResult(undefined);
     if (error) {
       setError(null);
     }
   };
 
+  // Converts the failed HTTP request to the details displayed to the user
+  const toErrorState = (e: unknown, defaultTitle: string): ErrorState => {
+    const axiosError = e as AxiosError<ApiErrorResponse>;
+    const data = axiosError?.response?.data;
+    let details: string | undefined;
+
+    if (data) {
+      if (typeof data === "string") {
+        details = data;
+      } else if (typeof data === "object") {
+        if (Array.isArray(data.errors) && data.errors.length > 0) {
+          details = data.errors.join("\n");
+          if (data.detail) {
+            details = `${data.detail}\n\n${details}`;
+          }
+        } else if (data.detail) {
+          details = data.detail;
+        } else {
+          details = JSON.stringify(data, null, 2);
+        }
+      }
+    } else if (axiosError?.message) {
+      details = axiosError.message;
+    }
+
+    const title = (typeof data === "object" && data?.title) || defaultTitle;
+
+    return { title, details };
+  };
+
+  // The list of errors from a failed HTTP request: the individual errors if the
+  // server reports them, otherwise the whole message
+  const toErrorMessages = (e: unknown): string[] => {
+    const data = (e as AxiosError<ApiErrorResponse>)?.response?.data;
+    if (typeof data === "object" && Array.isArray(data?.errors) && data.errors.length > 0) {
+      return data.errors;
+    }
+    const { title, details } = toErrorState(e, _("The file is not valid"));
+    return [details || title];
+  };
+
+  // the server rejected the Jsonnet file, it must be fixed (which clears the result)
+  const hasValidationErrors = validationResult !== undefined && !validationResult.isValid;
+  const hasErrors = !isSchemaValid || hasValidationErrors;
+
   const handleApply = async () => {
     if (configCode === undefined) return;
     setError(null);
+    setValidationResult(undefined);
     try {
       setIsApplying(true);
       const parsed =
@@ -118,35 +172,24 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
       onClose();
     } catch (e: unknown) {
       setIsApplying(false);
-      const axiosError = e as AxiosError<ApiErrorResponse>;
-      const data = axiosError?.response?.data;
-      let details: string | undefined;
+      setError(toErrorState(e, _("Failed to apply configuration")));
+    }
+  };
 
-      if (data) {
-        if (typeof data === "string") {
-          details = data;
-        } else if (typeof data === "object") {
-          if (Array.isArray(data.errors) && data.errors.length > 0) {
-            details = data.errors.join("\n");
-            if (data.detail) {
-              details = `${data.detail}\n\n${details}`;
-            }
-          } else if (data.detail) {
-            details = data.detail;
-          } else {
-            details = JSON.stringify(data, null, 2);
-          }
-        }
-      } else if (axiosError?.message) {
-        details = axiosError.message;
-      }
-
-      const title = (typeof data === "object" && data?.title) || _("Failed to apply configuration");
-
-      setError({
-        title,
-        details,
-      });
+  // Validates the Jsonnet file on the server: it is evaluated and the result
+  // is checked against the configuration schema
+  const handleValidate = async () => {
+    if (configCode === undefined) return;
+    setError(null);
+    setValidationResult(undefined);
+    setIsValidating(true);
+    try {
+      await validateConfig(await evaluateJsonnet(configCode));
+      setValidationResult({ isValid: true, errors: [] });
+    } catch (e: unknown) {
+      setValidationResult({ isValid: false, errors: toErrorMessages(e) });
+    } finally {
+      setIsValidating(false);
     }
   };
 
@@ -164,16 +207,14 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
           <Popup.PrimaryAction
             onClick={handleApply}
             isLoading={isApplying}
-            isDisabled={!isJsonValid || !isSchemaValid || isApplying}
+            isDisabled={!isJsonValid || hasErrors || isApplying || isValidating}
           >
             {_("Apply")}
           </Popup.PrimaryAction>
           <Popup.SecondaryAction onClick={onClose}>{_("Close")}</Popup.SecondaryAction>
-          {(!isSchemaValid || isOutdated) && (
+          {(hasErrors || isOutdated) && (
             <Flex direction={{ default: "column" }} gap={{ default: "gapXs" }}>
-              {!isSchemaValid && (
-                <SmallWarning text={_("Fix the reported errors before applying.")} />
-              )}
+              {hasErrors && <SmallWarning text={_("Fix the reported errors before applying.")} />}
               {isOutdated && (
                 <SmallWarning
                   text={
@@ -209,15 +250,19 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
               {withKeys(
                 // TRANSLATORS: hint about the keyboard shortcuts of the editor. %1$s
                 // and %2$s are the Ctrl and Space keys, pressed together, to
-                // complete the text. %3$s, %4$s and %5$s are the Ctrl, Shift and I
-                // keys, pressed together, to format the text. %6$s is the F1 key,
-                // listing the other commands. All of them are shown as keys.
-                _(
-                  "Use %1$s+%2$s to trigger code completion and %3$s+%4$s+%5$s to reformat the document. Press %6$s to see more commands.",
-                ),
-                [ctrl, space, ctrl, shift, "I", "F1"],
+                // complete the text. %3$s is the F1 key, listing the other
+                // commands. All of them are shown as keys.
+                _("Use %1$s+%2$s to trigger code completion. Press %3$s to see more commands."),
+                [ctrl, space, "F1"],
               )}
             </Text>
+            {fileType === "jsonnet" && (
+              <Text component="small" textStyle="fontSizeXs">
+                {_(
+                  "After applying Jsonnet files you will see the converted JSON here. If you want to keep the original Jsonnet format download the content before applying.",
+                )}
+              </Text>
+            )}
           </>
         )}
         {error && (
@@ -242,6 +287,9 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
             onOutdatedChange={setIsOutdated}
             onFileTypeChange={setFileType}
             isReadOnly={isApplying}
+            onValidate={handleValidate}
+            isValidating={isValidating}
+            validationResult={validationResult}
             onChange={handleConfigChange}
             onValidationChange={setIsSchemaValid}
             height={isMaximized ? "100%" : undefined}

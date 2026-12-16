@@ -32,7 +32,9 @@ jest.mock("~/utils", () => ({
 }));
 
 let mockMarkers: object[] = [];
+const mockFormatAction = { run: jest.fn() };
 const mockEditor = {
+  getAction: jest.fn(() => mockFormatAction),
   setPosition: jest.fn(),
   revealPositionInCenter: jest.fn(),
   focus: jest.fn(),
@@ -165,6 +167,19 @@ describe("ConfigEditor", () => {
 
     await screen.findByLabelText("Configuration code");
     expect(mockEditor.focus).toHaveBeenCalledTimes(1);
+  });
+
+  it("reformats the document with the editor formatter", async () => {
+    fetchSpy.mockResolvedValue({
+      ok: true,
+      text: () => Promise.resolve(JSON.stringify(mockConfig)),
+    } as Response);
+    const { user } = renderConfigEditorDialog();
+
+    await user.click(await screen.findByRole("button", { name: "Reformat" }));
+
+    expect(mockEditor.getAction).toHaveBeenCalledWith("editor.action.formatDocument");
+    expect(mockFormatAction.run).toHaveBeenCalled();
   });
 
   it("displays the config content once loaded", async () => {
@@ -350,6 +365,7 @@ describe("ConfigEditor", () => {
       it("does not allow opening a file", async () => {
         const { onChange } = await renderReadOnly();
         expect(screen.getByRole("button", { name: "Open file" })).toBeDisabled();
+        expect(screen.getByRole("button", { name: "Reformat" })).toBeDisabled();
 
         fireEvent.change(screen.getByTestId("config-file-input"), {
           target: { files: [makeFile('{"a":1}', "config.json")] },
@@ -385,6 +401,81 @@ describe("ConfigEditor", () => {
 
       await waitFor(() => expect(screen.getByLabelText("File type")).toHaveTextContent("Jsonnet"));
       expect(screen.getByLabelText("Language")).toHaveTextContent("jsonnet");
+    });
+
+    it("does not offer reformatting Jsonnet files", async () => {
+      const { user } = await renderLoaded();
+      screen.getByRole("button", { name: "Reformat" });
+
+      await user.upload(
+        screen.getByTestId("config-file-input"),
+        makeFile("{}", "profile.jsonnet", ""),
+      );
+
+      await waitFor(() => expect(screen.queryByRole("button", { name: "Reformat" })).toBeNull());
+    });
+
+    it("offers validating only for Jsonnet files", async () => {
+      const onValidate = jest.fn();
+      fetchSpy.mockResolvedValue({
+        ok: true,
+        text: () => Promise.resolve(JSON.stringify(mockConfig)),
+      } as Response);
+      const { user } = plainRender(<ConfigEditor onValidate={onValidate} />);
+      await screen.findByLabelText("Configuration code");
+      const input = screen.getByTestId("config-file-input");
+      expect(screen.queryByRole("button", { name: "Validate" })).toBeNull();
+
+      await user.upload(input, makeFile("{}", "profile.jsonnet", ""));
+      await user.click(await screen.findByRole("button", { name: "Validate" }));
+      expect(onValidate).toHaveBeenCalledTimes(1);
+
+      await user.upload(input, makeFile("{}", "config.json"));
+      await waitFor(() => expect(screen.queryByRole("button", { name: "Validate" })).toBeNull());
+    });
+
+    describe("with the server validation result", () => {
+      const renderWithResult = async (validationResult: { isValid: boolean; errors: string[] }) => {
+        fetchSpy.mockResolvedValue({
+          ok: true,
+          text: () => Promise.resolve(JSON.stringify(mockConfig)),
+        } as Response);
+        const result = plainRender(<ConfigEditor validationResult={validationResult} />);
+        await screen.findByLabelText("Configuration code");
+        return result;
+      };
+
+      it("shows a message if the file is valid", async () => {
+        await renderWithResult({ isValid: true, errors: [] });
+        screen.getByText("The file is valid, it can be applied.");
+        expect(screen.queryByRole("button", { name: /errors?$/ })).toBeNull();
+      });
+
+      it("shows the errors collapsed, like the JSON errors, and expands them on demand", async () => {
+        const { user } = await renderWithResult({
+          isValid: false,
+          errors: ["/software: oops", "/storage: bad"],
+        });
+        expect(screen.queryByText("The file is valid, it can be applied.")).toBeNull();
+        expect(screen.getByText("/software: oops")).not.toBeVisible();
+
+        await user.click(screen.getByRole("button", { name: "Show 2 errors" }));
+
+        expect(screen.getByText("/software: oops")).toBeVisible();
+        expect(screen.getByText("/storage: bad")).toBeVisible();
+        screen.getByRole("button", { name: "Hide 2 errors" });
+      });
+
+      it("shows nothing without a validation result", async () => {
+        fetchSpy.mockResolvedValue({
+          ok: true,
+          text: () => Promise.resolve(JSON.stringify(mockConfig)),
+        } as Response);
+        plainRender(<ConfigEditor />);
+        await screen.findByLabelText("Configuration code");
+        expect(screen.queryByText("The file is valid, it can be applied.")).toBeNull();
+        expect(screen.queryByRole("button", { name: /errors?$/ })).toBeNull();
+      });
     });
 
     it("loads a Jsonnet file untouched and reports its type", async () => {

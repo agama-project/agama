@@ -61,6 +61,16 @@ const solveStorageModel = (model: ConfigModel.Config): Promise<ConfigModel.Confi
 const putConfig = (config: Config): Response => put("/api/config", config);
 
 /**
+ * Validates a configuration against the schema on the server.
+ *
+ * @param config - the configuration to check
+ * @throws if the configuration is not valid, the error contains the details
+ */
+const validateConfig = async (config: Config): Promise<void> => {
+  await post("/api/private/profile/validate", { profile: JSON.stringify(config) });
+};
+
+/**
  * Evaluates a Jsonnet profile on the server.
  *
  * @param profile - the Jsonnet source code
@@ -126,6 +136,7 @@ export {
   solveStorageModel,
   putConfig,
   evaluateJsonnet,
+  validateConfig,
   putStorageModel,
   patchConfig,
   patchQuestion,

@@ -21,7 +21,7 @@
  */
 
 import React from "react";
-import { act, screen, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import ConfigDialog from "./ConfigDialog";
 import { plainRender } from "~/test-utils";
 
@@ -45,12 +45,16 @@ jest.mock("~/components/core/ConfigEditor", () => {
         onOutdatedChange,
         onFileTypeChange,
         isReadOnly,
+        onValidate,
+        validationResult,
       }: {
         onChange?: (code: string) => void;
         onValidationChange?: (isValid: boolean) => void;
         onOutdatedChange?: (isOutdated: boolean) => void;
         onFileTypeChange?: (type: "json" | "jsonnet") => void;
         isReadOnly?: boolean;
+        onValidate?: () => void;
+        validationResult?: { isValid: boolean; errors: string[] };
       },
       ref: React.Ref<unknown>,
     ) => {
@@ -59,10 +63,12 @@ jest.mock("~/components/core/ConfigEditor", () => {
       return (
         <div>
           <div>ConfigEditor Mock</div>
+          <div aria-label="Validation result">{JSON.stringify(validationResult ?? null)}</div>
           <div aria-label="Editor state">{isReadOnly ? "read only" : "writable"}</div>
           <button
             onClick={() => {
               onChange?.('{"software":{"product":"Agama"}}');
+              onFileTypeChange?.("json");
               onValidationChange?.(true);
             }}
             aria-label="Set Valid Config"
@@ -97,6 +103,9 @@ jest.mock("~/components/core/ConfigEditor", () => {
           >
             Set Jsonnet
           </button>
+          <button onClick={() => onValidate?.()} aria-label="Validate">
+            Validate
+          </button>
           <button onClick={() => onOutdatedChange?.(true)} aria-label="Set Outdated">
             Set Outdated
           </button>
@@ -111,10 +120,12 @@ jest.mock("~/components/core/ConfigEditor", () => {
 
 const mockPutConfig = jest.fn();
 const mockEvaluateJsonnet = jest.fn();
+const mockValidateConfig = jest.fn();
 jest.mock("~/api", () => ({
   ...jest.requireActual("~/api"),
   putConfig: (config: unknown) => mockPutConfig(config),
   evaluateJsonnet: (code: string) => mockEvaluateJsonnet(code),
+  validateConfig: (config: unknown) => mockValidateConfig(config),
 }));
 
 const mockOnClose = jest.fn();
@@ -130,6 +141,7 @@ describe("ConfigDialog", () => {
     mockOnClose.mockReset();
     mockPutConfig.mockReset();
     mockEvaluateJsonnet.mockReset();
+    mockValidateConfig.mockReset();
   });
 
   it("renders the dialog with the correct title", async () => {
@@ -162,7 +174,7 @@ describe("ConfigDialog", () => {
     const dialog = screen.getByRole("dialog", { name: "Configuration editor" });
 
     const keys = Array.from(dialog.querySelectorAll("kbd")).map((k) => k.textContent);
-    expect(keys).toEqual(["Ctrl", "Space", "Ctrl", "Shift", "I", "F1"]);
+    expect(keys).toEqual(["Ctrl", "Space", "F1"]);
   });
 
   it("calls onClose when the close button is clicked", async () => {
@@ -277,6 +289,107 @@ describe("ConfigDialog", () => {
     await act(async () => rejectPut({ response: { data: "failed" } }));
     await screen.findByText("Failed to apply configuration");
     expect(screen.getByLabelText("Editor state")).toHaveTextContent("writable");
+  });
+
+  describe("when validating a Jsonnet file", () => {
+    const evaluated = { software: { product: "Agama" } };
+    const result = () => screen.getByLabelText("Validation result").textContent;
+
+    const validate = async () => {
+      const { user } = renderConfigDialog();
+      await screen.findByText("ConfigEditor Mock");
+      await user.click(screen.getByRole("button", { name: "Set Jsonnet Config" }));
+      await user.click(screen.getByRole("button", { name: "Validate" }));
+      return { user };
+    };
+
+    it("evaluates and validates it on the server without applying it", async () => {
+      mockEvaluateJsonnet.mockResolvedValue(evaluated);
+      mockValidateConfig.mockResolvedValue(undefined);
+
+      await validate();
+
+      await waitFor(() => expect(result()).toBe('{"isValid":true,"errors":[]}'));
+      expect(mockEvaluateJsonnet).toHaveBeenCalledWith(
+        "local product = 'Agama'; { software: { product } }",
+      );
+      expect(mockValidateConfig).toHaveBeenCalledWith(evaluated);
+      expect(mockPutConfig).not.toHaveBeenCalled();
+    });
+
+    it("passes the validation errors reported by the server to the editor", async () => {
+      mockEvaluateJsonnet.mockResolvedValue(evaluated);
+      mockValidateConfig.mockRejectedValue({
+        response: { data: { title: "Invalid profile", errors: ["/software: oops", "/x: bad"] } },
+      });
+
+      await validate();
+
+      await waitFor(() =>
+        expect(result()).toBe('{"isValid":false,"errors":["/software: oops","/x: bad"]}'),
+      );
+      // the errors are displayed below the editor, not in the dialog alert
+      expect(screen.queryByText("Invalid profile")).toBeNull();
+    });
+
+    it("warns about the errors and disables Apply until the content is changed", async () => {
+      mockEvaluateJsonnet.mockResolvedValue(evaluated);
+      mockValidateConfig.mockRejectedValue({ response: { data: { errors: ["/x: bad"] } } });
+      const { user } = await validate();
+
+      await screen.findByText("Fix the reported errors before applying.");
+      expect(screen.getByRole("button", { name: "Apply" })).toBeDisabled();
+
+      await user.click(screen.getByRole("button", { name: "Set Jsonnet Config" }));
+
+      expect(screen.queryByText("Fix the reported errors before applying.")).toBeNull();
+      expect(screen.getByRole("button", { name: "Apply" })).toBeEnabled();
+    });
+
+    it("does not warn when the file is valid", async () => {
+      mockEvaluateJsonnet.mockResolvedValue(evaluated);
+      mockValidateConfig.mockResolvedValue(undefined);
+      await validate();
+
+      await waitFor(() => expect(result()).not.toBe("null"));
+      expect(screen.queryByText("Fix the reported errors before applying.")).toBeNull();
+      expect(screen.getByRole("button", { name: "Apply" })).toBeEnabled();
+    });
+
+    it("passes the evaluation error as a single error", async () => {
+      mockEvaluateJsonnet.mockRejectedValue({ response: { data: "RUNTIME ERROR: oops" } });
+
+      await validate();
+
+      await waitFor(() =>
+        expect(result()).toBe('{"isValid":false,"errors":["RUNTIME ERROR: oops"]}'),
+      );
+      expect(mockValidateConfig).not.toHaveBeenCalled();
+    });
+
+    it("forgets the validation result when the content is modified", async () => {
+      mockEvaluateJsonnet.mockResolvedValue(evaluated);
+      mockValidateConfig.mockResolvedValue(undefined);
+      const { user } = await validate();
+      await waitFor(() => expect(result()).not.toBe("null"));
+
+      await user.click(screen.getByRole("button", { name: "Set Jsonnet Config" }));
+
+      expect(result()).toBe("null");
+    });
+  });
+
+  it("shows the note about applying Jsonnet files only for Jsonnet content", async () => {
+    const { user } = renderConfigDialog();
+    await screen.findByText("ConfigEditor Mock");
+    const note = /After applying Jsonnet files/;
+    expect(screen.queryByText(note)).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Set Jsonnet Config" }));
+    screen.getByText(note);
+
+    await user.click(screen.getByRole("button", { name: "Set Valid Config" }));
+    expect(screen.queryByText(note)).toBeNull();
   });
 
   it("applies valid config and closes dialog when Apply is clicked", async () => {

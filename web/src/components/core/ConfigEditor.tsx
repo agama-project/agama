@@ -24,12 +24,16 @@ import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } f
 import {
   Button,
   ExpandableSection,
+  Flex,
+  Icon,
   Label,
   Spinner,
   Stack,
   StackItem,
 } from "@patternfly/react-core";
 import { CodeEditor, CodeEditorControl, Language } from "@patternfly/react-code-editor";
+import CheckCircleIcon from "@patternfly/react-icons/dist/esm/icons/rh-ui-check-circle-icon";
+import AlignTextLeftIcon from "@patternfly/react-icons/dist/esm/icons/rh-ui-align-text-left-icon";
 import FolderOpenIcon from "@patternfly/react-icons/dist/esm/icons/rh-ui-folder-open-icon";
 import * as monaco from "monaco-editor";
 import { loader } from "@monaco-editor/react";
@@ -95,6 +99,12 @@ const isJsonnetFile = (file: File) => file.name.toLowerCase().endsWith(".jsonnet
 const isJsonFile = (file: File) =>
   file.type === "application/json" || file.name.toLowerCase().endsWith(".json");
 
+/** Result of validating a Jsonnet file on the server. */
+export type ValidationResult = {
+  isValid: boolean;
+  errors: string[];
+};
+
 export type ConfigEditorProps = {
   onChange?: (code: string) => void;
   onValidationChange?: (isValid: boolean) => void;
@@ -114,12 +124,49 @@ export type ConfigEditorProps = {
   onFileTypeChange?: (type: ConfigFileType) => void;
   /** Whether the content cannot be modified, e.g. while it is being applied */
   isReadOnly?: boolean;
+  /**
+   * Called when the user asks for validating a Jsonnet file on the server. The
+   * validation button is displayed in the editor header only for Jsonnet files
+   * and only if this callback is given.
+   */
+  onValidate?: () => void;
+  /** Whether the validation is running, the validation button is disabled */
+  isValidating?: boolean;
+  /**
+   * Result of the server validation of a Jsonnet file, it is displayed below
+   * the editor. The errors are shown in the same way as the JSON errors.
+   */
+  validationResult?: ValidationResult;
 };
 
 /** Actions the editor offers to its parent component. */
 export type ConfigEditorHandle = {
   /** Replaces the editor content with the newer configuration from the server. */
   reload: () => void;
+};
+
+/**
+ * Collapsed list of errors, it only shows how many errors there are until it
+ * is expanded.
+ */
+const ErrorList = ({ count, children }: React.PropsWithChildren<{ count: number }>) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const toggleText = sprintf(
+    isExpanded
+      ? n_("Hide %d error", "Hide %d errors", count)
+      : n_("Show %d error", "Show %d errors", count),
+    count,
+  );
+
+  return (
+    <ExpandableSection
+      isExpanded={isExpanded}
+      onToggle={(_event, expanded) => setIsExpanded(expanded)}
+      toggleText={toggleText}
+    >
+      <Stack>{children}</Stack>
+    </ExpandableSection>
+  );
 };
 
 /**
@@ -148,6 +195,9 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
     onOutdatedChange,
     onFileTypeChange,
     isReadOnly = false,
+    onValidate,
+    isValidating = false,
+    validationResult,
   },
   ref,
 ) {
@@ -155,7 +205,6 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
   const [config, setConfig] = useState<string | undefined>(undefined);
   const [schema, setSchema] = useState<object | null>(null);
   const [problems, setProblems] = useState<Problem[]>([]);
-  const [isProblemsExpanded, setIsProblemsExpanded] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const dragDepthRef = useRef(0);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -370,6 +419,12 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
 
   if (config === undefined) return <Spinner />;
 
+  // reformat the whole document using the editor formatter
+  const reformat = () => {
+    editorRef.current?.getAction("editor.action.formatDocument")?.run();
+    editorRef.current?.focus();
+  };
+
   const goToProblem = ({ line, column }: Problem) => {
     const editor = editorRef.current;
     if (!editor) return;
@@ -377,14 +432,6 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
     editor.revealPositionInCenter({ lineNumber: line, column });
     editor.focus();
   };
-
-  const toggleText = (isExpanded: boolean) =>
-    sprintf(
-      isExpanded
-        ? n_("Hide %d error", "Hide %d errors", problems.length)
-        : n_("Show %d error", "Show %d errors", problems.length),
-      problems.length,
-    );
 
   return (
     <>
@@ -425,6 +472,31 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
                 isDisabled={isReadOnly}
                 onClick={() => fileInputRef.current?.click()}
               />
+              {/* there is no Jsonnet formatter, only the JSON content can be reformatted */}
+              {fileType === "json" && (
+                <CodeEditorControl
+                  icon={<AlignTextLeftIcon />}
+                  aria-label={_("Reformat")}
+                  tooltipProps={{
+                    content: <div>{_("Reformat the document")}</div>,
+                    position: "top",
+                  }}
+                  isDisabled={isReadOnly}
+                  onClick={reformat}
+                />
+              )}
+              {fileType === "jsonnet" && onValidate && (
+                <CodeEditorControl
+                  icon={<CheckCircleIcon />}
+                  aria-label={_("Validate")}
+                  tooltipProps={{
+                    content: <div>{_("Validate the file on the server")}</div>,
+                    position: "top",
+                  }}
+                  isDisabled={isReadOnly || isValidating}
+                  onClick={onValidate}
+                />
+              )}
               <input
                 ref={fileInputRef}
                 type="file"
@@ -502,22 +574,33 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
         />
       </div>
       {problems.length > 0 && (
-        <ExpandableSection
-          isExpanded={isProblemsExpanded}
-          onToggle={(_event, expanded) => setIsProblemsExpanded(expanded)}
-          toggleText={toggleText(isProblemsExpanded)}
-        >
-          <Stack>
-            {problems.map((p, i) => (
-              <StackItem key={i}>
-                <Button variant="link" isInline onClick={() => goToProblem(p)}>
-                  {sprintf(_("Line %d:"), p.line)}
-                </Button>{" "}
-                {p.message}
-              </StackItem>
-            ))}
-          </Stack>
-        </ExpandableSection>
+        <ErrorList count={problems.length}>
+          {problems.map((p, i) => (
+            <StackItem key={i}>
+              <Button variant="link" isInline onClick={() => goToProblem(p)}>
+                {sprintf(_("Line %d:"), p.line)}
+              </Button>{" "}
+              {p.message}
+            </StackItem>
+          ))}
+        </ErrorList>
+      )}
+      {validationResult?.isValid && (
+        <Flex alignItems={{ default: "alignItemsCenter" }} gap={{ default: "gapXs" }}>
+          <Icon status="success">
+            <CheckCircleIcon />
+          </Icon>
+          <strong>{_("The file is valid, it can be applied.")}</strong>
+        </Flex>
+      )}
+      {validationResult && validationResult.errors.length > 0 && (
+        <ErrorList count={validationResult.errors.length}>
+          {validationResult.errors.map((message, i) => (
+            <StackItem key={i} style={{ whiteSpace: "pre-wrap" }}>
+              {message}
+            </StackItem>
+          ))}
+        </ErrorList>
       )}
     </>
   );
