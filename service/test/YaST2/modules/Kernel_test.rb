@@ -64,11 +64,6 @@ describe Yast::Kernel do
         subject.ParseInstallationKernelCmdline
         expect(subject.GetCmdLine).to eq " splash=verbose silent"
       end
-
-      it "sets vgaType" do
-        subject.ParseInstallationKernelCmdline
-        expect(subject.GetVgaType).to eq "ask"
-      end
     end
 
     context "when command line value including quotes" do

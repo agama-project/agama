@@ -40,7 +40,6 @@ module Yast
 
     def main
       Yast.import "Arch"
-      Yast.import "Mode"
       Yast.import "Stage"
 
       textdomain "base"
@@ -48,12 +47,6 @@ module Yast
       # kernel commandline
 
       @cmdline_parsed = false
-
-      # string the kernel vga paramter
-      @vgaType = ""
-
-      # if "suse_update" given in cmdline
-      @suse_update = false
 
       # string the kernel command line
       # Don't write it directly, @see: AddCmdLine()
@@ -143,13 +136,6 @@ module Yast
       nil
     end
 
-    # Get the vga= kernel parameter
-    # @return [String] the vga= kernel parameter
-    def GetVgaType
-      ParseInstallationKernelCmdline() if !@cmdline_parsed
-      @vgaType
-    end
-
     # Get the kernel command line
     # @return [String] the command line
     def GetCmdLine
@@ -167,7 +153,6 @@ module Yast
     end
 
     publish function: :AddCmdLine, type: "void (string, string)"
-    publish function: :GetVgaType, type: "string ()"
     publish function: :GetCmdLine, type: "string ()"
 
   private
@@ -204,7 +189,7 @@ module Yast
     # @param [Array<String>] list of command line entries
     # @return [Array<String>] list of keys to discard
     def params_to_discard(cmdlist)
-      discardlist = []
+      discardlist = ["vga"]
       # some systems (pseries) can autodetect the serial console
       if cmdlist.include?("AUTOCONSOLE")
         # NOTE: `console` is the only value that depends on the input argument.
@@ -215,16 +200,6 @@ module Yast
       # add special key filtering for s390
       # bnc#462276 Extraneous parameters in /etc/zipl.conf from the installer
       discardlist.concat(S390_ZIPL_ARGS) if Arch.s390
-
-      # get rid of live-installer-specific parameters
-      discardlist.push("initrd", "ramdisk_size", "ramdisk_blocksize", "liveinstall", "splash", "quiet", "lang") if Mode.live_installation
-
-      # TODO: is it still needed?
-      # backdoor to re-enable update on UL/SLES
-      if cmdlist.include?("suse_update")
-        discardlist << "suse_update"
-        @suse_update = true
-      end
 
       discardlist
     end
@@ -252,15 +227,7 @@ module Yast
         value ||= ""
         next if discardlist.include?(key)
 
-        if key == "vga"
-          if value.match?(/^(((0x)?\h+)|(ask)|(ext)|(normal))$/)
-            @vgaType = value
-          else
-            Builtins.y2warning("Incorrect VGA kernel parameter: %1", value)
-          end
-        else
-          AddCmdLine(key, value)
-        end
+        AddCmdLine(key, value)
       end
 
       nil
