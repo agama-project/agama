@@ -30,6 +30,7 @@ import {
   mockRoutes,
   mockSystem,
   unmockRoutes,
+  mockHistoryIndex,
 } from "~/test-utils";
 import { useSystem as useSystemSoftware } from "~/hooks/model/system/software";
 import { ROOT } from "~/routes/paths";
@@ -109,6 +110,10 @@ jest.mock("~/hooks/model/system/software", () => ({
 }));
 
 describe("ProductSelectionPage", () => {
+  afterEach(() => {
+    mockHistoryIndex(undefined);
+  });
+
   beforeEach(() => {
     mockRoutes("/products?byUser");
 
@@ -356,6 +361,7 @@ describe("ProductSelectionPage", () => {
   });
 
   it("does not trigger the product selection if user selects a product but clicks o cancel button", async () => {
+    mockHistoryIndex(1);
     mockProduct(microOs);
     const { user } = installerRender(<ProductSelectionPage />);
     const productOption = screen.getByRole("radio", { name: tumbleweed.name });

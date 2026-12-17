@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 12:57+0000\n"
+"POT-Creation-Date: 2026-12-11 14:58+0000\n"
 "PO-Revision-Date: 2026-07-30 00:12+0000\n"
 "Last-Translator: Jakub Wroński <kubawronski161@gmail.com>\n"
 "Language-Team: Polish <https://l10n.opensuse.org/projects/agama/agama-"
@@ -490,21 +490,15 @@ msgstr ""
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
 #: service/lib/agama/storage/device_shrinking.rb:157
-msgid ""
-"Neither a file system nor a storage system was detected on the device. In "
-"case the device does contain a file system or a storage system that is not "
-"supported, resizing will most likely cause data loss."
+msgid "No content was detected on the device."
 msgstr ""
-"Na urządzeniu nie wykryto ani systemu plików, ani systemu przechowywania "
-"danych. Jeśli urządzenie zawiera nieobsługiwany system plików lub system "
-"przechowywania danych, zmiana rozmiaru najprawdopodobniej spowoduje utratę "
-"danych."
 
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:168
-msgid "Shrinking is not supported by this device"
+#: service/lib/agama/storage/device_shrinking.rb:166
+#, fuzzy
+msgid "Shrinking is not supported by this device."
 msgstr "Zmniejszanie rozmiaru nie jest obsługiwane przez to urządzenie"
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
@@ -609,6 +603,16 @@ msgstr "Nie można aktywować urządzenia zFCP %s"
 #, c-format
 msgid "The zFCP device %s cannot be deactivated"
 msgstr "Nie można dezaktywować urządzenia zFCP %s"
+
+#~ msgid ""
+#~ "Neither a file system nor a storage system was detected on the device. In "
+#~ "case the device does contain a file system or a storage system that is "
+#~ "not supported, resizing will most likely cause data loss."
+#~ msgstr ""
+#~ "Na urządzeniu nie wykryto ani systemu plików, ani systemu przechowywania "
+#~ "danych. Jeśli urządzenie zawiera nieobsługiwany system plików lub system "
+#~ "przechowywania danych, zmiana rozmiaru najprawdopodobniej spowoduje "
+#~ "utratę danych."
 
 #, perl-brace-format
 #~ msgid "Found unsupported elements in the AutoYaST profile: %{keys}."

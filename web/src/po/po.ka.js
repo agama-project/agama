@@ -3,6 +3,9 @@ export default {
     "plural-forms": (n) => n != 1,
     "language": "ka"
   },
+  " (updated)": [
+    " (განახლდა)"
+  ],
   "\"%s\"": [
     "\"%s\""
   ],
@@ -37,9 +40,6 @@ export default {
     "%1$s და [კიდევ %2$d]",
     "%1$s და [კიდევ %2$d]"
   ],
-  "%1$s at %2$s": [
-    "%1$s %2$s-ზე"
-  ],
   "%1$s keyboard - %2$s timezone": [
     "%1$s კლავიატურა - %2$s დროის სარტყელი"
   ],
@@ -63,6 +63,10 @@ export default {
   "%d NTP server": [
     "%d NTP სერვერი",
     "%d NTP სერვერი"
+  ],
+  "%d additional partition": [
+    "%d დამატებითი დანაყოფი",
+    "%d დამატებითი დანაყოფი"
   ],
   "%d connections available": [
     "ხელმისაწვდომია %d კავშირი"
@@ -95,8 +99,24 @@ export default {
   "%d entries added.": [
     "%d ჩანაწერი დამატებულია."
   ],
+  "%d existing logical volume": [
+    "%d არსებული ლოგიკური ტომი",
+    "%d არსებული ლოგიკური ტომი"
+  ],
+  "%d existing logical volume will be formatted": [
+    "დაფორმატდება %d არსებული ლოგიკური ტომი",
+    "დაფორმატდება %d არსებული ლოგიკური ტომი"
+  ],
+  "%d existing partition": [
+    "%d არსებული დანაყოფი",
+    "%d არსებული დანაყოფი"
+  ],
   "%d invalid entries removed.": [
     "%d არასწორი ჩანაწერი წაიშალა."
+  ],
+  "%d logical volume will be deleted": [
+    "წაიშლება %d ლოგიკური ტომი",
+    "წაიშლება %d ლოგიკური ტომი"
   ],
   "%d matches the filter": [
     "ფილტრს ემთხვევა %d ნიმუში",
@@ -109,12 +129,32 @@ export default {
   "%d more": [
     "კიდევ %d"
   ],
+  "%d new logical volume": [
+    "%d ახალი ლოგიკური ტომი",
+    "%d ახალი ლოგიკური ტომი"
+  ],
+  "%d new partition": [
+    "%d ახალი დანაყოფი",
+    "%d ახალი დანაყოფი"
+  ],
   "%d options available.": [
     "ხელმისაწვდომია %d პარამეტრი."
   ],
   "%d other mode available": [
     "ხელმისაწვდომია კიდევ %d რეჟიმი",
     "ხელმისაწვდომია კიდევ %d რეჟიმი"
+  ],
+  "%d partition may be shrunk": [
+    "%d დანაყოფი დაპატარავდება",
+    "დაპატარავდება %d-მდე დანაყოფი"
+  ],
+  "%d partition will be deleted": [
+    "წაიშლება %d დანაყოფი",
+    "წაიშლება %d დანაყოფი"
+  ],
+  "%d partition will be formatted": [
+    "დაფორმატდება %d დანაყოფი",
+    "დაფორმატდება %d დანაყოფი"
   ],
   "%d pattern found": [
     "აღმოჩენილია %d ნიმუში",
@@ -125,9 +165,6 @@ export default {
   ],
   "%s (keep data)": [
     "%s (მონაცემების შენარჩუნება)"
-  ],
-  "%s - %s": [
-    "%s - %s"
   ],
   "%s Gb/s": [
     "%s გბ/წმ"
@@ -150,6 +187,18 @@ export default {
   "%s and %s": [
     "%s და %s"
   ],
+  "%s as a new logical volume": [
+    "%s როგორც ახალი ლოგიკური ტომი",
+    "%s როგორც ახალი ლოგიკური ტომები"
+  ],
+  "%s as a new partition": [
+    "%s ახალი დანაყოფის სახით",
+    "%s ახალი დანაყოფების სახით"
+  ],
+  "%s as an additional partition": [
+    "%s როგორც დამატებითი დანაყოფი",
+    "%s როგორც დამატებითი დანაყოფი"
+  ],
   "%s at portal %s does not exist or cannot be reached.": [
     "%s პორტალზე %s არსებობს, ან ხელმიუწვდომელია."
   ],
@@ -161,6 +210,12 @@ export default {
   ],
   "%s entries": [
     "%s ჩანაწერი"
+  ],
+  "%s file system.": [
+    "ფაილური სისტემა %s."
+  ],
+  "%s file system: [it will be deleted and its data lost].": [
+    ""
   ],
   "%s has been registered with below information.": [
     "%s დარეგისტრირებულია შემდეგი ინფორმაციით ქვემოთ."
@@ -186,6 +241,14 @@ export default {
   "%s moved to the text box for editing.": [
     "%s გადატანილია ჩასასწორებლად."
   ],
+  "%s on an existing logical volume": [
+    "%s არსებულ ლოგიკურ ტომზე",
+    "%s არსებულ ლოგიკურ ტომებზე"
+  ],
+  "%s on an existing partition": [
+    "%s არსებულ დანაყოფზე",
+    "%s არსებულ დანაყოფებზე"
+  ],
   "%s removed.": [
     "%s წაშლილია."
   ],
@@ -199,10 +262,6 @@ export default {
   "%s will be created as a logical volume": [
     "%s შეიქმნება ლოგიკური ტომის სახით",
     "%s შეიქმნება ლოგიკური ტომების სახით"
-  ],
-  "%s will be created as a partition": [
-    "%s შეიქმნება, როგორც დანაყოფი",
-    "%s შეიქმნება, როგორც დანაყოფი"
   ],
   "%s will still contain the configured LVM groups and any partition needed to boot": [
     "%s მაინც შეიცავს მორგებულ LVM ჯგუფებს და დანაყოფს, რომელიც საჭიროა ჩასატვირთად"
@@ -235,35 +294,6 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A file system will be used for the whole device": [
-    "ფაილური სისტემა მთელი მოწყობილობისთვის იქნება გამოყენებული"
-  ],
-  "A logical volume may be deleted": [
-    "შეიძლება წაიშალოს ლოგიკური ტომი"
-  ],
-  "A logical volume may be shrunk": [
-    "ლოგიკური ტომი, შეიძლება, დაპატარავდეს"
-  ],
-  "A logical volume will be deleted": [
-    "წაიშლება ლოგიკური ტომი"
-  ],
-  "A new logical volume will be created for %s": [
-    "%s-ისთვის შეიქმნება ახალი ლოგიკური ტომი",
-    "%s-ისთვის შეიქმნება ახალი ლოგიკური ტომები"
-  ],
-  "A new partition will be created for %s": [
-    "%s-სთვის შეიქმნება ახალი დანაყოფი",
-    "%s-სთვის შეიქმნება ახალი დანაყოფები"
-  ],
-  "A partition may be deleted": [
-    "დანაყოფი შეიძლება წაიშალოს"
-  ],
-  "A partition may be shrunk": [
-    "დანაყოფი შეიძლება შემცირდეს"
-  ],
-  "A partition will be deleted": [
-    "დანაყოფი წაიშლება"
-  ],
   "Accept": [
     "დასტური"
   ],
@@ -282,9 +312,21 @@ export default {
   "Actions for %s at portal %s": [
     "ქმედებები %s-ისთვის პორტალზე %s"
   ],
+  "Actions for all logical volumes": [
+    "ქმედებები ყველა ლოგიკური ტომისთვის"
+  ],
+  "Actions for all partitions": [
+    "ქმედებები ყველა დანაყოფისთვის"
+  ],
   "Actions for the selected device:": [
     "ქმედებები მონიშნული მოწყობილობისთვის:",
     "ქმედებები მონიშნული %s მოწყობილობისთვის:"
+  ],
+  "Actions for this configuration": [
+    "ქმედებები ამ კონფიგურაციისთვის"
+  ],
+  "Actions on current content": [
+    "ქმედებები მიმდინარე შემცველობაზე"
   ],
   "Activate": [
     "გააქტიურება"
@@ -319,9 +361,6 @@ export default {
   "Add LVM volume group": [
     "LVM ტომების ჯგუფის დამატება"
   ],
-  "Add a partition or mount an existing one": [
-    "დაამატეთ დანაყოფი, ან მიამაგრეთ არსებული"
-  ],
   "Add connection": [
     "კავშირის დამატება"
   ],
@@ -331,17 +370,20 @@ export default {
   "Add logical volume": [
     "ლოგიკური ტომის დამატება"
   ],
-  "Add or use logical volume": [
-    "ლოგიკური ტომის დამატება, ან გამოყენება"
+  "Add more devices": [
+    "მეტი მოწყობილობის დამატება"
   ],
-  "Add or use partition": [
-    "დანაყოფის დამატება ან გამოყენება"
+  "Add partition": [
+    "დანაყოფის დამატება"
   ],
   "Additional CHAP authentication performed by the initiator": [
     "ინიციატორის მიერ შესრულებული დამატებითი CHAP ავთენტიკაცია"
   ],
   "Additional format arguments": [
     "დამატებით ფორმატის არგუმენტები"
+  ],
+  "Additional partitions to boot the system may be created if needed.": [
+    "საჭიროების შემთხვევაში შეიქმნება სისტემის ჩასატვირთად აუცილებელი დამატებითი დანაყოფები."
   ],
   "Additional patterns": [
     "დამატებით ნიმუშები"
@@ -352,9 +394,6 @@ export default {
   "Address and gateway assigned from the network": [
     "მისამართი და ნაგულისხმევი რაუტერი მინიჭებულია ქსელიდან"
   ],
-  "Adjust the settings below to make the new system fit into the available space.": [
-    "მოირგეთ ქვემორე პარამეტრები, რომ ქნათ ისე, რომ ახალი სისტემა ხელმისაწვდომ ადგილში ჩაეტიოს."
-  ],
   "Administrator account": [
     "ადმინისტრატორის ანგარიში"
   ],
@@ -364,11 +403,11 @@ export default {
   "All background tasks completed": [
     "ყველა ფონური ამოცანა დასრულდა"
   ],
-  "All content not configured to be mounted will be deleted": [
-    "შემცველობა, რომელიც მორგებული არაა მისამაგრებლად, წაიშლება"
+  "All data will be deleted": [
+    "მონაცემები სრულად წაიშლება"
   ],
-  "All content will be deleted": [
-    "შემცველობა სრულად წაიშლება"
+  "All disk content will be deleted": [
+    "ყველა დისკის შემცველობა სრულად წაიშლება"
   ],
   "All fields are required.": [
     "ყველა ველი აუცილებელია."
@@ -382,11 +421,14 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "ყველა ხელმისაწვდომი zFCP კონტროლერი უკვე გააქტიურებულია."
   ],
+  "All the content of the device will be deleted": [
+    "მოწყობილობის სრული შემცველობა წაიშლება"
+  ],
   "All values removed.": [
     "ყველა მნიშვნელობა წაშლილია."
   ],
-  "Allow shrinking": [
-    "დაპატარავების დაშვება"
+  "All volume group content will be deleted": [
+    "ყველა ტომების ჯგუფის შემცველობა წაიშლება"
   ],
   "Already using all available devices": [
     "უკვე გამოიყენება ყველა ხელმისაწვდომი მოწყობილობა"
@@ -394,31 +436,49 @@ export default {
   "Already using all available disks": [
     "უკვე ვიყენებ ყველა ხელმისაწვდომ დისკს"
   ],
-  "An existing logical volume will be used for %s": [
-    "არსებული ლოგიკური ტომი იქნება გამოყენებული %s-სთვის",
-    "არსებული ლოგიკური ტომები იქნება გამოყენებული %s-სთვის"
+  "Already using existing logical volumes": [
+    "არსებული ლოგიკური ტომები უკვე გამოიყენება"
   ],
-  "An existing partition will be used for %s": [
-    "არსებული დანაყოფი იქნება გამოყენებული %s-სთვის",
-    "არსებული დანაყოფები იქნება გამოყენებული %s-სთვის"
+  "Already using existing partitions": [
+    "უკვე გამოიყენება არსებული დანაყოფები"
+  ],
+  "An existing logical volume may be shrunk": [
+    "არსებული ლოგიკური ტომი შეიძლება, დაპატარავდეს"
   ],
   "Any existing data on %s will be destroyed when installation begins.": [
     ""
   ],
-  "Any existing logical volume will be removed and all data in the volume group will be lost.": [
-    ""
-  ],
-  "Any existing partition will be removed and all data in the disk will be lost.": [
-    ""
-  ],
-  "Any partition needed to boot will be configured.": [
-    "ასევე მოხდება ჩასატვირთად საჭირო დანაყოფების მორგება."
-  ],
   "Appearance": [
     "გარეგნობა"
   ],
+  "Applying the configuration implies allocating %s.": [
+    "კონფიგურაციის გადატარება გულისხმობს %s-ის გამოყოფას."
+  ],
+  "Applying the configuration implies allocating the boot partition and also %s.": [
+    "კონფიგურაციის გადატარება გულისხმობ ჩატვირთვის დანაყოფისა და %s-ის გამოყოფას."
+  ],
+  "Applying the configuration will take [%d action] during final installation, [with potential data loss].": [
+    "",
+    ""
+  ],
+  "Applying the configuration will take [%d action] during final installation, with no expected data loss.": [
+    "",
+    ""
+  ],
   "As required by the logical volumes": [
     "მოთხოვნილია ლოგიკური ტომების მიერ"
+  ],
+  "Assign %1$s to %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the RAID %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the disk %2$s instead": [
+    ""
+  ],
+  "Assign a mount point": [
+    "მიმაგრების წერტილის მინიჭება"
   ],
   "At least one DNS search domain is required": [
     "აუცილებელია, სულ ცოტა, ერთი DNS ძებნის დომენი"
@@ -443,12 +503,6 @@ export default {
   ],
   "At least one bridge port is required": [
     "საჭიროა, სულ ცოტა, ერთი ხიდის პორტი"
-  ],
-  "At least one logical volume will be deleted": [
-    "წაიშლება, სულ ცოტა, ერთი ლოგიკური ტომი"
-  ],
-  "At least one partition will be deleted": [
-    "წაიშლება, სულ ცოტა, ერთი დანაყოფი"
   ],
   "Authentication": [
     "ავთენტიკაცია"
@@ -480,6 +534,9 @@ export default {
   "Automatic contrast": [
     "ავტომატური კონტრასტი"
   ],
+  "BIOS boot partition": [
+    "BIOS-ის ჩატვირთვადი დანაყოფი"
+  ],
   "Back": [
     "უკან"
   ],
@@ -489,8 +546,20 @@ export default {
   "Bcachefs": [
     "Bcachefs"
   ],
-  "Before %s": [
-    "%s-მდე"
+  "Bear in mind that using Btrfs snapshots results in a bigger auto-calculated size of the partition for %s.": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system and, in the case of %s, by the usage of Btrfs snapshots.": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for %s is influenced by the usage of Btrfs snapshots and the amount of RAM in the system.": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for '%s' is influenced by the amount of RAM in the system": [
+    ""
   ],
   "Below %s devices are offline and cannot be formatted.": [
     "ქვემო %s მოწყობილობა გათიშულია და ვერ დააფორმატებთ."
@@ -518,6 +587,18 @@ export default {
   ],
   "Bond ports": [
     "დაწყვილების პორტები"
+  ],
+  "Boot disk: %s": [
+    "ჩატვირთვადი დისკი: %s"
+  ],
+  "Boot disk: [auto]": [
+    "ჩატვირთვადი დისკი [ავტო]"
+  ],
+  "Boot disk: [not configured]": [
+    "ჩატვირთვადი დისკი: [მორგებული არაა]"
+  ],
+  "Boot disk: [not selected]": [
+    "ჩატვირთვადი დისკი: [არჩეული არაა]"
   ],
   "Boot options": [
     "ჩატვირთვის პარამეტრები"
@@ -588,6 +669,9 @@ export default {
   "Cannot be changed in remote installation": [
     "ვერ შეიცვლება დაშორებული დაყენებისას"
   ],
+  "Cannot be shrunk": [
+    "დაპატარავება შეუძლებელია"
+  ],
   "Cannot connect": [
     "დაკავშირება შეუძლებელია"
   ],
@@ -603,15 +687,18 @@ export default {
   "Change Language": [
     "ენის შეცვლა"
   ],
+  "Change boot options": [
+    "ჩატვირთვის პარამეტრების შეცვლა"
+  ],
   "Change desktop": [
     "სამუშაო გარემოს შეცვლა",
     "სამუშაო გარემოების შეცვლა"
   ],
-  "Change device menu": [
-    "მოწყობილობის მენიუს შეცვლა"
-  ],
   "Change filters and try again.": [
     "შეცვალეთ ფილტრები და თავიდან სცადეთ."
+  ],
+  "Change how the volume group will be created": [
+    "შეცვლა, როგორ ხდება ტომების ჯგუფის შექმნა"
   ],
   "Change keyboard": [
     "კლავიატურის შეცვლა"
@@ -628,38 +715,26 @@ export default {
   "Change product or mode": [
     "პროდუქტის, ან რეჟიმის შეცვლა"
   ],
-  "Change the device to configure": [
-    "შეცვალეთ დისკი მოსარგებად"
+  "Change target disk": [
+    "სამიზნე დისკის შეცვლა"
   ],
-  "Change the device to create %s": [
-    "შეცვალეთ დისკი %s-ის შესაქმნელად"
-  ],
-  "Change the device to format as %s": [
-    "მოწყობილობის შეცვლა, რომ დაფორმატდეს, როგორც %s"
-  ],
-  "Change the device to install the system": [
-    "შეცვალეთ მოწყობილობა სისტემის დასაყენებლად"
-  ],
-  "Change the file system or mount point": [
-    "ფილური სისტემის ან მიმაგრების წერტილის შეცვლა"
+  "Change the partitions or adjust its size limits.": [
+    ""
   ],
   "Change to %s": [
     "%s-ზე შეცვლა"
   ],
-  "Change volume group menu": [
-    "ტომების ჯგუფის შეცვლის მენიუ"
-  ],
   "Changes could not be applied": [
     "ცვლილების გადატარება შეუძლებელია"
   ],
-  "Changes in these settings will immediately update the 'Result' section below.": [
-    "ამ პარამეტრის შეცვლა დაუყოვნებლივ განაახლებს ქვემორე სექციას 'შედეგი'."
-  ],
-  "Changes successfully applied": [
-    "ცვლილების გადატარება წარმატებულია"
+  "Changing the partitions or adjusting its size limits.": [
+    ""
   ],
   "Changing the product will reset your current settings.": [
     "პროდუქტის ცვლილება თქვენს მიმდინარე პარამეტრებს ჩამოყრის."
+  ],
+  "Changing the way the partitions are distributed on the different disks.": [
+    ""
   ],
   "Channel": [
     "არხი"
@@ -672,6 +747,18 @@ export default {
   ],
   "Choose a RAID device to define partitions or to mount": [
     "აირჩიეთ RAID მოწყობილობა დანაყოფების აღწერისთვის, ან მისამაგრებლად"
+  ],
+  "Choose a different device to configure": [
+    "აირჩიეთ მოსარგებად სხვა მოწყობილობა"
+  ],
+  "Choose a different device to create %s": [
+    "%s-ის შესაქმნელად აირჩიეთ სხვა მოწყობილობა"
+  ],
+  "Choose a different device to format as %s": [
+    "აირჩიეთ სხვა მოწყობილობა. რომ ის დაფორმატდეს, როგორც %s"
+  ],
+  "Choose a different device to install the system": [
+    "აირჩიეთ სხვა მოწყობილობა სისტემის დასაყენებლად"
   ],
   "Choose a disk for placing the boot loader": [
     "აირჩიეთ დისკის ჩამტვირთავის განსათავსებლად"
@@ -748,6 +835,9 @@ export default {
   "Configure device menu": [
     "მოწყობილობის მენიუს მორგება"
   ],
+  "Configure encryption": [
+    "დაშიფვრის მორგება"
+  ],
   "Configure iSCSI": [
     "iSCSI-ის მორგება"
   ],
@@ -759,6 +849,15 @@ export default {
   ],
   "Configure the Network Time Protocol (NTP) servers used to set the system date and time.": [
     ""
+  ],
+  "Configure whether to delete or shrink logical volumes": [
+    "მოირგეთ, წაიშლება, თუ შემცირდება ლოგიკური ტომები"
+  ],
+  "Configure whether to delete or shrink partitions": [
+    "მორგება, მოხდება თუ არა დანაყოფების წაშლა ან შემცირება"
+  ],
+  "Configure which storage devices will be used to install and how": [
+    "მოირგეთ, რომელი საცავის მოწყობილობები იქნება გამოყენებული და როგორ"
   ],
   "Configure zFCP": [
     "zFCP-ის მორგება"
@@ -830,6 +929,9 @@ export default {
   "Connection not found or lost": [
     "კავშირის ვერ ვიპოვე, ან დაიკარგა"
   ],
+  "Consider adjusting one or several of the following aspects.": [
+    ""
+  ],
   "Content": [
     "შემცველობა"
   ],
@@ -843,7 +945,7 @@ export default {
     "კონტროლერი"
   ],
   "Copied": [
-    ""
+    "დაკოპირდა"
   ],
   "Copy to clipboard": [
     "ბუფერში კოპირება"
@@ -857,8 +959,11 @@ export default {
   "Could not log in": [
     "შესვლის შეცდომა"
   ],
-  "Create LVM volume group %s": [
-    "შეიქმნება LVM-ის ტომების ჯგუფი %s"
+  "Create": [
+    "შექმნა"
+  ],
+  "Create %s": [
+    "%s-ის შექმნა"
   ],
   "Create LVM volume group on %s": [
     "LVM ტომების ჯგუფის შექმნა %s-ზე"
@@ -881,23 +986,35 @@ export default {
   "Current": [
     "მიმდინარე"
   ],
-  "Current %s": [
-    "მიმდინარეა %s"
-  ],
   "Current content": [
     "მიმდინარე შემცველობა"
   ],
-  "Current logical volumes will be kept": [
-    "არსებული ლოგიკური ტომები შენარჩუნდება"
+  "Current logical volumes": [
+    "მიმდინარე ლოგიკური ტომი"
   ],
-  "Current partitions will be kept": [
-    "არსებული დანაყოფები შენარჩუნდება"
+  "Current partitions": [
+    "მიმდინარე დანაყოფები"
   ],
   "Current selection": [
     "მიმდინარე არჩევანი"
   ],
   "Custom": [
     "მორგებული"
+  ],
+  "Customize how the disk will be used": [
+    ""
+  ],
+  "Customize how the new volume group will be created and define its logical volumes.": [
+    "მოირგეთ, როგორ მოხდება ახალი ტომების ჯგუფის შექმნა და აღწერეთ მისი ლოგიკური ტომები."
+  ],
+  "Customize how the system will use this disk, any current content may be affected.": [
+    ""
+  ],
+  "Customize how the volume group will be used": [
+    "მოირგეთ, როგორ მოხდება ტომების ჯგუფის გამოყენება"
+  ],
+  "Customize how this disk will be used, existing partitions can be deleted or reduced to make space for the new system or can be used by it.": [
+    ""
   ],
   "DASD": [
     "DASD"
@@ -932,6 +1049,21 @@ export default {
   "Data collection may take a while. The download will start automatically once the file is ready.": [
     ""
   ],
+  "Data will be kept, not used by the new system.": [
+    "მონაცემები შენარჩუნდება და არ იქნება გამოყენებული ახალი სისტემის მიერ."
+  ],
+  "Data will be kept, up to %s may be freed for new logical volumes.": [
+    ""
+  ],
+  "Data will be kept, up to %s may be freed for new partitions.": [
+    ""
+  ],
+  "Data will be lost, %s will be freed for new logical volumes.": [
+    "მონაცემები დაიკარგება. %s გათავისუფლდება ახალი ლოგიკური ტომებისთვის."
+  ],
+  "Data will be lost, %s will be freed for new partitions.": [
+    "მონაცემები დაიკარგება. ახალი დანაყოფისთვის გათავისუფლდება %s."
+  ],
   "Deactivate": [
     "დეაქტივაცია"
   ],
@@ -962,14 +1094,38 @@ export default {
   "Define an administrator user": [
     "ადმინისტრატორი მომხმარებლის აღწერა"
   ],
+  "Define logical volumes for the new system.": [
+    "ლოგიკური ტომების აღწერა ახალი სისტემისთვის."
+  ],
   "Define more file system settings": [
     "აღწერეთ მეტი ფაილური სისტემის პარამეტრი"
+  ],
+  "Define some partitions or format the whole device.": [
+    "აღწერეთ რამდენიმე დანაყოფი ან დააფორმატეთ მთლიანი მოწყობილობა."
+  ],
+  "Define some partitions to be created, mounted or formatted during instalation, or set the device to be formatted with no partitions.": [
+    ""
+  ],
+  "Define some partitions, format the whole device or mount the existing %s file system.": [
+    "აღწერეთ რამდენიმე დანაყოფი, დააფორმატეთ მთელი მოწყობილობა, ან მიამაგრეთ არსებული ფაილური სისტემა %s."
+  ],
+  "Define the logical volumes, existing volumes can be deleted or reduced to make space for the new system or can be used by it.": [
+    ""
   ],
   "Delete": [
     "წაშლა"
   ],
-  "Delete current content": [
-    "მიმდინარე შემცველობის წაშლა"
+  "Delete all logical volumes": [
+    "ყველა ლოგიკური ტომის წაშლა"
+  ],
+  "Delete all logical volumes with no mount point": [
+    "მიმაგრების წერტილის არმქონე ყველა ლოგიკური ტომის წაშლა"
+  ],
+  "Delete all partitions": [
+    "ყველა დანაყოფის წაშლა"
+  ],
+  "Delete all partitions with no mount point": [
+    "მიმაგრების წერტილის არმქონე ყველა დანაყოფის წაშლა"
   ],
   "Delete existing data and install %s?": [
     "წაიშალოს არსებული მონაცემები და დავაყენო %s?"
@@ -992,9 +1148,6 @@ export default {
   "Device": [
     "მოწყობილობა"
   ],
-  "Device %s menu": [
-    "მოწყობილობის მენიუ %s"
-  ],
   "Device MAC address": [
     "მოწყობილობის MAC მისამართი"
   ],
@@ -1015,6 +1168,9 @@ export default {
   ],
   "Device not found": [
     "მოწყობილობა აღმოჩენილი არაა"
+  ],
+  "Devices of the installation": [
+    "დაყენებისას გამოყენებული მოწყობილობები"
   ],
   "Disabled": [
     "გამორთულია"
@@ -1066,6 +1222,12 @@ export default {
   ],
   "Do not modify": [
     "არ შეცვალო"
+  ],
+  "Do not modify logical volumes": [
+    "ლოგიკური ტომები არ შეიცვალოს"
+  ],
+  "Do not modify partitions": [
+    "დანაყოფები არ შეიცვალოს"
   ],
   "Do not register": [
     "რეგისტრაციის გარეშე"
@@ -1130,6 +1292,9 @@ export default {
   "E.g., example.com": [
     "მაგ: example.com"
   ],
+  "EFI system partition": [
+    "EFI-ის სისტემური დანაყოფი"
+  ],
   "Edit": [
     "ჩასწორება"
   ],
@@ -1139,14 +1304,11 @@ export default {
   "Edit connection settings": [
     "კავშირის პარამეტრების ჩასწორება"
   ],
-  "Edit volume group": [
+  "Edit the volume group": [
     "ტომების ჯგუფის ჩასწორება"
   ],
   "Email": [
     "ელფოსტა"
-  ],
-  "Empty LVM volume group %s": [
-    "ცარიელი LVM ტომების ჯგუფი %s"
   ],
   "Enable mutual verification": [
     "ორმხრივი გადამოწმების ჩართვა"
@@ -1154,32 +1316,35 @@ export default {
   "Enabled": [
     "ჩართულია"
   ],
+  "Enabled with TPM unlocking": [
+    "ჩართულია TPM განბლოკვასთან ერთად"
+  ],
   "Enabled with the system default settings": [
     "ჩართულია სისტემის ნაგულისხმევ პარამეტრებთან ერთად"
   ],
   "Encapsulation protocol": [
     "ენკაპსულაციის პროტოკოლი"
   ],
-  "Encrypt the system": [
-    "სისტემის დაშიფვრა"
+  "Encrypt the information and use the TPM to decrypt automatically": [
+    "ინფორმაციის დაშიფვრა და TPM-ის გამოყენება ავტომატურად გასაშიფრად"
+  ],
+  "Encrypt the information, the password will be requested on each boot": [
+    ""
   ],
   "Encryption": [
     "დაშიფვრა"
   ],
-  "Encryption is disabled": [
-    "დაშიფვრა გათიშულია"
-  ],
-  "Encryption is enabled": [
-    "დაშიფვრა ჩართულია"
-  ],
-  "Encryption is enabled using TPM unlocking": [
-    "დაშიფვრა ჩართულია TPM განბლოკვის გამოყენებით"
+  "Encryption could not be configured": [
+    "დაშიფვრის მორგება შეუძლებელია"
   ],
   "Encryption password": [
     "დაშიფვრის პაროლი"
   ],
-  "Encryption settings": [
-    "დაშიფვრის პარამეტრები"
+  "Encryption: [disabled]": [
+    "დაშიფვრა: [გათიშულია]"
+  ],
+  "Encryption: [enabled]": [
+    "დაშიფვრა: [ჩართულია]"
   ],
   "Enter": [
     "Enter"
@@ -1276,6 +1441,9 @@ export default {
   "Failed to calculate a storage layout": [
     "საცავის განლაგების გამოთვლა ჩავარდა"
   ],
+  "Failed to plan storage changes": [
+    "საცავის ცვლილებების დაგეგმვა ჩავარდა"
+  ],
   "File system": [
     "ფაილური სისტემა"
   ],
@@ -1297,12 +1465,6 @@ export default {
   "Final layout": [
     "საბოლოო განლაგება"
   ],
-  "Final structure of the system after installation.": [
-    "სისტემის საბოლოო სტრუქტურა დაყენების შემდეგ."
-  ],
-  "Find space in %s": [
-    "ადგილის პოვნა %s-ში"
-  ],
   "Fix invalid settings before starting the installation.": [
     "დაყენების დაწყებამდე ყველა არასწორი პარამეტრი უნდა გაასწოროთ."
   ],
@@ -1318,23 +1480,26 @@ export default {
   "Format": [
     "დაფორმატება"
   ],
-  "Format RAID %s": [
-    "RAID %s-ის დაფორმატება"
-  ],
-  "Format device %s": [
+  "Format %s": [
     "%s-ის დაფორმატება"
   ],
-  "Format disk %s": [
-    "დისკის %s დაფორმატება"
+  "Format device": [
+    "მოწყობილობის დაფორმატება"
+  ],
+  "Format device %s": [
+    "დაფორმატება მოწყობილობის %s"
+  ],
+  "Format for %s": [
+    "დაფორმატება %s-სთვის"
   ],
   "Format now": [
     "დაფორმატება ახლა"
   ],
+  "Format or mount": [
+    "დაფორმატება ან მიმაგრება"
+  ],
   "Format selected devices?": [
     "დავაფორმატო არჩეული მოწყობილობები?"
-  ],
-  "Format the whole device or mount an existing file system": [
-    "დააფორმატეთ მთელი მოწყობილობა და მიამაგრეთ არსებული ფაილური სისტემა"
   ],
   "Formatted": [
     "დაფორმატებული"
@@ -1342,14 +1507,17 @@ export default {
   "Formatting devices": [
     "მოწყობილობების დაფორმატება"
   ],
+  "Formatting it for %s": [
+    "მოწყობილობების დაფორმატება %s-სთვის"
+  ],
   "Forward delay": [
     "გადაგზავნის დაყოვნება"
   ],
   "Forward delay must be between 4 and 30 seconds": [
     "გადაგზავნის დაყოვნება უნდა იყოს შუალედიდან 4-30 წმ"
   ],
-  "Full Disk Encryption (FDE) allows to protect the information stored at the new file systems, including data, programs, and system files.": [
-    ""
+  "Free space": [
+    "თავისუფალი ადგილი"
   ],
   "Full name": [
     "სრული სახელი"
@@ -1359,9 +1527,6 @@ export default {
   ],
   "Gateway": [
     "ნაგულისხმევი რაუტერი"
-  ],
-  "Go to [installation] summary.": [
-    "გადასვლა [დაყენების] შეჯამებაზე."
   ],
   "Go to iSCSI": [
     "iSCSI-ზე გადასვლა"
@@ -1394,6 +1559,14 @@ export default {
     "%d ქვეტომის ქმედების დამალვა",
     "%d ქვეტომის ქმედების დამალვა"
   ],
+  "Hide details of existing logical volume": [
+    "არსებული ლოგიკური ტომის დეტალების დამალვა",
+    "არსებული ლოგიკური ტომების დეტალების დამალვა"
+  ],
+  "Hide details of existing partition": [
+    "არსებული დანაყოფის დეტალების დამალვა",
+    "არსებული დანაყოფების დეტალების დამალვა"
+  ],
   "Hide technical details": [
     "ტექნიკური დეტალების დამალვა"
   ],
@@ -1402,6 +1575,14 @@ export default {
   ],
   "High contrast": [
     "მაღალი კონტრასტი"
+  ],
+  "Hosting %d LVM volume group": [
+    "ზედ განთავსებულია %d LVM ტომების ჯგუფი",
+    "ზედ განთავსებულია %d LVM ტომების ჯგუფი"
+  ],
+  "Hosting the volume group %s": [
+    "ზედ განთავსებულია ტომების ჯგუფი %s",
+    "ზედ განთავსებულია ტომების ჯგუფი %s"
   ],
   "Hostname": [
     "ჰოსტის სახელი"
@@ -1482,6 +1663,38 @@ export default {
     "შეიცავს %1$d დამატებით ნიმუშს. სჭირდება %2$s",
     "შეიცავს %1$d დამატებით ნიმუშს. სჭირდება %2$s"
   ],
+  "Includes %1$d destructive action affecting %2$s.": [
+    "შეიცავს %1$d დამანგრეველი ქმედებას, რომელიც ეხება %2$s-ს.",
+    "შეიცავს %1$d დამანგრეველი ქმედებას, რომელიც ეხება, სულ ცოტა, %2$s-ს."
+  ],
+  "Includes %d destructive action": [
+    "შეიცავს %d გამანადგურებელ ქმედებას",
+    "შეიცავს %d გამანადგურებელ ქმედებას"
+  ],
+  "Includes a non-destructive reduction of %1$d logical volume affecting %2$s.": [
+    "შეიცავს %1$d ლოგიკური ტომის არაგამანადგურებელ შემცირებას, რომელიც ეხება %2$s-ს.",
+    "შეიცავს %1$d ლოგიკური ტომის არაგამანადგურებელ შემცირებას, რომელიც, სულ ცოტა, ეხება %2$s-ს."
+  ],
+  "Includes a non-destructive reduction of %1$d partition affecting %2$s.": [
+    "შეიცავს %1$d დანაყოფის არაგამანადგურებელ შემცირებას, რომელიც ეხება %2$s-ს.",
+    "შეიცავს %1$d დანაყოფის არაგამანადგურებელ შემცირებას, რომელიც, სულ ცოტა, ეხება %2$s-ს."
+  ],
+  "Includes a non-destructive reduction of %1$d partition and logical volume affecting %2$s.": [
+    "",
+    ""
+  ],
+  "Includes a non-destructive reduction of %d logical volume.": [
+    "",
+    ""
+  ],
+  "Includes a non-destructive reduction of %d partition and logical volume.": [
+    "",
+    ""
+  ],
+  "Includes a non-destructive reduction of %d partition.": [
+    "",
+    ""
+  ],
   "Increase font size": [
     "ფონტის ზომის გაზრდა"
   ],
@@ -1515,9 +1728,6 @@ export default {
   "Installation complete": [
     "დაყენება დასრულდა"
   ],
-  "Installation devices": [
-    "დაყენების მოწყობილობები"
-  ],
   "Installation failed": [
     "დაყენება ჩავარდა"
   ],
@@ -1541,6 +1751,12 @@ export default {
   ],
   "Installing a broken package affects system stability and is a big security risk!": [
     "გაფუჭებული პაკეტის დაყენებას გავლენა აქვს სისტემის სტაბილურობაზე და შეიცავს უსაფრთხოების დიდ რისკს!"
+  ],
+  "Installing into another disk or distributing the partitions over several disks.": [
+    ""
+  ],
+  "Installing the system": [
+    "მიმდინარეობს სისტემის დაყენება"
   ],
   "Interface": [
     "ინტერფეისი"
@@ -1593,6 +1809,9 @@ export default {
   "Invalid software selection": [
     "არასწორი პროგრამების არჩევანი"
   ],
+  "Invalid storage configuration": [
+    "საცავის არასწორი კონფიგურაცია"
+  ],
   "Invalid storage settings": [
     "არასწორი საცავის პარამეტრები"
   ],
@@ -1620,15 +1839,6 @@ export default {
   "It is chosen for the LVM group '%s'": [
     "არჩეულია LVM ჯგუფისთვის '%s'"
   ],
-  "It is not possible to allocate space for %s.": [
-    "%s-სთვის სივრცის გამოყოფა შეუძლებელია."
-  ],
-  "It is not possible to allocate space for the boot partition and for %s.": [
-    "ჩამტვირთავი დანაყოფისთვის და %s-ისთვის ადგილის გამოყოფა შეუძლებელია."
-  ],
-  "It is not possible to install the system with the current configuration. Adjust the settings below.": [
-    ""
-  ],
   "It is offline and must be activated before formatting it.": [
     "გათიშულია და უნდა გაააქტიუროთ, სანამ დააფორმატებთ."
   ],
@@ -1638,8 +1848,14 @@ export default {
   "Keep %s": [
     "%s-ის შენარჩუნება"
   ],
+  "Keep current data": [
+    "მიმდინარე მონაცემების შენარჩუნება"
+  ],
   "Keep editing": [
     "ჩასწორების გაგრძელება"
+  ],
+  "Keep the new file systems unencrypted": [
+    "ახალი ფაილური სისტემების დაუშიფრავად შენარჩუნება"
   ],
   "Keyboard": [
     "კლავიატურა"
@@ -1656,8 +1872,24 @@ export default {
   "LVM": [
     "LVM"
   ],
+  "LVM physical volume": [
+    "LVM-ის ფიზიკური ტომი"
+  ],
+  "LVM physical volume for the volume group %s.": [
+    "LVM ფიზიკური ტომი ტომების ჯგუფისთვის %s."
+  ],
+  "LVM physical volume: [the whole volume group %s will be deleted and its data lost].": [
+    "LVM-ის ფიზიკური ტომი: [წაიშლება მთელი ტომების ჯგუფი %s და მასზე არსებული მონაცემები დაიკარგება]."
+  ],
+  "LVM physical volumes will be added as partitions on %s.": [
+    "LVM-ის ფიზიკური ტომები დამატებული იქნება დანაყოფის სახით %s-ზე."
+  ],
   "LVM physical volumes will be added as partitions on the chosen disks.": [
     ""
+  ],
+  "LVM volume group": [
+    "LVM ტომების ჯგუფი",
+    "LVM ტომების ჯგუფები"
   ],
   "Label": [
     "ჭდე"
@@ -1704,6 +1936,9 @@ export default {
   "Linux command-line with administrative privileges on the installer system.": [
     "Linux-ის ბრძანების სტრიქონი ადმინისტრატორის პრივილეგიებით დაყენების პროგრამის სიტემაში."
   ],
+  "Linux partition": [
+    "Linux-ის დანაყოფი"
+  ],
   "Listening and learning time (4-30 seconds).": [
     "მოსმენისა და სწავლის დრო (4-30 წმ)."
   ],
@@ -1749,20 +1984,8 @@ export default {
   "Logical volumes": [
     "ლოგიკური ტომები"
   ],
-  "Logical volumes for %s": [
-    "ლოგიკური ტომები %s-სთვის"
-  ],
-  "Logical volumes that are not reused will be removed and that data will be lost.": [
-    "ლოგიკური ტომები, რომლებიც არ გამოიყენება თავიდან, წაიშლება და ზედ არსებული მონაცემები დაიკარგება."
-  ],
-  "Logical volumes that are not reused will be resized as needed.": [
-    "ლოგიკური ტომებს, რომლებიც არ გამოიყენება თავიდან, ზომა საჭიროებისამებრ შეეცვლებათ."
-  ],
-  "Logical volumes that are not reused would be resized if needed.": [
-    "ლოგიკურ ტომებს, რომლებიც თავიდან არ გამოიყენება, შეიძლება, ზომა საჭიროებისამებრ შეეცვალოს."
-  ],
-  "Logical volumes will be used and created for %s": [
-    "ლოგიკური ტომები, რომლებიც გამოყენებული და შექმნილი იქნება '%s'-სთვის"
+  "Logical volumes for the new system": [
+    "ლოგიკური ტომები ახალი სისტემისთვის"
   ],
   "Login": [
     "შესვლა"
@@ -1806,6 +2029,9 @@ export default {
   "Maximum is required": [
     "მაქსიმუმი აუცილებელია"
   ],
+  "May be used to boot the new system.": [
+    "შეიძლება გამოყენებული იქნეს ახალი სისტემის ჩასატვირთად."
+  ],
   "Members": [
     "წევრები"
   ],
@@ -1836,8 +2062,11 @@ export default {
   "Model": [
     "მოდელი"
   ],
-  "Modify settings and physical volumes": [
-    "პარამეტრების და ფიზიკური ტომების შეცვლა"
+  "Modify how the logical volume is used": [
+    "შეცვლა, როგორ გამოიყენება ლოგიკური ტომი"
+  ],
+  "Modify how the partition is used": [
+    "შეცვლა, როგორ გამოიყენება დანაყოფი"
   ],
   "More": [
     "მეტი"
@@ -1854,25 +2083,11 @@ export default {
   "More storage options": [
     "საცავის მეტი პარამეტრი"
   ],
-  "Moreover, the following partition will be created.": [
-    "კიდევ შეიქმნება შემდეგი დანაყოფი.",
-    "კიდევ შეიქმნება შემდეგი დანაყოფები."
+  "Mount %s": [
+    "%s-ის მიმაგრება"
   ],
-  "Moreover, the following partition will be mounted.": [
-    "კიდევ მიმაგრდება დამატებითი დანაყოფი.",
-    "კიდევ მიმაგრდება დამატებითი დანაყოფები."
-  ],
-  "Moreover, the following partitions will be created or mounted": [
-    "კიდევ შეიქმნება, ან მიმაგრდება დამატებითი დანაყოფები"
-  ],
-  "Mount Point": [
-    "მიმაგრების წერტილი"
-  ],
-  "Mount RAID %s": [
-    "RAID %s-ის მიმაგრება"
-  ],
-  "Mount disk %s": [
-    "%s დისკის მიმაგრება"
+  "Mount at %s": [
+    "მიმაგრება საქაღალდეზე %s"
   ],
   "Mount options": [
     "მიმაგრების მორგება"
@@ -1882,6 +2097,9 @@ export default {
   ],
   "Mount point is required": [
     "მიმაგრების წერტილი აუცილებელია"
+  ],
+  "Mounting it at %s": [
+    "მიმაგრება %s-ზე"
   ],
   "Move mount points": [
     "მიმაგრების წერტილების გადატანა"
@@ -1897,6 +2115,12 @@ export default {
   ],
   "Must be smaller than maximum size": [
     "უნდა იყოს მაქსიმალურ ზომაზე პატარა"
+  ],
+  "Must match the password.": [
+    "უნდა ემთხვეოდეს პაროლს."
+  ],
+  "Must not be empty.": [
+    "ცარიელი არ უნდა იყოს."
   ],
   "NFS": [
     "NFS"
@@ -1949,6 +2173,15 @@ export default {
   "New partition. There are no available existing partitions on %s.": [
     ""
   ],
+  "New partitions may be added as LVM physical volumes for %s.": [
+    ""
+  ],
+  "New volume group": [
+    "ახალი ტომების ჯგუფი"
+  ],
+  "Newly created": [
+    "ახლად შექმნილი"
+  ],
   "No": [
     "არა"
   ],
@@ -1970,20 +2203,20 @@ export default {
   "No Wi-Fi networks were found": [
     "WiFi ქსელები აღმოჩენილი არაა"
   ],
-  "No additional logical volumes will be created": [
-    "დამატებითი ლოგიკური ტომები არ შეიქმნება"
-  ],
-  "No additional partitions will be created": [
-    "დამატებითი დანაყოფები არ შეიქმნება"
+  "No actions planned yet.": [
+    "ჯერ ქმედებები დაგეგმილი არაა."
   ],
   "No additional patterns available": [
     "დამატებით ნიმუშები ხელმისაწვდომი არაა"
   ],
-  "No changes to apply": [
-    "გადასატარებელი ცვლილებების გარეშე"
-  ],
   "No connections match filters": [
     "ფილტრს კავშირი არ ემთხვევა"
+  ],
+  "No content detected": [
+    "შემცველობა დადგენილი არაა"
+  ],
+  "No content detected.": [
+    "შემცველობა აღმოჩენილი არაა."
   ],
   "No content found": [
     "შემცველობა აღმოჩენილი არაა"
@@ -2000,6 +2233,9 @@ export default {
   "No desktops available": [
     "სამუშაო გარემოები ხელმისაწვდომი არაა"
   ],
+  "No device chosen yet for its physical volumes.": [
+    "ჯერ მისი ფიზიკური ტომებისთვის მოწყობილობა არჩეული არაა."
+  ],
   "No device is currently using this connection.": [
     "ამ კავშირს, ამჟამად, არც ერთი მოწყობილობა იყენებს."
   ],
@@ -2008,9 +2244,6 @@ export default {
   ],
   "No devices available": [
     "მოწყობილობები ხელმისაწვდომი არაა"
-  ],
-  "No devices configured yet": [
-    "ჯერ მოწყობილობები მორგებული არაა"
   ],
   "No devices found": [
     "მოწყობილობები აღმოჩენილი არაა"
@@ -2027,6 +2260,9 @@ export default {
   "No disks found": [
     "დისკები აღმოჩენილი არაა"
   ],
+  "No existing data": [
+    "არსებული მონაცემების გარეშე"
+  ],
   "No iSCSI Boot Firmware Table (iBFT) found. The initiator can be [configured manually.]": [
     "iSCSI-ის ჩატვირთვის მიკროკოდის ცხრილი (iBFT) აღმოჩენილი არაა. ინიციატორი შეგიძლიათ, [ხელით მოირგოთ.]"
   ],
@@ -2036,14 +2272,20 @@ export default {
   "No link": [
     "კავშირი დამყარებული არაა"
   ],
+  "No logical volumes detected.": [
+    "ლოგიკური ტომები აღმოჩენილი არაა."
+  ],
+  "No new logical volumes planned yet.": [
+    "ჯერ ლოგიკური ტომები დაგეგმილი არაა."
+  ],
+  "No new partitions planned yet.": [
+    "ჯერ ახალი დანაყოფები დაგეგმილი არაა."
+  ],
   "No options match": [
     "პარამეტრები არ ემთხვევა"
   ],
   "No options match.": [
     "პარამეტრები არ ემთხვევა."
-  ],
-  "No partitions will be automatically configured for booting.": [
-    "ჩასატვირთად დანაყოფების ავტომატური მორგება არ მოხდება."
   ],
   "No partitions will be automatically configured for booting. Use with caution.": [
     "ჩასატვირთად დანაყოფების ავტომატური მორგება არ მოხდება. ფრთხილად გამოიყენეთ."
@@ -2074,6 +2316,9 @@ export default {
   ],
   "No targets matches filters": [
     "ფილტრს სამიზნე არ ემთხვევა"
+  ],
+  "No usage defined yet": [
+    "ჯერ გამოყენება აღწერილი არაა"
   ],
   "No valid address.": [
     "სწორი მისამართის გარეშე."
@@ -2129,6 +2374,12 @@ export default {
   "Not used by this bridge": [
     "არ გამოიყენება ამ ხიდის მიერ"
   ],
+  "Nothing yet": [
+    "ჯერ არაფერია"
+  ],
+  "Nothing yet (skipped)": [
+    "ჯერ არაფერი (გამოტოვებულია)"
+  ],
   "Numeric identifier (0–4094)": [
     "რიცხვითი იდენტიფიკატორი (0-4096)"
   ],
@@ -2141,17 +2392,11 @@ export default {
   "Once a product is selected, its language and region settings may offer more options to choose from.": [
     ""
   ],
-  "Only reused logical volumes and space not assigned to any logical volume will be used.": [
-    "გამოყენებული იქნება, მხოლოდ, თავიდან გამოყენებული ლოგიკური ტომები და ადგილი, რომელიც ლოგიკურ ტომებზე მინიჭებული არაა."
+  "Only the currently available space will be used for new partitions.": [
+    ""
   ],
-  "Only reused logical volumes will be used.": [
-    "გამოყენებული იქნება, მხოლოდ, თავიდან გამოყენებული ლოგიკური ტომები."
-  ],
-  "Only reused partitions and space not assigned to any partition will be used.": [
-    "გამოყენებული იქნება, მხოლოდ, თავიდან გამოყენებული დანაყოფები და ადგილი, რომელიც დანაყოფებზე მინიჭებული არაა."
-  ],
-  "Only reused partitions will be used.": [
-    "გამოყენებული იქნება, მხოლოდ, თავიდან გამოყენებული დანაყოფები."
+  "Only the currently available space will be used for new volumes.": [
+    ""
   ],
   "Open terminal": [
     "ტერმინალის გახსნა"
@@ -2159,20 +2404,26 @@ export default {
   "Opens a dialog": [
     "გახსნის დიალოგს"
   ],
-  "Options for partition %s": [
-    "პარამეტრები დანაყოფისთვის %s"
+  "Options": [
+    "პარამეტრები"
   ],
   "Organization": [
     "ორგანიზაცია"
   ],
+  "PReP boot partition": [
+    "PReP ჩატვირთვადი დანაყოფი"
+  ],
   "Parent device": [
     "მშობელი მოწყობილობა"
   ],
+  "Part of a RAID: [the whole RAID %s will be deleted and its data lost].": [
+    ""
+  ],
+  "Part of the RAID %s.": [
+    "ნაწილი RAID-ისა %s."
+  ],
   "Partition": [
     "დანაყოფი"
-  ],
-  "Partition %s": [
-    "დანაყოფი %s"
   ],
   "Partition Info": [
     "დანაყოფის ინფორმაცია"
@@ -2180,26 +2431,14 @@ export default {
   "Partition could not be configured": [
     "დანაყოფის მორგება შეუძლებელია"
   ],
-  "Partitions": [
-    "დანაყოფები"
+  "Partitions for the new system": [
+    "დანაყოფები ახალი სისტემისთვის"
   ],
   "Partitions needed for booting will also be adapted": [
     "ასევე მოხდება ჩასატვირთად საჭირო დანაყოფების მორგება"
   ],
   "Partitions needed for booting will remain at %s": [
     "ჩასატვირთად საჭირო დანაყოფები %s-ზე დარჩება"
-  ],
-  "Partitions that are not reused will be removed and that data will be lost.": [
-    ""
-  ],
-  "Partitions that are not reused will be resized as needed.": [
-    "დანაყოფები, რომლებიც არ გამოიყენება თავიდან, ზომა საჭიროებისამებრ შეეცვლებათ."
-  ],
-  "Partitions that are not reused would be resized if needed.": [
-    "დანაყოფები, რომლებიც თავიდან არ გამოიყენება, შეიძლება, ზომა საჭიროებისამებრ შეეცვალოს."
-  ],
-  "Partitions to boot will be set up if needed at %s.": [
-    "ჩატვირთვადი დანაყოფები დაყენების დისკზე(%s )გამოიყოფა."
   ],
   "Partitions to boot will be set up if needed at the following device.": [
     "ჩატვირთვადი დანაყოფები გამოიყოფა საჭიროებისამებრ შემდეგი მოწყობილობიდან."
@@ -2209,12 +2448,6 @@ export default {
   ],
   "Partitions to boot will be set up if needed at the installation disk. Currently %1$s, based on the location of the %2$s file system.": [
     ""
-  ],
-  "Partitions to host \"system\" will be created if needed.": [
-    "დანაყოფები \"სისტემისთვის\" საჭიროებისამებრ შეიქმნება."
-  ],
-  "Partitions will be used and created for %s": [
-    "დანაყოფები, რომლებიც გამოყენებული და შექმნილი იქნება '%s'-სთვის"
   ],
   "Password": [
     "პაროლი"
@@ -2231,9 +2464,6 @@ export default {
   "Password input": [
     "პაროლის შეყვანა"
   ],
-  "Password is empty.": [
-    "პაროლი ცარიელია."
-  ],
   "Password is required": [
     "პაროლი აუცილებელია"
   ],
@@ -2248,6 +2478,9 @@ export default {
   ],
   "Paste or enter one or more public SSH keys (e.g. ssh-ed25519 AAAA...)": [
     "ჩასვით, ან შეიყვანეთ ერთი, ან მეტი საჯარო SSH გასაღები (მაგ: ssh-ed25519 AAAA...)"
+  ],
+  "Path": [
+    "ბილიკი"
   ],
   "Patterns selection": [
     "ნიმუშების არჩევანი"
@@ -2267,6 +2500,12 @@ export default {
   "Physical volumes may be created on some of the chosen disks based on the logical volumes total size.": [
     ""
   ],
+  "Planned content": [
+    "დაგეგმილი შემცველობა"
+  ],
+  "Planned storage changes": [
+    "საცავის დაგეგმილი ცვლილებები"
+  ],
   "Port": [
     "პორტი"
   ],
@@ -2282,6 +2521,12 @@ export default {
   "Press %1$s or %2$s to type here, or %3$s to move on.": [
     ""
   ],
+  "Preview result": [
+    "შედეგის მიმოხილვა"
+  ],
+  "Preview result…": [
+    "შედეგის გადახედვა…"
+  ],
   "Priority": [
     "პრიორიტეტი"
   ],
@@ -2296,6 +2541,9 @@ export default {
   ],
   "Product not found": [
     "პროდუქტი აღმოჩენილი არაა"
+  ],
+  "Properties": [
+    "თვისებები"
   ],
   "Protection for the information stored at the new file systems, including data, programs, and system files.": [
     ""
@@ -2333,6 +2581,13 @@ export default {
   "RAID": [
     "RAID"
   ],
+  "RAID device": [
+    "RAID მოწყობილობა",
+    "RAID მოწყობილობები"
+  ],
+  "RAID member": [
+    "RAID-ის წევრი"
+  ],
   "Range": [
     "დიაპაზონი"
   ],
@@ -2362,6 +2617,9 @@ export default {
   ],
   "Recommended": [
     "რეკომენდებულია"
+  ],
+  "Reformatted": [
+    "თავიდან დაფორმატებული"
   ],
   "Refreshing data...": [
     "მონაცემების განახლება..."
@@ -2405,6 +2663,9 @@ export default {
   "Remove %s": [
     "%s-ის წაშლა"
   ],
+  "Remove all data": [
+    "მონაცემების სრული წაშლა"
+  ],
   "Remove the configuration for this disk": [
     "ამ დისკის კონფიგურაციის წაშლა"
   ],
@@ -2438,20 +2699,8 @@ export default {
   "Restore terminal": [
     "ტერმინალის ამოკეცვა"
   ],
-  "Result": [
-    "შედეგი"
-  ],
-  "Result of applying the configuration described at the 'Settings' section above.": [
-    "შედეგი იმ პარამეტრების გადატარებისა, რომლებიც აღწერილია ზემორე სექციაში 'მორგება'."
-  ],
   "Retrieving error details": [
     "შეცდომის დეტალების მიღება"
-  ],
-  "Reused logical volumes will not be shrunk": [
-    "თავიდან გამოყენებული დანაყოფები არ დაპატარავდება"
-  ],
-  "Reused partitions will not be shrunk": [
-    "თავიდან გამოყენებული დანაყოფების დაპატარავება შეუძლებელია"
   ],
   "Root account": [
     "Root-ის ანგარიში"
@@ -2577,9 +2826,6 @@ export default {
   "Select one or more to extend the system.": [
     "აირჩიეთ ერთი, ან მეტი სისტემის გასაფართოებლად."
   ],
-  "Select or enter a mount point that is not already assigned to another device": [
-    "აირჩიეთ, ან შეიყვანეთ მიმაგრები წერტილი, რომელიც სხვა მოწყობილობაზე უკვე მინიჭებული არაა"
-  ],
   "Select or enter a valid mount point": [
     "აირჩიეთ, ან შეიყვანეთ სწორი მიმაგრების წერტილი"
   ],
@@ -2595,23 +2841,8 @@ export default {
   "Select the zFCP controllers to activate:": [
     "აირჩიეთ გასააქტიურებელი zFCP კონტრილერები:"
   ],
-  "Select what to do with each logical volume in order to find space for allocating the new system.": [
-    ""
-  ],
-  "Select what to do with each logical volume.": [
-    "აირჩიეთ, რა მოუვა თითოეულ ლოგიკურ ტომს."
-  ],
-  "Select what to do with each partition in order to find space for allocating the new system.": [
-    ""
-  ],
-  "Select what to do with each partition.": [
-    "აირჩიეთ, რა მოუვა თითოეულ დანაყოფს."
-  ],
   "Selected disk cannot be changed": [
     "არჩეული დისკის შეცვლა შეუძლებელია"
-  ],
-  "Selected volume group cannot be changed": [
-    "არჩეული ტომების ჯგუფის შეცვლა შეუძლებელია"
   ],
   "Server URL": [
     "სერვერის URL"
@@ -2646,14 +2877,11 @@ export default {
   "Sets up both and use either to log in": [
     "მოირგებს ორივეს და გამოიყენეთ ერთერთი შესასვლელად"
   ],
+  "Setting up the system boot": [
+    "სისტემის ჩატვირთვის მორგება"
+  ],
   "Settings": [
     "მორგება"
-  ],
-  "Several logical volumes will be deleted": [
-    "წაიშლება რამდენიმე ლოგიკური ტომი"
-  ],
-  "Several partitions will be deleted": [
-    "წაიშლება რამდენიმე დანაყოფი"
   ],
   "Shift": [
     "Shift"
@@ -2668,8 +2896,22 @@ export default {
   "Show configuration": [
     "კონფიგურაციის ჩვენება"
   ],
-  "Show information about %s": [
-    "ინფორმაციის ჩვენება %s-ის შესახებ"
+  "Show details about the failed storage calculation.": [
+    "დეტალების ჩვენება ჩავარდნილი საცავის გამოთვლის შესახებ."
+  ],
+  "Show details of existing logical volume": [
+    "დეტალების ჩვენება არსებული ლოგიკური ტომის შესახებ",
+    "დეტალების ჩვენება არსებული ლოგიკური ტომების შესახებ"
+  ],
+  "Show details of existing partition": [
+    "არსებული დანაყოფის დეტალების ჩვენება",
+    "არსებული დანაყოფების დეტალების ჩვენება"
+  ],
+  "Show details…": [
+    "დეტალების ჩვენება…"
+  ],
+  "Show issues…": [
+    "სადავო საკითხების ჩვენება…"
   ],
   "Show less": [
     "ნაკლების ჩვენება"
@@ -2689,11 +2931,17 @@ export default {
   "Showing all %d values.": [
     "ნაჩვენებია ყველა %d მნიშვნელობა."
   ],
-  "Shrink existing logical volumes": [
-    "არსებული ლოგიკური ტომების დაპატარავება"
+  "Shrink if needed": [
+    "დაპატარავება, თუ საჭიროა"
   ],
-  "Shrink existing partitions": [
-    "არსებული დანაყოფების დაპატარავება"
+  "Shrink logical volumes if needed and possible": [
+    "ლოგიკური ტომების დაპატარავება, თუ ეს საჭირო და შესაძლებელია"
+  ],
+  "Shrink partitions if needed and possible": [
+    "დანაყოფების დაპატარავება თუ ეს საჭირო და შესაძლებელია"
+  ],
+  "Shrunk from %s": [
+    "შემცირდა %s-დან"
   ],
   "Shut down": [
     "გამორთვა"
@@ -2740,23 +2988,14 @@ export default {
   "Some existing logical volumes may be shrunk": [
     "ზოგიერთი არსებული ლოგიკური ტომი, შეიძლება, დაპატარავდეს"
   ],
-  "Some existing partitions may be shrunk": [
-    "ზოგიერთი არსებული დანაყოფი, შეიძლება, დაპატარავდეს"
-  ],
-  "Some logical volumes may be deleted": [
-    "შეიძლება წაიშალოს რამდენიმე ლოგიკური ტომი"
-  ],
-  "Some logical volumes may be shrunk": [
-    "ზოგიერთი დანაყოფი, შეიძლება, დაპატარავდეს"
+  "Some logical volumes may be reduced if needed": [
+    "ზოგიერთი ლოგიკური ტომი, თუ საჭიროა, შემცირდება"
   ],
   "Some of the elements in your AutoYaST profile are not supported.": [
     "AutoYaST-ის პროფილის ზოგიერთი ელემენტი მხარდაჭერილი არაა."
   ],
-  "Some partitions may be deleted": [
-    "ზოგიერთი დანაყოფი შეიძლება წაიშალოს"
-  ],
-  "Some partitions may be shrunk": [
-    "ზოგიერთი დანაყოფი, შეიძლება, შემცირდეს"
+  "Some partitions may be reduced if needed": [
+    "ზოგიერთი დანაყოფი შეიძლება დაპატარავდეს თუ ეს საჭიროა"
   ],
   "Something went wrong": [
     "რაღაც არასწორია"
@@ -2807,14 +3046,17 @@ export default {
   "Step %1$d of %2$d": [
     "ნაბიჯი %1$d %2$d-დან"
   ],
+  "Stop using": [
+    "გამოყენების შეწყვეტა"
+  ],
   "Storage": [
     "საცავი"
   ],
-  "Structure of the new system, including disks to use and additional devices like LVM volume groups.": [
-    ""
-  ],
   "Swap": [
     "Swap"
+  ],
+  "Swap partition": [
+    "სვოპის დანაყოფი"
   ],
   "Switch to a different mode": [
     "სხვა რეჟიმზე გადართვა"
@@ -2839,9 +3081,6 @@ export default {
   "System will have no network connections": [
     "სისტემას ქსელი არ ექნება"
   ],
-  "TPM sealing requires the new system to be booted directly on its first run.": [
-    "TPM-ის დაბეჭდვას ახალი სისტემის პირდაპირ ჩატვირთვა სჭირდება პირველი გაშვებისას."
-  ],
   "TPM sealing requires the new system to be booted directly.": [
     "TPM-ის დაბეჭდვას ახალი სისტემის პირდაპირ ჩატვირთვა სჭირდება."
   ],
@@ -2860,9 +3099,6 @@ export default {
   "Technical details": [
     "ტექნიკური დეტალები"
   ],
-  "Temporary name that may change after reboot or network changes": [
-    "დროებითი სახელი, რომელიც შეიძლება, შეიცვალოს გადატვირთვის, ან ქსელის ცვლილების შემდეგ"
-  ],
   "Terminal": [
     "ტერმინალი"
   ],
@@ -2872,15 +3108,30 @@ export default {
   "The LVM group '%1$s' will remain at %2$s": [
     "LVM ჯგუფი '%1$s' დარჩება დისკზე '%2$s'"
   ],
+  "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
+    ""
+  ],
   "The [language and region] settings for the product may offer more options to choose from.": [
     ""
+  ],
+  "The configuration cannot be applied": [
+    "კონფიგურაციის გადატარება შეუძლებელია"
+  ],
+  "The configuration is not valid to install the system": [
+    "სისტემის დასაყენებლად კონფიგურაცია სწორი არაა"
   ],
   "The configuration is read-only.": [
     "კონფიგურაცია მხოლოდ-წაკითხვადია."
   ],
-  "The configuration must be adapted to address the following issue:": [
-    "კონფიგურაცია უნდა შეცვალოთ ისე, რომ გადაწყვიტოთ შემდეგი პრობლემა:",
-    "კონფიგურაცია უნდა შეცვალოთ ისე, რომ გადაწყვიტოთ შემდეგი პრობლემები:"
+  "The configuration must be adapted to address the following issue.": [
+    "კონფიგურაცია უნდა შეცვალოთ ისე, რომ გადაწყვიტოთ შემდეგი პრობლემა.",
+    "კონფიგურაცია უნდა შეცვალოთ ისე, რომ გადაწყვიტოთ შემდეგი პრობლემები."
+  ],
+  "The configuration will be applied during installation with no expected data loss": [
+    ""
+  ],
+  "The configuration will be applied during installation with potential data loss": [
+    ""
   ],
   "The configured LVM groups will remain at %s": [
     "მორგებული LVM ჯგუფები დარჩება დისკზე %s"
@@ -2900,45 +3151,27 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     ""
   ],
-  "The current file system will be mounted at %s": [
-    "მიმდინარე ფაილური სისტემა მიმაგრდება წერტილზე %s"
+  "The current data and logical volumes will be kept": [
+    "არსებული მონაცემები და ლოგიკური ტომები შენარჩუნდება"
+  ],
+  "The current data and partitions will be kept": [
+    "არსებული მონაცემები და დანაყოფები შენარჩუნდება"
+  ],
+  "The current data will be kept": [
+    "არსებული მონაცემები შენარჩუნდება"
   ],
   "The current storage configuration has the following issue:": [
     "",
     ""
   ],
-  "The data is kept, but the current logical volumes will be resized as needed.": [
-    "მონაცემები შენარჩუნება, მაგრამ არსებული ლოგიკური ტომების ზომა შეიცვლება, თუ ეს საჭირო იქნება."
-  ],
-  "The data is kept, but the current partitions will be resized as needed.": [
-    "მონაცემები შენარჩუნება, მაგრამ არსებული დანაყოფების ზომა შეიცვლება, თუ ეს საჭირო იქნება."
-  ],
-  "The data is kept. Only the space not assigned to any logical volume will be used.": [
-    "მონაცემები შენარჩუნდება. გამოყენებული იქნება, მხოლოდ ადგილი, რომელიც დანაყოფებზე მინიჭებული არაა."
-  ],
-  "The data is kept. Only the space not assigned to any partition will be used.": [
-    ""
-  ],
-  "The device cannot be shrunk:": [
-    "მოწყობილობის დაპატარავება შეუძლებელია:"
-  ],
   "The device does not exist or is no longer available.": [
     "მოწყობილობა არ არსებობს, ან ხელმისაწვდომი აღარაა."
   ],
-  "The device will be formatted": [
-    "მოწყობილობა დაფორმატდება"
+  "The device will be formatted and mounted at %s.": [
+    "მოწყობილობა დაფორმატდება და მიმაგრდება წერტილზე %s-ზე."
   ],
-  "The device will be formatted as %1$s and mounted at %2$s": [
-    "მოწყობილობა დაფორმატდება, როგორც %1$s და მიმაგრდება წერტილზე %2$s"
-  ],
-  "The device will be mounted": [
-    "მოწყბილობა მიმაგრებული იქნება"
-  ],
-  "The device will be mounted at %s.": [
-    "მოწყბილობა მიმაგრებული იქნება, როგორც %s."
-  ],
-  "The device will be used by the new system.": [
-    "მოწყობილობა გამოყენებული იქნება ახალი სისტემის მიერ."
+  "The device will be formatted as %1$s and mounted at %2$s.": [
+    "მოწყობილობა დაფორმატდება, როგორც %1$s და მიმაგრდება წერტილზე %2$s."
   ],
   "The disk is used for LVM": [
     "დისკი გამოიყენება LVM-სთვის"
@@ -2952,6 +3185,12 @@ export default {
   "The encryption password did not work": [
     "დაშიფვრის პაროლმა არ იმუშავა"
   ],
+  "The existing %1$s file system will be mounted at %2$s.": [
+    "არსებული ფაილური სისტემა %1$s მიმაგრებული იქნება ბილიკზე %2$s."
+  ],
+  "The existing file system will be mounted at %s.": [
+    "არსებული ფაილური სისტემა მიმაგრდება წერტილზე %s."
+  ],
   "The extension has been registered with key %s.": [
     "ეს გაფართოება დარეგისტრირებულია გასაღებით %s."
   ],
@@ -2963,24 +3202,6 @@ export default {
   ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     ""
-  ],
-  "The following actions will be performed in the system during installation.": [
-    "დაყენებისას სისტემაში მოხდება შემდეგი ცვლილებები."
-  ],
-  "The following logical volume will be created": [
-    "შეიქმნება შემდეგი ლოგიკური ტომი",
-    "შეიქმნება შემდეგი ლოგიკური ტომები"
-  ],
-  "The following partition will be created.": [
-    "შეიქმნება შემდეგი დანაყოფი.",
-    "შეიქმნება შემდეგი დანაყოფები."
-  ],
-  "The following partition will be mounted.": [
-    "მიმაგრდება შემდეგი დანაყოფი.",
-    "მიმაგრდება შემდეგი დანაყოფები."
-  ],
-  "The following partitions will be created or mounted": [
-    "შემდეგი დანაყოფები შეიქმნება, ან მიმაგრდება"
   ],
   "The initiator name cannot be blank": [
     "ინიციატორის სახელი არ შეიძლება, ცარიელი იყოს"
@@ -3004,7 +3225,10 @@ export default {
   "The password is weak": [
     "პაროლი სუსტია"
   ],
-  "The password will not be needed to boot and access the data if the TPM can verify the integrity of the system.": [
+  "The password will be requested only if TPM unlocking fails.": [
+    ""
+  ],
+  "The planned changes are different since you last reviewed them.": [
     ""
   ],
   "The product is already registered. Hostname changes will not affect the hostname stored at the registration server.": [
@@ -3013,11 +3237,23 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     ""
   ],
+  "The settings used the TPM, which is not available on this system.": [
+    ""
+  ],
+  "The size of some existing partitions may be reduced, keeping their data.": [
+    "ზოგიერთი არსებული დანაყოფი შეიძლება, დაპატარავდეს, მაგრამ ზედ მონაცემები შენარჩუნდება."
+  ],
+  "The size of some existing volumes may be reduced, keeping their data.": [
+    ""
+  ],
   "The software selection could not be loaded.": [
     "პროგრამების არჩევნის ჩატვირთვა შეუძლებელია."
   ],
-  "The storage configuration is valid (see result below) but uses elements not supported by this interface.": [
-    ""
+  "The space will be available for the new system": [
+    "სივრცე ხელმისაწვდომი იქნება ახალ სისტემისთვის"
+  ],
+  "The storage configuration is correct and the installation can proceed, but it uses elements not supported by this interface.": [
+    "საცავის კონფიგურაცია სწორია და დაყენება შეიძლება, დაიწყოს. მაგრამ ის იყენებს ელემენტებს, რომელიც ამ ინტერფეისის მიერ მხარდაჭერილი არაა."
   ],
   "The storage configuration uses elements not supported by this interface.": [
     "საცავის კონფიგურაცია იყენებს ელემენტებს, რომლებიც მხარდაჭერილი არაა ამ ინტერფეისის მიერ."
@@ -3034,8 +3270,8 @@ export default {
   "The terminal requires a larger screen size": [
     "ტერმინალს უფრო დიდი ეკრანი სჭირდება"
   ],
-  "The whole device will be used for %s": [
-    "%s-სთვის გამოყენებული იქნება მთლიანი მოწყობილობა"
+  "Their data will be lost and their space will be freed.": [
+    ""
   ],
   "Then %1$s+%2$s+%3$s to move out.": [
     "შემდეგ %1$s+%2$s+%3$s გარეთ გასატანად."
@@ -3054,14 +3290,6 @@ export default {
   ],
   "There are unsaved changes. If you leave now, your changes will be lost.": [
     ""
-  ],
-  "There is %d destructive action planned": [
-    "დაგეგმილია %d გამანადგურებელი ქმედება",
-    "დაგეგმილია %d გამანადგურებელი ქმედება"
-  ],
-  "There is %d destructive action planned affecting %s": [
-    "დაგეგმილია %d დამანგრეველი ქმედება, რომელიც ეხება %s-ს",
-    "დაგეგმილია %d დამანგრეველი ქმედება რომელიც ეხება %s-ს"
   ],
   "There is a deactivated zFCP controller.": [
     "არსებობს დეაქტივირებული zFCP კონტროლერები."
@@ -3084,8 +3312,14 @@ export default {
   "This license is not available in %s.": [
     "ეს ლიცენზია %s-ში ხელმისაწვდომი არაა."
   ],
+  "This logical volume cannot be made smaller.": [
+    "ეს ლოგიკური ტომი კიდევ უფრო პატარა ვერ გახდება."
+  ],
   "This might be due to network connectivity.": [
     "ეს, შეიძლება, ქსელის კავშირის გამო ხდებოდეს."
+  ],
+  "This partition cannot be made smaller.": [
+    "ეს დანაყოფი უფრო პატარა ვერ იქნება."
   ],
   "This pattern strikes a balance between clarity and efficiency: the modal keeps things lightweight for simple selections, while the full view supports deeper exploration and more complex actions, specially for users with tons of devices.": [
     ""
@@ -3098,9 +3332,6 @@ export default {
   ],
   "This product does not provide desktop environments.": [
     "ეს პროდუქტი სამუშაო გარემოებს არ მოგაწვდით."
-  ],
-  "This uses existing logical volumes at the volume group": [
-    "ეს იყენებს არსებულ ლოგიკურ ტომებს ტომების ჯგუფში"
   ],
   "This uses existing partitions at the disk": [
     "ეს იყენებს დისკზე არსებულ დანაყოფებს"
@@ -3123,6 +3354,9 @@ export default {
   "Tmpfs": [
     "Tmpfs"
   ],
+  "To boot the system, some existing partition may be used if possible and additional new partitions may be created.": [
+    ""
+  ],
   "To change that name, visit [system] section settings before registering.": [
     "სახელის შესაცვლელად რეგისტრაციამდე ეწვიეთ სექციას [სისტემა]."
   ],
@@ -3140,6 +3374,9 @@ export default {
   ],
   "Try to deactivate again": [
     "სცადეთ დეაქტივაცია თავიდან"
+  ],
+  "Trying to find more space by configuring more partitions to be deleted or shrunk.": [
+    ""
   ],
   "Type": [
     "ტიპი"
@@ -3177,62 +3414,20 @@ export default {
   "Unused space": [
     "გამოუყენებელი ადგილი"
   ],
-  "Up to %s can be recovered by shrinking the device.": [
-    "შეიძლება %s-მდე აღდგენა მოწყობილობის დაპატარავებით."
+  "Up to %s may be freed": [
+    "შეიძლება, გათავისუფლდეს %s-მდე"
   ],
   "Update available disks and activate crypt devices": [
     "ხელმისაწვდომი დისკების განახლება და კრიპტოგრაფიული მოწყობილობების გააქტიურება"
   ],
+  "Usage": [
+    "გამოყენება"
+  ],
   "Use \"%s\"": [
     "\"%s\"-ის გამოყენება"
   ],
-  "Use LVM volume group %s": [
-    "LVM-ის ტომების ჯგუფის %s გამოყენება"
-  ],
-  "Use RAID %s": [
-    "RAID %s-ის გამოყენება"
-  ],
-  "Use RAID %s for LVM and additional partitions": [
-    "RAID %s-ის გამოყენება LVM-სთვის და დამატებითი დანაყოფებისთვის"
-  ],
-  "Use RAID %s for LVM, additional partitions and booting": [
-    "RAID %s-ის გამოყენება LVM-სთვის, დამატებითი დანაყოფებისთვის და ჩასატვირთად"
-  ],
-  "Use RAID %s for additional partitions": [
-    "RAID %s-ის გამოყენება დამატებითი დანაყოფებისთვის"
-  ],
-  "Use RAID %s for additional partitions and booting": [
-    "RAID %s-ის გამოყენება დამატებითი დანაყოფებისთვის და ჩასატვირთად"
-  ],
-  "Use RAID %s to configure boot partitions": [
-    "RAID %s-ის გამოყენება ჩასატვირთი დანაყოფების მოსარგებად"
-  ],
-  "Use RAID %s to host LVM": [
-    "RAID %s-ის გამოყენება LVM-ისთვის"
-  ],
-  "Use RAID %s to host LVM and boot": [
-    "RAID %s-ის გამოყენება LVM-ისთვის და ჩასატვირთად"
-  ],
-  "Use RAID %s to install": [
-    "RAID %s-ის გამოყენება დასაყენებლად"
-  ],
-  "Use RAID %s to install and boot": [
-    "RAID %s-ის გამოყენება დასაყენებლად და ჩასატვირთად"
-  ],
-  "Use RAID %s to install and host LVM": [
-    "RAID %s-ის გამოყენება დასაყენებლად და LVM-სთვის"
-  ],
-  "Use RAID %s to install, host LVM and boot": [
-    "RAID %s-ის გამოყენება დასაყენებლად, LVM-ისთვის და ჩასატვირთად"
-  ],
-  "Use actions below to set up your devices or click %s to start from scratch with the default configuration.": [
-    ""
-  ],
   "Use all available space": [
     "ხელმისაწვდომი ადგილის სრულად გამოყენება"
-  ],
-  "Use available space": [
-    "ხელმისაწვდომი ადგილის გამოყენება"
   ],
   "Use current %s": [
     "მიმდინარე %s-ის გამოყენება"
@@ -3246,47 +3441,14 @@ export default {
   "Use device %s": [
     "მოწყობილობის %s გამოყენება"
   ],
-  "Use disk %s": [
-    "%s-ის გამოყენება"
-  ],
-  "Use disk %s for LVM and additional partitions": [
-    "%s-ის გამოყენება LVM-სთვის და დამატებითი დანაყოფებისთვის"
-  ],
-  "Use disk %s for LVM, additional partitions and booting": [
-    "%s-ის გამოყენება LVM-სთვის, დამატებითი დანაყოფებისთვის და ჩასატვირთად"
-  ],
-  "Use disk %s for additional partitions": [
-    "%s-ის გამოყენება დამატებითი დანაყოფებისთვის"
-  ],
-  "Use disk %s for additional partitions and booting": [
-    "%s-ის გამოყენება დამატებითი დანაყოფებისთვის და ჩასატვირთად"
-  ],
-  "Use disk %s to configure boot partitions": [
-    "%s-ის გამოყენება ჩასატვირთი დანაყოფების მოსარგებად"
-  ],
-  "Use disk %s to host LVM": [
-    "%s-ის გამოყენება LVM-ისთვის"
-  ],
-  "Use disk %s to host LVM and boot": [
-    "%s-ის გამოყენება LVM-ისთვის და ჩასატვირთად"
-  ],
-  "Use disk %s to install": [
-    "%s-ის გამოყენება დასაყენებლად"
-  ],
-  "Use disk %s to install and boot": [
-    "%s-ის გამოყენება დასაყენებლად და ჩასატვირთად"
-  ],
-  "Use disk %s to install and host LVM": [
-    "%s-ის გამოყენება დასაყენებლად და LVM-ის განთავსებისთვის"
-  ],
-  "Use disk %s to install, host LVM and boot": [
-    "%s-ის გამოყენება დასაყენებლად, LVM-ისთვის და ჩასატვირთად"
-  ],
   "Use for installation only": [
     "მხოლოდ დასაყენებლად გამოყენება"
   ],
   "Use for the selected product too": [
     "გამოყენება მონიშნული პროდუქტისთვისაც"
+  ],
+  "Use if needed": [
+    "გამოყენება, თუ საჭიროა"
   ],
   "Use product's default NTP servers": [
     "პროდუქტის ნაგულისხმევი NTP სერვერების გამოყენება"
@@ -3300,20 +3462,14 @@ export default {
   "Use the 802.1ad protocol explicitly.": [
     "პროტოკოლის 802.1ad აშკარა გამოყენება."
   ],
-  "Use the RAID without partitions": [
-    "RAID-ის გამოყენება დანაყოფების გარეშე"
-  ],
-  "Use the Trusted Platform Module (TPM) to decrypt automatically on each boot": [
-    "Trusted Platform Module-ის (TPM) გამოყენება ავტომატურად გაშიფვრისთვის თითოეული ჩატვირთვისას"
-  ],
-  "Use the disk without partitions": [
-    "დისკის გამოყენება დანაყოფების გარეშე"
-  ],
   "Use the system default (802.1Q).": [
     "სისტემის ნაგულისხმევის გამოყენება (802.1Q)."
   ],
   "Use the tabs to browse disks, RAID devices and LVM volume groups.": [
     "გამოიყენეთ ჩანართები დისკების, RAID მოწყობილობების და LVM ტომის ჯგუფების იდენტიფიკაციისთვის."
+  ],
+  "Use the tabs to browse the available devices.": [
+    "გამოიყენეთ ჩანართები ხელმისაწვდომი დისკების დასათვალიერებლად."
   ],
   "Use these same settings for the selected product": [
     "იგივე პარამეტრების გამოყენება მონიშნული პროდუქტისთვის"
@@ -3323,6 +3479,16 @@ export default {
   ],
   "Used by": [
     "იყენებს"
+  ],
+  "Used by the new system, keeping or deleting data.": [
+    ""
+  ],
+  "Used disk": [
+    "გამოყენებული დისკი",
+    "გამოყენებული დისკები"
+  ],
+  "Used for": [
+    "გამოიყენება რისთვის"
   ],
   "User name": [
     "მომხმარებლის სახელი"
@@ -3395,22 +3561,17 @@ export default {
     "ლიცენზიის ნახვა"
   ],
   "Volume %s": [
+    "ტომი %s",
     "ტომი %s"
   ],
-  "Volume group %s": [
-    "ტომების ჯგუფი %s"
-  ],
-  "Volume group %s menu": [
-    "ტომების ჯგუფის %s მენიუ"
+  "Volume group": [
+    "ტომების ჯგუფი"
   ],
   "Volume group '%s' already exists. Enter a different name.": [
     "ტომების ჯგუფი '%s' უკვე არსებობს. შეიყვანეთ განსხვავებული სახელი."
   ],
   "Volume groups cannot be formatted": [
     "ტომის ჯგუფების დაფორმატება შეუძლებელია"
-  ],
-  "Volumes %s": [
-    "ტომები %s"
   ],
   "WPA & WPA2 Personal": [
     "WPA & WPA2 პერსონალური"
@@ -3424,11 +3585,11 @@ export default {
   "Wait until current operations are completed.": [
     "მოითმინეთ, სანამ მიმდინარე ოპერაციები არ დასრულდება."
   ],
-  "Waiting for information about storage configuration": [
-    "ინფორმაციის მოლოდინი საცავის კონფიგურაციის შესახებ"
-  ],
   "Waiting for proposal": [
     "შეთავაზების მოლოდინი"
+  ],
+  "What will happen": [
+    "რა მოხდება"
   ],
   "When ready, click on the [install] button at the end of the page.": [
     "როცა მზად იქნებით, გვერდის ბოლოში დააწკაპუნეთ ღილაკზე [დაყენება]."
@@ -3447,9 +3608,6 @@ export default {
   ],
   "Yes": [
     "დიახ"
-  ],
-  "You can proceed to install with the current settings or you may want to discard the configuration and start from scratch with a simple one.": [
-    ""
   ],
   "You can reboot the machine to log in to the new system.": [
     "შეგიძლიათ, გადატვირთოთ მანაქანა და შეხვიდეთ ახალ სისტემაში."
@@ -3472,6 +3630,166 @@ export default {
   "You will connect to a public network without encryption. Your data may not be secure.": [
     ""
   ],
+  "[%1$d logical volume]: %2$d may be shrunk and %3$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d may be shrunk.": [
+    "[%1$d ლოგიკური ტომი]: %2$d შეიძლება, დაპატარავდეს.",
+    "[%1$d ლოგიკური ტომი]: %2$d შეიძლება, დაპატარავდეს."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d may be shrunk.": [
+    "[%1$d ლოგიკური ტომი]: %2$d წაიშლება და %3$d შეიძლება, შემცირდეს.",
+    "[%1$d ლოგიკური ტომი]: %2$d წაიშლება და %3$d შეიძლება, შემცირდეს."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d will be formatted.": [
+    "[%1$d ლოგიკური ტომი]: %2$d წაიშლება და %3$d დაფორმატდება.",
+    "[%1$d ლოგიკური ტომი]: %2$d წაიშლება და %3$d დაფორმატდება."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d will be mounted.": [
+    "[%1$d ლოგიკური ტომი]: %2$d წაიშლება და %3$d მიმაგრებული იქნება.",
+    "[%1$d ლოგიკური ტომი]: %2$d წაიშლება და %3$d მიმაგრებული იქნება."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted.": [
+    "[%1$d ლოგიკური ტომი]: %2$d წაიშლება.",
+    "[%1$d ლოგიკური ტომი]: %2$d წაიშლება."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted and %3$d may be shrunk.": [
+    "[%1$d ლოგიკური ტომი]: %2$d დაფორმატდება და %3$d შეიძლება, დაპატარავდეს.",
+    "[%1$d ლოგიკური ტომი]: %2$d დაფორმატდება და %3$d შეიძლება, დაპატარავდეს."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted and %3$d will be mounted.": [
+    "[%1$d ლოგიკური ტომი]: %2$d დაფორმატდება და %3$d მიმაგრებული იქნება.",
+    "[%1$d ლოგიკური ტომი]: %2$d დაფორმატდება და %3$d მიმაგრებული იქნება."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be formatted.": [
+    "[%1$d ლოგიკური ტომი]: %2$d დაფორმატდება.",
+    "[%1$d ლოგიკური ტომი]: %2$d დაფორმატდება."
+  ],
+  "[%1$d logical volume]: %2$d will be mounted.": [
+    "[%1$d ლოგიკური ტომი]: %2$d მიმაგრებული იქნება.",
+    "[%1$d ლოგიკური ტომი]: %2$d მიმაგრებული იქნება."
+  ],
+  "[%1$d logical volume]: it may be shrunk.": [
+    "[%1$d ლოგიკური ტომი]: ის შეიძლება, დაპატარავდეს.",
+    "[%1$d ლოგიკური ტომი]: ყველა შეიძლება, დაპატარავდეს."
+  ],
+  "[%1$d logical volume]: it will be deleted.": [
+    "[%1$d ლოგიკური ტომი]: ის წაიშლება.",
+    "[%1$d ლოგიკური ტომი]: ისინი წაიშლება."
+  ],
+  "[%1$d logical volume]: it will be formatted.": [
+    "[%1$d ლოგიკური ტომი]: ის დაფორმატდება.",
+    "[%1$d ლოგიკური ტომი]: ყველა დაფორმატდება."
+  ],
+  "[%1$d logical volume]: it will be kept.": [
+    "[%1$d ლოგიკური ტომი]: ის შენარჩუნდება.",
+    "[%1$d ლოგიკური ტომი]: ყველა შენარჩუნდება."
+  ],
+  "[%1$d logical volume]: it will be mounted.": [
+    "[%1$d ლოგიკური ტომი]: ის მიმაგრებული იქნება.",
+    "[%1$d ლოგიკური ტომი]: ყველა მიმაგრებული იქნება."
+  ],
+  "[%1$d partition]: %2$d may be shrunk and %3$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d may be shrunk.": [
+    "[%1$d დანაყოფი]: %2$d შეიძლება, შემცირდეს.",
+    "[%1$d დანაყოფი]: %2$d შეიძლება, შემცირდეს."
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d may be shrunk.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be formatted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted.": [
+    "[%1$d დანაყოფი]: %2$d წაიშლება.",
+    "[%1$d დანაყოფი]: %2$d წაიშლება."
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d may be shrunk.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted.": [
+    "[%1$d დანაყოფი]: %2$d დაფორმატდება.",
+    "[%1$d დანაყოფი]: %2$d დაფორმატდება."
+  ],
+  "[%1$d partition]: %2$d will be mounted.": [
+    "[%1$d დანაყოფი]: %2$d მიმაგრებული იქნება.",
+    "[%1$d დანაყოფი]: %2$d მიმაგრებული იქნება."
+  ],
+  "[%1$d partition]: it may be shrunk.": [
+    "[%1$d დანაყოფი]: შეიძლება, დაპატარავდეს.",
+    "[%1$d დანაყოფი]: შეიძლება, დაპატარავდეს."
+  ],
+  "[%1$d partition]: it will be deleted.": [
+    "[%1$d დანაყოფი]: ის წაიშლება.",
+    "[%1$d დანაყოფი]: ისინი წაიშლება."
+  ],
+  "[%1$d partition]: it will be formatted.": [
+    "[%1$d დანაყოფი]: დაფორმატდება.",
+    "[%1$d დანაყოფი]: დაფორმატდება."
+  ],
+  "[%1$d partition]: it will be kept.": [
+    "[%1$d დანაყოფი]: შენარჩუნდება.",
+    "[%1$d დანაყოფი]: შენარჩუნდება."
+  ],
+  "[%1$d partition]: it will be mounted.": [
+    "[%1$d დანაყოფი]: ის მიმაგრებული იქნება.",
+    "[%1$d დანაყოფი]: ისინი მიმაგრებული იქნება."
+  ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] ჩართულია"
   ],
@@ -3484,6 +3802,9 @@ export default {
   "default size for %s": [
     "ნაგულისხმევი ზომა %s-ისთვის"
   ],
+  "encrypted": [
+    "დაშიფრულია"
+  ],
   "iBFT": [
     "iBFT"
   ],
@@ -3493,11 +3814,11 @@ export default {
   "immutable Btrfs": [
     "უცვლადი Btrfs"
   ],
-  "reset to defaults": [
-    "ჩამოყრა ნაგულისხმევზე"
-  ],
   "size for %s with the current settings": [
     "ზომა %s-ისთვის მიმდინარე პარამეტრებით"
+  ],
+  "unrecognized": [
+    "ამოუცნობი"
   ],
   "zFCP": [
     "zFCP"

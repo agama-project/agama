@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:05+0000\n"
-"PO-Revision-Date: 2026-07-27 08:12+0000\n"
+"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"PO-Revision-Date: 2026-12-11 21:13+0000\n"
 "Last-Translator: Sophie Leroy <sophie@stoquart.com>\n"
 "Language-Team: French <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/fr/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.7.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
@@ -138,7 +138,7 @@ msgid "Please enter the root password:"
 msgstr "Saisissez le mot de passe root :"
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
 msgstr "Non authentifié dans {0}"
 
@@ -237,8 +237,8 @@ msgid ""
 "\n"
 "   poweroff - power off the installed machine."
 msgstr ""
-"Opérations à effectuer une fois l'installation terminée. Valeurs "
-"possibles :\n"
+"Opérations à effectuer une fois l'installation terminée. Valeurs possibles "
+":\n"
 "\n"
 "   stop - ne pas redémarrer ; le back-end Agama continue de fonctionner.\n"
 "\n"
@@ -649,8 +649,7 @@ msgstr "Aucun produit n'est sélectionné."
 
 #: agama-cli/src/monitor/ui/content.rs:172 agama-cli/src/status.rs:88
 msgid "Fix invalid settings before starting the installation:"
-msgstr ""
-"Corrigez les paramètres non valides avant de commencer l'installation :"
+msgstr "Corrigez les paramètres non valides avant de commencer l'installation :"
 
 #: agama-cli/src/monitor/ui/content.rs:193 agama-cli/src/status.rs:81
 msgid "Ready to start the installation."
@@ -1213,16 +1212,16 @@ msgstr "Erreur :"
 msgid "Details:"
 msgstr "Détails :"
 
-#: agama-utils/src/api/question.rs:252
+#: agama-utils/src/api/question.rs:254
 #, fuzzy
 msgid "Question"
 msgstr "Questions"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Non"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Oui"
 

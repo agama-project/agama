@@ -22,7 +22,7 @@
 
 import React from "react";
 import { screen, waitFor, within } from "@testing-library/react";
-import { installerRender, mockParams } from "~/test-utils";
+import { installerRender, mockHistoryIndex, mockNavigateFn, mockParams } from "~/test-utils";
 import {
   Connection,
   ConnectionMethod,
@@ -92,6 +92,10 @@ describe("ConnectionForm", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockParams({});
+  });
+
+  afterEach(() => {
+    mockHistoryIndex(undefined);
   });
 
   it("does not bind the connection to the loopback device", async () => {
@@ -344,7 +348,8 @@ describe("ConnectionForm", () => {
     });
   });
 
-  it("submits with the entered values", async () => {
+  it("submits with the entered values and goes back", async () => {
+    mockHistoryIndex(1);
     const { user } = installerRender(<ConnectionForm />);
     await user.clear(screen.getByLabelText("Name"));
     await user.type(screen.getByLabelText("Name"), "Testing Connection 1");
@@ -354,6 +359,7 @@ describe("ConnectionForm", () => {
         expect.objectContaining({ id: "Testing Connection 1" }),
       ),
     );
+    expect(mockNavigateFn).toHaveBeenCalledWith(-1);
   });
 
   it("shows the error returned by server when the mutation fails", async () => {
@@ -362,6 +368,7 @@ describe("ConnectionForm", () => {
     await user.type(screen.getByLabelText("Name"), "Testing Connection 1");
     await user.click(screen.getByRole("button", { name: "Accept" }));
     await screen.findByText("Connection failed");
+    expect(mockNavigateFn).not.toHaveBeenCalled();
   });
 
   it("does not show IP fields when both settings are automatic", () => {

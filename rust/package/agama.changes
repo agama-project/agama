@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Fri Dec 11 16:08:15 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+Thu Dec 17 14:27:23 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
 
 - Allow authenticating the WebSockets with the token passed as
   a query parameter (GET /api/ws?token=<jwt>) as browsers cannot
@@ -11,6 +11,23 @@ Fri Dec 11 16:08:15 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
 - With "--enable-cors '*'", allow the WebSockets from any origin
   when the token is passed explicitly (query parameter or the
   Authorization header), but not when using the cookie.
+
+-------------------------------------------------------------------
+Tue Dec 15 16:56:53 UTC 2026 - Michal Filka <mfilka@suse.com>
+
+- Version 26
+
+-------------------------------------------------------------------
+Tue Dec 15 16:12:16 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Fix "agama" spec file to build on 32 bits ARM CPUs without
+  requiring libsuseconnect (bsc#1287606).
+
+-------------------------------------------------------------------
+Tue Dec 15 12:02:01 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Enable apparmor if the pattern is installed unless the SELinux
+  pattern is installed too (bsc#1293232).
 
 -------------------------------------------------------------------
 Fri Dec 11 09:49:46 UTC 2026 - Josef Reidinger <jreidinger@suse.com>

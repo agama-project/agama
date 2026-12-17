@@ -665,6 +665,21 @@ describe("DeviceSelectorModal", () => {
       screen.getByRole("button", { name: /Keep/ });
     });
 
+    it("closes without confirming when the user keeps the given device", async () => {
+      const { user } = installerRender(
+        <DeviceSelectorModal
+          disks={[sda, sdb]}
+          selected={sda}
+          title="Select a device"
+          onCancel={onCancelMock}
+          onConfirm={onConfirmMock}
+        />,
+      );
+      await user.click(screen.getByRole("button", { name: /Keep/ }));
+      expect(onCancelMock).toHaveBeenCalled();
+      expect(onConfirmMock).not.toHaveBeenCalled();
+    });
+
     it("shows 'Change to' when the selection differs from the given device", async () => {
       const { user } = installerRender(
         <DeviceSelectorModal
