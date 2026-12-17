@@ -18,14 +18,14 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
+use super::auth::Authentication;
 use super::http::{login, login_from_query, logout, session};
 use super::{config::ServiceConfig, state::ServiceState};
 use crate::web::error::ProblemDetailsExt;
-use agama_lib::auth::TokenClaims;
 use agama_utils::api::{event, ProblemDetails};
 use aide::axum::ApiRouter;
-use axum::extract::State;
-use axum::http::HeaderValue;
+use axum::extract::{Query, State};
+use axum::http::{HeaderValue, Uri};
 use axum::middleware::Next;
 use axum::{
     body::Body,
@@ -137,6 +137,7 @@ impl MainServiceBuilder {
             config: self.config,
             events: self.events,
             public_dir: self.public_dir.clone(),
+            cors_origin: self.cors_origin.clone(),
         };
 
         let api_router = self
@@ -170,6 +171,16 @@ impl MainServiceBuilder {
             .route_layer(middleware::from_fn(version_header))
             .layer(
                 TraceLayer::new_for_http()
+                    // Do not log the query if it contains the authentication token
+                    // (e.g., `/api/ws?token=...` or `/login?token=...`).
+                    .make_span_with(|request: &Request<Body>| {
+                        tracing::debug_span!(
+                            "request",
+                            method = %request.method(),
+                            uri = %loggable_uri(request.uri()),
+                            version = ?request.version(),
+                        )
+                    })
                     .on_request(|request: &Request<Body>, span: &Span| {
                         tracing::info!(
                             "request {}: {} {}",
@@ -220,11 +231,37 @@ impl MainServiceBuilder {
 // Authentication middleware.
 //
 // 1. Extracts the claims of the authentication token.
-// 2. Adds the client ID as a extension to the request.
-async fn auth_middleware(claims: TokenClaims, mut request: Request, next: Next) -> Response {
-    request.extensions_mut().insert(Arc::new(claims.client_id));
+// 2. Adds the client ID and the source of the token (see [`TokenSource`]) as extensions to
+//    the request.
+//
+// [`TokenSource`]: super::auth::TokenSource
+async fn auth_middleware(auth: Authentication, mut request: Request, next: Next) -> Response {
+    request
+        .extensions_mut()
+        .insert(Arc::new(auth.claims.client_id));
+    request.extensions_mut().insert(auth.source);
     let response = next.run(request).await;
     response
+}
+
+/// Returns the URI to log, omitting the query if it contains the authentication token.
+fn loggable_uri(uri: &Uri) -> &str {
+    if uri.query().is_none() {
+        return uri.path();
+    }
+
+    // decode the query the same way the authentication does (e.g., "%74oken" is "token");
+    // if it cannot be parsed, play it safe and omit it
+    let hide_query = Query::<Vec<(String, String)>>::try_from_uri(uri)
+        .map_or(true, |Query(params)| {
+            params.iter().any(|(k, _)| k.eq_ignore_ascii_case("token"))
+        });
+
+    if hide_query {
+        uri.path()
+    } else {
+        uri.path_and_query().map_or(uri.path(), |pq| pq.as_str())
+    }
 }
 
 async fn version_header(req: Request, next: Next) -> Response {
