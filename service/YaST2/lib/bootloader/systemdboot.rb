@@ -168,47 +168,6 @@ module Bootloader
       self.update_nvram = true
     end
 
-    # Secure boot setting shown in summary screen.
-    # sdbootutil intialize secure boot if shim has been installed.
-    #
-    # @return [String]
-    def secure_boot_summary
-      link = if secure_boot
-        "<a href=\"disable_secure_boot\">(#{_("disable")})</a>"
-      else
-        "<a href=\"enable_secure_boot\">(#{_("enable")})</a>"
-      end
-
-      "#{_("Secure Boot:")} #{status_string(secure_boot)} #{link}"
-    end
-
-    # Update nvram shown in summary screen
-    #
-    # @return [String]
-    def update_nvram_summary
-      link = if update_nvram
-        "<a href=\"disable_update_nvram\">(#{_("disable")})</a>"
-      else
-        "<a href=\"enable_update_nvram\">(#{_("enable")})</a>"
-      end
-
-      "#{_("Update NVRAM:")} #{status_string(update_nvram)} #{link}"
-    end
-
-    # Display bootloader summary
-    # @return a list of summary lines
-    def summary(*)
-      result = [
-        Yast::Builtins.sformat(
-          _("Boot Loader Type: %1"),
-          "Systemd Boot"
-        )
-      ]
-      result << secure_boot_summary if Systeminfo.secure_boot_available?(name)
-      result << update_nvram_summary if Systeminfo.nvram_available?(name)
-      result
-    end
-
     def name
       "systemd-boot"
     end

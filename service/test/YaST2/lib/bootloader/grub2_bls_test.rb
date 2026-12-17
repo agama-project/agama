@@ -144,13 +144,6 @@ describe Bootloader::Grub2Bls do
     end
   end
 
-  describe "#summary" do
-    it "returns line with boot loader type specified" do
-      expect(subject.summary).to include("Boot Loader Type: GRUB2 BLS")
-    end
-
-  end
-
   describe "#merge" do
     it "overwrite mitigations, nvram handling and menu timeout if specified in merged one" do
       other_cmdline = "splash=silent quiet mitigations=auto"

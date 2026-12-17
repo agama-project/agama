@@ -152,18 +152,6 @@ describe Bootloader::SystemdBoot do
     end
   end
 
-  describe "#summary" do
-    it "returns line with boot loader type specified" do
-      expect(subject.summary).to include("Boot Loader Type: Systemd Boot")
-    end
-
-    it "returns line with secure boot option specified" do
-      subject.secure_boot = false
-
-      expect(subject.summary).to include(match(/Secure Boot: disabled/))
-    end
-  end
-
   describe "#merge" do
     it "overwrite secure boot, mitigations and menu timeout if specified in merged one" do
       other_cmdline = "splash=silent quiet mitigations=auto"

@@ -27,20 +27,6 @@ module Bootloader
       @is_proposed = false
     end
 
-    # Display bootloader summary
-    # @return a list of summary lines
-    def summary(*)
-      result = [
-        Yast::Builtins.sformat(
-          _("Boot Loader Type: %1"),
-          "GRUB2 BLS"
-        )
-      ]
-      result << secure_boot_summary if Systeminfo.secure_boot_available?(name)
-      result << update_nvram_summary if Systeminfo.nvram_available?(name)
-      result
-    end
-
     # @return bootloader name
     def name
       "grub2-bls"

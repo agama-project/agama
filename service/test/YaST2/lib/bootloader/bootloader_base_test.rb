@@ -49,12 +49,6 @@ describe Bootloader::BootloaderBase do
     end
   end
 
-  describe "#summary" do
-    it "returns empty string" do
-      expect(subject.summary).to eq([])
-    end
-  end
-
   describe "#packages" do
     it "returns list containing dracut and kexec-tools packages" do
       expect(subject.packages).to include("dracut", "kexec-tools")

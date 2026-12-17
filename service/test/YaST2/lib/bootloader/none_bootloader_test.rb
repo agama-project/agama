@@ -14,12 +14,6 @@ describe Bootloader::NoneBootloader do
     end
   end
 
-  describe "#summary" do
-    it "returns array with single element" do
-      expect(subject.summary).to eq(["Do not install any boot loader"])
-    end
-  end
-
   describe "#packages" do
     it "returns empty package list" do
       expect(subject.packages).to eq([])

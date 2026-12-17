@@ -49,11 +49,6 @@ module Bootloader
       @proposed = true
     end
 
-    # @return [Array<String>] description for proposal summary page for given bootloader
-    def summary
-      []
-    end
-
     # @return true if configuration is already read
     def read?
       @read
@@ -96,14 +91,6 @@ module Bootloader
     # @return [Boolean] true when kexec-tools package should be included; false otherwise
     def include_kexec_tools_package?
       true
-    end
-
-    def status_string(status)
-      if status
-        _("enabled")
-      else
-        _("disabled")
-      end
     end
   end
 end

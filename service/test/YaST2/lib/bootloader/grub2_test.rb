@@ -206,47 +206,6 @@ write: nil)
     end
   end
 
-  describe "#summary" do
-    before do
-      stage1 = double(can_use_boot?: true, extended_partition?: false).as_null_object
-      allow(Bootloader::Stage1).to receive(:new).and_return(stage1)
-
-    end
-
-    it "contains line saying that bootloader type is GRUB2" do
-      expect(subject.summary).to include("Boot Loader Type: GRUB2")
-    end
-
-    context "when arch is not s390" do
-      before do
-        allow(Yast::Arch).to receive(:architecture).and_return("x86_64")
-      end
-
-      it "includes order of hard disks if there are more than 1" do
-        allow(subject.device_map).to receive(:size).and_return(2)
-        allow(subject.device_map).to receive(:disks_order).and_return(["/dev/sda", "/dev/sdb"])
-
-        expect(subject.summary).to include(%r{Order of Hard Disks: /dev/sda, /dev/sdb})
-      end
-
-      it "does not include order of hard disk if there is only 1" do
-        allow(subject.device_map).to receive(:size).and_return(1)
-
-        expect(subject.summary).to_not include(/Order of Hard Disks/)
-      end
-    end
-
-    context "when arch is s390" do
-      before do
-        allow(Yast::Arch).to receive(:architecture).and_return("s390_64")
-      end
-
-      it "does not includes order of hard disks" do
-        expect(subject.summary).to_not include(/Order of Hard Disks/)
-      end
-    end
-  end
-
   describe "#merge" do
     let(:other) { described_class.new }
     it "replaces device map if merged one is not empty" do

@@ -34,8 +34,6 @@ module Bootloader
       @value = value
     end
 
-    # NOTE: order of ALL is used also in UI as order of combobox.
-    ALL = KERNEL_MAPPING.keys.map { |k| CpuMitigations.new(k) }
     DEFAULT = CpuMitigations.new(:auto)
 
     def self.from_kernel_params(kernel_params)

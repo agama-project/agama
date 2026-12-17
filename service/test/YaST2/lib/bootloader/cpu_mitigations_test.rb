@@ -124,12 +124,6 @@ describe Bootloader::CpuMitigations do
     end
   end
 
-  describe "ALL" do
-    it "contains one instance per known value" do
-      expect(described_class::ALL.map(&:value)).to contain_exactly(:nosmt, :auto, :off, :manual)
-    end
-  end
-
   describe "DEFAULT" do
     it "is the :auto value" do
       expect(described_class::DEFAULT.value).to eq(:auto)
