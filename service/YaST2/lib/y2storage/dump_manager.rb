@@ -161,7 +161,7 @@ module Y2Storage
     # @return [String] directory name with full path
     def base_dir
       if running_as_root?
-        Yast::Directory.logdir
+        "/var/log/YaST2"
       else
         Dir.home + "/.y2storage"
       end
