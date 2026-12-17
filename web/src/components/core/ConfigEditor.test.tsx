@@ -507,6 +507,20 @@ describe("ConfigEditor", () => {
         ]);
       });
 
+      it("moves the cursor to the error location when its link is clicked", async () => {
+        const { user } = await renderWithResult({
+          isValid: false,
+          errors: ["profile.jsonnet:28:32-34 Expected token then"],
+        });
+        await user.click(screen.getByRole("button", { name: "Show 1 error" }));
+        mockEditor.setPosition.mockClear();
+
+        await user.click(screen.getByRole("button", { name: "Line 28:" }));
+
+        expect(mockEditor.setPosition).toHaveBeenCalledWith({ lineNumber: 28, column: 32 });
+        screen.getByText("Expected token then");
+      });
+
       it("removes the error markers when the result is cleared", async () => {
         const { rerender } = await renderWithResult({
           isValid: false,

@@ -649,11 +649,36 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
       )}
       {validationResult && validationResult.errors.length > 0 && (
         <ErrorList count={validationResult.errors.length}>
-          {validationResult.errors.map((message, i) => (
-            <StackItem key={i} style={{ whiteSpace: "pre-wrap" }}>
-              {message}
-            </StackItem>
-          ))}
+          {validationResult.errors.map((error, i) => {
+            const location = parseJsonnetError(error);
+            // without a known location show the original message
+            if (!location) {
+              return (
+                <StackItem key={i} style={{ whiteSpace: "pre-wrap" }}>
+                  {error}
+                </StackItem>
+              );
+            }
+
+            return (
+              <StackItem key={i}>
+                <Button
+                  variant="link"
+                  isInline
+                  onClick={() =>
+                    goToProblem({
+                      line: location.startLine,
+                      column: location.startColumn,
+                      message: location.message,
+                    })
+                  }
+                >
+                  {sprintf(_("Line %d:"), location.startLine)}
+                </Button>{" "}
+                {location.message}
+              </StackItem>
+            );
+          })}
         </ErrorList>
       )}
     </>
