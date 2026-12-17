@@ -110,7 +110,6 @@ module Yast
       Yast.import "Service"
       Yast.import "Hostname"
       Yast.import "Stage"
-      Yast.import "ModuleLoading"
       Yast.import "Mode"
 
       # For information about these variables, see the YARDoc documentation above
@@ -1108,7 +1107,7 @@ module Yast
       mods = GetOffloadModules()
       mods.each do |s|
         log.info "Loading module #{s}"
-        ModuleLoading.Load(s, "", "", "", false, true)
+        SCR.Execute(path(".target.modprobe"), s, "")
       end
       mods
     end
@@ -1179,7 +1178,7 @@ module Yast
 
     # Loads the kernel modules needed to configure the iscsi client
     def load_modules
-      ModuleLoading.Load("iscsi_tcp", "", "", "", false, true)
+      SCR.Execute(path(".target.modprobe"), "iscsi_tcp", "")
     end
 
     publish :variable => :sessions, :type => "list <string>"

@@ -508,7 +508,7 @@ describe Yast::IscsiClientLib do
     end
 
     before do
-      allow(Yast::ModuleLoading).to receive(:Load)
+      allow(Yast::SCR).to receive(:Execute)
 
       allow(Yast::SCR).to receive(:Read).with(etc_iscsid_all).and_return(initial_config)
       subject.getConfig
