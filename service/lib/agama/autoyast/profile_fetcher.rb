@@ -20,6 +20,7 @@
 # find current contact information at www.suse.com.
 
 require "yast"
+require "autoinstall/script_runner"
 require "agama/autoyast/pre_script"
 require "y2storage/storage_manager"
 require "agama/autoyast/storage_manager"

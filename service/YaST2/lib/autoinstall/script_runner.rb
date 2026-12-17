@@ -29,8 +29,8 @@ module Y2Autoinstall
   # Apart from running the script, the class takes care of
   # showing notifications, feedback and reporting errors to the user.
   class ScriptRunner
+    include Yast::Logger
     include Yast::I18n
-    include Yast::UIShortcuts
 
     def initialize
       textdomain "autoinst"
