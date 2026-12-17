@@ -131,8 +131,6 @@ module Yast
       @initiatorname = ""
       # map used for autoYaST
       @ay_settings = nil
-      # iscsi interface for hardware offloading
-      @offload_card = "default"
       # iscsi iface for discovering
       @iface = "default"
 
@@ -177,21 +175,6 @@ module Yast
       #          { "iface" => "eth0", "macaddr" => "00:....:11", "modules => "be2iscsi" }]
       # }
       @offload_valid = nil
-
-    end
-
-    def GetOffloadCard
-      @offload_card
-    end
-
-    def selected_iface
-      @iface || "default"
-    end
-
-    def iface=(iface)
-      return if @iface == iface
-      log.info "Changing the iface from #{iface} to #{@iface}"
-      @iface = iface
     end
 
     # Create and return complete iscsciadm command by adding the string
