@@ -26,10 +26,8 @@ module Yast
     def main
       textdomain "autoinst"
 
-      Yast.import "Mode"
       Yast.import "Installation"
       Yast.import "URL"
-      Yast.import "Stage"
 
       Yast.include self, "autoinstall/xml.rb"
 
@@ -122,7 +120,6 @@ module Yast
       @dontmerge = []
 
       Yast.include self, "autoinstall/io.rb"
-      AutoinstConfig()
     end
 
     # Updates or extends the profile location according to defaults
@@ -250,20 +247,6 @@ module Yast
       nil
     end
 
-    # Constructor
-    # @return [void]
-    def AutoinstConfig
-      if Mode.autoinst && Stage.initial
-        autoinstall = SCR.Read(path(".etc.install_inf.AutoYaST"))
-        if !autoinstall.nil? && Ops.is_string?(autoinstall)
-          ParseCmdLine(Convert.to_string(autoinstall))
-          Builtins.y2milestone("cmd line=%1", autoinstall)
-          SetProtocolMessage()
-        end
-      end
-      nil
-    end
-
     # Profile path during installation
     #
     # @return [String] Path
@@ -309,7 +292,6 @@ module Yast
     publish variable: :dontmerge, type: "list <string>"
     publish function: :ParseCmdLine, type: "boolean (string)"
     publish function: :SetProtocolMessage, type: "void ()"
-    publish function: :AutoinstConfig, type: "void ()"
   end
 
   AutoinstConfig = AutoinstConfigClass.new
