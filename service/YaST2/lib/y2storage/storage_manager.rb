@@ -33,9 +33,6 @@ require "y2storage/storage_env"
 require "yast2/fs_snapshot"
 require "y2issues/list"
 
-Yast.import "Mode"
-Yast.import "Stage"
-
 module Y2Storage
   # Singleton class to provide access to the libstorage Storage object and
   # to store related state information.
@@ -519,11 +516,6 @@ module Y2Storage
     #
     # @return [Boolean]
     def configure_snapper?
-      if !Yast::Mode.installation || !Yast::Stage.initial
-        log.info "Not a fresh installation. Don't configure Snapper."
-        return false
-      end
-
       root = staging.filesystems.find(&:root?)
       if !root
         log.info "No root filesystem in staging. Don't configure Snapper."
@@ -683,7 +675,7 @@ module Y2Storage
       #
       # @return [Symbol] :ro, :rw
       def default_storage_mode
-        Yast::Mode.installation ? :rw : :ro
+        :rw
       end
 
       # Checks whether the current instance can be used for the requested access mode

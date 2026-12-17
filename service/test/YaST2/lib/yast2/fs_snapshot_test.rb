@@ -34,16 +34,10 @@ describe Yast2::FsSnapshot do
 
   describe ".configure_snapper" do
     before do
-      Yast.import "Mode"
-      Yast.import "Stage"
-
-      allow(Yast::Stage).to receive(:initial).and_return true
-      allow(Yast::Mode).to receive(:installation).and_return(mode == :installation)
       allow(Yast::WFM).to receive(:scr_chrooted?).and_return chrooted
     end
 
-    context "in normal mode (no installation)" do
-      let(:mode) { :normal }
+    context "before the chroot switch to the target system" do
       let(:chrooted) { false }
 
       it "raises a SnapperNotConfigurable error" do
@@ -51,18 +45,7 @@ describe Yast2::FsSnapshot do
       end
     end
 
-    context "during installation" do
-      let(:mode) { :installation }
-
-      context "before the chroot switch to the target system" do
-        let(:chrooted) { false }
-
-        it "raises a SnapperNotConfigurable error" do
-          expect { described_class.configure_snapper }.to raise_error(Yast2::SnapperNotConfigurable)
-        end
-      end
-
-      context "after chrooting to the target system" do
+    context "after chrooting to the target system" do
         let(:chrooted) { true }
 
         before do

@@ -21,7 +21,6 @@ require "fileutils"
 require "yast"
 require "installation/finish_client"
 require "y2storage/used_filesystems"
-Yast.import "Mode"
 
 module Y2Storage
   module Clients
@@ -88,10 +87,6 @@ module Y2Storage
 
       # Copies the files from /etc/lvm/devices to the target system, if needed
       def copy_lvm_devices
-        # No files should be generated during a system upgrade, since libstorage-ng is not
-        # involved. But better be safe and skip this in the update case.
-        return unless Yast::Mode.installation
-
         files = Dir.glob(File.join(LVM_DEVICES_DIR, "*"))
         target_path = File.join(Installation.destdir, LVM_DEVICES_DIR)
         target_exists = File.exist?(target_path)

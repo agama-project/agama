@@ -43,8 +43,6 @@ module Yast2
   class FsSnapshot
     include Yast::Logger
 
-    Yast.import "Mode"
-
     class << self
       # Performs the final steps to configure snapper for the root filesystem on a
       # fresh installation.
@@ -58,7 +56,7 @@ module Yast2
       # @raise [SnapperNotConfigurable] unless called in an already chrooted fresh
       #   installation
       def configure_snapper
-        raise SnapperNotConfigurable if !Yast::Mode.installation || non_switched_installation?
+        raise SnapperNotConfigurable unless Yast::WFM.scr_chrooted?
 
         installation_helper_step4
         write_snapper_config
@@ -77,14 +75,6 @@ module Yast2
       attr_writer :configure_on_install
 
     private
-
-      # detects if module runs in initial stage before scr is switched to target system
-      def non_switched_installation?
-        Yast.import "Stage"
-        return false unless Yast::Stage.initial
-
-        !Yast::WFM.scr_chrooted?
-      end
 
       # Executes the fourth step of the installation-helper of Snapper.
       #
