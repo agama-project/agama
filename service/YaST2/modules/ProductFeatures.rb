@@ -33,7 +33,6 @@ module Yast
     def main
       textdomain "base"
 
-      Yast.import "Misc"
       Yast.import "Stage"
 
       # Map of all features

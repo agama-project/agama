@@ -15,7 +15,6 @@ require "installation/finish_client"
 require "yast2/execute"
 
 Yast.import "Arch"
-Yast.import "Misc"
 
 module Bootloader
   # Finish client for bootloader configuration
@@ -92,19 +91,13 @@ module Bootloader
       # Tell the firmware/hypervisor to re-IPL (reboot) from the /boot/zipl bootmap on the next
       # boot - matters for s390 guests (LPAR/z/VM) so the newly-installed system actually boots.
       # See the DEVIATION FROM UPSTREAM note at the top of this file.
-      if Yast::Arch.s390
-        begin
-          Yast::Execute.on_target!("chreipl", "node", "/boot/zipl")
-        rescue Cheetah::ExecutionFailed => e
-          raise CommandError.new(_("Failed to configure reipl:"), e)
-        end
-      end
+      return unless Yast::Arch.s390
 
-      # Final message after all packages from CD1 are installed
-      # and we're ready to start (boot into) the installed system
-      # Message that will be displayed along with information
-      # how the boot loader was installed
-      Yast::Misc.boot_msg = _("The system will reboot now...")
+      begin
+        Yast::Execute.on_target!("chreipl", "node", "/boot/zipl")
+      rescue Cheetah::ExecutionFailed => e
+        raise CommandError.new(_("Failed to configure reipl:"), e)
+      end
     end
   end
 end
