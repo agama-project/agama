@@ -148,7 +148,7 @@ describe("FormattableDeviceForm", () => {
       const { user } = installerRender(<FormattableDeviceForm />);
       await enter(user, "/srv");
       screen.getByText(
-        '"/srv" is already assigned to a new logical volume in system',
+        '"/srv" is already assigned to a new logical volume in the volume group "system"',
         outsideLiveRegions,
       );
       const [takeOver, defineMore] = screen.getAllByRole("checkbox");

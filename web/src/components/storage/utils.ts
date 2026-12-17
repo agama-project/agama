@@ -375,6 +375,17 @@ const formattedPath = (path: string): string => {
 };
 
 /**
+ * Formats the name of a device (a volume group, a logical volume, a RAID or a
+ * partition) within a sentence in an i18n-friendly way.
+ */
+const formattedName = (name: string): string => {
+  // TRANSLATORS: sub-string used to represent a name like "system" or "md0". %s is replaced by the
+  // name itself, the rest of the string (quotation marks in the English case) is used to
+  // encapsulate the name in a bigger sentence like 'Hosting the volume group "system"'.
+  return sprintf(_('"%s"'), name);
+};
+
+/**
  * Representation of the given size limits.
  */
 const sizeDescription = (size: ConfigModel.Size): string => {
@@ -435,6 +446,7 @@ export {
   filesystemType,
   partitionIdLabel,
   formattedPath,
+  formattedName,
   gib,
   parseToBytes,
   splitSize,

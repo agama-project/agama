@@ -38,7 +38,7 @@ import { SubtleContent } from "~/components/core";
 import Page from "~/components/layout/Page";
 import { Icon } from "~/components/layout";
 import { useAvailableDevices } from "~/hooks/model/system/storage";
-import { deviceLabel } from "./utils";
+import { deviceLabel, formattedName } from "./utils";
 import { contentDescription, filesystemLabels, typeDescription } from "./utils/device";
 import { STORAGE } from "~/routes/paths";
 import { renamedGroupSearch } from "~/components/storage/shared/use-device-details";
@@ -99,7 +99,11 @@ function vgNameError(
 
   const exist = config.volumeGroups.some((v) => v.vgName === vgName);
   if (exist && vgName !== volumeGroup?.vgName)
-    return sprintf(_("Volume group '%s' already exists. Enter a different name."), vgName);
+    return sprintf(
+      // TRANSLATORS: %s is a volume group name, such as "system"
+      _("Volume group %s already exists. Enter a different name."),
+      formattedName(vgName),
+    );
 }
 
 function targetDevicesError(targetDevices: System.Device[]): string | undefined {

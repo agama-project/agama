@@ -23,7 +23,7 @@
 import React, { useState } from "react";
 import { sprintf } from "sprintf-js";
 import DeviceSelectorModal from "~/components/storage/DeviceSelectorModal";
-import { deviceBaseName, formattedPath } from "~/components/storage/utils";
+import { deviceBaseName, formattedName, formattedPath } from "~/components/storage/utils";
 import { isDrive, isMd, isVolumeGroup } from "~/model/storage/device";
 import configModel from "~/model/storage/config-model";
 import { useConfigModel, useConvertDevice } from "~/hooks/model/storage/config-model";
@@ -102,17 +102,17 @@ const Description = ({ modelDevice, device }: DescriptionProps) => {
       return sprintf(
         // TRANSLATORS: %1$s is the name of the disk, such as "sda" and %2$s the name of the volume
         // group
-        _("%1$s will still contain the LVM group '%2$s' and any partition needed to boot"),
+        _("%1$s will still contain the LVM group %2$s and any partition needed to boot"),
         devName,
-        vgName,
+        formattedName(vgName),
       );
     }
 
     return sprintf(
       // TRANSLATORS: %1$s is the name of the volume group and %2$s the name of the disk such as
       // "sda"
-      _("The LVM group '%1$s' will remain at %2$s"),
-      vgName,
+      _("The LVM group %1$s will remain at %2$s"),
+      formattedName(vgName),
       devName,
     );
   }
