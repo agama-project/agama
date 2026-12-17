@@ -39,6 +39,7 @@ import * as monaco from "monaco-editor";
 import { loader } from "@monaco-editor/react";
 import { useInstallerClient } from "~/hooks/use-installer-client";
 import { JSONNET_LANGUAGE_ID, registerJsonnet } from "~/components/core/jsonnet-language";
+import { parseJsonnetError, JsonnetErrorLocation } from "~/components/core/jsonnet-errors";
 import { useAppearance } from "~/context/appearance";
 import { ROOT } from "~/routes/paths";
 import { isoTimestamp } from "~/utils";
@@ -91,6 +92,9 @@ const FILE_TYPE_LABELS: Record<ConfigFileType, string> = {
   json: "JSON",
   jsonnet: "Jsonnet",
 };
+
+/** Owner of the editor markers created from the server validation errors. */
+const SERVER_MARKER_OWNER = "agama-server-validation";
 
 // Monaco has no Jsonnet support, add the syntax highlighting
 registerJsonnet(monaco);
@@ -337,6 +341,47 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
     }
   }, [monacoInstance, schema]);
 
+  // Highlight the places in the code reported by the server validation errors
+  useEffect(() => {
+    const model = editorRef.current?.getModel();
+    if (!monacoInstance || !model || model.isDisposed()) return;
+    // use the instance of the mounted editor
+    const { editor: monacoEditor, MarkerSeverity } = monacoInstance as typeof monaco;
+
+    const markers: monaco.editor.IMarkerData[] = (validationResult?.errors ?? [])
+      .map(parseJsonnetError)
+      .filter((l): l is JsonnetErrorLocation => l !== undefined)
+      .map((l) => {
+        const start = model.validatePosition({
+          lineNumber: l.startLine,
+          column: l.startColumn,
+        });
+        let end: monaco.IPosition;
+        if (l.endLine !== undefined && l.endColumn !== undefined) {
+          end = model.validatePosition({ lineNumber: l.endLine, column: l.endColumn });
+        } else {
+          // only the start is known, highlight the word at that position
+          const word = model.getWordAtPosition(start);
+          end = word
+            ? { lineNumber: start.lineNumber, column: word.endColumn }
+            : model.validatePosition({ lineNumber: start.lineNumber, column: start.column + 1 });
+        }
+        return {
+          severity: MarkerSeverity.Error,
+          message: l.message,
+          startLineNumber: start.lineNumber,
+          startColumn: start.column,
+          endLineNumber: end.lineNumber,
+          endColumn: end.column,
+        };
+      });
+
+    monacoEditor.setModelMarkers(model, SERVER_MARKER_OWNER, markers);
+    return () => {
+      if (!model.isDisposed()) monacoEditor.setModelMarkers(model, SERVER_MARKER_OWNER, []);
+    };
+  }, [validationResult, monacoInstance]);
+
   const handleCodeChange = (newCode: string) => {
     setConfig(newCode);
     onChangeRef.current?.(newCode);
@@ -554,8 +599,10 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
               const found = markers
                 .filter(
                   (m) =>
-                    m.severity === monaco.MarkerSeverity.Error ||
-                    m.severity === monaco.MarkerSeverity.Warning,
+                    // the server errors are displayed separately
+                    m.owner !== SERVER_MARKER_OWNER &&
+                    (m.severity === monaco.MarkerSeverity.Error ||
+                      m.severity === monaco.MarkerSeverity.Warning),
                 )
                 .sort((a, b) => a.startLineNumber - b.startLineNumber)
                 .map((m) => ({

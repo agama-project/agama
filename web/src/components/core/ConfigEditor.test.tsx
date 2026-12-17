@@ -33,12 +33,19 @@ jest.mock("~/utils", () => ({
 
 let mockMarkers: object[] = [];
 const mockFormatAction = { run: jest.fn() };
+const mockSetModelMarkers = jest.fn();
+const mockModel = {
+  uri: { toString: () => "inmemory://model/1" },
+  isDisposed: () => false,
+  validatePosition: (p: { lineNumber: number; column: number }) => p,
+  getWordAtPosition: () => null,
+};
 const mockEditor = {
   getAction: jest.fn(() => mockFormatAction),
   setPosition: jest.fn(),
   revealPositionInCenter: jest.fn(),
   focus: jest.fn(),
-  getModel: () => ({ uri: { toString: () => "inmemory://model/1" }, isDisposed: () => false }),
+  getModel: () => mockModel,
   onDidDispose: jest.fn(),
 };
 const mockMonaco = {
@@ -46,6 +53,7 @@ const mockMonaco = {
   editor: {
     getModelMarkers: () => mockMarkers,
     onDidChangeMarkers: () => ({ dispose: jest.fn() }),
+    setModelMarkers: mockSetModelMarkers,
   },
 };
 
@@ -470,6 +478,49 @@ describe("ConfigEditor", () => {
         expect(screen.getByText("/software: oops")).toBeVisible();
         expect(screen.getByText("/storage: bad")).toBeVisible();
         screen.getByRole("button", { name: "Hide 2 errors" });
+      });
+
+      it("marks the error location in the editor", async () => {
+        mockSetModelMarkers.mockClear();
+        await renderWithResult({
+          isValid: false,
+          errors: [
+            [
+              "Jsonnet evaluation failed:",
+              'profile.jsonnet:28:32-34 Expected token then but got (IDENTIFIER, "th")',
+              "",
+              "    id: if memory < 1000000000 th en 'MicroOS' else 'Tumbleweed',",
+            ].join("\n"),
+            "/software: no location",
+          ],
+        });
+
+        expect(mockSetModelMarkers).toHaveBeenLastCalledWith(mockModel, "agama-server-validation", [
+          {
+            severity: mockMonaco.MarkerSeverity.Error,
+            message: 'Expected token then but got (IDENTIFIER, "th")',
+            startLineNumber: 28,
+            startColumn: 32,
+            endLineNumber: 28,
+            endColumn: 34,
+          },
+        ]);
+      });
+
+      it("removes the error markers when the result is cleared", async () => {
+        const { rerender } = await renderWithResult({
+          isValid: false,
+          errors: ["profile.jsonnet:2:3 oops"],
+        });
+        mockSetModelMarkers.mockClear();
+
+        rerender(<ConfigEditor />);
+
+        expect(mockSetModelMarkers).toHaveBeenLastCalledWith(
+          mockModel,
+          "agama-server-validation",
+          [],
+        );
       });
 
       it("shows nothing without a validation result", async () => {
