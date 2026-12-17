@@ -178,84 +178,6 @@ module Yast
       # }
       @offload_valid = nil
 
-      # Very likely, these two instance variables should NOT be directly accessed everywhere in
-      # this class. It would be more sane to rely on accessors with memoization like this:
-      #
-      #   def iscsid_socket
-      #     @iscsid_socket ||= Yast2::Systemd::Socket.find!("iscsid")
-      #   end
-      #
-      # Currently there are several methods that seem to rely on these variables been initialized,
-      # which only happens during #getServiceStatus.
-      #
-      # But having sane accessors and breaking those dependencies between method calls would
-      # introduce changes in behavior, so it must be done carefully. Maybe some functionality relies
-      # on the current logic, even if it looks broken by design.
-      @iscsid_socket = nil
-      @iscsiuio_socket = nil
-    end
-
-    def socketActive?(socket)
-      if socket
-        socket.active?
-      else
-        log.error "socket not available"
-        false
-      end
-    end
-
-    def socketStart(socket)
-      if socket
-        socket.start
-      else
-        log.error "socket not available"
-        false
-      end
-    end
-
-    def socketStop(socket)
-      if socket
-        socket.stop
-      else
-        log.error "socket not available"
-        false
-      end
-    end
-
-    def socketEnabled?(socket)
-      if socket
-        socket.enabled?
-      else
-        log.error "socket not available"
-        false
-      end
-    end
-
-    def socketDisabled?(socket)
-      if socket
-        socket.disabled?
-      else
-        log.error "socket not available"
-        false
-      end
-    end
-
-    def socketEnable(socket)
-      if socket
-        socket.enable
-      else
-        log.error "socket not available"
-        false
-      end
-    end
-
-    def socketDisable(socket)
-      if socket
-        socket.disable
-      else
-        log.error "socket not available"
-        false
-      end
     end
 
     def GetOffloadCard
@@ -349,46 +271,6 @@ module Yast
 
       log.info "iBFT: #{hidePassword(@ibft)}"
       @ibft
-    end
-
-    # get accessor for service status
-    #
-    # NOTE: this is reliable only if {#getServiceStatus} has been called before (since that's
-    # the only way to initialize @iscsid_socket and @iscsiuio_socket). Not sure if that method
-    # interdependency is intentional (looks dangerous).
-    def GetStartService
-      status_d = socketEnabled?(@iscsid_socket)
-      status_uio = socketEnabled?(@iscsiuio_socket)
-      status = Service.Enabled("iscsi")
-      log.info "Start at boot enabled for iscsid.socket: #{status_d}, iscsi: #{status}, iscsiuio.socket: #{status_uio}"
-      log.info "Is iscsiuio relevant? #{iscsiuio_relevant?}"
-      return status_d && status && !(iscsiuio_relevant? && !status_uio)
-    end
-
-    # set accessor for service status
-    #
-    # NOTE: this can handle the iscsid and iscsiuio sockets only if {#getServiceStatus} has been
-    # called before. Not sure if that method interdependency is intentional (looks dangerous).
-    def SetStartService(status)
-      msg =
-        if iscsiuio_relevant?
-          "Set start at boot for iscsid.socket, iscsiuio.socket and iscsi.service to #{status}"
-        else
-          "Set start at boot for iscsid.socket and iscsi.service to #{status}"
-        end
-      log.info msg
-
-      if status == true
-        Service.Enable("iscsi")
-        socketEnable(@iscsid_socket)
-        socketEnable(@iscsiuio_socket) if iscsiuio_relevant?
-      else
-        Service.Disable("iscsi")
-        socketDisable(@iscsid_socket)
-        socketDisable(@iscsiuio_socket) if iscsiuio_relevant?
-      end
-
-      nil
     end
 
     # Current configuration
@@ -1114,87 +996,6 @@ module Yast
       true
     end
 
-    # Starts iscsi-related services if they are not running
-    #
-    # As a side effect, it also takes care of initializing the @iscsid_socket and @iscsiuio_socket
-    # instance variables that are basic for other methods to work as expected.
-    #
-    # FIXME: The name gives a totally wrong impression on the method responsibilities and
-    # functionality. It seems to suggest it should simply return the status of the services.
-    #
-    # @return [Boolean] true in all cases, which looks suspicious
-    def getServiceStatus
-      ret = true
-      if Stage.initial
-        load_modules
-        # start daemon manually (systemd not available in inst-sys)
-        start_services_initial
-      else
-        # find sockets (only in installed system)
-        # throw exception if socket not found
-        @iscsid_socket = Yast2::Systemd::Socket.find!("iscsid")
-        @iscsiuio_socket = Yast2::Systemd::Socket.find!("iscsiuio")
-
-        iscsi_service_stat = Service.active?("iscsi")
-        iscsid_socket_stat = socketActive?(@iscsid_socket)
-        iscsiuio_socket_stat = socketActive?(@iscsiuio_socket)
-
-        log.info "Status of iscsi.service: #{iscsi_service_stat}, iscsid.socket: #{iscsid_socket_stat}, iscsiuio.socket: #{iscsiuio_socket_stat}"
-
-        # if not running, start iscsi.service, iscsid.socket and iscsiuio.socket
-        if !iscsid_socket_stat
-          Service.Stop("iscsid") if Service.active?("iscsid")
-          log.error "Cannot start iscsid.socket" if !socketStart(@iscsid_socket)
-        end
-        if !iscsiuio_socket_stat
-          Service.Stop("iscsiuio") if Service.active?("iscsiuio")
-          log.error "Cannot start iscsiuio.socket" if !socketStart(@iscsiuio_socket)
-        end
-        if !iscsi_service_stat && !Service.Start("iscsi")
-          log.error "Cannot start iscsi.service"
-        end
-      end
-      ret
-    end
-
-    # Stops immediately all iscsi-related services and sockets if those services are disabled and
-    # there are no running sessions.
-    #
-    # NOTE: this only works in the installed system, it does nothing during installation.
-    #
-    # NOTE: this is reliable only if {#getServiceStatus} has been called before (since that's
-    # the only way to initialize @iscsid_socket and @iscsiuio_socket). Not sure if that method
-    # interdependency is intentional (looks dangerous).
-    #
-    # FIXME: The name gives a totally wrong impression on the method functionality. This method
-    # is only useful to stop services, it never starts/enables/disables any service.
-    #
-    # @return [Boolean] true in all cases, which looks suspicious
-    def setServiceStatus
-      ret = true
-      # only makes sense in installed system
-      if !Stage.initial
-        # if disabled and no connected targets - stop it
-        # otherwise keep it running
-        if !GetStartService()
-          readSessions
-          if Builtins.size(@sessions) == 0
-            log.info "No active sessions - stopping iscsi service and iscsid/iscsiuio service and socket"
-            # stop iscsid.socket and iscsid.service
-            socketStop(@iscsid_socket)
-            Service.Stop("iscsid")
-            # stop iscsiuio.socket and iscsiuio.service
-            socketStop(@iscsiuio_socket)
-            Service.Stop("iscsiuio")
-            # stop iscsi.service
-            Service.Stop("iscsi")
-          end
-        end
-      end
-      log.info "Status service for iscsid: #{ret}"
-      ret
-    end
-
     def autoyastPrepare
       @initiatorname = Ops.get_string(@ay_settings, "initiatorname", "")
       if Ops.greater_than(Builtins.size(@initiatorname), 0)
@@ -1407,8 +1208,6 @@ module Yast
     publish :function => :GetAdmCmd, :type => "string (string)"
     publish :function => :hidePassword, :type => "map <string, any> (map <string, any>)"
     publish :function => :getiBFT, :type => "map <string, any> ()"
-    publish :function => :GetStartService, :type => "boolean ()"
-    publish :function => :SetStartService, :type => "void (boolean)"
     publish :function => :getConfig, :type => "list <map <string, any>> ()"
     publish :function => :setConfig, :type => "void (list)"
     publish :function => :useISNS, :type => "map <string, any> ()"
@@ -1429,8 +1228,6 @@ module Yast
     publish :function => :setStartupStatus, :type => "boolean (string)"
     publish :function => :autoLogOn, :type => "boolean ()"
     publish :function => :loginIntoTarget, :type => "boolean (map)"
-    publish :function => :getServiceStatus, :type => "boolean ()"
-    publish :function => :setServiceStatus, :type => "boolean ()"
     publish :function => :autoyastPrepare, :type => "boolean ()"
     publish :function => :autoyastWrite, :type => "boolean ()"
     publish :function => :GetOffloadModules, :type => "list <string> ()"
