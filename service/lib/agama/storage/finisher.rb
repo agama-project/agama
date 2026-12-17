@@ -119,7 +119,13 @@ module Agama
           { dir: "/etc/udev/rules.d", file: "70-persistent-net.rules" },
           # Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
           { dir: "/etc/nvme", file: "hostnqn" },
-          { dir: "/etc/nvme", file: "hostid" }
+          { dir: "/etc/nvme", file: "hostid" },
+          # Copy the multipath configuration, including the WWIDs registered during the
+          # installation (see ISCSI::Multipath), bsc#1290096, bnc#885628, bsc#1133045.
+          # See https://www.suse.com/support/kb/doc/?id=7001133
+          { dir: "/etc", file: "multipath.conf" },
+          { dir: "/etc/multipath", file: "bindings" },
+          { dir: "/etc/multipath", file: "wwids" }
         ].freeze
 
         def label
