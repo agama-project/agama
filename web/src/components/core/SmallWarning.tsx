@@ -34,7 +34,7 @@ export default function SmallWarning({ text }: { text: React.ReactNode }) {
     // do not wrap, otherwise a long text is moved below the icon instead of
     // being wrapped next to it
     <Flex
-      alignItems={{ default: "alignItemsCenter" }}
+      alignItems={{ default: "alignItemsFlexStart" }}
       gap={{ default: "gapXs" }}
       flexWrap={{ default: "nowrap" }}
     >
