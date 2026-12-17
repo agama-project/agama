@@ -76,6 +76,14 @@ describe Agama::Storage::ISCSI::Multipath do
     it "returns an empty list for an unknown target" do
       expect(subject.disks("iqn.unknown")).to eq([])
     end
+
+    context "if a session has no target name (e.g., it is being removed)" do
+      before { FileUtils.rm(File.join(sessions_dir, "session3", "targetname")) }
+
+      it "ignores the session" do
+        expect(subject.disks(target)).to eq(["sda", "sdb", "sdc", "sdd"])
+      end
+    end
   end
 
   describe "#register_target" do
@@ -105,6 +113,19 @@ describe Agama::Storage::ISCSI::Multipath do
       end
     end
 
+    context "if registering fails for any other reason (e.g., multipath is missing)" do
+      before do
+        allow(Yast::Execute).to receive(:locally!).with("multipath", "-a", "/dev/sda")
+          .and_raise(Errno::ENOENT)
+      end
+
+      it "does not raise and registers the rest of disks" do
+        expect(Yast::Execute).to receive(:locally!).with("multipath", "-a", "/dev/sdb")
+
+        expect(subject.register_target(target)).to eq(true)
+      end
+    end
+
     context "if the target has no disks" do
       before do
         stub_const("Agama::Storage::ISCSI::Multipath::DISKS_TIMEOUT", 0)
@@ -112,6 +133,66 @@ describe Agama::Storage::ISCSI::Multipath do
 
       it "returns false" do
         expect(subject.register_target("iqn.unknown")).to eq(false)
+      end
+    end
+  end
+
+  describe "#unregister_target" do
+    before do
+      add_session(1, target, ["sda", "sdb"])
+      allow(Yast::Execute).to receive(:locally!)
+    end
+
+    it "removes the WWID of every disk of the target" do
+      expect(Yast::Execute).to receive(:locally!).with("multipath", "-w", "/dev/sda")
+      expect(Yast::Execute).to receive(:locally!).with("multipath", "-w", "/dev/sdb")
+
+      expect(subject.unregister_target(target)).to eq(true)
+    end
+
+    context "if the target has other sessions" do
+      before { add_session(2, target, ["sdc", "sdd"]) }
+
+      it "does not remove any WWID" do
+        expect(Yast::Execute).to_not receive(:locally!)
+
+        expect(subject.unregister_target(target)).to eq(false)
+      end
+    end
+
+    context "if multipath fails" do
+      before { allow(Yast::Execute).to receive(:locally!).and_raise(Errno::ENOENT) }
+
+      it "does not raise" do
+        expect(subject.unregister_target(target)).to eq(false)
+      end
+    end
+  end
+
+  describe "#register_all" do
+    before do
+      add_session(1, target, ["sda"])
+      add_session(2, target, ["sdb"])
+      add_session(3, "iqn.other", ["sdc"])
+      allow(Yast::Execute).to receive(:locally)
+      allow(Yast::Execute).to receive(:locally!)
+    end
+
+    it "registers the disks of every target once" do
+      expect(Yast::Execute).to receive(:locally!).with("multipath", "-a", "/dev/sda")
+      expect(Yast::Execute).to receive(:locally!).with("multipath", "-a", "/dev/sdb")
+      expect(Yast::Execute).to receive(:locally!).with("multipath", "-a", "/dev/sdc")
+
+      expect(subject.register_all).to eq(true)
+    end
+
+    context "without sessions" do
+      before { FileUtils.rm_rf(Dir.glob(File.join(sessions_dir, "*"))) }
+
+      it "returns false" do
+        expect(Yast::Execute).to_not receive(:locally!)
+
+        expect(subject.register_all).to eq(false)
       end
     end
   end
