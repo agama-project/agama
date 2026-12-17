@@ -21,7 +21,7 @@
  */
 
 import React from "react";
-import { Flex, Icon } from "@patternfly/react-core";
+import { Flex, FlexItem, Icon } from "@patternfly/react-core";
 import PFWarningIcon from "@patternfly/react-icons/dist/esm/icons/exclamation-triangle-icon";
 
 /**
@@ -31,11 +31,21 @@ import PFWarningIcon from "@patternfly/react-icons/dist/esm/icons/exclamation-tr
  */
 export default function SmallWarning({ text }: { text: React.ReactNode }) {
   return (
-    <Flex alignItems={{ default: "alignItemsCenter" }} gap={{ default: "gapXs" }}>
-      <Icon status="warning">
-        <PFWarningIcon />
-      </Icon>
-      <strong>{text}</strong>
+    // do not wrap, otherwise a long text is moved below the icon instead of
+    // being wrapped next to it
+    <Flex
+      alignItems={{ default: "alignItemsCenter" }}
+      gap={{ default: "gapXs" }}
+      flexWrap={{ default: "nowrap" }}
+    >
+      <FlexItem>
+        <Icon status="warning">
+          <PFWarningIcon />
+        </Icon>
+      </FlexItem>
+      <FlexItem>
+        <strong>{text}</strong>
+      </FlexItem>
     </Flex>
   );
 }
