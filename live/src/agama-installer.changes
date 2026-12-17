@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:56:53 UTC 2026 - Michal Filka <mfilka@suse.com>
+
+- Version 26
+
+-------------------------------------------------------------------
 Wed Dec  9 18:58:07 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
 
 - Replace yast2-schema package with agama-autoyast-schema package

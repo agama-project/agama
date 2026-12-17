@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:56:53 UTC 2026 - Michal Filka <mfilka@suse.com>
+
+- Version 26
+
+-------------------------------------------------------------------
 Thu Dec 10 16:04:21 UTC 2026 - José Iván López González <jlopez@suse.com>
 
 - Do not shrink partitions without detected content when applying

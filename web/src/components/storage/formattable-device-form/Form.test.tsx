@@ -22,7 +22,13 @@
 
 import React from "react";
 import { screen, waitFor } from "@testing-library/react";
-import { installerRender, mockNavigateFn, mockParams, outsideLiveRegions } from "~/test-utils";
+import {
+  installerRender,
+  mockHistoryIndex,
+  mockNavigateFn,
+  mockParams,
+  outsideLiveRegions,
+} from "~/test-utils";
 import FormattableDeviceForm from "./Form";
 
 import type { Storage as System } from "~/model/system";
@@ -93,6 +99,10 @@ describe("FormattableDeviceForm", () => {
       drives: [mockDeviceModel, { name: "/dev/vdb", mountPath: "/data", partitions: [] }],
       volumeGroups: [],
     };
+  });
+
+  afterEach(() => {
+    mockHistoryIndex(undefined);
   });
 
   describe("when the device is not found", () => {
@@ -207,6 +217,7 @@ describe("FormattableDeviceForm", () => {
     });
 
     it("submits the filesystem config and navigates back", async () => {
+      mockHistoryIndex(1);
       const { user } = installerRender(<FormattableDeviceForm />);
       await user.type(screen.getByLabelText("Mount point"), "/home");
       await user.click(screen.getByRole("button", { name: "Accept" }));
@@ -218,6 +229,14 @@ describe("FormattableDeviceForm", () => {
         ),
       );
       expect(mockNavigateFn).toHaveBeenCalledWith(-1);
+    });
+
+    it("goes up to the storage page after saving when opened directly", async () => {
+      const { user } = installerRender(<FormattableDeviceForm />);
+      await user.type(screen.getByLabelText("Mount point"), "/home");
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      await waitFor(() => expect(mockSetFilesystem).toHaveBeenCalled());
+      expect(mockNavigateFn).toHaveBeenCalledWith("..", { replace: true });
     });
 
     it("submits the selected filesystem type and label", async () => {

@@ -21,7 +21,7 @@
  */
 
 import React from "react";
-import { generatePath, useNavigate, useParams } from "react-router";
+import { generatePath, useParams } from "react-router";
 import { Alert, ActionGroup, Flex, Form } from "@patternfly/react-core";
 import Page from "~/components/layout/Page";
 import NestedContent from "~/components/core/NestedContent";
@@ -89,7 +89,6 @@ function ConnectionFormContent({
   nonPortDevices,
   systemConnections,
 }: ConnectionFormContentQuery) {
-  const navigate = useNavigate();
   const { mutateAsync: updateConnection } = useConnectionMutation();
   const isEditing = initialConnection !== null;
   // A connection is never bound to the loopback device: it is local to the
@@ -125,10 +124,8 @@ function ConnectionFormContent({
     onSubmit: async (values) => {
       try {
         await updateConnection(buildPayload(values, initialConnection, isPort));
-        navigate(-1);
-        return { patched: true as const };
       } catch (e) {
-        return { error: e.message };
+        return e.message;
       }
     },
   });

@@ -27,7 +27,6 @@ import { useConfig, useUpdateConfig } from "~/hooks/model/config";
 import { useFormSubmit } from "~/hooks/use-form-submit";
 import { withFrozenQuery } from "~/components/form/with-frozen-query";
 import { anyFieldChanged, mergeFormDefaults, useAppForm } from "~/hooks/form";
-import { useGoBack } from "~/hooks/navigation";
 import { _ } from "~/i18n";
 
 import FirstUserFields from "./FirstUserFields";
@@ -215,7 +214,6 @@ type AuthenticationFormProps = {
  */
 function AuthenticationForm({ user, root }: AuthenticationFormProps) {
   const updateConfig = useUpdateConfig();
-  const goBack = useGoBack();
 
   // useFormSubmit is initialized before useAppForm so we can pass onSubmitAsync
   // directly into the validators option — no mutation, no two-phase wiring.
@@ -224,7 +222,7 @@ function AuthenticationForm({ user, root }: AuthenticationFormProps) {
       const userConfig = buildUserConfig(values, fieldMeta, user);
       const rootConfig = buildRootAuthConfig(values, fieldMeta, root);
 
-      if (!userConfig && !rootConfig) return { noChanges: true };
+      if (!userConfig && !rootConfig) return;
 
       // Build patch explicitly to preserve undefined values (express deletions).
       // shake happens inside useUpdateConfig as it is a transport concern.
@@ -233,11 +231,12 @@ function AuthenticationForm({ user, root }: AuthenticationFormProps) {
         ...(rootConfig !== undefined && { root: rootConfig.root }),
       };
 
-      return updateConfig(patch)
-        .then(() => ({ patched: true as const }))
-        .catch(({ message }) => ({ error: message }));
+      try {
+        await updateConfig(patch);
+      } catch ({ message }) {
+        return message;
+      }
     },
-    onSuccess: goBack,
   });
 
   const form = useAppForm({
