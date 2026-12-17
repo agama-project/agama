@@ -78,6 +78,8 @@ describe Agama::DBus::Storage::Manager do
     allow(bootloader).to receive(:config)
     allow(bootloader).to receive(:probed?).and_return(false)
     allow(bootloader).to receive(:probe)
+    allow(bootloader).to receive(:solve)
+    allow(bootloader).to receive(:solved_config).and_return(Agama::Storage::BootloaderConfig.new)
     allow(bootloader).to receive(:packages).and_return([])
     allow(bootloader).to receive(:proposal).and_return(nil)
     mock_storage(devicegraph: "empty-hd-50GiB.yaml")

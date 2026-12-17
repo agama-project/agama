@@ -209,6 +209,53 @@ describe Agama::Storage::Manager do
       )
     end
 
+    it "solves the bootloader config" do
+      storage.configure
+      expect(storage.bootloader.solved_config.type).to eq(Y2Storage::BootloaderType::GRUB2)
+    end
+
+    context "if the config is an Agama config" do
+      let(:config_json) do
+        {
+          storage: {
+            drives: [{ search: "/dev/sda", partitions: [{ filesystem: { path: "/" } }] }]
+          }
+        }
+      end
+
+      it "solves the config" do
+        storage.configure(config_json)
+
+        expect(storage.solved_config).to be_a(Agama::Storage::Config)
+        expect(storage.solved_config.drives.first.found_device.name).to eq("/dev/sda")
+      end
+
+      it "does not have config issues if the config is valid" do
+        storage.configure(config_json)
+        expect(storage.config_issues).to eq([])
+      end
+
+      context "and the config has issues" do
+        let(:config_json) { { storage: { drives: [{ alias: "a" }, { alias: "a" }] } } }
+
+        it "has the config issues" do
+          storage.configure(config_json)
+          expect(storage.config_issues).to_not be_empty
+        end
+      end
+    end
+
+    context "if the config is not an Agama config" do
+      let(:config_json) { { legacyAutoyastStorage: [] } }
+
+      it "does not solve the config" do
+        storage.configure(config_json)
+
+        expect(storage.solved_config).to be_nil
+        expect(storage.config_issues).to eq([])
+      end
+    end
+
     context "if the proposal was correctly calculated" do
       before do
         allow(proposal).to receive(:success?).and_return(true)

@@ -25,6 +25,9 @@ require "agama/issue"
 require "agama/storage/actions_generator"
 require "agama/storage/bootloader_manager"
 require "agama/storage/callbacks"
+require "agama/storage/config_checker"
+require "agama/storage/config_conversions"
+require "agama/storage/config_solver"
 require "agama/storage/configurator"
 require "agama/storage/finisher"
 require "agama/storage/umounter"
@@ -54,6 +57,17 @@ module Agama
       # @return [BootloaderManager]
       attr_reader :bootloader
 
+      # Solved storage config.
+      #
+      # @return [Storage::Config, nil] nil if the storage was not configured yet or if the config
+      #   is not an Agama config (e.g., AutoYaST).
+      attr_reader :solved_config
+
+      # Issues of the solved storage config (see {#solved_config}).
+      #
+      # @return [Array<Issue>]
+      attr_reader :config_issues
+
       # @return [Array<Issue>]
       attr_reader :issues
 
@@ -62,6 +76,7 @@ module Agama
         @logger = logger || Logger.new($stdout)
         @bootloader = BootloaderManager.new(logger)
         @issues = []
+        @config_issues = []
         update_product_config(Agama::Config.new)
       end
 
@@ -138,6 +153,7 @@ module Agama
       def configure(config_json = nil)
         @config_json = config_json
         result = Configurator.new(proposal).configure(config_json)
+        solve_config
         update_issues
         result
       end
@@ -244,7 +260,7 @@ module Agama
       #
       # @param config_json [Hash]
       def update_bootloader_config(config_json)
-        bootloader_config.load_json(config_json)
+        bootloader.update_config(config_json)
       end
 
       # Configures the bootloader
@@ -295,6 +311,33 @@ module Agama
       # @return [Y2Storage::Devicegraph]
       def devicegraph
         Y2Storage::StorageManager.instance.staging
+      end
+
+      # Solves and checks the config (and the bootloader config) used by the proposal.
+      #
+      # @todo The proposal still solves and checks the configs by itself. Once it receives the
+      #   solved configs, it should not be calculated if there are issues here.
+      def solve_config
+        bootloader.solve(product_config)
+        @solved_config = nil
+        @config_issues = []
+
+        storage_json = proposal.storage_json&.dig(:storage)
+        return unless storage_json && probed?
+
+        bootloader_config = bootloader.solved_config
+        config = ConfigConversions::FromJSON.new(
+          storage_json,
+          bootloader_config: bootloader_config,
+          default_paths:     product_config.default_paths,
+          mandatory_paths:   product_config.mandatory_paths
+        ).convert
+
+        ConfigSolver.new(product_config, bootloader_config, proposal.storage_system).solve(config)
+        @solved_config = config
+        @config_issues = ConfigChecker.new(
+          config, bootloader_config: bootloader_config, product_config: product_config
+        ).issues
       end
 
       # Recalculates the list of issues
