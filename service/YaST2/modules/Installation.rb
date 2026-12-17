@@ -81,12 +81,17 @@ module Yast
       SOURCEDIR
     end
 
+    def mountlog
+      "/var/log/YaST2/y2logMount"
+    end
+
     publish variable: :scr_handle, type: "integer"
     publish variable: :destdir, type: "string"
     publish variable: :scr_destdir, type: "string"
     publish function: :Installation, type: "void ()"
     publish function: :boot, type: "string ()"
     publish function: :sourcedir, type: "string ()"
+    publish function: :mountlog, type: "string ()"
   end
 
   Installation = InstallationClass.new

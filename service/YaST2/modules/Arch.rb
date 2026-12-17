@@ -142,15 +142,11 @@ module Yast
       architecture == "riscv64"
     end
 
-    # Returns general architecture type (one of sparc, ppc, s390, i386, alpha, ia64, x86_64, arm, aarch64)
+    # Returns general architecture type
     #
     # @return [String] arch_short
     def arch_short
-      if sparc
-        "sparc"
-      elsif ppc
-        "ppc"
-      elsif s390
+      if s390
         "s390"
       else
         architecture

@@ -25,7 +25,8 @@ module Y2IscsiClient
       stdout, stderr, exit_status = Yast::Execute.on_target!(
         "timeout", "--kill-after=5s", "#{seconds}s",
         *command, stdout: :capture, stderr: :capture,
-        allowed_exitstatus: 0..255, env: { "LC_ALL" => "POSIX" }
+        allowed_exitstatus: 0..255, env: { "LC_ALL" => "POSIX" },
+        logger: nil
       )
 
       output = stdout.split("\n")

@@ -52,6 +52,10 @@ describe Yast::ProductFeatures do
       subject.Import(simple_features)
     end
 
+    after do
+      subject.InitFeatures(true)
+    end
+
     describe ".GetBooleanFeature" do
       it "gets simple boolean values" do
         expect(subject.GetBooleanFeature("globals", "enable_true")).to be true

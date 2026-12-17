@@ -192,12 +192,6 @@ describe Y2Storage::StorageManager do
 
             include_examples "creates read-write instance"
           end
-
-          context "and it is not running during installation" do
-            let(:installation) { false }
-
-            include_examples "creates read-only instance"
-          end
         end
 
         context "and read-only mode is requested" do

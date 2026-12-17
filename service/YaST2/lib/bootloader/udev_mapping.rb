@@ -59,10 +59,10 @@ module Bootloader
     def udev_to_kernel(dev)
       dev_path = DevicePath.new(dev)
 
-      # in installation do not care of uuids - not know at this time
-      return dev if dev_path.uuid?
-
       device = staging.find_by_any_name(dev)
+
+      # in installation do not care of uuids - not known at this time if not found
+      return dev if device.nil? && dev_path.uuid?
 
       if device.nil?
         # TRANSLATORS: error message, %s stands for problematic device.

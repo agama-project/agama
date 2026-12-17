@@ -175,7 +175,9 @@ module Yast
 
       block = proc { Cheetah.run(*new_args) }
 
-      if yast_stdout?
+      if yast_popup?
+        rescue_error(&block)
+      elsif yast_stdout?
         force_stdout(&block)
       else
         block.call
@@ -207,11 +209,25 @@ module Yast
       opts.delete_if { |k, _| k.to_s.start_with?("yast") }
     end
 
+    # Whether `yast_popup` option is active
+    #
+    # @return [Boolean]
+    def yast_popup?
+      !!options[:yast_popup]
+    end
+
     # Whether `yast_stdout` option is active
     #
     # @return [Boolean]
     def yast_stdout?
       !!options[:yast_stdout]
+    end
+
+    # Runs the command and returns nil when the command fails
+    def rescue_error(&block)
+      block.call
+    rescue Cheetah::ExecutionFailed
+      nil
     end
 
     # Runs the command and returns an empty string when the command fails
