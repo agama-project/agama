@@ -61,6 +61,16 @@ module Yast
       ret
     end
 
+    # Set Encoding Language
+    # @param [String] new_lang New Language
+    # @return [void]
+    def SetEncLang(new_lang)
+      @lang = new_lang
+      Builtins.y2milestone("SetEncLang %1", @lang)
+
+      nil
+    end
+
     # Get UTF8 Language
     # @return [Boolean]
     def GetUtf8Lang
@@ -100,6 +110,7 @@ module Yast
     publish variable: :lang, type: "string"
     publish variable: :utf8, type: "boolean"
     publish function: :GetEncLang, type: "string ()"
+    publish function: :SetEncLang, type: "void (string)"
     publish function: :GetUtf8Lang, type: "boolean ()"
     publish function: :SetUtf8Lang, type: "void (boolean)"
     publish function: :GetCodePage, type: "string (string)"
