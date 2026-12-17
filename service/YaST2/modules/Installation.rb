@@ -51,8 +51,6 @@ module Yast
       # set to "/" when the SCR is restarted in the target system.
       @scr_destdir = "/"
 
-      @yast2dir = "/var/lib/YaST2"
-
       Installation()
     end
 
@@ -86,7 +84,6 @@ module Yast
     publish variable: :scr_handle, type: "integer"
     publish variable: :destdir, type: "string"
     publish variable: :scr_destdir, type: "string"
-    publish variable: :yast2dir, type: "string"
     publish function: :Installation, type: "void ()"
     publish function: :boot, type: "string ()"
     publish function: :sourcedir, type: "string ()"
