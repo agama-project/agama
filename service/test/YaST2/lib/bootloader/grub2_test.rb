@@ -173,28 +173,8 @@ write: nil)
       expect(subject.packages).to include("grub2")
     end
 
-    context "when is in initial stage" do
-      it "does not include syslinux" do
-        expect(subject.packages).to_not include("syslinux")
-      end
-    end
-
-    context "when is not in initial stage" do
-      let(:initial_stage) { false }
-
-      context "and generic_mbr is used" do
-        it "contains syslinux package" do
-          expect(subject.packages).to include("syslinux")
-        end
-      end
-
-      context "and generic_mbr is not used" do
-        let(:generic_mbr) { false }
-
-        it "contains syslinux package" do
-          expect(subject.packages).to_not include("syslinux")
-        end
-      end
+    it "does not include syslinux" do
+      expect(subject.packages).to_not include("syslinux")
     end
 
     context "on non-s390 architectures" do
