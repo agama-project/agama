@@ -122,7 +122,8 @@ module Agama
       #
       # @return [Hash, nil]
       def bootloader_proposal
-        bootloader.proposal(product_config)
+        solve_bootloader
+        bootloader.proposal
       end
 
       # Probes the devices.
@@ -251,7 +252,8 @@ module Agama
       #
       # @see BootloaderManager#configure
       def configure_bootloader
-        bootloader.configure(product_config)
+        solve_bootloader
+        bootloader.configure
       end
 
       # Installs the bootloader
@@ -269,6 +271,11 @@ module Agama
       end
 
     private
+
+      # Solves the bootloader config if it is not solved yet.
+      def solve_bootloader
+        bootloader.solve(product_config) unless bootloader.solved_config
+      end
 
       PROPOSAL_ID = "storage_proposal"
       private_constant :PROPOSAL_ID

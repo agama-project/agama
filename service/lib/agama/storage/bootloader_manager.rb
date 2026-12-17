@@ -20,6 +20,7 @@
 # find current contact information at www.suse.com.
 
 require "agama/storage/bootloader_config"
+require "agama/storage/bootloader_config_checker"
 require "agama/storage/bootloader_config_solver"
 require "agama/storage/bootloader_prober"
 require "bootloader/bootloader_factory"
@@ -34,9 +35,24 @@ module Agama
       # @return [BootloaderConfig]
       attr_reader :config
 
+      # Solved config, see {#solve}.
+      #
+      # It is discarded when the config is updated with {#update_config}.
+      #
+      # @return [BootloaderConfig, nil] nil if the config was not solved since the last update.
+      attr_reader :solved_config
+
+      # Issues of the solved config, see {#solve}.
+      #
+      # It is discarded when the config is updated with {#update_config}.
+      #
+      # @return [Array<Issue>]
+      attr_reader :issues
+
       # @param logger [Logger]
       def initialize(logger)
         @config = BootloaderConfig.new
+        @issues = []
         @logger = logger
       end
 
@@ -56,18 +72,55 @@ module Agama
         @available_bootloaders || []
       end
 
+      # Updates the config from the given JSON and discards the solved config and its issues.
+      #
+      # @note Changing {#config} directly does not discard the solved config.
+      #
+      # @param config_json [Hash] Bootloader config according to the JSON schema.
+      def update_config(config_json)
+        config.load_json(config_json)
+        discard_solved
+      end
+
+      # Discards the solved config and its issues.
+      #
+      # It has to be called when something the solved config depends on changes (e.g., the product
+      # config).
+      def discard_solved
+        @solved_config = nil
+        @issues = []
+      end
+
+      # Solves the config according to the product and the system, and checks the result.
+      #
+      # The user config (see {#config}) is not modified. The result is available at
+      # {#solved_config} and {#issues}.
+      #
+      # @param product_config [Agama::Config]
+      def solve(product_config)
+        solved = config.copy
+        BootloaderConfigSolver.new(product_config).solve(solved)
+        @solved_config = solved
+        @issues = BootloaderConfigChecker.new(solved).issues
+      end
+
       # Calculates proposal.
       #
       # It proposes the bootloader configuration based on the current system and storage
       # configuration. It also applies the user configuration and installs the needed packages.
       #
-      # @param product_config [Agama::Config]
-      def configure(product_config)
+      # @note The config has to be solved, see {#solve}. Otherwise, nothing is done.
+      def configure
+        unless solved_config
+          @logger.warn "Bootloader configure aborted - the config is not solved"
+          return
+        end
+
         # reset disk to always read the recent storage configuration
         ::Yast::BootStorage.reset_disks
         # reset bootloader factory cache as we want here to reapply config from scratch
         ::Bootloader::BootloaderFactory.clear_cache
-        bootloader = bootloader_object(product_config)
+        bootloader = bootloader_object
         ::Bootloader::BootloaderFactory.current = bootloader
         bootloader.propose
         # then also apply changes to that proposal
@@ -97,14 +150,13 @@ module Agama
 
       # Proposes bootloader configuration.
       #
-      # @param product_config [Agama::Config]
-      # @return [Hash, nil]
-      def proposal(product_config)
-        solved = @config.copy
-        BootloaderConfigSolver.new(product_config).solve(solved)
-        return nil unless solved.type
+      # @note The config has to be solved, see {#solve}.
+      #
+      # @return [Hash, nil] nil if the config is not solved or if there is no type.
+      def proposal
+        return unless solved_config&.type
 
-        { type: solved.type.value }
+        { type: solved_config.type.value }
       end
 
     private
@@ -195,22 +247,18 @@ module Agama
       end
 
       # Bootloader object from yast2-bootloader to use during configuration
-      #
-      # @param product_config [Agama::Config]
-      def bootloader_object(product_config)
-        ::Bootloader::BootloaderFactory.bootloader_by_name(bootloader_name(product_config))
+      def bootloader_object
+        ::Bootloader::BootloaderFactory.bootloader_by_name(bootloader_name)
       end
 
       # Name of the bootloader at ::Bootloader::BootloaderFactory
       #
-      # @param product_config [Agama::Config]
       # @return [String]
-      def bootloader_name(product_config)
-        solved = @config.copy
-        BootloaderConfigSolver.new(product_config).solve(solved)
-        return "grub2-efi" if solved.type.is?(:grub2) && ::Bootloader::Systeminfo.efi?
+      def bootloader_name
+        type = solved_config.type
+        return "grub2-efi" if type.is?(:grub2) && ::Bootloader::Systeminfo.efi?
 
-        solved.type.to_s
+        type.to_s
       end
     end
   end
