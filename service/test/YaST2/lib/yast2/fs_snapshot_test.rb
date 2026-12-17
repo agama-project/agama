@@ -46,34 +46,33 @@ describe Yast2::FsSnapshot do
     end
 
     context "after chrooting to the target system" do
-        let(:chrooted) { true }
+      let(:chrooted) { true }
 
-        before do
-          allow(Yast::Execute).to receive(:on_target)
-          allow(Yast::SCR).to receive(:Write)
-        end
+      before do
+        allow(Yast::Execute).to receive(:on_target)
+        allow(Yast::SCR).to receive(:Write)
+      end
 
-        it "executes the fourth step of Snapper's installation helper" do
-          expect(Yast::Execute).to receive(:on_target).with(/snapper\/installation-helper/,
-            "--step", "4")
-          described_class.configure_snapper
-        end
+      it "executes the fourth step of Snapper's installation helper" do
+        expect(Yast::Execute).to receive(:on_target).with(/snapper\/installation-helper/,
+          "--step", "4")
+        described_class.configure_snapper
+      end
 
-        it "sets Snapper config" do
-          expect(Yast::Execute).to receive(:on_target).with(/snapper$/, "--no-dbus", "set-config",
-            any_args)
-          described_class.configure_snapper
-        end
+      it "sets Snapper config" do
+        expect(Yast::Execute).to receive(:on_target).with(/snapper$/, "--no-dbus", "set-config",
+          any_args)
+        described_class.configure_snapper
+      end
 
-        it "configures YaST to use snapper" do
-          expect(Yast::SCR).to receive(:Write).with(path(".sysconfig.yast2.USE_SNAPPER"), "yes")
-          described_class.configure_snapper
-        end
+      it "configures YaST to use snapper" do
+        expect(Yast::SCR).to receive(:Write).with(path(".sysconfig.yast2.USE_SNAPPER"), "yes")
+        described_class.configure_snapper
+      end
 
-        it "sets Snapper quota" do
-          expect(Yast::Execute).to receive(:on_target).with(/snapper$/, "--no-dbus", "setup-quota")
-          described_class.configure_snapper
-        end
+      it "sets Snapper quota" do
+        expect(Yast::Execute).to receive(:on_target).with(/snapper$/, "--no-dbus", "setup-quota")
+        described_class.configure_snapper
       end
     end
   end

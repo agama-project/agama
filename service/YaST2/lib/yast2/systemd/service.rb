@@ -123,8 +123,6 @@ module Yast2
         end
       end
 
-      private_class_method :find_many_at_once
-
       # Available only on installation system
       START_SERVICE_INSTSYS_COMMAND = "/bin/service_start".freeze
 

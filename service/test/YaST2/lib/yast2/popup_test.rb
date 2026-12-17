@@ -46,8 +46,9 @@ describe Yast2::Popup do
     end
 
     it "returns first button key or focus for hash buttons" do
-      expect(subject.show("test", buttons: { retry: "Retry", abort: "Abort" })).to eq(:retry)
-      expect(subject.show("test", buttons: { retry: "Retry", abort: "Abort" }, focus: :abort)).to eq(:abort)
+      buttons = { retry: "Retry", abort: "Abort" }
+      expect(subject.show("test", buttons: buttons)).to eq(:retry)
+      expect(subject.show("test", buttons: buttons, focus: :abort)).to eq(:abort)
     end
   end
 end
