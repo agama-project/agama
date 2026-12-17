@@ -3,6 +3,9 @@ export default {
     "plural-forms": (n) => n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2,
     "language": "ru"
   },
+  " (updated)": [
+    ""
+  ],
   "\"%s\"": [
     "«%s»"
   ],
@@ -37,9 +40,6 @@ export default {
     "%1$s и [ещё %2$d]",
     "%1$s и [ещё %2$d]",
     "%1$s и [ещё %2$d]"
-  ],
-  "%1$s at %2$s": [
-    "%1$s на %2$s"
   ],
   "%1$s keyboard - %2$s timezone": [
     "Клавиатура: %1$s - Часовой пояс: %2$s"
@@ -135,9 +135,6 @@ export default {
   "%s (keep data)": [
     "%s (сохранить данные)"
   ],
-  "%s - %s": [
-    "%s - %s"
-  ],
   "%s Gb/s": [
     "%s Гбит/с"
   ],
@@ -170,6 +167,9 @@ export default {
   ],
   "%s entries": [
     "Записи %s"
+  ],
+  "%s file system: [it will be deleted and its data lost].": [
+    ""
   ],
   "%s has been registered with below information.": [
     "Регистрация %s была выполнена с указанной ниже информацией."
@@ -211,11 +211,6 @@ export default {
     "%s будут созданы как логические тома",
     "%s будут созданы как логические тома"
   ],
-  "%s will be created as a partition": [
-    "%s будет создан как раздел",
-    "%s будут созданы как разделы",
-    "%s будут созданы как разделы"
-  ],
   "%s will still contain the configured LVM groups and any partition needed to boot": [
     "Диск %s по-прежнему будет содержать настроенные группы LVM и все разделы, необходимые для загрузки"
   ],
@@ -244,37 +239,6 @@ export default {
   ],
   "802.1ad": [
     "802.1ad"
-  ],
-  "A file system will be used for the whole device": [
-    "Файловая система будет использована для всего устройства"
-  ],
-  "A logical volume may be deleted": [
-    "Логический том может быть удалён"
-  ],
-  "A logical volume may be shrunk": [
-    "Логический том может быть уменьшен"
-  ],
-  "A logical volume will be deleted": [
-    "Логический том будет удалён"
-  ],
-  "A new logical volume will be created for %s": [
-    "Для %s будет создан новый логический том",
-    "Для %s будут созданы новые логические тома",
-    "Для %s будут созданы новые логические тома"
-  ],
-  "A new partition will be created for %s": [
-    "Для %s будет создан новый раздел",
-    "Для %s будут созданы новые разделы",
-    "Для %s будут созданы новые разделы"
-  ],
-  "A partition may be deleted": [
-    "Раздел может быть удален"
-  ],
-  "A partition may be shrunk": [
-    "Раздел может быть уменьшен"
-  ],
-  "A partition will be deleted": [
-    "Раздел будет удален"
   ],
   "Accept": [
     "Подтвердить"
@@ -332,9 +296,6 @@ export default {
   "Add LVM volume group": [
     "Добавить группу томов LVM"
   ],
-  "Add a partition or mount an existing one": [
-    "Добавьте раздел или смонтируйте существующий"
-  ],
   "Add connection": [
     "Добавить подключение"
   ],
@@ -343,12 +304,6 @@ export default {
   ],
   "Add logical volume": [
     "Добавить логический том"
-  ],
-  "Add or use logical volume": [
-    "Добавить или использовать логический том"
-  ],
-  "Add or use partition": [
-    "Добавить или использовать раздел"
   ],
   "Additional CHAP authentication performed by the initiator": [
     "Дополнительная аутентификация CHAP, выполняемая инициатором"
@@ -365,9 +320,6 @@ export default {
   "Address and gateway assigned from the network": [
     "Адрес и шлюз назначаются из сети"
   ],
-  "Adjust the settings below to make the new system fit into the available space.": [
-    "Измените приведенные ниже параметры, чтобы новая система вписалась в свободное пространство."
-  ],
   "Administrator account": [
     "Учётная запись администратора"
   ],
@@ -376,12 +328,6 @@ export default {
   ],
   "All background tasks completed": [
     "Все фоновые задачи завершены"
-  ],
-  "All content not configured to be mounted will be deleted": [
-    "Всё содержимое, не настроенное на монтирование, будет удалено"
-  ],
-  "All content will be deleted": [
-    "Все содержимое будет удалено"
   ],
   "All fields are required.": [
     "Все поля обязательны для заполнения."
@@ -398,42 +344,39 @@ export default {
   "All values removed.": [
     "Все значения удалены."
   ],
-  "Allow shrinking": [
-    "Разрешить уменьшение"
-  ],
   "Already using all available devices": [
     "Уже используются все доступные устройства"
   ],
   "Already using all available disks": [
     "Уже используются все доступные диски"
   ],
-  "An existing logical volume will be used for %s": [
-    "Для %s будет использован существующий логический том",
-    "Для %s будут использованы существующие логические тома",
-    "Для %s будут использованы существующие логические тома"
-  ],
-  "An existing partition will be used for %s": [
-    "Для %s будет использован существующий раздел",
-    "Для %s будут использованы существующие разделы",
-    "Для %s будут использованы существующие разделы"
-  ],
   "Any existing data on %s will be destroyed when installation begins.": [
     "Все существующие данные на %s будут уничтожены при начале установки."
-  ],
-  "Any existing logical volume will be removed and all data in the volume group will be lost.": [
-    "Любой существующий логический том будет удалён, и все данные в группе томов будут потеряны."
-  ],
-  "Any existing partition will be removed and all data in the disk will be lost.": [
-    "Все существующие разделы будут удалены, а все данные на диске будут потеряны."
-  ],
-  "Any partition needed to boot will be configured.": [
-    "Все разделы, необходимые для загрузки, будут настроены."
   ],
   "Appearance": [
     "Внешний вид"
   ],
+  "Applying the configuration will take [%d action] during final installation, [with potential data loss].": [
+    "",
+    "",
+    ""
+  ],
+  "Applying the configuration will take [%d action] during final installation, with no expected data loss.": [
+    "",
+    "",
+    ""
+  ],
   "As required by the logical volumes": [
     "В соответствии с требованиями логических томов"
+  ],
+  "Assign %1$s to %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the RAID %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the disk %2$s instead": [
+    ""
   ],
   "At least one DNS search domain is required": [
     "Требуется хотя бы один домен поиска DNS"
@@ -458,12 +401,6 @@ export default {
   ],
   "At least one bridge port is required": [
     "Требуется хотя бы один порт моста"
-  ],
-  "At least one logical volume will be deleted": [
-    "Будет удалён как минимум один логический том"
-  ],
-  "At least one partition will be deleted": [
-    "По крайней мере один раздел будет удален"
   ],
   "Authentication": [
     "Аутентификация"
@@ -504,8 +441,14 @@ export default {
   "Bcachefs": [
     "Bcachefs"
   ],
-  "Before %s": [
-    "До %s"
+  "Bear in mind that using Btrfs snapshots results in a bigger auto-calculated size of the partition for %s.": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for '%s' is influenced by the amount of RAM in the system": [
+    ""
   ],
   "Below %s devices are offline and cannot be formatted.": [
     "%s устр. находятся в офлайн-режиме и не могут быть отформатированы."
@@ -533,6 +476,9 @@ export default {
   ],
   "Bond ports": [
     "Порты Bond"
+  ],
+  "Boot disk: [auto]": [
+    ""
   ],
   "Boot options": [
     "Параметры загрузки"
@@ -618,13 +564,13 @@ export default {
   "Change Language": [
     "Изменить язык"
   ],
+  "Change boot options": [
+    "Изменение параметров загрузки"
+  ],
   "Change desktop": [
     "Изменить рабочий стол",
     "Изменить рабочие столы",
     "Изменить рабочие столы"
-  ],
-  "Change device menu": [
-    "Меню изменения устройства"
   ],
   "Change filters and try again.": [
     "Измените фильтры и попробуйте снова."
@@ -644,38 +590,23 @@ export default {
   "Change product or mode": [
     "Изменить продукт или режим"
   ],
-  "Change the device to configure": [
-    "Измените устройство для настройки"
-  ],
-  "Change the device to create %s": [
-    "Измените устройство для создания %s"
-  ],
-  "Change the device to format as %s": [
-    "Измените устройство для форматирования как %s"
-  ],
-  "Change the device to install the system": [
-    "Измените устройство для установки системы"
-  ],
-  "Change the file system or mount point": [
-    "Изменить файловую систему или точку монтирования"
+  "Change the partitions or adjust its size limits.": [
+    ""
   ],
   "Change to %s": [
     "Изменить на %s"
   ],
-  "Change volume group menu": [
-    "Изменить меню группы томов"
-  ],
   "Changes could not be applied": [
     "Не удалось применить изменения"
   ],
-  "Changes in these settings will immediately update the 'Result' section below.": [
-    "Изменения этих настроек немедленно обновят секцию «Результат» ниже."
-  ],
-  "Changes successfully applied": [
-    "Изменения успешно применены"
+  "Changing the partitions or adjusting its size limits.": [
+    ""
   ],
   "Changing the product will reset your current settings.": [
     "Изменение продукта приведёт к сбросу текущих настроек."
+  ],
+  "Changing the way the partitions are distributed on the different disks.": [
+    ""
   ],
   "Channel": [
     "Канал"
@@ -770,6 +701,9 @@ export default {
   "Configure the Network Time Protocol (NTP) servers used to set the system date and time.": [
     "Настройте серверы Network Time Protocol (NTP), используемые для установки системных даты и времени."
   ],
+  "Configure whether to delete or shrink partitions": [
+    ""
+  ],
   "Configure zFCP": [
     "Настроить zFCP"
   ],
@@ -841,6 +775,9 @@ export default {
   "Connection not found or lost": [
     "Подключение не найдено или потеряно"
   ],
+  "Consider adjusting one or several of the following aspects.": [
+    ""
+  ],
   "Content": [
     "Содержимое"
   ],
@@ -861,9 +798,6 @@ export default {
   ],
   "Could not log in": [
     "Не удалось войти"
-  ],
-  "Create LVM volume group %s": [
-    "Создать группу томов LVM %s"
   ],
   "Create LVM volume group on %s": [
     "Создать группу томов LVM на %s"
@@ -886,23 +820,23 @@ export default {
   "Current": [
     "Текущий"
   ],
-  "Current %s": [
-    "Текущий %s"
-  ],
   "Current content": [
     "Текущее содержимое"
-  ],
-  "Current logical volumes will be kept": [
-    "Текущие логические тома будут сохранены"
-  ],
-  "Current partitions will be kept": [
-    "Текущие разделы будут сохранены"
   ],
   "Current selection": [
     "Текущий выбор"
   ],
   "Custom": [
     "По-своему"
+  ],
+  "Customize how the disk will be used": [
+    ""
+  ],
+  "Customize how the system will use this disk, any current content may be affected.": [
+    ""
+  ],
+  "Customize how this disk will be used, existing partitions can be deleted or reduced to make space for the new system or can be used by it.": [
+    ""
   ],
   "DASD": [
     "DASD"
@@ -937,6 +871,12 @@ export default {
   "Data collection may take a while. The download will start automatically once the file is ready.": [
     "Сбор данных может занять некоторое время. Загрузка начнётся автоматически, когда файл будет готов."
   ],
+  "Data will be kept, up to %s may be freed for new logical volumes.": [
+    ""
+  ],
+  "Data will be kept, up to %s may be freed for new partitions.": [
+    ""
+  ],
   "Deactivate": [
     "Деактивировать"
   ],
@@ -970,11 +910,14 @@ export default {
   "Define more file system settings": [
     "Определить дополнительные настройки файловой системы"
   ],
+  "Define some partitions to be created, mounted or formatted during instalation, or set the device to be formatted with no partitions.": [
+    ""
+  ],
+  "Define the logical volumes, existing volumes can be deleted or reduced to make space for the new system or can be used by it.": [
+    ""
+  ],
   "Delete": [
     "Удалить"
-  ],
-  "Delete current content": [
-    "Удалить текущее содержимое"
   ],
   "Delete existing data and install %s?": [
     "Удалить существующие данные и установить %s?"
@@ -996,9 +939,6 @@ export default {
   ],
   "Device": [
     "Устройство"
-  ],
-  "Device %s menu": [
-    "Меню устройства %s"
   ],
   "Device MAC address": [
     "MAC-адрес устройства"
@@ -1144,14 +1084,8 @@ export default {
   "Edit connection settings": [
     "Изменить настройки подключения"
   ],
-  "Edit volume group": [
-    "Изменить группу томов"
-  ],
   "Email": [
     "Электронная почта"
-  ],
-  "Empty LVM volume group %s": [
-    "Очистить группу томов LVM %s"
   ],
   "Enable mutual verification": [
     "Включить взаимную проверку"
@@ -1165,23 +1099,11 @@ export default {
   "Encapsulation protocol": [
     "Протокол инкапсуляции"
   ],
-  "Encrypt the system": [
-    "Зашифровать систему"
+  "Encrypt the information, the password will be requested on each boot": [
+    ""
   ],
   "Encryption": [
     "Шифрование"
-  ],
-  "Encryption is disabled": [
-    "Шифрование отключено"
-  ],
-  "Encryption is enabled": [
-    "Шифрование включено"
-  ],
-  "Encryption is enabled using TPM unlocking": [
-    "Шифрование используется с помощью разблокировки TPM"
-  ],
-  "Encryption settings": [
-    "Настройки шифрования"
   ],
   "Enter": [
     "Enter"
@@ -1301,12 +1223,6 @@ export default {
   "Final layout": [
     "Окончательный вариант"
   ],
-  "Final structure of the system after installation.": [
-    "Окончательная структура системы после установки."
-  ],
-  "Find space in %s": [
-    "Найти пространство в %s"
-  ],
   "Fix invalid settings before starting the installation.": [
     "Исправьте недействительные настройки перед запуском установки."
   ],
@@ -1322,23 +1238,14 @@ export default {
   "Format": [
     "Формат"
   ],
-  "Format RAID %s": [
-    "Отформатировать RAID-массив %s"
-  ],
   "Format device %s": [
     "Отформатировать устройство %s"
-  ],
-  "Format disk %s": [
-    "Форматировать диск %s"
   ],
   "Format now": [
     "Отформатировать"
   ],
   "Format selected devices?": [
     "Отформатировать выбранные устройства?"
-  ],
-  "Format the whole device or mount an existing file system": [
-    "Отформатируйте всё устройство или смонтируйте существующую файловую систему"
   ],
   "Formatted": [
     "Отформатированный"
@@ -1352,9 +1259,6 @@ export default {
   "Forward delay must be between 4 and 30 seconds": [
     "Задержка пересылки должна быть от 4 до 30 секунд"
   ],
-  "Full Disk Encryption (FDE) allows to protect the information stored at the new file systems, including data, programs, and system files.": [
-    "Полнодисковое шифрование (FDE) позволяет защитить информацию, хранящуюся на новых файловых системах, включая данные, программы и системные файлы."
-  ],
   "Full name": [
     "Полное имя"
   ],
@@ -1363,9 +1267,6 @@ export default {
   ],
   "Gateway": [
     "Шлюз"
-  ],
-  "Go to [installation] summary.": [
-    "Перейти к сводке [установки]."
   ],
   "Go to iSCSI": [
     "Перейти к iSCSI"
@@ -1485,6 +1386,26 @@ export default {
     "Включает %1$d дополнительных шаблона. Требуется %2$s",
     "Включает %1$d дополнительных шаблонов. Требуется %2$s"
   ],
+  "Includes a non-destructive reduction of %1$d partition and logical volume affecting %2$s.": [
+    "",
+    "",
+    ""
+  ],
+  "Includes a non-destructive reduction of %d logical volume.": [
+    "",
+    "",
+    ""
+  ],
+  "Includes a non-destructive reduction of %d partition and logical volume.": [
+    "",
+    "",
+    ""
+  ],
+  "Includes a non-destructive reduction of %d partition.": [
+    "",
+    "",
+    ""
+  ],
   "Increase font size": [
     "Увеличить размер шрифта"
   ],
@@ -1518,9 +1439,6 @@ export default {
   "Installation complete": [
     "Установка завершена"
   ],
-  "Installation devices": [
-    "Устройства для установки"
-  ],
   "Installation failed": [
     "Сбой установки"
   ],
@@ -1544,6 +1462,9 @@ export default {
   ],
   "Installing a broken package affects system stability and is a big security risk!": [
     "Установка повреждённого пакета влияет на стабильность системы и представляет собой большой риск для безопасности!"
+  ],
+  "Installing into another disk or distributing the partitions over several disks.": [
+    ""
   ],
   "Interface": [
     "Интерфейс"
@@ -1622,15 +1543,6 @@ export default {
   ],
   "It is chosen for the LVM group '%s'": [
     "Он выбран для группы LVM «%s»"
-  ],
-  "It is not possible to allocate space for %s.": [
-    "Невозможно выделить пространство для %s."
-  ],
-  "It is not possible to allocate space for the boot partition and for %s.": [
-    "Невозможно выделить пространство для загрузочного раздела и для %s."
-  ],
-  "It is not possible to install the system with the current configuration. Adjust the settings below.": [
-    "Невозможно установить систему с текущей конфигурацией. Измените приведенные ниже настройки."
   ],
   "It is offline and must be activated before formatting it.": [
     "Устройство офлайн, перед форматированием его необходимо активировать."
@@ -1749,21 +1661,6 @@ export default {
   "Logical volumes": [
     "Логические тома"
   ],
-  "Logical volumes for %s": [
-    "Логические тома для %s"
-  ],
-  "Logical volumes that are not reused will be removed and that data will be lost.": [
-    "Логические тома, которые не используются повторно, будут удалены, и данные будут потеряны."
-  ],
-  "Logical volumes that are not reused will be resized as needed.": [
-    "Логические тома, которые не используются повторно, будут изменены по мере необходимости."
-  ],
-  "Logical volumes that are not reused would be resized if needed.": [
-    "Логические тома, которые не используются повторно, будут изменены при необходимости."
-  ],
-  "Logical volumes will be used and created for %s": [
-    "Логические тома будут использоваться и создаваться для %s"
-  ],
   "Login": [
     "Вход"
   ],
@@ -1836,8 +1733,8 @@ export default {
   "Model": [
     "Модель"
   ],
-  "Modify settings and physical volumes": [
-    "Изменение настроек и физических томов"
+  "Modify how the partition is used": [
+    ""
   ],
   "More": [
     "Ещё"
@@ -1853,28 +1750,6 @@ export default {
   ],
   "More storage options": [
     "Дополнительные параметры хранилища"
-  ],
-  "Moreover, the following partition will be created.": [
-    "Кроме того, будет создан следующий раздел.",
-    "Кроме того, будут созданы следующие разделы.",
-    "Кроме того, будут созданы следующие разделы."
-  ],
-  "Moreover, the following partition will be mounted.": [
-    "Кроме того, будет смонтирован следующий раздел.",
-    "Кроме того, будут смонтированы следующие разделы.",
-    "Кроме того, будут смонтированы следующие разделы."
-  ],
-  "Moreover, the following partitions will be created or mounted": [
-    "Кроме того, будут созданы или смонтированы следующие разделы"
-  ],
-  "Mount Point": [
-    "Точка монтирования"
-  ],
-  "Mount RAID %s": [
-    "Монтировать RAID-массив %s"
-  ],
-  "Mount disk %s": [
-    "Монтировать диск %s"
   ],
   "Mount options": [
     "Параметры монтирования"
@@ -1899,6 +1774,9 @@ export default {
   ],
   "Must be smaller than maximum size": [
     "Должно быть меньше максимального размера"
+  ],
+  "Must not be empty.": [
+    ""
   ],
   "NFS": [
     "NFS"
@@ -1951,6 +1829,12 @@ export default {
   "New partition. There are no available existing partitions on %s.": [
     "Новый раздел. Нет доступных существующих разделов на %s."
   ],
+  "New partitions may be added as LVM physical volumes for %s.": [
+    ""
+  ],
+  "Newly created": [
+    ""
+  ],
   "No": [
     "Нет"
   ],
@@ -1972,17 +1856,8 @@ export default {
   "No Wi-Fi networks were found": [
     "Сети WiFi не найдены"
   ],
-  "No additional logical volumes will be created": [
-    "Дополнительные логические тома не будут созданы"
-  ],
-  "No additional partitions will be created": [
-    "Дополнительные разделы не будут созданы"
-  ],
   "No additional patterns available": [
     "Нет дополнительных шаблонов"
-  ],
-  "No changes to apply": [
-    "Нет изменений для применения"
   ],
   "No connections match filters": [
     "Нет подключений, соответствующих фильтрам"
@@ -2010,9 +1885,6 @@ export default {
   ],
   "No devices available": [
     "Нет доступных устройств"
-  ],
-  "No devices configured yet": [
-    "Устройства ещё не настроены"
   ],
   "No devices found": [
     "Устройства не найдены"
@@ -2043,9 +1915,6 @@ export default {
   ],
   "No options match.": [
     "Нет подходящих параметров."
-  ],
-  "No partitions will be automatically configured for booting.": [
-    "Ни один раздел не будет автоматически настроен для загрузки."
   ],
   "No partitions will be automatically configured for booting. Use with caution.": [
     "Ни один раздел не будет автоматически настроен для загрузки. Используйте с осторожностью."
@@ -2131,6 +2000,9 @@ export default {
   "Not used by this bridge": [
     "Не используется этим мостом"
   ],
+  "Nothing yet (skipped)": [
+    ""
+  ],
   "Numeric identifier (0–4094)": [
     "Числовой идентификатор (0–4094)"
   ],
@@ -2143,17 +2015,8 @@ export default {
   "Once a product is selected, its language and region settings may offer more options to choose from.": [
     "После выбора продукта его настройки языка и региона могут предложить больше вариантов на выбор."
   ],
-  "Only reused logical volumes and space not assigned to any logical volume will be used.": [
-    "Будут использоваться только повторно используемые логические тома и пространство, не назначенное ни одному логическому тому."
-  ],
-  "Only reused logical volumes will be used.": [
-    "Будут использоваться только повторно используемые логические тома."
-  ],
-  "Only reused partitions and space not assigned to any partition will be used.": [
-    "Будут использоваться только повторно используемые разделы и пространство, не назначенное ни одному разделу."
-  ],
-  "Only reused partitions will be used.": [
-    "Будут использоваться только повторно используемые разделы."
+  "Only the currently available space will be used for new partitions.": [
+    ""
   ],
   "Open terminal": [
     "Открыть терминал"
@@ -2161,17 +2024,14 @@ export default {
   "Opens a dialog": [
     "Открывает диалог"
   ],
-  "Options for partition %s": [
-    "Параметры для раздела %s"
-  ],
   "Parent device": [
     "Родительское устройство"
   ],
+  "Part of a RAID: [the whole RAID %s will be deleted and its data lost].": [
+    ""
+  ],
   "Partition": [
     "Раздел"
-  ],
-  "Partition %s": [
-    "Раздел %s"
   ],
   "Partition Info": [
     "Информация о разделе"
@@ -2179,26 +2039,11 @@ export default {
   "Partition could not be configured": [
     "Не удалось настроить раздел"
   ],
-  "Partitions": [
-    "Разделы"
-  ],
   "Partitions needed for booting will also be adapted": [
     "Разделы, необходимые для загрузки, также будут адаптированы"
   ],
   "Partitions needed for booting will remain at %s": [
     "Разделы, необходимые для загрузки, останутся в %s"
-  ],
-  "Partitions that are not reused will be removed and that data will be lost.": [
-    "Разделы, которые не используются повторно, будут удалены, а данные потеряны."
-  ],
-  "Partitions that are not reused will be resized as needed.": [
-    "Разделы, которые не используются повторно, будут изменены в размере по мере необходимости."
-  ],
-  "Partitions that are not reused would be resized if needed.": [
-    "Разделы, которые не используются повторно, при необходимости будут изменены в размерах."
-  ],
-  "Partitions to boot will be set up if needed at %s.": [
-    "Разделы для загрузки будут настроены при необходимости на %s."
   ],
   "Partitions to boot will be set up if needed at the following device.": [
     "При необходимости разделы для загрузки будут созданы на следующем устройстве."
@@ -2208,12 +2053,6 @@ export default {
   ],
   "Partitions to boot will be set up if needed at the installation disk. Currently %1$s, based on the location of the %2$s file system.": [
     "Разделы для загрузки будут настроены при необходимости на установочном диске. В настоящее время %1$s, исходя из расположения файловой системы %2$s."
-  ],
-  "Partitions to host \"system\" will be created if needed.": [
-    "При необходимости будут созданы разделы для размещения «system»."
-  ],
-  "Partitions will be used and created for %s": [
-    "Разделы будут использоваться и создаваться для %s"
   ],
   "Password": [
     "Пароль"
@@ -2230,9 +2069,6 @@ export default {
   "Password input": [
     "Ввод пароля"
   ],
-  "Password is empty.": [
-    "Пароль пуст."
-  ],
   "Password is required": [
     "Требуется пароль"
   ],
@@ -2244,6 +2080,9 @@ export default {
   ],
   "Paste or enter one or more public SSH keys (e.g. ssh-ed25519 AAAA...)": [
     "Вставьте или введите один или несколько открытых SSH-ключей (например, ssh-ed25519 AAAA...)"
+  ],
+  "Path": [
+    ""
   ],
   "Patterns selection": [
     "Выбор шаблонов"
@@ -2278,6 +2117,12 @@ export default {
   "Press %1$s or %2$s to type here, or %3$s to move on.": [
     "Нажмите %1$s или %2$s, чтобы ввести текст здесь, или %3$s, чтобы продолжить."
   ],
+  "Preview result": [
+    ""
+  ],
+  "Preview result…": [
+    ""
+  ],
   "Priority": [
     "Приоритет"
   ],
@@ -2292,6 +2137,9 @@ export default {
   ],
   "Product not found": [
     "Продукт не найден"
+  ],
+  "Properties": [
+    ""
   ],
   "Protection for the information stored at the new file systems, including data, programs, and system files.": [
     "Защита информации, хранящейся в новых файловых системах, включая данные, программы и системные файлы."
@@ -2328,6 +2176,9 @@ export default {
   ],
   "RAID": [
     "RAID"
+  ],
+  "RAID member": [
+    ""
   ],
   "Range": [
     "Диапазон"
@@ -2401,6 +2252,9 @@ export default {
   "Remove %s": [
     "Удалить %s"
   ],
+  "Remove all data": [
+    ""
+  ],
   "Remove the configuration for this disk": [
     "Удалить конфигурацию для этого диска"
   ],
@@ -2434,20 +2288,8 @@ export default {
   "Restore terminal": [
     "Восстановить терминал"
   ],
-  "Result": [
-    "Результат"
-  ],
-  "Result of applying the configuration described at the 'Settings' section above.": [
-    "Результат применения конфигурации, описанной в секции «Настройки» выше."
-  ],
   "Retrieving error details": [
     "Получение сведений об ошибке"
-  ],
-  "Reused logical volumes will not be shrunk": [
-    "Повторно используемые логические тома не будут уменьшены"
-  ],
-  "Reused partitions will not be shrunk": [
-    "Повторно используемые разделы не будут уменьшены"
   ],
   "Root account": [
     "Учётная запись root"
@@ -2574,9 +2416,6 @@ export default {
   "Select one or more to extend the system.": [
     "Выберите один или несколько шаблонов для расширения системы."
   ],
-  "Select or enter a mount point that is not already assigned to another device": [
-    "Выберите или введите точку монтирования, которая еще не назначена другому устройству"
-  ],
   "Select or enter a valid mount point": [
     "Выберите или введите правильную точку монтирования"
   ],
@@ -2592,23 +2431,8 @@ export default {
   "Select the zFCP controllers to activate:": [
     "Выберите контроллеры zFCP для активации:"
   ],
-  "Select what to do with each logical volume in order to find space for allocating the new system.": [
-    "Выберите, что делать с каждым логическим томом, чтобы найти место для размещения новой системы."
-  ],
-  "Select what to do with each logical volume.": [
-    "Выберите, что делать с каждым логическим томом."
-  ],
-  "Select what to do with each partition in order to find space for allocating the new system.": [
-    "Выберите, что нужно сделать с каждым разделом, чтобы найти место для размещения новой системы."
-  ],
-  "Select what to do with each partition.": [
-    "Выберите, что делать с каждым разделом."
-  ],
   "Selected disk cannot be changed": [
     "Выбранный диск не может быть изменен"
-  ],
-  "Selected volume group cannot be changed": [
-    "Выбранная группа томов не может быть изменена"
   ],
   "Server URL": [
     "URL сервера"
@@ -2643,14 +2467,11 @@ export default {
   "Sets up both and use either to log in": [
     "Настраивает оба способа и позволяет использовать любой для входа"
   ],
+  "Setting up the system boot": [
+    ""
+  ],
   "Settings": [
     "Настройки"
-  ],
-  "Several logical volumes will be deleted": [
-    "Будет удалено несколько логических томов"
-  ],
-  "Several partitions will be deleted": [
-    "Несколько разделов будут удалены"
   ],
   "Shift": [
     "Shift"
@@ -2666,8 +2487,8 @@ export default {
   "Show configuration": [
     "Показать конфигурацию"
   ],
-  "Show information about %s": [
-    "Показать сведения о %s"
+  "Show details about the failed storage calculation.": [
+    ""
   ],
   "Show less": [
     "Свернуть"
@@ -2687,11 +2508,11 @@ export default {
   "Showing all %d values.": [
     "Показаны все значения: %d."
   ],
-  "Shrink existing logical volumes": [
-    "Уменьшить существующие логические тома"
+  "Shrink if needed": [
+    ""
   ],
-  "Shrink existing partitions": [
-    "Уменьшение существующих разделов"
+  "Shrunk from %s": [
+    ""
   ],
   "Shut down": [
     "Выключить"
@@ -2738,23 +2559,8 @@ export default {
   "Some existing logical volumes may be shrunk": [
     "Некоторые существующие логические тома могут быть уменьшены"
   ],
-  "Some existing partitions may be shrunk": [
-    "Некоторые существующие разделы могут быть уменьшены"
-  ],
-  "Some logical volumes may be deleted": [
-    "Некоторые логические тома могут быть удалены"
-  ],
-  "Some logical volumes may be shrunk": [
-    "Некоторые логические тома могут быть уменьшены"
-  ],
   "Some of the elements in your AutoYaST profile are not supported.": [
     "Некоторые элементы в профиле AutoYaST не поддерживаются."
-  ],
-  "Some partitions may be deleted": [
-    "Некоторые разделы могут быть удалены"
-  ],
-  "Some partitions may be shrunk": [
-    "Некоторые разделы могут быть уменьшены"
   ],
   "Something went wrong": [
     "Что-то пошло не так"
@@ -2806,11 +2612,11 @@ export default {
   "Step %1$d of %2$d": [
     "Шаг %1$d из %2$d"
   ],
+  "Stop using": [
+    ""
+  ],
   "Storage": [
     "Хранилище"
-  ],
-  "Structure of the new system, including disks to use and additional devices like LVM volume groups.": [
-    "Структура новой системы, включая используемые диски и дополнительные устройства, такие как группы томов LVM."
   ],
   "Swap": [
     "Swap"
@@ -2840,9 +2646,6 @@ export default {
   "System will have no network connections": [
     "Установленная система не будет иметь сетевых подключений"
   ],
-  "TPM sealing requires the new system to be booted directly on its first run.": [
-    "Запечатывание TPM требует загрузки новой системы напрямую при первом запуске."
-  ],
   "TPM sealing requires the new system to be booted directly.": [
     "Запечатывание TPM требует прямой загрузки новой системы."
   ],
@@ -2858,9 +2661,6 @@ export default {
   "Target not found": [
     "Цель не найдена"
   ],
-  "Temporary name that may change after reboot or network changes": [
-    "Временное имя, которое может измениться после перезагрузки или изменения сетевых настроек"
-  ],
   "Terminal": [
     "Терминал"
   ],
@@ -2870,16 +2670,14 @@ export default {
   "The LVM group '%1$s' will remain at %2$s": [
     "Группа LVM „%1$s“ останется на диске %2$s"
   ],
+  "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
+    ""
+  ],
   "The [language and region] settings for the product may offer more options to choose from.": [
     "Настройки [языка и региона] для продукта могут предлагать больше вариантов на выбор."
   ],
   "The configuration is read-only.": [
     "Конфигурация доступна только для чтения."
-  ],
-  "The configuration must be adapted to address the following issue:": [
-    "Конфигурация должна быть адаптирована для решения следующей проблемы:",
-    "Конфигурация должна быть адаптирована для решения следующих проблем:",
-    "Конфигурация должна быть адаптирована для решения следующих проблем:"
   ],
   "The configured LVM groups will remain at %s": [
     "Настроенные группы LVM останутся на диске %s"
@@ -2899,46 +2697,13 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "Текущая конфигурация будет отброшена для применения настроек по умолчанию нового продукта."
   ],
-  "The current file system will be mounted at %s": [
-    "Текущая файловая система будет смонтирована по пути %s"
-  ],
   "The current storage configuration has the following issue:": [
     "Текущая конфигурация хранилища имеет следующую проблему:",
     "Текущая конфигурация хранилища имеет следующие проблемы:",
     "Текущая конфигурация хранилища имеет следующие проблемы:"
   ],
-  "The data is kept, but the current logical volumes will be resized as needed.": [
-    "Данные сохраняются, но текущие логические тома будут изменены по мере необходимости."
-  ],
-  "The data is kept, but the current partitions will be resized as needed.": [
-    "Данные сохраняются, но размер текущих разделов будет изменен по мере необходимости."
-  ],
-  "The data is kept. Only the space not assigned to any logical volume will be used.": [
-    "Данные сохраняются. Будет использовано только пространство, не назначенное ни одному логическому тому."
-  ],
-  "The data is kept. Only the space not assigned to any partition will be used.": [
-    "Данные сохраняются. Будет использовано только пространство, не отведенное для какого-либо раздела."
-  ],
-  "The device cannot be shrunk:": [
-    "Устройство не может быть сокращено:"
-  ],
   "The device does not exist or is no longer available.": [
     "Устройство не существует или больше недоступно."
-  ],
-  "The device will be formatted": [
-    "Устройство будет отформатировано"
-  ],
-  "The device will be formatted as %1$s and mounted at %2$s": [
-    "Устройство будет отформатировано как %1$s и смонтировано по пути %2$s"
-  ],
-  "The device will be mounted": [
-    "Устройство будет смонтировано"
-  ],
-  "The device will be mounted at %s.": [
-    "Устройство будет смонтировано как %s."
-  ],
-  "The device will be used by the new system.": [
-    "Это устройство будет использоваться новой системой."
   ],
   "The disk is used for LVM": [
     "Диск используется для LVM"
@@ -2964,27 +2729,6 @@ export default {
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Последний шаг по настройке Доверенного платформенного модуля (TPM) на автоматическое открытие зашифрованных устройств будет выполнен во время первой загрузки новой системы. Чтобы это сработало, машина должна загрузиться непосредственно в новый загрузчик."
   ],
-  "The following actions will be performed in the system during installation.": [
-    "В процессе установки в системе будут выполнены следующие действия."
-  ],
-  "The following logical volume will be created": [
-    "Будет создан следующий логический том",
-    "Будут созданы следующие логические тома",
-    "Будут созданы следующие логические тома"
-  ],
-  "The following partition will be created.": [
-    "Будет создан следующий раздел.",
-    "Будут созданы следующие разделы.",
-    "Будут созданы следующие разделы."
-  ],
-  "The following partition will be mounted.": [
-    "Будет смонтирован следующий раздел.",
-    "Будут смонтированы следующие разделы.",
-    "Будут смонтированы следующие разделы."
-  ],
-  "The following partitions will be created or mounted": [
-    "Будут созданы или смонтированы следующие разделы"
-  ],
   "The initiator name cannot be blank": [
     "Имя инициатора не может быть пустым"
   ],
@@ -3008,8 +2752,11 @@ export default {
   "The password is weak": [
     "Слабый пароль"
   ],
-  "The password will not be needed to boot and access the data if the TPM can verify the integrity of the system.": [
-    "Пароль не потребуется для загрузки и доступа к данным, если TPM может проверить целостность системы."
+  "The password will be requested only if TPM unlocking fails.": [
+    ""
+  ],
+  "The planned changes are different since you last reviewed them.": [
+    ""
   ],
   "The product is already registered. Hostname changes will not affect the hostname stored at the registration server.": [
     "Продукт уже зарегистрирован. Изменения имени хоста не повлияют на имя хоста, сохранённое на сервере регистрации."
@@ -3017,11 +2764,11 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Продукт не найден в репозиториях, поэтому невозможно продолжить установку."
   ],
+  "The size of some existing volumes may be reduced, keeping their data.": [
+    ""
+  ],
   "The software selection could not be loaded.": [
     "Не удалось загрузить выбор программного обеспечения."
-  ],
-  "The storage configuration is valid (see result below) but uses elements not supported by this interface.": [
-    "Конфигурация хранилища правильна (см. результат ниже), но использует элементы, не поддерживаемые данным интерфейсом."
   ],
   "The storage configuration uses elements not supported by this interface.": [
     "В конфигурации хранилища используются элементы, не поддерживаемые данным интерфейсом."
@@ -3038,8 +2785,8 @@ export default {
   "The terminal requires a larger screen size": [
     "Для терминала требуется больший размер экрана"
   ],
-  "The whole device will be used for %s": [
-    "Всё устройство будет использовано для %s"
+  "Their data will be lost and their space will be freed.": [
+    ""
   ],
   "Then %1$s+%2$s+%3$s to move out.": [
     "Затем %1$s+%2$s+%3$s для выхода."
@@ -3058,16 +2805,6 @@ export default {
   ],
   "There are unsaved changes. If you leave now, your changes will be lost.": [
     "Есть несохранённые изменения. Если вы покинете страницу сейчас, изменения будут потеряны."
-  ],
-  "There is %d destructive action planned": [
-    "Планируется %d разрушительное действие",
-    "Планируется %d разрушительных действия",
-    "Планируется %d разрушительных действий"
-  ],
-  "There is %d destructive action planned affecting %s": [
-    "Планируется %d разрушительное действие, затрагивающие %s",
-    "Планируется %d разрушительных действия, затрагивающих %s",
-    "Планируется %d разрушительных действий, затрагивающих %s"
   ],
   "There is a deactivated zFCP controller.": [
     "Есть деактивированный контроллер zFCP."
@@ -3105,9 +2842,6 @@ export default {
   "This product does not provide desktop environments.": [
     "Этот продукт не предоставляет рабочих сред."
   ],
-  "This uses existing logical volumes at the volume group": [
-    "Это использует существующие логические тома в группе томов"
-  ],
   "This uses existing partitions at the disk": [
     "При этом используются существующие разделы на диске"
   ],
@@ -3129,6 +2863,9 @@ export default {
   "Tmpfs": [
     "Tmpfs"
   ],
+  "To boot the system, some existing partition may be used if possible and additional new partitions may be created.": [
+    ""
+  ],
   "To change that name, visit [system] section settings before registering.": [
     "Чтобы изменить это имя, посетите настройки раздела [system] перед регистрацией."
   ],
@@ -3146,6 +2883,9 @@ export default {
   ],
   "Try to deactivate again": [
     "Попробовать деактивировать снова"
+  ],
+  "Trying to find more space by configuring more partitions to be deleted or shrunk.": [
+    ""
   ],
   "Type": [
     "Тип"
@@ -3183,62 +2923,20 @@ export default {
   "Unused space": [
     "Неиспользуемое пространство"
   ],
-  "Up to %s can be recovered by shrinking the device.": [
-    "До %s можно освободить, сократив устройство."
+  "Up to %s may be freed": [
+    ""
   ],
   "Update available disks and activate crypt devices": [
     "Обновление доступных дисков и активация криптоустройств"
   ],
+  "Usage": [
+    "Использование"
+  ],
   "Use \"%s\"": [
     "Использовать «%s»"
   ],
-  "Use LVM volume group %s": [
-    "Использовать группу томов LVM %s"
-  ],
-  "Use RAID %s": [
-    "Использовать RAID-массив %s"
-  ],
-  "Use RAID %s for LVM and additional partitions": [
-    "Исп. RAID-массив %s для LVM и дополнительных разделов"
-  ],
-  "Use RAID %s for LVM, additional partitions and booting": [
-    "Исп. RAID-массив %s для LVM, дополнительных разделов и загрузки"
-  ],
-  "Use RAID %s for additional partitions": [
-    "Исп. RAID-массив %s для дополнительных разделов"
-  ],
-  "Use RAID %s for additional partitions and booting": [
-    "Исп. RAID-массив %s для дополнительных разделов и загрузки"
-  ],
-  "Use RAID %s to configure boot partitions": [
-    "Исп. RAID-массив %s для настройки загрузочных разделов"
-  ],
-  "Use RAID %s to host LVM": [
-    "Исп. RAID-массив %s для размещения LVM"
-  ],
-  "Use RAID %s to host LVM and boot": [
-    "Исп. RAID-массив %s для размещения LVM и загрузки"
-  ],
-  "Use RAID %s to install": [
-    "Исп. RAID-массив %s для установки"
-  ],
-  "Use RAID %s to install and boot": [
-    "Исп. RAID-массив %s для установки и загрузки"
-  ],
-  "Use RAID %s to install and host LVM": [
-    "Исп. RAID-массив %s для установки и размещения LVM"
-  ],
-  "Use RAID %s to install, host LVM and boot": [
-    "Исп. RAID-массив %s для установки, размещения LVM и загрузки"
-  ],
-  "Use actions below to set up your devices or click %s to start from scratch with the default configuration.": [
-    "Используйте приведенные ниже действия для настройки устройств или нажмите %s, чтобы начать с нуля с конфигурацией по умолчанию."
-  ],
   "Use all available space": [
     "Использовать всё доступное пространство"
-  ],
-  "Use available space": [
-    "Использовать свободное пространство"
   ],
   "Use current %s": [
     "Использовать текущий %s"
@@ -3252,47 +2950,14 @@ export default {
   "Use device %s": [
     "Исп. устройство %s"
   ],
-  "Use disk %s": [
-    "Использовать диск %s"
-  ],
-  "Use disk %s for LVM and additional partitions": [
-    "Исп. диск %s для LVM и дополнительных разделов"
-  ],
-  "Use disk %s for LVM, additional partitions and booting": [
-    "Исп. диск %s для LVM, дополнительных разделов и загрузки"
-  ],
-  "Use disk %s for additional partitions": [
-    "Исп. диск %s для дополнительных разделов"
-  ],
-  "Use disk %s for additional partitions and booting": [
-    "Исп. диск %s для дополнительных разделов и загрузки"
-  ],
-  "Use disk %s to configure boot partitions": [
-    "Исп. диск %s для настройки загрузочных разделов"
-  ],
-  "Use disk %s to host LVM": [
-    "Исп. диск %s для размещения LVM"
-  ],
-  "Use disk %s to host LVM and boot": [
-    "Исп. диск %s для размещения LVM и загрузки"
-  ],
-  "Use disk %s to install": [
-    "Исп. диск %s для установки"
-  ],
-  "Use disk %s to install and boot": [
-    "Исп. диск %s для установки и загрузки"
-  ],
-  "Use disk %s to install and host LVM": [
-    "Исп. диск %s для установки и размещения LVM"
-  ],
-  "Use disk %s to install, host LVM and boot": [
-    "Исп. диск %s для установки, размещения LVM и загрузки"
-  ],
   "Use for installation only": [
     "Исп. только при установке"
   ],
   "Use for the selected product too": [
     "Исп. также для выбранного продукта"
+  ],
+  "Use if needed": [
+    ""
   ],
   "Use product's default NTP servers": [
     "Использовать NTP-серверы продукта по умолчанию"
@@ -3305,15 +2970,6 @@ export default {
   ],
   "Use the 802.1ad protocol explicitly.": [
     "Использовать протокол 802.1ad явно."
-  ],
-  "Use the RAID without partitions": [
-    "Использовать RAID-массив без разделов"
-  ],
-  "Use the Trusted Platform Module (TPM) to decrypt automatically on each boot": [
-    "Используйте Доверенный платформенный модуль (TPM) для автоматического дешифрования при каждой загрузке"
-  ],
-  "Use the disk without partitions": [
-    "Использовать диск без разделов"
   ],
   "Use the system default (802.1Q).": [
     "Использовать системные настройки по умолчанию (802.1Q)."
@@ -3329,6 +2985,9 @@ export default {
   ],
   "Used by": [
     "Используется"
+  ],
+  "Used by the new system, keeping or deleting data.": [
+    ""
   ],
   "User name": [
     "Имя пользователя"
@@ -3401,23 +3060,11 @@ export default {
   "View license": [
     "Показать лицензию"
   ],
-  "Volume %s": [
-    "Том %s"
-  ],
-  "Volume group %s": [
-    "Группа томов %s"
-  ],
-  "Volume group %s menu": [
-    "Меню группы томов %s"
-  ],
   "Volume group '%s' already exists. Enter a different name.": [
     "Группа томов „%s“ уже существует. Введите другое имя."
   ],
   "Volume groups cannot be formatted": [
     "Группы томов не могут быть отформатированы"
-  ],
-  "Volumes %s": [
-    "Тома %s"
   ],
   "WPA & WPA2 Personal": [
     "WPA и WPA2 Personal"
@@ -3431,11 +3078,11 @@ export default {
   "Wait until current operations are completed.": [
     "Дождитесь завершения текущих операций."
   ],
-  "Waiting for information about storage configuration": [
-    "Ожидание информации о конфигурации хранилища"
-  ],
   "Waiting for proposal": [
     "Ожидание предложения"
+  ],
+  "What will happen": [
+    ""
   ],
   "When ready, click on the [install] button at the end of the page.": [
     "Когда будете готовы, нажмите кнопку [установить] в конце страницы."
@@ -3454,9 +3101,6 @@ export default {
   ],
   "Yes": [
     "Да"
-  ],
-  "You can proceed to install with the current settings or you may want to discard the configuration and start from scratch with a simple one.": [
-    "Вы можете продолжить установку с текущими настройками или отказаться от конфигурации и начать с нуля."
   ],
   "You can reboot the machine to log in to the new system.": [
     "Вы можете перезагрузить машину, чтобы войти в новую систему."
@@ -3479,6 +3123,91 @@ export default {
   "You will connect to a public network without encryption. Your data may not be secure.": [
     "Вы будете подключаться к общедоступной сети без шифрования. Ваши данные могут быть не защищены."
   ],
+  "[%1$d logical volume]: %2$d may be shrunk and %3$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d may be shrunk and %3$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d may be shrunk.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be formatted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d may be shrunk.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "",
+    "",
+    ""
+  ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] включён"
   ],
@@ -3500,11 +3229,11 @@ export default {
   "immutable Btrfs": [
     "неизменяемый Btrfs"
   ],
-  "reset to defaults": [
-    "сброс настроек по умолчанию"
-  ],
   "size for %s with the current settings": [
     "размер для %s с текущими настройками"
+  ],
+  "unrecognized": [
+    ""
   ],
   "zFCP": [
     "zFCP"

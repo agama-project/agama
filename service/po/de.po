@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 12:57+0000\n"
-"PO-Revision-Date: 2026-12-04 06:13+0000\n"
-"Last-Translator: Ettore Atalan <atalanttore@googlemail.com>\n"
+"POT-Creation-Date: 2026-12-11 14:58+0000\n"
+"PO-Revision-Date: 2026-12-11 21:11+0000\n"
+"Last-Translator: Gemineo <vistatec@gemineo.de>\n"
 "Language-Team: German <https://l10n.opensuse.org/projects/agama/agama-"
 "service-master/de/>\n"
 "Language: de\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #. Keep in sync with real Yast2::Popup
 #. at first construct agama question to display.
@@ -257,8 +257,7 @@ msgstr "Mindestens %s Geräte sind für %s erforderlich"
 #: service/lib/agama/storage/config_checkers/physical_volumes_encryption.rb:62
 #, perl-brace-format
 msgid "%{method} is not suitable to encrypt the physical volumes."
-msgstr ""
-"%{method} eignet sich nicht zur Verschlüsselung der physischen Volumes."
+msgstr "%{method} eignet sich nicht zur Verschlüsselung der physischen Volumes."
 
 #. TRANSLATORS: %s is replaced by a device name (e.g., "/dev/vda").
 #: service/lib/agama/storage/config_checkers/search.rb:77
@@ -394,8 +393,8 @@ msgid ""
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
 "Das Gerät '%{member_name}' kann nicht partitioniert werden, da es sich um "
-"ein physisches Volume der wiederverwendeten LVM-Volume-Gruppe '%"
-"{reused_name}' handelt"
+"ein physisches Volume der wiederverwendeten LVM-Volume-Gruppe '%{reused_name}"
+"' handelt"
 
 #. Issue if the device member is used by other device (e.g., as target for physical volumes).
 #.
@@ -489,21 +488,15 @@ msgstr ""
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
 #: service/lib/agama/storage/device_shrinking.rb:157
-msgid ""
-"Neither a file system nor a storage system was detected on the device. In "
-"case the device does contain a file system or a storage system that is not "
-"supported, resizing will most likely cause data loss."
+msgid "No content was detected on the device."
 msgstr ""
-"Es wurde weder ein Dateisystem noch ein Speichersystem auf dem Gerät "
-"erkannt. Falls das Gerät ein Dateisystem oder ein Speichersystem enthält, "
-"das nicht unterstützt wird, führt die Größenänderung höchstwahrscheinlich zu "
-"Datenverlust."
 
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:168
-msgid "Shrinking is not supported by this device"
+#: service/lib/agama/storage/device_shrinking.rb:166
+#, fuzzy
+msgid "Shrinking is not supported by this device."
 msgstr "Verkleinern wird von diesem Gerät nicht unterstützt"
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
@@ -611,6 +604,16 @@ msgstr "Das zFCP-Gerät %s kann nicht aktiviert werden"
 #, c-format
 msgid "The zFCP device %s cannot be deactivated"
 msgstr "Das zFCP-Gerät %s kann nicht deaktiviert werden"
+
+#~ msgid ""
+#~ "Neither a file system nor a storage system was detected on the device. In "
+#~ "case the device does contain a file system or a storage system that is "
+#~ "not supported, resizing will most likely cause data loss."
+#~ msgstr ""
+#~ "Es wurde weder ein Dateisystem noch ein Speichersystem auf dem Gerät "
+#~ "erkannt. Falls das Gerät ein Dateisystem oder ein Speichersystem enthält, "
+#~ "das nicht unterstützt wird, führt die Größenänderung höchstwahrscheinlich "
+#~ "zu Datenverlust."
 
 #~ msgid ""
 #~ "Bootloader installation failed. Do you want to retry, skip or abort the "

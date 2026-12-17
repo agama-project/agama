@@ -1293,18 +1293,18 @@ a subset of) the form component's props.
 ### useFormSubmit
 
 A hook that encapsulates the submit lifecycle. The caller provides the business
-logic in `onSubmit` and, in `onSuccess`, what to do once a submit ends without
-errors (leaving the page, for settings forms); the hook owns the rest.
+logic in `onSubmit`; the hook owns the rest, including leaving the page once a
+submit ends without errors.
 
 **What it handles:**
 
 - The validation error alert, rendered via refs + `Subscribe` (avoids re-render
   loops), hidden again when the user starts editing a form that was clean when
   submitted
-- Turning an `{ error }` result into a form-level error
+- Turning the error message `onSubmit` returns into a form-level error
 - Clearing previous server errors before each new submit attempt
-- Calling `onSuccess` only after the whole submit ends, never while validation
-  is still running
+- Leaving the page (see `useGoBack`) only after the whole submit ends without
+  errors, never while validation is still running
 
 Leaving is the confirmation: the form shows no success message, and the page
 the user lands on shows the saved values.
@@ -1338,32 +1338,27 @@ const form = useAppForm({
 hook init time, for the same reason — the form doesn't exist yet when the hook
 runs.
 
-**`SubmitResult` type:**
-
-```ts
-type SubmitResult =
-  | { patched: true } // config was updated
-  | { noChanges: true } // submit succeeded, nothing to change
-  | { error: string }; // API/server error
-```
+**What `onSubmit` returns:** an error message when the submit fails (e.g. a
+server or API error), or nothing when it works, including when there is nothing
+to change. Both kinds of success end the same way: the page is left.
 
 **Full usage:**
 
 ```tsx
 function MySettingsForm({ someData }: Props) {
   const updateConfig = useUpdateConfig();
-  const goBack = useGoBack();
 
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit({
     onSubmit: async (values, fieldMeta) => {
       const patch = buildPatch(values, fieldMeta);
-      if (!patch) return { noChanges: true };
+      if (!patch) return;
 
-      return updateConfig(patch)
-        .then(() => ({ patched: true as const }))
-        .catch(({ message }) => ({ error: message }));
+      try {
+        await updateConfig(patch);
+      } catch ({ message }) {
+        return message;
+      }
     },
-    onSuccess: goBack,
   });
 
   const form = useAppForm({
@@ -1893,6 +1888,20 @@ module, without knowing which parts happen to be shared. It also leaves room
 for divergence: if a form ever needs different values, its `fields.ts` can
 stop re-exporting and define its own version (possibly derived from the shared
 one) without touching any consumer.
+
+The shared storage components use `withForm`, which accepts only forms with
+exactly the fields it declares. The storage forms have more fields, and pass
+TypeScript's checks only because they are untyped: each one passes itself to
+`onSubmitAsync`, which makes TypeScript type it as `any`.
+
+[`withFieldGroup`](https://tanstack.com/form/latest/docs/framework/react/guides/form-composition#reusing-groups-of-fields-in-multiple-forms)
+would type them properly, and
+[commit 3feb8dcbf](https://github.com/agama-project/agama/commit/3feb8dcbf8be987424471eabe424e7e1ea5081fe)
+tried it. Each field group wraps every field and subscription in one more
+component, so the partition form re-rendered about 7% more components while
+being edited, with no measurable difference in time. TanStack Form v2
+redesigns field groups, so typing the storage forms waits for it instead of
+migrating twice.
 
 ### Control fields (not part of the payload)
 

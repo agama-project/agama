@@ -43,7 +43,7 @@ pub async fn router(
         jwt_secret: "dummy".to_string(),
         mcp_token: None,
     };
-    let manager = agama_manager::test_utils::start_service(events.clone(), dbus).await;
+    let (manager, _) = agama_manager::test_utils::start_service(events.clone(), dbus).await;
     let questions = question::start(events.clone())
         .await
         .expect("Failed to start the questions service");

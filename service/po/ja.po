@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 12:57+0000\n"
-"PO-Revision-Date: 2026-11-27 02:13+0000\n"
+"POT-Creation-Date: 2026-12-11 14:58+0000\n"
+"PO-Revision-Date: 2026-12-12 08:14+0000\n"
 "Last-Translator: Yasuhiko Kamata <belphegor@belbel.or.jp>\n"
 "Language-Team: Japanese <https://l10n.opensuse.org/projects/agama/agama-"
 "service-master/ja/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #. Keep in sync with real Yast2::Popup
 #. at first construct agama question to display.
@@ -160,8 +160,8 @@ msgid ""
 "The device with alias '%s' cannot be partitioned because it is used by other "
 "device"
 msgstr ""
-"別名 '%s' が設定されているデバイスは、他のデバイスで使用されているため、パー"
-"ティション設定できません"
+"別名 '%s' が設定されているデバイスは、他のデバイスで使用されているため、"
+"パーティション設定できません"
 
 #. Error if a boot device is required and unknown.
 #.
@@ -295,8 +295,8 @@ msgid ""
 "The device '%{parent_name}' cannot be formatted because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"デバイス '%{parent_name}' は再利用した LVM ボリュームグループ '%"
-"{reused_name}' の物理ボリュームであるため、フォーマットできません"
+"デバイス '%{parent_name}' は再利用した LVM ボリュームグループ '%{reused_name}"
+"' の物理ボリュームであるため、フォーマットできません"
 
 #. Issue if the member device is deleted.
 #.
@@ -319,8 +319,8 @@ msgid ""
 "The device '%{member_name}' cannot be deleted because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%"
-"{reused_name}' の物理ボリュームであるため、削除できません"
+"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%{reused_name}"
+"' の物理ボリュームであるため、削除できません"
 
 #. Issue if the device member is resized.
 #.
@@ -343,8 +343,8 @@ msgid ""
 "The device '%{member_name}' cannot be resized because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%"
-"{reused_name}' の物理ボリュームであるため、サイズ変更できません"
+"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%{reused_name}"
+"' の物理ボリュームであるため、サイズ変更できません"
 
 #. Issue if the device member is formatted.
 #.
@@ -367,8 +367,8 @@ msgid ""
 "The device '%{member_name}' cannot be formatted because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%"
-"{reused_name}' の物理ボリュームであるため、フォーマットできません"
+"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%{reused_name}"
+"' の物理ボリュームであるため、フォーマットできません"
 
 #. Issue if the device member is partitioned.
 #.
@@ -391,8 +391,8 @@ msgid ""
 "The device '%{member_name}' cannot be partitioned because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%"
-"{reused_name}' の物理ボリュームであるため、パーティション設定できません"
+"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%{reused_name}"
+"' の物理ボリュームであるため、パーティション設定できません"
 
 #. Issue if the device member is used by other device (e.g., as target for physical volumes).
 #.
@@ -415,8 +415,8 @@ msgid ""
 "The device '%{member_name}' cannot be used because it is a physical volume "
 "of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%"
-"{reused_name}' の物理ボリュームであるため、使用できません"
+"デバイス '%{member_name}' は再利用した LVM ボリュームグループ '%{reused_name}"
+"' の物理ボリュームであるため、使用できません"
 
 #. @return [String]
 #: service/lib/agama/storage/config_checkers/search.rb:384
@@ -463,8 +463,8 @@ msgid ""
 "The list of target devices for the volume group '%s' is mixing reused "
 "devices and new devices"
 msgstr ""
-"ボリュームグループ '%s' に対するデバイス内に、再利用するデバイスと新規のデバ"
-"イスの両方が混在しています"
+"ボリュームグループ '%s' に対するデバイス内に、再利用するデバイスと新規の"
+"デバイスの両方が混在しています"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "disk1").
 #: service/lib/agama/storage/config_checkers/volume_group.rb:164
@@ -483,21 +483,15 @@ msgstr "デバイス '%s' は物理ボリュームとして複数回使用され
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
 #: service/lib/agama/storage/device_shrinking.rb:157
-msgid ""
-"Neither a file system nor a storage system was detected on the device. In "
-"case the device does contain a file system or a storage system that is not "
-"supported, resizing will most likely cause data loss."
-msgstr ""
-"デバイス内にはファイルシステムとストレージシステムのどちらも検出されませんで"
-"した。サポート対象外のファイルシステムやストレージシステムをお使いの場合、サ"
-"イズの縮小を行うとデータが失われる危険性があります。"
+msgid "No content was detected on the device."
+msgstr "このデバイスにはコンテンツが検出されませんでした。"
 
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:168
-msgid "Shrinking is not supported by this device"
-msgstr "このデバイスはサイズ縮小に対応していません"
+#: service/lib/agama/storage/device_shrinking.rb:166
+msgid "Shrinking is not supported by this device."
+msgstr "このデバイスはサイズ縮小に対応していません。"
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
 #: service/lib/agama/storage/finisher.rb:130
@@ -602,6 +596,15 @@ msgstr "zFCP デバイス %s を有効化できません"
 #, c-format
 msgid "The zFCP device %s cannot be deactivated"
 msgstr "zFCP デバイス %s を無効化できません"
+
+#~ msgid ""
+#~ "Neither a file system nor a storage system was detected on the device. In "
+#~ "case the device does contain a file system or a storage system that is "
+#~ "not supported, resizing will most likely cause data loss."
+#~ msgstr ""
+#~ "デバイス内にはファイルシステムとストレージシステムのどちらも検出されません"
+#~ "でした。サポート対象外のファイルシステムやストレージシステムをお使いの場"
+#~ "合、サイズの縮小を行うとデータが失われる危険性があります。"
 
 #~ msgid ""
 #~ "Bootloader installation failed. Do you want to retry, skip or abort the "

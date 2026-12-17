@@ -22,7 +22,7 @@
 
 import React from "react";
 import { screen, waitFor } from "@testing-library/react";
-import { installerRender, mockParams, outsideLiveRegions } from "~/test-utils";
+import { installerRender, mockNavigateFn, mockParams, outsideLiveRegions } from "~/test-utils";
 
 // Mock scrollTo which is not available in jsdom
 Element.prototype.scrollTo = jest.fn();
@@ -354,12 +354,13 @@ describe("LogicalVolumeForm", () => {
       };
     });
 
-    it("submits the edited logical volume", async () => {
+    it("submits the edited logical volume and goes up when opened directly", async () => {
       const { user } = installerRender(<LogicalVolumeForm />);
       await user.click(screen.getByRole("button", { name: "Accept" }));
 
       await waitFor(() => expect(mockEditLogicalVolume).toHaveBeenCalled());
       expect(mockEditLogicalVolume).toHaveBeenCalledWith(0, "/home", expect.any(Object));
+      expect(mockNavigateFn).toHaveBeenCalledWith("..", { replace: true });
     });
   });
 });

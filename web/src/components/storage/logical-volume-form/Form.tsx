@@ -21,7 +21,7 @@
  */
 
 import React, { useMemo } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams } from "react-router";
 import { ActionGroup, Alert, Form } from "@patternfly/react-core";
 import { sprintf } from "sprintf-js";
 import Page from "~/components/layout/Page";
@@ -155,7 +155,6 @@ function LogicalVolumeFormContent({
 }: LogicalVolumeFormContentQuery) {
   const { id, deviceName } = useParams();
   const volumeGroupIndex = Number(id);
-  const navigate = useNavigate();
   const addLogicalVolume = useAddLogicalVolume();
   const editLogicalVolume = useEditLogicalVolume();
 
@@ -179,11 +178,8 @@ function LogicalVolumeFormContent({
         } else {
           addLogicalVolume(volumeGroupIndex, payload);
         }
-
-        navigate(-1);
-        return { patched: true as const };
       } catch (error) {
-        return { error: error instanceof Error ? error.message : String(error) };
+        return error instanceof Error ? error.message : String(error);
       }
     },
   });

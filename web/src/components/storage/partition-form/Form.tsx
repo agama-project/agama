@@ -21,7 +21,7 @@
  */
 
 import React, { useMemo } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams } from "react-router";
 import { ActionGroup, Alert, Form } from "@patternfly/react-core";
 import { sprintf } from "sprintf-js";
 import Page from "~/components/layout/Page";
@@ -157,7 +157,6 @@ function PartitionFormContent({
   // Route params and mutations are not frozen: they don't feed defaultValues
   // and must always reflect the current state.
   const { collection, index, deviceName } = useParams();
-  const navigate = useNavigate();
   const addPartition = useAddPartition();
   const editPartition = useEditPartition();
 
@@ -179,7 +178,7 @@ function PartitionFormContent({
       const payload = buildPayload(values);
       const partitionableLocation = createPartitionableLocation(collection, index);
       if (!partitionableLocation) {
-        return { error: _("Invalid partition location") };
+        return _("Invalid partition location");
       }
 
       try {
@@ -193,11 +192,8 @@ function PartitionFormContent({
         } else {
           addPartition(partitionableLocation.collection, partitionableLocation.index, payload);
         }
-
-        navigate(-1);
-        return { patched: true as const };
       } catch (error) {
-        return { error: error instanceof Error ? error.message : String(error) };
+        return error instanceof Error ? error.message : String(error);
       }
     },
   });
