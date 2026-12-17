@@ -97,6 +97,13 @@ describe Agama::Storage::Finisher do
         end
       end
 
+      it "copies the multipath configuration to the target system" do
+        subject.run
+        ["multipath.conf", "multipath/bindings", "multipath/wwids"].each do |file|
+          expect(File.exist?(File.join(destdir, "/etc/#{file}"))).to eql(true)
+        end
+      end
+
       it "copies some specific NVMe configuration files to the target system" do
         subject.run
         nvme_files.each do |file|
