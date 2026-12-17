@@ -47,19 +47,6 @@ module Yast2
         raise Yast2::Systemctl::Error, "Timeout #{TIMEOUT} seconds: #{command}"
       end
 
-      # @return [Array<String>] like ["a.socket", "b.socket"]
-      def socket_units
-        sockets_from_files = list_unit_files(type: :socket).lines.map do |line|
-          first_column(line)
-        end
-
-        sockets_from_units = list_units(type: :socket).lines.map do |line|
-          first_column(line)
-        end
-
-        (sockets_from_files | sockets_from_units).compact
-      end
-
       # @return [Array<String>] like ["a.service", "b.service"]
       def service_units
         services_from_files = list_unit_files(type: :service).lines.map do |line|
@@ -71,19 +58,6 @@ module Yast2
         end
 
         (services_from_files | services_from_units).compact
-      end
-
-      # @return [Array<String>] like ["a.target", "b.target"]
-      def target_units
-        targets_from_files = list_unit_files(type: :target).lines.map do |line|
-          first_column(line)
-        end
-
-        targets_from_units = list_units(type: :target).lines.map do |line|
-          first_column(line)
-        end
-
-        (targets_from_files | targets_from_units).compact
       end
 
     private
