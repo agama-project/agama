@@ -36,11 +36,12 @@ use agama_utils::question;
 use aide::axum::ApiRouter;
 use axum::http::HeaderValue;
 
-mod auth;
+pub(crate) mod auth;
 mod config;
 pub mod docs;
 pub mod error;
 mod http;
+pub(crate) mod origin;
 mod service;
 mod state;
 mod ws;

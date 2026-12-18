@@ -137,12 +137,33 @@ async fn test_accepts_the_cors_origin() {
     assert_forbidden(other, "another origin");
 }
 
+/// Connects sending the given `Origin` header and authenticating with the
+/// `agamaToken` cookie, as a browser does on its own.
+async fn connect_with_origin_and_cookie(
+    url: &str,
+    token: &str,
+    origin: &str,
+) -> Result<TerminalSocket, WsError> {
+    // unwrap OK: the URL is built by `start_server`, so it is always valid.
+    let uri: Uri = url.parse().unwrap();
+    let request = ClientRequestBuilder::new(uri)
+        .with_header("Cookie", format!("agamaToken={token}"))
+        .with_header("Origin", origin)
+        .into_client_request()?;
+    let (socket, _response) = connect_async(request).await?;
+    Ok(socket)
+}
+
+// With a wildcard --enable-cors, any origin is allowed when the token is sent
+// explicitly (here, the bearer token), but not with the cookie.
 #[tokio::test]
-async fn test_wildcard_cors_origin_does_not_match() {
+async fn test_wildcard_cors_origin_requires_explicit_token() {
     let url = start_server_with_cors(Some("*")).await;
     let token = AuthToken::generate(JWT_SECRET).unwrap().to_string();
-    let result = connect_with_origin(&url, &token, "http://evil.example").await;
-    assert_forbidden(result, "a wildcard --enable-cors");
+    let explicit = connect_with_origin(&url, &token, "http://other.example").await;
+    assert!(explicit.is_ok(), "the explicit token was rejected");
+    let cookie = connect_with_origin_and_cookie(&url, &token, "http://evil.example").await;
+    assert_forbidden(cookie, "a wildcard --enable-cors with the cookie");
 }
 
 #[tokio::test]
