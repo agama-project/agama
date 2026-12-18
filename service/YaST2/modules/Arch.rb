@@ -49,9 +49,6 @@ module Yast
       # Xen dom0
       @_is_xen0 = nil
 
-      # KVM
-      @_is_kvm = nil
-
       # zKVM
       @_is_zkvm = nil
 
@@ -287,41 +284,11 @@ module Yast
       is_xen && !is_xen0
     end
 
-    # Whether a Xen guest is paravirtualized (PV) or not (HVM)
-    #
-    # @see #is_xenU
-    # @see https://wiki.xen.org/wiki/DomU
-    #
-    # @return [Boolean] true if it is a PV Xen domU; false otherwise
-    def paravirtualized_xen_guest?
-      return false unless is_xenU
-
-      SCR.Read(path(".target.string"), "/sys/hypervisor/guest_type").strip == "PV"
-    end
-
     # Convenience method to retrieve the /proc/xen/capabilities content
     #
     # @return [String]
     def xen_capabilities
       SCR.Read(path(".target.string"), "/proc/xen/capabilities").to_s
-    end
-
-    # ************************************************************
-    # KVM stuff
-
-    # true if KVM is running
-    #
-    # @return true if we are running on KVM hypervisor
-    def is_kvm
-      if @_is_kvm.nil?
-        # KVM hypervisor has /dev/kvm file
-        stat = Convert.to_map(SCR.Read(path(".target.stat"), "/dev/kvm"))
-        Builtins.y2milestone("stat /dev/kvm: %1", stat)
-
-        @_is_kvm = Ops.greater_than(Builtins.size(stat), 0)
-      end
-
-      @_is_kvm
     end
 
     # ************************************************************
@@ -380,8 +347,6 @@ module Yast
     publish function: :is_xen, type: "boolean ()"
     publish function: :is_xen0, type: "boolean ()"
     publish function: :is_xenU, type: "boolean ()"
-    publish function: :paravirtualized_xen_guest?, type: "boolean ()"
-    publish function: :is_kvm, type: "boolean ()"
     publish function: :is_zkvm, type: "boolean ()"
   end
   # rubocop:enable Naming/VariableNumber

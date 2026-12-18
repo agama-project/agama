@@ -175,44 +175,6 @@ describe Yast::Arch do
     end
   end
 
-  describe ".paravirtualized_xen_guest?" do
-    around do |example|
-      change_scr_root(File.join(GENERAL_DATA_PATH, "arch", scenario), &example)
-    end
-
-    context "when not running in a XEN hypervisor" do
-      let(:scenario) { "default" }
-
-      it "returns false" do
-        expect(Yast::Arch.paravirtualized_xen_guest?).to eq(false)
-      end
-    end
-
-    context "when running in a XEN host" do
-      let(:scenario) { "xen_dom0" }
-
-      it "returns false" do
-        expect(Yast::Arch.paravirtualized_xen_guest?).to eq(false)
-      end
-    end
-
-    context "when running in a XEN PV guest" do
-      let(:scenario) { "xen_pv_domU" }
-
-      it "returns true" do
-        expect(Yast::Arch.paravirtualized_xen_guest?).to eq(true)
-      end
-    end
-
-    context "when running in a XEN HVM guest" do
-      let(:scenario) { "xen_hvm_domU" }
-
-      it "returns false" do
-        expect(Yast::Arch.paravirtualized_xen_guest?).to eq(false)
-      end
-    end
-  end
-
   describe ".is_zkvm" do
     it "returns true if on s390 and in the zKVM environment" do
       allow(Yast::WFM).to receive(:Execute).and_return 0
