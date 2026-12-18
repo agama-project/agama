@@ -300,45 +300,6 @@ module Yast
       nil
     end
 
-    def getNode
-      cmdline = GetAdmCmd("-S -m node -I #{current_iface} -T #{current_target} -p #{current_portal}")
-      cmd = SCR.Execute(path(".target.bash_output"), cmdline)
-      return {} if Ops.get_integer(cmd, "exit", 0) != 0
-      auth = {}
-      Builtins.foreach(
-        Builtins.splitstring(Ops.get_string(cmd, "stdout", ""), "\n")
-      ) do |row|
-        key = Ops.get(Builtins.splitstring(row, " = "), 0, "")
-        val = Ops.get(Builtins.splitstring(row, " = "), 3, "")
-        val = "" if val == "<empty>"
-        case key
-        when "node.session.auth.authmethod"
-          Ops.set(auth, "authmethod", val)
-        when "node.session.auth.username"
-          Ops.set(auth, "username", val)
-        when "node.session.auth.password"
-          Ops.set(auth, "password", val)
-        when "node.session.auth.username_in"
-          Ops.set(auth, "username_in", val)
-        when "node.session.auth.password_in"
-          Ops.set(auth, "password_in", val)
-        end
-      end
-      deep_copy(auth)
-    end
-
-    # @see #save_auth_config
-    #
-    # Offered for backwards compatibility
-    def saveConfig(user_in, pass_in, user_out, pass_out)
-      values = {
-        "username_in" => user_in, "password_in" => pass_in,
-        "username" => user_out, "password" => pass_out
-      }
-      auth = Y2IscsiClient::Authentication.new_from_legacy(values)
-      save_auth_config(auth)
-    end
-
     # Temporary change config for discovery authentication
     #
     # Writes the authentication settings to the iscsid.conf file without altering the memory
@@ -802,12 +763,6 @@ module Yast
       false
     end
 
-    # check if given target is connected
-    def connected(check_ip)
-      log.info "check connected status for #{@currentRecord} with IP check:#{check_ip}"
-      !!find_session(check_ip)
-    end
-
     # Find the current record in the list of sessions
     #
     # @param check_ip [Boolean] whether the ip address must be considered in the comparison
@@ -1090,8 +1045,6 @@ module Yast
     publish :function => :setConfig, :type => "void (list)"
     publish :function => :useISNS, :type => "map <string, any> ()"
     publish :function => :oldConfig, :type => "void ()"
-    publish :function => :getNode, :type => "map <string, any> ()"
-    publish :function => :saveConfig, :type => "void (string, string, string, string)"
     publish :function => :ScanDiscovered, :type => "list <string> (list <string>)"
     publish :function => :getDiscovered, :type => "list <string> ()"
     publish :function => :readSessions, :type => "boolean ()"
@@ -1100,7 +1053,6 @@ module Yast
     publish :function => :deleteRecord, :type => "boolean ()"
     publish :function => :getStartupStatus, :type => "string ()"
     publish :function => :setValue, :type => "boolean (string, string)"
-    publish :function => :connected, :type => "boolean (boolean)"
     publish :function => :setStartupStatus, :type => "boolean (string)"
     publish :function => :autoLogOn, :type => "boolean ()"
     publish :function => :GetOffloadModules, :type => "list <string> ()"

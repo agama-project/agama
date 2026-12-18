@@ -154,7 +154,7 @@ describe Yast::IscsiClientLib do
     end
   end
 
-  describe "#getConfig,#saveConfig,#oldConfig" do
+  describe "#getConfig,#save_auth_config,#oldConfig" do
     let(:etc_iscsid_all) { Yast::Path.new ".etc.iscsid.all" }
     let(:etc_iscsid)     { Yast::Path.new ".etc.iscsid" }
     let(:read_data) do
@@ -441,8 +441,11 @@ describe Yast::IscsiClientLib do
         .with(etc_iscsid_all, written_data).and_return(true)
       expect(Yast::SCR).to receive(:Write)
         .with(etc_iscsid, nil).and_return(true)
-      expect(subject.saveConfig("incuser", "incpass", "outuser", "outpass"))
-        .to eq(nil)
+      auth = Y2IscsiClient::Authentication.new_from_legacy(
+        "username_in" => "incuser", "password_in" => "incpass",
+        "username" => "outuser", "password" => "outpass"
+      )
+      expect(subject.save_auth_config(auth)).to eq(nil)
 
       expect(Yast::SCR).to receive(:Write)
         .with(etc_iscsid_all, read_data).and_return(true)
@@ -812,7 +815,7 @@ describe Yast::IscsiClientLib do
     end
   end
 
-  describe ".connected" do
+  describe ".find_session" do
     before do
       Yast::IscsiClientLib.sessions = [
         "192.168.1.10:3260 iqn.2022-12.com.example:2b0b2b2b default",
@@ -823,80 +826,80 @@ describe Yast::IscsiClientLib do
     context "if check_ip is true" do
       let(:check_ip) { true }
 
-      it "returns true if address, port, target name and interface match with a session" do
+      it "returns session if address, port, target name and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:3260", "iqn.2022-12.com.example:2b0b2b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq true
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_truthy
       end
 
-      it "returns false if only address, target name and interface match with a session" do
+      it "returns nil if only address, target name and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:6666", "iqn.2022-12.com.example:2b0b2b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq false
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_nil
       end
 
-      it "returns false if only port, target name and interface match with a session" do
+      it "returns nil if only port, target name and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.20:3260", "iqn.2022-12.com.example:2b0b2b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq false
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_nil
       end
 
-      it "returns false if only address, port and interface match with a session" do
+      it "returns nil if only address, port and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:3260", "iqn.2021-11.com.example:1b0b1b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq false
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_nil
       end
 
-      it "returns false if only address, port and target name match with a session" do
+      it "returns nil if only address, port and target name match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:3260", "iqn.2022-12.com.example:2b0b2b2b", "eth0"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq false
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_nil
       end
     end
 
     context "if check_ip is false" do
       let(:check_ip) { false }
 
-      it "returns true if address, port, target name and interface match with a session" do
+      it "returns session if address, port, target name and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:3260", "iqn.2022-12.com.example:2b0b2b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq true
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_truthy
       end
 
       # If check_ip is false, the port is not checked
-      it "returns true if only address, target name and interface match with a session" do
+      it "returns session if only address, target name and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:6666", "iqn.2022-12.com.example:2b0b2b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq true
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_truthy
       end
 
       # If check_ip is false, the address is not checked
-      it "returns true if only port, target name and interface match with a session" do
+      it "returns session if only port, target name and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.20:3260", "iqn.2022-12.com.example:2b0b2b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq true
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_truthy
       end
 
-      it "returns false if only address, port and interface match with a session" do
+      it "returns nil if only address, port and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:3260", "iqn.2021-11.com.example:1b0b1b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq false
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_nil
       end
 
-      it "returns false if only address, port and target name match with a session" do
+      it "returns nil if only address, port and target name match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:3260", "iqn.2022-12.com.example:2b0b2b2b", "eth0"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq false
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_nil
       end
     end
   end
