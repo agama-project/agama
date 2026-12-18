@@ -641,3 +641,11 @@ nav.agm-breadcrumb > ol > li > a {
 .pf-v6-c-code-editor__code:focus-visible > .agm-config-editor__stop-hint {
   opacity: 0.9;
 }
+
+// The expanded error list reads as one block, apart from the hints after it
+.agm-config-editor__errors.pf-m-expanded {
+  padding-block-end: var(--pf-t--global--spacer--sm);
+  margin-block-end: var(--pf-t--global--spacer--sm);
+  border-radius: var(--pf-t--global--border--radius--small);
+  background-color: var(--pf-t--global--background--color--secondary--default);
+}

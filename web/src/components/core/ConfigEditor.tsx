@@ -179,6 +179,8 @@ const ErrorList = ({ count, children }: React.PropsWithChildren<{ count: number 
       isExpanded={isExpanded}
       onToggle={(_event, expanded) => setIsExpanded(expanded)}
       toggleText={toggleText}
+      isIndented
+      className="agm-config-editor__errors"
     >
       <List isPlain>{children}</List>
     </ExpandableSection>
