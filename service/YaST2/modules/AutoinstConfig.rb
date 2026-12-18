@@ -112,8 +112,6 @@ module Yast
 
       @OriginalURI = ""
 
-      @message = ""
-
       # Class merging.
       # lists not to be merged, instead they will be "added"
       #
@@ -198,55 +196,6 @@ module Yast
       true
     end
 
-    # SetProtocolMessage ()
-    # @return [void]
-
-    def SetProtocolMessage
-      @message = case @scheme
-      when "floppy"
-        _("Retrieving control file from floppy.")
-      when "tftp"
-        Builtins.sformat(
-          _("Retrieving control file (%1) from TFTP server: %2."),
-          @filepath,
-          @host
-        )
-      when "nfs"
-        Builtins.sformat(
-          _("Retrieving control file (%1) from NFS server: %2."),
-          @filepath,
-          @host
-        )
-      when "http"
-        Builtins.sformat(
-          _("Retrieving control file (%1) from HTTP server: %2."),
-          @filepath,
-          @host
-        )
-      when "ftp"
-        Builtins.sformat(
-          _("Retrieving control file (%1) from FTP server: %2."),
-          @filepath,
-          @host
-        )
-      when "file"
-        Builtins.sformat(
-          _("Copying control file from file: %1."),
-          @filepath
-        )
-      when "device"
-        Builtins.sformat(
-          _("Copying control file from device: /dev/%1."),
-          @filepath
-        )
-      when "default"
-        _("Copying control file from default location.")
-      else
-        _("Source unknown.")
-      end
-      nil
-    end
-
     # Profile path during installation
     #
     # @return [String] Path
@@ -288,10 +237,8 @@ module Yast
     publish variable: :pass, type: "string"
     publish variable: :cio_ignore, type: "boolean"
     publish variable: :OriginalURI, type: "string"
-    publish variable: :message, type: "string"
     publish variable: :dontmerge, type: "list <string>"
     publish function: :ParseCmdLine, type: "boolean (string)"
-    publish function: :SetProtocolMessage, type: "void ()"
   end
 
   AutoinstConfig = AutoinstConfigClass.new

@@ -33,22 +33,8 @@ module Y2Network
     # To be backward compliant onboot, on and boot are aliases for auto.
     # TODO: when reading use that aliases
     class Auto < Startmode
-      include Yast::I18n
-
       def initialize(alias_name: nil)
-        textdomain "network"
-
         super("auto", alias_name: alias_name)
-      end
-
-      def to_human_string
-        _("At Boot Time")
-      end
-
-      def long_description
-        _(
-          "Started automatically at boot"
-        )
       end
     end
   end

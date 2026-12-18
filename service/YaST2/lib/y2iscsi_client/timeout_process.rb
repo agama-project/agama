@@ -33,7 +33,7 @@ module Y2IscsiClient
       case exit_status
       when 0 then [true, output]
       when 124, (128 + 9)
-        log.error(_("Command timed out")) unless silent
+        log.error("Command timed out") unless silent
         [false, output]
       else
         log.error(stderr) unless silent

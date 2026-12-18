@@ -32,22 +32,8 @@ module Y2Network
     # To force a  nfsroot  interface down, use either
     # `wicked ifdown --force device-down <interface>` or `ifdown <interface> -o force`.
     class Nfsroot < Startmode
-      include Yast::I18n
-
       def initialize
-        textdomain "network"
-
         super("nfsroot")
-      end
-
-      def to_human_string
-        _("On NFSroot")
-      end
-
-      def long_description
-        _(
-          "Started automatically at boot (mandatory)"
-        )
       end
     end
   end

@@ -27,18 +27,6 @@ module Bootloader
       super
     end
 
-    def steps
-      3
-    end
-
-    def title
-      _("Saving bootloader configuration...")
-    end
-
-    def modes
-      [:installation, :live_installation, :update, :autoinst]
-    end
-
     def write
       # message after first round of packet installation
       # now the installed system is run and more packages installed

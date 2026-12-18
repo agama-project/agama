@@ -45,14 +45,6 @@ module Y2IscsiClient
       textdomain "iscsi-client"
     end
 
-    def title
-      _("Saving iSCSI configuration...")
-    end
-
-    def modes
-      [:installation, :autoinst]
-    end
-
     def write
       copy_configuration
       enable

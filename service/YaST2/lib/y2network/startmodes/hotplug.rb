@@ -30,22 +30,8 @@ module Y2Network
     # Interface will be activated when it is available. Use instead of auto for devices which
     # may be missed, such as devices included in a bonding, usb or other plugable hardware.
     class Hotplug < Startmode
-      include Yast::I18n
-
       def initialize
-        textdomain "network"
-
         super("hotplug")
-      end
-
-      def to_human_string
-        _("On Hotplug")
-      end
-
-      def long_description
-        _(
-          "Started automatically when attached"
-        )
       end
     end
   end

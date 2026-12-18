@@ -34,29 +34,16 @@ module Y2Network
     # laptops with on-board network adapters, since it will only configure the interface when a
     # cable is really connected.
     class Ifplugd < Startmode
-      include Yast::I18n
       attr_accessor :priority
 
       def initialize
-        textdomain "network"
-
         @priority = 0
 
         super("ifplugd")
       end
 
-      def to_human_string
-        _("On Cable Connection")
-      end
-
       def ==(other)
         name == other.name && priority == other.priority
-      end
-
-      def long_description
-        _(
-          "Started automatically on cable connection"
-        )
       end
     end
   end

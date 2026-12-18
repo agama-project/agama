@@ -63,8 +63,8 @@ module Bootloader
       log.info "merging: timeout: #{timeout}=>#{other.timeout}"
       log.info "         secure_boot: #{secure_boot}=>#{other.secure_boot}"
       log.info "         update_nvram: #{update_nvram}=>#{other.update_nvram}"
-      log.info "         mitigations: #{cpu_mitigations.to_human_string}=>" \
-               "#{other.cpu_mitigations.to_human_string}"
+      log.info "         mitigations: #{cpu_mitigations.value}=>" \
+               "#{other.cpu_mitigations.value}"
       log.info "         pmbr_action: #{pmbr_action}=>#{other.pmbr_action}"
       log.info "         kernel_params: #{kernel_params.serialize}=>" \
                "#{other.kernel_params.serialize}"
@@ -97,7 +97,7 @@ module Bootloader
       log.info "merging result: timeout: #{timeout}"
       log.info "                secure_boot: #{secure_boot}"
       log.info "                update_nvram: #{update_nvram}"
-      log.info "                mitigations: #{cpu_mitigations.to_human_string}"
+      log.info "                mitigations: #{cpu_mitigations.value}"
       log.info "                kernel_params: #{kernel_params.serialize}"
       log.info "                pmbr_action: #{pmbr_action}"
       log.info "                default menu: #{@sections.default}"
@@ -113,7 +113,7 @@ module Bootloader
     end
 
     def cpu_mitigations=(value)
-      log.info "set mitigations to #{value.to_human_string}"
+      log.info "set mitigations to #{value.value}"
       @explicit_cpu_mitigations = true
       value.modify_kernel_params(kernel_params)
     end

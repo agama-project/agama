@@ -29,22 +29,8 @@ module Y2Network
     #
     # Interface will be set up if ip is called manually
     class Manual < Startmode
-      include Yast::I18n
-
       def initialize
-        textdomain "network"
-
         super("manual")
-      end
-
-      def to_human_string
-        _("Manually")
-      end
-
-      def long_description
-        _(
-          "Started manually"
-        )
       end
     end
   end

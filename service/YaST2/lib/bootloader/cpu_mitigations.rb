@@ -19,13 +19,6 @@ module Bootloader
       manual: nil
     }.freeze
 
-    HUMAN_MAPPING = {
-      nosmt:  N_("Auto + No SMT"),
-      auto:   N_("Auto"),
-      off:    N_("Off"),
-      manual: N_("Manually")
-    }.freeze
-
     attr_reader :value
 
     def initialize(value)
@@ -55,10 +48,6 @@ module Bootloader
       raise "Unknown mitigations value #{string.inspect}" unless KERNEL_MAPPING.key?(string.to_sym)
 
       new(string.to_sym)
-    end
-
-    def to_human_string
-      _(HUMAN_MAPPING[value])
     end
 
     def kernel_value

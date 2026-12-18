@@ -141,8 +141,8 @@ module Yast
       # any module from this list
       # load_modules => modules to load if the given type of card is used
       @offload = [
-        ["default", _("default (Software)"), [], []],
-        ["all", _("all"), [], []],
+        ["default", "default (Software)", [], []],
+        ["all", "all", [], []],
         ["bnx2", "bnx2/bnx2i/bnx2x", ["bnx2", "bnx2i", "bnx2x"], ["bnx2i"]],
         ["cxgb3", "cxgb3/cxgb3i", ["cxgb3", "cxgb3i"], ["cxgb3i"]],
         ["enic", "enic/cnic/fnic", ["enic", "fnic"], ["fnic"]],

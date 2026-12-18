@@ -28,19 +28,6 @@ require "y2storage"
 describe Y2Storage::Filesystems::MountByType do
   include_context "yast2-storage-ng test setup"
 
-  describe "#to_human_string" do
-    it "returns a translated string" do
-      described_class.all.each do |mount_by|
-        expect(mount_by.to_human_string).to be_a(String)
-      end
-    end
-
-    it "returns the internal name (#to_s) for types with no name" do
-      allow(described_class::LABEL).to receive(:name).and_return(nil)
-      expect(described_class::LABEL.to_human_string).to eq("label")
-    end
-  end
-
   describe ".from_fstab_spec" do
     it "returns nil for an empty string" do
       expect(described_class.from_fstab_spec("")).to be_nil

@@ -36,13 +36,6 @@ module Y2Storage
 
       protected
 
-      # Title to tell the user what is happening
-      # @return [String]
-      def title
-        # progress step title
-        _("Saving file system configuration...")
-      end
-
       # Performs the final actions in the target system
       def write
         enable_multipath

@@ -29,22 +29,8 @@ module Y2Network
     #
     # Interface will never be activated.
     class Off < Startmode
-      include Yast::I18n
-
       def initialize
-        textdomain "network"
-
         super("off")
-      end
-
-      def to_human_string
-        _("Never")
-      end
-
-      def long_description
-        _(
-          "Will not be started at all"
-        )
       end
     end
   end
