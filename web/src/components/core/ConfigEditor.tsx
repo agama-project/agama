@@ -27,7 +27,6 @@ import {
   ExpandableSection,
   Flex,
   Icon,
-  Label,
   Spinner,
   List,
   ListItem,
@@ -45,6 +44,7 @@ import { useAppearance } from "~/context/appearance";
 import { ROOT } from "~/routes/paths";
 import { keyNames, withKeys } from "~/components/core/keys";
 import AgamaIcon from "~/components/layout/Icon";
+import Text from "~/components/core/Text";
 import { isoTimestamp } from "~/utils";
 import { sprintf } from "sprintf-js";
 import { _, n_ } from "~/i18n";
@@ -631,9 +631,9 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
           // PatternFly types it as a string, but it renders any React node
           headerMainContent={
             (
-              <Label isCompact variant="outline">
+              <Text component="small" textStyle="fontSizeXs" isBold>
                 {FILE_TYPE_LABELS[fileType]}
-              </Label>
+              </Text>
             ) as unknown as string
           }
           height={height}
