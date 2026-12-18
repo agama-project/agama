@@ -84,6 +84,16 @@ module Agama
         @scoped_kernel_params = {}
       end
 
+      # Whether the given config has the same effective values.
+      #
+      # The keys to export are not compared because they only define how the config is serialized.
+      #
+      # @param other [Object]
+      # @return [Boolean]
+      def ==(other)
+        other.is_a?(self.class) && values == other.values
+      end
+
       # Converts the config to a JSON hash.
       #
       # @return [Hash]
@@ -118,6 +128,15 @@ module Agama
         self.scoped_kernel_params = hsh[:kernelArgs] || {}
 
         self
+      end
+
+    protected
+
+      # Effective values of the config.
+      #
+      # @return [Array]
+      def values
+        [type, stop_on_boot_menu, timeout, update_nvram, extra_kernel_params, scoped_kernel_params]
       end
 
     private
