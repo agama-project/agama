@@ -29,8 +29,8 @@ import {
   Icon,
   Label,
   Spinner,
-  Stack,
-  StackItem,
+  List,
+  ListItem,
 } from "@patternfly/react-core";
 import { CodeEditor, CodeEditorControl, Language } from "@patternfly/react-code-editor";
 import CheckCircleIcon from "@patternfly/react-icons/dist/esm/icons/rh-ui-check-circle-icon";
@@ -180,7 +180,7 @@ const ErrorList = ({ count, children }: React.PropsWithChildren<{ count: number 
       onToggle={(_event, expanded) => setIsExpanded(expanded)}
       toggleText={toggleText}
     >
-      <Stack>{children}</Stack>
+      <List isPlain>{children}</List>
     </ExpandableSection>
   );
 };
@@ -706,12 +706,12 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
       {problems.length > 0 && (
         <ErrorList count={problems.length}>
           {problems.map((p, i) => (
-            <StackItem key={i}>
+            <ListItem key={i}>
               <Button variant="link" isInline onClick={() => goToProblem(p)}>
                 {sprintf(_("Line %d:"), p.line)}
               </Button>{" "}
               {p.message}
-            </StackItem>
+            </ListItem>
           ))}
         </ErrorList>
       )}
@@ -730,14 +730,14 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
             // without a known location show the original message
             if (!location) {
               return (
-                <StackItem key={i} style={{ whiteSpace: "pre-wrap" }}>
+                <ListItem key={i} style={{ whiteSpace: "pre-wrap" }}>
                   {error}
-                </StackItem>
+                </ListItem>
               );
             }
 
             return (
-              <StackItem key={i}>
+              <ListItem key={i}>
                 <Button
                   variant="link"
                   isInline
@@ -752,7 +752,7 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
                   {sprintf(_("Line %d:"), location.startLine)}
                 </Button>{" "}
                 {location.message}
-              </StackItem>
+              </ListItem>
             );
           })}
         </ErrorList>
