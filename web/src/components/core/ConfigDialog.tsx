@@ -310,6 +310,16 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
             <ConfigEditor
               footer={
                 <>
+                  {isMaximized && (
+                    <Text component="small" textStyle="fontSizeXs">
+                      {withKeys(
+                        // TRANSLATORS: shown under the editor while it fills the whole
+                        // window. %1$s is the Esc key, shown as a key.
+                        _("Configuration editor. Press %1$s to restore its usual size."),
+                        ["Esc"],
+                      )}
+                    </Text>
+                  )}
                   <Text component="small" textStyle="fontSizeXs">
                     {withKeys(
                       // TRANSLATORS: hint about the keyboard shortcuts of the editor. %1$s
@@ -322,16 +332,6 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
                       [ctrl, space, "F1"],
                     )}
                   </Text>
-                  {isMaximized && (
-                    <Text component="small" textStyle="fontSizeXs">
-                      {withKeys(
-                        // TRANSLATORS: shown under the editor while it fills the whole
-                        // window. %1$s is the Esc key, shown as a key.
-                        _("Configuration editor. Press %1$s to restore its usual size."),
-                        ["Esc"],
-                      )}
-                    </Text>
-                  )}
                 </>
               }
               isMaximized={isMaximized}
