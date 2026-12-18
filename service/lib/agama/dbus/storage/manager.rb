@@ -167,15 +167,7 @@ module Agama
         def convert_config_model(serialized_model)
           model_json = JSON.parse(serialized_model, symbolize_names: true)
 
-          config = Agama::Storage::ConfigConversions::FromModel.new(
-            model_json,
-            product_config:    product_config,
-            bootloader_config: proposal.bootloader_config(solved: true),
-            storage_system:    proposal.storage_system
-          ).convert
-
-          config_json = { storage: Agama::Storage::ConfigConversions::ToJSON.new(config).convert }
-          JSON.pretty_generate(config_json)
+          JSON.pretty_generate(manager.convert_model(model_json))
         end
 
         # Solves the given serialized config model.
@@ -184,7 +176,7 @@ module Agama
         # @return [String] Serialized solved model.
         def solve_config_model(serialized_model)
           model_json = JSON.parse(serialized_model, symbolize_names: true)
-          solved_model_json = proposal.solve_model(model_json)
+          solved_model_json = manager.solve_model(model_json)
           JSON.pretty_generate(solved_model_json)
         end
 
@@ -293,7 +285,7 @@ module Agama
         def configure_with_current
           return unless manager.product_config
 
-          calculate_proposal(manager.config_json)
+          calculate_proposal(manager.source_config_json)
           # The storage proposal with the current settings is not explicitly requested. It is
           # automatically calculated as side effect of calling to probe or activate. All the
           # dependant steps has to be automatically done too, for example, reconfiguring bootloader.
@@ -449,7 +441,7 @@ module Agama
         #
         # @return [String]
         def serialize_config
-          json = proposal.storage_json
+          json = manager.config_json
           JSON.pretty_generate(json)
         end
 
@@ -457,7 +449,7 @@ module Agama
         #
         # @return [String]
         def serialize_config_model
-          json = proposal.model_json
+          json = manager.model_json
           JSON.pretty_generate(json)
         end
 
@@ -603,31 +595,31 @@ module Agama
         # @see Storage::System#available_drives
         # @return [Array<Integer>]
         def available_drives
-          proposal.storage_system.available_drives.map(&:sid)
+          manager.storage_system.available_drives.map(&:sid)
         end
 
         # @see Storage::System#available_drives
         # @return [Array<Integer>]
         def candidate_drives
-          proposal.storage_system.candidate_drives.map(&:sid)
+          manager.storage_system.candidate_drives.map(&:sid)
         end
 
         # @see Storage::System#available_drives
         # @return [Array<Integer>]
         def available_md_raids
-          proposal.storage_system.available_md_raids.map(&:sid)
+          manager.storage_system.available_md_raids.map(&:sid)
         end
 
         # @see Storage::System#available_drives
         # @return [Array<Integer>]
         def candidate_md_raids
-          proposal.storage_system.candidate_md_raids.map(&:sid)
+          manager.storage_system.candidate_md_raids.map(&:sid)
         end
 
         # @see Storage::System#available_volume_groups
         # @return [Array<Integer>]
         def available_volume_groups
-          proposal.storage_system.available_volume_groups.map(&:sid)
+          manager.storage_system.available_volume_groups.map(&:sid)
         end
 
         # Meaningful mount points for the current product.

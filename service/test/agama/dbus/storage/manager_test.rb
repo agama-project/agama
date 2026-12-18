@@ -48,7 +48,7 @@ describe Agama::DBus::Storage::Manager do
 
   let(:logger) { Logger.new($stdout, level: :warn) }
 
-  let(:proposal) { Agama::Storage::Proposal.new(product_config) }
+  let(:proposal) { Agama::Storage::Proposal.new(Agama::Storage::System.new) }
 
   let(:product_config) { Agama::Config.new(config_data) }
 
@@ -80,11 +80,13 @@ describe Agama::DBus::Storage::Manager do
     allow(bootloader).to receive(:probe)
     allow(bootloader).to receive(:solve)
     allow(bootloader).to receive(:discard_solved)
-    allow(bootloader).to receive(:solved_config).and_return(Agama::Storage::BootloaderConfig.new)
+    allow(bootloader).to receive(:update_config)
+    allow(bootloader).to receive(:issues).and_return([])
+    allow(bootloader).to receive(:solved_config).and_return(
+      Agama::Storage::BootloaderConfig.new.tap { |c| c.type = Y2Storage::BootloaderType::GRUB2 }
+    )
     allow(bootloader).to receive(:packages).and_return([])
     allow(bootloader).to receive(:proposal).and_return(nil)
-    allow(bootloader).to receive(:solve)
-    allow(bootloader).to receive(:solved_config).and_return(Agama::Storage::BootloaderConfig.new)
     mock_storage(devicegraph: "empty-hd-50GiB.yaml")
   end
 
@@ -212,13 +214,13 @@ describe Agama::DBus::Storage::Manager do
 
     before do
       allow(Y2Storage::StorageManager.instance).to receive(:probed?).and_return(true)
-      allow(proposal.storage_system).to receive(:available_drives).and_return(available_drives)
-      allow(proposal.storage_system).to receive(:candidate_drives).and_return(candidate_drives)
-      allow(proposal.storage_system).to receive(:available_md_raids).and_return(available_raids)
-      allow(proposal.storage_system).to receive(:candidate_md_raids).and_return(candidate_raids)
-      allow(proposal.storage_system).to receive(:candidate_devices)
+      allow(backend.storage_system).to receive(:available_drives).and_return(available_drives)
+      allow(backend.storage_system).to receive(:candidate_drives).and_return(candidate_drives)
+      allow(backend.storage_system).to receive(:available_md_raids).and_return(available_raids)
+      allow(backend.storage_system).to receive(:candidate_md_raids).and_return(candidate_raids)
+      allow(backend.storage_system).to receive(:candidate_devices)
         .and_return(candidate_drives + candidate_raids)
-      allow(proposal.storage_system).to receive(:available_volume_groups).and_return(available_vgs)
+      allow(backend.storage_system).to receive(:available_volume_groups).and_return(available_vgs)
     end
 
     let(:available_drives) { [] }
@@ -619,7 +621,7 @@ describe Agama::DBus::Storage::Manager do
 
           context "and the storage configuration has changed" do
             before do
-              allow(backend).to receive(:config_json).and_return({})
+              allow(backend).to receive(:source_config_json).and_return({})
             end
 
             include_examples "do not activate or probe"
@@ -637,7 +639,7 @@ describe Agama::DBus::Storage::Manager do
 
           context "and the storage configuration has changed" do
             before do
-              allow(backend).to receive(:config_json).and_return({})
+              allow(backend).to receive(:source_config_json).and_return({})
             end
 
             include_examples "do not activate or probe"
@@ -672,7 +674,7 @@ describe Agama::DBus::Storage::Manager do
 
           context "and the storage configuration has changed" do
             before do
-              allow(backend).to receive(:config_json).and_return({})
+              allow(backend).to receive(:source_config_json).and_return({})
             end
 
             include_examples "activate and probe"
@@ -690,7 +692,7 @@ describe Agama::DBus::Storage::Manager do
 
           context "and the storage configuration has changed" do
             before do
-              allow(backend).to receive(:config_json).and_return({})
+              allow(backend).to receive(:source_config_json).and_return({})
             end
 
             include_examples "activate and probe"
@@ -728,7 +730,7 @@ describe Agama::DBus::Storage::Manager do
 
       RSpec.shared_examples "calculate new proposal" do
         it "calculates an agama proposal with the given config" do
-          expect(proposal).to receive(:calculate_agama) do |config|
+          expect(proposal).to receive(:calculate_agama) do |_product, config, _bootloader|
             expect(config).to be_a(Agama::Storage::Config)
             expect(config.drives.size).to eq(1)
 
@@ -756,7 +758,7 @@ describe Agama::DBus::Storage::Manager do
           end
 
           it "calculates an AutoYaST proposal with the given settings" do
-            expect(proposal).to receive(:calculate_autoyast) do |settings|
+            expect(proposal).to receive(:calculate_autoyast) do |_product, settings, _bootloader|
               expect(settings).to eq(config_hash[:legacyAutoyastStorage])
             end
 
@@ -794,7 +796,7 @@ describe Agama::DBus::Storage::Manager do
         context "if the product configuration is equal to the current one" do
           context "and the storage configuration has not changed" do
             before do
-              allow(backend).to receive(:config_json).and_return(config_hash)
+              allow(backend).to receive(:source_config_json).and_return(config_hash)
             end
 
             include_examples "do not activate or probe"
@@ -804,7 +806,7 @@ describe Agama::DBus::Storage::Manager do
 
           context "and the storage configuration has changed" do
             before do
-              allow(backend).to receive(:config_json).and_return({})
+              allow(backend).to receive(:source_config_json).and_return({})
             end
 
             include_examples "do not activate or probe"
@@ -839,7 +841,7 @@ describe Agama::DBus::Storage::Manager do
         context "if the product configuration is equal to the current one" do
           context "and the storage configuration has not changed" do
             before do
-              allow(backend).to receive(:config_json).and_return(config_hash)
+              allow(backend).to receive(:source_config_json).and_return(config_hash)
             end
 
             include_examples "do not activate or probe"
@@ -849,7 +851,7 @@ describe Agama::DBus::Storage::Manager do
 
           context "and the storage configuration has changed" do
             before do
-              allow(backend).to receive(:config_json).and_return({})
+              allow(backend).to receive(:source_config_json).and_return({})
             end
 
             include_examples "activate and probe"
@@ -870,7 +872,7 @@ describe Agama::DBus::Storage::Manager do
 
     context "if an agama proposal has been calculated" do
       before do
-        proposal.calculate_from_json(config_json)
+        backend.configure(config_json)
       end
 
       let(:config_json) do
@@ -896,7 +898,7 @@ describe Agama::DBus::Storage::Manager do
 
     context "if an AutoYaST proposal has been calculated" do
       before do
-        proposal.calculate_from_json(autoyast_json)
+        backend.configure(autoyast_json)
       end
 
       let(:autoyast_json) do
@@ -952,7 +954,7 @@ describe Agama::DBus::Storage::Manager do
 
     context "if an agama proposal has been calculated" do
       before do
-        proposal.calculate_from_json(config_json)
+        backend.configure(config_json)
       end
 
       let(:config_json) do
@@ -1016,7 +1018,7 @@ describe Agama::DBus::Storage::Manager do
 
     context "if an AutoYaST proposal has been calculated" do
       before do
-        proposal.calculate_from_json(autoyast_json)
+        backend.configure(autoyast_json)
       end
 
       let(:autoyast_json) do
@@ -1053,11 +1055,12 @@ describe Agama::DBus::Storage::Manager do
       expect(result).to eq(
         serialize({
           boot:         {
-            configure: true,
-            device:    {
+            configure:  true,
+            device:     {
               default: true,
               name:    "/dev/sda"
-            }
+            },
+            bootloader: "grub2"
           },
           drives:       [
             {
@@ -1156,8 +1159,7 @@ describe Agama::DBus::Storage::Manager do
 
     context "when a storage configuration was previously set" do
       before do
-        allow(proposal).to receive(:storage_json).and_return config_json
-        allow(backend).to receive(:config_json).and_return config_json
+        allow(backend).to receive(:source_config_json).and_return config_json
       end
 
       let(:config_json) do
@@ -1236,7 +1238,7 @@ describe Agama::DBus::Storage::Manager do
             drives: [
               {
                 partitions: [
-                  { size: "60 TiB", filesystem: { path: "/home" } }
+                  { size: "60 TiB", filesystem: { path: "/" } }
                 ]
               }
             ]
@@ -1249,7 +1251,23 @@ describe Agama::DBus::Storage::Manager do
         expect(result).to include(
           a_hash_including(
             description: /cannot calculate a valid storage setup/i
-          ),
+          )
+        )
+      end
+    end
+
+    context "if the config has issues" do
+      before do
+        backend.configure(config_json)
+      end
+
+      let(:config_json) do
+        { storage: { drives: [{ partitions: [{ filesystem: { path: "/home" } }] }] } }
+      end
+
+      it "returns the list of config issues" do
+        result = parse(subject.serialized_issues)
+        expect(result).to include(
           a_hash_including(
             description: /boot device cannot be automatically/i
           )

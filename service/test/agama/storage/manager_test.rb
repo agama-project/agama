@@ -25,7 +25,6 @@ require "agama/http/clients/questions"
 require "agama/config"
 require "agama/http"
 require "agama/issue"
-require "agama/storage/configurator"
 require "agama/storage/iscsi/manager"
 require "agama/storage/manager"
 require "agama/storage/proposal"
@@ -70,7 +69,7 @@ describe Agama::Storage::Manager do
   end
 
   let(:y2storage_manager) { Y2Storage::StorageManager.instance }
-  let(:proposal) { Agama::Storage::Proposal.new(config, logger: logger) }
+  let(:proposal) { Agama::Storage::Proposal.new(Agama::Storage::System.new, logger: logger) }
   let(:questions_client) { instance_double(Agama::HTTP::Clients::Questions) }
   let(:bootloader_finish) { instance_double(Bootloader::FinishClient, write: nil) }
   let(:scenario) { "empty-hd-50GiB.yaml" }
@@ -102,7 +101,7 @@ describe Agama::Storage::Manager do
 
   describe "#probe" do
     before do
-      allow(proposal).to receive(:calculate_from_json).and_return(true)
+      allow(proposal).to receive(:calculate_agama).and_return(true)
       allow(proposal).to receive(:success?).and_return(true)
     end
 
@@ -117,7 +116,7 @@ describe Agama::Storage::Manager do
   describe "#system_issues" do
     before do
       allow(y2storage_manager).to receive(:raw_probed).and_return(raw_devicegraph)
-      allow(proposal.storage_system).to receive(:candidate_devices).and_return(devices)
+      allow(storage.storage_system).to receive(:candidate_devices).and_return(devices)
     end
 
     let(:raw_devicegraph) do
@@ -159,74 +158,95 @@ describe Agama::Storage::Manager do
   end
 
   describe "#configure" do
-    before do
-      allow(proposal).to receive(:issues).and_return(proposal_issues)
-      allow(proposal).to receive(:calculate_from_json)
-      allow(proposal).to receive(:storage_json).and_return(config_json)
-      allow_any_instance_of(Agama::Storage::Configurator)
-        .to receive(:generate_configs).and_return([default_config])
-    end
+    before { storage.update_product_config(product_config) }
 
-    let(:proposal) { Agama::Storage::Proposal.new(config, logger: logger) }
-
-    let(:default_config) do
-      {
-        storage: {
-          drives: [
-            search: "/dev/vda1"
-          ]
+    let(:product_config) do
+      Agama::Config.new(
+        {
+          "storage" => {
+            "volumes"          => ["/"],
+            "volume_templates" => [{ "mount_path" => "/" }]
+          }
         }
-      }
+      )
     end
 
     let(:config_json) do
       {
         storage: {
-          drives: [
-            search: "/dev/vda2"
-          ]
+          drives: [{ search: "/dev/sda", partitions: [{ filesystem: { path: "/" } }] }]
         }
       }
     end
 
-    let(:proposal_issues) { [Agama::Issue.new("proposal issue")] }
-
-    it "calculates a proposal using the default config if no config is given" do
-      expect(proposal).to receive(:calculate_from_json).with(default_config)
-      storage.configure
-    end
-
-    it "calculates a proposal using the given config" do
-      expect(proposal).to receive(:calculate_from_json).with(config_json)
-      storage.configure(config_json)
-    end
-
-    it "adds the proposal issues" do
-      storage.configure
-
-      expect(storage.issues).to include(
-        an_object_having_attributes(description: /proposal issue/)
-      )
-    end
-
     it "solves the bootloader config" do
-      storage.configure
+      storage.configure(config_json)
       expect(storage.bootloader.solved_config.type).to eq(Y2Storage::BootloaderType::GRUB2)
     end
 
     it "does not solve the bootloader config again if it is already solved" do
-      storage.configure
+      storage.configure(config_json)
       expect(storage.bootloader).to_not receive(:solve)
-      storage.configure
+      storage.configure(config_json)
     end
 
-    context "if the config is an Agama config" do
-      let(:config_json) do
-        {
-          storage: {
-            drives: [{ search: "/dev/sda", partitions: [{ filesystem: { path: "/" } }] }]
-          }
-        }
+    context "if no config is given" do
+      it "calculates a proposal using a default config" do
+        expect(proposal).to receive(:calculate_agama).once.and_call_original
+
+        expect(storage.configure).to eq(true)
+        expect(storage.source_config_json).to be_nil
+        expect(storage.config_json).to include(:storage)
+        expect(storage.solved_config).to be_a(Agama::Storage::Config)
+      end
+
+      context "and there are several candidate devices" do
+        before do
+          mock_storage(devicegraph: "empty-hd-50GiB.yaml")
+          allow(storage.storage_system).to receive(:candidate_devices)
+          allow(storage.storage_system).to receive(:candidate_md_raids).and_return([])
+          allow(storage.storage_system).to receive(:candidate_drives).and_return(drives)
+        end
+
+        let(:drives) { Array.new(7) { |i| drive_double("/dev/sd#{i}") } }
+
+        let(:generated) do
+          { drives: [{ search: "/dev/sda", partitions: [{ filesystem: { path: "/" } }] }] }
+        end
+
+        before do
+          generator = instance_double(Agama::Storage::ConfigJSONGenerator, generate: generated)
+          allow(Agama::Storage::ConfigJSONGenerator).to receive(:new).and_return(generator)
+        end
+
+        def drive_double(name)
+          instance_double(Y2Storage::Disk, name: name, boss?: false, usb?: false, is?: false)
+        end
+
+        it "tries at most 5 configs and repeats the first one if all fail" do
+          allow(proposal).to receive(:success?).and_return(false)
+          expect(proposal).to receive(:calculate_agama).exactly(6).times
+
+          expect(storage.configure).to eq(false)
+          expect(Agama::Storage::ConfigJSONGenerator).to have_received(:new).exactly(5).times
+        end
+
+        it "stops at the first config that works" do
+          allow(proposal).to receive(:success?).and_return(false, false, true)
+          expect(proposal).to receive(:calculate_agama).exactly(3).times
+
+          expect(storage.configure).to eq(true)
+        end
+      end
+    end
+
+    context "if a config is given" do
+      it "calculates a proposal using the given config" do
+        expect(proposal).to receive(:calculate_agama).once.and_call_original
+
+        expect(storage.configure(config_json)).to eq(true)
+        expect(storage.source_config_json).to eq(config_json)
+        expect(storage.config_json).to eq(config_json)
       end
 
       it "solves the config" do
@@ -234,51 +254,338 @@ describe Agama::Storage::Manager do
 
         expect(storage.solved_config).to be_a(Agama::Storage::Config)
         expect(storage.solved_config.drives.first.found_device.name).to eq("/dev/sda")
+        expect(storage.issues).to eq([])
       end
 
-      it "does not have config issues if the config is valid" do
-        storage.configure(config_json)
-        expect(storage.config_issues).to eq([])
+      context "and the proposal cannot be calculated" do
+        let(:config_json) do
+          {
+            storage: {
+              drives: [
+                {
+                  search:     "/dev/sda",
+                  partitions: [{ filesystem: { path: "/" }, size: "100 GiB" }]
+                }
+              ]
+            }
+          }
+        end
+
+        it "returns false and keeps the used config" do
+          expect(storage.configure(config_json)).to eq(false)
+          expect(storage.config_json).to eq(config_json)
+          expect(storage.solved_config).to be_a(Agama::Storage::Config)
+          expect(storage.issues).to include(
+            an_object_having_attributes(description: /Cannot calculate a valid storage setup/)
+          )
+        end
       end
 
       context "and the config has issues" do
         let(:config_json) { { storage: { drives: [{ alias: "a" }, { alias: "a" }] } } }
 
-        it "has the config issues" do
+        it "does not calculate the proposal" do
+          expect(proposal).to_not receive(:calculate_agama)
+          expect(proposal).to receive(:reset)
+
+          expect(storage.configure(config_json)).to eq(false)
+        end
+
+        it "keeps the solved config and the used config" do
           storage.configure(config_json)
-          expect(storage.config_issues).to_not be_empty
+
+          expect(storage.config_json).to eq(config_json)
+          expect(storage.solved_config).to be_a(Agama::Storage::Config)
+        end
+
+        it "includes the config issues" do
+          storage.configure(config_json)
+
+          expect(storage.issues).to include(
+            an_object_having_attributes(description: /Mandatory drive not found/)
+          )
+        end
+      end
+
+      context "and the bootloader config has issues" do
+        before do
+          allow(Bootloader::Systeminfo).to receive(:efi?).and_return(false)
+          storage.bootloader.config.type = Y2Storage::BootloaderType::SYSTEMD_BOOT
+        end
+
+        it "does not calculate the proposal" do
+          expect(proposal).to_not receive(:calculate_agama)
+
+          expect(storage.configure(config_json)).to eq(false)
+        end
+
+        it "includes the bootloader issues" do
+          storage.configure(config_json)
+
+          expect(storage.bootloader.issues).to_not be_empty
+          expect(storage.issues).to include(*storage.bootloader.issues)
         end
       end
     end
 
-    context "if the config is not an Agama config" do
-      let(:config_json) { { legacyAutoyastStorage: [] } }
+    context "if an AutoYaST config is given" do
+      let(:config_json) do
+        { legacyAutoyastStorage: [{ partitions: [{ mount: "/", size: "10 GiB" }] }] }
+      end
+
+      it "calculates an AutoYaST proposal" do
+        expect(proposal).to receive(:calculate_autoyast)
+          .with(storage.product_config, config_json[:legacyAutoyastStorage], anything)
+
+        storage.configure(config_json)
+        expect(storage.config_json).to eq(config_json)
+      end
 
       it "does not solve the config" do
+        allow(proposal).to receive(:calculate_autoyast)
         storage.configure(config_json)
 
         expect(storage.solved_config).to be_nil
-        expect(storage.config_issues).to eq([])
+        expect(storage.issues).to eq([])
       end
     end
 
-    context "if the proposal was correctly calculated" do
-      before do
-        allow(proposal).to receive(:success?).and_return(true)
-      end
-
-      it "returns true" do
-        expect(storage.configure).to eq(true)
+    context "if the config is not valid" do
+      it "raises an error" do
+        expect { storage.configure({ foo: {} }) }.to raise_error(/Invalid JSON/)
       end
     end
 
-    context "if the proposal was not correctly calculated" do
+    it "adds the proposal issues" do
+      allow(proposal).to receive(:issues).and_return([Agama::Issue.new("proposal issue")])
+      storage.configure(config_json)
+
+      expect(storage.issues).to include(
+        an_object_having_attributes(description: /proposal issue/)
+      )
+    end
+  end
+
+  describe "#model_json" do
+    context "if storage has not been configured yet" do
+      it "returns nil" do
+        expect(storage.model_json).to be_nil
+      end
+    end
+
+    context "if an AutoYaST config has been used" do
       before do
-        allow(proposal).to receive(:success?).and_return(false)
+        storage.configure(autoyast_json)
       end
 
-      it "returns false" do
-        expect(storage.configure).to eq(false)
+      let(:autoyast_json) do
+        {
+          legacyAutoyastStorage: [
+            { device: "/dev/vda" }
+          ]
+        }
+      end
+
+      it "returns nil" do
+        expect(storage.model_json).to be_nil
+      end
+    end
+
+    context "if an Agama config has been used" do
+      before do
+        storage.configure(config_json)
+      end
+
+      context "and the model does not support the config" do
+        let(:config_json) do
+          {
+            storage: {
+              drives: [
+                {
+                  partitions: [
+                    {
+                      encryption: { luks1: { password: "12345" } }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        end
+
+        it "returns nil" do
+          expect(storage.model_json).to be_nil
+        end
+      end
+
+      context "and the config has errors" do
+        let(:config_json) do
+          {
+            storage: {
+              drives: [
+                { search: "unknown" }
+              ]
+            }
+          }
+        end
+
+        it "returns the config model" do
+          expect(storage.model_json).to eq(
+            {
+              boot:         {
+                configure:  true,
+                device:     {
+                  default: true
+                },
+                bootloader: "grub2"
+              },
+              drives:       [
+                {
+                  name:        "unknown",
+                  spacePolicy: "keep",
+                  partitions:  []
+                }
+              ],
+              mdRaids:      [],
+              volumeGroups: []
+            }
+          )
+        end
+      end
+
+      context "and the config has not errors" do
+        let(:config_json) do
+          {
+            storage: {
+              drives: [
+                {
+                  alias:      "root",
+                  partitions: [
+                    {
+                      filesystem: { path: "/" },
+                      encryption: {
+                        luks1: { password: "12345" }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        end
+
+        it "returns the config model" do
+          expect(storage.model_json).to eq(
+            {
+              boot:         {
+                configure:  true,
+                device:     {
+                  default: true,
+                  name:    "/dev/sda"
+                },
+                bootloader: "grub2"
+              },
+              encryption:   {
+                password: "12345",
+                tpm:      false
+              },
+              drives:       [
+                {
+                  name:        "/dev/sda",
+                  spacePolicy: "keep",
+                  partitions:  [
+                    {
+                      mountPath:      "/",
+                      filesystem:     {
+                        reuse:   false,
+                        default: true,
+                        type:    "ext4"
+                      },
+                      size:           {
+                        default: true,
+                        min:     0
+                      },
+                      delete:         false,
+                      deleteIfNeeded: false,
+                      resize:         false,
+                      resizeIfNeeded: false
+                    }
+                  ]
+                }
+              ],
+              mdRaids:      [],
+              volumeGroups: []
+            }
+          )
+        end
+      end
+    end
+  end
+
+  describe "#solve_model" do
+    let(:model) do
+      {
+        drives: [
+          {
+            name:       "/dev/sda",
+            alias:      "sda",
+            partitions: [
+              { mountPath: "/" }
+            ]
+          }
+        ]
+      }
+    end
+
+    it "returns the solved model" do
+      result = storage.solve_model(model)
+
+      expect(result).to eq({
+        boot:         {
+          configure:  true,
+          device:     {
+            default: true,
+            name:    "/dev/sda"
+          },
+          bootloader: "grub2"
+        },
+        drives:       [
+          {
+            name:        "/dev/sda",
+            spacePolicy: "keep",
+            partitions:  [
+              {
+                mountPath:      "/",
+                filesystem:     {
+                  reuse:   false,
+                  default: true,
+                  type:    "ext4"
+                },
+                size:           {
+                  default: true,
+                  min:     0
+                },
+                delete:         false,
+                deleteIfNeeded: false,
+                resize:         false,
+                resizeIfNeeded: false
+              }
+            ]
+          }
+        ],
+        mdRaids:      [],
+        volumeGroups: []
+      })
+    end
+
+    context "if the system has not been probed yet" do
+      before do
+        allow(Y2Storage::StorageManager.instance).to receive(:probed?).and_return(false)
+      end
+
+      it "returns nil" do
+        result = storage.solve_model(model)
+        expect(result).to be_nil
       end
     end
   end
@@ -287,7 +594,6 @@ describe Agama::Storage::Manager do
     it "sets the product config" do
       storage.update_product_config(config)
       expect(storage.product_config).to eq(config)
-      expect(storage.proposal.product_config).to eq(config)
     end
 
     context "if the bootloader config was solved" do
@@ -320,7 +626,7 @@ describe Agama::Storage::Manager do
   describe "#configured?" do
     before do
       allow(subject).to receive(:product_config).and_return(product_config)
-      allow(subject).to receive(:config_json).and_return(config_json)
+      allow(subject).to receive(:source_config_json).and_return(config_json)
     end
 
     let(:product_config) { Agama::Config.new(product_config_json) }
@@ -497,7 +803,7 @@ describe Agama::Storage::Manager do
       before do
         mock_storage(devicegraph: "partitioned_md.yml")
 
-        subject.proposal.calculate_from_json(config_json)
+        subject.configure(config_json)
       end
 
       let(:config_json) do
