@@ -32,7 +32,8 @@ describe Yast::Kernel do
 
   describe ".ParseInstallationKernelCmdline" do
     before do
-      allow(Yast::WFM).to receive(:Read).with(path(".local.string"), "/proc/cmdline").and_return(cmdline)
+      allow(Yast::WFM).to receive(:Read)
+        .with(path(".local.string"), "/proc/cmdline").and_return(cmdline)
       allow(::File).to receive(:exist?).and_return(false)
       allow(Yast::Stage).to receive(:initial).and_return(true)
       allow(Yast::Arch).to receive(:architecture).and_return("x86_64")
