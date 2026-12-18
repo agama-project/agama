@@ -19,11 +19,7 @@
 # To contact SUSE LLC about this file by physical or electronic mail, you may
 # find current contact information at www.suse.com.
 
-require "agama/storage/config_checker"
-require "agama/storage/config_solver"
 require "agama/storage/bootloader_config"
-require "agama/storage/bootloader_config_checker"
-require "agama/storage/bootloader_config_solver"
 require "yast"
 require "y2storage/exceptions"
 require "y2storage/planned"
@@ -99,30 +95,10 @@ module Y2Storage
 
     # Calculates the proposal
     #
+    # @note The configs (storage and bootloader) must be already solved and checked.
+    #
     # @raise [NoDiskSpaceError] if there is no enough space to perform the installation
     def calculate_proposal
-      Agama::Storage::BootloaderConfigSolver.new(product_config).solve(bootloader_config)
-
-      Agama::Storage::ConfigSolver
-        .new(product_config, bootloader_config, storage_system)
-        .solve(config)
-
-      issues = Agama::Storage::ConfigChecker
-        .new(config, bootloader_config: bootloader_config, product_config: product_config)
-        .issues
-
-      bootloader_issues = Agama::Storage::BootloaderConfigChecker
-        .new(bootloader_config)
-        .issues
-
-      issues_list.concat(issues)
-      issues_list.concat(bootloader_issues)
-
-      if issues?
-        @devices = nil
-        return @devices
-      end
-
       space_settings = Proposal::SpaceSettingsBuilder.new(config).space_settings
       @space_maker = Proposal::SpaceMaker.new(disk_analyzer, space_settings)
       @devices = propose_devicegraph

@@ -401,14 +401,12 @@ module Agama
 
         return unless storage_probed?
 
-        unsolved_config = solve_config(storage_json) if storage_json
+        solve_config(storage_json) if storage_json
 
         if issues_before_proposal?
           proposal.reset
         elsif storage_json
-          # TODO: The proposal solves the config again, and a solved config cannot be solved again,
-          # so it receives a copy of the unsolved config.
-          proposal.calculate_agama(product_config, unsolved_config, solved_bootloader_config)
+          proposal.calculate_agama(product_config, solved_config, solved_bootloader_config)
         else
           proposal.calculate_autoyast(product_config, autoyast_json, solved_bootloader_config)
         end
@@ -424,7 +422,6 @@ module Agama
       # Solves and checks the given storage config.
       #
       # @param storage_json [Hash] Storage config according to the JSON schema.
-      # @return [Storage::Config] Copy of the config before solving it.
       def solve_config(storage_json)
         config = ConfigConversions::FromJSON.new(
           storage_json,
@@ -432,7 +429,6 @@ module Agama
           default_paths:     product_config.default_paths,
           mandatory_paths:   product_config.mandatory_paths
         ).convert
-        unsolved_config = config.copy
 
         ConfigSolver.new(product_config, solved_bootloader_config, storage_system).solve(config)
 
@@ -440,8 +436,6 @@ module Agama
         @config_issues = ConfigChecker.new(
           config, bootloader_config: solved_bootloader_config, product_config: product_config
         ).issues
-
-        unsolved_config
       end
 
       # Solved bootloader config, or the user config if it was not solved yet.
