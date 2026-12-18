@@ -28,10 +28,7 @@ import {
   ModalHeader,
   ModalHeaderProps,
   ModalProps,
-  Button,
-  Tooltip,
 } from "@patternfly/react-core";
-import Icon from "~/components/layout/Icon";
 import { Loading } from "~/components/layout";
 import { AnnouncerTarget } from "~/context/announcer";
 import { _, TranslatedString } from "~/i18n";
@@ -55,17 +52,6 @@ type PopupBaseProps = {
   isLoading?: boolean;
   /** Text displayed when `isLoading` is set to `true` */
   loadingText?: TranslatedString;
-  /**
-   * Whether the dialog is displayed over the whole window instead of with its
-   * usual size. Only meaningful together with `onToggleMaximize`.
-   */
-  isMaximized?: boolean;
-  /**
-   * Callback for the button toggling the maximized state. When given, the
-   * header shows a button next to the closing one. The state itself is owned
-   * by the caller, see `isMaximized`.
-   */
-  onToggleMaximize?: () => void;
 } & Omit<ModalProps, "title" | "size" | "ref" | "aria-label" | "isOpen"> &
   Pick<ModalHeaderProps, "description" | "titleIconVariant">;
 
@@ -311,9 +297,6 @@ const Popup = ({
   actions,
   isOpen,
   isLoading = false,
-  isMaximized = false,
-  onToggleMaximize,
-  className,
   // TRANSLATORS: progress message
   loadingText = _("Loading data..."),
   children,
@@ -322,24 +305,10 @@ const Popup = ({
 }: PopupProps) => {
   const titleId = useId();
   const contentId = useId();
-  const isMaximizable = onClose !== undefined && onToggleMaximize !== undefined;
-  const classes = [
-    className,
-    isMaximizable && "agm-popup--maximizable",
-    isMaximizable && isMaximized && "agm-popup--maximized",
-  ]
-    .filter(Boolean)
-    .join(" ");
-  // TRANSLATORS: tooltip and accessible name of a button making a dialog fill the whole window
-  const maximizeLabel = _("Maximize");
-  // TRANSLATORS: tooltip and accessible name of a button bringing a maximized dialog back to its usual size
-  const restoreLabel = _("Restore previous size");
-  const toggleLabel = isMaximized ? restoreLabel : maximizeLabel;
 
   return (
     <Modal
       {...props}
-      className={classes || undefined}
       width={props.variant ? undefined : "auto"}
       isOpen={isOpen}
       onClose={onClose}
@@ -356,17 +325,6 @@ const Popup = ({
             titleIconVariant={titleIconVariant}
             help={titleAddon}
           />
-        )}
-        {isMaximizable && (
-          <Tooltip content={toggleLabel}>
-            <Button
-              variant="plain"
-              className="agm-popup__maximize"
-              aria-label={toggleLabel}
-              onClick={onToggleMaximize}
-              icon={<Icon name={isMaximized ? "close_fullscreen" : "open_in_full"} />}
-            />
-          </Tooltip>
         )}
         <ModalBody id={contentId}>
           {isLoading ? <Loading text={loadingText} /> : children}

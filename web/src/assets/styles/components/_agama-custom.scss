@@ -503,54 +503,6 @@ nav.agm-breadcrumb > ol > li > a {
   justify-content: space-between;
 }
 
-// Dialogs offering a button to maximize them (see core/Popup). The button sits
-// next to the closing one, so the header gets extra room at its end.
-.pf-v6-c-modal-box.agm-popup--maximizable {
-  --agm-popup__maximize--Size: var(--pf-t--global--spacer--2xl);
-  --agm-popup__close--Size: calc(var(--pf-t--global--spacer--xl) + var(--pf-t--global--spacer--sm));
-  --pf-v6-c-modal-box__close--sibling--MarginInlineEnd: calc(
-    var(--agm-popup__close--Size) + var(--agm-popup__maximize--Size)
-  );
-
-  .agm-popup__maximize {
-    position: absolute;
-    inset-block-start: var(--pf-v6-c-modal-box__close--InsetBlockStart);
-    inset-inline-end: calc(
-      var(--pf-v6-c-modal-box__close--InsetInlineEnd) + var(--agm-popup__maximize--Size)
-    );
-  }
-}
-
-// A maximized dialog covers the whole window, its body takes all the room left
-// between the header and the footer.
-.pf-v6-c-modal-box.agm-popup--maximized {
-  inline-size: 100%;
-  block-size: 100%;
-  max-inline-size: 100%;
-  max-block-size: 100%;
-  border-radius: 0;
-
-  .pf-v6-c-modal-box__body {
-    display: flex;
-    flex-direction: column;
-    min-block-size: 0;
-
-    // the content of the dialog, e.g. the editor, grows to fill the body
-    > * {
-      flex: 1 1 auto;
-      min-block-size: 0;
-      flex-wrap: nowrap;
-    }
-
-    .pf-v6-c-code-editor {
-      display: flex;
-      flex: 1 1 auto;
-      flex-direction: column;
-      min-block-size: 0;
-    }
-  }
-}
-
 // The configuration editor accepts dropping a JSON file, highlight the editor
 // while a file is dragged over it.
 .agm-config-editor {
@@ -608,12 +560,6 @@ nav.agm-breadcrumb > ol > li > a {
 // have the size of the icons (16px), an inline spinner is slightly bigger.
 .agm-config-editor .pf-v6-c-code-editor__controls .pf-v6-c-spinner {
   --pf-v6-c-spinner--diameter: 1rem;
-}
-
-// In a maximized dialog the editor grows to fill the room left.
-.agm-popup--maximized .agm-config-editor {
-  flex: 1 1 auto;
-  min-block-size: 0;
 }
 
 // Hints about the editor, under it and framed like its toolbar above
