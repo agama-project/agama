@@ -20,7 +20,7 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { Suspense, useMemo, useRef, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   Alert,
   Bullseye,
@@ -43,6 +43,33 @@ import type {
   ConfigFileType,
   ValidationResult,
 } from "~/components/core/ConfigEditor";
+
+/**
+ * Makes everything in the dialog but the given element inert, so the keyboard
+ * and screen readers cannot reach what the element covers. Returns a function
+ * undoing it.
+ *
+ * The dialog header and footer are not rendered here, so the `inert`
+ * attribute cannot be set on them in JSX.
+ */
+const inertOthers = (element: HTMLElement): (() => void) => {
+  const dialog = element.closest<HTMLElement>(".pf-v6-c-modal-box");
+  if (!dialog) return () => {};
+
+  const changed: HTMLElement[] = [];
+  let current: HTMLElement = element;
+  while (current !== dialog && current.parentElement) {
+    for (const sibling of Array.from(current.parentElement.children)) {
+      if (sibling !== current && sibling instanceof HTMLElement && !sibling.inert) {
+        sibling.inert = true;
+        changed.push(sibling);
+      }
+    }
+    current = current.parentElement;
+  }
+
+  return () => changed.forEach((e) => (e.inert = false));
+};
 
 type ConfigDialogProps = {
   onClose: () => void;
@@ -160,6 +187,14 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
   const hasValidationErrors = validationResult !== undefined && !validationResult.isValid;
   const hasErrors = !isSchemaValid || hasValidationErrors;
 
+  // While maximized, the editor covers the rest of the dialog, which must not
+  // be reachable then
+  const editorAreaRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!isMaximized || !editorAreaRef.current) return;
+    return inertOthers(editorAreaRef.current);
+  }, [isMaximized]);
+
   const handleApply = async () => {
     if (configCode === undefined) return;
     setError(null);
@@ -200,8 +235,9 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
       title={_("Configuration editor")}
       onClose={onClose}
       variant="medium"
-      isMaximized={isMaximized}
-      onToggleMaximize={() => setIsMaximized((value) => !value)}
+      // Escape restores a maximized editor instead of closing the dialog and
+      // dropping the edits
+      onEscapePress={isMaximized ? () => setIsMaximized(false) : undefined}
       actions={
         <>
           <Popup.PrimaryAction
@@ -238,63 +274,104 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
       }
     >
       <Flex direction={{ default: "column" }} gap={{ default: "gapSm" }}>
-        {/* hide the description and help text when maximized to have more space for the editor itself */}
-        {!isMaximized && (
-          <>
-            <Text component="small" textStyle="fontSizeXs">
-              {_(
-                "All the installation settings in one place, in the profile format used for unattended installations. Includes options the other screens do not offer, without their guidance. Applying replaces the current settings.",
-              )}
-            </Text>
-            <Text component="small" textStyle="fontSizeXs">
-              {withKeys(
-                // TRANSLATORS: hint about the keyboard shortcuts of the editor. %1$s
-                // and %2$s are the Ctrl and Space keys, pressed together, to
-                // complete the text. %3$s is the F1 key, listing the other
-                // commands. All of them are shown as keys.
-                _("Use %1$s+%2$s to trigger code completion. Press %3$s to see more commands."),
-                [ctrl, space, "F1"],
-              )}
-            </Text>
-            {fileType === "jsonnet" && (
-              <Text component="small" textStyle="fontSizeXs">
-                {_(
-                  "After applying Jsonnet files you will see the converted JSON here. If you want to keep the original Jsonnet format download the content before applying.",
-                )}
-              </Text>
+        <Text component="small" textStyle="fontSizeXs">
+          {_(
+            "All the installation settings in one place, in the profile format used for unattended installations. Includes options the other screens do not offer, without their guidance. Applying replaces the current settings.",
+          )}
+        </Text>
+        {fileType === "jsonnet" && (
+          <Text component="small" textStyle="fontSizeXs">
+            {_(
+              "After applying Jsonnet files you will see the converted JSON here. If you want to keep the original Jsonnet format download the content before applying.",
             )}
-          </>
+          </Text>
         )}
-        {error && (
-          <Alert variant="danger" isInline title={error.title}>
-            {error.details && (
-              <ExpandableSection
-                toggleTextExpanded={_("Hide details")}
-                toggleTextCollapsed={_("Show details")}
-              >
-                <CodeBlock>
-                  <pre style={{ whiteSpace: "pre-wrap", maxHeight: "150px", overflowY: "auto" }}>
-                    {error.details}
-                  </pre>
-                </CodeBlock>
-              </ExpandableSection>
-            )}
-          </Alert>
-        )}
-        <Suspense fallback={fallback}>
-          <ConfigEditor
-            ref={editorRef}
-            onOutdatedChange={setIsOutdated}
-            onFileTypeChange={setFileType}
-            isReadOnly={isApplying}
-            onValidate={handleValidate}
-            isValidating={isValidating}
-            validationResult={validationResult}
-            onChange={handleConfigChange}
-            onValidationChange={setIsSchemaValid}
-            height={isMaximized ? "100%" : undefined}
-          />
-        </Suspense>
+        <div
+          ref={editorAreaRef}
+          className={isMaximized ? "agm-config-editor-area--maximized" : undefined}
+        >
+          {error && (
+            <Alert variant="danger" isInline title={error.title}>
+              {error.details && (
+                <ExpandableSection
+                  toggleTextExpanded={_("Hide details")}
+                  toggleTextCollapsed={_("Show details")}
+                >
+                  <CodeBlock>
+                    <pre style={{ whiteSpace: "pre-wrap", maxHeight: "150px", overflowY: "auto" }}>
+                      {error.details}
+                    </pre>
+                  </CodeBlock>
+                </ExpandableSection>
+              )}
+            </Alert>
+          )}
+          <Suspense fallback={fallback}>
+            <ConfigEditor
+              footer={
+                <>
+                  <Text component="small" textStyle="fontSizeXs">
+                    {withKeys(
+                      // TRANSLATORS: hint about the keyboard shortcuts of the editor. %1$s
+                      // and %2$s are the Ctrl and Space keys, pressed together, to
+                      // complete the text. %3$s is the F1 key, listing the other
+                      // commands. All of them are shown as keys.
+                      _(
+                        "Use %1$s+%2$s to trigger code completion. Press %3$s to see more commands.",
+                      ),
+                      [ctrl, space, "F1"],
+                    )}
+                  </Text>
+                  {isMaximized && (
+                    <Text component="small" textStyle="fontSizeXs">
+                      {withKeys(
+                        // TRANSLATORS: shown under the editor while it fills the whole
+                        // window. %1$s is the Esc key, shown as a key.
+                        _("Configuration editor. Press %1$s to restore its usual size."),
+                        ["Esc"],
+                      )}
+                    </Text>
+                  )}
+                </>
+              }
+              isMaximized={isMaximized}
+              onToggleMaximize={() => setIsMaximized((value) => !value)}
+              ref={editorRef}
+              onOutdatedChange={setIsOutdated}
+              onFileTypeChange={setFileType}
+              isReadOnly={isApplying}
+              onValidate={handleValidate}
+              isValidating={isValidating}
+              validationResult={validationResult}
+              onChange={handleConfigChange}
+              onValidationChange={setIsSchemaValid}
+              height={isMaximized ? "100%" : undefined}
+            />
+          </Suspense>
+          {/* the dialog actions are covered while maximized, so they are repeated here */}
+          {isMaximized && (
+            <Flex
+              direction={{ default: "column" }}
+              alignItems={{ default: "alignItemsFlexStart" }}
+              gap={{ default: "gapXs" }}
+            >
+              {hasErrors && <SmallWarning text={_("Fix the reported errors before applying.")} />}
+              <Flex gap={{ default: "gapMd" }}>
+                <Button
+                  variant="primary"
+                  onClick={handleApply}
+                  isLoading={isApplying}
+                  isDisabled={!isJsonValid || hasErrors || isApplying || isValidating}
+                >
+                  {_("Apply")}
+                </Button>
+                <Button variant="secondary" onClick={onClose}>
+                  {_("Close")}
+                </Button>
+              </Flex>
+            </Flex>
+          )}
+        </div>
       </Flex>
     </Popup>
   );

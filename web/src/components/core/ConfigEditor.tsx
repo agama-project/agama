@@ -42,6 +42,7 @@ import { JSONNET_LANGUAGE_ID, registerJsonnet } from "~/components/core/jsonnet-
 import { parseJsonnetError, JsonnetErrorLocation } from "~/components/core/jsonnet-errors";
 import { useAppearance } from "~/context/appearance";
 import { ROOT } from "~/routes/paths";
+import AgamaIcon from "~/components/layout/Icon";
 import { isoTimestamp } from "~/utils";
 import { sprintf } from "sprintf-js";
 import { _, n_ } from "~/i18n";
@@ -141,6 +142,15 @@ export type ConfigEditorProps = {
    * the editor. The errors are shown in the same way as the JSON errors.
    */
   validationResult?: ValidationResult;
+  /** Content shown under the editor, as part of it, like hints about its keys */
+  footer?: React.ReactNode;
+  /** Whether the editor fills the whole window, see `onToggleMaximize` */
+  isMaximized?: boolean;
+  /**
+   * Called by the toolbar button that maximizes the editor or restores it.
+   * The button is shown only if this callback is given.
+   */
+  onToggleMaximize?: () => void;
 };
 
 /** Actions the editor offers to its parent component. */
@@ -200,6 +210,9 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
     onFileTypeChange,
     isReadOnly = false,
     onValidate,
+    footer,
+    isMaximized = false,
+    onToggleMaximize,
     isValidating = false,
     validationResult,
   },
@@ -530,6 +543,19 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
                   onClick={reformat}
                 />
               )}
+              {onToggleMaximize && (
+                <CodeEditorControl
+                  icon={<AgamaIcon name={isMaximized ? "fullscreen_exit" : "fullscreen"} />}
+                  // TRANSLATORS: button making the editor fill the whole window, or
+                  // bringing it back to its usual size
+                  aria-label={isMaximized ? _("Restore") : _("Maximize")}
+                  tooltipProps={{
+                    content: <div>{isMaximized ? _("Restore") : _("Maximize")}</div>,
+                    position: "top",
+                  }}
+                  onClick={onToggleMaximize}
+                />
+              )}
               {fileType === "jsonnet" && onValidate && (
                 <CodeEditorControl
                   // an inline spinner has the size of the icon (1em)
@@ -626,6 +652,7 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
             });
           }}
         />
+        {footer && <div className="agm-config-editor__footer">{footer}</div>}
       </div>
       {problems.length > 0 && (
         <ErrorList count={problems.length}>

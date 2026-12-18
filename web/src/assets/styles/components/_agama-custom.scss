@@ -615,3 +615,47 @@ nav.agm-breadcrumb > ol > li > a {
   flex: 1 1 auto;
   min-block-size: 0;
 }
+
+// Hints about the editor, under it and framed like its toolbar above
+.agm-config-editor:has(.agm-config-editor__footer) {
+  --pf-v6-c-code-editor__main--BorderEndStartRadius: 0;
+  --pf-v6-c-code-editor__main--BorderEndEndRadius: 0;
+}
+
+.agm-config-editor__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--pf-t--global--spacer--xs) var(--pf-t--global--spacer--md);
+  padding: var(--pf-t--global--spacer--xs) var(--pf-t--global--spacer--sm);
+  border: var(--pf-t--global--border--width--box--default) solid var(--pf-t--global--border--color--default);
+  border-block-start: 0;
+  border-end-start-radius: var(--pf-t--global--border--radius--medium);
+  border-end-end-radius: var(--pf-t--global--border--radius--medium);
+  background-color: var(--pf-t--global--background--color--secondary--default);
+}
+
+// The editor, its errors and Apply fill the whole window, over the dialog
+.agm-config-editor-area--maximized {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-t--global--spacer--sm);
+  padding: var(--pf-t--global--spacer--md);
+  background: var(--pf-t--global--background--color--primary--default);
+
+  .agm-config-editor {
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+}
+
+// The opening animation leaves `translate: 0` on the dialog box, which still
+// makes it the containing block of fixed descendants. Without the transition,
+// so the box does not keep trapping the editor while `translate` animates.
+.pf-v6-c-modal-box:has(.agm-config-editor-area--maximized) {
+  translate: none;
+  transition: none;
+}

@@ -47,6 +47,9 @@ jest.mock("~/components/core/ConfigEditor", () => {
         isReadOnly,
         onValidate,
         validationResult,
+        footer,
+        isMaximized,
+        onToggleMaximize,
       }: {
         onChange?: (code: string) => void;
         onValidationChange?: (isValid: boolean) => void;
@@ -55,6 +58,9 @@ jest.mock("~/components/core/ConfigEditor", () => {
         isReadOnly?: boolean;
         onValidate?: () => void;
         validationResult?: { isValid: boolean; errors: string[] };
+        footer?: React.ReactNode;
+        isMaximized?: boolean;
+        onToggleMaximize?: () => void;
       },
       ref: React.Ref<unknown>,
     ) => {
@@ -63,6 +69,8 @@ jest.mock("~/components/core/ConfigEditor", () => {
       return (
         <div>
           <div>ConfigEditor Mock</div>
+          <button onClick={onToggleMaximize}>{isMaximized ? "Restore" : "Maximize"}</button>
+          <div aria-label="Editor footer">{footer}</div>
           <div aria-label="Validation result">{JSON.stringify(validationResult ?? null)}</div>
           <div aria-label="Editor state">{isReadOnly ? "read only" : "writable"}</div>
           <button
@@ -150,30 +158,38 @@ describe("ConfigDialog", () => {
     screen.getByRole("dialog", { name: "Configuration editor" });
   });
 
-  it("can be maximized and restored to the previous size", async () => {
+  it("can maximize the editor and restore it", async () => {
     const { user } = renderConfigDialog();
     await screen.findByText("ConfigEditor Mock");
     const dialog = screen.getByRole("dialog", { name: "Configuration editor" });
-
-    expect(within(dialog).getAllByText(/All the installation settings/)).not.toHaveLength(0);
+    const footer = screen.getByLabelText("Editor footer");
 
     await user.click(screen.getByRole("button", { name: "Maximize" }));
-    expect(dialog).toHaveClass("agm-popup--maximized");
-    // the help texts are hidden to give more room to the editor
-    expect(within(dialog).queryByText(/All the installation settings/)).toBeNull();
-    expect(within(dialog).queryByText("Ctrl")).toBeNull();
-
-    await user.click(screen.getByRole("button", { name: "Restore previous size" }));
-    expect(dialog).not.toHaveClass("agm-popup--maximized");
+    // the description stays, the editor covers it
     within(dialog).getByText(/All the installation settings/);
+    within(footer).getByText(/to restore its usual size/);
+
+    await user.click(screen.getByRole("button", { name: "Restore" }));
+    expect(within(footer).queryByText(/to restore its usual size/)).toBeNull();
   });
 
-  it("shows the keyboard shortcuts of the editor as keys", async () => {
+  it("restores a maximized editor with Escape instead of closing", async () => {
+    const { user } = renderConfigDialog();
+    await screen.findByText("ConfigEditor Mock");
+
+    await user.click(screen.getByRole("button", { name: "Maximize" }));
+    await user.keyboard("{Escape}");
+
+    screen.getByRole("button", { name: "Maximize" });
+    expect(mockOnClose).not.toHaveBeenCalled();
+  });
+
+  it("shows the keyboard shortcuts of the editor as keys, under it", async () => {
     renderConfigDialog();
     await screen.findByText("ConfigEditor Mock");
-    const dialog = screen.getByRole("dialog", { name: "Configuration editor" });
+    const footer = screen.getByLabelText("Editor footer");
 
-    const keys = Array.from(dialog.querySelectorAll("kbd")).map((k) => k.textContent);
+    const keys = Array.from(footer.querySelectorAll("kbd")).map((k) => k.textContent);
     expect(keys).toEqual(["Ctrl", "Space", "F1"]);
   });
 

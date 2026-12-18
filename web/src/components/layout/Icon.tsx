@@ -88,6 +88,8 @@ import NetworkWifi1Bar from "@icons/network_wifi_1_bar.svg?component";
 import NetworkWifi3Bar from "@icons/network_wifi_3_bar.svg?component";
 import NotificationsActive from "@icons/notifications_active.svg?component";
 import OpenInFull from "@icons/open_in_full.svg?component";
+import Fullscreen from "@icons/fullscreen.svg?component";
+import FullscreenExit from "@icons/fullscreen_exit.svg?component";
 import Pending from "@icons/pending.svg?component";
 import Report from "@icons/report.svg?component";
 import RestartAlt from "@icons/restart_alt.svg?component";
@@ -196,6 +198,8 @@ const icons = {
   task_alt: TaskAlt,
   hourglass_disabled: HourglassDisabled,
   open_in_full: OpenInFull,
+  fullscreen: Fullscreen,
+  fullscreen_exit: FullscreenExit,
   pending: Pending,
   power_settings_new: PowerSettingsNew,
   power_settings_circle: PowerSettingsCircle,
