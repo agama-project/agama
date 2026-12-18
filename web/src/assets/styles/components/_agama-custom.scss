@@ -585,11 +585,12 @@ nav.agm-breadcrumb > ol > li > a {
   position: fixed;
   inset: 0;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--pf-t--global--spacer--sm);
   padding: var(--pf-t--global--spacer--md);
   background: var(--pf-t--global--background--color--primary--default);
+
+  > .pf-v6-l-stack {
+    block-size: 100%;
+  }
 
   .agm-config-editor {
     flex: 1 1 auto;
@@ -643,9 +644,7 @@ nav.agm-breadcrumb > ol > li > a {
 
 // The expanded error list reads as one block, apart from the hints after it
 .agm-config-editor__errors.pf-m-expanded {
-  margin-block-start: var(--pf-t--global--spacer--sm);
   padding-block-end: var(--pf-t--global--spacer--sm);
-  margin-block-end: var(--pf-t--global--spacer--sm);
   border-radius: var(--pf-t--global--border--radius--small);
   background-color: var(--pf-t--global--background--color--secondary--default);
 }

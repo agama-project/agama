@@ -29,6 +29,7 @@ import {
   ExpandableSection,
   Flex,
   Spinner,
+  Stack,
 } from "@patternfly/react-core";
 import Popup from "~/components/core/Popup";
 import Interpolate from "~/components/core/Interpolate";
@@ -290,87 +291,91 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
           ref={editorAreaRef}
           className={isMaximized ? "agm-config-editor-area--maximized" : undefined}
         >
-          {error && (
-            <Alert variant="danger" isInline title={error.title}>
-              {error.details && (
-                <ExpandableSection
-                  toggleTextExpanded={_("Hide details")}
-                  toggleTextCollapsed={_("Show details")}
-                >
-                  <CodeBlock>
-                    <pre style={{ whiteSpace: "pre-wrap", maxHeight: "150px", overflowY: "auto" }}>
-                      {error.details}
-                    </pre>
-                  </CodeBlock>
-                </ExpandableSection>
-              )}
-            </Alert>
-          )}
-          <Suspense fallback={fallback}>
-            <ConfigEditor
-              footer={
-                <>
-                  {isMaximized && (
+          <Stack hasGutter>
+            {error && (
+              <Alert variant="danger" isInline title={error.title}>
+                {error.details && (
+                  <ExpandableSection
+                    toggleTextExpanded={_("Hide details")}
+                    toggleTextCollapsed={_("Show details")}
+                  >
+                    <CodeBlock>
+                      <pre
+                        style={{ whiteSpace: "pre-wrap", maxHeight: "150px", overflowY: "auto" }}
+                      >
+                        {error.details}
+                      </pre>
+                    </CodeBlock>
+                  </ExpandableSection>
+                )}
+              </Alert>
+            )}
+            <Suspense fallback={fallback}>
+              <ConfigEditor
+                footer={
+                  <>
+                    {isMaximized && (
+                      <Text component="small" textStyle="fontSizeXs">
+                        {withKeys(
+                          // TRANSLATORS: shown under the editor while it fills the whole
+                          // window. %1$s is the Esc key, shown as a key.
+                          _("Configuration editor. Press %1$s to restore its usual size."),
+                          ["Esc"],
+                        )}
+                      </Text>
+                    )}
                     <Text component="small" textStyle="fontSizeXs">
                       {withKeys(
-                        // TRANSLATORS: shown under the editor while it fills the whole
-                        // window. %1$s is the Esc key, shown as a key.
-                        _("Configuration editor. Press %1$s to restore its usual size."),
-                        ["Esc"],
+                        // TRANSLATORS: hint about the keyboard shortcuts of the editor. %1$s
+                        // and %2$s are the Ctrl and Space keys, pressed together, to
+                        // complete the text. %3$s is the F1 key, listing the other
+                        // commands. All of them are shown as keys.
+                        _(
+                          "Use %1$s+%2$s to trigger code completion. Press %3$s to see more commands.",
+                        ),
+                        [ctrl, space, "F1"],
                       )}
                     </Text>
-                  )}
-                  <Text component="small" textStyle="fontSizeXs">
-                    {withKeys(
-                      // TRANSLATORS: hint about the keyboard shortcuts of the editor. %1$s
-                      // and %2$s are the Ctrl and Space keys, pressed together, to
-                      // complete the text. %3$s is the F1 key, listing the other
-                      // commands. All of them are shown as keys.
-                      _(
-                        "Use %1$s+%2$s to trigger code completion. Press %3$s to see more commands.",
-                      ),
-                      [ctrl, space, "F1"],
-                    )}
-                  </Text>
-                </>
-              }
-              isMaximized={isMaximized}
-              onToggleMaximize={() => setIsMaximized((value) => !value)}
-              ref={editorRef}
-              onOutdatedChange={setIsOutdated}
-              onFileTypeChange={setFileType}
-              isReadOnly={isApplying}
-              onValidate={handleValidate}
-              isValidating={isValidating}
-              validationResult={validationResult}
-              onChange={handleConfigChange}
-              onValidationChange={setIsSchemaValid}
-              height={isMaximized ? "100%" : undefined}
-            />
-          </Suspense>
-          {/* the dialog actions are covered while maximized, so they are repeated here */}
-          {isMaximized && (
-            <Flex
-              direction={{ default: "column" }}
-              alignItems={{ default: "alignItemsFlexStart" }}
-              gap={{ default: "gapXs" }}
-            >
-              {hasErrors && <SmallWarning text={_("Fix the reported errors before applying.")} />}
-              <Flex gap={{ default: "gapMd" }}>
-                <Button
-                  variant="primary"
-                  onClick={handleApply}
-                  isLoading={isApplying}
-                  isDisabled={!isJsonValid || hasErrors || isApplying || isValidating}
-                >
-                  {_("Apply")}
-                </Button>
-                <Button variant="secondary" onClick={onClose}>
-                  {_("Close")}
-                </Button>
+                  </>
+                }
+                isMaximized={isMaximized}
+                onToggleMaximize={() => setIsMaximized((value) => !value)}
+                ref={editorRef}
+                onOutdatedChange={setIsOutdated}
+                onFileTypeChange={setFileType}
+                isReadOnly={isApplying}
+                onValidate={handleValidate}
+                isValidating={isValidating}
+                validationResult={validationResult}
+                onChange={handleConfigChange}
+                onValidationChange={setIsSchemaValid}
+                height={isMaximized ? "100%" : undefined}
+              />
+            </Suspense>
+            {/* the dialog actions are covered while maximized, so they are repeated here */}
+            {isMaximized && (
+              <Flex
+                direction={{ default: "column" }}
+                alignItems={{ default: "alignItemsFlexStart" }}
+                gap={{ default: "gapXs" }}
+              >
+                {hasErrors && <SmallWarning text={_("Fix the reported errors before applying.")} />}
+                <Flex gap={{ default: "gapMd" }}>
+                  <Button
+                    variant="primary"
+                    onClick={handleApply}
+                    isLoading={isApplying}
+                    isDisabled={!isJsonValid || hasErrors || isApplying || isValidating}
+                  >
+                    {_("Apply")}
+                  </Button>
+                  <Button variant="secondary" onClick={onClose}>
+                    {_("Close")}
+                  </Button>
+                </Flex>
               </Flex>
-            </Flex>
-          )}
+            )}
+          </Stack>
         </div>
       </Flex>
     </Popup>
