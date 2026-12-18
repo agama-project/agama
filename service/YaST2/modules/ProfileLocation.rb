@@ -50,17 +50,10 @@ module Yast
       Yast.import "InstURL"
 
       Yast.include self, "autoinstall/io.rb"
-      ProfileLocation()
     end
 
     def profile_checker
       Y2Autoinstallation::XmlChecks.instance
-    end
-
-    # Constructor
-    # @return [void]
-    def ProfileLocation
-      nil
     end
 
     # Initiate retrieving of control files and Rules.
@@ -259,7 +252,6 @@ module Yast
       true
     end
 
-    publish function: :ProfileLocation, type: "void ()"
     publish function: :Process, type: "boolean ()"
 
   private

@@ -21,7 +21,6 @@ module Yast
       textdomain "autoinst"
 
       Yast.import "Arch"
-      Yast.import "Stage"
       Yast.import "AutoinstConfig"
       Yast.import "XML"
       Yast.import "Profile"
@@ -113,13 +112,10 @@ module Yast
     # Return MAC address of active device
     # @return [String] mac address
     def getMAC
-      tmpmac = ""
-      if Stage.initial
-        cmd = 'ip link show | grep link/ether | head -1 | sed -e "s:^.*link/ether.::" -e "s: .*::"'
-        ret = SCR.Execute(path(".target.bash_output"), cmd)
-        Builtins.y2milestone("mac Addr ret:%1", ret)
-        tmpmac = ret.fetch("stdout", "")
-      end
+      cmd = 'ip link show | grep link/ether | head -1 | sed -e "s:^.*link/ether.::" -e "s: .*::"'
+      ret = SCR.Execute(path(".target.bash_output"), cmd)
+      Builtins.y2milestone("mac Addr ret:%1", ret)
+      tmpmac = ret.fetch("stdout", "")
       Builtins.y2milestone("mac Addr tmp:%1", tmpmac)
       cleanmac = Builtins.deletechars(tmpmac || "", ":\n")
       Builtins.y2milestone("mac Addr mac:%1", cleanmac)
