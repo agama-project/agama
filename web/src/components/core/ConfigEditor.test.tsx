@@ -169,7 +169,7 @@ describe("ConfigEditor", () => {
     screen.getByRole("progressbar");
   });
 
-  it("moves the focus to the editor once it is loaded", async () => {
+  it("leaves the focus where it is once the editor is loaded", async () => {
     mockEditor.focus.mockClear();
     fetchSpy.mockResolvedValue({
       ok: true,
@@ -180,7 +180,7 @@ describe("ConfigEditor", () => {
     expect(mockEditor.focus).not.toHaveBeenCalled();
 
     await screen.findByLabelText("Configuration code");
-    expect(mockEditor.focus).toHaveBeenCalledTimes(1);
+    expect(mockEditor.focus).not.toHaveBeenCalled();
   });
 
   it("reformats the document with the editor formatter", async () => {
@@ -305,7 +305,6 @@ describe("ConfigEditor", () => {
       const { user } = renderConfigEditorDialog();
 
       await user.click(await screen.findByRole("button", { name: "Show 1 error" }));
-      // the editor is also focused when mounted, ignore that call
       mockEditor.focus.mockClear();
       await user.click(screen.getByRole("button", { name: "Line 3:" }));
 
