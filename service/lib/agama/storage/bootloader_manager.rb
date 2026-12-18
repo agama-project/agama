@@ -20,6 +20,7 @@
 # find current contact information at www.suse.com.
 
 require "agama/storage/bootloader_config"
+require "agama/storage/bootloader_config_checker"
 require "agama/storage/bootloader_config_solver"
 require "agama/storage/bootloader_prober"
 require "bootloader/bootloader_factory"
@@ -34,9 +35,24 @@ module Agama
       # @return [BootloaderConfig]
       attr_reader :config
 
+      # Solved config, see {#solve}.
+      #
+      # It is discarded when the config is updated with {#update_config}.
+      #
+      # @return [BootloaderConfig, nil] nil if the config was not solved since the last update.
+      attr_reader :solved_config
+
+      # Issues of the solved config, see {#solve}.
+      #
+      # It is discarded when the config is updated with {#update_config}.
+      #
+      # @return [Array<Issue>]
+      attr_reader :issues
+
       # @param logger [Logger]
       def initialize(logger)
         @config = BootloaderConfig.new
+        @issues = []
         @logger = logger
       end
 
@@ -54,6 +70,30 @@ module Agama
       # @return [Array<Bootloader>]
       def available_bootloaders
         @available_bootloaders || []
+      end
+
+      # Updates the config from the given JSON and discards the solved config and its issues.
+      #
+      # @note Changing {#config} directly does not discard the solved config.
+      #
+      # @param config_json [Hash] Bootloader config according to the JSON schema.
+      def update_config(config_json)
+        config.load_json(config_json)
+        @solved_config = nil
+        @issues = []
+      end
+
+      # Solves the config according to the product and the system, and checks the result.
+      #
+      # The user config (see {#config}) is not modified. The result is available at
+      # {#solved_config} and {#issues}.
+      #
+      # @param product_config [Agama::Config]
+      def solve(product_config)
+        solved = config.copy
+        BootloaderConfigSolver.new(product_config).solve(solved)
+        @solved_config = solved
+        @issues = BootloaderConfigChecker.new(solved).issues
       end
 
       # Calculates proposal.

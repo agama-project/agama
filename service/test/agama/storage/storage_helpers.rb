@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Copyright (c) [2022-2023] SUSE LLC
+# Copyright (c) [2022-2026] SUSE LLC
 #
 # All Rights Reserved.
 #
@@ -21,6 +21,9 @@
 
 require_relative "../../test_helper"
 require "rspec"
+require "agama/config"
+require "agama/storage/bootloader_config_solver"
+require "agama/storage/config_solver"
 require "y2storage"
 
 module Agama
@@ -28,6 +31,22 @@ module Agama
     # RSpec extension to add Y2Storage specific helpers
     module StorageHelpers
       # See {#mock_storage_probing} and {#mock_hwinfo}
+      # Solves the configs as the storage manager does before calculating a proposal.
+      #
+      # @note The configs are modified.
+      #
+      # @param config [Agama::Storage::Config]
+      # @param bootloader_config [Agama::Storage::BootloaderConfig]
+      # @param storage_system [Agama::Storage::System]
+      # @param product_config [Agama::Config, nil]
+      def solve_configs(config, bootloader_config, storage_system, product_config = nil)
+        product_config ||= Agama::Config.new
+        Agama::Storage::BootloaderConfigSolver.new(product_config).solve(bootloader_config)
+        Agama::Storage::ConfigSolver
+          .new(product_config, bootloader_config, storage_system)
+          .solve(config)
+      end
+
       def mock_storage(devicegraph: "empty-hd-50GiB.yaml", hwinfo: Y2Storage::HWInfoDisk.new)
         mock_hwinfo(hwinfo)
         mock_storage_probing(devicegraph)

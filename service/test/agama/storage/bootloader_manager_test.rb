@@ -332,6 +332,100 @@ describe Agama::Storage::BootloaderManager do
     end
   end
 
+  describe "#update_config" do
+    before do
+      allow(::Bootloader::Systeminfo).to receive(:efi?).and_return(false)
+      agama_bootloader.update_config({ type: "systemd-boot" })
+      agama_bootloader.solve(product_config)
+    end
+
+    it "updates the config" do
+      agama_bootloader.update_config({ type: "grub2" })
+      expect(agama_bootloader.config.type).to eq(Y2Storage::BootloaderType::GRUB2)
+    end
+
+    it "discards the solved config and its issues" do
+      expect(agama_bootloader.solved_config).to_not be_nil
+      expect(agama_bootloader.issues).to_not be_empty
+
+      agama_bootloader.update_config({ type: "grub2" })
+
+      expect(agama_bootloader.solved_config).to be_nil
+      expect(agama_bootloader.issues).to eq([])
+    end
+  end
+
+  describe "#solve" do
+    before do
+      allow(::Bootloader::Systeminfo).to receive(:efi?).and_return(true)
+      allow(::Bootloader::BootloaderFactory).to receive(:bls_installable?).and_return(true)
+    end
+
+    it "has no solved config and no issues before solving" do
+      expect(agama_bootloader.solved_config).to be_nil
+      expect(agama_bootloader.issues).to eq([])
+    end
+
+    context "when the bootloader type is not set" do
+      it "sets the default type in the solved config" do
+        agama_bootloader.solve(product_config)
+        expect(agama_bootloader.solved_config.type).to eq(Y2Storage::BootloaderType::GRUB2)
+      end
+
+      it "does not modify the user config" do
+        agama_bootloader.solve(product_config)
+        expect(agama_bootloader.config.type).to be_nil
+      end
+
+      context "when the product specifies systemd-boot" do
+        let(:product_data) { { "boot" => { "default_efi_bootloader" => "systemd-boot" } } }
+
+        it "sets the product type in the solved config" do
+          agama_bootloader.solve(product_config)
+          expect(agama_bootloader.solved_config.type)
+            .to eq(Y2Storage::BootloaderType::SYSTEMD_BOOT)
+        end
+      end
+    end
+
+    context "when the bootloader type is explicitly set" do
+      before { agama_bootloader.config.type = Y2Storage::BootloaderType::NONE }
+
+      it "keeps the type in the solved config" do
+        agama_bootloader.solve(product_config)
+        expect(agama_bootloader.solved_config.type).to eq(Y2Storage::BootloaderType::NONE)
+      end
+    end
+
+    context "when the solved config is valid" do
+      it "has no issues" do
+        agama_bootloader.solve(product_config)
+        expect(agama_bootloader.issues).to eq([])
+      end
+    end
+
+    context "when the solved config is not valid" do
+      before do
+        allow(::Bootloader::Systeminfo).to receive(:efi?).and_return(false)
+        agama_bootloader.config.type = Y2Storage::BootloaderType::SYSTEMD_BOOT
+      end
+
+      it "has the issues of the solved config" do
+        agama_bootloader.solve(product_config)
+        expect(agama_bootloader.issues).to contain_exactly(
+          an_object_having_attributes(kind: Agama::Storage::IssueClasses::Config::WRONG_BOOTLOADER)
+        )
+      end
+
+      it "updates the issues when solving again with a valid config" do
+        agama_bootloader.solve(product_config)
+        agama_bootloader.config.type = Y2Storage::BootloaderType::GRUB2
+        agama_bootloader.solve(product_config)
+        expect(agama_bootloader.issues).to eq([])
+      end
+    end
+  end
+
   describe "#proposal" do
     before do
       allow(::Bootloader::Systeminfo).to receive(:efi?).and_return(true)

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Copyright (c) [2024] SUSE LLC
+# Copyright (c) [2024-2026] SUSE LLC
 #
 # All Rights Reserved.
 #
@@ -25,6 +25,30 @@ require "agama/storage/bootloader_config"
 
 describe Agama::Storage::BootloaderConfig do
   subject(:config) { described_class.new }
+
+  describe "#==" do
+    let(:other) { described_class.new }
+
+    it "returns true if both configs have the same values" do
+      expect(config == other).to eq(true)
+    end
+
+    it "returns false if any value is different" do
+      other.type = Y2Storage::BootloaderType::GRUB2
+      expect(config == other).to eq(false)
+    end
+
+    it "does not compare the keys to export" do
+      config.type = Y2Storage::BootloaderType::GRUB2
+      other.load_json({ type: "grub2" })
+      expect(config.keys_to_export).to_not eq(other.keys_to_export)
+      expect(config == other).to eq(true)
+    end
+
+    it "returns false for other kind of objects" do
+      expect(config == {}).to eq(false)
+    end
+  end
 
   describe "#to_json" do
     before do

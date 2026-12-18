@@ -32,6 +32,7 @@ describe Y2Storage::AgamaProposal do
   include Agama::RSpec::StorageHelpers
 
   subject(:proposal) do
+    solve_configs(config, bootloader_config, storage_system)
     described_class.new(config, storage_system, bootloader_config: bootloader_config)
   end
 

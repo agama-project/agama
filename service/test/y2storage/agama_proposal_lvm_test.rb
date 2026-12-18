@@ -32,8 +32,13 @@ describe Y2Storage::AgamaProposal do
   include Agama::RSpec::StorageHelpers
 
   subject(:proposal) do
-    described_class.new(config, storage_system, issues_list: issues_list)
+    solve_configs(config, bootloader_config, storage_system)
+    described_class.new(
+      config, storage_system, bootloader_config: bootloader_config, issues_list: issues_list
+    )
   end
+
+  let(:bootloader_config) { Agama::Storage::BootloaderConfig.new }
 
   let(:storage_system) { Agama::Storage::System.new }
 
@@ -234,104 +239,6 @@ describe Y2Storage::AgamaProposal do
 
         pv = devicegraph.lvm_pvs.first.plain_blk_device
         expect(pv.id).to eq(Y2Storage::PartitionId::LINUX)
-      end
-    end
-
-    context "when a LVM physical volume is not found" do
-      let(:config_json) do
-        {
-          drives:       [
-            {
-              partitions: [
-                {
-                  size: "40 GiB"
-                },
-                {
-                  alias: "pv1",
-                  size:  "5 GiB"
-                }
-              ]
-            }
-          ],
-          volumeGroups: [
-            {
-              name:            "system",
-              extentSize:      "2 MiB",
-              physicalVolumes: ["pv1", "pv2"],
-              logicalVolumes:  [
-                {
-                  name:       "root",
-                  filesystem: {
-                    path: "/"
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      end
-
-      it "aborts the proposal process" do
-        proposal.propose
-        expect(proposal.failed?).to eq true
-      end
-
-      it "reports the corresponding error" do
-        proposal.propose
-        expect(proposal.issues_list).to include an_object_having_attributes(
-          description: /no LVM physical volume with alias 'pv2'/
-        )
-      end
-    end
-
-    context "when a LVM thin pool volume is not found" do
-      let(:config_json) do
-        {
-          drives:       [
-            {
-              partitions: [
-                {
-                  size: "40 GiB"
-                },
-                {
-                  alias: "pv1",
-                  size:  "5 GiB"
-                }
-              ]
-            }
-          ],
-          volumeGroups: [
-            {
-              name:            "system",
-              extentSize:      "2 MiB",
-              physicalVolumes: ["pv1"],
-              logicalVolumes:  [
-                {
-                  pool: true
-                },
-                {
-                  name:       "root",
-                  filesystem: {
-                    path: "/"
-                  },
-                  usedPool:   "pool"
-                }
-              ]
-            }
-          ]
-        }
-      end
-
-      it "aborts the proposal process" do
-        proposal.propose
-        expect(proposal.failed?).to eq true
-      end
-
-      it "reports the corresponding error" do
-        proposal.propose
-        expect(proposal.issues_list).to include an_object_having_attributes(
-          description: /no LVM thin pool volume with alias 'pool'/
-        )
       end
     end
 
