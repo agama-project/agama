@@ -111,15 +111,6 @@ module Yast
         arg_no = Ops.add(arg_no, 1)
       end
 
-      # only use the /etc/install.inf agent when file is present
-      # and installation is being processed
-      if @_mode == "installation" &&
-          SCR.Read(path(".target.size"), "/etc/install.inf") != -1
-
-        autoinst = !SCR.Read(path(".etc.install_inf.AutoYaST")).nil?
-        @_mode = "autoinstallation" if autoinst
-      end
-
       nil
     end
 

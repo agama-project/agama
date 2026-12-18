@@ -206,22 +206,6 @@ module Yast
           end
           # Maple has its own way of pretenting OF1275 compliance
           @_board_compatible = "CHRP" if ["Momentum,Maple-D", "Momentum,Maple-L", "Momentum,Maple"].include?(board)
-          # Pegasos has CHRP in /proc/cpuinfo and 'chrp' in /proc/device-tree/device_type
-          if board == "Pegasos2" ||
-              Builtins.issubstring(
-                Builtins.tolower(Ops.get_string(device_type, "stdout", "")),
-                "pegasos2"
-              )
-            @_board_compatible = "Pegasos"
-          end
-          # Efika has CHRP in /proc/cpuinfo and 'efika' in /proc/device-tree/device_type
-          if Builtins.issubstring(Builtins.tolower(board), "efika") ||
-              Builtins.issubstring(
-                Builtins.tolower(Ops.get_string(device_type, "stdout", "")),
-                "efika"
-              )
-            @_board_compatible = "Pegasos"
-          end
         end
         # avoid future re-probing if probing failed
         # also avoid passing nil outside the module
@@ -234,16 +218,6 @@ module Yast
     # https://github.com/open-power/docs
     def board_powernv
       ppc && board_compatible == "PowerNV"
-    end
-
-    # Whether the system is running over a virtualized environment
-    #
-    # @return [Boolean]
-    def is_virtual
-      return @_is_virtual unless @_is_virtual.nil?
-
-      @_is_virtual = SCR.Read(path(".target.string"), "/proc/cpuinfo")
-        .to_s.match?("^flags.*hypervisor.*\n")
     end
 
     # ************************************************************
@@ -322,15 +296,6 @@ module Yast
 
       @_is_zvm
     end
-
-    # map the Arch.architecture to the arch expected by SCC
-    RPM_ARCH = {
-      "s390_32" => "s390",
-      "s390_64" => "s390x",
-      # ppc64le is the only supported PPC arch, we do not have to distinguish the BE/LE variants
-      "ppc64"   => "ppc64le"
-    }.freeze
-    private_constant :RPM_ARCH
 
     publish function: :architecture, type: "string ()"
     publish function: :i386, type: "boolean ()"
