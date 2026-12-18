@@ -60,26 +60,6 @@ module Bootloader
       udev_devices.each { |d| @model.add_device(d) }
     end
 
-    # List of symbolic links of available locations to install. Possible values are
-    # `:mbr` for disks and `:boot` for partitions.
-    def available_locations
-      case Yast::Arch.architecture
-      when "i386", "x86_64"
-        res = [:mbr]
-        return res unless can_use_boot?
-
-        if logical_boot?
-          res << :logical << :extended
-        else
-          res << :boot
-        end
-      else
-        log.info "no available non-custom location for arch #{Yast::Arch.architecture}"
-
-        []
-      end
-    end
-
     # Removes device from list of stage 1 placements.
     # @param dev [String] device to remove, have to be always physical device,
     #   but can match different udev names.
@@ -143,14 +123,6 @@ module Bootloader
         end
         dev.name
       end
-    end
-
-    def extended_boot_partition?
-      names = extended_boot_partitions_names
-      return false if names.empty?
-      return false if boot_partition_names == names
-
-      include_real_devs?(names)
     end
 
     def custom_devices
