@@ -10,7 +10,6 @@ require "bootloader/systemdboot"
 require "bootloader/exceptions"
 
 Yast.import "Arch"
-Yast.import "Mode"
 Yast.import "ProductFeatures"
 
 module Bootloader
@@ -22,8 +21,6 @@ module Bootloader
       "grub2-efi"
     ].freeze
 
-    # Keyword used in autoyast for default bootloader used for given system.
-    DEFAULT_KEYWORD = "default"
     SYSTEMDBOOT = "systemd-boot"
     GRUB2BLS = "grub2-bls"
 
@@ -56,15 +53,6 @@ module Bootloader
       end
 
       def supported_names
-        if Yast::Mode.config
-          # default means bootloader use what it think is the best
-          result = BootloaderFactory::SUPPORTED_BOOTLOADERS.clone
-          result << GRUB2BLS if use_grub2_bls?
-          result << SYSTEMDBOOT if use_systemd_boot?
-          result << DEFAULT_KEYWORD
-          return result
-        end
-
         begin
           system_bl = system.name
         # rescue exception if system one is not support

@@ -21,7 +21,6 @@ require "singleton"
 require "fileutils"
 require "yast"
 require "y2storage/devicegraph"
-require "y2storage/actions_presenter"
 require "y2storage/storage_manager"
 
 Yast.import "Mode"
@@ -95,8 +94,6 @@ module Y2Storage
 
       if dump_obj.is_a?(Y2Storage::Devicegraph)
         dump_devicegraph(dump_obj, file_base_name)
-      elsif dump_obj.is_a?(Y2Storage::ActionsPresenter)
-        dump_actions(dump_obj, file_base_name)
       elsif mocked_object?(dump_obj)
         log.warn("Not dumping #{dump_obj.class}")
       else
@@ -132,21 +129,6 @@ module Y2Storage
       end
     end
 
-    # Dump actions from an ActionsPresenter. This works very much like dumping
-    # the devicegraph.
-    #
-    # @param actions_presenter [ActionsPresenter]
-    # @param file_base_name [String, nil] File base name to use.
-    #
-    # @return [String] file base name with numeric prefix actually used
-    #
-    def dump_actions(actions_presenter, file_base_name = nil)
-      file_base_name ||= "actions"
-      dump_internal(actions_presenter, file_base_name) do |file_path|
-        actions_presenter.save(file_path + ".txt")
-      end
-    end
-
     # Get a suitable name for dumping for well-known devicegraphs.
     #
     # @return [String]
@@ -158,12 +140,11 @@ module Y2Storage
       "devicegraph"
     end
 
-    # Return true if this is some installation mode: installation, update,
-    # AutoYaST.
+    # Return true if this is some installation mode: installation or AutoYaST.
     #
     # @return [Boolean]
     def installation?
-      Yast::Mode.installation || Yast::Mode.update
+      Yast::Mode.installation
     end
 
     # Return a suitable name for the devicegraph dump directory
@@ -180,7 +161,7 @@ module Y2Storage
     # @return [String] directory name with full path
     def base_dir
       if running_as_root?
-        Yast::Directory.logdir
+        "/var/log/YaST2"
       else
         Dir.home + "/.y2storage"
       end

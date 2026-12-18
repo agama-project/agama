@@ -54,7 +54,6 @@ describe Y2Storage::Clients::Finish do
       let(:args) { ["Write"] }
       before do
         fake_scenario(scenario)
-        allow(Yast::Mode).to receive(:installation).and_return true
         allow(Dir).to receive(:glob).and_call_original
         allow(Dir).to receive(:glob).with("/etc/lvm/devices/*").and_return []
       end

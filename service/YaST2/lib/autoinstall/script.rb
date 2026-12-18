@@ -228,7 +228,6 @@ module Y2Autoinstallation
     attr_reader :interpreter
 
     # Notification message during script run
-    # @see {Yast::Popup.Feedback} for string formatting
     # @return [String] empty string if no notification should be shown
     attr_reader :notification
 

@@ -131,18 +131,6 @@ describe Y2Network::Startmodes::Auto do
     end
   end
 
-  describe "#to_human_string" do
-    it "returns a human readable description" do
-      expect(startmode.to_human_string).to eq("At Boot Time")
-    end
-  end
-
-  describe "#long_description" do
-    it "returns a longer description" do
-      expect(startmode.long_description).to eq("Started automatically at boot")
-    end
-  end
-
   context "when created with an alias_name" do
     subject(:startmode) { described_class.new(alias_name: "boot") }
 
@@ -158,18 +146,6 @@ describe Y2Network::Startmodes::Hotplug do
   describe "#name" do
     it "returns 'hotplug'" do
       expect(startmode.name).to eq("hotplug")
-    end
-  end
-
-  describe "#to_human_string" do
-    it "returns a human readable description" do
-      expect(startmode.to_human_string).to eq("On Hotplug")
-    end
-  end
-
-  describe "#long_description" do
-    it "returns a longer description" do
-      expect(startmode.long_description).to eq("Started automatically when attached")
     end
   end
 end
@@ -192,18 +168,6 @@ describe Y2Network::Startmodes::Ifplugd do
       startmode.priority = 5
 
       expect(startmode.priority).to eq(5)
-    end
-  end
-
-  describe "#to_human_string" do
-    it "returns a human readable description" do
-      expect(startmode.to_human_string).to eq("On Cable Connection")
-    end
-  end
-
-  describe "#long_description" do
-    it "returns a longer description" do
-      expect(startmode.long_description).to eq("Started automatically on cable connection")
     end
   end
 
@@ -237,18 +201,6 @@ describe Y2Network::Startmodes::Manual do
       expect(startmode.name).to eq("manual")
     end
   end
-
-  describe "#to_human_string" do
-    it "returns a human readable description" do
-      expect(startmode.to_human_string).to eq("Manually")
-    end
-  end
-
-  describe "#long_description" do
-    it "returns a longer description" do
-      expect(startmode.long_description).to eq("Started manually")
-    end
-  end
 end
 
 describe Y2Network::Startmodes::Nfsroot do
@@ -259,18 +211,6 @@ describe Y2Network::Startmodes::Nfsroot do
       expect(startmode.name).to eq("nfsroot")
     end
   end
-
-  describe "#to_human_string" do
-    it "returns a human readable description" do
-      expect(startmode.to_human_string).to eq("On NFSroot")
-    end
-  end
-
-  describe "#long_description" do
-    it "returns a longer description" do
-      expect(startmode.long_description).to eq("Started automatically at boot (mandatory)")
-    end
-  end
 end
 
 describe Y2Network::Startmodes::Off do
@@ -279,18 +219,6 @@ describe Y2Network::Startmodes::Off do
   describe "#name" do
     it "returns 'off'" do
       expect(startmode.name).to eq("off")
-    end
-  end
-
-  describe "#to_human_string" do
-    it "returns a human readable description" do
-      expect(startmode.to_human_string).to eq("Never")
-    end
-  end
-
-  describe "#long_description" do
-    it "returns a longer description" do
-      expect(startmode.long_description).to eq("Will not be started at all")
     end
   end
 end

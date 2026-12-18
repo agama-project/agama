@@ -26,27 +26,12 @@ Yast.import "ProductFeatures"
 describe Yast::ProductFeatures do
   subject { Yast::ProductFeatures }
 
-  # Yast::ProductFeatures is a global singleton, and #Import (used extensively throughout this
-  # file) really replaces its whole internal state (not a test double). Save it before this
-  # file's examples start and restore it (not just reset to nil - some other, unrelated spec
-  # earlier in the same process, e.g. YaST2/lib/y2storage/y2storage/proposal_settings_test.rb,
-  # may have left a real "preferred_bootloader" feature behind that a *later* spec, e.g.
-  # test/agama/storage/autoyast_proposal_test.rb, implicitly depends on) once they are all done.
-  # Deliberately done at the "whole context" granularity (before/after(:context), same convention
-  # as test/YaST2/lib/y2storage/support/shared_setup.rb), not between this file's own individual
-  # examples: the "#GetFeature ... reads the value from the running system" examples rely on
-  # @features already being populated by the "in normal stage" example that runs right before
-  # them (both read the same fixture file), same as upstream's own test relies on.
   before(:context) do
     @original_product_features = Yast::ProductFeatures.Export
   end
 
   after(:context) do
     Yast::ProductFeatures.Import(@original_product_features)
-  end
-
-  before do
-    allow(Yast::SCR).to receive(:Dir).and_return([])
   end
 
   context "With simple features" do
@@ -59,13 +44,16 @@ describe Yast::ProductFeatures do
           "enable_no"    => "no",
           "enable_xy"    => "xy",
           "enable_empty" => ""
-          # "enable_missing" => nil
         }
       }
     end
 
     before do
       subject.Import(simple_features)
+    end
+
+    after do
+      subject.InitFeatures(true)
     end
 
     describe ".GetBooleanFeature" do
@@ -92,164 +80,42 @@ describe Yast::ProductFeatures do
     end
   end
 
-  context "With overlays" do
-    before do
-      # ensure no overlay is active
-      subject.ClearOverlay
-    end
-
-    let(:original_features) do
-      {
-        "globals"      => {
-          "keyboard  " => "Hammond",
-          "flags"      => ["Uruguay", "Bhutan"]
-        },
-        "partitioning" => {
-          "open_space" => false
-        }
-      }
-    end
-
-    let(:overlay_features) do
-      {
-        "globals"  => {
-          "flags" => ["Namibia"]
-        },
-        "software" => {
-          "packages" => ["tangut-fonts"]
-        }
-      }
-    end
-
-    let(:resulting_features) do
-      {
-        "globals"      => {
-          "keyboard  " => "Hammond",
-          "flags"      => ["Namibia"]
-        },
-        "partitioning" => {
-          "open_space" => false
-        },
-        "software"     => {
-          "packages" => ["tangut-fonts"]
-        }
-      }
-    end
-
-    describe ".SetOverlay" do
-      it "overrides desired values and keeps other values" do
-        subject.Import(original_features)
-        subject.SetOverlay(overlay_features)
-        expect(subject.Export).to eq(resulting_features)
-      end
-
-      it "raises RuntimeError if called twice without ClearOverlay meanwhile" do
-        subject.Import(original_features)
-        subject.SetOverlay(overlay_features)
-        expect { subject.SetOverlay(overlay_features) }.to raise_error(RuntimeError)
-      end
-    end
-
-    describe ".ClearOverlay" do
-      it "restores the original state" do
-        subject.Import(original_features)
-        subject.SetOverlay(overlay_features)
-        subject.ClearOverlay
-        expect(subject.Export).to eq(original_features)
-      end
-
-      it "does nothing in second consequent call" do
-        subject.Import(original_features)
-        subject.SetOverlay(overlay_features)
-        subject.ClearOverlay
-        subject.SetFeature("globals", "keyboard", "test")
-        subject.ClearOverlay
-        expect(subject.Export).to_not eq(original_features)
-      end
-
-      it "keeps the original state if nothing was overlaid" do
-        subject.Import(original_features)
-        subject.ClearOverlay
-        expect(subject.Export).to eq(original_features)
-      end
-    end
-  end
-
   describe "#GetFeature" do
-    let(:scr_root_dir) { File.join(FIXTURES_PATH, "yast2", "control") }
-    let(:normal_stage) { false }
-    let(:firstboot_stage) { false }
-
-    before do
-      allow(Yast::Stage).to receive(:normal).and_return(normal_stage)
-      allow(Yast::Stage).to receive(:firstboot).and_return(firstboot_stage)
-      allow(Yast::SCR).to receive(:Dir).and_call_original
-    end
-
-    around do |example|
-      change_scr_root(scr_root_dir, &example)
-    end
-
     it "initializes feature if needed" do
       expect(subject).to receive(:InitIfNeeded)
 
-      subject.GetFeature("globals", "base_product_license_directory")
+      subject.GetFeature("globals", "boot_timeout")
     end
 
-    context "in normal stage" do
-      let(:normal_stage) { true }
-
-      it "reads the value from the running system" do
-        # value read from data/etc/YaST2/ProductFeatures file
-        expect(subject.GetFeature("globals", "base_product_license_directory"))
-          .to eq("/path/to/licenses/product/base")
-      end
-    end
-
-    context "in firstboot stage" do
-      let(:firstboot_stage) { true }
-
-      it "reads the value from the running system" do
-        # value read from data/etc/YaST2/ProductFeatures file
-        expect(subject.GetFeature("globals", "base_product_license_directory"))
-          .to eq("/path/to/licenses/product/base")
-      end
+    it "returns the default value" do
+      expect(subject.GetFeature("globals", "boot_timeout")).to eq(8)
     end
   end
 
   describe "#InitIfNeeded" do
-    let(:normal_stage) { false }
-    let(:firstboot_stage) { false }
-
-    before do
-      allow(Yast::Stage).to receive(:normal).and_return(normal_stage)
-      allow(Yast::Stage).to receive(:firstboot).and_return(firstboot_stage)
-    end
-
     it "ensures that features are initialized" do
       expect(subject).to receive(:InitFeatures).with(false)
 
       subject.InitIfNeeded
     end
+  end
 
-    context "in normal stage" do
-      let(:normal_stage) { true }
-
-      it "restores the available values in the running system" do
-        expect(subject).to receive(:Restore)
-
-        subject.InitIfNeeded
-      end
+  describe ".GetIntegerFeature" do
+    it "returns the integer value" do
+      expect(subject.GetIntegerFeature("globals", "boot_timeout")).to eq(8)
     end
+  end
 
-    context "in firstboot stage" do
-      let(:firstboot_stage) { true }
+  describe ".GetStringFeature" do
+    it "returns boolean as 'yes' or 'no'" do
+      expect(subject.GetStringFeature("globals", "disable_os_prober")).to eq("no")
+    end
+  end
 
-      it "does not restore the available values in the running system" do
-        expect(subject).to_not receive(:Restore)
-
-        subject.InitIfNeeded
-      end
+  describe ".GetSection" do
+    it "returns the whole section map" do
+      section = subject.GetSection("partitioning")
+      expect(section).to include("use_flexible_partitioning" => false)
     end
   end
 end

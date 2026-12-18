@@ -52,31 +52,17 @@ module Yast::Transfer
     # @param filePath [String] path
     # @return [String]  basename
     def basename(filePath)
-      pathComponents = Builtins.splitstring(filePath, "/")
-      ret = Ops.get_string(
-        pathComponents,
-        Ops.subtract(Builtins.size(pathComponents), 1),
-        ""
-      )
-      ret
+      return "" if filePath.end_with?("/")
+
+      File.basename(filePath)
     end
 
-    # Get directory name
+    # Get directory name (including trailing slash)
     # @param filePath [String] path
-    # @return  [String] dirname
+    # @return [String] dirname
     def dirname(filePath)
-      pathComponents = Builtins.splitstring(filePath, "/")
-      last = Ops.get_string(
-        pathComponents,
-        Ops.subtract(Builtins.size(pathComponents), 1),
-        ""
-      )
-      ret = Builtins.substring(
-        filePath,
-        0,
-        Ops.subtract(Builtins.size(filePath), Builtins.size(last))
-      )
-      ret
+      idx = filePath.rindex("/")
+      idx ? filePath[0..idx] : ""
     end
 
     # Copy a file from a URL to a local path

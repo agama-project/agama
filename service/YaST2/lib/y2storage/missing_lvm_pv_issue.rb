@@ -21,8 +21,6 @@ require "yast"
 require "yast/i18n"
 require "y2storage/issue"
 
-Yast.import "Mode"
-
 module Y2Storage
   # Issue for a LVM VG with missing PVs
   class MissingLvmPvIssue < Issue
@@ -53,14 +51,9 @@ module Y2Storage
     #
     # @return [String]
     def build_description
-      if Yast::Mode.installation
-        _("If you continue, the volume group will be deleted later as part of the installation " \
-          "process. Moreover, incomplete volume groups are ignored by the partitioning proposal " \
-          "and are not visible in the Expert Partitioner.")
-      else
-        _("Incomplete volume groups are not visible in the Partitioner and will be deleted at the " \
-          "final step, when all the changes are performed in the system.")
-      end
+      _("If you continue, the volume group will be deleted later as part of the installation " \
+        "process. Moreover, incomplete volume groups are ignored by the partitioning proposal " \
+        "and are not visible in the Expert Partitioner.")
     end
   end
 end

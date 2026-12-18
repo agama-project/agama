@@ -61,103 +61,6 @@ describe Yast::IscsiClientLib do
     allow(Yast::Service).to receive(:Start).with(anything)
   end
 
-  describe "#getServiceStatus" do
-    before do
-      # getServiceStatus branches on Yast::Stage.initial; these tests target the "installed
-      # system" (not initial) branch, so pin it explicitly instead of relying on whatever real,
-      # process-wide Yast::Stage state some other spec file left behind.
-      allow(Yast::Stage).to receive(:initial).and_return(false)
-      allow(Yast::Service).to receive(:Stop).with(anything)
-      allow(Yast::Service).to receive(:active?).with(anything)
-      allow(Yast2::Systemd::Socket).to receive(:find!).with(anything)
-      allow(subject).to receive(:socketActive?)
-      allow(subject.log).to receive(:error)
-    end
-
-    context "for iscsid.socket" do
-      let(:iscsid_socket) { double("iscsid.socket", start: true) }
-
-      before do
-        allow(Yast2::Systemd::Socket).to receive(:find!).with("iscsid").and_return(iscsid_socket)
-        allow(subject).to receive(:socketActive?).with(iscsid_socket).and_return(socket_status)
-      end
-
-      context "when iscsid.socket and iscsid.service are active" do
-        let(:socket_status) { true }
-
-        before do
-          allow(Yast::Service).to receive(:active?).with("iscsid").and_return(true)
-        end
-
-        it "does not start the socket nor the service" do
-          expect(iscsid_socket).to_not receive(:start)
-          expect(Yast::Service).to_not receive(:Stop).with("iscsid")
-
-          subject.getServiceStatus
-        end
-      end
-
-      context "when iscsid.socket is not active" do
-        let(:socket_status) { false }
-
-        context "and socket is availbale" do
-          it "starts iscsid.socket" do
-            expect(iscsid_socket).to receive(:start)
-
-            subject.getServiceStatus
-          end
-
-          context "but iscsid.service is active" do
-            before do
-              allow(Yast::Service).to receive(:active?).with("iscsid").and_return(true)
-            end
-
-            it "stops iscsid.service" do
-              expect(Yast::Service).to receive(:Stop).with("iscsid")
-
-              subject.getServiceStatus
-            end
-          end
-        end
-
-        context "but socket is not availbale" do
-          let(:iscsid_socket) { nil }
-
-          it "logs an error" do
-            expect(subject.log).to receive(:error).with("Cannot start iscsid.socket")
-
-            subject.getServiceStatus
-          end
-        end
-      end
-    end
-  end
-
-  describe ".autoyastWrite" do
-    it "calls iscsiadm discovery" do
-      subject.ay_settings = {
-        "targets" => [
-          { "iface" => "eth0", "portal" => "magic" },
-          { "iface" => "eth1", "portal" => "portal 1" }
-        ]
-      }
-
-      allow(Yast::SCR).to receive(:Execute).with(Yast::Path.new(".target.bash_output"), anything)
-        .and_return("exit" => 0, "stdout" => "", "stderr" => "")
-
-      expect(Yast::SCR).to receive(:Execute).with(
-        Yast::Path.new(".target.bash"),
-        "LC_ALL=POSIX iscsiadm -m discovery -I eth0 -I eth1 -t st -p magic"
-      )
-      expect(Yast::SCR).to receive(:Execute).with(
-        Yast::Path.new(".target.bash"),
-        "LC_ALL=POSIX iscsiadm -m discovery -I eth0 -I eth1 -t st -p portal\\ 1"
-      )
-
-      subject.autoyastWrite
-    end
-  end
-
   describe "#ipEqual" do
     context "with IPv4 arguments not matching" do
       it "returns false" do
@@ -251,7 +154,7 @@ describe Yast::IscsiClientLib do
     end
   end
 
-  describe "#getConfig,#saveConfig,#oldConfig" do
+  describe "#getConfig,#save_auth_config,#oldConfig" do
     let(:etc_iscsid_all) { Yast::Path.new ".etc.iscsid.all" }
     let(:etc_iscsid)     { Yast::Path.new ".etc.iscsid" }
     let(:read_data) do
@@ -538,8 +441,11 @@ describe Yast::IscsiClientLib do
         .with(etc_iscsid_all, written_data).and_return(true)
       expect(Yast::SCR).to receive(:Write)
         .with(etc_iscsid, nil).and_return(true)
-      expect(subject.saveConfig("incuser", "incpass", "outuser", "outpass"))
-        .to eq(nil)
+      auth = Y2IscsiClient::Authentication.new_from_legacy(
+        "username_in" => "incuser", "password_in" => "incpass",
+        "username" => "outuser", "password" => "outpass"
+      )
+      expect(subject.save_auth_config(auth)).to eq(nil)
 
       expect(Yast::SCR).to receive(:Write)
         .with(etc_iscsid_all, read_data).and_return(true)
@@ -580,7 +486,7 @@ describe Yast::IscsiClientLib do
     end
 
     before do
-      allow(Yast::ModuleLoading).to receive(:Load)
+      allow(Yast::SCR).to receive(:Execute)
 
       allow(Yast::SCR).to receive(:Read).with(etc_iscsid_all).and_return(initial_config)
       subject.getConfig
@@ -909,100 +815,7 @@ describe Yast::IscsiClientLib do
     end
   end
 
-  describe ".iface_items" do
-    around(:each) do |example|
-      # The directory /etc/iscsi/ifaces/ is always scanned to look for interface definitions,
-      # let's chroot the YaST agents so we can use an /etc directory with mocked content
-      root = File.join(FIXTURES_PATH, "yast2", "y2iscsi_client", "chroot1")
-      change_scr_root(root, &example)
-    end
-
-    before do
-      # iscsiadm is always called, mock it to find no active ISCSI interfaces by default
-      mock_iscsiadm_mode([])
-    end
-
-    # The structure of the YaST UI terms is quite tricky, so let's define a couple of functions
-    # to inspect their content in a readable way.
-
-    # Id for the given combo-box entry
-    #
-    # @param item [Yast::Term] term used to represent an Item for a ComboBox
-    def ui_item_id(item)
-      item.params.first.params.first
-    end
-
-    # @see #ui_term_id
-    def ui_item_label(item)
-      item.params[1]
-    end
-
-    # Define some simple checks to be reused in several scenarios
-
-    RSpec.shared_examples "returns UI items" do
-      it "returns an array of UI items" do
-        items = subject.iface_items
-        expect(items).to be_an(Array)
-        expect(items).to all be_a(Yast::Term)
-        expect(items.map(&:value)).to all eq(:item)
-      end
-    end
-
-    RSpec.shared_examples "only default" do
-      it "provides 'default' as the only item" do
-        items = subject.iface_items
-        expect(items.size).to eq 1
-        expect(ui_item_label(items.first)).to eq "default (Software)"
-        expect(ui_item_id(items.first)).to eq "default"
-      end
-    end
-
-    context "with no iscsi ifaces in the system" do
-      before do
-        allow(Yast::SCR).to receive(:Read).with(Yast.path(".target.dir"), "/etc/iscsi/ifaces")
-        mock_bash_out(/iscsiadm -m iface/, { "exit" => 0, "stdout" => "", "stderr" => "" })
-      end
-
-      include_examples "returns UI items"
-      include_examples "only default"
-    end
-
-    context "with iscsi ifaces in the system" do
-      include_examples "returns UI items"
-
-      it "includes 'default', 'all' and an entry for each offload card" do
-        items = subject.iface_items
-
-        labels = items.map { |i| ui_item_label(i) }
-        expect(labels).to contain_exactly(
-          "default (Software)", "all", "bnx2i.ab:cd:de:fa:cf:29.ipv4.0 - 192.168.100.29"
-        )
-
-        ids = items.map { |i| ui_item_id(i) }
-        expect(ids).to contain_exactly("default", "all", "bnx2i.ab:cd:de:fa:cf:29.ipv4.0")
-      end
-    end
-
-    context "and no iscsi iface is reported by iscsiadm " do
-      before { mock_iscsiadm_mode([]) }
-
-      it "pre-selects the item 'default'" do
-        selected = subject.iface_items.find { |i| i.params[2] }
-        expect(ui_item_id(selected)).to eq "default"
-      end
-    end
-
-    context "and one card is already associated to the first target" do
-      before { mock_iscsiadm_mode(["bnx2i.ab:cd:de:fa:cf:29.ipv4.0"]) }
-
-      it "selects by default the current iface" do
-        selected = subject.iface_items.find { |i| i.params[2] }
-        expect(ui_item_id(selected)).to eq "bnx2i.ab:cd:de:fa:cf:29.ipv4.0"
-      end
-    end
-  end
-
-  describe ".connected" do
+  describe ".find_session" do
     before do
       Yast::IscsiClientLib.sessions = [
         "192.168.1.10:3260 iqn.2022-12.com.example:2b0b2b2b default",
@@ -1013,107 +826,80 @@ describe Yast::IscsiClientLib do
     context "if check_ip is true" do
       let(:check_ip) { true }
 
-      it "returns true if address, port, target name and interface match with a session" do
+      it "returns session if address, port, target name and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:3260", "iqn.2022-12.com.example:2b0b2b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq true
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_truthy
       end
 
-      it "returns false if only address, target name and interface match with a session" do
+      it "returns nil if only address, target name and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:6666", "iqn.2022-12.com.example:2b0b2b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq false
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_nil
       end
 
-      it "returns false if only port, target name and interface match with a session" do
+      it "returns nil if only port, target name and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.20:3260", "iqn.2022-12.com.example:2b0b2b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq false
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_nil
       end
 
-      it "returns false if only address, port and interface match with a session" do
+      it "returns nil if only address, port and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:3260", "iqn.2021-11.com.example:1b0b1b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq false
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_nil
       end
 
-      it "returns false if only address, port and target name match with a session" do
+      it "returns nil if only address, port and target name match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:3260", "iqn.2022-12.com.example:2b0b2b2b", "eth0"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq false
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_nil
       end
     end
 
     context "if check_ip is false" do
       let(:check_ip) { false }
 
-      it "returns true if address, port, target name and interface match with a session" do
+      it "returns session if address, port, target name and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:3260", "iqn.2022-12.com.example:2b0b2b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq true
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_truthy
       end
 
       # If check_ip is false, the port is not checked
-      it "returns true if only address, target name and interface match with a session" do
+      it "returns session if only address, target name and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:6666", "iqn.2022-12.com.example:2b0b2b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq true
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_truthy
       end
 
       # If check_ip is false, the address is not checked
-      it "returns true if only port, target name and interface match with a session" do
+      it "returns session if only port, target name and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.20:3260", "iqn.2022-12.com.example:2b0b2b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq true
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_truthy
       end
 
-      it "returns false if only address, port and interface match with a session" do
+      it "returns nil if only address, port and interface match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:3260", "iqn.2021-11.com.example:1b0b1b2b", "default"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq false
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_nil
       end
 
-      it "returns false if only address, port and target name match with a session" do
+      it "returns nil if only address, port and target name match with a session" do
         Yast::IscsiClientLib.currentRecord = [
           "192.168.1.10:3260", "iqn.2022-12.com.example:2b0b2b2b", "eth0"
         ]
-        expect(Yast::IscsiClientLib.connected(check_ip)).to eq false
-      end
-    end
-  end
-
-  describe ".removeRecord" do
-    before do
-      Yast::IscsiClientLib.currentRecord = [
-        "192.168.1.20:3260", "iqn.2022-12.com.example:2b0b2b2b", "default"
-      ]
-
-      allow(Yast::SCR).to receive(:Execute).with(Yast::Path.new(".target.bash_output"), anything)
-        .and_return("exit" => exit_code, "stdout" => "", "stderr" => "")
-    end
-
-    context "if iscsiadm exit code is 0" do
-      let(:exit_code) { 0 }
-
-      it "returns true" do
-        expect(Yast::IscsiClientLib.removeRecord).to eq true
-      end
-    end
-
-    context "if iscsiadm exit code is different from 0" do
-      let(:exit_code) { 1 }
-
-      it "returns true" do
-        expect(Yast::IscsiClientLib.removeRecord).to eq false
+        expect(Yast::IscsiClientLib.find_session(check_ip)).to be_nil
       end
     end
   end

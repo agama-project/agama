@@ -90,12 +90,6 @@ module Yast
       # Current mode
       @_mode = nil
 
-      # Current testing mode
-      @_test = nil
-
-      # We do one automatic check whether _test should be set to testsuite.
-      @test_autochecked = false
-
       # Current UI mode
       @_ui = "dialog"
     end
@@ -105,7 +99,6 @@ module Yast
     # @note {#ui} aka {#commandline} is not initialized. Probably a bug.
     def Initialize
       @_mode = "normal"
-      @_test = "none"
       arg_count = Builtins.size(WFM.Args)
       arg_no = 0
       while Ops.less_than(arg_no, arg_count)
@@ -113,35 +106,9 @@ module Yast
         case WFM.Args(arg_no)
         when "initial", "continue", "firstboot"
           @_mode = "installation"
-        # parsing for test mode
-        when "test", "demo"
-          @_test = "test"
-          Builtins.y2warning("***** Test mode enabled *****")
-        when "screenshots"
-          @_test = "screenshot"
-          Builtins.y2warning("***** Screen shot mode enabled *****")
         end
 
         arg_no = Ops.add(arg_no, 1)
-      end
-
-      # only use the /etc/install.inf agent when file is present
-      # and installation is being processed
-      # FIXME: remove the part below and let it be set in clients
-      if @_mode == "installation" &&
-          SCR.Read(path(".target.size"), "/etc/install.inf") != -1
-
-        autoinst = !SCR.Read(path(".etc.install_inf.AutoYaST")).nil?
-        @_mode = "autoinstallation" if autoinst
-
-        repair = !SCR.Read(path(".etc.install_inf.Repair")).nil?
-        @_mode = "repair" if repair
-
-        update = !SCR.Read(path(".etc.install_inf.Upgrade")).nil?
-        @_mode = "update" if update
-
-        autoupgrade = !SCR.Read(path(".etc.install_inf.AutoUpgrade")).nil?
-        @_mode = "autoupgrade" if autoupgrade
       end
 
       nil
@@ -150,7 +117,7 @@ module Yast
     # main mode definitions
 
     # Returns the current mode name. It's one of
-    # "installation", "normal", "update", "repair", "autoinstallation", "autoinst_config"
+    # "installation", "normal", "autoinstallation"
     def mode
       Initialize() if @_mode.nil?
 
@@ -164,13 +131,8 @@ module Yast
       if !Builtins.contains(
         [
           "installation",
-          "update",
           "normal",
-          "repair",
-          "autoinstallation",
-          "autoinst_config",
-          "live_installation",
-          "autoupgrade"
+          "autoinstallation"
         ],
         new_mode
       )
@@ -179,37 +141,6 @@ module Yast
 
       Builtins.y2milestone("setting mode to %1", new_mode)
       @_mode = new_mode
-
-      nil
-    end
-
-    # test mode definitions
-
-    def testMode
-      Initialize() if @_test.nil?
-      if !@test_autochecked
-        # bnc#243624#c13: Y2ALLGLOBAL is set by yast2-testsuite/skel/runtest.sh
-        if !Builtins.getenv("Y2MODETEST").nil? ||
-            !Builtins.getenv("Y2ALLGLOBAL").nil?
-          @_test = "testsuite"
-        end
-        @test_autochecked = true
-      end
-
-      @_test
-    end
-
-    # Setter for {#testMode}
-    def SetTest(new_test_mode)
-      Initialize() if @_test.nil?
-
-      if !Builtins.contains(
-        ["none", "test", "demo", "screenshot", "testsuite"],
-        new_test_mode
-      )
-        Builtins.y2error("Unknown test mode %1", new_test_mode)
-      end
-      @_test = new_test_mode
 
       nil
     end
@@ -232,27 +163,9 @@ module Yast
 
     # main mode wrappers
 
-    # We're doing a fresh installation, not an {#update}.
-    # Also true for the firstboot stage.
+    # We're doing a fresh installation.
     def installation
-      mode == "installation" || mode == "autoinstallation" ||
-        mode == "live_installation"
-    end
-
-    # We're doing a fresh installation from live CD/DVD.
-    # {#installation} is also true.
-    def live_installation
-      mode == "live_installation"
-    end
-
-    # We're doing a distribution upgrade (wrongly called an "update").
-    def update
-      mode == "update" || mode == "autoupgrade"
-    end
-
-    # Depeche Mode. If you are a Heavy Metal fan, too bad!
-    def Depeche
-      true
+      mode == "installation" || mode == "autoinstallation"
     end
 
     # The default installation mode. That is, no installation is taking place.
@@ -261,67 +174,20 @@ module Yast
       mode == "normal"
     end
 
-    # Repair mode. Probably obsolete since the feature was dropped.
-    def repair
-      mode == "repair"
-    end
-
     # Doing auto-installation with AutoYaST.
-    # This is different from the {#config} part of AY.
     # {#installation} is also true.
     def autoinst
       mode == "autoinstallation"
     end
 
-    # Doing auto-upgrade. {#update} is also true.
-    # {#autoinst} is false even though AY is running,
-    # which is consistent with {#installation} being exclusive with {#update}.
-    def autoupgrade
-      mode == "autoupgrade"
-    end
-
-    # Doing auto-installation or auto-upgrade with AutoYaST.
+    # Doing auto-installation with AutoYaST.
     def auto
-      autoinst || autoupgrade
-    end
-
-    # Configuration for {#autoinst}, usually in the running system.
-    #
-    # @note also true during the installation
-    #  when cloning the just installed system.
-    def config
-      mode == "autoinst_config"
-    end
-
-    # test mode wrappers
-
-    # Synonym of {#testsuite}.
-    # (Formerly (2006) this was a different thing, an obsolete "dry-run"
-    # AKA "demo" mode. But the current usage means "{#testsuite}")
-    def test
-      testMode == "test" || testMode == "screenshot" || testMode == "testsuite"
-    end
-
-    # Formerly used to help take screenshots for the manuals.
-    # Obsolete since 2006.
-    def screen_shot
-      testMode == "screenshot"
-    end
-
-    # Returns whether running in testsuite.
-    # Set by legacy test framework yast2-testsuite, used to work around
-    # non existent stubbing. Avoid!
-    def testsuite
-      testMode == "testsuite"
+      autoinst
     end
 
     # UI mode wrappers
 
     # We're running in command line interface, not in GUI or ncurses TUI.
-    #
-    # @note this is set in the {CommandLineClass CommandLine} library,
-    #  not in the core, and defaults to false.
-    # @return true if command-line is running
     def commandline
       ui == "commandline"
     end
@@ -330,22 +196,12 @@ module Yast
     publish function: :mode, type: "string ()"
     publish function: :SetMode, type: "void (string)"
     publish function: :commandline, type: "boolean ()"
-    publish function: :testMode, type: "string ()"
-    publish function: :SetTest, type: "void (string)"
     publish function: :ui, type: "string ()"
     publish function: :SetUI, type: "void (string)"
     publish function: :installation, type: "boolean ()"
-    publish function: :live_installation, type: "boolean ()"
-    publish function: :update, type: "boolean ()"
-    publish function: :Depeche, type: "boolean ()"
     publish function: :normal, type: "boolean ()"
-    publish function: :repair, type: "boolean ()"
     publish function: :autoinst, type: "boolean ()"
-    publish function: :autoupgrade, type: "boolean ()"
-    publish function: :config, type: "boolean ()"
-    publish function: :test, type: "boolean ()"
-    publish function: :screen_shot, type: "boolean ()"
-    publish function: :testsuite, type: "boolean ()"
+    publish function: :auto, type: "boolean ()"
   end
 
   Mode = ModeClass.new

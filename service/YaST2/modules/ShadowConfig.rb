@@ -59,27 +59,7 @@ module Yast
       config.public_send(normalized_attr)
     end
 
-    # Sets an attribute to login.defs
-    #
-    # @example Setting the encryption method
-    #   Yast::ShadowConfig.set(:encrypt_method, "SHA512")
-    #
-    # @param attr [String,Symbol] Attribute name
-    # @param value [String,nil] Attribute value
-    def set(attr, value)
-      normalized_attr = attr.to_s.downcase
-      check_attribute(normalized_attr)
-      config.public_send("#{normalized_attr}=", value)
-    end
-
-    # Writes the login.defs configuration
-    def write
-      config.save
-    end
-
     publish function: :fetch, type: "any (string)"
-    publish function: :set, type: "void (string, string)"
-    publish function: :write, type: "void ()"
     publish function: :reset, type: "void ()"
 
   private

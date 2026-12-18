@@ -46,17 +46,6 @@ module Installation
 
     protected
 
-      def title
-        # progress step title
-        _("Unmounting all mounted devices...")
-      end
-
-      def modes
-        # FIXME: better use 'nil' for all modes? Then we could rely on the base
-        # class implementation which returns nil by default.
-        [:installation, :live_installation, :update, :autoinst]
-      end
-
       # Perform the final actions in the target system
       def write
         log.info("Starting umount_finish.rb")

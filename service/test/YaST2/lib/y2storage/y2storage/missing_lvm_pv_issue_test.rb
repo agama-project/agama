@@ -41,37 +41,17 @@ describe Y2Storage::MissingLvmPvIssue do
   end
 
   describe "#description" do
-    before do
-      allow(Yast::Mode).to receive(:installation).and_return(installation)
+    it "includes warning about volume group deletion" do
+      expect(subject.description)
+        .to match("volume group will be deleted later as part of the installation")
     end
 
-    context "during installation" do
-      let(:installation) { true }
-
-      it "includes warning about volume group deletion" do
-        expect(subject.description)
-          .to match("volume group will be deleted later as part of the installation")
-      end
-
-      it "includes warning about ignoring them during proposal" do
-        expect(subject.description).to match("ignored by the partitioning proposal")
-      end
-
-      it "includes warning about visibility in Expert Partitioner" do
-        expect(subject.description).to match("not visible in the Expert Partitioner")
-      end
+    it "includes warning about ignoring them during proposal" do
+      expect(subject.description).to match("ignored by the partitioning proposal")
     end
 
-    context "in the running system" do
-      let(:installation) { false }
-
-      it "includes warning about volume group deletion" do
-        expect(subject.description).to match("will be deleted at the final step")
-      end
-
-      it "includes warning about visibility in Expert Partitioner" do
-        expect(subject.description).to match("are not visible")
-      end
+    it "includes warning about visibility in Expert Partitioner" do
+      expect(subject.description).to match("not visible in the Expert Partitioner")
     end
   end
 

@@ -29,26 +29,9 @@ module Y2Storage
 
       textdomain "storage"
 
-      # Properties for each NFS version
-      VERSIONS = {
-        "any" => {
-          name: N_("Any")
-        },
-        "3"   => {
-          name: N_("NFSv3")
-        },
-        "4"   => {
-          name: N_("NFSv4")
-        },
-        "4.1" => {
-          name: N_("NFSv4.1")
-        },
-        "4.2" => {
-          name: N_("NFSv4.2")
-        }
-      }.freeze
+      KNOWN_VERSIONS = ["any", "3", "4", "4.1", "4.2"].freeze
 
-      private_constant :VERSIONS
+      private_constant :KNOWN_VERSIONS
 
       # Version value
       #
@@ -61,7 +44,7 @@ module Y2Storage
       #
       # @return [Array<NfsVersion>]
       def self.all
-        @all ||= VERSIONS.keys.map { |v| new(v) }
+        @all ||= KNOWN_VERSIONS.map { |v| new(v) }
       end
 
       # Find a version by the given value
@@ -78,7 +61,7 @@ module Y2Storage
       #
       # @return [String]
       def name
-        VERSIONS[value][:name]
+        any? ? "Any" : "NFSv#{value}"
       end
 
       # Whether the version represents any version

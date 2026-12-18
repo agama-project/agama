@@ -1,4 +1,6 @@
-# Copyright (c) [2020] SUSE LLC
+# frozen_string_literal: true
+
+# Copyright (c) [2020-2026] SUSE LLC
 #
 # All Rights Reserved.
 #
@@ -17,62 +19,23 @@
 # To contact SUSE LLC about this file by physical or electronic mail, you may
 # find current contact information at www.suse.com.
 
-require "yast"
-require "shellwords"
-
 require "ui/dialog"
-require "yast2/popup"
-
-Yast.import "UI"
-Yast.import "Label"
 
 module UI
   # Dialog that asks for password. It returns String password or nil if aborted.
-  #
+  # In Agama, this is monkey-patched by report_patching.rb to ask via HTTP QuestionWithPassword.
   class PasswordDialog < UI::Dialog
-    extend Yast::I18n
-    extend Yast::UIShortcuts
+    attr_reader :label, :confirm
 
     # @param label [String] intention of password e.g. "Encrypted autoyast profile."
     # @param confirm [Boolean] if double password entry is required.
-    #   Usually when new password is specified.
     def initialize(label, confirm: false)
-      textdomain "autoinst"
-      @confirm = confirm
       @label = label
-
-      super()
+      @confirm = confirm
     end
 
-    def dialog_content
-      res = VBox(
-        Left(Heading(@label)),
-        Password(Id(:password), Yast::Label.Password, "")
-      )
-      res << Password(Id(:password2), Yast::Label.ConfirmPassword, "") if @confirm
-
-      res << HBox(
-        PushButton(Id(:ok), Yast::Label.OKButton),
-        PushButton(Id(:abort), Yast::Label.AbortButton)
-      )
-
-      res
-    end
-
-    def abort_handler
-      finish_dialog(nil)
-    end
-
-    def ok_handler
-      password = Yast::UI.QueryWidget(:password, :Value)
-      if @confirm
-        password2 = Yast::UI.QueryWidget(:password2, :Value)
-        if password != password2
-          Yast2::Popup.show(_("Passwords does not match."), headline: :error)
-          return
-        end
-      end
-      finish_dialog(password)
+    def run
+      nil
     end
   end
 end

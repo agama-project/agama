@@ -58,7 +58,7 @@ describe Yast::AutoinstConfig do
       let(:autoyast_profile_url) { "//file:8080/path/auto-installation.xml" }
 
       it "reports an error and returns false" do
-        expect(Yast::Report).to receive(:Error).with(/Invalid.*/)
+        expect(subject.log).to receive(:error).with(/Invalid AutoYaST profile URL/)
         expect(subject.ParseCmdLine(autoyast_profile_url)).to eq(false)
       end
     end
@@ -146,18 +146,6 @@ describe Yast::AutoinstConfig do
           expect(subject.filepath).to eq("/sub-path/auto-installation.xml")
         end
       end
-    end
-  end
-
-  describe "#profile_path" do
-    it "returns '<profile_dir>/autoinst.xml'" do
-      expect(subject.profile_path).to eq("/tmp/profile/autoinst.xml")
-    end
-  end
-
-  describe "#profile_backup_path" do
-    it "returns '<profile_dir>/pre-autoinst.xml'" do
-      expect(subject.profile_backup_path).to eq("/tmp/profile/pre-autoinst.xml")
     end
   end
 end

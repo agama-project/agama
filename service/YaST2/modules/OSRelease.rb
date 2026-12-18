@@ -25,8 +25,6 @@
 require "yast"
 
 module Yast
-  import "Misc"
-  import "Stage"
   import "FileUtils"
 
   class OSReleaseFileMissingError < StandardError
@@ -60,28 +58,28 @@ module Yast
         )
       end
 
-      MakeNiceName(Misc.CustomSysconfigRead("PRETTY_NAME", "", release_file))
+      MakeNiceName(custom_sysconfig_read("PRETTY_NAME", "", release_file))
     end
 
     # Get information about the OS name
     # Is limited for the currently running product
     # @return [String] the release information
     def ReleaseName(directory = "/")
-      Misc.CustomSysconfigRead("NAME", "SUSE Linux", File.join(directory, OS_RELEASE_PATH))
+      custom_sysconfig_read("NAME", "SUSE Linux", File.join(directory, OS_RELEASE_PATH))
     end
 
     # Get information about the OS version (technical). E.g. 15.2
     # Is limited for the currently running product
     # @return [String] the release information
     def ReleaseVersion(directory = "/")
-      Misc.CustomSysconfigRead("VERSION_ID", "", File.join(directory, OS_RELEASE_PATH))
+      custom_sysconfig_read("VERSION_ID", "", File.join(directory, OS_RELEASE_PATH))
     end
 
     # Get information about OS ID
     # Is limited for the currently running product
     # @return [String] the OS identifier (sles, opensuse, etc.)
     def id(directory = "/")
-      Misc.CustomSysconfigRead("ID", "", File.join(directory, OS_RELEASE_PATH))
+      custom_sysconfig_read("ID", "", File.join(directory, OS_RELEASE_PATH))
     end
 
     # Returns whether os-release file exists in the given directory
@@ -99,6 +97,19 @@ module Yast
     publish function: :ReleaseVersion, type: "string ()"
 
   private
+
+    def custom_sysconfig_read(key, defval, location)
+      return defval if location.to_s.empty?
+
+      custom_path = Builtins.topath(location)
+      SCR.RegisterAgent(
+        custom_path,
+        term(:ag_ini, term(:SysConfigFile, location))
+      )
+      ret = Convert.to_string(SCR.Read(Builtins.add(custom_path, key)))
+      SCR.UnregisterAgent(custom_path)
+      ret.nil? ? defval : ret
+    end
 
     # Make a nice name for a system out of the long name
     # @param [String] longname string the long product name

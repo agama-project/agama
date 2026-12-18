@@ -23,47 +23,6 @@ require_relative "../../../../test_helper"
 require "y2network/autoinst_profile/networking_section"
 
 describe Y2Network::AutoinstProfile::NetworkingSection do
-  describe ".new_from_network" do
-    # Y2Network::Config and Y2Network::Backend are not vendored (see service/YaST2/README.md).
-    # A plain double stands in for the config, exposing empty `connections`/`interfaces`
-    # collections (matching upstream, which also uses `interfaces: []`) so that
-    # InterfacesSection/UdevRulesSection/S390DevicesSection.new_from_network - which are never
-    # stubbed here - only ever map over empty arrays.
-    let(:config) do
-      double("Y2Network::Config",
-        routing:     routing,
-        dns:         dns,
-        hostname:    hostname,
-        connections: [],
-        interfaces:  [],
-        backend:     backend,
-        backend?:    false)
-    end
-    let(:routing) { double("Y2Network::Routing") }
-    let(:routing_section) { double("RoutingSection") }
-    let(:dns) { double("Y2Network::DNS") }
-    let(:hostname) { double("Y2Network::Hostname") }
-    let(:dns_section) { double("DNSSection") }
-    let(:backend) { double("Y2Network::Backend", id: :none) }
-
-    before do
-      allow(Y2Network::AutoinstProfile::RoutingSection).to receive(:new_from_network)
-        .with(routing).and_return(routing_section)
-      allow(Y2Network::AutoinstProfile::DNSSection).to receive(:new_from_network)
-        .with(dns, hostname).and_return(dns_section)
-    end
-
-    it "initializes the routing section" do
-      section = described_class.new_from_network(config)
-      expect(section.routing).to eq(routing_section)
-    end
-
-    it "initializes the backend according to the one in use" do
-      section = described_class.new_from_network(config)
-      expect(section.backend).to eq("none")
-    end
-  end
-
   describe ".new_from_hashes" do
     let(:hash) do
       {
