@@ -196,20 +196,6 @@ module Yast
       true
     end
 
-    # Profile path during installation
-    #
-    # @return [String] Path
-    def profile_path
-      File.join(profile_dir, DEFAULT_PROFILE_NAME)
-    end
-
-    # Profile backup path during installation
-    #
-    # @return [String] Path
-    def profile_backup_path
-      File.join(profile_dir, "pre-autoinst.xml")
-    end
-
     publish variable: :ProfileEncrypted, type: "boolean"
     publish variable: :ProfilePassword, type: "string"
     publish variable: :tmpDir, type: "string"

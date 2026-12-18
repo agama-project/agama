@@ -1158,29 +1158,6 @@ module Yast
       result
     end
 
-    # Current IP address of the given network interface
-    def ip_addr(dev_name)
-      stdout = Yast::Execute.on_target!("ip", "addr", "show", dev_name,
-        stdout:             :capture,
-        stderr:             :capture,
-        allowed_exitstatus: 0..127,
-        env:                { "LC_ALL" => "POSIX" })[0]
-      # Search for lines containing "inet", means IPv4 address.
-      # Regarding the IPv6 support there are no changes needed here because
-      # the IP address is not used farther.
-      address_line = stdout.split("\n").find { |l| l.start_with?(/\s*inet /) } || ""
-      log.info "IP Address Line for #{dev_name}: #{address_line}"
-
-      ipaddr = "unknown"
-
-      return ipaddr if address_line.empty?
-
-      ipaddr = address_line.gsub!(/\s*inet /, "").split("/").first
-      log.info "IP Address for #{dev_name}: #{ipaddr}"
-
-      ipaddr
-    end
-
     # Method to be called after an iBFT login, to mitigate some known timing issues.
     #
     # See bsc#1247711 for some background.

@@ -148,16 +148,4 @@ describe Yast::AutoinstConfig do
       end
     end
   end
-
-  describe "#profile_path" do
-    it "returns '<profile_dir>/autoinst.xml'" do
-      expect(subject.profile_path).to eq("/tmp/profile/autoinst.xml")
-    end
-  end
-
-  describe "#profile_backup_path" do
-    it "returns '<profile_dir>/pre-autoinst.xml'" do
-      expect(subject.profile_backup_path).to eq("/tmp/profile/pre-autoinst.xml")
-    end
-  end
 end
