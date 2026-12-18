@@ -407,10 +407,6 @@ module Yast
       false
     end
 
-    def setISNSConfig(address, port)
-      @config.set_isns(address, port)
-    end
-
     # Called for data (output) of commands:
     #  iscsiadm -m node -P 1
     #  iscsiadm -m session -P 1
@@ -470,12 +466,6 @@ module Yast
       retcode = SCR.Execute(path(".target.bash_output"), GetAdmCmd("-m node -P 1"))
       @discovered =
         retcode["stderr"].to_s.empty? ? ScanDiscovered(retcode["stdout"].to_s.split("\n")) : []
-    end
-
-    def start_services_initial
-      # start service 'iscsiuio' and daemon 'iscsid'
-      Service.Start("iscsiuio")
-      start_iscsid_initial
     end
 
     def restart_iscsid_initial
@@ -666,26 +656,6 @@ module Yast
 
       readSessions
       ret
-    end
-
-    # Delete the current node from the database of discovered targets
-    #
-    # It does not check whether the node is connected. Bear in mind the result in that case is
-    # uncertain. According to our manual tests, if you try to delete a node upon which a session is
-    # based, iscsiadm will refuse the request leaving the node entry in the database intact. On the
-    # other hand iscsiadm manpage states the following. "Delete should not be used on a running
-    # session. If it is iscsiadm will stop the session and then delete the record."
-    #
-    # @return [Boolean] whether the operation succeeded with no incidences
-    def removeRecord
-      log.info "Remove record #{@currentRecord}"
-
-      result = SCR.Execute(
-        path(".target.bash_output"),
-        GetAdmCmd("-m node -T #{current_target} -p #{current_portal} -I #{current_iface} --op=delete")
-      )
-      log.info(result.inspect)
-      result["exit"].zero?
     end
 
     # Get info about current iSCSI node
@@ -909,31 +879,6 @@ module Yast
       ret
     end
 
-    # Perform an iSCSI login operation into the specified target
-    #
-    # Modifies {#currentRecord}
-    # @see #login_into_current
-    #
-    # @param target [Hash{String => String}] a hash with the mandatory keys "portal", "target" and
-    #   "iface" and with the optional "authmethod", "username", "username_in", "password" and
-    #   "password_in".
-    def loginIntoTarget(target)
-      target = deep_copy(target)
-      @currentRecord = [target["portal"].to_s, target["target"].to_s, target["iface"].to_s]
-
-      auth = Y2IscsiClient::Authentication.new_from_legacy(target)
-      login_into_current(auth)
-
-      # This line was added a long time ago (in the context of bnc#400610) when the YaST UI didn't
-      # offer the possibility of specifying the startup mode as part of the login action.
-      # The effect back then was to set "onboot" as the default mode. Likely its only effect
-      # nowadays in YaST is to set the status twice with no benefit, first to "onboot" and then to
-      # the value specified by the user. Nevertheless, we decided to keep the line to not alter the
-      # behavior of loginIntoTarget, which is part of the module API.
-      setStartupStatus(default_startup_status) if !Mode.autoinst
-      true
-    end
-
     # Perform an iSCSI login operation into the node described at {#currentRecord}
     #
     # @param auth [Y2IscsiClient::Authentication] auth information for the login operation
@@ -975,55 +920,6 @@ module Yast
         return false
       end
 
-      true
-    end
-
-    def autoyastPrepare
-      @initiatorname = Ops.get_string(@ay_settings, "initiatorname", "")
-      if Ops.greater_than(Builtins.size(@initiatorname), 0)
-        file = "/etc/iscsi/initiatorname.iscsi"
-        SCR.Write(
-          path(".target.string"),
-          [file, 384],
-          Builtins.sformat("InitiatorName=%1\n", @initiatorname)
-        )
-      else
-        checkInitiatorName
-      end
-      # start daemon before
-      start_services_initial
-
-      nil
-    end
-
-    def autoyastWrite
-      # do discovery first
-      portals = []
-      ifaces = []
-      ifacepar = ""
-      @ay_settings.fetch("targets", []).each do |target|
-        iface = target.fetch("iface", "default")
-        next if ifaces.include?(iface) # already added
-
-        ifacepar << " " unless ifacepar.empty?
-        ifacepar << "-I " << iface.shellescape
-        ifaces << iface
-      end
-
-      # rubocop:disable Style/CombinableLoops
-      @ay_settings.fetch("targets", []).each do |target|
-        next if portals.include? target["portal"]
-        SCR.Execute(
-          path(".target.bash"),
-          GetAdmCmd(%(-m discovery #{ifacepar} -t st -p #{target["portal"].shellescape}))
-        )
-        portals << target["portal"]
-        log.info "login into target #{target}"
-        loginIntoTarget(target)
-        @currentRecord = [target["portal"], target["target"], target["iface"]]
-        setStartupStatus(target.fetch("startup", "manual"))
-      end
-      # rubocop:enable Style/CombinableLoops
       true
     end
 
@@ -1196,10 +1092,8 @@ module Yast
     publish :function => :oldConfig, :type => "void ()"
     publish :function => :getNode, :type => "map <string, any> ()"
     publish :function => :saveConfig, :type => "void (string, string, string, string)"
-    publish :function => :setISNSConfig, :type => "void (string, string)"
     publish :function => :ScanDiscovered, :type => "list <string> (list <string>)"
     publish :function => :getDiscovered, :type => "list <string> ()"
-    publish :function => :start_services_initial, :type => "void ()"
     publish :function => :readSessions, :type => "boolean ()"
     publish :function => :writeInitiatorName, :type => "boolean (string)"
     publish :function => :checkInitiatorName, :type => "boolean ()"
@@ -1209,9 +1103,6 @@ module Yast
     publish :function => :connected, :type => "boolean (boolean)"
     publish :function => :setStartupStatus, :type => "boolean (string)"
     publish :function => :autoLogOn, :type => "boolean ()"
-    publish :function => :loginIntoTarget, :type => "boolean (map)"
-    publish :function => :autoyastPrepare, :type => "boolean ()"
-    publish :function => :autoyastWrite, :type => "boolean ()"
     publish :function => :GetOffloadModules, :type => "list <string> ()"
     publish :function => :LoadOffloadModules, :type => "list <string> ()"
     publish :function => :getCurrentNodeValues, :type => "map <string, any> ()"

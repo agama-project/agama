@@ -61,31 +61,6 @@ describe Yast::IscsiClientLib do
     allow(Yast::Service).to receive(:Start).with(anything)
   end
 
-  describe ".autoyastWrite" do
-    it "calls iscsiadm discovery" do
-      subject.ay_settings = {
-        "targets" => [
-          { "iface" => "eth0", "portal" => "magic" },
-          { "iface" => "eth1", "portal" => "portal 1" }
-        ]
-      }
-
-      allow(Yast::SCR).to receive(:Execute).with(Yast::Path.new(".target.bash_output"), anything)
-        .and_return("exit" => 0, "stdout" => "", "stderr" => "")
-
-      expect(Yast::SCR).to receive(:Execute).with(
-        Yast::Path.new(".target.bash"),
-        "LC_ALL=POSIX iscsiadm -m discovery -I eth0 -I eth1 -t st -p magic"
-      )
-      expect(Yast::SCR).to receive(:Execute).with(
-        Yast::Path.new(".target.bash"),
-        "LC_ALL=POSIX iscsiadm -m discovery -I eth0 -I eth1 -t st -p portal\\ 1"
-      )
-
-      subject.autoyastWrite
-    end
-  end
-
   describe "#ipEqual" do
     context "with IPv4 arguments not matching" do
       it "returns false" do
@@ -922,33 +897,6 @@ describe Yast::IscsiClientLib do
           "192.168.1.10:3260", "iqn.2022-12.com.example:2b0b2b2b", "eth0"
         ]
         expect(Yast::IscsiClientLib.connected(check_ip)).to eq false
-      end
-    end
-  end
-
-  describe ".removeRecord" do
-    before do
-      Yast::IscsiClientLib.currentRecord = [
-        "192.168.1.20:3260", "iqn.2022-12.com.example:2b0b2b2b", "default"
-      ]
-
-      allow(Yast::SCR).to receive(:Execute).with(Yast::Path.new(".target.bash_output"), anything)
-        .and_return("exit" => exit_code, "stdout" => "", "stderr" => "")
-    end
-
-    context "if iscsiadm exit code is 0" do
-      let(:exit_code) { 0 }
-
-      it "returns true" do
-        expect(Yast::IscsiClientLib.removeRecord).to eq true
-      end
-    end
-
-    context "if iscsiadm exit code is different from 0" do
-      let(:exit_code) { 1 }
-
-      it "returns true" do
-        expect(Yast::IscsiClientLib.removeRecord).to eq false
       end
     end
   end
