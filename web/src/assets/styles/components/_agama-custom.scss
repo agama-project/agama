@@ -563,7 +563,7 @@ nav.agm-breadcrumb > ol > li > a {
 }
 
 // Hints about the editor, under it and framed like its toolbar above
-.agm-config-editor:has(.agm-config-editor__footer) {
+.agm-config-editor:has(.agm-config-editor__footer) .pf-v6-c-code-editor {
   --pf-v6-c-code-editor__main--BorderEndStartRadius: 0;
   --pf-v6-c-code-editor__main--BorderEndEndRadius: 0;
 }
