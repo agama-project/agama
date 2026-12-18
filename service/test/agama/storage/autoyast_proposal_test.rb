@@ -47,7 +47,11 @@ describe Agama::Storage::Proposal do
 
   let(:scenario) { "windows-linux-pc.yml" }
 
-  let(:bootloader_config) { Agama::Storage::BootloaderConfig.new }
+  let(:bootloader_config) do
+    Agama::Storage::BootloaderConfig.new.tap do |bootloader_config|
+      Agama::Storage::BootloaderConfigSolver.new(config).solve(bootloader_config)
+    end
+  end
 
   let(:arch) do
     instance_double(Y2Storage::Arch, x86?: true, efiboot?: true, ram_size: 4.GiB.to_i)

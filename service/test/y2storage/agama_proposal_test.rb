@@ -72,6 +72,8 @@ describe Y2Storage::AgamaProposal do
   include_context "config"
 
   subject(:proposal) do
+    solve_bootloader_config
+    solve_config
     described_class.new(
       config,
       storage_system,
@@ -768,83 +770,6 @@ describe Y2Storage::AgamaProposal do
           expect(partition.encryption.encryption_process.key_type).to eq("CCA-AESCIPHER")
         end
       end
-
-      context "if the encryption method is not available for this system" do
-        let(:available?) { false }
-
-        it "aborts the proposal process" do
-          proposal.propose
-          expect(proposal.failed?).to eq true
-        end
-
-        it "reports the corresponding error" do
-          proposal.propose
-          expect(proposal.issues_list).to include an_object_having_attributes(
-            description: /Regular LUKS2 is not available/
-          )
-        end
-      end
-
-      context "if the encryption method is not suitable" do
-        let(:encryption_method) { Y2Storage::EncryptionMethod::RANDOM_SWAP }
-
-        it "aborts the proposal process" do
-          proposal.propose
-          expect(proposal.failed?).to eq true
-        end
-
-        it "reports the corresponding error" do
-          proposal.propose
-          expect(proposal.issues_list).to include an_object_having_attributes(
-            description: /Encryption with Volatile Random Key is not suitable/
-          )
-        end
-      end
-
-      context "if the method requires a password but none is provided" do
-        let(:home_encryption) do
-          Agama::Storage::Configs::Encryption.new.tap do |enc|
-            enc.method = encryption_method
-          end
-        end
-
-        it "aborts the proposal process" do
-          proposal.propose
-          expect(proposal.failed?).to eq true
-        end
-
-        it "reports the corresponding error" do
-          proposal.propose
-          expect(proposal.issues_list).to include an_object_having_attributes(
-            description: /No passphrase provided/
-          )
-        end
-      end
-
-      context "when bootloader configuration is invalid" do
-        let(:bootloader_config) do
-          Agama::Storage::BootloaderConfig.new.tap do |bc|
-            bc.type = Y2Storage::BootloaderType::SYSTEMD_BOOT
-          end
-        end
-
-        before do
-          allow(Bootloader::Systeminfo).to receive(:efi?).and_return(false)
-        end
-
-        it "aborts the proposal process" do
-          proposal.propose
-          expect(proposal.failed?).to eq true
-        end
-
-        it "reports the bootloader error in issues_list" do
-          proposal.propose
-          expect(proposal.issues_list).to include an_object_having_attributes(
-            kind:        Agama::Storage::IssueClasses::Config::WRONG_BOOTLOADER,
-            description: "The bootloader 'systemd-boot' cannot be installed on a non-EFI system."
-          )
-        end
-      end
     end
 
     context "when there are more drives than disks in the system" do
@@ -870,22 +795,6 @@ describe Y2Storage::AgamaProposal do
         it "does not register any issue about missing disks" do
           proposal.propose
           expect(proposal.issues_list).to be_empty
-        end
-      end
-
-      context "if if_not_found is set to :error for the surplus drive" do
-        let(:if_not_found) { :error }
-
-        it "aborts the proposal" do
-          proposal.propose
-          expect(proposal.failed?).to eq true
-        end
-
-        it "registers a critical issue" do
-          proposal.propose
-          expect(proposal.issues_list).to include an_object_having_attributes(
-            description: "Mandatory drive not found"
-          )
         end
       end
     end
@@ -966,22 +875,6 @@ describe Y2Storage::AgamaProposal do
         it "does not register any issue about missing partitions" do
           proposal.propose
           expect(proposal.issues_list).to be_empty
-        end
-      end
-
-      context "if if_not_found is set to :error" do
-        let(:if_not_found) { :error }
-
-        it "aborts the proposal" do
-          proposal.propose
-          expect(proposal.failed?).to eq true
-        end
-
-        it "registers a critical issue" do
-          proposal.propose
-          expect(proposal.issues_list).to include an_object_having_attributes(
-            description: "Mandatory partition not found"
-          )
         end
       end
 

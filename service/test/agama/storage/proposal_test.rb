@@ -81,6 +81,11 @@ describe Agama::Storage::Proposal do
       root = root_partition(Y2Storage::DiskSize.GiB(10))
       drive = drive([root])
       config.drives = [drive]
+
+      # Configs cannot be solved if the system is not probed (see "check early proposal").
+      if Y2Storage::StorageManager.instance.probed?
+        solve_configs(config, bootloader_config, storage_system, product_config)
+      end
     end
   end
 
@@ -89,6 +94,11 @@ describe Agama::Storage::Proposal do
       root = root_partition(Y2Storage::DiskSize.GiB(100))
       drive = drive([root])
       config.drives = [drive]
+
+      # Configs cannot be solved if the system is not probed (see "check early proposal").
+      if Y2Storage::StorageManager.instance.probed?
+        solve_configs(config, bootloader_config, storage_system, product_config)
+      end
     end
   end
 

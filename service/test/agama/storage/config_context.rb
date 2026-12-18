@@ -22,6 +22,7 @@
 require_relative "./product_config_context"
 require_relative "./storage_helpers"
 require "agama/storage/bootloader_config"
+require "agama/storage/bootloader_config_solver"
 require "agama/storage/config_conversions/from_json"
 require "agama/storage/config_solver"
 require "agama/storage/system"
@@ -30,6 +31,11 @@ require "y2storage/encryption_method/tpm_fde"
 
 shared_context "config" do
   include_context "product config"
+
+  # Solves the bootloader config.
+  def solve_bootloader_config
+    Agama::Storage::BootloaderConfigSolver.new(product_config).solve(bootloader_config)
+  end
 
   # Solves the config.
   def solve_config

@@ -60,10 +60,8 @@ module Agama
       # Calculates a new proposal using the agama strategy.
       #
       # @param product_config [Agama::Config]
-      # @param config [Agama::Storage::Config] Config to solve and use. It is modified.
-      #
-      # @todo The config should be already solved (a solved config references system devices, so it
-      #   cannot be copied or solved again), see Y2Storage::AgamaProposal#calculate_proposal.
+      # @param config [Agama::Storage::Config] Solved config. It is not copied because a solved
+      #   config references system devices, so the proposal can modify it.
       # @param bootloader_config [Agama::Storage::BootloaderConfig] Solved bootloader config.
       # @return [Boolean] Whether the proposal successes.
       def calculate_agama(product_config, config, bootloader_config)
