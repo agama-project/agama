@@ -89,6 +89,26 @@ The config solver (`Agama::Storage::ConfigSolver` class) assigns a value to all 
 properties of a config object. As result, the config object is totally complete and ready to be used
 by the agama proposal.
 
+## Order of the steps
+
+`Agama::Storage::Manager` is in charge of preparing and checking all the inputs of the proposal.
+This is the order followed every time storage is configured:
+
+1. The bootloader config is solved (`BootloaderManager#solve`) and checked
+   (`BootloaderConfigChecker`).
+2. The storage config is converted from the JSON profile, solved (`ConfigSolver`) and checked
+   (`ConfigChecker`). If no profile is given, the default profiles for the candidate devices are
+   tried in order. AutoYaST profiles are neither solved nor checked.
+3. The proposal (`Agama::Storage::Proposal`) is calculated, receiving the product config, the solved
+   config and the solved bootloader config. It is **not** calculated if the previous steps found
+   any issue. The issues of the configs and the issues of the proposal are reported together.
+
+The solved configs are available even if the proposal is not calculated, so they can be used to
+generate the config model.
+
+The proposal is recalculated when any of its inputs changes (product config, storage profile or
+solved bootloader config).
+
 ### How sizes are solved
 
 A volume size in the profile:
