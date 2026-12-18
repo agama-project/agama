@@ -605,3 +605,39 @@ nav.agm-breadcrumb > ol > li > a {
   translate: none;
   transition: none;
 }
+
+// The hint over the editor focus stop (see ConfigEditor), shown only while the
+// stop has the keyboard focus. Faded rather than removed, because it is also
+// the stop's accessible description. It ignores clicks, so clicking the
+// editor still enters it.
+.agm-config-editor .pf-v6-c-code-editor__code {
+  position: relative;
+}
+
+.agm-config-editor__stop-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pf-t--global--spacer--md);
+  text-align: center;
+  background-color: var(--pf-t--global--background--color--primary--default);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--pf-t--global--motion--duration--fade--default);
+
+  p {
+    margin: 0;
+  }
+}
+
+.agm-config-editor__stop-hint-leave {
+  font-size: var(--pf-t--global--font--size--sm);
+}
+
+.pf-v6-c-code-editor__code:focus-visible > .agm-config-editor__stop-hint {
+  opacity: 0.9;
+}

@@ -21,6 +21,7 @@
  */
 
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Button,
   ExpandableSection,
@@ -42,6 +43,7 @@ import { JSONNET_LANGUAGE_ID, registerJsonnet } from "~/components/core/jsonnet-
 import { parseJsonnetError, JsonnetErrorLocation } from "~/components/core/jsonnet-errors";
 import { useAppearance } from "~/context/appearance";
 import { ROOT } from "~/routes/paths";
+import { keyNames, withKeys } from "~/components/core/keys";
 import AgamaIcon from "~/components/layout/Icon";
 import { isoTimestamp } from "~/utils";
 import { sprintf } from "sprintf-js";
@@ -197,6 +199,37 @@ const fetchConfig = async (): Promise<string> => {
 // "config" API, the command line, etc.) with the proposal event.
 const CONFIG_EVENTS = ["ConfigChanged", "ProposalChanged"];
 
+/** Id of the text describing the editor focus stop; see {@link EditorStopHint}. */
+const STOP_HINT_ID = "agm-config-editor-stop-hint";
+
+/**
+ * What the editor focus stop offers, shown over the editor while the stop has
+ * the keyboard focus.
+ *
+ * Tab lands on the stop, not in the editor, where Tab inserts indentation
+ * instead of moving on. The hint says how to get in and back out, and doubles
+ * as the stop's accessible description, so it is read on arrival too.
+ */
+const EditorStopHint = () => {
+  const { shift, space, tab } = keyNames();
+  // TRANSLATORS: shown over the configuration editor when it is reached with the
+  // keyboard. %1$s is the Down arrow key and %2$s the Space key, either of
+  // which starts editing, and %3$s is the Tab key, which moves on to whatever
+  // comes after the editor. All three are shown as keys.
+  const enterHint = _("Press %1$s or %2$s to edit, or %3$s to move on.");
+  // TRANSLATORS: shown right below the sentence above, as the way back out of
+  // the editor once inside. %1$s and %2$s are the Shift and Tab keys, pressed
+  // together, and are shown as keys.
+  const leaveHint = _("Then %1$s+%2$s to move out.");
+
+  return (
+    <div id={STOP_HINT_ID} className="agm-config-editor__stop-hint">
+      <p>{withKeys(enterHint, ["\u2193", space, tab])}</p>
+      <p className="agm-config-editor__stop-hint-leave">{withKeys(leaveHint, [shift, tab])}</p>
+    </div>
+  );
+};
+
 /**
  * Component showing the installation configuration in JSON format, with
  * options to copy, download, and edit the content with schema validation.
@@ -225,6 +258,9 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
   const fileInputRef = useRef<HTMLInputElement>(null);
   const dragDepthRef = useRef(0);
   const [isDragOver, setIsDragOver] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  // The focus stop in front of the editor, rendered by PatternFly
+  const [stopNode, setStopNode] = useState<HTMLElement | null>(null);
   const client = useInstallerClient();
   // the configuration loaded from the server the last time, the editor content
   // is "modified" when it differs from it
@@ -494,6 +530,7 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
   return (
     <>
       <div
+        ref={containerRef}
         className="agm-config-editor"
         data-testid="config-editor-drop-zone"
         // The capture phase is needed to handle the drop before the editor does.
@@ -610,6 +647,18 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
           onEditorDidMount={(editor, monaco) => {
             setMonacoInstance(monaco);
             editorRef.current = editor;
+            // PatternFly renders the stop without a name or a hint, they are
+            // added here
+            const stop = containerRef.current?.querySelector<HTMLElement>(
+              ".pf-v6-c-code-editor__code",
+            );
+            if (stop) {
+              stop.setAttribute("role", "group");
+              // TRANSLATORS: accessible name of the configuration editor
+              stop.setAttribute("aria-label", _("Configuration code"));
+              stop.setAttribute("aria-describedby", STOP_HINT_ID);
+              setStopNode(stop);
+            }
             const model = editor.getModel();
             const modelUri = model?.uri?.toString();
             editorModelUriRef.current = modelUri;
@@ -651,6 +700,7 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
             });
           }}
         />
+        {stopNode && createPortal(<EditorStopHint />, stopNode)}
         {footer && <div className="agm-config-editor__footer">{footer}</div>}
       </div>
       {problems.length > 0 && (
