@@ -62,7 +62,7 @@ describe("InstallationFinished", () => {
   it("includes an option to show the configuration", async () => {
     const { user } = installerRender(<InstallationFinished />);
     await user.click(screen.getByRole("button", { name: /More options/i }));
-    screen.getByRole("menuitem", { name: /Show configuration/i });
+    screen.getByRole("menuitem", { name: /Configuration editor/i });
   });
 
   describe("when using grub2 with TPM", () => {

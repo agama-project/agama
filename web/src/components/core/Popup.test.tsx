@@ -393,4 +393,45 @@ describe("Popup.Cancel", () => {
       expect(button.classList.contains("pf-m-link")).toBe(true);
     });
   });
+
+  describe("when it can be maximized", () => {
+    const MaximizablePopup = () => {
+      const [isMaximized, setIsMaximized] = useState(false);
+      return (
+        <Popup
+          isOpen
+          title="Maximizable"
+          onClose={jest.fn()}
+          isMaximized={isMaximized}
+          onToggleMaximize={() => setIsMaximized((v) => !v)}
+        >
+          <p>Content</p>
+        </Popup>
+      );
+    };
+
+    it("renders no maximize button unless asked for", async () => {
+      installerRender(
+        <Popup isOpen title="Plain" onClose={jest.fn()}>
+          <p>Content</p>
+        </Popup>,
+      );
+      await screen.findByRole("dialog");
+      expect(screen.queryByRole("button", { name: "Maximize" })).toBeNull();
+    });
+
+    it("toggles between the maximize and the restore buttons", async () => {
+      const { user } = installerRender(<MaximizablePopup />);
+      const dialog = await screen.findByRole("dialog");
+      expect(dialog).not.toHaveClass("agm-popup--maximized");
+
+      await user.click(screen.getByRole("button", { name: "Maximize" }));
+      expect(dialog).toHaveClass("agm-popup--maximized");
+      expect(screen.queryByRole("button", { name: "Maximize" })).toBeNull();
+
+      await user.click(screen.getByRole("button", { name: "Restore previous size" }));
+      expect(dialog).not.toHaveClass("agm-popup--maximized");
+      screen.getByRole("button", { name: "Maximize" });
+    });
+  });
 });
