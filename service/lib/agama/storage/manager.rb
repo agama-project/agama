@@ -37,7 +37,6 @@ require "agama/storage/proposal"
 require "agama/storage/system"
 require "agama/with_locale"
 require "yast/i18n"
-require "y2storage/bootloader_type"
 require "y2storage/clients/inst_prepdisk"
 require "y2storage/feature"
 require "y2storage/luks"
@@ -123,7 +122,7 @@ module Agama
       end
 
       # Whether the current proposal was already calculated for the given product and config
-      # (assuming the bootloader config has not changed).
+      # (assuming the bootloader config has not changed, see {#proposal_outdated?}).
       #
       # @param product_config_json [Hash]
       # @param config_json [Hash]
@@ -133,16 +132,12 @@ module Agama
         product_config.data == product_config_json && source_config_json == config_json
       end
 
-      # Whether the current proposal was already calculated for the given bootloader config
-      # (assuming the product and storage config have not changed).
+      # Whether the proposal is outdated, that is, any of its inputs (product config, storage config
+      # or bootloader type) changed since the last time storage was configured.
       #
-      # @param boot_config_json [Hash]
       # @return [Boolean]
-      def configured_for_bootloader?(boot_config_json)
-        # Check only the bootloader type since we know the rest of the bootloader configuration is
-        # irrelevant (ie. does not influence the calculation of the storage setup).
-        # Although formally it is a bit wrong since the manager should not know those details.
-        bootloader_config.type == Y2Storage::BootloaderType.find(boot_config_json[:type])
+      def proposal_outdated?
+        proposal_inputs != @calculated_inputs
       end
 
       # Proposed bootloader.
@@ -232,6 +227,7 @@ module Agama
           break if proposal.success?
         end
 
+        @calculated_inputs = proposal_inputs
         update_issues
         proposal.success?
       end
@@ -406,6 +402,17 @@ module Agama
       # @return [Y2Storage::Devicegraph]
       def devicegraph
         Y2Storage::StorageManager.instance.staging
+      end
+
+      # Inputs used for calculating the proposal.
+      #
+      # Only the bootloader type is considered because the rest of the bootloader configuration is
+      # irrelevant (i.e., it does not influence the calculation of the storage setup). Although
+      # formally it is a bit wrong because the manager should not know those details.
+      #
+      # @return [Array]
+      def proposal_inputs
+        [product_config.data, source_config_json, solved_bootloader_config.type]
       end
 
       MAX_CONFIGS = 5

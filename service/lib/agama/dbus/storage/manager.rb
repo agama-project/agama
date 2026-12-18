@@ -235,12 +235,11 @@ module Agama
         def configure_bootloader(serialized_config)
           logger.info("Setting bootloader config: #{serialized_config}")
           config_json = JSON.parse(serialized_config, symbolize_names: true)
-          reconfigure_storage = manager.configured_for_bootloader?(config_json)
           manager.update_bootloader_config(config_json)
 
           # after loading config try to apply it, so proper packages can be requested
           # TODO: generate also new issue from configuration
-          if reconfigure_storage
+          if manager.proposal_outdated?
             configure_with_current
           else
             calculate_bootloader

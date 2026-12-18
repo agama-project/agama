@@ -1104,6 +1104,45 @@ describe Agama::DBus::Storage::Manager do
     end
   end
 
+  describe "#configure_bootloader" do
+    before do
+      allow(bootloader).to receive(:configure)
+      allow(backend).to receive(:proposal_outdated?).and_return(outdated)
+      backend.update_product_config(product_config)
+    end
+
+    let(:config_json) { { type: "grub2" } }
+
+    context "if the proposal is outdated after updating the bootloader config" do
+      let(:outdated) { true }
+
+      it "updates the bootloader config" do
+        expect(backend).to receive(:update_bootloader_config).with(config_json)
+        subject.configure_bootloader(config_json.to_json)
+      end
+
+      it "calculates the storage proposal and configures the bootloader" do
+        expect(backend).to receive(:configure).with(nil)
+        expect(backend).to receive(:configure_bootloader)
+        subject.configure_bootloader(config_json.to_json)
+      end
+    end
+
+    context "if the proposal is not outdated after updating the bootloader config" do
+      let(:outdated) { false }
+
+      it "does not calculate the storage proposal" do
+        expect(backend).to_not receive(:configure)
+        subject.configure_bootloader(config_json.to_json)
+      end
+
+      it "configures the bootloader" do
+        expect(backend).to receive(:configure_bootloader)
+        subject.configure_bootloader(config_json.to_json)
+      end
+    end
+  end
+
   describe "#probe" do
     before do
       allow(subject).to receive(:ProgressChanged)

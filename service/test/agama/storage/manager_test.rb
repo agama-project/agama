@@ -623,6 +623,61 @@ describe Agama::Storage::Manager do
     end
   end
 
+  describe "#proposal_outdated?" do
+    before do
+      storage.update_product_config(product_config)
+      storage.configure(config_json)
+    end
+
+    let(:product_config) do
+      Agama::Config.new(
+        { "storage" => { "volumes" => ["/"], "volume_templates" => [{ "mount_path" => "/" }] } }
+      )
+    end
+
+    let(:config_json) do
+      {
+        storage: {
+          drives: [{ search: "/dev/sda", partitions: [{ filesystem: { path: "/" } }] }]
+        }
+      }
+    end
+
+    it "returns false if nothing changed since the proposal was calculated" do
+      expect(storage.proposal_outdated?).to eq(false)
+    end
+
+    it "returns true if storage was not configured yet" do
+      expect(described_class.new(logger: logger).proposal_outdated?).to eq(true)
+    end
+
+    it "returns true if the product config changed" do
+      storage.update_product_config(Agama::Config.new({ "storage" => { "volumes" => ["/"] } }))
+      expect(storage.proposal_outdated?).to eq(true)
+    end
+
+    it "returns true if the bootloader config changed" do
+      storage.update_bootloader_config({ type: "none" })
+      expect(storage.proposal_outdated?).to eq(true)
+    end
+
+    it "returns false if the bootloader config changed but not the type" do
+      storage.update_bootloader_config({ type: "grub2", timeout: 20 })
+      expect(storage.proposal_outdated?).to eq(false)
+    end
+
+    it "returns false if the bootloader config was updated with the same values" do
+      storage.update_bootloader_config({ type: "grub2" })
+      expect(storage.proposal_outdated?).to eq(false)
+    end
+
+    it "returns false after configuring again" do
+      storage.update_bootloader_config({ type: "none" })
+      storage.configure(config_json)
+      expect(storage.proposal_outdated?).to eq(false)
+    end
+  end
+
   describe "#configured?" do
     before do
       allow(subject).to receive(:product_config).and_return(product_config)
