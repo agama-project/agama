@@ -249,28 +249,6 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
             {_("Apply")}
           </Popup.PrimaryAction>
           <Popup.SecondaryAction onClick={onClose}>{_("Close")}</Popup.SecondaryAction>
-          {(hasErrors || isOutdated) && (
-            <Flex direction={{ default: "column" }} gap={{ default: "gapXs" }}>
-              {hasErrors && <SmallWarning text={_("Fix the reported errors before applying.")} />}
-              {isOutdated && (
-                <SmallWarning
-                  text={
-                    <Interpolate
-                      sentence={_(
-                        "The configuration was changed outside of this editor. [Reload it] to discard your changes.",
-                      )}
-                    >
-                      {(text) => (
-                        <Button variant="link" isInline onClick={() => editorRef.current?.reload()}>
-                          {text}
-                        </Button>
-                      )}
-                    </Interpolate>
-                  }
-                />
-              )}
-            </Flex>
-          )}
         </>
       }
     >
@@ -352,27 +330,46 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
                 height={isMaximized ? "100%" : undefined}
               />
             </Suspense>
+            {(hasErrors || isOutdated) && (
+              <Flex direction={{ default: "column" }} gap={{ default: "gapXs" }}>
+                {hasErrors && <SmallWarning text={_("Fix the reported errors before applying.")} />}
+                {isOutdated && (
+                  <SmallWarning
+                    text={
+                      <Interpolate
+                        sentence={_(
+                          "The configuration was changed outside of this editor. [Reload it] to discard your changes.",
+                        )}
+                      >
+                        {(text) => (
+                          <Button
+                            variant="link"
+                            isInline
+                            onClick={() => editorRef.current?.reload()}
+                          >
+                            {text}
+                          </Button>
+                        )}
+                      </Interpolate>
+                    }
+                  />
+                )}
+              </Flex>
+            )}
             {/* the dialog actions are covered while maximized, so they are repeated here */}
             {isMaximized && (
-              <Flex
-                direction={{ default: "column" }}
-                alignItems={{ default: "alignItemsFlexStart" }}
-                gap={{ default: "gapXs" }}
-              >
-                {hasErrors && <SmallWarning text={_("Fix the reported errors before applying.")} />}
-                <Flex gap={{ default: "gapMd" }}>
-                  <Button
-                    variant="primary"
-                    onClick={handleApply}
-                    isLoading={isApplying}
-                    isDisabled={!isJsonValid || hasErrors || isApplying || isValidating}
-                  >
-                    {_("Apply")}
-                  </Button>
-                  <Button variant="secondary" onClick={onClose}>
-                    {_("Close")}
-                  </Button>
-                </Flex>
+              <Flex gap={{ default: "gapMd" }}>
+                <Button
+                  variant="primary"
+                  onClick={handleApply}
+                  isLoading={isApplying}
+                  isDisabled={!isJsonValid || hasErrors || isApplying || isValidating}
+                >
+                  {_("Apply")}
+                </Button>
+                <Button variant="secondary" onClick={onClose}>
+                  {_("Close")}
+                </Button>
               </Flex>
             )}
           </Stack>

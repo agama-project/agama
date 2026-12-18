@@ -238,23 +238,25 @@ describe("ConfigDialog", () => {
     expect(screen.queryByText("Fix the reported errors before applying.")).toBeNull();
   });
 
-  it("shows the warnings next to the buttons in the dialog footer", async () => {
+  it("shows the hints above the dialog buttons, not among them", async () => {
     const { user } = renderConfigDialog();
     await screen.findByText("ConfigEditor Mock");
     const footer = screen.getByRole("button", { name: "Apply" }).parentElement as HTMLElement;
-    expect(within(footer).queryByText(/changed outside of this editor/)).toBeNull();
+    expect(screen.queryByText(/changed outside of this editor/)).toBeNull();
 
     await user.click(screen.getByRole("button", { name: "Set Schema Invalid Config" }));
-    expect(within(footer).getByText("Fix the reported errors before applying.")).toBeVisible();
+    screen.getByText("Fix the reported errors before applying.");
+    expect(within(footer).queryByText("Fix the reported errors before applying.")).toBeNull();
 
     await user.click(screen.getByRole("button", { name: "Set Outdated" }));
-    expect(within(footer).getByText(/changed outside of this editor/)).toBeVisible();
+    screen.getByText(/changed outside of this editor/);
+    expect(within(footer).queryByText(/changed outside of this editor/)).toBeNull();
 
-    await user.click(within(footer).getByRole("button", { name: "Reload it" }));
+    await user.click(screen.getByRole("button", { name: "Reload it" }));
     expect(mockReload).toHaveBeenCalled();
 
     await user.click(screen.getByRole("button", { name: "Set Up To Date" }));
-    expect(within(footer).queryByText(/changed outside of this editor/)).toBeNull();
+    expect(screen.queryByText(/changed outside of this editor/)).toBeNull();
   });
 
   it("evaluates a Jsonnet config on the server before applying it", async () => {
