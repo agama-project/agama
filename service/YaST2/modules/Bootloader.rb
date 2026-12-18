@@ -43,16 +43,6 @@ module Yast
 
     def main
       textdomain "bootloader"
-
-      # installation proposal help variables
-
-      # Configuration was changed during inst. proposal if true
-      @proposed_cfg_changed = false
-
-      # old vga value handling function
-
-      # old value of vga parameter of default bootloader section
-      @old_vga = nil
     end
 
     # NOTE: upstream's #Export/#Import (AutoYaST profile export/import) and the private
@@ -249,7 +239,6 @@ module Yast
 
     publish :function => :Propose, :type => "void ()"
     publish :function => :Read, :type => "boolean ()"
-    publish :variable => :proposed_cfg_changed, :type => "boolean"
   end
 
   Bootloader = BootloaderClass.new

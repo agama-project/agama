@@ -264,15 +264,9 @@ describe Yast::Profile do
         subject.ReadXML(path)
       end
 
-      context "during the first stage" do
-        before do
-          allow(Yast::Stage).to receive(:initial).and_return(true)
-        end
-
-        it "saves the unencrypted content" do
-          subject.ReadXML(path)
-          expect(File.read(path)).to_not include("BEGIN PGP MESSAGE")
-        end
+      it "saves the unencrypted content" do
+        subject.ReadXML(path)
+        expect(File.read(path)).to_not include("BEGIN PGP MESSAGE")
       end
     end
   end
