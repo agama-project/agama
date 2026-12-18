@@ -95,7 +95,9 @@ module Yast
 
       @tomerge = []
       @element2file = {}
-      AutoInstallRules()
+      @mac = nil
+      @hostid = nil
+      @efi = nil
     end
 
     # Cleanup XML file from namespaces put by xslt
@@ -869,16 +871,6 @@ module Yast
       nil
     end
 
-    # Constructor
-    #
-    def AutoInstallRules
-      @mac = getMAC
-      @hostid = getHostid
-      @efi = boot_efi?
-      log.info "init mac:#{@mac} hostid: #{@hostid} efi: #{@efi}"
-      nil
-    end
-
     # @return [String] "yes" when the system is booted using EFI or "no" when not
     def boot_efi?
       Y2Storage::Arch.new.efiboot? ? "yes" : "no"
@@ -945,7 +937,6 @@ module Yast
     publish function: :Process, type: "boolean (string)"
     publish function: :CreateDefault, type: "void ()"
     publish function: :CreateFile, type: "void (string)"
-    publish function: :AutoInstallRules, type: "void ()"
   end
 
   AutoInstallRules = AutoInstallRulesClass.new
