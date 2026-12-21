@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
 "PO-Revision-Date: 2026-12-11 21:13+0000\n"
 "Last-Translator: Grace Yu <grace.yu@excel-gits.com>\n"
 "Language-Team: Chinese (Taiwan) <https://l10n.opensuse.org/projects/agama/"
@@ -788,8 +788,8 @@ msgid ""
 "There are unanswered questions. Use the \"agama monitor\" command or the web "
 "user interface to answer them:"
 msgstr ""
-"存在未回答的問詢。請執行 \"agama monitor\" 指令，或開啟網頁使用者介面回答問詢"
-"："
+"存在未回答的問詢。請執行 \"agama monitor\" 指令，或開啟網頁使用者介面回答問"
+"詢："
 
 #: agama-files/src/runner.rs:152
 msgid "Failed to run a script"
@@ -918,9 +918,10 @@ msgstr "正在儲存開機載入程式設定"
 msgid "Preparing the software proposal"
 msgstr "正在準備軟體建議"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "正在設定 SELinux"
+#: agama-manager/src/actions.rs:777
+#, fuzzy
+msgid "Configuring the security module"
+msgstr "正在設定系統"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1168,6 +1169,9 @@ msgstr "模式"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "產品"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "正在設定 SELinux"
 
 #~ msgid "Continue"
 #~ msgstr "繼續"

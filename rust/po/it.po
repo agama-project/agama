@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
 "PO-Revision-Date: 2026-12-11 21:13+0000\n"
 "Last-Translator: Davide Aiello <davide.aiello@novilingulists.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -639,7 +639,8 @@ msgstr "Non è ancora stato selezionato un prodotto."
 
 #: agama-cli/src/monitor/ui/content.rs:172 agama-cli/src/status.rs:88
 msgid "Fix invalid settings before starting the installation:"
-msgstr "Correggere le impostazioni non valide prima di avviare l'installazione:"
+msgstr ""
+"Correggere le impostazioni non valide prima di avviare l'installazione:"
 
 #: agama-cli/src/monitor/ui/content.rs:193 agama-cli/src/status.rs:81
 msgid "Ready to start the installation."
@@ -962,9 +963,10 @@ msgstr "Memorizzazione delle impostazioni del bootloader"
 msgid "Preparing the software proposal"
 msgstr "Preparazione della proposta software"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "Configurazione di SELinux"
+#: agama-manager/src/actions.rs:777
+#, fuzzy
+msgid "Configuring the security module"
+msgstr "Configurazione del sistema"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1222,6 +1224,9 @@ msgstr "pattern"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "prodotto"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "Configurazione di SELinux"
 
 #~ msgid "Continue"
 #~ msgstr "Continua"
