@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec 21 12:45:51 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Upgrade React to version 19 (gh#agama-project/agama#4436).
+
+-------------------------------------------------------------------
 Tue Dec 15 16:56:53 UTC 2026 - Michal Filka <mfilka@suse.com>
 
 - Version 26
