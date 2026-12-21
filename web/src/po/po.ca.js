@@ -4,7 +4,7 @@ export default {
     "language": "ca"
   },
   " (updated)": [
-    ""
+    " (actualitzat)"
   ],
   "\"%s\"": [
     "%s"
@@ -40,6 +40,18 @@ export default {
     "%1$s i [%2$d més]",
     "%1$s i [%2$d més]"
   ],
+  "%1$s is already assigned to %2$s": [
+    "%1$s ja s'ha assignat a %2$s"
+  ],
+  "%1$s is already assigned to a new logical volume in %2$s": [
+    "%1$s ja s'ha assignat a un volum lògic nou a %2$s"
+  ],
+  "%1$s is already assigned to a new partition on %2$s": [
+    "%1$s ja s'assignat a una partició nova a %2$s"
+  ],
+  "%1$s is already assigned to the logical volume %2$s in %3$s": [
+    "%1$s ja s'ha assignat al volum lògic %2$s a %3$s"
+  ],
   "%1$s keyboard - %2$s timezone": [
     "Teclat: %1$s - Zona horària: %2$s"
   ],
@@ -63,6 +75,10 @@ export default {
   "%d NTP server": [
     "%d servidor NTP",
     "%d servidors NTP"
+  ],
+  "%d additional partition": [
+    "%d partició addicional",
+    "%d particions addicionals"
   ],
   "%d connections available": [
     "%d connexions disponibles"
@@ -95,8 +111,24 @@ export default {
   "%d entries added.": [
     "S'han afegit %d entrades."
   ],
+  "%d existing logical volume": [
+    "%d volum lògic existent",
+    "%d volums lògics existents"
+  ],
+  "%d existing logical volume will be formatted": [
+    "Es formatarà %d volum lògic existent",
+    "Es formataran %d volums lògics existents"
+  ],
+  "%d existing partition": [
+    "%d partició existent",
+    "%d particions existents"
+  ],
   "%d invalid entries removed.": [
     "S'han suprimit %d entrades no vàlides."
+  ],
+  "%d logical volume will be deleted": [
+    "Se suprimirà %d volum lògic",
+    "Se suprimiran %d volums lògics"
   ],
   "%d matches the filter": [
     "%d coincideix amb el filtre",
@@ -109,12 +141,32 @@ export default {
   "%d more": [
     "%d més"
   ],
+  "%d new logical volume": [
+    "%d volum lògic nou",
+    "%d volums lògics nous"
+  ],
+  "%d new partition": [
+    "%d partició nova",
+    "%d particions noves"
+  ],
   "%d options available.": [
     "%d opcions disponibles."
   ],
   "%d other mode available": [
     "%d altre mode disponible",
     "%d altres modes disponibles"
+  ],
+  "%d partition may be shrunk": [
+    "%d partició es pot encongir",
+    "Es poden encongir fins a %d particions"
+  ],
+  "%d partition will be deleted": [
+    "%d partició se suprimirà",
+    "Se suprimiran %d particions"
+  ],
+  "%d partition will be formatted": [
+    "Se suprimirà %d partició",
+    "Se suprimiran %d particions"
   ],
   "%d pattern found": [
     "%d patró trobat",
@@ -146,6 +198,18 @@ export default {
   ],
   "%s and %s": [
     "%s i %s"
+  ],
+  "%s as a new logical volume": [
+    "%s com a volum lògic nou",
+    "%s com a volums lògics nous"
+  ],
+  "%s as a new partition": [
+    "%s com a partició nova",
+    "%s com a particions noves"
+  ],
+  "%s as an additional partition": [
+    "%s com a partició addicional",
+    "%s com a particions addicionals"
   ],
   "%s at portal %s does not exist or cannot be reached.": [
     "%s al portal %s no existeix o no s'hi pot contactar."
@@ -188,6 +252,14 @@ export default {
   ],
   "%s moved to the text box for editing.": [
     "%s s'ha mogut al quadre de text per a l'edició."
+  ],
+  "%s on an existing logical volume": [
+    "%s en un volum lògic existent",
+    "%s en volums lògics existents"
+  ],
+  "%s on an existing partition": [
+    "%s en una partició existent",
+    "%s en particions existents"
   ],
   "%s removed.": [
     "%s suprimida."
@@ -252,9 +324,21 @@ export default {
   "Actions for %s at portal %s": [
     "Accions per a %s al portal %s"
   ],
+  "Actions for all logical volumes": [
+    "Accions per a tots els volums lògics"
+  ],
+  "Actions for all partitions": [
+    "Accions per a totes les particions"
+  ],
   "Actions for the selected device:": [
     "Accions per al dispositiu seleccionat:",
     "Accions per a %s dispositius seleccionats:"
+  ],
+  "Actions for this configuration": [
+    "Accions per a aquesta configuració"
+  ],
+  "Actions on current content": [
+    "Accions sobre el contingut actual"
   ],
   "Activate": [
     "Activa"
@@ -298,6 +382,12 @@ export default {
   "Add logical volume": [
     "Afegeix un volum lògic"
   ],
+  "Add more devices": [
+    "Afegiu-hi més dispositius"
+  ],
+  "Add partition": [
+    "Afegeix-hi una partició"
+  ],
   "Additional CHAP authentication performed by the initiator": [
     "Autenticació de CHAP addicional feta per l'iniciador"
   ],
@@ -325,6 +415,12 @@ export default {
   "All background tasks completed": [
     "S'han completat totes les tasques en segon pla."
   ],
+  "All data will be deleted": [
+    "Se suprimiran totes les dades"
+  ],
+  "All disk content will be deleted": [
+    "Se suprimirà tot el contingut del disc"
+  ],
   "All fields are required.": [
     "Tots els camps són obligatoris."
   ],
@@ -343,11 +439,26 @@ export default {
   "All values removed.": [
     "S'han suprimit tots els valors."
   ],
+  "All volume group content will be deleted": [
+    "Se suprimirà tot el contingut del grup de volums"
+  ],
+  "Already assigned to another device": [
+    "Ja s'ha assignat a un altre dispositiu"
+  ],
   "Already using all available devices": [
     "Ja s'usen tots els dispositius disponibles"
   ],
   "Already using all available disks": [
     "Ja s'usen tots els discs disponibles"
+  ],
+  "Already using existing logical volumes": [
+    "Ja s'usen volums lògics existents"
+  ],
+  "Already using existing partitions": [
+    "Ja s'usen particions existents"
+  ],
+  "An existing logical volume may be shrunk": [
+    "Es pot reduir un volum lògic existent"
   ],
   "Any existing data on %s will be destroyed when installation begins.": [
     "Qualsevol dada existent a %s es destruirà quan comenci la instal·lació."
@@ -362,24 +473,33 @@ export default {
     "Aplicar la configuració implica assignar la partició d'arrencada i també %s."
   ],
   "Applying the configuration will take [%d action] during final installation, [with potential data loss].": [
-    "",
-    ""
+    "L'aplicació de la configuració comportarà [%d action] durant la instal·lació final, [amb una possible pèrdua de dades].",
+    "L'aplicació de la configuració comportarà [%d accions] durant la instal·lació final, [amb una possible pèrdua de dades]."
   ],
   "Applying the configuration will take [%d action] during final installation, with no expected data loss.": [
-    "",
-    ""
+    "L'aplicació de la configuració comportarà [%d action] durant la instal·lació final, sense que cap pèrdua de dades prevista.",
+    "L'aplicació de la configuració comportarà [%d accions] durant la instal·lació final, sense que cap pèrdua de dades prevista."
   ],
   "As required by the logical volumes": [
     "Segons el que requereixen els volums lògics"
   ],
   "Assign %1$s to %2$s instead": [
-    ""
+    "Assigna %1$s a %2$s en lloc d'aquí"
   ],
   "Assign %1$s to the RAID %2$s instead": [
-    ""
+    "Assigna %1$s a la RAID %2$s en lloc d'aquí"
   ],
   "Assign %1$s to the disk %2$s instead": [
-    ""
+    "Assigna %1$s al disc %2$s en lloc d'aquí"
+  ],
+  "Assign %1$s to the logical volume %2$s instead": [
+    "Assigna %1$s al volum lògic %2$s en lloc d'aquí"
+  ],
+  "Assign %s to this new logical volume instead": [
+    "Assigna %s a aquest volum lògic nou en lloc d'aquí"
+  ],
+  "Assign %s to this new partition instead": [
+    "Assigna %s a aquesta partició nova en lloc d'aquí"
   ],
   "Assign a mount point": [
     "Assigna un punt de muntatge"
@@ -438,6 +558,9 @@ export default {
   "Automatic contrast": [
     "Contrast automàtic"
   ],
+  "BIOS boot partition": [
+    "Partició d'arrencada de BIOS"
+  ],
   "Back": [
     "Ves enrere"
   ],
@@ -489,8 +612,17 @@ export default {
   "Bond ports": [
     "Ports de vinculació"
   ],
+  "Boot disk: %s": [
+    "Disc d'arrencada: %s"
+  ],
   "Boot disk: [auto]": [
-    ""
+    "Disc d'arrencada: [automàtic]"
+  ],
+  "Boot disk: [not configured]": [
+    "Disc d'arrencada: [no configurat]"
+  ],
+  "Boot disk: [not selected]": [
+    "Disc d'arrencada: [no seleccionat]"
   ],
   "Boot options": [
     "Opcions d'arrencada"
@@ -589,6 +721,9 @@ export default {
   "Change filters and try again.": [
     "Canvieu els filtres i torneu-ho a intentar."
   ],
+  "Change how the volume group will be created": [
+    "Canvieu la manera com es crearà el grup de volums"
+  ],
   "Change keyboard": [
     "Canvia el teclat"
   ],
@@ -603,6 +738,9 @@ export default {
   ],
   "Change product or mode": [
     "Canvieu el producte o el mode"
+  ],
+  "Change target disk": [
+    "Canvia el disc de destinació"
   ],
   "Change the partitions or adjust its size limits.": [
     "Canvieu les particions o ajusteu-ne els límits de mida."
@@ -633,6 +771,18 @@ export default {
   ],
   "Choose a RAID device to define partitions or to mount": [
     "Seleccioneu un dispositiu de RAID per definir-ne les particions o per muntar-lo"
+  ],
+  "Choose a different device to configure": [
+    "Trieu un dispositiu diferent per configurar-lo"
+  ],
+  "Choose a different device to create %s": [
+    "Trieu un dispositiu diferent per crear-hi %s"
+  ],
+  "Choose a different device to format as %s": [
+    "Trieu un dispositiu diferent per formatar com a %s"
+  ],
+  "Choose a different device to install the system": [
+    "Trieu un dispositiu diferent per instal·lar-hi el sistema"
   ],
   "Choose a disk for placing the boot loader": [
     "Trieu un disc per posar-hi el carregador d'arrencada"
@@ -709,6 +859,9 @@ export default {
   "Configure device menu": [
     "Configura el menú del dispositiu"
   ],
+  "Configure encryption": [
+    "Configuració de l'encriptació"
+  ],
   "Configure iSCSI": [
     "Configuració d'iSCSI"
   ],
@@ -721,8 +874,14 @@ export default {
   "Configure the Network Time Protocol (NTP) servers used to set the system date and time.": [
     "Configureu els servidors del Protocol d'hora de xarxa (NTP) que s'usen per establir la data i l'hora del sistema."
   ],
+  "Configure whether to delete or shrink logical volumes": [
+    "Configureu si s'han de suprimir o encongir els volums lògics"
+  ],
   "Configure whether to delete or shrink partitions": [
-    ""
+    "Configureu si voleu suprimir o encongir particions"
+  ],
+  "Configure which storage devices will be used to install and how": [
+    "Configureu quins dispositius d'emmagatzematge s'usaran per a la instal·lació i de quina manera."
   ],
   "Configure zFCP": [
     "Configuració de zFCP"
@@ -824,6 +983,12 @@ export default {
   "Could not log in": [
     "No s'ha pogut iniciar la sessió."
   ],
+  "Create": [
+    "Crea"
+  ],
+  "Create %s": [
+    "Crea %s"
+  ],
   "Create LVM volume group on %s": [
     "Crea un grup de volums d'LVM a %s"
   ],
@@ -861,13 +1026,16 @@ export default {
     "Personalitzat"
   ],
   "Customize how the disk will be used": [
-    ""
+    "Personalitzeu com s'usarà el disc"
   ],
   "Customize how the new volume group will be created and define its logical volumes.": [
     "Personalitzeu la manera com es crearà el grup de volums nou i definiu-ne els volums lògics."
   ],
   "Customize how the system will use this disk, any current content may be affected.": [
     "Personalitzeu com el sistema usarà aquest disc. El contingut actual se'n podria veure afectat."
+  ],
+  "Customize how the volume group will be used": [
+    "Personalitzeu com s'usarà el grup de volums"
   ],
   "Customize how this disk will be used, existing partitions can be deleted or reduced to make space for the new system or can be used by it.": [
     "Personalitzeu l'ús d'aquest disc. Les particions existents es poden suprimir o encongir per deixar espai per al sistema nou, o bé les pot usar."
@@ -905,11 +1073,20 @@ export default {
   "Data collection may take a while. The download will start automatically once the file is ready.": [
     "La recopilació de dades pot trigar una estona. La baixada començarà automàticament un cop el fitxer estigui a punt."
   ],
+  "Data will be kept, not used by the new system.": [
+    "Les dades es conservaran, però el sistema nou no les usarà."
+  ],
   "Data will be kept, up to %s may be freed for new logical volumes.": [
-    ""
+    "Les dades es conservaran, es podran alliberar fins a un %s per a volums lògics nous."
   ],
   "Data will be kept, up to %s may be freed for new partitions.": [
-    ""
+    "Les dades es conservaran, es podran alliberar fins a %s per a particions noves."
+  ],
+  "Data will be lost, %s will be freed for new logical volumes.": [
+    "Es perdran dades, %s s'alliberarà per a volums lògics nous."
+  ],
+  "Data will be lost, %s will be freed for new partitions.": [
+    "Es perdran dades, %s s'alliberarà per a particions noves."
   ],
   "Deactivate": [
     "Desactiva"
@@ -947,14 +1124,32 @@ export default {
   "Define more file system settings": [
     "Definiu més paràmetres del sistema de fitxers"
   ],
+  "Define some partitions or format the whole device.": [
+    "Definiu algunes particions o formateu tot el dispositiu."
+  ],
   "Define some partitions to be created, mounted or formatted during instalation, or set the device to be formatted with no partitions.": [
-    ""
+    "Definiu algunes particions per crear, muntar o formatar durant la instal·lació, o bé configureu el dispositiu perquè es formati sense particions."
+  ],
+  "Define some partitions, format the whole device or mount the existing %s file system.": [
+    "Definiu algunes particions, formateu tot el dispositiu o munteu el sistema de fitxers %s existent."
   ],
   "Define the logical volumes, existing volumes can be deleted or reduced to make space for the new system or can be used by it.": [
     "Definiu els volums lògics; els volums existents es poden suprimir o reduir per deixar espai per al sistema nou, o bé els pot usar."
   ],
   "Delete": [
     "Suprimeix"
+  ],
+  "Delete all logical volumes": [
+    "Suprimeix tots els volums lògics"
+  ],
+  "Delete all logical volumes with no mount point": [
+    "Suprimeix tots els volums lògics sense punt de muntatge"
+  ],
+  "Delete all partitions": [
+    "Suprimeix totes les particions"
+  ],
+  "Delete all partitions with no mount point": [
+    "Suprimeix totes les particions sense punt de muntatge"
   ],
   "Delete existing data and install %s?": [
     "Voleu suprimir-ne les dades existents i instal·lar-hi %s?"
@@ -997,6 +1192,9 @@ export default {
   ],
   "Device not found": [
     "No s'ha trobat el dispositiu."
+  ],
+  "Devices of the installation": [
+    "Dispositius de la instal·lació"
   ],
   "Disabled": [
     "Inhabilitat"
@@ -1048,6 +1246,12 @@ export default {
   ],
   "Do not modify": [
     "No la modifiquis"
+  ],
+  "Do not modify logical volumes": [
+    "No modifiquis els volums lògics"
+  ],
+  "Do not modify partitions": [
+    "No modifiquis les particions"
   ],
   "Do not register": [
     "Omet el registre"
@@ -1112,6 +1316,9 @@ export default {
   "E.g., example.com": [
     "P. ex., exemple.com"
   ],
+  "EFI system partition": [
+    "Partició EFI del sistema"
+  ],
   "Edit": [
     "Edita"
   ],
@@ -1120,6 +1327,9 @@ export default {
   ],
   "Edit connection settings": [
     "Edita la configuració de la connexió"
+  ],
+  "Edit the volume group": [
+    "Edita el grup de volums"
   ],
   "Email": [
     "Adreça electrònica"
@@ -1130,20 +1340,35 @@ export default {
   "Enabled": [
     "Habilitat"
   ],
+  "Enabled with TPM unlocking": [
+    "Habilitat amb desblocatge per TPM"
+  ],
   "Enabled with the system default settings": [
     "Habilitat amb la configuració predeterminada del sistema"
   ],
   "Encapsulation protocol": [
     "Protocol d'encapsulació"
   ],
+  "Encrypt the information and use the TPM to decrypt automatically": [
+    "Encripta la informació i usa el TPM per desencriptar-la automàticament"
+  ],
   "Encrypt the information, the password will be requested on each boot": [
-    ""
+    "Encripta la informació. Se'n demanarà la contrasenya a cada arrencada."
   ],
   "Encryption": [
     "Encriptació"
   ],
+  "Encryption could not be configured": [
+    "No s'ha pogut configurar l'encriptació"
+  ],
   "Encryption password": [
     "Contrasenya d'encriptació"
+  ],
+  "Encryption: [disabled]": [
+    "Encriptació: [inhabilitada]"
+  ],
+  "Encryption: [enabled]": [
+    "Encriptació: [habilitada]"
   ],
   "Enter": [
     "Retorn"
@@ -1279,6 +1504,12 @@ export default {
   "Format": [
     "Formata"
   ],
+  "Format %s": [
+    "Format %s"
+  ],
+  "Format device": [
+    "Formata el dispositiu"
+  ],
   "Format device %s": [
     "Formata el dispositiu %s"
   ],
@@ -1288,6 +1519,9 @@ export default {
   "Format now": [
     "Formata-ho ara"
   ],
+  "Format or mount": [
+    "Formata o munta"
+  ],
   "Format selected devices?": [
     "Voleu formatar els dispositius seleccionats?"
   ],
@@ -1296,6 +1530,9 @@ export default {
   ],
   "Formatting devices": [
     "Formatatge de dispositius"
+  ],
+  "Formatting it for %s": [
+    "Es formata a %s"
   ],
   "Forward delay": [
     "Retard de reenviament"
@@ -1362,6 +1599,14 @@ export default {
   ],
   "High contrast": [
     "Contrast alt"
+  ],
+  "Hosting %d LVM volume group": [
+    "S'allotja %d grup de volums d'LVM",
+    "S'allotgen %d grups de volums d'LVM"
+  ],
+  "Hosting the volume group %s": [
+    "S'allotja el grup de volums %s",
+    "S'allotgen els grups de volums %s"
   ],
   "Hostname": [
     "Nom de l'amfitrió"
@@ -1534,6 +1779,9 @@ export default {
   "Installing into another disk or distributing the partitions over several disks.": [
     "Es fa la instal·lació en un altre disc o es distribueixen les particions entre diversos discs."
   ],
+  "Installing the system": [
+    "S'instal·la el sistema"
+  ],
   "Interface": [
     "Interfície"
   ],
@@ -1624,8 +1872,14 @@ export default {
   "Keep %s": [
     "Mantén %s"
   ],
+  "Keep current data": [
+    "Conserva les dades actuals"
+  ],
   "Keep editing": [
     "Continua'n l'edició"
+  ],
+  "Keep the new file systems unencrypted": [
+    "Mantén els sistemes de fitxers nous sense encriptar"
   ],
   "Keyboard": [
     "Teclat"
@@ -1642,14 +1896,24 @@ export default {
   "LVM": [
     "LVM"
   ],
+  "LVM physical volume": [
+    "Volum físic d'LVM"
+  ],
   "LVM physical volume for the volume group %s.": [
     "Volum físic d'LVM per al grup de volums %s."
   ],
   "LVM physical volume: [the whole volume group %s will be deleted and its data lost].": [
     "Volum físic d'LVM: [tot el grup de volums %s se suprimirà i se'n perdran les dades]."
   ],
+  "LVM physical volumes will be added as partitions on %s.": [
+    "Els volums físics d'LVM s'afegiran com a particions a %s."
+  ],
   "LVM physical volumes will be added as partitions on the chosen disks.": [
     "Els volums físics d'LVM s'afegiran com a particions als discs triats."
+  ],
+  "LVM volume group": [
+    "Grup de volums d'LVM",
+    "Grups de volums d'LVM"
   ],
   "Label": [
     "Etiqueta"
@@ -1695,6 +1959,9 @@ export default {
   ],
   "Linux command-line with administrative privileges on the installer system.": [
     "Línia d'ordres de Linux amb privilegis d'administrador al sistema d'instal·lació"
+  ],
+  "Linux partition": [
+    "Partició de Linux"
   ],
   "Listening and learning time (4-30 seconds).": [
     "Temps d'escolta i aprenentatge (4-30 segons)."
@@ -1786,6 +2053,9 @@ export default {
   "Maximum is required": [
     "Cal el màxim"
   ],
+  "May be used to boot the new system.": [
+    "Es pot usar per arrencar el sistema nou."
+  ],
   "Members": [
     "Membres"
   ],
@@ -1837,6 +2107,9 @@ export default {
   "More storage options": [
     "Més opcions d'emmagatzematge"
   ],
+  "Mount %s": [
+    "Munta %s"
+  ],
   "Mount at %s": [
     "Munta a %s"
   ],
@@ -1848,6 +2121,9 @@ export default {
   ],
   "Mount point is required": [
     "Cal un punt de muntatge."
+  ],
+  "Mounting it at %s": [
+    "Es munta a %s"
   ],
   "Move mount points": [
     "Mou els punts de muntatge"
@@ -1864,8 +2140,11 @@ export default {
   "Must be smaller than maximum size": [
     "Ha de ser inferior a la mida màxima."
   ],
+  "Must match the password.": [
+    "Ha de coincidir amb la contrasenya."
+  ],
   "Must not be empty.": [
-    ""
+    "No pot estar buit."
   ],
   "NFS": [
     "NFS"
@@ -1919,7 +2198,10 @@ export default {
     "Partició nova. No hi ha particions existents disponibles a %s."
   ],
   "New partitions may be added as LVM physical volumes for %s.": [
-    ""
+    "Es poden afegir particions noves com a volums físics d'LVM per a %s."
+  ],
+  "New volume group": [
+    "Grup de volums nou"
   ],
   "Newly created": [
     "De creació nova"
@@ -1945,11 +2227,17 @@ export default {
   "No Wi-Fi networks were found": [
     "No s'ha trobat cap xarxa sense fil"
   ],
+  "No actions planned yet.": [
+    "Encara no hi ha accions previstes."
+  ],
   "No additional patterns available": [
     "No hi ha patrons addicionals disponibles."
   ],
   "No connections match filters": [
     "Cap connexió coincideix amb els filtres"
+  ],
+  "No content detected": [
+    "No s'ha detectat cap contingut."
   ],
   "No content detected.": [
     "No s'ha detectat cap contingut."
@@ -1968,6 +2256,9 @@ export default {
   ],
   "No desktops available": [
     "No hi ha cap escriptori disponible."
+  ],
+  "No device chosen yet for its physical volumes.": [
+    "Encara no s'ha triat cap dispositiu per als volums físics."
   ],
   "No device is currently using this connection.": [
     "Cap dispositiu usa actualment aquesta connexió."
@@ -1993,6 +2284,9 @@ export default {
   "No disks found": [
     "No s'ha trobat cap disc"
   ],
+  "No existing data": [
+    "No hi ha dades"
+  ],
   "No iSCSI Boot Firmware Table (iBFT) found. The initiator can be [configured manually.]": [
     "No s'ha trobat cap taula de microprogramari d'arrencada d'iSCSI (iBFT). L'iniciador es pot [configurar manualment.]"
   ],
@@ -2004,6 +2298,9 @@ export default {
   ],
   "No logical volumes detected.": [
     "No s'ha detectat cap volum lògic."
+  ],
+  "No new logical volumes planned yet.": [
+    "Encara no hi ha volums lògics nous previstos."
   ],
   "No new partitions planned yet.": [
     "Encara no hi ha particions noves previstes."
@@ -2043,6 +2340,9 @@ export default {
   ],
   "No targets matches filters": [
     "Cap destinació no coincideix amb els filtres"
+  ],
+  "No usage defined yet": [
+    "Encara no se n'ha definit cap ús"
   ],
   "No valid address.": [
     "Adreça no vàlida."
@@ -2098,8 +2398,11 @@ export default {
   "Not used by this bridge": [
     "No usat per aquest pont"
   ],
+  "Nothing yet": [
+    "Encara no s'hi fa res"
+  ],
   "Nothing yet (skipped)": [
-    ""
+    "Encara no s'hi fa res (s'omet)"
   ],
   "Numeric identifier (0–4094)": [
     "Identificador numèric (0–4094)"
@@ -2114,7 +2417,10 @@ export default {
     "Un cop seleccionat un producte, la configuració de llengua i regió pot oferir més opcions per triar."
   ],
   "Only the currently available space will be used for new partitions.": [
-    ""
+    "Només s'usarà l'espai actualment disponible per a particions noves."
+  ],
+  "Only the currently available space will be used for new volumes.": [
+    "Per als volums nous, només s'usarà l'espai actualment disponible."
   ],
   "Open terminal": [
     "Obre el terminal"
@@ -2127,6 +2433,9 @@ export default {
   ],
   "Organization": [
     "Organització"
+  ],
+  "PReP boot partition": [
+    "Partició d'arrencada PReP"
   ],
   "Parent device": [
     "Dispositiu principal"
@@ -2195,7 +2504,7 @@ export default {
     "Enganxeu-hi o introduïu-hi una o més claus SSH públiques (per exemple: ssh-ed25519 AAAA...)"
   ],
   "Path": [
-    ""
+    "Camí"
   ],
   "Patterns selection": [
     "Selecció de patrons"
@@ -2215,6 +2524,12 @@ export default {
   "Physical volumes may be created on some of the chosen disks based on the logical volumes total size.": [
     "Es poden crear volums físics en alguns dels discs triats segons la mida total dels volums lògics."
   ],
+  "Planned content": [
+    "Contingut planificat"
+  ],
+  "Planned storage changes": [
+    "Canvis d'emmagatzematge planificats"
+  ],
   "Port": [
     "Port"
   ],
@@ -2231,10 +2546,10 @@ export default {
     "Premeu %1$s o %2$s per escriure aquí, o bé %3$s per continuar."
   ],
   "Preview result": [
-    ""
+    "Previsualitzeu-ne el resultat"
   ],
   "Preview result…": [
-    ""
+    "Previsualitzeu-ne el resultat…"
   ],
   "Priority": [
     "Prioritat"
@@ -2290,8 +2605,12 @@ export default {
   "RAID": [
     "RAID"
   ],
+  "RAID device": [
+    "Dispositiu de RAID",
+    "Dispositius de RAID"
+  ],
   "RAID member": [
-    ""
+    "Membre d'una RAID"
   ],
   "Range": [
     "Interval"
@@ -2369,7 +2688,7 @@ export default {
     "Suprimeix %s"
   ],
   "Remove all data": [
-    ""
+    "Suprimeix totes les dades"
   ],
   "Remove the configuration for this disk": [
     "Suprimeix la configuració d'aquest disc"
@@ -2583,7 +2902,7 @@ export default {
     "Les estableix totes dues i usa qualsevol de les dues per iniciar la sessió."
   ],
   "Setting up the system boot": [
-    ""
+    "Es configura l'arrencada del sistema"
   ],
   "Settings": [
     "Configuració"
@@ -2639,6 +2958,12 @@ export default {
   "Shrink if needed": [
     "Encongeix si cal"
   ],
+  "Shrink logical volumes if needed and possible": [
+    "Encongeix els volums lògics si cal i és possible"
+  ],
+  "Shrink partitions if needed and possible": [
+    "Encongeix les particions si cal i és possible"
+  ],
   "Shrunk from %s": [
     "Encongit, mida actual: %s"
   ],
@@ -2687,8 +3012,14 @@ export default {
   "Some existing logical volumes may be shrunk": [
     "Es poden encongir alguns volums lògics existents"
   ],
+  "Some logical volumes may be reduced if needed": [
+    "Alguns volums lògics es poden encongir si cal."
+  ],
   "Some of the elements in your AutoYaST profile are not supported.": [
     "Alguns dels elements del vostre perfil d'AutoYaST no són compatibles."
+  ],
+  "Some partitions may be reduced if needed": [
+    "Algunes particions es poden encongir si cal."
   ],
   "Something went wrong": [
     "Alguna cosa ha anat malament."
@@ -2740,13 +3071,16 @@ export default {
     "Pas %1$d de %2$d"
   ],
   "Stop using": [
-    ""
+    "Deixa d'usar"
   ],
   "Storage": [
     "Emmagatzematge"
   ],
   "Swap": [
     "Intercanvi"
+  ],
+  "Swap partition": [
+    "Partició d'intercanvi"
   ],
   "Switch to a different mode": [
     "Canvieu a un mode diferent"
@@ -2799,7 +3133,7 @@ export default {
     "El grup d'LVM %1$s es mantindrà a %2$s"
   ],
   "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
-    ""
+    "El Trusted Platform Module (TPM) verificarà la integritat del sistema a cada arrencada i, tot seguit, desencriptarà la informació."
   ],
   "The [language and region] settings for the product may offer more options to choose from.": [
     "La configuració de [llengua i regió] del producte pot oferir més opcions per triar."
@@ -2816,6 +3150,12 @@ export default {
   "The configuration must be adapted to address the following issue.": [
     "La configuració s'ha d'adaptar per solucionar el problema següent:",
     "La configuració s'ha d'adaptar per solucionar els problemes següents:"
+  ],
+  "The configuration will be applied during installation with no expected data loss": [
+    "La configuració s'aplicarà durant la instal·lació sense pèrdua de dades prevista."
+  ],
+  "The configuration will be applied during installation with potential data loss": [
+    "La configuració s'aplicarà durant la instal·lació, amb la possibilitat de pèrdua de dades."
   ],
   "The configured LVM groups will remain at %s": [
     "Els grups d'LVM configurats es mantindran a %s"
@@ -2835,12 +3175,24 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "La configuració actual es descartarà per aplicar els paràmetres predeterminats del producte nou."
   ],
+  "The current data and logical volumes will be kept": [
+    "Es conservaran els volums lògics i les dades actuals"
+  ],
+  "The current data and partitions will be kept": [
+    "Es conservaran les dades i particions actuals"
+  ],
+  "The current data will be kept": [
+    "Les dades actuals es conservaran."
+  ],
   "The current storage configuration has the following issue:": [
     "La configuració d'emmagatzematge actual té el problema següent:",
     "La configuració d'emmagatzematge actual té els problemes següents:"
   ],
   "The device does not exist or is no longer available.": [
     "El dispositiu no existeix o ja no està disponible."
+  ],
+  "The device will be formatted and mounted at %s.": [
+    "El dispositiu es formatarà i es muntarà a %s."
   ],
   "The device will be formatted as %1$s and mounted at %2$s.": [
     "El dispositiu es formatarà com a %1$s i es muntarà a %2$s."
@@ -2898,10 +3250,10 @@ export default {
     "La contrasenya és feble"
   ],
   "The password will be requested only if TPM unlocking fails.": [
-    ""
+    "La contrasenya es demanarà només si el desblocatge per TPM falla."
   ],
   "The planned changes are different since you last reviewed them.": [
-    ""
+    "Els canvis previstos són diferents respecte de l'última vegada que els vau revisar."
   ],
   "The product is already registered. Hostname changes will not affect the hostname stored at the registration server.": [
     "El producte ja està registrat. Els canvis de nom d'amfitrió no afectaran el nom d'amfitrió desat al servidor de registre."
@@ -2909,11 +3261,23 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "No s'ha trobat el producte als repositoris, per la qual cosa no és possible continuar la instal·lació."
   ],
+  "The settings used the TPM, which is not available on this system.": [
+    "La configuració usava el TPM, que no està disponible en aquest sistema."
+  ],
+  "The size of some existing partitions may be reduced, keeping their data.": [
+    "Es pot reduir la mida d'algunes particions existents i conservar-ne les dades."
+  ],
   "The size of some existing volumes may be reduced, keeping their data.": [
-    ""
+    "La mida d'alguns volums existents es pot reduir i conservar-ne les dades."
   ],
   "The software selection could not be loaded.": [
     "No s'ha pogut carregar la selecció de programari."
+  ],
+  "The space will be available for the new system": [
+    "L'espai estarà disponible per al sistema nou."
+  ],
+  "The storage configuration is correct and the installation can proceed, but it uses elements not supported by this interface.": [
+    "La configuració de l'emmagatzematge és correcta i es pot procedir a la instal·lació, però usa elements no admesos per aquesta interfície."
   ],
   "The storage configuration uses elements not supported by this interface.": [
     "La configuració d'emmagatzematge usa elements no compatibles amb aquesta interfície."
@@ -2931,7 +3295,7 @@ export default {
     "El terminal requereix una mida de pantalla més grossa."
   ],
   "Their data will be lost and their space will be freed.": [
-    ""
+    "Les dades es perdran i l'espai quedarà alliberat."
   ],
   "Then %1$s+%2$s+%3$s to move out.": [
     "Aleshores %1$s+%2$s+%3$s per sortir-ne."
@@ -2972,8 +3336,14 @@ export default {
   "This license is not available in %s.": [
     "Aquesta llicència no està disponible en %s."
   ],
+  "This logical volume cannot be made smaller.": [
+    "Aquest volum lògic no es pot fer més petit."
+  ],
   "This might be due to network connectivity.": [
     "Això podria ser degut a la connectivitat de la xarxa."
+  ],
+  "This partition cannot be made smaller.": [
+    "Aquesta partició no es pot fer més petita."
   ],
   "This pattern strikes a balance between clarity and efficiency: the modal keeps things lightweight for simple selections, while the full view supports deeper exploration and more complex actions, specially for users with tons of devices.": [
     "Aquest patró aconsegueix un equilibri entre claredat i eficiència: el modal manté les coses lleugeres per a seleccions senzilles, mentre que la vista completa permet una exploració més profunda i accions més complexes, especialment per a usuaris amb molts dispositius."
@@ -3137,6 +3507,13 @@ export default {
   "Used by the new system, keeping or deleting data.": [
     "Usat pel nou sistema, conservant o suprimint dades."
   ],
+  "Used disk": [
+    "Disc usat",
+    "Discs usats"
+  ],
+  "Used for": [
+    "Usat per"
+  ],
   "User name": [
     "Nom d'usuari"
   ],
@@ -3207,6 +3584,13 @@ export default {
   "View license": [
     "Mostra la llicència"
   ],
+  "Volume %s": [
+    "Volum per a %s",
+    "Volums per a %s"
+  ],
+  "Volume group": [
+    "Grup de volums"
+  ],
   "Volume group '%s' already exists. Enter a different name.": [
     "El grup de volums %s ja existeix. Introduïu un nom diferent."
   ],
@@ -3229,7 +3613,7 @@ export default {
     "Esperant la proposta"
   ],
   "What will happen": [
-    ""
+    "Què passarà"
   ],
   "When ready, click on the [install] button at the end of the page.": [
     "Quan estigueu a punt, feu clic al botó [Instal·la] al final de la pàgina."
@@ -3271,72 +3655,164 @@ export default {
     "Us connectareu a una xarxa pública sense encriptació. És possible que les vostres dades no estiguin segures."
   ],
   "[%1$d logical volume]: %2$d may be shrunk and %3$d will be mounted.": [
-    "",
-    ""
+    "[%1$d volum lògic]: es pot encongir el volum %2$d i es muntarà el volum %3$d.",
+    "[%1$d volums lògics]: es poden encongir %2$d i se'n muntaran %3$d."
+  ],
+  "[%1$d logical volume]: %2$d may be shrunk.": [
+    "[%1$d volum lògic]: es pot encongir el volum %2$d.",
+    "[%1$d volums lògics]: se'n poden encongir %2$d."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d may be shrunk.": [
+    "[%1$d volum lògic]: se suprimirà %2$d i es podria encongir %3$d.",
+    "[%1$d volums lògics]: se'n suprimiran %2$d i se'n podrien encongir %3$d."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d will be formatted.": [
+    "[%1$d volum lògic]: %2$d se suprimirà i %3$d es formatarà.",
+    "[%1$d volums lògics]: se'n suprimiran %2$d i se'n formataran %3$d."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d will be mounted.": [
+    "[%1$d volum lògic]: %2$d se suprimirà i %3$d es muntarà.",
+    "[%1$d volums lògics]: se'n suprimiran %2$d i se'n muntaran %3$d."
   ],
   "[%1$d logical volume]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
-    "",
-    ""
+    "[%1$d volum lògic]: %2$d se suprimirà, %3$d es pot encongir i %4$d es muntarà.",
+    "[%1$d volums lògics]: se'n suprimiran %2$d, se'n poden encongir %3$d i se'n muntaran %4$d."
   ],
   "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
-    "",
-    ""
+    "[%1$d volum lògic]: %2$d se suprimiran, %3$d es formataran i %4$d es podrien encongir.",
+    "[%1$d volums lògics]: se'n suprimiran %2$d, se'n formataran %3$d i se'n poden encongir %4$d."
   ],
   "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
-    "",
-    ""
+    "[%1$d volum lògic]: %2$d se suprimirà, %3$d es formatarà i %4$d es muntarà.",
+    "[%1$d volums lògics]: se'n suprimiran %2$d, se'n formataran %3$d i se'n muntaran %4$d."
   ],
   "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
-    "",
-    ""
+    "[%1$d volum lògic]: %2$d se suprimirà, %3$d es formatarà, %4$d es pot encongir i %5$d es muntarà.",
+    "[%1$d volums lògics]: se'n suprimiran %2$d, se'n formataran %3$d, se'n poden encongir %4$d i se'n muntaran %5$d."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted.": [
+    "[%1$d volum lògic]: se suprimirà %2$d.",
+    "[%1$d volums lògics]: se'n suprimiran %2$d."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted and %3$d may be shrunk.": [
+    "[%1$d volum lògic]: %2$d es formatarà i %3$d es pot encongir.",
+    "[%1$d volums lògics]: %2$d es formataran i %3$d es poden encongir."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted and %3$d will be mounted.": [
+    "[%1$d volum lògic]: %2$d es formatarà i %3$d es muntarà.",
+    "[%1$d volums lògics]: %2$d es formataran i %3$d es muntaran."
   ],
   "[%1$d logical volume]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
-    "",
-    ""
+    "[%1$d volum lògic]: %2$d es formatarà, %3$d es pot encongir i %4$d es muntarà.",
+    "[%1$d volums lògics]: se'n formataran %2$d, se'n poden encongir %3$d i se'n muntaran %4$d."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted.": [
+    "[%1$d volum lògic]: se'n formatarà %2$d.",
+    "[%1$d volums lògics]: se'n formataran %2$d."
+  ],
+  "[%1$d logical volume]: %2$d will be mounted.": [
+    "[%1$d volum lògic]: es muntarà el %2$d.",
+    "[%1$d volums lògics]: se'n muntaran %2$d."
+  ],
+  "[%1$d logical volume]: it may be shrunk.": [
+    "[%1$d volum lògic]: es pot encongir.",
+    "[%1$d volums lògics]: es poden encongir tots."
+  ],
+  "[%1$d logical volume]: it will be deleted.": [
+    "[%1$d volum lògic]: se suprimirà.",
+    "[%1$d volums lògics]: se suprimiran tots."
+  ],
+  "[%1$d logical volume]: it will be formatted.": [
+    "[%1$d volum lògic]: es formatarà.",
+    "[%1$d volums lògics]: es formataran tots."
+  ],
+  "[%1$d logical volume]: it will be kept.": [
+    "[%1$d volum lògic]: es conservarà.",
+    "[%1$d volums lògics]: es conservaran tots."
+  ],
+  "[%1$d logical volume]: it will be mounted.": [
+    "[%1$d volum lògic]: es muntarà.",
+    "[%1$d volums lògics]: es muntaran tots."
   ],
   "[%1$d partition]: %2$d may be shrunk and %3$d will be mounted.": [
-    "",
-    ""
+    "[Partició %1$d]: es pot encongir la %2$d i es muntarà la %3$d.",
+    "[%1$d particions]: se'n poden encongir %2$d i se'n muntaran %3$d."
+  ],
+  "[%1$d partition]: %2$d may be shrunk.": [
+    "[%1$d partició]: es pot encongir la %2$d.",
+    "[%1$d particions]: se'n poden encongir %2$d."
   ],
   "[%1$d partition]: %2$d will be deleted and %3$d may be shrunk.": [
-    "",
-    ""
+    "[%1$d partició]: se suprimirà la %2$d i es pot engongir la %3$d.",
+    "[%1$d particions]: se'n suprimiran %2$d i se'n poden encongir %3$d."
   ],
   "[%1$d partition]: %2$d will be deleted and %3$d will be formatted.": [
-    "",
-    ""
+    "[%1$d partició]: se suprimirà %2$d i es formatarà %3$d.",
+    "[%1$d particions]: se'n suprimiran %2$d i se'n formataran %3$d."
   ],
   "[%1$d partition]: %2$d will be deleted and %3$d will be mounted.": [
-    "",
-    ""
+    "[%1$d partició]: se suprimirà %2$d i es muntarà %3$d.",
+    "[%1$d particions]: se'n suprimiran %2$d i se'n muntaran %3$d."
   ],
   "[%1$d partition]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
-    "",
-    ""
+    "[%1$d partició]: %2$d se suprimirà, %3$d es pot encongir i %4$d es muntarà.",
+    "[%1$d particions]: se'n suprimiran %2$d, se'n poden encongir %3$d i se'n muntaran %4$d."
   ],
   "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
-    "",
-    ""
+    "[%1$d partició]: %2$d se suprimirà, %3$d es formatarà i %4$d es pot encongir.",
+    "[%1$d particions]: se'n suprimiran %2$d, se'n formataran %3$d i se'n poden encongir %4$d."
   ],
   "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
-    "",
-    ""
+    "[%1$d partició]: %2$d se suprimirà, %3$d es formatarà i %4$d es muntarà.",
+    "[%1$d particions]: se'n suprimiran %2$d, se'n formataran %3$d i se'n muntaran %4$d."
   ],
   "[%1$d partition]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
-    "",
-    ""
+    "[%1$d partició]: %2$d se suprimirà, %3$d es formatarà, %4$d es pot encongir i %5$d es muntarà.",
+    "[%1$d particions]: se'n suprimiran %2$d, se'n formataran %3$d, se'n poden encongir %4$d i se'n muntaran %5$d."
+  ],
+  "[%1$d partition]: %2$d will be deleted.": [
+    "[%1$d partició]: se'n suprimirà %2$d.",
+    "[%1$d particions]: se'n suprimiran %2$d."
   ],
   "[%1$d partition]: %2$d will be formatted and %3$d may be shrunk.": [
-    "",
-    ""
+    "[%1$d partició]: %2$d es formatarà i %3$d es pot encongir.",
+    "[%1$d particions]: %2$d es formataran i %3$d es poden encongir."
   ],
   "[%1$d partition]: %2$d will be formatted and %3$d will be mounted.": [
-    "",
-    ""
+    "[%1$d partició]: %2$d es formatarà i %3$d es muntarà.",
+    "[%1$d particions]: %2$d es formataran i %3$d es muntaran."
   ],
   "[%1$d partition]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
-    "",
-    ""
+    "[%1$d partició]: %2$d es formatarà, %3$d es pot encongir i %4$d es muntarà.",
+    "[%1$d particions]: se'n formataran %2$d, se'n poden reduir %3$d i se'n muntaran %4$d."
+  ],
+  "[%1$d partition]: %2$d will be formatted.": [
+    "[%1$d partició]: se'n formatarà %2$d.",
+    "[%1$d particions]: se'n formataran %2$d."
+  ],
+  "[%1$d partition]: %2$d will be mounted.": [
+    "[%1$d partició]: es muntarà %2$d.",
+    "[%1$d particions]: se'n muntaran %2$d."
+  ],
+  "[%1$d partition]: it may be shrunk.": [
+    "[Partició %1$d]: es pot encongir.",
+    "[%1$d particions]: es poden encongir totes."
+  ],
+  "[%1$d partition]: it will be deleted.": [
+    "[%1$d partició]: se suprimirà.",
+    "[%1$d particions]: se suprimiran."
+  ],
+  "[%1$d partition]: it will be formatted.": [
+    "[Partició %1$d]: es formatarà.",
+    "[%1$d particions]: es formataran totes."
+  ],
+  "[%1$d partition]: it will be kept.": [
+    "[%1$d partició]: es conservarà.",
+    "[%1$d particions]: es conservaran totes."
+  ],
+  "[%1$d partition]: it will be mounted.": [
+    "[%1$d partició]: es muntarà.",
+    "[%1$d particions]: es muntaran totes."
   ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] activat"

@@ -40,6 +40,18 @@ export default {
     "%1$s და [კიდევ %2$d]",
     "%1$s და [კიდევ %2$d]"
   ],
+  "%1$s is already assigned to %2$s": [
+    "%1$s უკვე მინიჭებულია %2$s-ზე"
+  ],
+  "%1$s is already assigned to a new logical volume in %2$s": [
+    "%1$s უკვე მინიჭებულია ახალ ლოგიკურ ტომზე ჯგუფიდან %2$s"
+  ],
+  "%1$s is already assigned to a new partition on %2$s": [
+    "%1$s უკვე მინიჭებულია ახალ დანაყოფზე დისკზე %2$s"
+  ],
+  "%1$s is already assigned to the logical volume %2$s in %3$s": [
+    "%1$s უკვე მინიჭებულია ლოგიკურ ტომზე %2$s ჯგუფიდან %3$s"
+  ],
   "%1$s keyboard - %2$s timezone": [
     "%1$s კლავიატურა - %2$s დროის სარტყელი"
   ],
@@ -430,6 +442,9 @@ export default {
   "All volume group content will be deleted": [
     "ყველა ტომების ჯგუფის შემცველობა წაიშლება"
   ],
+  "Already assigned to another device": [
+    "უკვე მინიჭებულია სხვა მოწყობილობაზე"
+  ],
   "Already using all available devices": [
     "უკვე გამოიყენება ყველა ხელმისაწვდომი მოწყობილობა"
   ],
@@ -476,6 +491,15 @@ export default {
   ],
   "Assign %1$s to the disk %2$s instead": [
     ""
+  ],
+  "Assign %1$s to the logical volume %2$s instead": [
+    "ამის მაგიერ მიანიჭეთ %1$s ლოგიკურ ტომს %2$s"
+  ],
+  "Assign %s to this new logical volume instead": [
+    "%s-ის მინიჭება ახალი ლოგიკური ტომისთვის ამის მაგიერ"
+  ],
+  "Assign %s to this new partition instead": [
+    "მიანიჭეთ %s ამ ახალ დანაყოფს იმის მაგიერ"
   ],
   "Assign a mount point": [
     "მიმაგრების წერტილის მინიჭება"
