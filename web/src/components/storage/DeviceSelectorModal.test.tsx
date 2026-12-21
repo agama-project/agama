@@ -702,6 +702,17 @@ describe("DeviceSelectorModal", () => {
       screen.getByText("Select a device");
     });
 
+    it("keeps 'Add' focusable but inert when no device is selected", async () => {
+      const { user } = installerRender(
+        <DeviceSelectorModal title="Select" onCancel={onCancelMock} onConfirm={onConfirmMock} />,
+      );
+      const add = screen.getByRole("button", { name: "Add" });
+      expect(add).toHaveAttribute("aria-disabled", "true");
+      expect(add).toHaveAccessibleDescription(/Select a device/);
+      await user.click(add);
+      expect(onConfirmMock).not.toHaveBeenCalled();
+    });
+
     it("triggers onConfirm with the selected device when the user confirms", async () => {
       const { user } = installerRender(
         <DeviceSelectorModal

@@ -216,7 +216,7 @@ export default function DeviceSelectorModal({
       <Flex>
         <Popup.Confirm
           onClick={() => onConfirm(selection)}
-          isDisabled={!canConfirm}
+          isAriaDisabled={!canConfirm}
           aria-describedby={canConfirm ? undefined : confirmHintId}
         >
           {
