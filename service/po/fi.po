@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-25 13:17+0000\n"
-"PO-Revision-Date: 2026-12-10 20:14+0000\n"
+"PO-Revision-Date: 2026-12-19 19:14+0000\n"
 "Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/agama/agama-"
 "service-sle-16-1/fi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #. Implementation for the API method #Probe.
 #: service/lib/agama/dbus/storage/dasd.rb:65
@@ -241,7 +241,7 @@ msgid ""
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
 "Laitetta ”%{parent_name}” ei voi alustaa, koska se on fyysinen taltio "
-"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”."
+"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”"
 
 #. Issue if the member device is deleted.
 #.
@@ -265,7 +265,7 @@ msgid ""
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
 "Laitetta ”%{member_name}” ei voi poistaa, koska se on fyysinen taltio "
-"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”."
+"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”"
 
 #. Issue if the device member is resized.
 #.
@@ -289,7 +289,7 @@ msgid ""
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
 "Laitteen ”%{member_name}” kokoa ei voi muuttaa, koska se on fyysinen taltio "
-"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”."
+"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”"
 
 #. Issue if the device member is formatted.
 #.
@@ -313,7 +313,7 @@ msgid ""
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
 "Laitetta ”%{member_name}” ei voi alustaa, koska se on fyysinen taltio "
-"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”."
+"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”"
 
 #. Issue if the device member is partitioned.
 #.
@@ -337,7 +337,7 @@ msgid ""
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
 "Laitetta ”%{member_name}” ei voi osioida, koska se on fyysinen taltio "
-"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”."
+"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”"
 
 #. Issue if the device member is used by other device (e.g., as target for physical volumes).
 #.
@@ -361,7 +361,7 @@ msgid ""
 "of the reused LVM volume group '%{reused_name}'"
 msgstr ""
 "Laitetta ”%{member_name}” ei voi käyttää, koska se on fyysinen taltio "
-"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”."
+"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”"
 
 #. @return [String]
 #: service/lib/agama/storage/config_checkers/search.rb:384
@@ -399,7 +399,7 @@ msgstr "Järjestelmässä on nimetön taltioryhmä"
 #: service/lib/agama/storage/config_checkers/volume_group.rb:117
 #, c-format
 msgid "There is no LVM physical volume with alias '%s'"
-msgstr "Fyysistä LVM-taltiota aliaksella ”%s” ei ole"
+msgstr "LVM fyysistä-taltiota aliaksella ”%s” ei ole"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "pv1").
 #: service/lib/agama/storage/config_checkers/volume_group.rb:144
@@ -415,7 +415,7 @@ msgstr ""
 #: service/lib/agama/storage/config_checkers/volume_group.rb:164
 #, c-format
 msgid "There is no target device for LVM physical volumes with alias '%s'"
-msgstr "Fyysisille LVM-taltioillle aliaksella ”%s” ei ole kohdelaitetta"
+msgstr "LVM-fyysisille taltioillle aliaksella ”%s” ei ole kohdelaitetta"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "disk1").
 #: service/lib/agama/storage/config_checkers/volume_groups.rb:66
@@ -458,7 +458,7 @@ msgstr "Asennetaan käynnistyslataajaa"
 #. Step to finish the Y2Storage configuration
 #: service/lib/agama/storage/finisher.rb:178
 msgid "Adjusting storage configuration"
-msgstr "Säädetään tallennustilan asetuksia"
+msgstr "Tallennustilamääritysten säätäminen"
 
 #. Step to finish the iSCSI configuration
 #: service/lib/agama/storage/finisher.rb:189
