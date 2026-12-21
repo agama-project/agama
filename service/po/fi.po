@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 10:55+0000\n"
-"PO-Revision-Date: 2026-12-10 20:14+0000\n"
+"POT-Creation-Date: 2026-12-15 08:14+0000\n"
+"PO-Revision-Date: 2026-12-19 18:14+0000\n"
 "Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/agama/agama-"
 "service-sle-16/fi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #. Reports the problems and decide whether to continue or not.
 #.
@@ -25,7 +25,7 @@ msgstr ""
 #: service/lib/agama/autoyast/profile_reporter.rb:51
 #, perl-brace-format
 msgid "Found unsupported elements in the AutoYaST profile: %{keys}."
-msgstr "AutoYaST-profiilissa löydettiin tukemattomia kohita: %{keys}."
+msgstr "AutoYaST-profiilista löytyi elementtejä, joita ei tueta: %{keys}."
 
 #. Runs the config phase
 #.
@@ -597,7 +597,7 @@ msgstr "Järjestelmässä on nimetön taltioryhmä"
 #: service/lib/agama/storage/config_checkers/volume_group.rb:106
 #, c-format
 msgid "There is no LVM physical volume with alias '%s'"
-msgstr "Fyysistä LVM-taltiota aliaksella ”%s” ei ole"
+msgstr "LVM fyysistä-taltiota aliaksella ”%s” ei ole"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "pv1").
 #: service/lib/agama/storage/config_checkers/volume_group.rb:133
@@ -613,7 +613,7 @@ msgstr ""
 #: service/lib/agama/storage/config_checkers/volume_group.rb:153
 #, c-format
 msgid "There is no target device for LVM physical volumes with alias '%s'"
-msgstr "Fyysisille LVM-taltioillle aliaksella ”%s” ei ole kohdelaitetta"
+msgstr "LVM-fyysisille taltioillle aliaksella ”%s” ei ole kohdelaitetta"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "disk1").
 #: service/lib/agama/storage/config_checkers/volume_groups.rb:66
@@ -661,7 +661,7 @@ msgstr "Asennetaan käynnistyslatainta"
 #. Step to finish the Y2Storage configuration
 #: service/lib/agama/storage/finisher.rb:214
 msgid "Adjusting storage configuration"
-msgstr "Tallennustilan asetusten muuttaminen"
+msgstr "Tallennustilamääritysten säätäminen"
 
 #. Step to finish the iSCSI configuration
 #: service/lib/agama/storage/finisher.rb:225
