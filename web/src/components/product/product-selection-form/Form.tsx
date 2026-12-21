@@ -242,8 +242,7 @@ export default function ProductForm({
           e.preventDefault();
           form.handleSubmit();
         }}
-        // @ts-expect-error: https://www.codegenes.net/blog/error-when-using-inert-attribute-with-typescript/
-        inert={isSubmitted ? "" : undefined}
+        inert={isSubmitted}
       >
         <form.Subscribe selector={(s) => s.values}>
           {({ selectedProduct, selectedMode, acceptedLicenses }) => {
