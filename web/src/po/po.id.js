@@ -213,6 +213,9 @@ export default {
   "Accept": [
     "Terima"
   ],
+  "Accepted licenses": [
+    "Lisensi yang diterima"
+  ],
   "Action": [
     "Tindakan"
   ],
@@ -1311,6 +1314,9 @@ export default {
   "Hostnames, IP addresses, or fully qualified domain names (FQDNs). E.g., pool.ntp.org": [
     "Nama host, alamat IP, atau nama domain lengkap (FQDN). Misalnya, pool.ntp.org"
   ],
+  "I have read and accept the %s": [
+    "Saya telah membaca dan menerima %s"
+  ],
   "I have read and accept the [license] for %s": [
     "Saya telah membaca dan menerima [lisensi] untuk %s"
   ],
@@ -1832,6 +1838,9 @@ export default {
   ],
   "No DASD devices found in this machine.": [
     "Tidak ada perangkat DASD yang ditemukan di mesin ini."
+  ],
+  "No IP configuration for this protocol": [
+    "Tidak ada konfigurasi IP untuk protokol ini"
   ],
   "No LVM volume groups are available for selection.": [
     "Tidak ada grup volume LVM yang tersedia untuk dipilih."
