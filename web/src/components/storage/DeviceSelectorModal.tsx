@@ -343,7 +343,7 @@ export default function DeviceSelectorModal({
       <Flex>
         <Popup.Confirm
           onClick={(event) => (isKeeping ? onCancel(event) : onConfirm(selectedDevices))}
-          isDisabled={!currentDevice}
+          isAriaDisabled={!currentDevice}
           aria-describedby={confirmHintId}
         >
           {confirmLabel()}

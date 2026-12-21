@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
 "PO-Revision-Date: 2026-07-24 18:12+0000\n"
 "Last-Translator: Samanta Magalhaes <samanta_texttrans@outlook.com>\n"
 "Language-Team: Portuguese (Brazil) <https://l10n.opensuse.org/projects/agama/"
@@ -956,9 +956,10 @@ msgstr "Armazenando as configurações do carregador de boot"
 msgid "Preparing the software proposal"
 msgstr "Preparando a proposta de software"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "Configurando o SELinux"
+#: agama-manager/src/actions.rs:777
+#, fuzzy
+msgid "Configuring the security module"
+msgstr "Configurando o sistema"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1215,6 +1216,9 @@ msgstr "padrão"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "produto"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "Configurando o SELinux"
 
 #~ msgid "Continue"
 #~ msgstr "Continuar"

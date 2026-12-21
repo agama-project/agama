@@ -39,6 +39,18 @@ export default {
   "%1$s and [%2$d more]": [
     "%1$s dan [%2$d lainnya]"
   ],
+  "%1$s is already assigned to %2$s": [
+    "%1$s sudah ditetapkan ke %2$s"
+  ],
+  "%1$s is already assigned to a new logical volume in %2$s": [
+    "%1$s sudah ditetapkan ke logical volume baru di %2$s"
+  ],
+  "%1$s is already assigned to a new partition on %2$s": [
+    "%1$s sudah ditetapkan ke partisi baru di %2$s"
+  ],
+  "%1$s is already assigned to the logical volume %2$s in %3$s": [
+    "%1$s sudah ditetapkan ke logical volume %2$s di %3$s"
+  ],
   "%1$s keyboard - %2$s timezone": [
     "Keyboard %1$s - zona waktu %2$s"
   ],
@@ -402,6 +414,9 @@ export default {
   "All volume group content will be deleted": [
     "Seluruh isi volume group akan dihapus"
   ],
+  "Already assigned to another device": [
+    "Sudah ditetapkan ke perangkat lain"
+  ],
   "Already using all available devices": [
     "Sudah menggunakan semua perangkat yang tersedia"
   ],
@@ -439,13 +454,22 @@ export default {
     "Sesuai kebutuhan logical volume"
   ],
   "Assign %1$s to %2$s instead": [
-    ""
+    "Tetapkan %1$s ke %2$s sebagai gantinya"
   ],
   "Assign %1$s to the RAID %2$s instead": [
-    ""
+    "Tetapkan %1$s ke RAID %2$s sebagai gantinya"
   ],
   "Assign %1$s to the disk %2$s instead": [
-    ""
+    "Tetapkan %1$s ke disk %2$s sebagai gantinya"
+  ],
+  "Assign %1$s to the logical volume %2$s instead": [
+    "Tetapkan %1$s ke logical volume %2$s sebagai gantinya"
+  ],
+  "Assign %s to this new logical volume instead": [
+    "Tetapkan %s ke logical volume baru ini sebagai gantinya"
+  ],
+  "Assign %s to this new partition instead": [
+    "Tetapkan %s ke partisi baru ini sebagai gantinya"
   ],
   "Assign a mount point": [
     "Tetapkan titik mount"
@@ -1561,7 +1585,7 @@ export default {
     "Nama host, alamat IP, atau nama domain lengkap (FQDN). Misalnya, pool.ntp.org"
   ],
   "I have read and accept the %s": [
-    "Saya telah membaca dan menyetujui %s"
+    "Saya telah membaca dan menerima %s"
   ],
   "I have read and accept the [license] for %s": [
     "Saya telah membaca dan menerima [lisensi] untuk %s"

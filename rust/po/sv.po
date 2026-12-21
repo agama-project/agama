@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
-"PO-Revision-Date: 2026-12-11 21:13+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
+"PO-Revision-Date: 2026-12-16 09:14+0000\n"
 "Last-Translator: Luna  Jernberg <bittin@opensuse.org>\n"
 "Language-Team: Swedish <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/sv/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
@@ -341,8 +341,8 @@ msgid ""
 "\"agama config\" commands."
 msgstr ""
 "Schema finns tillgängligt på /usr/share/agama/openapi/nightly/schemas/"
-"config.schema.json. Obs: Validering utförs alltid som en del av alla andra ”"
-"agama config\" kommandon."
+"config.schema.json. Obs: Validering utförs alltid som en del av alla andra "
+"”agama config\" kommandon."
 
 #. TRANSLATORS: CLI help for: agama config validate <URL_OR_PATH>
 #: agama-cli/src/config.rs:129
@@ -952,9 +952,9 @@ msgstr "Lagrar starthanterare inställningar"
 msgid "Preparing the software proposal"
 msgstr "Förbereder programvaruförslag"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "Konfigurerar SELinux"
+#: agama-manager/src/actions.rs:777
+msgid "Configuring the security module"
+msgstr "Konfigurerar säkerhetsmodulen"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1206,6 +1206,9 @@ msgstr "mönster"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "produkt"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "Konfigurerar SELinux"
 
 #~ msgid "Continue"
 #~ msgstr "Fortsätt"

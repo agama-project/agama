@@ -25,7 +25,7 @@ export default {
     "%1$s (koko %2$s)"
   ],
   "%1$s (default file system for %2$s)": [
-    "%1$s (liitospisteen %2$s oletustiedostojärjestelmä)"
+    "%1$s (oletustiedostojärjestelmä liitospisteelle %2$s)"
   ],
   "%1$s - %2$s": [
     "%1$s - %2$s"
@@ -36,6 +36,18 @@ export default {
   "%1$s and [%2$d more]": [
     "%1$s ja [%2$d muu]",
     "%1$s ja [%2$d muuta]"
+  ],
+  "%1$s is already assigned to %2$s": [
+    "%1$s on jo määritetty kohteelle %2$s"
+  ],
+  "%1$s is already assigned to a new logical volume in %2$s": [
+    "%1$s on jo määritetty uudelle loogiselle taltiolle taltioryhmässä %2$s"
+  ],
+  "%1$s is already assigned to a new partition on %2$s": [
+    "%1$s on jo määritetty uudelle osiolle levyllä %2$s"
+  ],
+  "%1$s is already assigned to the logical volume %2$s in %3$s": [
+    "%1$s on jo määritetty loogiselle taltiolle %2$s taltioryhmässä %3$s"
   ],
   "%1$s keyboard - %2$s timezone": [
     "Näppäimistö %1$s - aikavyöhyke %2$s"
@@ -118,7 +130,7 @@ export default {
     "%d ohjelmistoryhmää löytyi"
   ],
   "%s (default file system for generic mount points)": [
-    "%s (yleisten liitospisteiden oletustiedostojärjestelmä)"
+    "%s (oletustiedostojärjestelmä yleisille liitospisteille)"
   ],
   "%s (keep data)": [
     "%s (säilytä tiedot)"
@@ -241,8 +253,8 @@ export default {
     "Toiminnot %s:lle portaalissa %s"
   ],
   "Actions for the selected device:": [
-    "Toimenpiteet valitulle laitteelle:",
-    "Toimenpiteet valituille %s laitteille:"
+    "Toiminnot valitulle laitteelle:",
+    "Toiminnot %s valitulle laitteelle:"
   ],
   "Activate": [
     "Aktivoi"
@@ -325,6 +337,9 @@ export default {
   "All values removed.": [
     "Kaikki arvot poistettu."
   ],
+  "Already assigned to another device": [
+    "Määritetty jo toiselle laitteelle"
+  ],
   "Already using all available devices": [
     "Kaikki saatavilla olevat laitteet ovat jo käytössä"
   ],
@@ -332,7 +347,7 @@ export default {
     "Kaikki saatavilla olevat levyt ovat jo käytössä"
   ],
   "Any existing data on %s will be destroyed when installation begins.": [
-    "Kaikki tiedot laitteelta %s tullaan poistamaan, kun asennus alkaa."
+    "Kaikki tiedot laitteelta %s poistetaan, kun asennus alkaa."
   ],
   "Appearance": [
     "Ulkonäkö"
@@ -355,7 +370,7 @@ export default {
     ""
   ],
   "Assign %1$s to the disk %2$s instead": [
-    ""
+    "Aseta %1$s levylle %2$s sen sijaan"
   ],
   "At least one DNS search domain is required": [
     "Ainakin yksi DNS-hakudomain on vaaditaan"
@@ -496,7 +511,7 @@ export default {
     "Voidaan säätää dynaamisesti järjestelmän RAM-muistin määrän ja Btrfs-tilannekuvien käytön perusteella."
   ],
   "Can be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of a separate file system for %s.": [
-    "Voidaan säätää dynaamisesti järjestelmän RAM-muistin määrän, Btrfs-tilannekuvien käytön ja %s:lle varatun erillisen tiedostojärjestelmän olemassaolon perusteella."
+    "Voidaan säätää dynaamisesti järjestelmän RAM-muistin määrän, Btrfs-tilannekuvien käytön ja %s:lle tarkoitetun erillisen tiedostojärjestelmän olemassaolon perusteella."
   ],
   "Can be dynamically adjusted based on the amount of RAM in the system, the usage of Btrfs snapshots and the presence of separate file systems for %s.": [
     "Voidaan säätää dynaamisesti järjestelmän RAM-muistin määrän, Btrfs-tilannekuvien käytön ja %s:lle tarkoitettujen erillisten tiedostojärjestelmien olemassaolon perusteella."
@@ -529,7 +544,7 @@ export default {
     "Ei voi yhdistää"
   ],
   "Cannot format %s": [
-    "%s ei voida alustaa"
+    "Kohdetta %s ei voi alustaa"
   ],
   "Cannot format all the selected devices": [
     "Kaikkia valittuja laitteita ei voi alustaa"
@@ -584,7 +599,7 @@ export default {
     ""
   ],
   "Channel": [
-    "Kanava"
+    "Laitekanava"
   ],
   "Check the following before continuing": [
     "Tarkista seuraavat ennen jatkamista"
@@ -780,7 +795,7 @@ export default {
     "Kopioi leikepöydälle"
   ],
   "Could not log in": [
-    "Ei voitu kirjautua sisään"
+    "Ei voitu kirjautua"
   ],
   "Create LVM volume group on %s": [
     "Luo LVM-taltioryhmä levylle %s"
@@ -801,7 +816,7 @@ export default {
     "Valikoituja pakettikokonaisuuksia yleisiin käyttötarkoituksiin sekä järjestelmän laajentamiseen tarkoitettuja ominaisuuksia."
   ],
   "Current": [
-    "Tämänhetkinen"
+    "Nykyinen"
   ],
   "Current content": [
     "Nykyinen sisältö"
@@ -813,10 +828,13 @@ export default {
     "Mukautettu"
   ],
   "Customize how the disk will be used": [
-    ""
+    "Määritä levyn käyttötapa"
   ],
   "Customize how the system will use this disk, any current content may be affected.": [
     ""
+  ],
+  "Customize how the volume group will be used": [
+    "Määritä, miten taltioryhmää käytetään"
   ],
   "Customize how this disk will be used, existing partitions can be deleted or reduced to make space for the new system or can be used by it.": [
     ""
@@ -879,7 +897,7 @@ export default {
     "Oletusvalinta"
   ],
   "Define a new LVM on the disk": [
-    "Määritä uusi LVM levylle"
+    "Määritä levylle uusi LVM"
   ],
   "Define a new LVM on top of one or several disks": [
     "Määritä uusi LVM yhdelle tai usemmalle levylle"
@@ -888,7 +906,7 @@ export default {
     "Määritä järjestelmänvalvojakäyttäjä"
   ],
   "Define more file system settings": [
-    "Määritä lisää tiedostojärjestelmän asetuksia"
+    "Määritä lisää tiedostojärjestelmäasetuksia"
   ],
   "Define some partitions to be created, mounted or formatted during instalation, or set the device to be formatted with no partitions.": [
     ""
@@ -1002,7 +1020,7 @@ export default {
     "Alas-nuolinäppäin vaihtoehtojen valitsemiseksi, Enter-näppäin lisäämiseen"
   ],
   "Down arrow for options, Enter to add, Delete to remove, arrow keys to navigate": [
-    "Alas-nuolinäppäin vaihtoehtojen valitsemiseksi, Enter-näppäin lisäämiseen, Delete-näppäin poistamiseen, nuolinäppäimet selaamiseen"
+    "Alanuoli – vaihtoehdot; Enter – lisää; Delete – poista; nuolinäppäimet – liikkuminen"
   ],
   "Down arrow opens the list of options.": [
     "Alas-nuolinäppäin avaa valintaluettelon."
@@ -1181,7 +1199,7 @@ export default {
     "Epäonnistunut"
   ],
   "Failed to calculate a storage layout": [
-    "Tallennustila-asetelman laskeminen epäonnistui"
+    "Tallennustila-asettelun laskeminen epäonnistui"
   ],
   "File system": [
     "Tiedostojärjestelmä"
@@ -1249,6 +1267,9 @@ export default {
   "Gateway": [
     "Yhdyskäytävä"
   ],
+  "Go to iSCSI": [
+    "Siirry kohtaan iSCSI"
+  ],
   "Go to network page": [
     "Siirry verkko-sivulle"
   ],
@@ -1285,6 +1306,14 @@ export default {
   ],
   "High contrast": [
     "Korkea kontrasti"
+  ],
+  "Hosting %d LVM volume group": [
+    "Isännöi %d LVM-taltioryhmää",
+    "Isännöi %d LVM-taltioryhmää"
+  ],
+  "Hosting the volume group %s": [
+    "Isännöi taltioryhmää %s",
+    "Isännöi taltioryhmiä %s"
   ],
   "Hostname": [
     "Verkkonimi"
@@ -1412,7 +1441,7 @@ export default {
     "Asennus"
   ],
   "Installation complete": [
-    "Asennus valmis"
+    "Asennus on valmis"
   ],
   "Installation failed": [
     "Asennus epäonnistui"
@@ -1489,6 +1518,9 @@ export default {
   "Invalid software selection": [
     "Virheellinen ohjelmistovalinta"
   ],
+  "Invalid storage configuration": [
+    "Virheelliset tallennustilamääritykset"
+  ],
   "Invalid storage settings": [
     "Virheelliset tallennustilan asetukset"
   ],
@@ -1540,8 +1572,24 @@ export default {
   "LUNs have to be manually configured after activating a controller.": [
     "LUNien asetukset tulee määrittää käsin ohjaimen aktivoinnin jälkeen."
   ],
+  "LVM physical volume": [
+    "LVM-fyysinen taltio"
+  ],
+  "LVM physical volume for the volume group %s.": [
+    "LVM-fyysinen taltio taltioryhmälle %s."
+  ],
+  "LVM physical volume: [the whole volume group %s will be deleted and its data lost].": [
+    "LVM-fyysinen taltio: [koko taltioryhmä %s poistetaan ja sen tiedot menetetään]."
+  ],
+  "LVM physical volumes will be added as partitions on %s.": [
+    "LVM-fyysiset taltiot lisätään osioina levyille %s."
+  ],
   "LVM physical volumes will be added as partitions on the chosen disks.": [
     "LVM-fyysiset taltiot lisätään osioina valituille levyille."
+  ],
+  "LVM volume group": [
+    "LVM-taltioryhmä",
+    "LVM-taltioryhmää"
   ],
   "Label": [
     "Nimike"
@@ -1557,9 +1605,6 @@ export default {
   ],
   "Language and region": [
     "Kieli ja alue"
-  ],
-  "Left arrow reaches the %d values already added.": [
-    "Vasen-nuolinäppäin siirtyy jo lisättyihin arvoihin (%d)."
   ],
   "Let the installer set the size": [
     "Anna asennusohjelman asettaa koko"
@@ -1607,7 +1652,7 @@ export default {
     "Lukittuja kohteita ei voi hallita täältä käsin, eivätkä ne tarjoa mitään toimintoja."
   ],
   "Log in": [
-    "Kirjaudu sisään"
+    "Kirjaudu"
   ],
   "Log in as %s": [
     "Kirjaudu käyttäjänä %s"
@@ -1616,7 +1661,7 @@ export default {
     "Kirjaudu sisään salasanalla"
   ],
   "Log in using a trusted SSH public key": [
-    "Kirjaudu sisään luotettavalla SSH-julkisella avaimella"
+    "Kirjaudu luotettavalla SSH-julkisella avaimella"
   ],
   "Logical volume": [
     "Looginen taltio"
@@ -1757,7 +1802,7 @@ export default {
     "Nimi %s"
   ],
   "Name for the logical volume. E.g., root, home, lv0": [
-    "Loogisen taltion nimi. Esim. root, home, lv0"
+    "Nimi loogiselle taltiolle. Esim. root, home, lv0"
   ],
   "Name is required": [
     "Nimi vaaditaan"
@@ -1784,7 +1829,7 @@ export default {
     "Uusi looginen taltio"
   ],
   "New logical volume. There are no available existing logical volumes on %s.": [
-    "Uusi looginen taltio. Taltioryhmässä %s ei ole käytettävissä olevia loogisia taltioita."
+    "Uusi looginen taltio. Taltioryhmässä %s ei ole käytettävissä olevia olemassa olevia loogisia taltioita."
   ],
   "New partition": [
     "Uusi osio"
@@ -1793,7 +1838,7 @@ export default {
     "Uusi osio. Levyllä %s ei ole käytettävissä olevia olemassa olevia osioita."
   ],
   "New partitions may be added as LVM physical volumes for %s.": [
-    ""
+    "Uusia osioita voidaan lisätä LVM-fyysisinä taltioina LVM-taltioryhmille %s."
   ],
   "Newly created": [
     ""
@@ -1865,10 +1910,13 @@ export default {
     "Levyjä ei löytynyt"
   ],
   "No iSCSI Boot Firmware Table (iBFT) found. The initiator can be [configured manually.]": [
-    "iSCSI Boot Firmware Table (iBFT) ei löytynyt. Alullepanija voidaan [määrittää manuaalisesti.]"
+    "iSCSI Boot Firmware Tablea (iBFT) ei löytynyt. Alullepanija voidaan [määrittää manuaalisesti.]"
   ],
   "No information available yet": [
     "Tietoja ei ole vielä saatavilla"
+  ],
+  "No logical volumes detected.": [
+    "Loogisia taltioita ei havaittu."
   ],
   "No options match": [
     "Ei vastaavia vaihtoehtoja"
@@ -1922,7 +1970,7 @@ export default {
     "Ei mitään"
   ],
   "None of the keymaps match the filter.": [
-    "Yksikään näppäinasettelu ei vastaa suodatinta."
+    "Yksikään näppäimistöasettelu ei vastaa suodatinta."
   ],
   "None of the locales match the filter.": [
     "Yksikään lokaaleista ei vastaa suodatinta."
@@ -2018,7 +2066,7 @@ export default {
     "Käynnistykseen tarvittavat osiot määritetään tarvittaessa asennuslevylle %s-tiedostojärjestelmän sijainnin perusteella."
   ],
   "Partitions to boot will be set up if needed at the installation disk. Currently %1$s, based on the location of the %2$s file system.": [
-    "Käynnistykseen tarvittavat osiot määritetään tarvittaessa asennuslevylle. Tällä hetkellä %1$s, perustuen %2$s-tiedostojärjestelmän sijaintiin."
+    "Asennuslevylle luodaan tarvittaessa käynnistysosiot. Tällä hetkellä %1$s, tiedostojärjestelmän %2$s sijainnin perusteella."
   ],
   "Password": [
     "Salasana"
@@ -2057,7 +2105,7 @@ export default {
     "Ohjelmistoryhmien valinta"
   ],
   "Perform a discovery to find available iSCSI targets.": [
-    "Suorita haku löytääksesi käytettävissä olevat iSCSI-kohteet."
+    "Suorita iSCSI-etsintä löytääksesi käytettävissä olevat iSCSI-kohteet."
   ],
   "Performs auto LUN scan": [
     "Suorittaa automaattisen LUN-skannauksen"
@@ -2111,7 +2159,7 @@ export default {
     ""
   ],
   "Protection for the information stored at the new file systems, including data, programs, and system files.": [
-    "Uusien tiedostojärjestelmien tietojen turvaaminen, mukaanlukien data, ohjelmistot ja järjestelmätiedostot."
+    "Uusiin tiedostojärjestelmiin tallennettujen tietojen suojaaminen, mukaan lukien data, ohjelmistot ja järjestelmätiedostot."
   ],
   "Protocol": [
     "Protokolla"
@@ -2121,6 +2169,9 @@ export default {
   ],
   "Protocol message retention time (6-40 seconds).": [
     "Protokollaviestien säilytysaika (6–40 sekuntia)."
+  ],
+  "Provide authentication": [
+    "Anna tunnistautumistiedot"
   ],
   "Provide its password to log in to the system.": [
     "Anna sen salasana kirjautuaksesi järjestelmään."
@@ -2147,7 +2198,7 @@ export default {
     ""
   ],
   "Range": [
-    "Alue"
+    "Kokoalue"
   ],
   "Range: %1$s - %2$s (%3$s)": [
     "Alue: %1$s - %2$s (%3$s)"
@@ -2243,7 +2294,7 @@ export default {
     "Palauta oletuksiin"
   ],
   "Reset to the default configuration": [
-    "Palauta oletusasetukset"
+    "Palauta oletusasetuksiin"
   ],
   "Resize terminal": [
     "Muuta päätteen kokoa"
@@ -2527,7 +2578,7 @@ export default {
     "Joitain olemassa olevia loogisia taltioita saatetaan pienentää"
   ],
   "Some of the elements in your AutoYaST profile are not supported.": [
-    "Jotkin AutoYaST-profiilisi osat eivät ole tuettuja."
+    "Joitain AutoYaST-profiilisi elementtejä ei tueta."
   ],
   "Something went wrong": [
     "Jokin meni pieleen"
@@ -2665,20 +2716,20 @@ export default {
     "Nykyiset määritykset hylätään uuden tuotteen oletusasetusten käyttöönottamiseksi."
   ],
   "The current storage configuration has the following issue:": [
-    "Nykyisissä tallennustilan asetuksissa on seuraava ongelma:",
-    "Nykyisissä tallennustilan asetuksissa on seuraavat ongelmat:"
+    "Nykyisissä tallennustilamäärityksissä on seuraava ongelma:",
+    "Nykyisissä tallennustilamäärityksissä on seuraavat ongelmat:"
   ],
   "The device does not exist or is no longer available.": [
     "Laitetta ei ole olemassa tai se ei ole enää käytettävissä."
   ],
   "The disk is used for LVM": [
-    "Tätä levyä käytetään LVM:ään"
+    "Levyä käytetään LVM:ään"
   ],
   "The disk is used for LVM and boot": [
-    "Tätä levyä käytetään LVM:ään ja käynnistykseen"
+    "Levyä käytetään LVM:ään ja käynnistykseen"
   ],
   "The disk is used for booting": [
-    "Tätä levyä käytetään käynnistykseen"
+    "Levyä käytetään käynnistykseen"
   ],
   "The encryption password did not work": [
     "Salauksen salasana ei toiminut"
@@ -2693,7 +2744,7 @@ export default {
     "Tiedosto %s sisältää kirjaukset asennusohjelman tähänastisesta toiminnasta, mistä on hyötyä asennusongelmien selvittämisessä."
   ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
-    "Viimeinen vaihe Trusted Platform Module (TPM) -moduulin määrittämisessä salattujen laitteiden automaattista avaamista varten tapahtuu uuden järjestelmän ensimmäisen käynnistyksen yhteydessä. Jotta tämä toimisi, laitteen on käynnistyttävä suoraan uuteen käynnistyslataajaan."
+    "Viimeinen vaihe Trusted Platform Modulen (TPM) määrittämisessä salattujen laitteiden automaattista avaamista varten tapahtuu uuden järjestelmän ensimmäisen käynnistyksen yhteydessä. Jotta tämä toimisi, laitteen on käynnistyttävä suoraan uuteen käynnistyslataajaan."
   ],
   "The initiator name cannot be blank": [
     "Alullepanijan nimi ei voi olla tyhjä"
@@ -2729,14 +2780,20 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Tuotetta ei löytynyt asennuslähteistä, joten asennusta ei voi jatkaa."
   ],
+  "The size of some existing partitions may be reduced, keeping their data.": [
+    "Joidenkin olemassa olevien osioiden kokoa saatetaan pienentää siten, että niiden sisältämät tiedot säilyvät."
+  ],
   "The size of some existing volumes may be reduced, keeping their data.": [
     ""
   ],
   "The software selection could not be loaded.": [
     "Ohjelmistovalintaa ei voitu ladata."
   ],
+  "The storage configuration is correct and the installation can proceed, but it uses elements not supported by this interface.": [
+    "Tallennustilamääritys on kelvollinen (katso tulos alta), mutta se käyttää elementtejä, joita tämä liitäntä ei tue."
+  ],
   "The storage configuration uses elements not supported by this interface.": [
-    "Tämä liitäntä ei tue tallennustilan käyttämiä elementtejä."
+    "Tallennustilamäärityksissä käytetään elementtejä, joita tämä käyttöliittymä ei tue."
   ],
   "The system is rebooting": [
     "Järjestelmä käynnistyy uudelleen"
@@ -2862,7 +2919,7 @@ export default {
     "Kirjoita suodattaaksesi vaihtoehtoja."
   ],
   "Unable to modify the settings": [
-    "Asetusten muuttaminen ei onnistu"
+    "Asetuksia ei voi muokata"
   ],
   "Unavailable": [
     "Ei käytettävissä"
@@ -2904,7 +2961,7 @@ export default {
     "Käytä kaikki käytettävissä oleva tila"
   ],
   "Use current %s": [
-    "Käytä tämänhetkistä %s"
+    "Käytä nykyistä %s"
   ],
   "Use custom DNS search domains": [
     "Käytä mukautettuja DNS-hakudomaineja"
@@ -2941,6 +2998,9 @@ export default {
   ],
   "Use the tabs to browse disks, RAID devices and LVM volume groups.": [
     "Käytä välilehtiä selataksesi levyjä, RAID-laitteita ja LVM-taltioryhmiä."
+  ],
+  "Use the tabs to browse the available devices.": [
+    "Käytä välilehtiä selataksesi käytettävissä olevia laitteita."
   ],
   "Use these same settings for the selected product": [
     "Käytä näitä samoja asetuksia valitulle tuotteelle"
@@ -3159,7 +3219,7 @@ export default {
     "automaattisesti valittu"
   ],
   "default size for %s": [
-    "%s:n oletuskoko"
+    "oletuskoko kohteelle %s"
   ],
   "iBFT": [
     "iBFT"
@@ -3171,7 +3231,7 @@ export default {
     "muuttumaton Btrfs"
   ],
   "size for %s with the current settings": [
-    "%s:n koko tämänhetkisillä asetuksilla"
+    "koko kohteelle %s nykyisillä asetuksilla"
   ],
   "unrecognized": [
     ""

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
 "PO-Revision-Date: 2026-12-11 21:13+0000\n"
 "Last-Translator: Sophie Leroy <sophie@stoquart.com>\n"
 "Language-Team: French <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -237,8 +237,8 @@ msgid ""
 "\n"
 "   poweroff - power off the installed machine."
 msgstr ""
-"Opérations à effectuer une fois l'installation terminée. Valeurs possibles "
-":\n"
+"Opérations à effectuer une fois l'installation terminée. Valeurs "
+"possibles :\n"
 "\n"
 "   stop - ne pas redémarrer ; le back-end Agama continue de fonctionner.\n"
 "\n"
@@ -649,7 +649,8 @@ msgstr "Aucun produit n'est sélectionné."
 
 #: agama-cli/src/monitor/ui/content.rs:172 agama-cli/src/status.rs:88
 msgid "Fix invalid settings before starting the installation:"
-msgstr "Corrigez les paramètres non valides avant de commencer l'installation :"
+msgstr ""
+"Corrigez les paramètres non valides avant de commencer l'installation :"
 
 #: agama-cli/src/monitor/ui/content.rs:193 agama-cli/src/status.rs:81
 msgid "Ready to start the installation."
@@ -974,9 +975,10 @@ msgstr "Stockage des paramètres du chargeur d'amorçage"
 msgid "Preparing the software proposal"
 msgstr "Préparation de la proposition de logiciel"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "Configuration de SELinux"
+#: agama-manager/src/actions.rs:777
+#, fuzzy
+msgid "Configuring the security module"
+msgstr "Configuration du système"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1236,6 +1238,9 @@ msgstr "modèle"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "produit"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "Configuration de SELinux"
 
 #~ msgid "Continue"
 #~ msgstr "Continuer"

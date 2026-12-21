@@ -20,7 +20,7 @@
  * find current contact information at www.suse.com.
  */
 
-import React from "react";
+import React, { useId } from "react";
 import { isEmpty, toggle } from "radashi";
 import { sprintf } from "sprintf-js";
 import {
@@ -37,6 +37,7 @@ import ProductOption from "./ProductOption";
 import EulaCheckbox from "./EulaCheckbox";
 import Text from "~/components/core/Text";
 import { defaultOptions } from "./fields";
+import type { FormFields } from "./fields";
 import { hasKnownName, productLicenses } from "~/components/product/licenses";
 import { useAppForm } from "~/hooks/form";
 import { n_, _ } from "~/i18n";
@@ -82,9 +83,23 @@ const ProductFormSubmitLabel = ({
 };
 
 /**
+ * Whether the selection still misses something before it can be submitted: a
+ * product, its mode or the acceptance of its licenses.
+ */
+const isIncomplete = (
+  { selectedProduct, selectedMode, acceptedLicenses }: FormFields,
+  licenses?: License[],
+): boolean =>
+  !selectedProduct ||
+  (!isEmpty(selectedProduct.modes) && !selectedMode) ||
+  !productLicenses(selectedProduct, licenses).every((l) => acceptedLicenses.includes(l.id));
+
+/**
  * Props for ProductFormSubmitLabelHelp component
  */
 type ProductFormSubmitLabelHelpProps = {
+  /** Id the submit button points to with `aria-describedby`. */
+  id: string;
   currentProduct?: Product;
   currentModeId?: string;
   selectedProduct?: Product;
@@ -96,8 +111,12 @@ type ProductFormSubmitLabelHelpProps = {
 /**
  * Displays helper text below the submit button explaining why it's disabled.
  * Shows warnings for missing product selection or not accepted license.
+ *
+ * It describes the submit button and is a live region, so assistive
+ * technologies announce it when it changes.
  */
 const ProductFormSubmitLabelHelp = ({
+  id,
   currentProduct,
   currentModeId,
   selectedProduct,
@@ -123,7 +142,7 @@ const ProductFormSubmitLabelHelp = ({
   }
 
   return (
-    <HelperText>
+    <HelperText id={id} isLiveRegion>
       <HelperTextItem variant="warning">{text}</HelperTextItem>
     </HelperText>
   );
@@ -217,9 +236,15 @@ export default function ProductForm({
   isSubmitted,
   onSubmit,
 }: ProductFormProps) {
+  const hintId = useId();
   const form = useAppForm({
     ...defaultOptions,
-    onSubmit: ({ value }) => onSubmit(value.selectedProduct, value.selectedMode?.id),
+    onSubmit: ({ value }) => {
+      // The submit button stays focusable while incomplete, so a submit can
+      // still come from it or from pressing Enter.
+      if (isIncomplete(value, licenses)) return;
+      onSubmit(value.selectedProduct, value.selectedMode?.id);
+    },
   });
 
   // Selecting a product resets the pending mode and license acceptance, since
@@ -245,15 +270,12 @@ export default function ProductForm({
         inert={isSubmitted}
       >
         <form.Subscribe selector={(s) => s.values}>
-          {({ selectedProduct, selectedMode, acceptedLicenses }) => {
+          {(values) => {
+            const { selectedProduct, selectedMode, acceptedLicenses } = values;
             const selectedLicenses = productLicenses(selectedProduct, licenses);
             const mountEulaCheckbox = !isEmpty(selectedLicenses);
             const eulaAccepted = selectedLicenses.every((l) => acceptedLicenses.includes(l.id));
-            const isSelectionDisabled =
-              !selectedProduct ||
-              isSubmitted ||
-              (mountEulaCheckbox && !eulaAccepted) ||
-              (!isEmpty(selectedProduct.modes) && !selectedMode);
+            const isWaiting = isIncomplete(values, licenses);
 
             return (
               <>
@@ -304,7 +326,9 @@ export default function ProductForm({
                     <Flex alignItems={{ default: "alignItemsCenter" }} gap={{ default: "gapMd" }}>
                       <form.SubmitButton
                         size="lg"
-                        isDisabled={isSelectionDisabled}
+                        isDisabled={isSubmitted}
+                        isAriaDisabled={!isSubmitted && isWaiting}
+                        aria-describedby={hintId}
                         isLoading={isSubmitted}
                         variant={isSubmitted ? "secondary" : "primary"}
                       >
@@ -319,6 +343,7 @@ export default function ProductForm({
                   </StackItem>
                   <StackItem>
                     <ProductFormSubmitLabelHelp
+                      id={hintId}
                       currentProduct={currentProduct}
                       currentModeId={currentModeId}
                       selectedProduct={selectedProduct}

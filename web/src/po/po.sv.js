@@ -40,6 +40,18 @@ export default {
     "%1$s och [%2$d mer]",
     "%1$s och [%2$d mera]"
   ],
+  "%1$s is already assigned to %2$s": [
+    "%1$s är redan tilldelad till %2$s"
+  ],
+  "%1$s is already assigned to a new logical volume in %2$s": [
+    "%1$s är redan tilldelad en ny logisk volym i %2$s"
+  ],
+  "%1$s is already assigned to a new partition on %2$s": [
+    "%1$s är redan tilldelad en ny partition på %2$s"
+  ],
+  "%1$s is already assigned to the logical volume %2$s in %3$s": [
+    "%1$s är redan tilldelad den logiska volymen %2$s i %3$s"
+  ],
   "%1$s keyboard - %2$s timezone": [
     "%1$s tangentbord - %2$s tidszon"
   ],
@@ -430,6 +442,9 @@ export default {
   "All volume group content will be deleted": [
     "Allt innehåll i volymgruppen kommer att raderas"
   ],
+  "Already assigned to another device": [
+    "Redan tilldelad en annan enhet"
+  ],
   "Already using all available devices": [
     "Använder redan alla tillgängliga enheter"
   ],
@@ -469,13 +484,22 @@ export default {
     "Som krävs av de logiska volymerna"
   ],
   "Assign %1$s to %2$s instead": [
-    ""
+    "Tilldela %1$s till %2$s istället"
   ],
   "Assign %1$s to the RAID %2$s instead": [
-    ""
+    "Tilldela %1$s till RAID %2$s istället"
   ],
   "Assign %1$s to the disk %2$s instead": [
-    ""
+    "Tilldela %1$s till disk %2$s istället"
+  ],
+  "Assign %1$s to the logical volume %2$s instead": [
+    "Tilldela %1$s till den logiska volymen %2$s istället"
+  ],
+  "Assign %s to this new logical volume instead": [
+    "Tilldela %s till denna nya logiska volym istället"
+  ],
+  "Assign %s to this new partition instead": [
+    "Tilldela %s till den här nya partitionen istället"
   ],
   "Assign a mount point": [
     "Tilldela en monteringspunkt"

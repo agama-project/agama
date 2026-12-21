@@ -20,7 +20,7 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { useDeferredValue, useState } from "react";
+import React, { useDeferredValue, useId, useState } from "react";
 import { isEmpty } from "radashi";
 import { sprintf } from "sprintf-js";
 import {
@@ -101,8 +101,10 @@ export type InstallButtonProps = {
  * Button that starts the installation of the given product, after asking for
  * confirmation.
  *
- * The button warns about a destructive installation and stays disabled while
+ * The button warns about a destructive installation and does nothing while
  * there are pending operations or settings to fix, explaining why below it.
+ * It stays focusable meanwhile, so keyboard and screen reader users can still
+ * reach it and hear that explanation.
  *
  * @example
  * <InstallButton product={product} />
@@ -112,9 +114,11 @@ export default function InstallButton({ product }: InstallButtonProps) {
   const { loading } = useProgressTracking();
   const { actions } = useDestructiveActions();
   const [showConfirmation, setShowConfirmation] = useState(false);
+  const hintId = useId();
   const isReady = useDeferredValue(!loading);
   const hasIssues = !isEmpty(issues);
   const hasDestructiveActions = actions.length > 0;
+  const isBlocked = hasIssues || !isReady;
 
   const onConfirm = () => {
     startInstallation();
@@ -122,7 +126,7 @@ export default function InstallButton({ product }: InstallButtonProps) {
   };
 
   const text = () => {
-    if (hasIssues || !isReady) return _("Install");
+    if (isBlocked) return _("Install");
     if (hasDestructiveActions) return _("Install now with potential data loss");
     return _("Install now");
   };
@@ -135,7 +139,8 @@ export default function InstallButton({ product }: InstallButtonProps) {
           size="lg"
           variant={hasDestructiveActions ? "danger" : "primary"}
           onClick={() => setShowConfirmation(true)}
-          isDisabled={hasIssues || !isReady}
+          isAriaDisabled={isBlocked}
+          aria-describedby={isBlocked ? hintId : undefined}
         >
           <Text isBold>{text()}</Text>
         </Button>
@@ -143,7 +148,7 @@ export default function InstallButton({ product }: InstallButtonProps) {
 
       {!isReady && (
         <FlexItem>
-          <HelperText>
+          <HelperText id={hintId} isLiveRegion>
             <HelperTextItem variant="indeterminate">
               {_("Wait until current operations are completed.")}
             </HelperTextItem>
@@ -153,7 +158,7 @@ export default function InstallButton({ product }: InstallButtonProps) {
 
       {hasIssues && isReady && (
         <FlexItem>
-          <HelperText>
+          <HelperText id={hintId} isLiveRegion>
             <HelperTextItem variant="warning">
               {_("Fix invalid settings before starting the installation.")}
             </HelperTextItem>

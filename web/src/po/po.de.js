@@ -4,7 +4,7 @@ export default {
     "language": "de"
   },
   " (updated)": [
-    ""
+    " (aktualisiert)"
   ],
   "\"%s\"": [
     "„%s“"
@@ -160,7 +160,7 @@ export default {
     "%s Einträge"
   ],
   "%s file system: [it will be deleted and its data lost].": [
-    ""
+    "%s-Dateisystem: [Es wird gelöscht und die darin enthaltenen Daten gehen verloren]."
   ],
   "%s has been registered with below information.": [
     "%s wurde mit den folgenden Informationen registriert."
@@ -249,6 +249,9 @@ export default {
   "Actions for %s at portal %s": [
     "Aktionen für %s im Portal %s"
   ],
+  "Actions for all partitions": [
+    "Aktionen für alle Partitionen"
+  ],
   "Actions for the selected device:": [
     "Aktionen für das ausgewählte Gerät:",
     "Aktionen für %s ausgewählte Geräte:"
@@ -294,6 +297,9 @@ export default {
   ],
   "Add logical volume": [
     "Logisches Volume hinzufügen"
+  ],
+  "Add partition": [
+    "Partition hinzufügen"
   ],
   "Additional CHAP authentication performed by the initiator": [
     "Vom Initiator durchgeführte zusätzliche CHAP-Authentifizierung"
@@ -797,6 +803,12 @@ export default {
   "Could not log in": [
     "Anmeldung nicht möglich"
   ],
+  "Create": [
+    "Erstellen"
+  ],
+  "Create %s": [
+    "%s erstellen"
+  ],
   "Create LVM volume group on %s": [
     "LVM-Volume-Gruppe auf %s erstellen"
   ],
@@ -917,6 +929,9 @@ export default {
   "Delete": [
     "Löschen"
   ],
+  "Delete all partitions": [
+    "Alle Partitionen löschen"
+  ],
   "Delete existing data and install %s?": [
     "Vorhandene Daten löschen und %s installieren?"
   ],
@@ -1009,6 +1024,9 @@ export default {
   ],
   "Do not modify": [
     "Nicht verändern"
+  ],
+  "Do not modify partitions": [
+    "Partitionen nicht verändern"
   ],
   "Do not register": [
     "Nicht registrieren"
@@ -1237,11 +1255,20 @@ export default {
   "Format": [
     "Formatieren"
   ],
+  "Format %s": [
+    "%s formatieren"
+  ],
+  "Format device": [
+    "Gerät formatieren"
+  ],
   "Format device %s": [
     "Gerät %s formatieren"
   ],
   "Format now": [
     "Jetzt formatieren"
+  ],
+  "Format or mount": [
+    "Formatieren oder einhängen"
   ],
   "Format selected devices?": [
     "Ausgewählte Geräte formatieren?"
@@ -1513,6 +1540,9 @@ export default {
   "Invalid software selection": [
     "Ungültige Softwareauswahl"
   ],
+  "Invalid storage configuration": [
+    "Ungültige Speicherkonfiguration"
+  ],
   "Invalid storage settings": [
     "Ungültige Einstellungen für die Speicherung"
   ],
@@ -1750,6 +1780,9 @@ export default {
   "More storage options": [
     "Weitere Speicherungsoptionen"
   ],
+  "Mount %s": [
+    "%s einhängen"
+  ],
   "Mount options": [
     "Einhängeoptionen"
   ],
@@ -1775,7 +1808,7 @@ export default {
     "Muss kleiner als die maximale Größe sein"
   ],
   "Must not be empty.": [
-    ""
+    "Darf nicht leer sein."
   ],
   "NFS": [
     "NFS"
@@ -1997,7 +2030,7 @@ export default {
     "Wird von dieser Brücke nicht verwendet"
   ],
   "Nothing yet (skipped)": [
-    ""
+    "Noch nichts (übersprungen)"
   ],
   "Numeric identifier (0–4094)": [
     "Numerischer Bezeichner (0–4094)"
@@ -2012,7 +2045,7 @@ export default {
     "Sobald ein Produkt ausgewählt wurde, stehen unter den Sprach- und Regionseinstellungen möglicherweise weitere Optionen zur Auswahl."
   ],
   "Only the currently available space will be used for new partitions.": [
-    ""
+    "Für neue Partitionen wird nur der derzeit verfügbare Speicherplatz verwendet."
   ],
   "Open terminal": [
     "Terminal öffnen"
@@ -2027,7 +2060,7 @@ export default {
     "Übergeordnetes Gerät"
   ],
   "Part of a RAID: [the whole RAID %s will be deleted and its data lost].": [
-    ""
+    "Teil eines RAID: [Das gesamte RAID %s wird gelöscht und die darin enthaltenen Daten gehen verloren]."
   ],
   "Partition": [
     "Partition"
@@ -2084,7 +2117,7 @@ export default {
     "Fügen oder geben Sie einen oder mehrere öffentliche SSH-Schlüssel ein (z. B. ssh-ed25519 AAAA...)"
   ],
   "Path": [
-    ""
+    "Pfad"
   ],
   "Patterns selection": [
     "Musterauswahl"
@@ -2104,6 +2137,9 @@ export default {
   "Physical volumes may be created on some of the chosen disks based on the logical volumes total size.": [
     "Physische Volumes werden möglicherweise aufgrund der Gesamtgröße der logischen Voluments auf einigen der ausgewählten Festplatten erstellt."
   ],
+  "Planned content": [
+    "Geplanter Inhalt"
+  ],
   "Port": [
     "Port"
   ],
@@ -2120,10 +2156,10 @@ export default {
     "Drücken Sie %1$s oder %2$s, um hier zu tippen, oder %3$s, um weiterzumachen."
   ],
   "Preview result": [
-    ""
+    "Vorschau des Ergebnisses"
   ],
   "Preview result…": [
-    ""
+    "Vorschau des Ergebnisses…"
   ],
   "Priority": [
     "Priorität"
@@ -2141,7 +2177,7 @@ export default {
     "Produkt nicht gefunden"
   ],
   "Properties": [
-    ""
+    "Eigenschaften"
   ],
   "Protection for the information stored at the new file systems, including data, programs, and system files.": [
     "Schutz für die in den neuen Dateisystemen gespeicherten Informationen, einschließlich Daten, Programme und Systemdateien."
@@ -2180,7 +2216,7 @@ export default {
     "RAID"
   ],
   "RAID member": [
-    ""
+    "RAID-Mitglied"
   ],
   "Range": [
     "Bereich"
@@ -2255,7 +2291,7 @@ export default {
     "%s entfernen"
   ],
   "Remove all data": [
-    ""
+    "Alle Daten entfernen"
   ],
   "Remove the configuration for this disk": [
     "Konfiguration für diese Festplatte entfernen"
@@ -2489,6 +2525,9 @@ export default {
   ],
   "Show details about the failed storage calculation.": [
     ""
+  ],
+  "Show issues…": [
+    "Probleme anzeigen…"
   ],
   "Show less": [
     "Weniger anzeigen"
@@ -2784,7 +2823,7 @@ export default {
     "Das Terminal benötigt einen größeren Bildschirm"
   ],
   "Their data will be lost and their space will be freed.": [
-    ""
+    "Deren Daten gehen verloren und der Speicherplatz wird freigegeben."
   ],
   "Then %1$s+%2$s+%3$s to move out.": [
     "Dann %1$s+%2$s+%3$s, um weiterzuziehen."
@@ -2922,7 +2961,7 @@ export default {
     "Ungenutzter Platz"
   ],
   "Up to %s may be freed": [
-    ""
+    "Bis zu %s können freigegeben werden"
   ],
   "Update available disks and activate crypt devices": [
     "Verfügbare Festplatten aktualisieren und Kryptogeräte aktivieren"
@@ -2952,7 +2991,7 @@ export default {
     "Auch für das ausgewählte Produkt verwenden"
   ],
   "Use if needed": [
-    ""
+    "Bei Bedarf verwenden"
   ],
   "Use product's default NTP servers": [
     "Standard-NTP-Server des Produkts verwenden"
@@ -3076,7 +3115,7 @@ export default {
     "Warten auf Vorschlag"
   ],
   "What will happen": [
-    ""
+    "Was passieren wird"
   ],
   "When ready, click on the [install] button at the end of the page.": [
     "Wenn Sie bereit sind, klicken Sie auf die Schaltfläche [Installieren] am Ende der Seite."
@@ -3213,7 +3252,7 @@ export default {
     "Größe für %s mit den aktuellen Einstellungen"
   ],
   "unrecognized": [
-    ""
+    "nicht erkannt"
   ],
   "zFCP": [
     "zFCP"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
 "PO-Revision-Date: 2026-12-11 21:12+0000\n"
 "Last-Translator: Ladislav Slezák <lslezak@suse.com>\n"
 "Language-Team: Czech <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -858,10 +858,10 @@ msgstr "Ukládá se nastavení zavaděče"
 msgid "Preparing the software proposal"
 msgstr "Připravuje se návrh softwaru"
 
-#: agama-manager/src/actions.rs:769
+#: agama-manager/src/actions.rs:777
 #, fuzzy
-msgid "Configuring SELinux"
-msgstr "Konfigurují se zařízení DASD"
+msgid "Configuring the security module"
+msgstr "Nakonfigurovat systém"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -955,7 +955,8 @@ msgstr ""
 msgid ""
 "The key {0} ({1}) with fingerprint {2} is unknown. Do you want to trust this "
 "key?"
-msgstr "Klíč {0} ({1}) s otiskem {2} není známý. Chcete důvěřovat tomuto klíči?"
+msgstr ""
+"Klíč {0} ({1}) s otiskem {2} není známý. Chcete důvěřovat tomuto klíči?"
 
 #: agama-software/src/callbacks/security.rs:119
 #: agama-software/src/callbacks/security.rs:160
@@ -1116,6 +1117,10 @@ msgstr "vzor"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "produkt"
+
+#, fuzzy
+#~ msgid "Configuring SELinux"
+#~ msgstr "Konfigurují se zařízení DASD"
 
 #~ msgid "Continue"
 #~ msgstr "Pokračovat"

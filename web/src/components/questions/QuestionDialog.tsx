@@ -163,7 +163,7 @@ export default function QuestionDialog({
     <>
       <Popup.PrimaryAction
         id="question-primary-action"
-        isDisabled={disabledActions.includes(primary.id)}
+        isAriaDisabled={disabledActions.includes(primary.id)}
         {...(hasForm ? { type: "submit", form: formId } : { onClick: () => answer(primary.id) })}
       >
         {primary.label}
@@ -172,7 +172,7 @@ export default function QuestionDialog({
         <Popup.SecondaryAction
           key={action.id}
           onClick={() => answer(action.id)}
-          isDisabled={disabledActions.includes(action.id)}
+          isAriaDisabled={disabledActions.includes(action.id)}
         >
           {action.label}
         </Popup.SecondaryAction>
