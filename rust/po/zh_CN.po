@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
 "PO-Revision-Date: 2026-12-11 21:13+0000\n"
 "Last-Translator: Grace Yu <grace.yu@excel-gits.com>\n"
 "Language-Team: Chinese (China) <https://l10n.opensuse.org/projects/agama/"
@@ -90,8 +90,8 @@ msgid ""
 msgstr ""
 "除非您以 root 用户身份执行此程序，否则大多数操作均需通过 Agama 服务器进行身份"
 "验证。您可通过 \"auth login\" 命令指定 root 口令完成登录。通过身份验证后，服"
-"务器将返回 JSON Web Token (JWT)，该令牌会存储到系统中，用于后续请求的身份验证"
-"。\n"
+"务器将返回 JSON Web Token (JWT)，该令牌会存储到系统中，用于后续请求的身份验"
+"证。\n"
 "\n"
 "如果您在本地以 root 用户身份运行此程序，可跳过身份验证步骤，程序会自动使用 /"
 "run/agama/token 路径下的主令牌。只有 root 用户可访问该文件。\n"
@@ -185,9 +185,9 @@ msgid ""
 "autoinstallation profiles. If you want to convert an AutoYaST profile, use "
 "\"agama config generate\"."
 msgstr ""
-"此命令通过 AutoYaST 支持的架构（例如 device://）下载文件，可用于下载其他脚本"
-"、配置文件等内容，也可下载 Agama 自动安装配置文件。如果您需要转换 AutoYaST 配"
-"置文件，请执行 \"agama config generate\" 命令。"
+"此命令通过 AutoYaST 支持的架构（例如 device://）下载文件，可用于下载其他脚"
+"本、配置文件等内容，也可下载 Agama 自动安装配置文件。如果您需要转换 AutoYaST "
+"配置文件，请执行 \"agama config generate\" 命令。"
 
 #. TRANSLATORS: CLI help for: agama download <URL>
 #: agama-cli/src/commands.rs:94
@@ -789,7 +789,8 @@ msgstr "安装程序正在准备安装提案。"
 msgid ""
 "There are unanswered questions. Use the \"agama monitor\" command or the web "
 "user interface to answer them:"
-msgstr "存在未答复的问询。请执行 \"agama monitor\" 命令或打开网页用户界面进行答复："
+msgstr ""
+"存在未答复的问询。请执行 \"agama monitor\" 命令或打开网页用户界面进行答复："
 
 #: agama-files/src/runner.rs:152
 msgid "Failed to run a script"
@@ -918,9 +919,10 @@ msgstr "正在存储引导加载程序设置"
 msgid "Preparing the software proposal"
 msgstr "正在准备软件提案"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "正在配置 SELinux"
+#: agama-manager/src/actions.rs:777
+#, fuzzy
+msgid "Configuring the security module"
+msgstr "正在配置系统"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1168,6 +1170,9 @@ msgstr "软件集"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "产品"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "正在配置 SELinux"
 
 #~ msgid "Continue"
 #~ msgstr "继续"
