@@ -33,10 +33,6 @@ module Y2Storage
     include Singleton
     include Yast::Logger
 
-    # The number of old dump directories to keep.
-    # This is in addition to the current one.
-    KEEP_OLD_DUMP_DIRS = 3
-
     def initialize
       @initialized = false
     end
@@ -140,20 +136,12 @@ module Y2Storage
       "devicegraph"
     end
 
-    # Return true if this is some installation mode: installation or AutoYaST.
-    #
-    # @return [Boolean]
-    def installation?
-      Yast::Mode.installation
-    end
-
-    # Return a suitable name for the devicegraph dump directory
-    # depending on the YaST mode (installation / installed system).
+    # Return the name for the devicegraph dump directory.
+    # In Agama, devicegraphs are always dumped to storage-inst.
     #
     # @return [String] directory name with full path
     def dump_dir
-      dir = installation? ? "storage-inst" : "storage"
-      base_dir + "/" + dir
+      File.join(base_dir, "storage-inst")
     end
 
     # Return the base directory to put the dump directories in.
@@ -167,33 +155,14 @@ module Y2Storage
       end
     end
 
-    # Rotate the dump directories, depending on current YaST mode:
-    #
-    # During installation (or update or AutoYaST), clear and remove any old
-    # /var/log/YaST2/storage-inst directory.
-    #
-    # In the installed system, keep a number of old dump directories, remove
-    # any older ones in /var/log/YaST2, and rename the ones to keep:
-    #
-    #   rm -rf storage-03
-    #   mv storage-02 storage-03
-    #   mv storage-01 storage-02
-    #   mv storage    storage-01
-    #
-    # This will NOT create any new dump directory.
+    # Rotate the dump directories:
+    # Clear and remove any old storage-inst directory.
     def rotate_dump_dirs
       # Intentionally not calling ensure_initialized here:
       # that would rotate the dump dirs twice.
       return unless File.exist?(base_dir)
 
-      if installation?
-        kill_old_dump_dirs([File.basename(dump_dir)])
-      else
-        dump_dirs = old_dump_dirs.sort
-        keep_dirs = dump_dirs.shift(KEEP_OLD_DUMP_DIRS)
-        kill_old_dump_dirs(dump_dirs)
-        keep_dirs.reverse.each { |dir| rename_old_dump_dir(dir) }
-      end
+      kill_old_dump_dirs([File.basename(dump_dir)])
     end
 
     private
@@ -249,16 +218,6 @@ module Y2Storage
       short_name # "01-probed", "02-staging", ...
     end
 
-    # Return the old devicegraph dump directories for the installed system
-    # currently found in base_dir: ["storage", "storage-01", "storage-02", ...]
-    #
-    # @return [Array<String>] directory names without path
-    def old_dump_dirs
-      Dir.entries(base_dir).select do |entry|
-        entry.start_with?("storage") && entry != "storage-inst"
-      end
-    end
-
     # Make sure the current dump directory (and possibly all its parents) is
     # created.
     def ensure_dump_dir
@@ -268,24 +227,6 @@ module Y2Storage
     def clear_dump_dir
       remove_dir(dump_dir) if File.exist?(dump_dir)
       ensure_dump_dir
-    end
-
-    # Rename an old dump directory according to this schema:
-    #
-    #   mv storage-02 storage-03
-    #   mv storage-01 storage-02
-    #   mv storage    storage-01
-    #
-    # @param old_name [String] old directory name (without path)
-    def rename_old_dump_dir(old_name)
-      new_name =
-        if old_name =~ /[0-9]+$/
-          old_name.next
-        else
-          old_name + "-01"
-        end
-      log.info("Rotating devicegraph dump dir #{old_name} to #{new_name}")
-      File.rename(base_dir + "/" + old_name, base_dir + "/" + new_name)
     end
 
     # Kill (recursively remove) old dump directories.
