@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
 "PO-Revision-Date: 2026-10-20 13:13+0000\n"
 "Last-Translator: Feike Donia <feikedonia@proton.me>\n"
 "Language-Team: Dutch <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -862,10 +862,10 @@ msgstr "Bootloader-instellingen opslaan"
 msgid "Preparing the software proposal"
 msgstr "Het softwarevoorstel voorbereiden"
 
-#: agama-manager/src/actions.rs:769
+#: agama-manager/src/actions.rs:777
 #, fuzzy
-msgid "Configuring SELinux"
-msgstr "Configureren…"
+msgid "Configuring the security module"
+msgstr "Het systeem configureren"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1126,6 +1126,10 @@ msgstr "patroon"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "product"
+
+#, fuzzy
+#~ msgid "Configuring SELinux"
+#~ msgstr "Configureren…"
 
 #~ msgid "Continue"
 #~ msgstr "Doorgaan"

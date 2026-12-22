@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
-"PO-Revision-Date: 2026-12-11 21:13+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
+"PO-Revision-Date: 2026-12-15 18:14+0000\n"
 "Last-Translator: Eugene Krater <lachend@gmail.com>\n"
 "Language-Team: Ukrainian <https://l10n.opensuse.org/projects/agama/agama-"
 "rust-master/uk/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
@@ -98,8 +98,8 @@ msgstr ""
 "аутентифікації, оскільки вона автоматично використовує головний токен у /run/"
 "agama/token. Доступ до такого файлу повинен мати лише користувач root.\n"
 "\n"
-"Ви можете вийти з системи в будь-який час за допомогою команди «auth logout"
-"», хоча ця команда не впливає на користувача root."
+"Ви можете вийти з системи в будь-який час за допомогою команди «auth "
+"logout», хоча ця команда не впливає на користувача root."
 
 #. TRANSLATORS: CLI help for: agama auth logout
 #: agama-cli/src/auth.rs:88
@@ -255,8 +255,8 @@ msgid ""
 "Prints the current state of the installation (e.g., waiting, blocked, "
 "running, or finished)"
 msgstr ""
-"Виводить поточний стан інсталяції (наприклад, «очікування», «заблоковано», «"
-"виконується» або «завершено»)"
+"Виводить поточний стан інсталяції (наприклад, «очікування», «заблоковано», "
+"«виконується» або «завершено»)"
 
 #. TRANSLATORS: CLI help for: agama status --format <FORMAT>
 #: agama-cli/src/commands.rs:150
@@ -957,9 +957,9 @@ msgstr "Збереження налаштувань завантажувача"
 msgid "Preparing the software proposal"
 msgstr "Підготовка пропозиції щодо програмного забезпечення"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "Налаштування SELinux"
+#: agama-manager/src/actions.rs:777
+msgid "Configuring the security module"
+msgstr "Налаштування модуля безпеки"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1210,6 +1210,9 @@ msgstr "шаблон"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "продукт"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "Налаштування SELinux"
 
 #~ msgid "Continue"
 #~ msgstr "Продовжити"

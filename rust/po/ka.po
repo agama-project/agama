@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
-"PO-Revision-Date: 2026-12-13 04:14+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
+"PO-Revision-Date: 2026-12-17 05:14+0000\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/ka/>\n"
@@ -839,9 +839,9 @@ msgstr "ჩამტვირთავის პარამეტრები�
 msgid "Preparing the software proposal"
 msgstr "პროგრამების შეთავაზების მომზადება"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "SELinux-ის მორგება"
+#: agama-manager/src/actions.rs:777
+msgid "Configuring the security module"
+msgstr "მიმდინარეობს უსაფრთხოების მოდულის მორგება"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1087,6 +1087,9 @@ msgstr "ნიმუში"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "პროდუქტი"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "SELinux-ის მორგება"
 
 #~ msgid "Continue"
 #~ msgstr "გაგრძელება"

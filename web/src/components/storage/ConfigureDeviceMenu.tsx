@@ -109,7 +109,7 @@ const AddDeviceMenuItem = ({
     <>
       <MenuButtonItem
         aria-label={_("Add device menu")}
-        isDisabled={isDisabled}
+        isAriaDisabled={isDisabled}
         description={
           <AddDeviceDescription
             withRaids={withRaids}
