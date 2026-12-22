@@ -147,7 +147,7 @@ impl UserQuestions {
         };
 
         let question_spec =
-            QuestionSpec::new("AutoinstallNotStarted", &question_text, "loadConfigError")
+            QuestionSpec::new("AutoinstallNotStarted", &question_text, "autoinstallError")
                 .with_data(&[
                     ("details", &details),
                     ("error", &details),

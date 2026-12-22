@@ -29,7 +29,7 @@ export default function AutoinstallErrorQuestion({
     }
   }, [question.data?.issues]);
 
-  const rawDetails = question.data?.details;
+  const rawDetails = question.data?.details || question.data?.error;
 
   return (
     <QuestionDialog
