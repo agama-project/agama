@@ -40,6 +40,16 @@
   text-wrap: balance;
 }
 
+// Product logo (rendered by the ProductLogo component): the logo roles a
+// product can set, including the shape of the box the logo fits into (square
+// unless the product says otherwise). Its width is set per instance.
+.agm-product-logo {
+  vertical-align: var(--agm-t--logo--align, middle);
+  max-inline-size: var(--agm-t--logo--max-size, none);
+  aspect-ratio: var(--agm-t--logo--aspect-ratio, 1);
+  object-fit: contain;
+}
+
 // Material Symbol icons (rendered by the Icon component) ship without a fill,
 // so they default to black and turn nearly invisible on the dark theme. Make
 // them inherit the surrounding text color (currentcolor) so they adapt to the
@@ -289,7 +299,14 @@ nav.agm-breadcrumb > ol > li > a {
 }
 
 // Vertically centered row cells, for rows where some cells span several lines.
-.agm-table--vertically-centered-rows > .pf-v6-c-table__tbody {
+// PatternFly pins the radio or checkbox cell to the top, so it is centered too.
+.agm-table--vertically-centered-rows > .pf-v6-c-table__tbody,
+.agm-table--vertically-centered-rows > .pf-v6-c-table__tbody .pf-v6-c-table__check {
+  vertical-align: middle;
+}
+
+// Only the radio or checkbox centered, the other cells stay at the top.
+.agm-table--vertically-centered-selection > .pf-v6-c-table__tbody .pf-v6-c-table__check {
   vertical-align: middle;
 }
 

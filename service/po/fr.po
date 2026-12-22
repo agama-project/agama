@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 12:57+0000\n"
-"PO-Revision-Date: 2026-06-25 09:55+0000\n"
+"POT-Creation-Date: 2026-12-11 14:58+0000\n"
+"PO-Revision-Date: 2026-12-11 21:11+0000\n"
 "Last-Translator: Sophie Leroy <sophie@stoquart.com>\n"
 "Language-Team: French <https://l10n.opensuse.org/projects/agama/agama-"
 "service-master/fr/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #. Keep in sync with real Yast2::Popup
 #. at first construct agama question to display.
@@ -231,8 +231,8 @@ msgstr "Type de système de fichiers manquant pour '%s'"
 #, perl-brace-format
 msgid "The file system type '%{filesystem}' is not suitable for '%{path}'"
 msgstr ""
-"Le type de système de fichiers '%{filesystem}' n'est pas adapté pour '%"
-"{path}'"
+"Le type de système de fichiers '%{filesystem}' n'est pas adapté pour '%{path}"
+"'"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "pv1").
 #: service/lib/agama/storage/config_checkers/logical_volume.rb:100
@@ -495,21 +495,15 @@ msgstr ""
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
 #: service/lib/agama/storage/device_shrinking.rb:157
-msgid ""
-"Neither a file system nor a storage system was detected on the device. In "
-"case the device does contain a file system or a storage system that is not "
-"supported, resizing will most likely cause data loss."
+msgid "No content was detected on the device."
 msgstr ""
-"Aucun système de fichiers ou de stockage n'a été détecté sur le "
-"périphérique. Si ce dernier contient un système de fichiers ou de stockage "
-"non pris en charge, le redimensionnement entraînera très probablement une "
-"perte de données."
 
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:168
-msgid "Shrinking is not supported by this device"
+#: service/lib/agama/storage/device_shrinking.rb:166
+#, fuzzy
+msgid "Shrinking is not supported by this device."
 msgstr "Ce périphérique ne prend pas en charge la réduction"
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
@@ -562,8 +556,7 @@ msgstr "La configuration iSCSI est en cours d'ajustement"
 #. Step to configure the file-system snapshots
 #: service/lib/agama/storage/finisher.rb:271
 msgid "Configuring file systems snapshots"
-msgstr ""
-"Les instantanés des systèmes de fichiers sont en cours de configuration"
+msgstr "Les instantanés des systèmes de fichiers sont en cours de configuration"
 
 #. Returns an issue if there is no candidate device for installation
 #.
@@ -617,6 +610,16 @@ msgstr "L'appareil zFCP %s ne peut pas être activé"
 #, c-format
 msgid "The zFCP device %s cannot be deactivated"
 msgstr "L'appareil zFCP %s ne peut pas être désactivé"
+
+#~ msgid ""
+#~ "Neither a file system nor a storage system was detected on the device. In "
+#~ "case the device does contain a file system or a storage system that is "
+#~ "not supported, resizing will most likely cause data loss."
+#~ msgstr ""
+#~ "Aucun système de fichiers ou de stockage n'a été détecté sur le "
+#~ "périphérique. Si ce dernier contient un système de fichiers ou de "
+#~ "stockage non pris en charge, le redimensionnement entraînera très "
+#~ "probablement une perte de données."
 
 #, perl-brace-format
 #~ msgid "Found unsupported elements in the AutoYaST profile: %{keys}."

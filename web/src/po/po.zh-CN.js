@@ -3,6 +3,9 @@ export default {
     "plural-forms": (n) => 0,
     "language": "zh-CN"
   },
+  " (updated)": [
+    ""
+  ],
   "\"%s\"": [
     "\"%s\""
   ],
@@ -35,9 +38,6 @@ export default {
   ],
   "%1$s and [%2$d more]": [
     "%1$s 和[其他 %2$d 个]"
-  ],
-  "%1$s at %2$s": [
-    "%1$s（%2$s 上）"
   ],
   "%1$s keyboard - %2$s timezone": [
     "%1$s 键盘 - %2$s 时区"
@@ -105,9 +105,6 @@ export default {
   "%s (keep data)": [
     "%s（保留数据）"
   ],
-  "%s - %s": [
-    "%s - %s"
-  ],
   "%s Gb/s": [
     ""
   ],
@@ -138,6 +135,9 @@ export default {
   "%s entries": [
     "%s 条目"
   ],
+  "%s file system: [it will be deleted and its data lost].": [
+    ""
+  ],
   "%s has been registered with below information.": [
     "%s 已注册，信息如下。"
   ],
@@ -165,9 +165,6 @@ export default {
   "%s will be created as a logical volume": [
     "%s 将创建为逻辑卷"
   ],
-  "%s will be created as a partition": [
-    "%s 将创建为分区"
-  ],
   "%s will still contain the configured LVM groups and any partition needed to boot": [
     "%s 仍将包含配置的 LVM 组和引导所需的任何分区"
   ],
@@ -194,33 +191,6 @@ export default {
   ],
   "802.1ad": [
     "802.1ad"
-  ],
-  "A file system will be used for the whole device": [
-    "一个文件系统将用于整个设备"
-  ],
-  "A logical volume may be deleted": [
-    "可能会删除一个逻辑卷"
-  ],
-  "A logical volume may be shrunk": [
-    "可能会缩小一个逻辑卷"
-  ],
-  "A logical volume will be deleted": [
-    "将删除一个逻辑卷"
-  ],
-  "A new logical volume will be created for %s": [
-    "将会为 %s 创建新逻辑卷"
-  ],
-  "A new partition will be created for %s": [
-    "将会为 %s 创建新分区"
-  ],
-  "A partition may be deleted": [
-    "可能会删除某个分区"
-  ],
-  "A partition may be shrunk": [
-    "可能会缩小某个分区"
-  ],
-  "A partition will be deleted": [
-    "将删除某个分区"
   ],
   "Accept": [
     "接受"
@@ -273,9 +243,6 @@ export default {
   "Add LVM volume group": [
     "添加 LVM 卷组"
   ],
-  "Add a partition or mount an existing one": [
-    "添加一个分区或挂载一个现有分区"
-  ],
   "Add connection": [
     "添加连接"
   ],
@@ -284,12 +251,6 @@ export default {
   ],
   "Add logical volume": [
     "添加逻辑卷"
-  ],
-  "Add or use logical volume": [
-    "添加或使用逻辑卷"
-  ],
-  "Add or use partition": [
-    "添加或使用分区"
   ],
   "Additional CHAP authentication performed by the initiator": [
     "由发起端执行额外的 CHAP 身份验证"
@@ -306,9 +267,6 @@ export default {
   "Address and gateway assigned from the network": [
     "地址和网关由网络自动分配"
   ],
-  "Adjust the settings below to make the new system fit into the available space.": [
-    "请调整下面的设置，使新系统适配可用空间。"
-  ],
   "Administrator account": [
     "管理员帐户"
   ],
@@ -317,12 +275,6 @@ export default {
   ],
   "All background tasks completed": [
     "所有后台任务已执行完毕"
-  ],
-  "All content not configured to be mounted will be deleted": [
-    "将删除未配置为待挂载的所有内容"
-  ],
-  "All content will be deleted": [
-    "所有内容都将被删除"
   ],
   "All fields are required.": [
     "需要填写所有字段。"
@@ -336,38 +288,35 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "所有可用 zFCP 控制器均已激活。"
   ],
-  "Allow shrinking": [
-    "允许缩小"
-  ],
   "Already using all available devices": [
     "已在使用所有可用设备"
   ],
   "Already using all available disks": [
     "已使用所有可用磁盘"
   ],
-  "An existing logical volume will be used for %s": [
-    "将会为 %s 使用现有逻辑卷"
-  ],
-  "An existing partition will be used for %s": [
-    "将会为 %s 使用现有分区"
-  ],
   "Any existing data on %s will be destroyed when installation begins.": [
     "安装流程启动后，%s 上的所有现有数据都将被清除。"
-  ],
-  "Any existing logical volume will be removed and all data in the volume group will be lost.": [
-    "将去除所有现有逻辑卷，卷组内的所有数据都将丢失。"
-  ],
-  "Any existing partition will be removed and all data in the disk will be lost.": [
-    "所有现有分区都将被去除，磁盘上的所有数据都将丢失。"
-  ],
-  "Any partition needed to boot will be configured.": [
-    "将配置引导所需的所有分区。"
   ],
   "Appearance": [
     "外观"
   ],
+  "Applying the configuration will take [%d action] during final installation, [with potential data loss].": [
+    ""
+  ],
+  "Applying the configuration will take [%d action] during final installation, with no expected data loss.": [
+    ""
+  ],
   "As required by the logical volumes": [
     "根据逻辑卷的需求"
+  ],
+  "Assign %1$s to %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the RAID %2$s instead": [
+    ""
+  ],
+  "Assign %1$s to the disk %2$s instead": [
+    ""
   ],
   "At least one DNS search domain is required": [
     "必须至少指定一个 DNS 搜索域"
@@ -392,12 +341,6 @@ export default {
   ],
   "At least one bridge port is required": [
     "必须至少指定一个网桥端口"
-  ],
-  "At least one logical volume will be deleted": [
-    "将至少删除一个逻辑卷"
-  ],
-  "At least one partition will be deleted": [
-    "至少将删除一个分区"
   ],
   "Authentication": [
     "身份验证"
@@ -438,8 +381,14 @@ export default {
   "Bcachefs": [
     "Bcachefs"
   ],
-  "Before %s": [
-    "变更前为 %s"
+  "Bear in mind that using Btrfs snapshots results in a bigger auto-calculated size of the partition for %s.": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system": [
+    ""
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for '%s' is influenced by the amount of RAM in the system": [
+    ""
   ],
   "Below %s devices are offline and cannot be formatted.": [
     "以下 %s 个设备已脱机，无法格式化。"
@@ -467,6 +416,9 @@ export default {
   ],
   "Bond ports": [
     "绑定端口"
+  ],
+  "Boot disk: [auto]": [
+    ""
   ],
   "Boot options": [
     "引导选项"
@@ -549,11 +501,11 @@ export default {
   "Change Language": [
     "更改语言"
   ],
+  "Change boot options": [
+    "更改启动选项"
+  ],
   "Change desktop": [
     "更改桌面"
-  ],
-  "Change device menu": [
-    "更改设备菜单"
   ],
   "Change filters and try again.": [
     "请更改过滤条件，然后重试。"
@@ -573,38 +525,23 @@ export default {
   "Change product or mode": [
     "更改产品或模式"
   ],
-  "Change the device to configure": [
-    "更改要配置的设备"
-  ],
-  "Change the device to create %s": [
-    "更改用于创建 %s 的设备"
-  ],
-  "Change the device to format as %s": [
-    "更改要格式化为 %s 的设备"
-  ],
-  "Change the device to install the system": [
-    "更改用于安装系统的设备"
-  ],
-  "Change the file system or mount point": [
-    "更改文件系统或挂载点"
+  "Change the partitions or adjust its size limits.": [
+    ""
   ],
   "Change to %s": [
     "更改为 %s"
   ],
-  "Change volume group menu": [
-    "更改卷组菜单"
-  ],
   "Changes could not be applied": [
     "无法应用更改"
   ],
-  "Changes in these settings will immediately update the 'Result' section below.": [
-    "如果更改这些设置，下方 '结果' 部分的内容将立即更新。"
-  ],
-  "Changes successfully applied": [
-    "已成功应用更改"
+  "Changing the partitions or adjusting its size limits.": [
+    ""
   ],
   "Changing the product will reset your current settings.": [
     "更改产品将重置当前设置。"
+  ],
+  "Changing the way the partitions are distributed on the different disks.": [
+    ""
   ],
   "Channel": [
     "通道"
@@ -693,6 +630,9 @@ export default {
   "Configure the Network Time Protocol (NTP) servers used to set the system date and time.": [
     "配置用于设置系统日期和时间的网络时间协议 (NTP) 服务器。"
   ],
+  "Configure whether to delete or shrink partitions": [
+    ""
+  ],
   "Configure zFCP": [
     "配置 zFCP"
   ],
@@ -762,6 +702,9 @@ export default {
   "Connection not found or lost": [
     "未找到连接，或者连接中断"
   ],
+  "Consider adjusting one or several of the following aspects.": [
+    ""
+  ],
   "Content": [
     "内容"
   ],
@@ -779,9 +722,6 @@ export default {
   ],
   "Could not log in": [
     "无法登录"
-  ],
-  "Create LVM volume group %s": [
-    "创建 LVM 卷组 %s"
   ],
   "Create LVM volume group on %s": [
     "在 %s 上创建 LVM 卷组"
@@ -804,23 +744,23 @@ export default {
   "Current": [
     "当前"
   ],
-  "Current %s": [
-    "当前 %s"
-  ],
   "Current content": [
     "当前内容"
-  ],
-  "Current logical volumes will be kept": [
-    "将保留当前逻辑卷"
-  ],
-  "Current partitions will be kept": [
-    "将保留当前分区"
   ],
   "Current selection": [
     "当前选择"
   ],
   "Custom": [
     "自定义"
+  ],
+  "Customize how the disk will be used": [
+    ""
+  ],
+  "Customize how the system will use this disk, any current content may be affected.": [
+    ""
+  ],
+  "Customize how this disk will be used, existing partitions can be deleted or reduced to make space for the new system or can be used by it.": [
+    ""
   ],
   "DASD": [
     "DASD"
@@ -855,6 +795,12 @@ export default {
   "Data collection may take a while. The download will start automatically once the file is ready.": [
     "数据收集可能需要一段时间，文件就绪后将自动开始下载。"
   ],
+  "Data will be kept, up to %s may be freed for new logical volumes.": [
+    ""
+  ],
+  "Data will be kept, up to %s may be freed for new partitions.": [
+    ""
+  ],
   "Deactivate": [
     "停用"
   ],
@@ -888,11 +834,14 @@ export default {
   "Define more file system settings": [
     "指定更多文件系统设置"
   ],
+  "Define some partitions to be created, mounted or formatted during instalation, or set the device to be formatted with no partitions.": [
+    ""
+  ],
+  "Define the logical volumes, existing volumes can be deleted or reduced to make space for the new system or can be used by it.": [
+    ""
+  ],
   "Delete": [
     "删除"
-  ],
-  "Delete current content": [
-    "删除当前内容"
   ],
   "Delete existing data and install %s?": [
     "要删除现有数据并安装 %s 吗？"
@@ -914,9 +863,6 @@ export default {
   ],
   "Device": [
     "设备"
-  ],
-  "Device %s menu": [
-    "设备 %s 菜单"
   ],
   "Device MAC address": [
     "设备 MAC 地址"
@@ -1056,14 +1002,8 @@ export default {
   "Edit connection settings": [
     "编辑连接设置"
   ],
-  "Edit volume group": [
-    "编辑卷组"
-  ],
   "Email": [
     "电子邮件"
-  ],
-  "Empty LVM volume group %s": [
-    "清空 LVM 卷组 %s"
   ],
   "Enable mutual verification": [
     "启用双向验证"
@@ -1077,23 +1017,11 @@ export default {
   "Encapsulation protocol": [
     "封装协议"
   ],
-  "Encrypt the system": [
-    "加密系统"
+  "Encrypt the information, the password will be requested on each boot": [
+    ""
   ],
   "Encryption": [
     "加密"
-  ],
-  "Encryption is disabled": [
-    "已禁用加密功能"
-  ],
-  "Encryption is enabled": [
-    "已启用加密功能"
-  ],
-  "Encryption is enabled using TPM unlocking": [
-    "已通过 TPM 解锁机制启用加密功能"
-  ],
-  "Encryption settings": [
-    "加密设置"
   ],
   "Enter": [
     ""
@@ -1194,12 +1122,6 @@ export default {
   "Final layout": [
     "最终布局"
   ],
-  "Final structure of the system after installation.": [
-    "安装完成后系统的最终结构。"
-  ],
-  "Find space in %s": [
-    "在 %s 中查找可用空间"
-  ],
   "Fix invalid settings before starting the installation.": [
     "启动安装流程前，请修正无效设置。"
   ],
@@ -1215,23 +1137,14 @@ export default {
   "Format": [
     "格式化"
   ],
-  "Format RAID %s": [
-    "格式化 RAID %s"
-  ],
   "Format device %s": [
     "格式化设备 %s"
-  ],
-  "Format disk %s": [
-    "格式化磁盘 %s"
   ],
   "Format now": [
     "立即格式化"
   ],
   "Format selected devices?": [
     "要格式化所选设备？"
-  ],
-  "Format the whole device or mount an existing file system": [
-    "格式化整个设备或挂载现有文件系统"
   ],
   "Formatted": [
     "已格式化"
@@ -1245,9 +1158,6 @@ export default {
   "Forward delay must be between 4 and 30 seconds": [
     "转发延迟必须介于 4 到 30 秒之间"
   ],
-  "Full Disk Encryption (FDE) allows to protect the information stored at the new file systems, including data, programs, and system files.": [
-    "全盘加密 (FDE) 可用于保护存储在新文件系统中的信息，包括数据、程序以及系统文件。"
-  ],
   "Full name": [
     "全名"
   ],
@@ -1256,9 +1166,6 @@ export default {
   ],
   "Gateway": [
     "网关"
-  ],
-  "Go to [installation] summary.": [
-    "前往[安装]摘要页面。"
   ],
   "Go to iSCSI": [
     "前往 iSCSI 页面"
@@ -1371,6 +1278,18 @@ export default {
   "Includes %1$d additional pattern. Requires %2$s": [
     "包含 %1$d 个附加软件集，需要 %2$s"
   ],
+  "Includes a non-destructive reduction of %1$d partition and logical volume affecting %2$s.": [
+    ""
+  ],
+  "Includes a non-destructive reduction of %d logical volume.": [
+    ""
+  ],
+  "Includes a non-destructive reduction of %d partition and logical volume.": [
+    ""
+  ],
+  "Includes a non-destructive reduction of %d partition.": [
+    ""
+  ],
   "Increase font size": [
     "放大字体"
   ],
@@ -1404,9 +1323,6 @@ export default {
   "Installation complete": [
     "安装完成"
   ],
-  "Installation devices": [
-    "安装设备"
-  ],
   "Installation failed": [
     "安装失败"
   ],
@@ -1430,6 +1346,9 @@ export default {
   ],
   "Installing a broken package affects system stability and is a big security risk!": [
     "安装已损坏的软件包会影响系统稳定性，并会产生严重的安全隐患！"
+  ],
+  "Installing into another disk or distributing the partitions over several disks.": [
+    ""
   ],
   "Interface": [
     "界面"
@@ -1508,15 +1427,6 @@ export default {
   ],
   "It is chosen for the LVM group '%s'": [
     "该设备选定用于 LVM 组 '%s'"
-  ],
-  "It is not possible to allocate space for %s.": [
-    "无法为 %s 分配空间。"
-  ],
-  "It is not possible to allocate space for the boot partition and for %s.": [
-    "无法为引导分区和 %s 分配空间。"
-  ],
-  "It is not possible to install the system with the current configuration. Adjust the settings below.": [
-    "无法采用当前配置安装系统，请调整下面的设置。"
   ],
   "It is offline and must be activated before formatting it.": [
     "该设备已脱机，必须将其激活才能格式化。"
@@ -1635,21 +1545,6 @@ export default {
   "Logical volumes": [
     "逻辑卷"
   ],
-  "Logical volumes for %s": [
-    "%s 的逻辑卷"
-  ],
-  "Logical volumes that are not reused will be removed and that data will be lost.": [
-    "将去除不复用的逻辑卷，其中的数据将会丢失。"
-  ],
-  "Logical volumes that are not reused will be resized as needed.": [
-    "将按需调整不复用逻辑卷的大小。"
-  ],
-  "Logical volumes that are not reused would be resized if needed.": [
-    "将根据需要调整不复用逻辑卷的大小。"
-  ],
-  "Logical volumes will be used and created for %s": [
-    "将会为 %s 使用和创建多个逻辑卷"
-  ],
   "Login": [
     "登录"
   ],
@@ -1722,8 +1617,8 @@ export default {
   "Model": [
     "型号"
   ],
-  "Modify settings and physical volumes": [
-    "修改设置和物理卷"
+  "Modify how the partition is used": [
+    ""
   ],
   "More": [
     "更多"
@@ -1739,24 +1634,6 @@ export default {
   ],
   "More storage options": [
     "更多存储选项"
-  ],
-  "Moreover, the following partition will be created.": [
-    "此外还将创建以下分区。"
-  ],
-  "Moreover, the following partition will be mounted.": [
-    "此外还将挂载以下分区。"
-  ],
-  "Moreover, the following partitions will be created or mounted": [
-    "此外，将会创建或挂载以下分区"
-  ],
-  "Mount Point": [
-    "挂载点"
-  ],
-  "Mount RAID %s": [
-    "挂载 RAID %s"
-  ],
-  "Mount disk %s": [
-    "挂载磁盘 %s"
   ],
   "Mount options": [
     "挂载选项"
@@ -1781,6 +1658,9 @@ export default {
   ],
   "Must be smaller than maximum size": [
     "必须小于最大大小"
+  ],
+  "Must not be empty.": [
+    ""
   ],
   "NFS": [
     "NFS"
@@ -1833,6 +1713,12 @@ export default {
   "New partition. There are no available existing partitions on %s.": [
     "新建分区。%s 上没有可用的现有分区。"
   ],
+  "New partitions may be added as LVM physical volumes for %s.": [
+    ""
+  ],
+  "Newly created": [
+    ""
+  ],
   "No": [
     "否"
   ],
@@ -1851,17 +1737,8 @@ export default {
   "No Wi-Fi networks were found": [
     "未找到 WiFi 网络"
   ],
-  "No additional logical volumes will be created": [
-    "将不创建附加逻辑卷"
-  ],
-  "No additional partitions will be created": [
-    "将不创建附加分区"
-  ],
   "No additional patterns available": [
     "无附加软件集可用"
-  ],
-  "No changes to apply": [
-    "没有要应用的更改"
   ],
   "No connections match filters": [
     "没有与过滤条件匹配的连接"
@@ -1890,9 +1767,6 @@ export default {
   "No devices available": [
     "没有可用设备"
   ],
-  "No devices configured yet": [
-    "尚未配置设备"
-  ],
   "No devices found": [
     "未找到设备"
   ],
@@ -1916,9 +1790,6 @@ export default {
   ],
   "No link": [
     ""
-  ],
-  "No partitions will be automatically configured for booting.": [
-    "将不自动配置任何用于引导的分区。"
   ],
   "No partitions will be automatically configured for booting. Use with caution.": [
     "不会自动配置任何用于启动的分区。请谨慎使用。"
@@ -2004,6 +1875,9 @@ export default {
   "Not used by this bridge": [
     "此网桥未使用"
   ],
+  "Nothing yet (skipped)": [
+    ""
+  ],
   "Numeric identifier (0–4094)": [
     "数字标识符 (0–4094)"
   ],
@@ -2013,17 +1887,8 @@ export default {
   "On boot": [
     "开机时"
   ],
-  "Only reused logical volumes and space not assigned to any logical volume will be used.": [
-    "将会仅使用复用的逻辑卷及未分配给任何逻辑卷的空间。"
-  ],
-  "Only reused logical volumes will be used.": [
-    "将会仅使用复用的逻辑卷。"
-  ],
-  "Only reused partitions and space not assigned to any partition will be used.": [
-    "将会仅使用重复使用的分区及未分配给任何分区的空间。"
-  ],
-  "Only reused partitions will be used.": [
-    "将会仅使用重复使用的分区。"
+  "Only the currently available space will be used for new partitions.": [
+    ""
   ],
   "Open terminal": [
     "打开终端"
@@ -2031,17 +1896,14 @@ export default {
   "Opens a dialog": [
     ""
   ],
-  "Options for partition %s": [
-    "分区 %s 的选项"
-  ],
   "Parent device": [
     "父设备"
   ],
+  "Part of a RAID: [the whole RAID %s will be deleted and its data lost].": [
+    ""
+  ],
   "Partition": [
     "分区"
-  ],
-  "Partition %s": [
-    "分区 %s"
   ],
   "Partition Info": [
     "分区信息"
@@ -2049,26 +1911,11 @@ export default {
   "Partition could not be configured": [
     "无法配置分区"
   ],
-  "Partitions": [
-    "分区"
-  ],
   "Partitions needed for booting will also be adapted": [
     "引导所需的分区也会进行调整"
   ],
   "Partitions needed for booting will remain at %s": [
     "引导所需的分区将保留在 %s 中"
-  ],
-  "Partitions that are not reused will be removed and that data will be lost.": [
-    "不重复使用的分区将被去除，其中的数据将会丢失。"
-  ],
-  "Partitions that are not reused will be resized as needed.": [
-    "不重复使用的分区将按需调整大小。"
-  ],
-  "Partitions that are not reused would be resized if needed.": [
-    "不重复使用的分区将根据需要调整大小。"
-  ],
-  "Partitions to boot will be set up if needed at %s.": [
-    "引导分区将在 %s 中按需设置。"
   ],
   "Partitions to boot will be set up if needed at the following device.": [
     "引导分区将在以下设备上按需设置。"
@@ -2078,12 +1925,6 @@ export default {
   ],
   "Partitions to boot will be set up if needed at the installation disk. Currently %1$s, based on the location of the %2$s file system.": [
     "引导分区将根据 %2$s 文件系统所在位置，在安装磁盘（当前为 %1$s）中按需设置。"
-  ],
-  "Partitions to host \"system\" will be created if needed.": [
-    "如需托管 \"system\"，将自动创建相应分区。"
-  ],
-  "Partitions will be used and created for %s": [
-    "将会为 %s 使用和创建多个分区"
   ],
   "Password": [
     "口令"
@@ -2100,9 +1941,6 @@ export default {
   "Password input": [
     "密码输入"
   ],
-  "Password is empty.": [
-    "口令为空。"
-  ],
   "Password is required": [
     "必须指定口令"
   ],
@@ -2114,6 +1952,9 @@ export default {
   ],
   "Paste or enter one or more public SSH keys (e.g. ssh-ed25519 AAAA...)": [
     "粘贴或输入一个或多个 SSH 公钥（示例：ssh-ed25519 AAAA...）"
+  ],
+  "Path": [
+    ""
   ],
   "Patterns selection": [
     "软件集选择"
@@ -2148,6 +1989,12 @@ export default {
   "Press %1$s or %2$s to type here, or %3$s to move on.": [
     ""
   ],
+  "Preview result": [
+    ""
+  ],
+  "Preview result…": [
+    ""
+  ],
   "Priority": [
     "优先级"
   ],
@@ -2162,6 +2009,9 @@ export default {
   ],
   "Product not found": [
     "未找到相应产品"
+  ],
+  "Properties": [
+    ""
   ],
   "Protection for the information stored at the new file systems, including data, programs, and system files.": [
     "该机制用于保护存储在新文件系统中的信息，包括数据、程序以及系统文件。"
@@ -2198,6 +2048,9 @@ export default {
   ],
   "RAID": [
     "RAID"
+  ],
+  "RAID member": [
+    ""
   ],
   "Range": [
     "按范围计算"
@@ -2271,6 +2124,9 @@ export default {
   "Remove %s": [
     "去除 %s"
   ],
+  "Remove all data": [
+    ""
+  ],
   "Remove the configuration for this disk": [
     "去除此磁盘的配置"
   ],
@@ -2304,20 +2160,8 @@ export default {
   "Restore terminal": [
     "恢复终端窗口"
   ],
-  "Result": [
-    "结果"
-  ],
-  "Result of applying the configuration described at the 'Settings' section above.": [
-    "应用上方 '设置' 部分指定配置后的结果。"
-  ],
   "Retrieving error details": [
     "正在检索错误详情"
-  ],
-  "Reused logical volumes will not be shrunk": [
-    "将不缩小复用的逻辑卷"
-  ],
-  "Reused partitions will not be shrunk": [
-    "将不缩小复用的分区"
   ],
   "Root account": [
     "Root 帐户"
@@ -2433,9 +2277,6 @@ export default {
   "Select one or more to extend the system.": [
     "请选择一个或多个软件集以扩展系统功能。"
   ],
-  "Select or enter a mount point that is not already assigned to another device": [
-    "请选择或输入尚未分配给其他设备的挂载点"
-  ],
   "Select or enter a valid mount point": [
     "请选择或输入有效的挂载点"
   ],
@@ -2448,23 +2289,8 @@ export default {
   "Select the zFCP controllers to activate:": [
     "选择要激活的 zFCP 控制器："
   ],
-  "Select what to do with each logical volume in order to find space for allocating the new system.": [
-    "选择如何处理每个逻辑卷，以便为新系统分配空间。"
-  ],
-  "Select what to do with each logical volume.": [
-    "选择对每个逻辑卷执行的操作。"
-  ],
-  "Select what to do with each partition in order to find space for allocating the new system.": [
-    "选择如何处理每个分区，以便为新系统分配空间。"
-  ],
-  "Select what to do with each partition.": [
-    "选择对每个分区执行的操作。"
-  ],
   "Selected disk cannot be changed": [
     "无法更改所选磁盘"
-  ],
-  "Selected volume group cannot be changed": [
-    "无法更改所选卷组"
   ],
   "Server URL": [
     "服务器 URL"
@@ -2499,14 +2325,11 @@ export default {
   "Sets up both and use either to log in": [
     "同时设置两种方式，任选其一登录"
   ],
+  "Setting up the system boot": [
+    ""
+  ],
   "Settings": [
     "设置"
-  ],
-  "Several logical volumes will be deleted": [
-    "将删除多个逻辑卷"
-  ],
-  "Several partitions will be deleted": [
-    "将删除多个分区"
   ],
   "Shift": [
     ""
@@ -2520,8 +2343,8 @@ export default {
   "Show configuration": [
     "显示配置"
   ],
-  "Show information about %s": [
-    "显示关于 %s 的信息"
+  "Show details about the failed storage calculation.": [
+    ""
   ],
   "Show less": [
     "收起"
@@ -2538,11 +2361,11 @@ export default {
   "Showing all %d values.": [
     ""
   ],
-  "Shrink existing logical volumes": [
-    "缩小现有逻辑卷"
+  "Shrink if needed": [
+    ""
   ],
-  "Shrink existing partitions": [
-    "缩小现有分区"
+  "Shrunk from %s": [
+    ""
   ],
   "Shut down": [
     ""
@@ -2586,23 +2409,8 @@ export default {
   "Some existing logical volumes may be shrunk": [
     "可能会缩小部分现有逻辑卷"
   ],
-  "Some existing partitions may be shrunk": [
-    "可能会缩小部分现有分区"
-  ],
-  "Some logical volumes may be deleted": [
-    "可能会删除部分逻辑卷"
-  ],
-  "Some logical volumes may be shrunk": [
-    "可能会缩小部分逻辑卷"
-  ],
   "Some of the elements in your AutoYaST profile are not supported.": [
     "AutoYaST 配置文件中的某些元素不受支持。"
-  ],
-  "Some partitions may be deleted": [
-    "可能会删除某些分区"
-  ],
-  "Some partitions may be shrunk": [
-    "可能会缩小某些分区"
   ],
   "Something went wrong": [
     "出了点问题"
@@ -2652,11 +2460,11 @@ export default {
   "Step %1$d of %2$d": [
     "第 %1$d 步，共 %2$d 步"
   ],
+  "Stop using": [
+    ""
+  ],
   "Storage": [
     "存储"
-  ],
-  "Structure of the new system, including disks to use and additional devices like LVM volume groups.": [
-    "新系统的结构，包括要使用的磁盘和 LVM 卷组等附加设备。"
   ],
   "Swap": [
     "Swap"
@@ -2682,9 +2490,6 @@ export default {
   "System will have no network connections": [
     "系统将不配置任何网络连接"
   ],
-  "TPM sealing requires the new system to be booted directly on its first run.": [
-    "TPM 密封机制要求新系统在首次运行时必须直接引导。"
-  ],
   "TPM sealing requires the new system to be booted directly.": [
     "TPM 密封过程要求新系统直接启动。"
   ],
@@ -2700,9 +2505,6 @@ export default {
   "Target not found": [
     "未找到目标"
   ],
-  "Temporary name that may change after reboot or network changes": [
-    "临时名称，系统重引导或网络变更后可能发生变化"
-  ],
   "Terminal": [
     "终端"
   ],
@@ -2712,14 +2514,14 @@ export default {
   "The LVM group '%1$s' will remain at %2$s": [
     "LVM 组 '%1$s' 将保留在 %2$s 中"
   ],
+  "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
+    ""
+  ],
   "The [language and region] settings for the product may offer more options to choose from.": [
     "产品的[语言和区域]设置可能会提供更多选项。"
   ],
   "The configuration is read-only.": [
     "该配置为只读模式。"
-  ],
-  "The configuration must be adapted to address the following issue:": [
-    "必须调整配置，以解决以下问题："
   ],
   "The configured LVM groups will remain at %s": [
     "配置的 LVM 组将保留在 %s 中"
@@ -2739,44 +2541,11 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "将丢弃当前配置并应用新产品的默认设置。"
   ],
-  "The current file system will be mounted at %s": [
-    "当前文件系统将挂载到 %s 上"
-  ],
   "The current storage configuration has the following issue:": [
     "当前的存储配置存在以下问题："
   ],
-  "The data is kept, but the current logical volumes will be resized as needed.": [
-    "将会保留数据，但会按需调整当前逻辑卷的大小。"
-  ],
-  "The data is kept, but the current partitions will be resized as needed.": [
-    "数据将被保留，但当前分区的大小将会按需调整。"
-  ],
-  "The data is kept. Only the space not assigned to any logical volume will be used.": [
-    "将会保留数据，并仅使用未分配给任何逻辑卷的空间。"
-  ],
-  "The data is kept. Only the space not assigned to any partition will be used.": [
-    "数据将被保留。仅使用未分配给任何分区的空间。"
-  ],
-  "The device cannot be shrunk:": [
-    "无法缩小该设备："
-  ],
   "The device does not exist or is no longer available.": [
     "该设备不存在或已不可用。"
-  ],
-  "The device will be formatted": [
-    "将格式化该设备"
-  ],
-  "The device will be formatted as %1$s and mounted at %2$s": [
-    "该设备将格式化为 %1$s 并挂载到 %2$s 上"
-  ],
-  "The device will be mounted": [
-    "将挂载该设备"
-  ],
-  "The device will be mounted at %s.": [
-    "该设备将挂载到 %s 上。"
-  ],
-  "The device will be used by the new system.": [
-    "新系统将使用该设备。"
   ],
   "The disk is used for LVM": [
     "此磁盘用于 LVM"
@@ -2802,21 +2571,6 @@ export default {
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "配置可信平台模块 (TPM) 以自动开启加密设备的最后一步将在新系统首次启动时进行。为此，本机需要直接启动到新的引导加载程序。"
   ],
-  "The following actions will be performed in the system during installation.": [
-    "安装期间将在系统中执行以下操作。"
-  ],
-  "The following logical volume will be created": [
-    "将会创建以下逻辑卷"
-  ],
-  "The following partition will be created.": [
-    "将会创建以下分区。"
-  ],
-  "The following partition will be mounted.": [
-    "将会挂载以下分区。"
-  ],
-  "The following partitions will be created or mounted": [
-    "将会创建或挂载以下分区"
-  ],
   "The initiator name cannot be blank": [
     "发起端名称不能为空"
   ],
@@ -2835,8 +2589,11 @@ export default {
   "The password is weak": [
     "口令强度太弱"
   ],
-  "The password will not be needed to boot and access the data if the TPM can verify the integrity of the system.": [
-    "如果 TPM 能验证系统的完整性，则无需输入口令即可引导系统并访问数据。"
+  "The password will be requested only if TPM unlocking fails.": [
+    ""
+  ],
+  "The planned changes are different since you last reviewed them.": [
+    ""
   ],
   "The product is already registered. Hostname changes will not affect the hostname stored at the registration server.": [
     "该产品已注册。更改主机名不会同步更新注册服务器中存储的主机名。"
@@ -2844,11 +2601,11 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "在储存库中未找到该产品，无法继续安装。"
   ],
+  "The size of some existing volumes may be reduced, keeping their data.": [
+    ""
+  ],
   "The software selection could not be loaded.": [
     "无法加载软件选择配置。"
-  ],
-  "The storage configuration is valid (see result below) but uses elements not supported by this interface.": [
-    "该存储配置有效（请参见下面的结果），但使用了此界面不支持的元素。"
   ],
   "The storage configuration uses elements not supported by this interface.": [
     "存储配置使用了此界面不支持的元素。"
@@ -2862,8 +2619,8 @@ export default {
   "The terminal requires a larger screen size": [
     "终端需要更大的屏幕大小"
   ],
-  "The whole device will be used for %s": [
-    "整个设备将用于 %s"
+  "Their data will be lost and their space will be freed.": [
+    ""
   ],
   "Then %1$s+%2$s+%3$s to move out.": [
     ""
@@ -2882,12 +2639,6 @@ export default {
   ],
   "There are unsaved changes. If you leave now, your changes will be lost.": [
     "存在未保存的更改。如果您现在离开页面，所有更改都将丢失。"
-  ],
-  "There is %d destructive action planned": [
-    "已计划执行 %d 个具有破坏性的操作"
-  ],
-  "There is %d destructive action planned affecting %s": [
-    "已计划执行 %d 个会影响 %s 的破坏性操作"
   ],
   "There is a deactivated zFCP controller.": [
     "存在停用的 zFCP 控制器。"
@@ -2925,9 +2676,6 @@ export default {
   "This product does not provide desktop environments.": [
     "该产品未提供桌面环境。"
   ],
-  "This uses existing logical volumes at the volume group": [
-    "此设置会使用卷组中的现有逻辑卷"
-  ],
   "This uses existing partitions at the disk": [
     "此设置会使用磁盘上的现有分区"
   ],
@@ -2949,6 +2697,9 @@ export default {
   "Tmpfs": [
     "Tmpfs"
   ],
+  "To boot the system, some existing partition may be used if possible and additional new partitions may be created.": [
+    ""
+  ],
   "To change that name, visit [system] section settings before registering.": [
     "如需更改主机名，请在注册前访问[系统]部分的设置。"
   ],
@@ -2966,6 +2717,9 @@ export default {
   ],
   "Try to deactivate again": [
     "重新尝试停用"
+  ],
+  "Trying to find more space by configuring more partitions to be deleted or shrunk.": [
+    ""
   ],
   "Type": [
     "类型"
@@ -3003,59 +2757,17 @@ export default {
   "Unused space": [
     "未使用的空间"
   ],
-  "Up to %s can be recovered by shrinking the device.": [
-    "通过缩小设备最多可回收 %s 的空间。"
+  "Up to %s may be freed": [
+    ""
   ],
   "Update available disks and activate crypt devices": [
     "更新可用磁盘并激活加密设备"
   ],
-  "Use LVM volume group %s": [
-    "使用 LVM 卷组 %s"
-  ],
-  "Use RAID %s": [
-    "使用 RAID %s"
-  ],
-  "Use RAID %s for LVM and additional partitions": [
-    "将 RAID %s 用于 LVM 及附加分区"
-  ],
-  "Use RAID %s for LVM, additional partitions and booting": [
-    "将 RAID %s 用于 LVM、附加分区及引导"
-  ],
-  "Use RAID %s for additional partitions": [
-    "将 RAID %s 用于附加分区"
-  ],
-  "Use RAID %s for additional partitions and booting": [
-    "将 RAID %s 用于附加分区及引导"
-  ],
-  "Use RAID %s to configure boot partitions": [
-    "使用 RAID %s 配置引导分区"
-  ],
-  "Use RAID %s to host LVM": [
-    "使用 RAID %s 托管 LVM"
-  ],
-  "Use RAID %s to host LVM and boot": [
-    "使用 RAID %s 托管 LVM 及引导"
-  ],
-  "Use RAID %s to install": [
-    "使用 RAID %s 安装"
-  ],
-  "Use RAID %s to install and boot": [
-    "使用 RAID %s 安装及引导"
-  ],
-  "Use RAID %s to install and host LVM": [
-    "使用 RAID %s 安装及托管 LVM"
-  ],
-  "Use RAID %s to install, host LVM and boot": [
-    "使用 RAID %s 安装、托管 LVM 及引导"
-  ],
-  "Use actions below to set up your devices or click %s to start from scratch with the default configuration.": [
-    "使用下方操作设置您的设备，或单击 %s 采用默认配置从头开始。"
+  "Usage": [
+    "用量"
   ],
   "Use all available space": [
     "使用所有可用空间"
-  ],
-  "Use available space": [
-    "使用可用空间"
   ],
   "Use current %s": [
     "使用当前 %s"
@@ -3069,47 +2781,14 @@ export default {
   "Use device %s": [
     "使用设备 %s"
   ],
-  "Use disk %s": [
-    "使用磁盘 %s"
-  ],
-  "Use disk %s for LVM and additional partitions": [
-    "将磁盘 %s 用于 LVM 及附加分区"
-  ],
-  "Use disk %s for LVM, additional partitions and booting": [
-    "将磁盘 %s 用于 LVM、附加分区及引导"
-  ],
-  "Use disk %s for additional partitions": [
-    "将磁盘 %s 用于附加分区"
-  ],
-  "Use disk %s for additional partitions and booting": [
-    "将磁盘 %s 用于附加分区及引导"
-  ],
-  "Use disk %s to configure boot partitions": [
-    "使用磁盘 %s 配置引导分区"
-  ],
-  "Use disk %s to host LVM": [
-    "使用磁盘 %s 托管 LVM"
-  ],
-  "Use disk %s to host LVM and boot": [
-    "使用磁盘 %s 托管 LVM 及引导"
-  ],
-  "Use disk %s to install": [
-    "使用磁盘 %s 安装"
-  ],
-  "Use disk %s to install and boot": [
-    "使用磁盘 %s 安装及引导"
-  ],
-  "Use disk %s to install and host LVM": [
-    "使用磁盘 %s 安装及托管 LVM"
-  ],
-  "Use disk %s to install, host LVM and boot": [
-    "使用磁盘 %s 安装、托管 LVM 及引导"
-  ],
   "Use for installation only": [
     "仅用于安装"
   ],
   "Use for the selected product too": [
     "同时用于所选产品"
+  ],
+  "Use if needed": [
+    ""
   ],
   "Use product's default NTP servers": [
     "使用产品的默认 NTP 服务器"
@@ -3122,15 +2801,6 @@ export default {
   ],
   "Use the 802.1ad protocol explicitly.": [
     "强制使用 802.1ad 协议。"
-  ],
-  "Use the RAID without partitions": [
-    "使用无分区的 RAID"
-  ],
-  "Use the Trusted Platform Module (TPM) to decrypt automatically on each boot": [
-    "使用可信平台模块 (TPM) 在每次启动时自动解密"
-  ],
-  "Use the disk without partitions": [
-    "使用无分区的磁盘"
   ],
   "Use the system default (802.1Q).": [
     "使用系统默认值 (802.1Q)。"
@@ -3145,6 +2815,12 @@ export default {
     "您可使用安装程序命令行界面或无人值守模式，通过该配置复现此次安装流程。"
   ],
   "Used by": [
+    ""
+  ],
+  "Used by the new system, keeping or deleting data.": [
+    ""
+  ],
+  "Used for": [
     ""
   ],
   "User name": [
@@ -3216,23 +2892,11 @@ export default {
   "View license": [
     "查看许可协议"
   ],
-  "Volume %s": [
-    "卷 %s"
-  ],
-  "Volume group %s": [
-    "卷组 %s"
-  ],
-  "Volume group %s menu": [
-    "卷组 %s 菜单"
-  ],
   "Volume group '%s' already exists. Enter a different name.": [
     "卷组 '%s' 已存在。请输入其他名称。"
   ],
   "Volume groups cannot be formatted": [
     "无法格式化卷组"
-  ],
-  "Volumes %s": [
-    "卷 %s"
   ],
   "WPA & WPA2 Personal": [
     "WPA 与 WPA2 个人版"
@@ -3246,11 +2910,11 @@ export default {
   "Wait until current operations are completed.": [
     "请等待当前操作执行完毕。"
   ],
-  "Waiting for information about storage configuration": [
-    "正在等待存储配置信息"
-  ],
   "Waiting for proposal": [
     "正在等待提案"
+  ],
+  "What will happen": [
+    ""
   ],
   "When ready, click on the [install] button at the end of the page.": [
     "准备就绪后，请单击页面底部的[安装]按钮。"
@@ -3269,9 +2933,6 @@ export default {
   ],
   "Yes": [
     "是"
-  ],
-  "You can proceed to install with the current settings or you may want to discard the configuration and start from scratch with a simple one.": [
-    "您可以采用当前设置继续安装，也可以舍弃该配置，并采用简单的配置从头开始。"
   ],
   "You can reboot the machine to log in to the new system.": [
     "您可以重引导计算机，以登录新系统。"
@@ -3294,6 +2955,57 @@ export default {
   "You will connect to a public network without encryption. Your data may not be secure.": [
     "您将连接到未加密的公共网络。数据可能存在安全风险。"
   ],
+  "[%1$d logical volume]: %2$d may be shrunk and %3$d will be mounted.": [
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    ""
+  ],
+  "[%1$d logical volume]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d may be shrunk and %3$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d may be shrunk.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be formatted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d may be shrunk.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d will be mounted.": [
+    ""
+  ],
+  "[%1$d partition]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    ""
+  ],
   "[CAPS LOCK] is on": [
     "大写锁定已开启"
   ],
@@ -3306,6 +3018,9 @@ export default {
   "default size for %s": [
     "%s 的默认大小"
   ],
+  "encrypted": [
+    "已加密"
+  ],
   "iBFT": [
     "iBFT"
   ],
@@ -3315,11 +3030,11 @@ export default {
   "immutable Btrfs": [
     "不可变 Btrfs"
   ],
-  "reset to defaults": [
-    "重置为默认值"
-  ],
   "size for %s with the current settings": [
     "当前设置下 %s 的大小"
+  ],
+  "unrecognized": [
+    ""
   ],
   "zFCP": [
     "zFCP"

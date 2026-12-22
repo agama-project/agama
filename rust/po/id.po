@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:05+0000\n"
-"PO-Revision-Date: 2026-12-03 08:14+0000\n"
-"Last-Translator: quratul aini <ummiqurratul@gmail.com>\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
+"PO-Revision-Date: 2026-12-18 13:14+0000\n"
+"Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
 "Language-Team: Indonesian <https://l10n.opensuse.org/projects/agama/agama-"
 "rust-master/id/>\n"
 "Language: id\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
@@ -136,7 +136,7 @@ msgid "Please enter the root password:"
 msgstr "Silakan masukkan kata sandi root:"
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
 msgstr "Belum terotentikasi di {0}"
 
@@ -958,9 +958,9 @@ msgstr "Menyimpan pengaturan bootloader"
 msgid "Preparing the software proposal"
 msgstr "Menyiapkan usulan perangkat lunak"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "Mengkonfigurasi SELinux"
+#: agama-manager/src/actions.rs:777
+msgid "Configuring the security module"
+msgstr "Mengonfigurasi modul keamanan"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1189,15 +1189,15 @@ msgstr "Galat:"
 msgid "Details:"
 msgstr "Detail:"
 
-#: agama-utils/src/api/question.rs:252
+#: agama-utils/src/api/question.rs:254
 msgid "Question"
 msgstr "Pertanyaan"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Tidak"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Ya"
 
@@ -1212,6 +1212,9 @@ msgstr "pola"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "produk"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "Mengkonfigurasi SELinux"
 
 #~ msgid "Continue"
 #~ msgstr "Lanjutkan"

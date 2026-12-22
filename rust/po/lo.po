@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:05+0000\n"
-"PO-Revision-Date: 2026-08-19 15:13+0000\n"
-"Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
+"PO-Revision-Date: 2026-12-11 21:14+0000\n"
+"Last-Translator: anonymous <noreply@weblate.org>\n"
 "Language-Team: Lao <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/lo/>\n"
 "Language: lo\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
@@ -132,7 +132,7 @@ msgid "Please enter the root password:"
 msgstr "ກະລຸນາປ້ອນລະຫັດຜ່ານ root:"
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
 msgstr "ຍັງບໍ່ໄດ້ຢືນຢັນຕົວຕົນໃນ {0}"
 
@@ -930,9 +930,10 @@ msgstr "ກຳລັງບັນທຶກການຕັ້ງຄ່າບູດ
 msgid "Preparing the software proposal"
 msgstr "ກຳລັງກະກຽມຂໍ້ສະເໜີຊອບແວ"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "ກຳລັງຕັ້ງຄ່າ SELinux"
+#: agama-manager/src/actions.rs:777
+#, fuzzy
+msgid "Configuring the security module"
+msgstr "ກຳລັງຕັ້ງຄ່າລະບົບ"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1157,16 +1158,16 @@ msgstr "ຂໍ້ຜິດພາດ:"
 msgid "Details:"
 msgstr "ລາຍລະອຽດ:"
 
-#: agama-utils/src/api/question.rs:252
+#: agama-utils/src/api/question.rs:254
 #, fuzzy
 msgid "Question"
 msgstr "ຄຳຖາມ"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "ບໍ່"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "ແມ່ນ"
 
@@ -1181,6 +1182,9 @@ msgstr "ແພັດເທີນ"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "ຜະລິດຕະພັນ"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "ກຳລັງຕັ້ງຄ່າ SELinux"
 
 #~ msgid "Continue"
 #~ msgstr "ດຳເນີນການຕໍ່"

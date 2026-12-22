@@ -665,6 +665,21 @@ describe("DeviceSelectorModal", () => {
       screen.getByRole("button", { name: /Keep/ });
     });
 
+    it("closes without confirming when the user keeps the given device", async () => {
+      const { user } = installerRender(
+        <DeviceSelectorModal
+          disks={[sda, sdb]}
+          selected={sda}
+          title="Select a device"
+          onCancel={onCancelMock}
+          onConfirm={onConfirmMock}
+        />,
+      );
+      await user.click(screen.getByRole("button", { name: /Keep/ }));
+      expect(onCancelMock).toHaveBeenCalled();
+      expect(onConfirmMock).not.toHaveBeenCalled();
+    });
+
     it("shows 'Change to' when the selection differs from the given device", async () => {
       const { user } = installerRender(
         <DeviceSelectorModal
@@ -685,6 +700,17 @@ describe("DeviceSelectorModal", () => {
         <DeviceSelectorModal title="Select" onCancel={onCancelMock} onConfirm={onConfirmMock} />,
       );
       screen.getByText("Select a device");
+    });
+
+    it("keeps 'Add' focusable but inert when no device is selected", async () => {
+      const { user } = installerRender(
+        <DeviceSelectorModal title="Select" onCancel={onCancelMock} onConfirm={onConfirmMock} />,
+      );
+      const add = screen.getByRole("button", { name: "Add" });
+      expect(add).toHaveAttribute("aria-disabled", "true");
+      expect(add).toHaveAccessibleDescription(/Select a device/);
+      await user.click(add);
+      expect(onConfirmMock).not.toHaveBeenCalled();
     });
 
     it("triggers onConfirm with the selected device when the user confirms", async () => {

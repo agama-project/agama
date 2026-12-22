@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 12:57+0000\n"
-"PO-Revision-Date: 2026-12-05 17:21+0000\n"
+"POT-Creation-Date: 2026-12-11 14:58+0000\n"
+"PO-Revision-Date: 2026-12-19 18:14+0000\n"
 "Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/agama/agama-"
 "service-master/fi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #. Keep in sync with real Yast2::Popup
 #. at first construct agama question to display.
@@ -25,7 +25,7 @@ msgstr ""
 #. FIXME: what to do with richtext?
 #: service/lib/agama/autoyast/report_patching.rb:56
 msgid "Question"
-msgstr ""
+msgstr "Kysymys"
 
 #. NOTE: implement confirm if needed
 #: service/lib/agama/autoyast/report_patching.rb:101
@@ -40,12 +40,12 @@ msgstr "Havaitaan DASD-laitteita"
 #. Do not configure if there is nothing to change.
 #: service/lib/agama/dbus/storage/dasd.rb:87
 msgid "Configuring DASD"
-msgstr "Tehdään DASD-asetuksia"
+msgstr "Määritetään DASD:tä"
 
 #. Do not configure if there is nothing to change.
 #: service/lib/agama/dbus/storage/iscsi.rb:79
 msgid "Configuring iSCSI"
-msgstr "Tehdään iSCSI-asetuksia"
+msgstr "Määritetään iSCSI:tä"
 
 #. Performs an iSCSI discovery.
 #.
@@ -53,7 +53,7 @@ msgstr "Tehdään iSCSI-asetuksia"
 #. @return [Number] 0 success; 1 failure.
 #: service/lib/agama/dbus/storage/iscsi.rb:120
 msgid "Performing iSCSI discovery"
-msgstr "Suoritetaan iSCSI-etsintä"
+msgstr "Etsitään iSCSI-laitteita"
 
 #. Implementation for the API method #Install.
 #.
@@ -61,7 +61,7 @@ msgstr "Suoritetaan iSCSI-etsintä"
 #. bsc#1280006.
 #: service/lib/agama/dbus/storage/manager.rb:196
 msgid "Preparing bootloader proposal"
-msgstr "Valmistellaan alkulatausohjelman ehdotusta"
+msgstr "Valmistellaan käynnistyslaajaehdotusta"
 
 #: service/lib/agama/dbus/storage/manager.rb:199
 msgid "Preparing the storage devices"
@@ -69,14 +69,14 @@ msgstr "Valmistellaan tallennuslaitteita"
 
 #: service/lib/agama/dbus/storage/manager.rb:203
 msgid "Writing bootloader sysconfig"
-msgstr "Kirjoitetaan alkulatausohjelman asetuksia"
+msgstr "Kirjoitetaan käynnistyslataajan järjestelmäasetuksia"
 
 #. Implementation for the API method #Finish.
 #.
 #. @raise [RuntimeError] If there is an unexpected error or the user decides to abort.
 #: service/lib/agama/dbus/storage/manager.rb:213
 msgid "Finishing installation"
-msgstr "Viimeistelee asennusta"
+msgstr "Viimeistellään asennusta"
 
 #. Implementation for the API method #Umount.
 #: service/lib/agama/dbus/storage/manager.rb:221
@@ -104,32 +104,34 @@ msgstr "Otetaan talletustilamääritys käyttöön"
 #, c-format
 msgid "The bootloader '%s' cannot be installed on a non-EFI system."
 msgstr ""
+"Käynnistyslataajaa ”%s” ei voi asentaa järjestelmään, joka ei ole EFI-"
+"järjestelmä."
 
 #: service/lib/agama/storage/bootloader_config_checker.rb:71
 #, c-format
 msgid "The bootloader '%s' is not supported on this architecture."
-msgstr ""
+msgstr "Käynnistyslataajaa ‘%s’ ei tueta tällä arkkitehtuurilla."
 
 #. Question to ask for LUKS activation
 #.
 #. @return [QuestionWithPassword]
 #: service/lib/agama/storage/callbacks/activate_luks.rb:83
 msgid "Encrypted device"
-msgstr ""
+msgstr "Salattu laite"
 
 #. Question to ask for multipath activation
 #.
 #. @return [Question]
 #: service/lib/agama/storage/callbacks/activate_multipath.rb:74
 msgid "Multipath activation"
-msgstr ""
+msgstr "Multipath-aktivointi"
 
 #. Question to ask to continue
 #.
 #. @return [Question]
 #: service/lib/agama/storage/callbacks/commit_error.rb:81
 msgid "Storage error"
-msgstr ""
+msgstr "Tallennustilavirhe"
 
 #. Issue when the device has several users.
 #.
@@ -137,7 +139,7 @@ msgstr ""
 #: service/lib/agama/storage/config_checkers/alias.rb:74
 #, c-format
 msgid "The device with alias '%s' is used by more than one device"
-msgstr "Aliaksella ”%s” varustettua laitetta käyttää useampi kuin yksi laite"
+msgstr "Laitetta aliaksella '%s' käyttää useampi kuin yksi laite"
 
 #. Issue when the device has both filesystem and a user.
 #.
@@ -148,7 +150,7 @@ msgid ""
 "The device with alias '%s' cannot be formatted because it is used by other "
 "device"
 msgstr ""
-"Laitetta aliaksella ”%s” ei voi alustaa koska se on toisen laitteen käytössä"
+"Laitetta aliaksella ”%s” ei voi alustaa, koska se on toisen laitteen käytössä"
 
 #. Issue when the device has both partitions and a user.
 #.
@@ -159,7 +161,7 @@ msgid ""
 "The device with alias '%s' cannot be partitioned because it is used by other "
 "device"
 msgstr ""
-"Laitetta aliaksella ”%s” ei voi osioida koska se on toisen laitteen käytössä"
+"Laitetta aliaksella ”%s” ei voi osioida, koska se on toisen laitteen käytössä"
 
 #. Error if a boot device is required and unknown.
 #.
@@ -189,24 +191,24 @@ msgstr ""
 #. TRANSLATORS: %{crypt_method} is the identifier of the method to encrypt the device
 #. (e.g., "luks1", "random swap").
 #: service/lib/agama/storage/config_checkers/encryption.rb:95
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid "%{crypt_method} is not available in this system."
-msgstr "Salaustapa ”%{crypt_method}” ei ole saatavilla tälle järjestelmälle."
+msgstr "%{crypt_method} ei ole käytettävissä tässä järjestelmässä."
 
 #. TRANSLATORS: %{crypt_method} is the identifier of the method to encrypt the device
 #. (e.g., "luks1", "random swap").
 #: service/lib/agama/storage/config_checkers/encryption.rb:112
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid "%{crypt_method} is not suitable for a device different to swap."
-msgstr "”%{crypt_method}” ei ole tämän laitteen salaukseen sopiva salaustapa."
+msgstr "%{crypt_method} ei sovellu muulle laitteelle kuin swap-laitteelle."
 
 #. TRANSLATORS: %{crypt_method} is the identifier of the method to encrypt the device
 #. (e.g., "luks1", "random swap") and %{bootloader} by a bootloader name (e.g.,
 #. "grub2").
 #: service/lib/agama/storage/config_checkers/encryption.rb:131
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid "%{crypt_method} is not suitable for the bootloader %{bootloader}."
-msgstr "”%{crypt_method}” ei ole tämän laitteen salaukseen sopiva salaustapa."
+msgstr "%{crypt_method} ei sovellu käynnistyslataajalle %{bootloader}."
 
 #. TRANSLATORS: %s is replaced by a mount path (e.g., "/home").
 #: service/lib/agama/storage/config_checkers/filesystem.rb:75
@@ -220,7 +222,7 @@ msgstr "Tiedostojärjestelmän tyyppi puuttuu kohteelle ”%s”"
 #, perl-brace-format
 msgid "The file system type '%{filesystem}' is not suitable for '%{path}'"
 msgstr ""
-"Tiedostojärjestelmän tyyppi ”%{filesystem}” ei ole sopiva kohteelle ”%{path}”"
+"Tiedostojärjestelmän tyyppi ”%{filesystem}” ei sovellu kohteelle ”%{path}”"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "pv1").
 #: service/lib/agama/storage/config_checkers/logical_volume.rb:100
@@ -239,7 +241,7 @@ msgstr "MD RAID -jäsenlaitetta aliaksella ”%s” ei ole"
 #. @return [Issue, nil]
 #: service/lib/agama/storage/config_checkers/md_raid.rb:115
 msgid "There is a MD RAID without level"
-msgstr "MD RAID ilman määritettyä tasoa havaittu"
+msgstr "Järjestelmässä on MD RAID ilman määritettyä tasoa"
 
 #. Issue if the MD RAID does not contain enough member devices.
 #.
@@ -252,9 +254,9 @@ msgstr "Ainakin %s laitetta vaaditaan kohteelle %s"
 #. TRANSLATORS: 'method' is the identifier of the method to encrypt the device
 #. (e.g., 'luks1').
 #: service/lib/agama/storage/config_checkers/physical_volumes_encryption.rb:62
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid "%{method} is not suitable to encrypt the physical volumes."
-msgstr "Salaustapa ”%{method}” ei ole sopiva fyysisten taltioiden salaamiseen."
+msgstr "%{method} ei sovellu fyysisten taltioiden salaamiseen."
 
 #. TRANSLATORS: %s is replaced by a device name (e.g., "/dev/vda").
 #: service/lib/agama/storage/config_checkers/search.rb:77
@@ -273,134 +275,144 @@ msgstr "Pakollista %s ei löytynyt"
 #. @param device [Y2Storage::BlkDevice] Parent of the member device.
 #. @return [Issue, nil]
 #: service/lib/agama/storage/config_checkers/search.rb:127
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid ""
 "The device '%{parent_name}' cannot be formatted because it is part of the "
 "reused MD RAID '%{reused_name}'"
 msgstr ""
-"Laitetta ”%{member}” ei voi alustaa koska se on osa MD_RAIDia %{md_raid}"
+"Laitetta ”%{parent_name}” ei voi alustaa, koska se on osa uudelleenkäytettyä "
+"MD RAIDia ”%{reused_name}”"
 
 #. TRANSLATORS: %{parent_name} and %{reused_name} are replaced by device names (e.g.,
 #. "/dev/vda", "/dev/md0").
 #: service/lib/agama/storage/config_checkers/search.rb:137
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid ""
 "The device '%{parent_name}' cannot be formatted because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"Laitetta ”%{member}” ei voi alustaa koska se on osa MD_RAIDia %{md_raid}"
+"Laitetta ”%{parent_name}” ei voi alustaa, koska se on fyysinen taltio "
+"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”"
 
 #. Issue if the member device is deleted.
 #.
 #. @param member_config [#search]
 #. @return [Issue, nil]
 #: service/lib/agama/storage/config_checkers/search.rb:167
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid ""
 "The device '%{member_name}' cannot be deleted because it is part of the "
 "reused MD RAID '%{reused_name}'"
 msgstr ""
-"Laitetta ”%{member}” ei voi poistaa koska se on osa MD_RAIDia %{md_raid}"
+"Laitetta ”%{member_name}” ei voi poistaa, koska se on osa uudelleenkäytettyä "
+"MD RAIDia ”%{reused_name}”"
 
 #. TRANSLATORS: %{member_name} and %{reused_name} are replaced by device names (e.g.,
 #. "/dev/vda", "/dev/md0").
 #: service/lib/agama/storage/config_checkers/search.rb:177
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid ""
 "The device '%{member_name}' cannot be deleted because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"Laitetta ”%{member}” ei voi poistaa koska se on osa MD_RAIDia %{md_raid}"
+"Laitetta ”%{member_name}” ei voi poistaa, koska se on fyysinen taltio "
+"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”"
 
 #. Issue if the device member is resized.
 #.
 #. @param member_config [#search]
 #. @return [Issue, nil]
 #: service/lib/agama/storage/config_checkers/search.rb:207
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid ""
 "The device '%{member_name}' cannot be resized because it is part of the "
 "reused MD RAID '%{reused_name}'"
 msgstr ""
-"Laitteen ”%{member}” kokoa ei voi muuttaa koska se on osa MD_RAIDia %"
-"{md_raid}"
+"Laitteen ”%{member_name}” kokoa ei voi muuttaa, koska se on osa "
+"uudelleenkäytettyä MD RAIDia ”%{reused_name}”"
 
 #. TRANSLATORS: %{member_name} and %{reused_name} are replaced by device names (e.g.,
 #. "/dev/vda", "/dev/md0").
 #: service/lib/agama/storage/config_checkers/search.rb:217
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid ""
 "The device '%{member_name}' cannot be resized because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"Laitteen ”%{member}” kokoa ei voi muuttaa koska se on osa MD_RAIDia %"
-"{md_raid}"
+"Laitteen ”%{member_name}” kokoa ei voi muuttaa, koska se on fyysinen taltio "
+"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”"
 
 #. Issue if the device member is formatted.
 #.
 #. @param member_config [#search]
 #. @return [Issue, nil]
 #: service/lib/agama/storage/config_checkers/search.rb:247
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid ""
 "The device '%{member_name}' cannot be formatted because it is part of the "
 "reused MD RAID '%{reused_name}'"
 msgstr ""
-"Laitetta ”%{member}” ei voi alustaa koska se on osa MD_RAIDia %{md_raid}"
+"Laitetta ”%{member_name}” ei voi alustaa, koska se on osa uudelleenkäytettyä "
+"MD RAIDia ”%{reused_name}”"
 
 #. TRANSLATORS: %{member_name} and %{reused_name} are replaced by device names (e.g.,
 #. "/dev/vda", "/dev/md0").
 #: service/lib/agama/storage/config_checkers/search.rb:257
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid ""
 "The device '%{member_name}' cannot be formatted because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"Laitetta ”%{member}” ei voi alustaa koska se on osa MD_RAIDia %{md_raid}"
+"Laitetta ”%{member_name}” ei voi alustaa, koska se on fyysinen taltio "
+"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”"
 
 #. Issue if the device member is partitioned.
 #.
 #. @param member_config [#search]
 #. @return [Issue, nil]
 #: service/lib/agama/storage/config_checkers/search.rb:287
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid ""
 "The device '%{member_name}' cannot be partitioned because it is part of the "
 "reused MD RAID '%{reused_name}'"
 msgstr ""
-"Laitetta ”%{member}” ei voi osioida koska se on osa MD_RAIDia %{md_raid}"
+"Laitetta ”%{member_name}” ei voi osioida, koska se on osa uudelleenkäytettyä "
+"MD RAIDia ”%{reused_name}”"
 
 #. TRANSLATORS: %{member_name} and %{reused_name} are replaced by device names (e.g.,
 #. "/dev/vda", "/dev/md0").
 #: service/lib/agama/storage/config_checkers/search.rb:297
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid ""
 "The device '%{member_name}' cannot be partitioned because it is a physical "
 "volume of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"Laitetta ”%{member}” ei voi osioida koska se on osa MD_RAIDia %{md_raid}"
+"Laitetta ”%{member_name}” ei voi osioida, koska se on fyysinen taltio "
+"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”"
 
 #. Issue if the device member is used by other device (e.g., as target for physical volumes).
 #.
 #. @param member_config [#search]
 #. @return [Issue, nil]
 #: service/lib/agama/storage/config_checkers/search.rb:326
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid ""
 "The device '%{member_name}' cannot be used because it is part of the reused "
 "MD RAID '%{reused_name}'"
 msgstr ""
-"Laitetta ”%{member}” ei voi käyttää koska se on osa MD_RAIDia %{md_raid}"
+"Laitetta ”%{member_name}” ei voi käyttää, koska se on osa uudelleenkäytettyä "
+"MD RAIDia ”%{reused_name}”"
 
 #. TRANSLATORS: %{member_name} and %{reused_name} are replaced by device names (e.g.,
 #. "/dev/vda", "/dev/md0").
 #: service/lib/agama/storage/config_checkers/search.rb:336
-#, fuzzy, perl-brace-format
+#, perl-brace-format
 msgid ""
 "The device '%{member_name}' cannot be used because it is a physical volume "
 "of the reused LVM volume group '%{reused_name}'"
 msgstr ""
-"Laitetta ”%{member}” ei voi käyttää koska se on osa MD_RAIDia %{md_raid}"
+"Laitetta ”%{member_name}” ei voi käyttää, koska se on fyysinen taltio "
+"uudelleenkäytetyssä LVM-taltioryhmässä ”%{reused_name}”"
 
 #. @return [String]
 #: service/lib/agama/storage/config_checkers/search.rb:384
@@ -421,7 +433,7 @@ msgstr "Looginen LVM-taltio"
 
 #: service/lib/agama/storage/config_checkers/search.rb:392
 msgid "LVM volume group"
-msgstr ""
+msgstr "LVM-taltioryhmä"
 
 #: service/lib/agama/storage/config_checkers/search.rb:394
 msgid "device"
@@ -432,13 +444,13 @@ msgstr "laite"
 #. @return [Issue, nil]
 #: service/lib/agama/storage/config_checkers/volume_group.rb:85
 msgid "There is a volume group without name"
-msgstr "Nimetön taltioryhmä löytynyt"
+msgstr "Järjestelmässä on nimetön taltioryhmä"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "pv1").
 #: service/lib/agama/storage/config_checkers/volume_group.rb:117
 #, c-format
 msgid "There is no LVM physical volume with alias '%s'"
-msgstr "Fyysistä LVM-taltiota aliaksella ”%s” ei ole"
+msgstr "LVM fyysistä-taltiota aliaksella ”%s” ei ole"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "pv1").
 #: service/lib/agama/storage/config_checkers/volume_group.rb:144
@@ -454,7 +466,7 @@ msgstr ""
 #: service/lib/agama/storage/config_checkers/volume_group.rb:164
 #, c-format
 msgid "There is no target device for LVM physical volumes with alias '%s'"
-msgstr "Fyysisille LVM-taltioillle aliaksella ”%s” ei ole kohdelaitetta"
+msgstr "LVM-fyysisille taltioillle aliaksella ”%s” ei ole kohdelaitetta"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "disk1").
 #: service/lib/agama/storage/config_checkers/volume_groups.rb:66
@@ -468,20 +480,15 @@ msgstr ""
 #.
 #. @return [String, nil] nil if there is content or there is any other reasons.
 #: service/lib/agama/storage/device_shrinking.rb:157
-msgid ""
-"Neither a file system nor a storage system was detected on the device. In "
-"case the device does contain a file system or a storage system that is not "
-"supported, resizing will most likely cause data loss."
+msgid "No content was detected on the device."
 msgstr ""
-"Tiedostojärjestelmää tai tallennusjärjestelmää ei havaittu laitteella. "
-"Mikäli laitteella on kuitenkin tiedosto- tai tallennusjärjestelmä jota ei "
-"tueta, laitteen koon muuttaminen aiheuttaa luultavasti tietojen häviämistä."
 
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
-#: service/lib/agama/storage/device_shrinking.rb:168
-msgid "Shrinking is not supported by this device"
+#: service/lib/agama/storage/device_shrinking.rb:166
+#, fuzzy
+msgid "Shrinking is not supported by this device."
 msgstr "Tämä laite ei tue koon pienentämistä"
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
@@ -495,7 +502,7 @@ msgstr "Kopioidaan tärkeitä asennustiedostoja kohdejärjestelmään"
 #. @param questions_client [Agama::HTTP::Clients::Questions]
 #: service/lib/agama/storage/finisher.rb:174
 msgid "Installing bootloader"
-msgstr "Asennetaan käynnistyslatainta"
+msgstr "Asennetaan käynnistyslataajaa"
 
 #. Executes the bootloader installation.
 #.
@@ -504,9 +511,8 @@ msgstr "Asennetaan käynnistyslatainta"
 #.
 #. @raise [StandardError] if the installation fails and the user chooses to abort.
 #: service/lib/agama/storage/finisher.rb:186
-#, fuzzy
 msgid "Writing bootloader configuration failed."
-msgstr "Kirjoitetaan alkulatausohjelman asetuksia"
+msgstr "Käynnistyslataajan asetusten kirjoittaminen epäonnistui."
 
 #. Asks the user whether to retry, skip, or abort the installation.
 #.
@@ -518,21 +524,24 @@ msgid ""
 "bootloader installation completely. If you skip the bootloader installation "
 "your system might not boot."
 msgstr ""
+"Käynnistyslataajan asentaminen ei onnistunut. Voit yrittää uudelleen tai "
+"jättää käynnistyslataajan asennuksen kokonaan väliin. Jos jätät "
+"käynnistyslataajan asentamatta, järjestelmä ei välttämättä käynnisty."
 
 #. Step to finish the Y2Storage configuration
 #: service/lib/agama/storage/finisher.rb:245
 msgid "Adjusting storage configuration"
-msgstr "Tallennustilan asetusten muuttaminen"
+msgstr "Tallennustilamääritysten säätäminen"
 
 #. Step to finish the iSCSI configuration
 #: service/lib/agama/storage/finisher.rb:259
 msgid "Adjusting iSCSI configuration"
-msgstr "Määritetään iSCSI-asetuksia"
+msgstr "Säädetään iSCSI-asetuksia"
 
 #. Step to configure the file-system snapshots
 #: service/lib/agama/storage/finisher.rb:271
 msgid "Configuring file systems snapshots"
-msgstr "Määritetään tiedostojärjestelmän tilannekuvia"
+msgstr "Määritetään tiedostojärjestelmien tilannekuvia"
 
 #. Returns an issue if there is no candidate device for installation
 #.
@@ -553,9 +562,8 @@ msgstr ""
 #.
 #. @return [Issue]
 #: service/lib/agama/storage/proposal.rb:361
-#, fuzzy
 msgid "A problem occurred while calculating the storage setup"
-msgstr "Tallennustila-asetusten laskemisessa tapahtui ongelma"
+msgstr "Tallennustila-asetusten laskemisessa ilmeni ongelma"
 
 #. Step to copy the installation logs
 #: service/lib/agama/storage/umounter.rb:108
@@ -586,6 +594,16 @@ msgstr "zFCP-laitetta %s ei voi aktivoida"
 #, c-format
 msgid "The zFCP device %s cannot be deactivated"
 msgstr "zFCP-laitetta %s ei voi deaktivoida"
+
+#~ msgid ""
+#~ "Neither a file system nor a storage system was detected on the device. In "
+#~ "case the device does contain a file system or a storage system that is "
+#~ "not supported, resizing will most likely cause data loss."
+#~ msgstr ""
+#~ "Tiedostojärjestelmää tai tallennusjärjestelmää ei havaittu laitteella. "
+#~ "Mikäli laitteella on kuitenkin tiedosto- tai tallennusjärjestelmä jota ei "
+#~ "tueta, laitteen koon muuttaminen aiheuttaa luultavasti tietojen "
+#~ "häviämistä."
 
 #, perl-brace-format
 #~ msgid "Found unsupported elements in the AutoYaST profile: %{keys}."

@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:05+0000\n"
-"PO-Revision-Date: 2026-08-25 15:33+0000\n"
-"Last-Translator: Efe Mert <efemert1@proton.me>\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
+"PO-Revision-Date: 2026-12-11 21:13+0000\n"
+"Last-Translator: yakup <mtopac2027@gmail.com>\n"
 "Language-Team: Turkish <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/tr/>\n"
 "Language: tr\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
@@ -120,7 +120,7 @@ msgid "Please enter the root password:"
 msgstr "Lütfen kök şifresini giriniz:"
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
 msgstr ""
 
@@ -850,9 +850,10 @@ msgstr "Önyükleyici ayarlarının saklanması"
 msgid "Preparing the software proposal"
 msgstr "Yazılım teklifinin hazırlanması"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "SELinux yapılandırılıyor"
+#: agama-manager/src/actions.rs:777
+#, fuzzy
+msgid "Configuring the security module"
+msgstr "Sistem yapılandırılıyor"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1083,16 +1084,16 @@ msgstr "Hata:"
 msgid "Details:"
 msgstr "Detaylar:"
 
-#: agama-utils/src/api/question.rs:252
+#: agama-utils/src/api/question.rs:254
 #, fuzzy
 msgid "Question"
 msgstr "Sorular"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Hayır"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Evet"
 
@@ -1107,6 +1108,9 @@ msgstr "desen"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "ürün"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "SELinux yapılandırılıyor"
 
 #~ msgid "Continue"
 #~ msgstr "Devam et"

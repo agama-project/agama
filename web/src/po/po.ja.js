@@ -3,6 +3,9 @@ export default {
     "plural-forms": (n) => 0,
     "language": "ja"
   },
+  " (updated)": [
+    " (更新済み)"
+  ],
   "\"%s\"": [
     "\"%s\""
   ],
@@ -36,8 +39,17 @@ export default {
   "%1$s and [%2$d more]": [
     "%1$s [さらに %2$d 個のアドレスがあります]"
   ],
-  "%1$s at %2$s": [
-    "%2$s にある %1$s"
+  "%1$s is already assigned to %2$s": [
+    "%1$s は既に %2$s に割り当て済みです"
+  ],
+  "%1$s is already assigned to a new logical volume in %2$s": [
+    "%1$s は既に %2$s 内の新しい論理ボリュームに割り当て済みです"
+  ],
+  "%1$s is already assigned to a new partition on %2$s": [
+    "%1$s は既に %2$s 内の新しいパーティションに割り当て済みです"
+  ],
+  "%1$s is already assigned to the logical volume %2$s in %3$s": [
+    "%1$s は既に %3$s 内の論理ボリューム %2$s に割り当て済みです"
   ],
   "%1$s keyboard - %2$s timezone": [
     "%1$s キーボード - %2$s タイムゾーン"
@@ -59,6 +71,9 @@ export default {
   ],
   "%d NTP server": [
     "%d 個の NTP サーバ"
+  ],
+  "%d additional partition": [
+    "%d 個の追加パーティション"
   ],
   "%d connections available": [
     "%d 個の接続が利用可能です"
@@ -90,8 +105,20 @@ export default {
   "%d entries added.": [
     "%d 個の項目を追加しました。"
   ],
+  "%d existing logical volume": [
+    "%d 個の既存の論理ボリューム"
+  ],
+  "%d existing logical volume will be formatted": [
+    "%d 個の既存の論理ボリュームをフォーマットします"
+  ],
+  "%d existing partition": [
+    "%d 個の既存パーティション"
+  ],
   "%d invalid entries removed.": [
     "%d 個の正しくない項目を削除しました。"
+  ],
+  "%d logical volume will be deleted": [
+    "%d 個の論理ボリュームを削除します"
   ],
   "%d matches the filter": [
     "該当した %d 個のパターンがあります"
@@ -102,11 +129,26 @@ export default {
   "%d more": [
     "さらに %d 個の項目があります"
   ],
+  "%d new logical volume": [
+    "%d 個の新しい論理ボリューム"
+  ],
+  "%d new partition": [
+    "%d 個の新しいパーティション"
+  ],
   "%d options available.": [
     "%d 個のオプションが利用可能です。"
   ],
   "%d other mode available": [
     "%d 個の他のモードが利用可能です"
+  ],
+  "%d partition may be shrunk": [
+    "最大で %d 個のパーティションを必要に応じて縮小します"
+  ],
+  "%d partition will be deleted": [
+    "%d 個のパーティションを削除します"
+  ],
+  "%d partition will be formatted": [
+    "%d 個のパーティションをフォーマットします"
   ],
   "%d pattern found": [
     "%d 個のパターンが見つかりました"
@@ -115,10 +157,7 @@ export default {
     "%s (一般的なマウントポイントに対する既定のファイルシステム)"
   ],
   "%s (keep data)": [
-    "%s (データを保持する)"
-  ],
-  "%s - %s": [
-    "%s - %s"
+    "%s (データを維持する)"
   ],
   "%s Gb/s": [
     "%s Gb/s"
@@ -141,6 +180,15 @@ export default {
   "%s and %s": [
     "%s, %s"
   ],
+  "%s as a new logical volume": [
+    "新しい論理ボリュームとして %s"
+  ],
+  "%s as a new partition": [
+    "新しいパーティションとして %s"
+  ],
+  "%s as an additional partition": [
+    "追加パーティションとして %s"
+  ],
   "%s at portal %s does not exist or cannot be reached.": [
     "%s (ポータル %s 内) は存在していないか、相手に届きません。"
   ],
@@ -152,6 +200,12 @@ export default {
   ],
   "%s entries": [
     "%s の項目"
+  ],
+  "%s file system.": [
+    "%s ファイルシステムです。"
+  ],
+  "%s file system: [it will be deleted and its data lost].": [
+    "%s ファイルシステム: [削除 (データ喪失) が予定されています] 。"
   ],
   "%s has been registered with below information.": [
     "%s を下記の情報で登録しました。"
@@ -177,6 +231,12 @@ export default {
   "%s moved to the text box for editing.": [
     "%s を編集のためテキストボックスに移動しました。"
   ],
+  "%s on an existing logical volume": [
+    "既存の論理ボリュームとして %s"
+  ],
+  "%s on an existing partition": [
+    "既存のパーティション内の %s"
+  ],
   "%s removed.": [
     "%s を削除しました。"
   ],
@@ -188,9 +248,6 @@ export default {
   ],
   "%s will be created as a logical volume": [
     "%s を論理ボリューム内に作成します"
-  ],
-  "%s will be created as a partition": [
-    "%s をパーティションとして作成します"
   ],
   "%s will still contain the configured LVM groups and any partition needed to boot": [
     "%s には起動に必要な LVM グループとパーティションが含まれています"
@@ -222,33 +279,6 @@ export default {
   "802.1ad": [
     "802.1ad"
   ],
-  "A file system will be used for the whole device": [
-    "ファイルシステムはデバイス全体を使用する"
-  ],
-  "A logical volume may be deleted": [
-    "論理ボリュームを削除するかもしれません"
-  ],
-  "A logical volume may be shrunk": [
-    "論理ボリュームを縮小するかもしれません"
-  ],
-  "A logical volume will be deleted": [
-    "論理ボリュームを削除します"
-  ],
-  "A new logical volume will be created for %s": [
-    "%s に対して新しい論理ボリュームを作成します"
-  ],
-  "A new partition will be created for %s": [
-    "%s に対して新しいパーティションを作成する"
-  ],
-  "A partition may be deleted": [
-    "パーティションを削除するかもしれません"
-  ],
-  "A partition may be shrunk": [
-    "パーティションを縮小するかもしれません"
-  ],
-  "A partition will be deleted": [
-    "パーティションを削除する"
-  ],
   "Accept": [
     "受け入れる"
   ],
@@ -259,7 +289,7 @@ export default {
     "処理"
   ],
   "Actions": [
-    "処理"
+    "操作"
   ],
   "Actions for %s": [
     "%s に対する処理"
@@ -267,8 +297,20 @@ export default {
   "Actions for %s at portal %s": [
     "%s (ポータル %s 内) に対する処理"
   ],
+  "Actions for all logical volumes": [
+    "すべての論理ボリュームに対する操作"
+  ],
+  "Actions for all partitions": [
+    "すべてのパーティションに対する操作"
+  ],
   "Actions for the selected device:": [
     "選択した %s 個のデバイスに対する処理:"
+  ],
+  "Actions for this configuration": [
+    "この設定に対する操作"
+  ],
+  "Actions on current content": [
+    "現在の内容に対する操作"
   ],
   "Activate": [
     "有効化"
@@ -303,9 +345,6 @@ export default {
   "Add LVM volume group": [
     "新規 LVM ボリュームグループの追加"
   ],
-  "Add a partition or mount an existing one": [
-    "パーティションの追加または既存のパーティションのマウント"
-  ],
   "Add connection": [
     "接続の追加"
   ],
@@ -315,17 +354,20 @@ export default {
   "Add logical volume": [
     "論理ボリュームの追加"
   ],
-  "Add or use logical volume": [
-    "論理ボリュームの追加または使用"
+  "Add more devices": [
+    "さらなるデバイスの追加"
   ],
-  "Add or use partition": [
-    "パーティションの追加または使用"
+  "Add partition": [
+    "パーティションの追加"
   ],
   "Additional CHAP authentication performed by the initiator": [
     "イニシエータによる追加の CHAP 認証"
   ],
   "Additional format arguments": [
     "追加のフォーマットパラメータ"
+  ],
+  "Additional partitions to boot the system may be created if needed.": [
+    "必要に応じてシステムを起動するための追加パーティションを作成します。"
   ],
   "Additional patterns": [
     "追加のパターン"
@@ -336,9 +378,6 @@ export default {
   "Address and gateway assigned from the network": [
     "アドレスとゲートウエイをネットワーク側から割り当てます"
   ],
-  "Adjust the settings below to make the new system fit into the available space.": [
-    "新しいシステムが利用可能な容量内に収まるように設定を調整してください。"
-  ],
   "Administrator account": [
     "管理者アカウント"
   ],
@@ -348,11 +387,11 @@ export default {
   "All background tasks completed": [
     "全てのバックグラウンド処理が完了しました"
   ],
-  "All content not configured to be mounted will be deleted": [
-    "マウントするように設定していない全ての内容を削除する"
+  "All data will be deleted": [
+    "全てのデータを削除します"
   ],
-  "All content will be deleted": [
-    "全ての内容を削除する"
+  "All disk content will be deleted": [
+    "ディスクの内容を全て削除します"
   ],
   "All fields are required.": [
     "全ての項目に入力する必要があります。"
@@ -366,11 +405,17 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "利用可能な全ての zFCP コントローラが有効化済みです。"
   ],
+  "All the content of the device will be deleted": [
+    "デバイス内のすべてのデータが削除されます"
+  ],
   "All values removed.": [
     "すべての値を削除しました。"
   ],
-  "Allow shrinking": [
-    "サイズ縮小を許可する"
+  "All volume group content will be deleted": [
+    "全てのボリュームグループを削除します"
+  ],
+  "Already assigned to another device": [
+    "他のデバイスに割り当て済み"
   ],
   "Already using all available devices": [
     "既に利用可能な全てのデバイスを使用しています"
@@ -378,29 +423,56 @@ export default {
   "Already using all available disks": [
     "既に利用可能な全てのディスクを使用しています"
   ],
-  "An existing logical volume will be used for %s": [
-    "%s に対して既存の論理ボリュームを使用します"
+  "Already using existing logical volumes": [
+    "すでに既存の論理ボリュームを使用しています"
   ],
-  "An existing partition will be used for %s": [
-    "%s に対して既存のパーティションを使用する"
+  "Already using existing partitions": [
+    "すでに既存のパーティションを使用しています"
+  ],
+  "An existing logical volume may be shrunk": [
+    "既存の論理ボリュームを必要に応じて縮小します"
   ],
   "Any existing data on %s will be destroyed when installation begins.": [
     "インストールを開始すると、 %s にある既存のデータは全て削除されます。"
   ],
-  "Any existing logical volume will be removed and all data in the volume group will be lost.": [
-    "全ての論理ボリュームを削除し、ボリュームグループ内に存在するデータを全て消去します。"
-  ],
-  "Any existing partition will be removed and all data in the disk will be lost.": [
-    "全てのパーティションを削除し、ディスク内に存在するデータを全て消去します。"
-  ],
-  "Any partition needed to boot will be configured.": [
-    "起動に必要なパーティションについても設定を行います。"
-  ],
   "Appearance": [
     "外観"
   ],
+  "Applying the configuration implies allocating %s.": [
+    "設定を適用すると、 %s の割り当てを行うことになります。"
+  ],
+  "Applying the configuration implies allocating the boot partition and also %s.": [
+    "設定を適用すると、起動用パーティションと %s の割り当てを行うことになります。"
+  ],
+  "Applying the configuration will take [%d action] during final installation, [with potential data loss].": [
+    "[%d 個の処理] を含む設定 ([潜在的なデータ喪失を含む]) は最終的なインストール時に適用されます。"
+  ],
+  "Applying the configuration will take [%d action] during final installation, with no expected data loss.": [
+    "[%d 個の処理] を含む設定 ([潜在的なデータ喪失を含まない]) は最終的なインストール時に適用されます。"
+  ],
   "As required by the logical volumes": [
     "論理ボリュームで必要となる分だけ"
+  ],
+  "Assign %1$s to %2$s instead": [
+    "代わりに %1$s を %2$s に割り当てます"
+  ],
+  "Assign %1$s to the RAID %2$s instead": [
+    "代わりに %1$s を RAID %2$s に割り当てます"
+  ],
+  "Assign %1$s to the disk %2$s instead": [
+    "代わりに %1$s をディスク %2$s に割り当てます"
+  ],
+  "Assign %1$s to the logical volume %2$s instead": [
+    "代わりに %1$s を論理ボリューム %2$s に割り当てます"
+  ],
+  "Assign %s to this new logical volume instead": [
+    "代わりに %s をこの新しいボリュームに割り当てます"
+  ],
+  "Assign %s to this new partition instead": [
+    "代わりに %s をこの新しいパーティションに割り当てます"
+  ],
+  "Assign a mount point": [
+    "マウントポイントの割り当て"
   ],
   "At least one DNS search domain is required": [
     "1 つ以上の DNS 検索ドメインを設定する必要があります"
@@ -425,12 +497,6 @@ export default {
   ],
   "At least one bridge port is required": [
     "1 つ以上のブリッジポートを設定する必要があります"
-  ],
-  "At least one logical volume will be deleted": [
-    "少なくとも 1 つ以上の論理ボリュームを削除します"
-  ],
-  "At least one partition will be deleted": [
-    "少なくとも 1 つのパーティションを削除する"
   ],
   "Authentication": [
     "認証"
@@ -462,6 +528,9 @@ export default {
   "Automatic contrast": [
     "自動コントラスト"
   ],
+  "BIOS boot partition": [
+    "BIOS 起動パーティション"
+  ],
   "Back": [
     "戻る"
   ],
@@ -471,8 +540,20 @@ export default {
   "Bcachefs": [
     "bcachefs"
   ],
-  "Before %s": [
-    "変更前: %s"
+  "Bear in mind that using Btrfs snapshots results in a bigger auto-calculated size of the partition for %s.": [
+    "btrfs スナップショット機能を使用する場合、 %s に対するパーティションサイズの自動計算結果が大きくなることに注意してください。"
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system": [
+    "いくつかのパーティションサイズを自動計算する場合、システムに搭載されたメモリ量が計算結果に影響することに注意してください"
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system and, in the case of %s, by the usage of Btrfs snapshots.": [
+    "いくつかのパーティションサイズを自動計算する場合、システムに搭載されたメモリ量が計算結果に影響するほか、 %s に関しては btrfs スナップショットの利用可否が結果に影響することに注意してください。"
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for %s is influenced by the usage of Btrfs snapshots and the amount of RAM in the system.": [
+    "%s に対するパーティションサイズを自動計算する場合、 btrfs スナップショットの利用可否とシステムに搭載されたメモリ量が計算結果に影響することに注意してください。"
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for '%s' is influenced by the amount of RAM in the system": [
+    "'%s' に対するパーティションサイズを自動計算する場合、システムに搭載されたメモリ量が計算結果に影響することに注意してください"
   ],
   "Below %s devices are offline and cannot be formatted.": [
     "下記 %s 個のデバイスがオフラインになっているため、フォーマットできません。"
@@ -500,6 +581,18 @@ export default {
   ],
   "Bond ports": [
     "ボンディングポート"
+  ],
+  "Boot disk: %s": [
+    "起動ディスク: %s"
+  ],
+  "Boot disk: [auto]": [
+    "起動ディスク: [自動]"
+  ],
+  "Boot disk: [not configured]": [
+    "起動ディスク: [未設定]"
+  ],
+  "Boot disk: [not selected]": [
+    "起動ディスク: [未選択]"
   ],
   "Boot options": [
     "起動オプション"
@@ -570,6 +663,9 @@ export default {
   "Cannot be changed in remote installation": [
     "リモートインストールの場合は変更できません"
   ],
+  "Cannot be shrunk": [
+    "縮小できません"
+  ],
   "Cannot connect": [
     "接続できません"
   ],
@@ -585,14 +681,17 @@ export default {
   "Change Language": [
     "言語の変更"
   ],
+  "Change boot options": [
+    "起動オプションの変更"
+  ],
   "Change desktop": [
     "デスクトップ環境の変更"
   ],
-  "Change device menu": [
-    "デバイスメニューの変更"
-  ],
   "Change filters and try again.": [
     "フィルタを変更してやり直してください。"
+  ],
+  "Change how the volume group will be created": [
+    "ボリュームグループの作成方法の変更"
   ],
   "Change keyboard": [
     "キーボードの変更"
@@ -609,38 +708,26 @@ export default {
   "Change product or mode": [
     "製品またはモードの変更"
   ],
-  "Change the device to configure": [
-    "設定したいデバイスの変更"
+  "Change target disk": [
+    "対象のディスクを変更"
   ],
-  "Change the device to create %s": [
-    "%s を作成するデバイスの変更"
-  ],
-  "Change the device to format as %s": [
-    "%s としてフォーマットするデバイスの変更"
-  ],
-  "Change the device to install the system": [
-    "システムのインストール先となるデバイスの変更"
-  ],
-  "Change the file system or mount point": [
-    "ファイルシステムまたはマウントポイントの変更"
+  "Change the partitions or adjust its size limits.": [
+    "パーティションやそのサイズ制限を変更してください。"
   ],
   "Change to %s": [
     "%s に変更"
   ],
-  "Change volume group menu": [
-    "ボリュームグループメニューの変更"
-  ],
   "Changes could not be applied": [
     "変更を適用することができませんでした"
   ],
-  "Changes in these settings will immediately update the 'Result' section below.": [
-    "これらの設定を変更すると、下記の '結果' セクションに即時に反映されます。"
-  ],
-  "Changes successfully applied": [
-    "変更の適用に成功しました"
+  "Changing the partitions or adjusting its size limits.": [
+    "パーティションもしくはそのサイズ制限を変更してください。"
   ],
   "Changing the product will reset your current settings.": [
     "製品を変更すると、現在までに設定した内容がリセットされます。"
+  ],
+  "Changing the way the partitions are distributed on the different disks.": [
+    "複数のディスクにパーティションを分散する際、その方式を変更してください。"
   ],
   "Channel": [
     "チャネル"
@@ -653,6 +740,18 @@ export default {
   ],
   "Choose a RAID device to define partitions or to mount": [
     "パーティションの設定またはマウントを行う RAID デバイスを選択してください"
+  ],
+  "Choose a different device to configure": [
+    "設定したい別のデバイスを選択"
+  ],
+  "Choose a different device to create %s": [
+    "%s を作成するための別のデバイスを選択"
+  ],
+  "Choose a different device to format as %s": [
+    "%s としてフォーマットする別のデバイスを選択"
+  ],
+  "Choose a different device to install the system": [
+    "システムのインストールを行う別のデバイスを選択"
   ],
   "Choose a disk for placing the boot loader": [
     "ブートローダを配置するディスクを選択してください"
@@ -729,6 +828,9 @@ export default {
   "Configure device menu": [
     "デバイスメニューの設定"
   ],
+  "Configure encryption": [
+    "暗号化の設定"
+  ],
   "Configure iSCSI": [
     "iSCSI の設定"
   ],
@@ -740,6 +842,15 @@ export default {
   ],
   "Configure the Network Time Protocol (NTP) servers used to set the system date and time.": [
     "Network Time Protocol (NTP) サーバを設定することで、システムの日時を自動設定することができます。"
+  ],
+  "Configure whether to delete or shrink logical volumes": [
+    "論理ボリュームの削除や縮小を行うかどうかの設定"
+  ],
+  "Configure whether to delete or shrink partitions": [
+    "パーティションの削除や縮小を行うかどうかの設定"
+  ],
+  "Configure which storage devices will be used to install and how": [
+    "インストールに使用するストレージデバイスとその使用方法の設定"
   ],
   "Configure zFCP": [
     "zFCP の設定"
@@ -810,6 +921,9 @@ export default {
   "Connection not found or lost": [
     "接続が見つからないか、接続が失われています"
   ],
+  "Consider adjusting one or several of the following aspects.": [
+    "下記のいずれか (複数でもかまいません) を検討してください。"
+  ],
   "Content": [
     "内容"
   ],
@@ -837,8 +951,11 @@ export default {
   "Could not log in": [
     "ログインできませんでした"
   ],
-  "Create LVM volume group %s": [
-    "LVM ボリュームグループ %s の作成"
+  "Create": [
+    "作成"
+  ],
+  "Create %s": [
+    "%s の作成"
   ],
   "Create LVM volume group on %s": [
     "%s 内に LVM ボリュームグループを作成"
@@ -861,23 +978,35 @@ export default {
   "Current": [
     "維持する"
   ],
-  "Current %s": [
-    "現在の %s"
-  ],
   "Current content": [
     "現在の内容"
   ],
-  "Current logical volumes will be kept": [
-    "現在の論理ボリュームを維持します"
+  "Current logical volumes": [
+    "現在の論理ボリューム"
   ],
-  "Current partitions will be kept": [
-    "現在のパーティションを維持する"
+  "Current partitions": [
+    "現在のパーティション"
   ],
   "Current selection": [
     "現在の選択"
   ],
   "Custom": [
     "独自設定"
+  ],
+  "Customize how the disk will be used": [
+    "ディスクの使用方法のカスタマイズ"
+  ],
+  "Customize how the new volume group will be created and define its logical volumes.": [
+    "新しいボリュームグループの作成方法のほか、論理ボリュームの設定方法をカスタマイズします。"
+  ],
+  "Customize how the system will use this disk, any current content may be affected.": [
+    "システムでのディスクの使用方法をカスタマイズします。ディスク内にある内容に影響する場合があります。"
+  ],
+  "Customize how the volume group will be used": [
+    "ボリュームグループの使用方法のカスタマイズ"
+  ],
+  "Customize how this disk will be used, existing partitions can be deleted or reduced to make space for the new system or can be used by it.": [
+    "ディスクの使用方法を設定します。既存のパーティションを削除したり縮小したりできるほか、そのまま使用することもできます。"
   ],
   "DASD": [
     "DASD"
@@ -912,6 +1041,21 @@ export default {
   "Data collection may take a while. The download will start automatically once the file is ready.": [
     "データ収集にはしばらくの時間がかかります。ファイルの準備ができ次第、自動的にダウンロードが始まります。"
   ],
+  "Data will be kept, not used by the new system.": [
+    "データはそのまま保持され、新しいシステムでは使用しません。"
+  ],
+  "Data will be kept, up to %s may be freed for new logical volumes.": [
+    "データは保持され、新しい論理ボリューム向けに %s が解放されます。"
+  ],
+  "Data will be kept, up to %s may be freed for new partitions.": [
+    "データは保持され、新しいパーティション向けに %s が解放されます。"
+  ],
+  "Data will be lost, %s will be freed for new logical volumes.": [
+    "データは失われ、新しい論理ボリューム向けに %s が解放されます。"
+  ],
+  "Data will be lost, %s will be freed for new partitions.": [
+    "データは失われ、新しいパーティション向けに %s が解放されます。"
+  ],
   "Deactivate": [
     "無効化"
   ],
@@ -942,14 +1086,38 @@ export default {
   "Define an administrator user": [
     "管理者ユーザを設定する"
   ],
+  "Define logical volumes for the new system.": [
+    "新しいシステム向けの論理ボリュームを設定してください。"
+  ],
   "Define more file system settings": [
     "ファイルシステムを詳細に設定する"
+  ],
+  "Define some partitions or format the whole device.": [
+    "パーティションを設定するか、デバイス全体をフォーマットしてください。"
+  ],
+  "Define some partitions to be created, mounted or formatted during instalation, or set the device to be formatted with no partitions.": [
+    "インストール時に作成やフォーマット、もしくはそのままマウントするパーティションを設定してください。なお、パーティション無しでフォーマットすることもできます。"
+  ],
+  "Define some partitions, format the whole device or mount the existing %s file system.": [
+    "パーティションを設定するか、デバイス全体をフォーマットするか、もしくは既存の %s ファイルシステムをマウントしてください。"
+  ],
+  "Define the logical volumes, existing volumes can be deleted or reduced to make space for the new system or can be used by it.": [
+    "論理ボリュームを設定します。新しくシステムをインストールするため、既存のボリュームを削除したり縮小したりできるほか、そのまま使用することもできます。"
   ],
   "Delete": [
     "削除"
   ],
-  "Delete current content": [
-    "現在の内容を全て削除する"
+  "Delete all logical volumes": [
+    "すべての論理ボリュームを削除します"
+  ],
+  "Delete all logical volumes with no mount point": [
+    "マウントポイントのないすべての論理ボリュームを削除します"
+  ],
+  "Delete all partitions": [
+    "すべてのパーティションを削除します"
+  ],
+  "Delete all partitions with no mount point": [
+    "マウントポイントのないすべてのパーティションを削除します"
   ],
   "Delete existing data and install %s?": [
     "既存のデータを削除して %s をインストールしてよろしいですか？"
@@ -972,9 +1140,6 @@ export default {
   "Device": [
     "デバイス"
   ],
-  "Device %s menu": [
-    "デバイス %s メニュー"
-  ],
   "Device MAC address": [
     "デバイス MAC アドレス"
   ],
@@ -995,6 +1160,9 @@ export default {
   ],
   "Device not found": [
     "デバイスが見つかりません"
+  ],
+  "Devices of the installation": [
+    "インストールのデバイス"
   ],
   "Disabled": [
     "無効"
@@ -1046,6 +1214,12 @@ export default {
   ],
   "Do not modify": [
     "変更しない"
+  ],
+  "Do not modify logical volumes": [
+    "論理ボリュームを変更しません"
+  ],
+  "Do not modify partitions": [
+    "パーティションを変更しません"
   ],
   "Do not register": [
     "登録しない"
@@ -1110,6 +1284,9 @@ export default {
   "E.g., example.com": [
     "例: example.com"
   ],
+  "EFI system partition": [
+    "EFI システムパーティション"
+  ],
   "Edit": [
     "編集"
   ],
@@ -1119,14 +1296,11 @@ export default {
   "Edit connection settings": [
     "接続設定の編集"
   ],
-  "Edit volume group": [
+  "Edit the volume group": [
     "ボリュームグループの編集"
   ],
   "Email": [
     "電子メール"
-  ],
-  "Empty LVM volume group %s": [
-    "空の LVM ボリュームグループ %s"
   ],
   "Enable mutual verification": [
     "相互検証を有効にする"
@@ -1134,32 +1308,35 @@ export default {
   "Enabled": [
     "有効"
   ],
+  "Enabled with TPM unlocking": [
+    "TPM 解錠を有効化する"
+  ],
   "Enabled with the system default settings": [
     "システム既定の設定で有効化します"
   ],
   "Encapsulation protocol": [
     "カプセル化プロトコル"
   ],
-  "Encrypt the system": [
-    "システムの暗号化"
+  "Encrypt the information and use the TPM to decrypt automatically": [
+    "情報を暗号化します。暗号解読は TPM を使用して自動的に行います"
+  ],
+  "Encrypt the information, the password will be requested on each boot": [
+    "情報を暗号化します。これにより、起動時に毎回パスワード入力が求められるようになります"
   ],
   "Encryption": [
     "暗号化"
   ],
-  "Encryption is disabled": [
-    "暗号化は無効化されています"
-  ],
-  "Encryption is enabled": [
-    "暗号化は有効化されています"
-  ],
-  "Encryption is enabled using TPM unlocking": [
-    "暗号化は TPM 解錠を利用して有効化されています"
+  "Encryption could not be configured": [
+    "暗号化を設定できませんでした"
   ],
   "Encryption password": [
     "暗号化パスワード"
   ],
-  "Encryption settings": [
-    "暗号化の設定"
+  "Encryption: [disabled]": [
+    "暗号化: [無効]"
+  ],
+  "Encryption: [enabled]": [
+    "暗号化: [有効]"
   ],
   "Enter": [
     "Enter"
@@ -1254,6 +1431,9 @@ export default {
   "Failed to calculate a storage layout": [
     "ストレージ配置の算出に失敗しました"
   ],
+  "Failed to plan storage changes": [
+    "ストレージの変更計画の作成に失敗しました"
+  ],
   "File system": [
     "ファイルシステム"
   ],
@@ -1275,12 +1455,6 @@ export default {
   "Final layout": [
     "最終形態"
   ],
-  "Final structure of the system after installation.": [
-    "インストール後のシステムの最終形です。"
-  ],
-  "Find space in %s": [
-    "%s 内での容量検出"
-  ],
   "Fix invalid settings before starting the installation.": [
     "インストールを開始する前に、直すべき設定を修正してください。"
   ],
@@ -1296,23 +1470,26 @@ export default {
   "Format": [
     "フォーマット"
   ],
-  "Format RAID %s": [
-    "RAID %s のフォーマット"
+  "Format %s": [
+    "%s のフォーマット"
+  ],
+  "Format device": [
+    "デバイスのフォーマット"
   ],
   "Format device %s": [
     "デバイス %s のフォーマット"
   ],
-  "Format disk %s": [
-    "ディスク %s をフォーマットする"
+  "Format for %s": [
+    "%s 向けにフォーマット"
   ],
   "Format now": [
     "今すぐフォーマットする"
   ],
+  "Format or mount": [
+    "フォーマットまたはマウント"
+  ],
   "Format selected devices?": [
     "選択したデバイスをフォーマットしますか？"
-  ],
-  "Format the whole device or mount an existing file system": [
-    "デバイス全体のフォーマットまたは既存のファイルシステムのマウント"
   ],
   "Formatted": [
     "フォーマット済み"
@@ -1320,14 +1497,17 @@ export default {
   "Formatting devices": [
     "デバイスをフォーマットしています"
   ],
+  "Formatting it for %s": [
+    "%s 向けにフォーマットします"
+  ],
   "Forward delay": [
     "伝送遅延"
   ],
   "Forward delay must be between 4 and 30 seconds": [
     "伝送遅延は 4 秒から 30 秒までの範囲でなければなりません"
   ],
-  "Full Disk Encryption (FDE) allows to protect the information stored at the new file systems, including data, programs, and system files.": [
-    "完全ディスク暗号化 (Full Disk Encryption; FDE) を使用することで、データやプログラム、システムファイルなど、新しく作成するファイルシステム内に配置される情報への保護を行います。"
+  "Free space": [
+    "空き領域"
   ],
   "Full name": [
     "フルネーム"
@@ -1337,9 +1517,6 @@ export default {
   ],
   "Gateway": [
     "ゲートウエイ"
-  ],
-  "Go to [installation] summary.": [
-    "[インストール] の概要に移動します。"
   ],
   "Go to iSCSI": [
     "iSCSI に移動"
@@ -1371,6 +1548,12 @@ export default {
   "Hide %d subvolume action": [
     "%d 個のサブボリューム処理を隠す"
   ],
+  "Hide details of existing logical volume": [
+    "既存の論理ボリュームに関する詳細を隠す"
+  ],
+  "Hide details of existing partition": [
+    "既存のパーティションに関する詳細を隠す"
+  ],
   "Hide technical details": [
     "技術詳細を隠す"
   ],
@@ -1379,6 +1562,12 @@ export default {
   ],
   "High contrast": [
     "高コントラスト"
+  ],
+  "Hosting %d LVM volume group": [
+    "%d 個の LVM ボリュームグループを提供します"
+  ],
+  "Hosting the volume group %s": [
+    "ボリュームグループ %s を提供します"
   ],
   "Hostname": [
     "ホスト名"
@@ -1396,7 +1585,7 @@ export default {
     "ホスト名／IP アドレス／完全修飾ドメイン名 (FQDN) のいずれかを入力します。例: pool.ntp.org"
   ],
   "I have read and accept the %s": [
-    "%s を受け入れます"
+    "%s を受け入れる"
   ],
   "I have read and accept the [license] for %s": [
     "%s に対する [ライセンス] を受け入れます"
@@ -1458,6 +1647,30 @@ export default {
   "Includes %1$d additional pattern. Requires %2$s": [
     "%1$d 個の追加パターンを含みます。 %2$s が必要です"
   ],
+  "Includes %1$d destructive action affecting %2$s.": [
+    "少なくとも %2$s に影響する %1$d 個の破壊的な処理が予定されています。"
+  ],
+  "Includes %d destructive action": [
+    "%d 個の破壊的な処理が含まれます"
+  ],
+  "Includes a non-destructive reduction of %1$d logical volume affecting %2$s.": [
+    "少なくとも %2$s に影響する %1$d 個の破壊的な処理が予定されています。"
+  ],
+  "Includes a non-destructive reduction of %1$d partition affecting %2$s.": [
+    "少なくとも %2$s に影響する %1$d 個の非破壊的な処理が予定されています。"
+  ],
+  "Includes a non-destructive reduction of %1$d partition and logical volume affecting %2$s.": [
+    "%1$d 個のパーティションと、少なくとも %2$s の論理ボリュームに影響する非破壊的な縮小が予定されています。"
+  ],
+  "Includes a non-destructive reduction of %d logical volume.": [
+    "%d 個の論理ボリュームに対する非破壊的な縮小が予定されています。"
+  ],
+  "Includes a non-destructive reduction of %d partition and logical volume.": [
+    "%d 個のパーティションと論理ボリュームに対する非破壊的な縮小が予定されています。"
+  ],
+  "Includes a non-destructive reduction of %d partition.": [
+    "%d 個のパーティションに対する非破壊的な縮小が予定されています。"
+  ],
   "Increase font size": [
     "フォントサイズを大きくする"
   ],
@@ -1491,9 +1704,6 @@ export default {
   "Installation complete": [
     "インストール完了"
   ],
-  "Installation devices": [
-    "インストール先のデバイス"
-  ],
   "Installation failed": [
     "インストールが失敗しました"
   ],
@@ -1517,6 +1727,12 @@ export default {
   ],
   "Installing a broken package affects system stability and is a big security risk!": [
     "壊れたパッケージをインストールしてしまうと、システムの安定性が損なわれるほか、セキュリティ上のリスクにもなります！"
+  ],
+  "Installing into another disk or distributing the partitions over several disks.": [
+    "別のディスクを選択するか、もしくは複数のディスクにまたがってパーティションを配置してインストールしてください。"
+  ],
+  "Installing the system": [
+    "システムをインストールします"
   ],
   "Interface": [
     "インターフェイス"
@@ -1569,6 +1785,9 @@ export default {
   "Invalid software selection": [
     "ソフトウエア選択が正しくありません"
   ],
+  "Invalid storage configuration": [
+    "ストレージ設定が正しくありません"
+  ],
   "Invalid storage settings": [
     "ストレージ設定が正しくありません"
   ],
@@ -1596,15 +1815,6 @@ export default {
   "It is chosen for the LVM group '%s'": [
     "LVM グループ '%s' 向けに選択済み"
   ],
-  "It is not possible to allocate space for %s.": [
-    "%s に対して領域を割り当てることができません。"
-  ],
-  "It is not possible to allocate space for the boot partition and for %s.": [
-    "起動パーティションと %s に対して領域を割り当てることができません。"
-  ],
-  "It is not possible to install the system with the current configuration. Adjust the settings below.": [
-    "現在の設定ではシステムをインストールすることができません。下記の設定を調整してください。"
-  ],
   "It is offline and must be activated before formatting it.": [
     "オフライン状態になっています。フォーマットを実施するには、あらかじめ有効化しなければなりません。"
   ],
@@ -1614,8 +1824,14 @@ export default {
   "Keep %s": [
     "%s を維持"
   ],
+  "Keep current data": [
+    "既存のデータを維持"
+  ],
   "Keep editing": [
     "編集を続ける"
+  ],
+  "Keep the new file systems unencrypted": [
+    "新しいファイルシステムは暗号化しないままにします"
   ],
   "Keyboard": [
     "キーボード"
@@ -1632,8 +1848,23 @@ export default {
   "LVM": [
     "LVM"
   ],
+  "LVM physical volume": [
+    "LVM 物理ボリューム"
+  ],
+  "LVM physical volume for the volume group %s.": [
+    "LVM ボリュームグループ %s の物理ボリュームです。"
+  ],
+  "LVM physical volume: [the whole volume group %s will be deleted and its data lost].": [
+    "LVM 物理ボリューム: [ボリュームグループ %s 全体の削除 (データ喪失) が予定されています] 。"
+  ],
+  "LVM physical volumes will be added as partitions on %s.": [
+    "%s 内のパーティションとして LVM 物理ボリュームを追加します。"
+  ],
   "LVM physical volumes will be added as partitions on the chosen disks.": [
     "LVM 物理ボリュームは、選択したディスク内のパーティションとして追加されます。"
+  ],
+  "LVM volume group": [
+    "LVM ボリュームグループ"
   ],
   "Label": [
     "ラベル"
@@ -1680,6 +1911,9 @@ export default {
   "Linux command-line with administrative privileges on the installer system.": [
     "インストーラシステム内で動作し、管理者権限のある Linux コマンドラインです。"
   ],
+  "Linux partition": [
+    "Linux パーティション"
+  ],
   "Listening and learning time (4-30 seconds).": [
     "待機／学習時間 (4-30 秒) 。"
   ],
@@ -1725,20 +1959,8 @@ export default {
   "Logical volumes": [
     "論理ボリューム"
   ],
-  "Logical volumes for %s": [
-    "%s に対する論理ボリューム"
-  ],
-  "Logical volumes that are not reused will be removed and that data will be lost.": [
-    "再利用するように設定していない論理ボリュームは削除され、データは失われます。"
-  ],
-  "Logical volumes that are not reused will be resized as needed.": [
-    "再利用するように設定していない論理ボリュームは、必要に応じてサイズ変更されます。"
-  ],
-  "Logical volumes that are not reused would be resized if needed.": [
-    "再利用するように設定していない論理ボリュームは、必要に応じてサイズ変更されます。"
-  ],
-  "Logical volumes will be used and created for %s": [
-    "%s 向けに論理ボリュームを使用して作成する"
+  "Logical volumes for the new system": [
+    "新しいシステム向けの論理ボリューム"
   ],
   "Login": [
     "ログイン"
@@ -1782,6 +2004,9 @@ export default {
   "Maximum is required": [
     "最大値を指定する必要があります"
   ],
+  "May be used to boot the new system.": [
+    "デバイスは新しいシステムで使用される可能性があります。"
+  ],
   "Members": [
     "メンバー"
   ],
@@ -1812,8 +2037,11 @@ export default {
   "Model": [
     "モデル"
   ],
-  "Modify settings and physical volumes": [
-    "設定と物理ボリュームの変更"
+  "Modify how the logical volume is used": [
+    "論理ボリュームの使用方法を変更"
+  ],
+  "Modify how the partition is used": [
+    "パーティションの使用方法を変更"
   ],
   "More": [
     "詳細"
@@ -1830,23 +2058,11 @@ export default {
   "More storage options": [
     "その他のストレージオプション"
   ],
-  "Moreover, the following partition will be created.": [
-    "このほか、下記のパーティションを作成します。"
+  "Mount %s": [
+    "%s のマウント"
   ],
-  "Moreover, the following partition will be mounted.": [
-    "このほか、下記のパーティションをマウントします。"
-  ],
-  "Moreover, the following partitions will be created or mounted": [
-    "このほか、下記のパーティションを作成またはマウントします"
-  ],
-  "Mount Point": [
-    "マウントポイント"
-  ],
-  "Mount RAID %s": [
-    "RAID %s のマウント"
-  ],
-  "Mount disk %s": [
-    "ディスク %s をマウントする"
+  "Mount at %s": [
+    "%s にマウント"
   ],
   "Mount options": [
     "マウントオプション"
@@ -1856,6 +2072,9 @@ export default {
   ],
   "Mount point is required": [
     "マウントポイントを指定する必要があります"
+  ],
+  "Mounting it at %s": [
+    "%s にマウントします"
   ],
   "Move mount points": [
     "マウントポイントの移動"
@@ -1871,6 +2090,12 @@ export default {
   ],
   "Must be smaller than maximum size": [
     "最大値よりも小さくしなければなりません"
+  ],
+  "Must match the password.": [
+    "パスワードが合致しなければいけません。"
+  ],
+  "Must not be empty.": [
+    "何らかの値を設定しなければいけません。"
   ],
   "NFS": [
     "NFS"
@@ -1923,6 +2148,15 @@ export default {
   "New partition. There are no available existing partitions on %s.": [
     "新しいパーティションです。 %s には利用可能な既存のパーティションはありません。"
   ],
+  "New partitions may be added as LVM physical volumes for %s.": [
+    "必要に応じて、新しいパーティションを %s 向けの LVM 物理ボリュームとして追加します。"
+  ],
+  "New volume group": [
+    "新しいボリュームグループ"
+  ],
+  "Newly created": [
+    "新規作成"
+  ],
   "No": [
     "いいえ"
   ],
@@ -1930,7 +2164,7 @@ export default {
     "このマシンには DASD デバイスが見つかりませんでした。"
   ],
   "No IP configuration for this protocol": [
-    "このプロトコルに対して IP 設定を行いません"
+    "このプロトコルに対する IP 設定はありません"
   ],
   "No LVM volume groups are available for selection.": [
     "選択可能な LVM ボリュームグループがありません。"
@@ -1944,20 +2178,20 @@ export default {
   "No Wi-Fi networks were found": [
     "検出された Wi-Fi ネットワークはありません"
   ],
-  "No additional logical volumes will be created": [
-    "追加の論理ボリュームは作成しません"
-  ],
-  "No additional partitions will be created": [
-    "追加パーティションは作成しない"
+  "No actions planned yet.": [
+    "操作は何も予定していません。"
   ],
   "No additional patterns available": [
     "利用可能な追加パターンはありません"
   ],
-  "No changes to apply": [
-    "適用すべき変更はありません"
-  ],
   "No connections match filters": [
     "フィルタに該当する接続がありません"
+  ],
+  "No content detected": [
+    "内容が何も検出されていません"
+  ],
+  "No content detected.": [
+    "内容が何も検出されませんでした。"
   ],
   "No content found": [
     "ストレージには何も記録されていないようです"
@@ -1974,6 +2208,9 @@ export default {
   "No desktops available": [
     "デスクトップ環境が提供されていません"
   ],
+  "No device chosen yet for its physical volumes.": [
+    "物理ボリューム向けのデバイスが選択されていません。"
+  ],
   "No device is currently using this connection.": [
     "この接続ではデバイスを使用していません。"
   ],
@@ -1982,9 +2219,6 @@ export default {
   ],
   "No devices available": [
     "デバイスがありません"
-  ],
-  "No devices configured yet": [
-    "まだ何もデバイスを選択していません"
   ],
   "No devices found": [
     "デバイスが見つかりませんでした"
@@ -2001,6 +2235,9 @@ export default {
   "No disks found": [
     "ディスクが見つかりませんでした"
   ],
+  "No existing data": [
+    "既存のデータはありません"
+  ],
   "No iSCSI Boot Firmware Table (iBFT) found. The initiator can be [configured manually.]": [
     "iSCSI Boot Firmware Table (iBFT) が見つかりませんでした。イニシエータの設定は [手作業で実施できます。]"
   ],
@@ -2010,14 +2247,20 @@ export default {
   "No link": [
     "リンク無し"
   ],
+  "No logical volumes detected.": [
+    "論理ボリュームが検出されませんでした。"
+  ],
+  "No new logical volumes planned yet.": [
+    "新しい論理ボリュームは予定されていません。"
+  ],
+  "No new partitions planned yet.": [
+    "新しいパーティションは予定されていません。"
+  ],
   "No options match": [
     "該当するオプションがありません"
   ],
   "No options match.": [
     "該当するオプションはありません。"
-  ],
-  "No partitions will be automatically configured for booting.": [
-    "起動用のパーティションを自動設定しません。"
   ],
   "No partitions will be automatically configured for booting. Use with caution.": [
     "起動用のパーティションを自動設定しません。注意してお使いください。"
@@ -2032,7 +2275,7 @@ export default {
     "処理待ちのタスクはありません"
   ],
   "No public key provided, SSH login might be restricted": [
-    "公開鍵を設定していません。 SSH でのログインが制限されるかもしれません"
+    "公開鍵を設定していません。 SSH でのログインが制限されるものと思われます"
   ],
   "No software RAID devices are available for selection.": [
     "選択可能なソフトウエア RAID デバイスがありません。"
@@ -2048,6 +2291,9 @@ export default {
   ],
   "No targets matches filters": [
     "フィルタに該当するターゲットがありません"
+  ],
+  "No usage defined yet": [
+    "使用方法を設定していません"
   ],
   "No valid address.": [
     "アドレスが正しくありません。"
@@ -2103,6 +2349,12 @@ export default {
   "Not used by this bridge": [
     "このブリッジでは使用しません"
   ],
+  "Nothing yet": [
+    "何もする予定はありません"
+  ],
+  "Nothing yet (skipped)": [
+    "何もする予定はありません"
+  ],
   "Numeric identifier (0–4094)": [
     "識別子番号 (0-4094)"
   ],
@@ -2115,17 +2367,11 @@ export default {
   "Once a product is selected, its language and region settings may offer more options to choose from.": [
     "製品の選択後には、さらに多くの言語や地域を選択できる可能性があります。"
   ],
-  "Only reused logical volumes and space not assigned to any logical volume will be used.": [
-    "再利用するよう設定した論理ボリュームと、論理ボリュームに割り当てられていない領域のみを使用します。"
+  "Only the currently available space will be used for new partitions.": [
+    "新しいパーティションに対しては、現時点で利用可能な領域のみを使用します。"
   ],
-  "Only reused logical volumes will be used.": [
-    "再利用するよう設定した論理ボリュームのみを使用します。"
-  ],
-  "Only reused partitions and space not assigned to any partition will be used.": [
-    "再利用するよう設定したパーティションと、パーティションの設定されていない領域のみを使用します。"
-  ],
-  "Only reused partitions will be used.": [
-    "再利用するよう設定したパーティションのみを使用します。"
+  "Only the currently available space will be used for new volumes.": [
+    "新しいボリュームに対しては、現時点で利用可能な領域のみを使用します。"
   ],
   "Open terminal": [
     "端末を開く"
@@ -2133,20 +2379,26 @@ export default {
   "Opens a dialog": [
     "ダイアログを開きます"
   ],
-  "Options for partition %s": [
-    "パーティション %s のオプション"
+  "Options": [
+    "オプション"
   ],
   "Organization": [
     "組織"
   ],
+  "PReP boot partition": [
+    "PReP 起動パーティション"
+  ],
   "Parent device": [
     "親デバイス"
   ],
+  "Part of a RAID: [the whole RAID %s will be deleted and its data lost].": [
+    "RAID の一部: [RAID %s 全体の削除 (データ喪失) が予定されています] 。"
+  ],
+  "Part of the RAID %s.": [
+    "RAID %s のメンバーです。"
+  ],
   "Partition": [
     "パーティション"
-  ],
-  "Partition %s": [
-    "パーティション %s"
   ],
   "Partition Info": [
     "パーティション情報"
@@ -2154,26 +2406,14 @@ export default {
   "Partition could not be configured": [
     "パーティションを設定できませんでした"
   ],
-  "Partitions": [
-    "パーティション"
+  "Partitions for the new system": [
+    "新しいシステム向けのパーティション"
   ],
   "Partitions needed for booting will also be adapted": [
     "起動に必要なパーティションについても調整を行います"
   ],
   "Partitions needed for booting will remain at %s": [
     "起動に必要なパーティションが %s に残されます"
-  ],
-  "Partitions that are not reused will be removed and that data will be lost.": [
-    "再利用するように設定していないパーティションは削除され、データは失われます。"
-  ],
-  "Partitions that are not reused will be resized as needed.": [
-    "再利用するように設定していないパーティションは、必要に応じてサイズ変更されます。"
-  ],
-  "Partitions that are not reused would be resized if needed.": [
-    "再利用するように設定していないパーティションは、必要に応じてサイズ変更されます。"
-  ],
-  "Partitions to boot will be set up if needed at %s.": [
-    "%s 内に起動用のパーティションを設定します。"
   ],
   "Partitions to boot will be set up if needed at the following device.": [
     "下記のデバイス内に必要に応じて起動用のパーティションを割り当てます。"
@@ -2183,12 +2423,6 @@ export default {
   ],
   "Partitions to boot will be set up if needed at the installation disk. Currently %1$s, based on the location of the %2$s file system.": [
     "ファイルシステム %2$s の配置場所に応じて (現時点では %1$s) 、 必要であればインストール先のディスク内に起動用のパーティションを割り当てます。"
-  ],
-  "Partitions to host \"system\" will be created if needed.": [
-    "必要に応じて、 \"システム\" を保持するためのパーティションを作成します。"
-  ],
-  "Partitions will be used and created for %s": [
-    "%s 向けにパーティションを使用して作成する"
   ],
   "Password": [
     "パスワード"
@@ -2205,9 +2439,6 @@ export default {
   "Password input": [
     "パスワード入力"
   ],
-  "Password is empty.": [
-    "パスワードが指定されていません。"
-  ],
   "Password is required": [
     "パスワードを設定する必要があります"
   ],
@@ -2222,6 +2453,9 @@ export default {
   ],
   "Paste or enter one or more public SSH keys (e.g. ssh-ed25519 AAAA...)": [
     "1 つまたは複数の SSH 公開鍵 (例: ssh-ed25519 AAAA...) を貼り付けるか入力してください"
+  ],
+  "Path": [
+    "パス"
   ],
   "Patterns selection": [
     "パターンの選択"
@@ -2241,6 +2475,12 @@ export default {
   "Physical volumes may be created on some of the chosen disks based on the logical volumes total size.": [
     "設定した論理ボリュームの合計サイズに応じて、選択した複数のディスクに物理ボリュームを作成します。"
   ],
+  "Planned content": [
+    "処理結果予定"
+  ],
+  "Planned storage changes": [
+    "ストレージ設定の変更計画"
+  ],
   "Port": [
     "ポート"
   ],
@@ -2256,6 +2496,12 @@ export default {
   "Press %1$s or %2$s to type here, or %3$s to move on.": [
     "ここに入力したい場合は %1$s キーまたは %2$s キーを、他の箇所に移動する場合は %3$s をそれぞれ押してください。"
   ],
+  "Preview result": [
+    "結果のプレビュー"
+  ],
+  "Preview result…": [
+    "結果のプレビュー…"
+  ],
   "Priority": [
     "優先度"
   ],
@@ -2270,6 +2516,9 @@ export default {
   ],
   "Product not found": [
     "製品が見つかりません"
+  ],
+  "Properties": [
+    "プロパティ"
   ],
   "Protection for the information stored at the new file systems, including data, programs, and system files.": [
     "データやプログラム、システムファイルなど、新しく作成するファイルシステム内に配置される情報への保護を行います。"
@@ -2307,6 +2556,12 @@ export default {
   "RAID": [
     "RAID"
   ],
+  "RAID device": [
+    "RAID デバイス"
+  ],
+  "RAID member": [
+    "RAID メンバー"
+  ],
   "Range": [
     "範囲"
   ],
@@ -2336,6 +2591,9 @@ export default {
   ],
   "Recommended": [
     "推奨"
+  ],
+  "Reformatted": [
+    "再フォーマット"
   ],
   "Refreshing data...": [
     "データを更新しています..."
@@ -2379,6 +2637,9 @@ export default {
   "Remove %s": [
     "%s を削除"
   ],
+  "Remove all data": [
+    "全てのデータを削除"
+  ],
   "Remove the configuration for this disk": [
     "このディスクに対する設定を削除"
   ],
@@ -2412,20 +2673,8 @@ export default {
   "Restore terminal": [
     "端末を復元"
   ],
-  "Result": [
-    "結果"
-  ],
-  "Result of applying the configuration described at the 'Settings' section above.": [
-    "上記の '設定' セクションに示された設定を適用した結果です。"
-  ],
   "Retrieving error details": [
     "エラーの詳細を取得しています"
-  ],
-  "Reused logical volumes will not be shrunk": [
-    "再利用した論理ボリュームについては縮小しません"
-  ],
-  "Reused partitions will not be shrunk": [
-    "再利用したパーティションは縮小しない"
   ],
   "Root account": [
     "root アカウント"
@@ -2550,9 +2799,6 @@ export default {
   "Select one or more to extend the system.": [
     "システムの機能を拡張したい場合は、 1 つ以上のパターンを選択してください。"
   ],
-  "Select or enter a mount point that is not already assigned to another device": [
-    "他のデバイスには割り当てられていないマウントポイントを選択または入力してください"
-  ],
   "Select or enter a valid mount point": [
     "正しいマウントポイントを選択または入力してください"
   ],
@@ -2568,23 +2814,8 @@ export default {
   "Select the zFCP controllers to activate:": [
     "有効化する zFCP コントローラを選択してください:"
   ],
-  "Select what to do with each logical volume in order to find space for allocating the new system.": [
-    "新しいシステムのインストール先となる領域を確保するため、各論理ボリュームに対してやるべきことを選択します。"
-  ],
-  "Select what to do with each logical volume.": [
-    "それぞれの論理ボリュームに対してやるべきことを選択してください。"
-  ],
-  "Select what to do with each partition in order to find space for allocating the new system.": [
-    "新しいシステムのインストール先となる領域を確保するため、各パーティションに対してやるべきことを選択します。"
-  ],
-  "Select what to do with each partition.": [
-    "それぞれのパーティションに対してやるべきことを選択してください。"
-  ],
   "Selected disk cannot be changed": [
     "選択済みのディスクは変更できません"
-  ],
-  "Selected volume group cannot be changed": [
-    "選択済みのボリュームグループは変更できません"
   ],
   "Server URL": [
     "サーバ URL"
@@ -2619,14 +2850,11 @@ export default {
   "Sets up both and use either to log in": [
     "両方を設定し、いずれか片方を利用してログインします"
   ],
+  "Setting up the system boot": [
+    "システムの起動を設定します"
+  ],
   "Settings": [
     "設定"
-  ],
-  "Several logical volumes will be deleted": [
-    "複数の論理ボリュームを削除します"
-  ],
-  "Several partitions will be deleted": [
-    "いくつかのパーティションを削除する"
   ],
   "Shift": [
     "Shift"
@@ -2640,8 +2868,20 @@ export default {
   "Show configuration": [
     "設定の表示"
   ],
-  "Show information about %s": [
-    "%s に関する情報を表示"
+  "Show details about the failed storage calculation.": [
+    "ストレージの割り当て失敗に関する詳細を表示します。"
+  ],
+  "Show details of existing logical volume": [
+    "既存の論理ボリュームに関する詳細を表示する"
+  ],
+  "Show details of existing partition": [
+    "既存のパーティションに関する詳細を表示する"
+  ],
+  "Show details…": [
+    "詳細の表示…"
+  ],
+  "Show issues…": [
+    "問題点の表示…"
   ],
   "Show less": [
     "表示を減らす"
@@ -2661,11 +2901,17 @@ export default {
   "Showing all %d values.": [
     "%d 個すべての値を表示しています。"
   ],
-  "Shrink existing logical volumes": [
-    "既存の論理ボリュームを縮小する"
+  "Shrink if needed": [
+    "必要に応じて縮小"
   ],
-  "Shrink existing partitions": [
-    "既存のパーティションを縮小する"
+  "Shrink logical volumes if needed and possible": [
+    "必要に応じて、および可能な範囲で論理ボリュームを縮小します"
+  ],
+  "Shrink partitions if needed and possible": [
+    "必要に応じて、および可能な範囲でパーティションを縮小します"
+  ],
+  "Shrunk from %s": [
+    "%s から縮小"
   ],
   "Shut down": [
     "シャットダウン"
@@ -2710,25 +2956,16 @@ export default {
     "SSH 公開鍵の中に正しくないものがあります"
   ],
   "Some existing logical volumes may be shrunk": [
-    "いくつかの既存の論理ボリュームを縮小するかもしれません"
+    "いくつかの既存の論理ボリュームを必要に応じて縮小します"
   ],
-  "Some existing partitions may be shrunk": [
-    "いくつかの既存パーティションを縮小する"
-  ],
-  "Some logical volumes may be deleted": [
-    "いくつかの論理ボリュームを削除するかもしれません"
-  ],
-  "Some logical volumes may be shrunk": [
-    "複数の論理ボリュームを縮小するかもしれません"
+  "Some logical volumes may be reduced if needed": [
+    "いくつかの論理ボリュームを必要に応じて縮小する"
   ],
   "Some of the elements in your AutoYaST profile are not supported.": [
     "お使いの AutoYaST プロファイルのうち、いくつかの要素がサポート対象外となっています。"
   ],
-  "Some partitions may be deleted": [
-    "いくつかのパーティションを削除するかもしれません"
-  ],
-  "Some partitions may be shrunk": [
-    "いくつかのパーティションを縮小するかもしれません"
+  "Some partitions may be reduced if needed": [
+    "いくつかのパーティションを必要に応じて縮小する"
   ],
   "Something went wrong": [
     "何らかの問題が発生しました"
@@ -2778,14 +3015,17 @@ export default {
   "Step %1$d of %2$d": [
     "ステップ %1$d / %2$d"
   ],
+  "Stop using": [
+    "使用の停止"
+  ],
   "Storage": [
     "ストレージ"
   ],
-  "Structure of the new system, including disks to use and additional devices like LVM volume groups.": [
-    "使用するディスクのほか、 LVM ボリュームグループなどの追加デバイス設定を含む新しいシステムの構造です。"
-  ],
   "Swap": [
     "スワップ"
+  ],
+  "Swap partition": [
+    "スワップパーティション"
   ],
   "Switch to a different mode": [
     "異なるモードに切り替え"
@@ -2808,9 +3048,6 @@ export default {
   "System will have no network connections": [
     "システムにはネットワーク接続は設定されません"
   ],
-  "TPM sealing requires the new system to be booted directly on its first run.": [
-    "TPM シーリングを使用するには、新しいシステムの初回起動時に直接起動を行う必要があります。"
-  ],
   "TPM sealing requires the new system to be booted directly.": [
     "TPM シーリングを使用するには、新しいシステムを直接起動する必要があります。"
   ],
@@ -2829,9 +3066,6 @@ export default {
   "Technical details": [
     "技術詳細"
   ],
-  "Temporary name that may change after reboot or network changes": [
-    "システムの再起動やネットワーク側の変更により変わりうる一時的な名前です"
-  ],
   "Terminal": [
     "端末"
   ],
@@ -2841,14 +3075,29 @@ export default {
   "The LVM group '%1$s' will remain at %2$s": [
     "LVM グループ '%1$s' が %2$s に残されます"
   ],
+  "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
+    "Trusted Platform Module (TPM) が起動時に毎回システムの完全性を確認し、問題がなければ情報の解読を行います。"
+  ],
   "The [language and region] settings for the product may offer more options to choose from.": [
     "製品に対する [言語と地域] の設定には、さらに多くの選択肢が提供されているかもしれません。"
+  ],
+  "The configuration cannot be applied": [
+    "設定を適用できません"
+  ],
+  "The configuration is not valid to install the system": [
+    "この設定はシステムのインストールを行うには不適切です"
   ],
   "The configuration is read-only.": [
     "設定は読み込み専用です。"
   ],
-  "The configuration must be adapted to address the following issue:": [
-    "下記の問題に対応するため、何らかの設定調整を行わなければなりません:"
+  "The configuration must be adapted to address the following issue.": [
+    "下記の問題に対応するため、何らかの設定調整を行わなければなりません。"
+  ],
+  "The configuration will be applied during installation with no expected data loss": [
+    "潜在的なデータ喪失を含まない設定は、インストール処理内で適用されます"
+  ],
+  "The configuration will be applied during installation with potential data loss": [
+    "潜在的なデータ喪失を含む設定は、インストール処理内で適用されます"
   ],
   "The configured LVM groups will remain at %s": [
     "設定済みの LVM グループが %s に残されます"
@@ -2868,44 +3117,26 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "新しい製品に対する既定値を適用するため、現在の設定が破棄されます。"
   ],
-  "The current file system will be mounted at %s": [
-    "現在のファイルシステムを %s にマウントします"
+  "The current data and logical volumes will be kept": [
+    "現時点でのデータと論理ボリュームを維持します"
+  ],
+  "The current data and partitions will be kept": [
+    "現時点でのデータとパーティションを維持します"
+  ],
+  "The current data will be kept": [
+    "現在のデータを維持します"
   ],
   "The current storage configuration has the following issue:": [
     "現在のストレージ設定には下記の問題があります:"
   ],
-  "The data is kept, but the current logical volumes will be resized as needed.": [
-    "既存のデータは保持しますが、必要に応じて既存の論理ボリュームのサイズ変更を行います。"
-  ],
-  "The data is kept, but the current partitions will be resized as needed.": [
-    "既存のデータは保持しますが、必要に応じて既存のパーティションのサイズ変更を行います。"
-  ],
-  "The data is kept. Only the space not assigned to any logical volume will be used.": [
-    "既存のデータを保持します。論理ボリュームに割り当てられていない空き領域のみを使用します。"
-  ],
-  "The data is kept. Only the space not assigned to any partition will be used.": [
-    "既存のデータを保持します。パーティションに割り当てられていない空き領域のみを使用します。"
-  ],
-  "The device cannot be shrunk:": [
-    "デバイスは縮小できません:"
-  ],
   "The device does not exist or is no longer available.": [
     "デバイスが存在していないか、利用できなくなっています。"
   ],
-  "The device will be formatted": [
-    "デバイスをフォーマットします"
+  "The device will be formatted and mounted at %s.": [
+    "デバイスをフォーマットし、 %s にマウントします。"
   ],
-  "The device will be formatted as %1$s and mounted at %2$s": [
-    "デバイスを %1$s でフォーマットし、 %2$s にマウントします"
-  ],
-  "The device will be mounted": [
-    "デバイスをマウントします"
-  ],
-  "The device will be mounted at %s.": [
-    "デバイスは %s にマウントされます。"
-  ],
-  "The device will be used by the new system.": [
-    "デバイスは新しいシステムで使用されます。"
+  "The device will be formatted as %1$s and mounted at %2$s.": [
+    "デバイスを %1$s でフォーマットし、 %2$s にマウントします。"
   ],
   "The disk is used for LVM": [
     "このディスクは LVM 用に使用されます"
@@ -2919,6 +3150,12 @@ export default {
   "The encryption password did not work": [
     "暗号化パスワードが正しくありません"
   ],
+  "The existing %1$s file system will be mounted at %2$s.": [
+    "既存の %1$s ファイルシステムを %2$s にマウントします。"
+  ],
+  "The existing file system will be mounted at %s.": [
+    "既存のファイルシステムを %s にマウントします。"
+  ],
   "The extension has been registered with key %s.": [
     "拡張を %s の鍵で登録しました。"
   ],
@@ -2930,21 +3167,6 @@ export default {
   ],
   "The final step to configure the Trusted Platform Module (TPM) to automatically open encrypted devices will take place during the first boot of the new system. For that to work, the machine needs to boot directly to the new boot loader.": [
     "Trusted Platform Module (TPM) の設定の最後では、新しいシステムの初回起動時に暗号化されたデバイスを自動で解除するよう設定します。これを動作させるためには、マシンが新しいブートローダを直接起動するように設定しておく必要があります。"
-  ],
-  "The following actions will be performed in the system during installation.": [
-    "インストールの際に、システムに対して下記の処理が実施されます。"
-  ],
-  "The following logical volume will be created": [
-    "下記の論理ボリュームを作成します"
-  ],
-  "The following partition will be created.": [
-    "下記のパーティションを作成します。"
-  ],
-  "The following partition will be mounted.": [
-    "下記のパーティションをマウントします。"
-  ],
-  "The following partitions will be created or mounted": [
-    "下記のパーティションを作成またはマウントします"
   ],
   "The initiator name cannot be blank": [
     "何らかのイニシエータ名を指定する必要があります"
@@ -2967,8 +3189,11 @@ export default {
   "The password is weak": [
     "パスワードが弱すぎます"
   ],
-  "The password will not be needed to boot and access the data if the TPM can verify the integrity of the system.": [
-    "TPM 側でシステムの一貫性検証が成功すると、起動とデータへのアクセス処理に際してパスワードが不要になります。"
+  "The password will be requested only if TPM unlocking fails.": [
+    "TPM による解錠が失敗した場合にのみパスワード入力が求められます。"
+  ],
+  "The planned changes are different since you last reviewed them.": [
+    "以前に参照した時点から変更計画が変わっています。"
   ],
   "The product is already registered. Hostname changes will not affect the hostname stored at the registration server.": [
     "製品は既に登録済みです。ここで変更を行っても、登録サーバ内に記録されているホスト名は変更されません。"
@@ -2976,11 +3201,23 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "リポジトリ内には製品が見つかりませんでした。そのため、インストールを続行することができません。"
   ],
+  "The settings used the TPM, which is not available on this system.": [
+    "この設定には TPM が必要ですが、このシステムには搭載されていません。"
+  ],
+  "The size of some existing partitions may be reduced, keeping their data.": [
+    "既存パーティションのサイズを縮小しますが、データは失われません。"
+  ],
+  "The size of some existing volumes may be reduced, keeping their data.": [
+    "既存ボリュームのサイズを縮小しますが、データは失われません。"
+  ],
   "The software selection could not be loaded.": [
     "ソフトウエア選択を読み込めませんでした。"
   ],
-  "The storage configuration is valid (see result below) but uses elements not supported by this interface.": [
-    "ストレージ設定は下記の結果の通り有効ではありますが、このインターフェイスではいくつかの要素がサポートされていません。"
+  "The space will be available for the new system": [
+    "領域は新しいシステムのために利用可能になります"
+  ],
+  "The storage configuration is correct and the installation can proceed, but it uses elements not supported by this interface.": [
+    "ストレージ設定は正しく、インストールに進むことができますが、このインターフェイスではサポートしていない要素を使用しています。"
   ],
   "The storage configuration uses elements not supported by this interface.": [
     "現在のインターフェイスでは未サポートの要素がストレージ設定で使用されています。"
@@ -2997,8 +3234,8 @@ export default {
   "The terminal requires a larger screen size": [
     "端末を使用するには、さらに大きな画面サイズにする必要があります"
   ],
-  "The whole device will be used for %s": [
-    "デバイス全体を %s 向けに使用する"
+  "Their data will be lost and their space will be freed.": [
+    "中のデータはすべて失われ、使用されていた領域が解放されます。"
   ],
   "Then %1$s+%2$s+%3$s to move out.": [
     "他の箇所に移動するには %1$s+%2$s+%3$s を押してください。"
@@ -3010,19 +3247,13 @@ export default {
     "インストールに使用できるディスクがありません"
   ],
   "There are not disks available for the installation. You may need to configure some device.": [
-    "インストールに利用できるディスクがありません。デバイスの設定を行う必要があるかもしれません。"
+    "インストールに利用できるディスクがありません。デバイスの設定を行う必要があると思われます。"
   ],
   "There are not zFCP controllers pending of activation.": [
     "有効化待機中の zFCP コントローラはありません。"
   ],
   "There are unsaved changes. If you leave now, your changes will be lost.": [
     "まだ保存していない設定があります。ここから抜けてしまうと、設定した内容が失われます。"
-  ],
-  "There is %d destructive action planned": [
-    "%d 個の破壊的な処理が提案されています"
-  ],
-  "There is %d destructive action planned affecting %s": [
-    "%d 個の破壊的な処理 (%s に影響) が予定されています"
   ],
   "There is a deactivated zFCP controller.": [
     "無効化された zFCP コントローラがあります。"
@@ -3045,8 +3276,14 @@ export default {
   "This license is not available in %s.": [
     "このライセンスは %s では提供されていません。"
   ],
+  "This logical volume cannot be made smaller.": [
+    "この論理ボリュームは小さくできません。"
+  ],
   "This might be due to network connectivity.": [
     "ネットワークに接続されていない可能性があります。"
+  ],
+  "This partition cannot be made smaller.": [
+    "このパーティションは小さくできません。"
   ],
   "This pattern strikes a balance between clarity and efficiency: the modal keeps things lightweight for simple selections, while the full view supports deeper exploration and more complex actions, specially for users with tons of devices.": [
     "このパターンは、明瞭性と効率性のバランスを取った形と言えます。モーダル型の表示により簡単に選択できますし、より詳しい調査や複雑な処理を必要とする場合であっても、フルビューへの切り替えで対応できます。特に、多数のデバイスを扱う必要がある場合に有用です。"
@@ -3059,9 +3296,6 @@ export default {
   ],
   "This product does not provide desktop environments.": [
     "この製品ではデスクトップ環境が提供されていません。"
-  ],
-  "This uses existing logical volumes at the volume group": [
-    "これはボリュームグループ内の既存の論理ボリュームを使用します"
   ],
   "This uses existing partitions at the disk": [
     "これはディスク内の既存パーティションを使用します"
@@ -3084,11 +3318,14 @@ export default {
   "Tmpfs": [
     "tmpfs"
   ],
+  "To boot the system, some existing partition may be used if possible and additional new partitions may be created.": [
+    "システムを起動するため、可能な範囲で既存のパーティションを使用するほか、新規のパーティションを作成します。"
+  ],
   "To change that name, visit [system] section settings before registering.": [
     "ホスト名を変更する場合は、登録する前に [システム] セクションに移動してください。"
   ],
   "To ensure the new system is able to boot, the installer may need to create or configure some partitions in the appropriate disk.": [
-    "システムを起動できるようにするため、インストーラは適切なディスク内にいくつかの追加パーティションを作成もしくは設定する必要があるかもしれません。"
+    "新しいシステムを起動できるようにするため、インストーラは必要に応じて適切なディスク内に追加パーティションを作成もしくは設定します。"
   ],
   "Transient": [
     "暫定"
@@ -3101,6 +3338,9 @@ export default {
   ],
   "Try to deactivate again": [
     "再無効化の試行"
+  ],
+  "Trying to find more space by configuring more partitions to be deleted or shrunk.": [
+    "より多くの領域を確保するため、さらに多くのパーティションを削除もしくは縮小してください。"
   ],
   "Type": [
     "種類"
@@ -3138,62 +3378,20 @@ export default {
   "Unused space": [
     "未使用の領域"
   ],
-  "Up to %s can be recovered by shrinking the device.": [
-    "デバイスの縮小により、最大で %s が確保できます。"
+  "Up to %s may be freed": [
+    "最大で %s まで解放"
   ],
   "Update available disks and activate crypt devices": [
     "利用可能なディスクの更新と暗号化デバイスの有効化"
   ],
+  "Usage": [
+    "用途"
+  ],
   "Use \"%s\"": [
     "\"%s\" を使用します"
   ],
-  "Use LVM volume group %s": [
-    "LVM ボリュームグループ %s の使用"
-  ],
-  "Use RAID %s": [
-    "RAID %s を使用する"
-  ],
-  "Use RAID %s for LVM and additional partitions": [
-    "LVM と追加パーティション用に RAID %s を使用する"
-  ],
-  "Use RAID %s for LVM, additional partitions and booting": [
-    "LVM ／追加パーティション／起動用に RAID %s を使用する"
-  ],
-  "Use RAID %s for additional partitions": [
-    "追加パーティション用に RAID %s を使用する"
-  ],
-  "Use RAID %s for additional partitions and booting": [
-    "追加パーティションと起動用に RAID %s を使用する"
-  ],
-  "Use RAID %s to configure boot partitions": [
-    "起動パーティション設定用に RAID %s を使用する"
-  ],
-  "Use RAID %s to host LVM": [
-    "LVM の配置用に RAID %s を使用する"
-  ],
-  "Use RAID %s to host LVM and boot": [
-    "LVM の配置と起動用に RAID %s を使用する"
-  ],
-  "Use RAID %s to install": [
-    "インストールに RAID %s を使用する"
-  ],
-  "Use RAID %s to install and boot": [
-    "インストールと起動用に RAID %s を使用する"
-  ],
-  "Use RAID %s to install and host LVM": [
-    "インストールと LVM の配置用に RAID %s を使用する"
-  ],
-  "Use RAID %s to install, host LVM and boot": [
-    "インストール／ LVM の配置／起動用に RAID %s を使用する"
-  ],
-  "Use actions below to set up your devices or click %s to start from scratch with the default configuration.": [
-    "下記にあるアクションを押してデバイスを設定するか、もしくは %s を押して何もない状態から設定を行ってください。"
-  ],
   "Use all available space": [
     "利用可能な全ての領域を使用"
-  ],
-  "Use available space": [
-    "利用可能な領域を使用する"
   ],
   "Use current %s": [
     "現在の %s を使用"
@@ -3207,47 +3405,14 @@ export default {
   "Use device %s": [
     "デバイス %s を使用する"
   ],
-  "Use disk %s": [
-    "ディスク %s を使用する"
-  ],
-  "Use disk %s for LVM and additional partitions": [
-    "LVM と追加パーティション用にディスク %s を使用する"
-  ],
-  "Use disk %s for LVM, additional partitions and booting": [
-    "LVM ／追加パーティション／起動用にディスク %s を使用する"
-  ],
-  "Use disk %s for additional partitions": [
-    "追加パーティション用にディスク %s を使用する"
-  ],
-  "Use disk %s for additional partitions and booting": [
-    "追加パーティションと起動用にディスク %s を使用する"
-  ],
-  "Use disk %s to configure boot partitions": [
-    "起動パーティションの設定用にディスク %s を使用する"
-  ],
-  "Use disk %s to host LVM": [
-    "LVM の配置用にディスク %s を使用する"
-  ],
-  "Use disk %s to host LVM and boot": [
-    "LVM の配置と起動用にディスク %s を使用する"
-  ],
-  "Use disk %s to install": [
-    "インストール用にディスク %s を使用する"
-  ],
-  "Use disk %s to install and boot": [
-    "インストールと起動用にディスク %s を使用する"
-  ],
-  "Use disk %s to install and host LVM": [
-    "インストールと LVM の配置用にディスク %s を使用する"
-  ],
-  "Use disk %s to install, host LVM and boot": [
-    "インストール／ LVM の配置／起動用にディスク %s を使用する"
-  ],
   "Use for installation only": [
     "インストールのみに使用"
   ],
   "Use for the selected product too": [
     "選択した製品に対しても使用する"
+  ],
+  "Use if needed": [
+    "必要に応じて使用"
   ],
   "Use product's default NTP servers": [
     "製品既定の NTP サーバを使用"
@@ -3261,20 +3426,14 @@ export default {
   "Use the 802.1ad protocol explicitly.": [
     "明示的に 802.1ad プロトコルを使用します。"
   ],
-  "Use the RAID without partitions": [
-    "パーティション無しで RAID を使用する"
-  ],
-  "Use the Trusted Platform Module (TPM) to decrypt automatically on each boot": [
-    "毎回の起動時に Trusted Platform Module (TPM) を利用して自動的に暗号化解除します"
-  ],
-  "Use the disk without partitions": [
-    "パーティション無しでディスクを使用する"
-  ],
   "Use the system default (802.1Q).": [
     "システムの既定値 (802.1Q) を使用します。"
   ],
   "Use the tabs to browse disks, RAID devices and LVM volume groups.": [
     "ディスクや RAID, LVM ボリュームグループを参照するには、タブをお使いください。"
+  ],
+  "Use the tabs to browse the available devices.": [
+    "利用可能なデバイスを参照するには、タブをお使いください。"
   ],
   "Use these same settings for the selected product": [
     "選択した製品に対しても同じ設定を使用する"
@@ -3284,6 +3443,15 @@ export default {
   ],
   "Used by": [
     "使用済み"
+  ],
+  "Used by the new system, keeping or deleting data.": [
+    "新しいシステムで使用し、データの保持や削除を行います。"
+  ],
+  "Used disk": [
+    "使用済みディスク"
+  ],
+  "Used for": [
+    "用途"
   ],
   "User name": [
     "ユーザ名"
@@ -3357,20 +3525,14 @@ export default {
   "Volume %s": [
     "ボリューム %s"
   ],
-  "Volume group %s": [
-    "ボリュームグループ %s"
-  ],
-  "Volume group %s menu": [
-    "ボリュームグループ %s メニュー"
+  "Volume group": [
+    "ボリュームグループ"
   ],
   "Volume group '%s' already exists. Enter a different name.": [
     "ボリュームグループ '%s' は既に存在しています。別の名前を入力してください。"
   ],
   "Volume groups cannot be formatted": [
     "ボリュームグループはフォーマットできません"
-  ],
-  "Volumes %s": [
-    "ボリューム %s"
   ],
   "WPA & WPA2 Personal": [
     "WPA および WPA2 Personal"
@@ -3384,11 +3546,11 @@ export default {
   "Wait until current operations are completed.": [
     "処理が完了するまでお待ちください。"
   ],
-  "Waiting for information about storage configuration": [
-    "ストレージ設定に関する情報を待機しています"
-  ],
   "Waiting for proposal": [
     "提案内容を作成しています"
+  ],
+  "What will happen": [
+    "起こること"
   ],
   "When ready, click on the [install] button at the end of the page.": [
     "準備ができたら、ページ末尾にある [インストール] ボタンを押してください。"
@@ -3407,9 +3569,6 @@ export default {
   ],
   "Yes": [
     "はい"
-  ],
-  "You can proceed to install with the current settings or you may want to discard the configuration and start from scratch with a simple one.": [
-    "現在の設定のまま進めることもできますし、設定を破棄してシンプルな設定で最初からやり直すこともできます。"
   ],
   "You can reboot the machine to log in to the new system.": [
     "あとはマシンを再起動して新しいシステムにログインするだけです。"
@@ -3430,7 +3589,127 @@ export default {
     "これらの問題を解決しなければいけません"
   ],
   "You will connect to a public network without encryption. Your data may not be secure.": [
-    "暗号化されていない公衆ネットワークに接続しようとしています。通信の安全性が保てないかもしれません。"
+    "暗号化されていない公衆ネットワークに接続しようとしています。通信の安全性が保てない可能性があります。"
+  ],
+  "[%1$d logical volume]: %2$d may be shrunk and %3$d will be mounted.": [
+    "[%1$d 個の論理ボリューム]: 必要に応じて %2$d 個を縮小し、 %3$d 個をマウントします。"
+  ],
+  "[%1$d logical volume]: %2$d may be shrunk.": [
+    "[%1$d 個の論理ボリューム]: 必要に応じて %2$d 個を縮小します。"
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d may be shrunk.": [
+    "[%1$d 個の論理ボリューム]: %2$d 個を削除し、必要に応じて %3$d 個を縮小します。"
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d will be formatted.": [
+    "[%1$d 個の論理ボリューム]: %2$d 個を削除し、 %3$d 個をフォーマットします。"
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d will be mounted.": [
+    "[%1$d 個の論理ボリューム]: %2$d 個を削除し、 %3$d 個をマウントします。"
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "[%1$d 個の論理ボリューム]: %2$d 個を削除し、必要に応じて %3$d 個を縮小し、 %4$d 個をマウントします。"
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "[%1$d 個の論理ボリューム]: %2$d 個を削除し、 %3$d 個をフォーマットし、必要に応じて %4$d 個を縮小します。"
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "[%1$d 個の論理ボリューム]: %2$d 個を削除し、 %3$d 個をフォーマットし、 %4$d 個をマウントします。"
+  ],
+  "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "[%1$d 個の論理ボリューム]: %2$d 個を削除し、 %3$d 個をフォーマットし、必要に応じて %4$d 個を縮小し、 %5$d 個をマウントします。"
+  ],
+  "[%1$d logical volume]: %2$d will be deleted.": [
+    "[%1$d 個の論理ボリューム]: %2$d 個を削除します。"
+  ],
+  "[%1$d logical volume]: %2$d will be formatted and %3$d may be shrunk.": [
+    "[%1$d 個の論理ボリューム]: %2$d 個をフォーマットし、必要に応じて %3$d 個を縮小します。"
+  ],
+  "[%1$d logical volume]: %2$d will be formatted and %3$d will be mounted.": [
+    "[%1$d 個の論理ボリューム]: %2$d 個をフォーマットし、 %3$d 個をマウントします。"
+  ],
+  "[%1$d logical volume]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "[%1$d 個の論理ボリューム]: %2$d 個をフォーマットし、必要に応じて %3$d 個を縮小し、 %4$d 個をマウントします。"
+  ],
+  "[%1$d logical volume]: %2$d will be formatted.": [
+    "[%1$d 個の論理ボリューム]: %2$d 個をフォーマットします。"
+  ],
+  "[%1$d logical volume]: %2$d will be mounted.": [
+    "[%1$d 個の論理ボリューム]: %2$d 個をマウントします。"
+  ],
+  "[%1$d logical volume]: it may be shrunk.": [
+    "[%1$d 個の論理ボリューム]: 必要に応じて全て縮小します。"
+  ],
+  "[%1$d logical volume]: it will be deleted.": [
+    "[%1$d 個の論理ボリューム]: 全て削除します。"
+  ],
+  "[%1$d logical volume]: it will be formatted.": [
+    "[%1$d 個の論理ボリューム]: 全てフォーマットします。"
+  ],
+  "[%1$d logical volume]: it will be kept.": [
+    "[%1$d 個の論理ボリューム]: 全てそのままにします。"
+  ],
+  "[%1$d logical volume]: it will be mounted.": [
+    "[%1$d 個の論理ボリューム]: 全てをマウントします。"
+  ],
+  "[%1$d partition]: %2$d may be shrunk and %3$d will be mounted.": [
+    "[%1$d 個のパーティション]: 必要に応じて %2$d 個を縮小し、 %3$d 個をマウントします。"
+  ],
+  "[%1$d partition]: %2$d may be shrunk.": [
+    "[%1$d 個のパーティション]: 必要に応じて %2$d 個を縮小します。"
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d may be shrunk.": [
+    "[%1$d 個のパーティション]: %2$d 個を削除し、必要に応じて %3$d 個を縮小します。"
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be formatted.": [
+    "[%1$d 個のパーティション]: %2$d 個を削除し、 %3$d 個をフォーマットします。"
+  ],
+  "[%1$d partition]: %2$d will be deleted and %3$d will be mounted.": [
+    "[%1$d 個のパーティション]: %2$d 個を削除し、 %3$d 個をマウントします。"
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
+    "[%1$d 個のパーティション]: %2$d 個を削除し、必要に応じて %3$d 個を縮小し、 %4$d 個をマウントします。"
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
+    "[%1$d 個のパーティション]: %2$d 個を削除し、 %3$d 個をフォーマットし、必要に応じて %4$d 個を縮小します。"
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
+    "[%1$d 個のパーティション]: %2$d 個を削除し、 %3$d 個をフォーマットし、 %4$d 個をマウントします。"
+  ],
+  "[%1$d partition]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
+    "[%1$d 個のパーティション]: %2$d 個を削除し、 %3$d 個をフォーマットし、必要に応じて %4$d 個を縮小し、 %5$d 個をマウントします。"
+  ],
+  "[%1$d partition]: %2$d will be deleted.": [
+    "[%1$d 個のパーティション]: %2$d 個を削除します。"
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d may be shrunk.": [
+    "[%1$d 個のパーティション]: %2$d 個をフォーマットし、必要に応じて %3$d 個を縮小します。"
+  ],
+  "[%1$d partition]: %2$d will be formatted and %3$d will be mounted.": [
+    "[%1$d 個のパーティション]: %2$d 個をフォーマットし、 %3$d 個をマウントします。"
+  ],
+  "[%1$d partition]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
+    "[%1$d 個のパーティション]: %2$d 個をフォーマットし、必要に応じて %3$d 個を縮小し、 %4$d 個をマウントします。"
+  ],
+  "[%1$d partition]: %2$d will be formatted.": [
+    "[%1$d 個のパーティション]: %2$d 個をフォーマットします。"
+  ],
+  "[%1$d partition]: %2$d will be mounted.": [
+    "[%1$d 個のパーティション]: %2$d 個をマウントします。"
+  ],
+  "[%1$d partition]: it may be shrunk.": [
+    "[%1$d 個のパーティション]: 必要に応じて全て縮小します。"
+  ],
+  "[%1$d partition]: it will be deleted.": [
+    "[%1$d 個のパーティション]: 全て削除します。"
+  ],
+  "[%1$d partition]: it will be formatted.": [
+    "[%1$d 個のパーティション]: 全てフォーマットします。"
+  ],
+  "[%1$d partition]: it will be kept.": [
+    "[%1$d 個のパーティション]: 全てそのままにします。"
+  ],
+  "[%1$d partition]: it will be mounted.": [
+    "[%1$d 個のパーティション]: 全てをマウントします。"
   ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] が有効化されています"
@@ -3444,6 +3723,9 @@ export default {
   "default size for %s": [
     "%s に対する既定のサイズ"
   ],
+  "encrypted": [
+    "暗号化"
+  ],
   "iBFT": [
     "iBFT"
   ],
@@ -3453,11 +3735,11 @@ export default {
   "immutable Btrfs": [
     "不変性を持つ btrfs"
   ],
-  "reset to defaults": [
-    "既定値に戻す"
-  ],
   "size for %s with the current settings": [
     "現在の設定で %s に設定されるサイズ"
+  ],
+  "unrecognized": [
+    "認識不能"
   ],
   "zFCP": [
     "zFCP"

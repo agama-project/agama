@@ -62,6 +62,7 @@ const DeviceSelector = ({
         itemsSelected={selectedDevices}
         onSelectionChange={onSelectionChange}
         selectionMode={selectionMode}
+        contentAlignment="centerSelection"
       />
     </>
   );

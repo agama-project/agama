@@ -285,10 +285,17 @@ export type SelectableDataTableProps<T = any> = {
   emptyState?: React.ReactNode;
 
   /**
-   * Whether row cells are centered vertically instead of top aligned, for rows
-   * where some cells span several lines. Defaults to false.
+   * Where row content sits vertically, for rows where some cells span several
+   * lines:
+   *
+   * - `"top"`: every cell at the top.
+   * - `"center"`: every cell centered.
+   * - `"centerSelection"`: only the radio or checkbox centered, so cells with
+   *   a main line plus details keep their main lines aligned.
+   *
+   * Defaults to `"top"`.
    */
-  hasVerticallyCenteredRows?: boolean;
+  contentAlignment?: "top" | "center" | "centerSelection";
 } & TableProps;
 
 /**
@@ -502,7 +509,7 @@ export default function SelectableDataTable({
   itemActionsLabel,
   itemActionsComponent,
   emptyState,
-  hasVerticallyCenteredRows = false,
+  contentAlignment = "top",
   className,
   ...tableProps
 }: SelectableDataTableProps) {
@@ -517,6 +524,10 @@ export default function SelectableDataTable({
 
     return selected !== undefined || selection.includes(item);
   };
+  // Only rows offering a radio or checkbox can look selected: the control
+  // carries the state, the row color is a second cue.
+  const isRowSelected = (item: object) =>
+    allowSelection && itemSelectable(item) && isItemSelected(item);
   const isItemExpanded = (key: string | number) => expandedItemsKeys.includes(key);
   const toggleExpanded = (key: string | number) => {
     if (isItemExpanded(key)) {
@@ -559,7 +570,12 @@ export default function SelectableDataTable({
     };
 
     return (
-      <Tr key={rowIndex} isExpanded={isExpanded} className={itemClassNames(item)}>
+      <Tr
+        key={rowIndex}
+        isExpanded={isExpanded}
+        isRowSelected={isRowSelected(item)}
+        className={itemClassNames(item)}
+      >
         <Td />
         <Td select={allowSelection && (itemSelectable(item) ? selectProps : undefined)} />
         {columns?.map((c, index) => (
@@ -608,7 +624,7 @@ export default function SelectableDataTable({
     // TODO: Add label to Tbody?
     return (
       <Tbody key={rowIndex} isExpanded={isItemExpanded(itemKey)}>
-        <Tr className={itemClassNames(item)}>
+        <Tr isRowSelected={isRowSelected(item)} className={itemClassNames(item)}>
           <Td expand={expandProps} />
           <Td select={allowSelection && (itemSelectable(item) ? selectProps : undefined)} />
           {columns?.map((c, index) => (
@@ -668,7 +684,11 @@ export default function SelectableDataTable({
   return (
     <Table
       data-type="agama/expandable-selector"
-      className={css(className, hasVerticallyCenteredRows && "agm-table--vertically-centered-rows")}
+      className={css(
+        className,
+        contentAlignment === "center" && "agm-table--vertically-centered-rows",
+        contentAlignment === "centerSelection" && "agm-table--vertically-centered-selection",
+      )}
       {...tableProps}
     >
       <TableHeader columns={columns} sharedData={sharedData} />

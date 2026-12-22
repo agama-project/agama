@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:05+0000\n"
-"PO-Revision-Date: 2026-11-26 03:14+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
+"PO-Revision-Date: 2026-12-16 01:14+0000\n"
 "Last-Translator: Yasuhiko Kamata <belphegor@belbel.or.jp>\n"
 "Language-Team: Japanese <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/ja/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
@@ -131,7 +131,7 @@ msgid "Please enter the root password:"
 msgstr "root のパスワードを入力してください:"
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
 msgstr "{0} では認証されていません"
 
@@ -951,9 +951,9 @@ msgstr "ブートローダ設定を保存しています"
 msgid "Preparing the software proposal"
 msgstr "ソフトウエアの提案内容を準備しています"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "SELinux を設定しています"
+#: agama-manager/src/actions.rs:777
+msgid "Configuring the security module"
+msgstr "セキュリティモジュールを設定しています"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1178,15 +1178,15 @@ msgstr "エラー:"
 msgid "Details:"
 msgstr "詳細:"
 
-#: agama-utils/src/api/question.rs:252
+#: agama-utils/src/api/question.rs:254
 msgid "Question"
 msgstr "質問"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "いいえ"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "はい"
 
@@ -1201,6 +1201,9 @@ msgstr "パターン"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "製品"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "SELinux を設定しています"
 
 #~ msgid "Continue"
 #~ msgstr "続行"

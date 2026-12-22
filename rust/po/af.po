@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:05+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
 "PO-Revision-Date: 2026-10-20 13:13+0000\n"
 "Last-Translator: Feike Donia <feikedonia@proton.me>\n"
 "Language-Team: Afrikaans <https://l10n.opensuse.org/projects/agama/agama-"
@@ -116,7 +116,7 @@ msgid "Please enter the root password:"
 msgstr ""
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
 msgstr ""
 
@@ -840,9 +840,10 @@ msgstr ""
 msgid "Preparing the software proposal"
 msgstr ""
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr ""
+#: agama-manager/src/actions.rs:777
+#, fuzzy
+msgid "Configuring the security module"
+msgstr "Stelsel word voorbereid"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1062,16 +1063,16 @@ msgstr ""
 msgid "Details:"
 msgstr ""
 
-#: agama-utils/src/api/question.rs:252
+#: agama-utils/src/api/question.rs:254
 #, fuzzy
 msgid "Question"
 msgstr "Vrae"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Nee"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Ja"
 

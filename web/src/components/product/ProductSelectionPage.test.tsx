@@ -21,7 +21,7 @@
  */
 
 import React, { act } from "react";
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import {
   installerRender,
   mockNavigateFn,
@@ -30,6 +30,7 @@ import {
   mockRoutes,
   mockSystem,
   unmockRoutes,
+  mockHistoryIndex,
 } from "~/test-utils";
 import { useSystem as useSystemSoftware } from "~/hooks/model/system/software";
 import { ROOT } from "~/routes/paths";
@@ -109,6 +110,10 @@ jest.mock("~/hooks/model/system/software", () => ({
 }));
 
 describe("ProductSelectionPage", () => {
+  afterEach(() => {
+    mockHistoryIndex(undefined);
+  });
+
   beforeEach(() => {
     mockRoutes("/products?byUser");
 
@@ -185,10 +190,10 @@ describe("ProductSelectionPage", () => {
     await user.click(microOsOption);
     const licenseCheckbox = screen.getByRole("checkbox", { name: /I have read and accept/ });
     expect(licenseCheckbox).not.toBeChecked();
-    expect(selectButton).toBeDisabled();
+    expect(selectButton).toHaveAttribute("aria-disabled", "true");
     await user.click(licenseCheckbox);
     expect(licenseCheckbox).toBeChecked();
-    expect(selectButton).not.toBeDisabled();
+    expect(selectButton).not.toHaveAttribute("aria-disabled", "true");
   });
 
   it("resets license acceptance when switching between products with licenses", async () => {
@@ -257,14 +262,14 @@ describe("ProductSelectionPage", () => {
       await user.click(serverCheckbox);
       expect(serverCheckbox).toBeChecked();
       expect(appsCheckbox).not.toBeChecked();
-      expect(selectButton).toBeDisabled();
+      expect(selectButton).toHaveAttribute("aria-disabled", "true");
       screen.getByText("License acceptance is required to continue.");
 
       await user.click(appsCheckbox);
-      expect(selectButton).not.toBeDisabled();
+      expect(selectButton).not.toHaveAttribute("aria-disabled", "true");
 
       await user.click(serverCheckbox);
-      expect(selectButton).toBeDisabled();
+      expect(selectButton).toHaveAttribute("aria-disabled", "true");
     });
 
     it("resets the acceptance of all the licenses when switching products", async () => {
@@ -338,6 +343,21 @@ describe("ProductSelectionPage", () => {
     });
   });
 
+  it("keeps the submit button reachable but inert until the selection is complete", async () => {
+    mockProduct(undefined);
+    const { user } = installerRender(<ProductSelectionPage />);
+    const selectButton = screen.getByRole("button", { name: "Select" });
+    expect(selectButton).toHaveAttribute("aria-disabled", "true");
+    expect(selectButton).toHaveAccessibleDescription(/Select a product to continue./);
+    await user.click(screen.getByRole("radio", { name: microOs.name }));
+    expect(selectButton).toHaveAccessibleDescription(/License acceptance is required to continue./);
+    await user.click(selectButton);
+    // As pressing Enter in the form does.
+    await act(async () => fireEvent.submit(selectButton.closest("form")));
+    expect(mockPutConfigFn).not.toHaveBeenCalled();
+    expect(mockPatchConfigFn).not.toHaveBeenCalled();
+  });
+
   it("does not render the Cancel button if product no selected yet", () => {
     mockProduct(undefined);
     installerRender(<ProductSelectionPage />);
@@ -356,6 +376,7 @@ describe("ProductSelectionPage", () => {
   });
 
   it("does not trigger the product selection if user selects a product but clicks o cancel button", async () => {
+    mockHistoryIndex(1);
     mockProduct(microOs);
     const { user } = installerRender(<ProductSelectionPage />);
     const productOption = screen.getByRole("radio", { name: tumbleweed.name });
@@ -468,7 +489,7 @@ describe("ProductSelectionPage", () => {
 
       // Mode selection should not affect products without modes
       const selectButton = screen.getByRole("button", { name: /Select/ });
-      expect(selectButton).not.toBeDisabled();
+      expect(selectButton).not.toHaveAttribute("aria-disabled", "true");
     });
 
     it("disables submit button when product with modes has no mode selected", async () => {
@@ -480,7 +501,7 @@ describe("ProductSelectionPage", () => {
       await user.click(productOption);
 
       const selectButton = screen.getByRole("button", { name: /Select/ });
-      expect(selectButton).toBeDisabled();
+      expect(selectButton).toHaveAttribute("aria-disabled", "true");
     });
 
     it("enables submit button when mode is selected", async () => {
@@ -495,7 +516,7 @@ describe("ProductSelectionPage", () => {
       await user.click(standardMode);
 
       const selectButton = screen.getByRole("button", { name: /Select/ });
-      expect(selectButton).not.toBeDisabled();
+      expect(selectButton).not.toHaveAttribute("aria-disabled", "true");
     });
 
     describe("ProductFormSubmitLabel", () => {

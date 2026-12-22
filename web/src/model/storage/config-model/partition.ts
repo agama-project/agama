@@ -91,6 +91,14 @@ function edit(
   const newPartition = { ...oldPartition, ...create(data) };
   device.partitions.splice(partitionIndex, 1, newPartition);
 
+  // If the edited partition now reuses an existing device, drop any other entry referring to the
+  // same device (e.g., an entry only specifying it must be resized).
+  if (newPartition.name) {
+    device.partitions = device.partitions.filter(
+      (p) => p === newPartition || p.name !== newPartition.name,
+    );
+  }
+
   return config;
 }
 

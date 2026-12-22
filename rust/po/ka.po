@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:05+0000\n"
-"PO-Revision-Date: 2026-11-26 08:14+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
+"PO-Revision-Date: 2026-12-17 05:14+0000\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/ka/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
@@ -117,7 +117,7 @@ msgid "Please enter the root password:"
 msgstr "შეიყვანეთ root-ის პაროლი:"
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
 msgstr "{0}-ზე ავთენტიკაცია არ გაგივლიათ"
 
@@ -715,7 +715,7 @@ msgstr ""
 
 #: agama-files/src/runner.rs:152
 msgid "Failed to run a script"
-msgstr ""
+msgstr "სკრიპტის გაშვება ჩავარდა"
 
 #. TRANSLATORS: %s is replaced by the script name.
 #: agama-files/src/service.rs:183
@@ -724,7 +724,7 @@ msgstr "სკრიპტის %s მიღება ჩავარდა. �
 
 #: agama-files/src/service.rs:186
 msgid "Script fetching error"
-msgstr ""
+msgstr "სკრიპტის გამოთხოვის შეცდომა"
 
 #. TRANSLATORS: %s is replaced by the script name.
 #: agama-files/src/service.rs:208
@@ -839,9 +839,9 @@ msgstr "ჩამტვირთავის პარამეტრები�
 msgid "Preparing the software proposal"
 msgstr "პროგრამების შეთავაზების მომზადება"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "SELinux-ის მორგება"
+#: agama-manager/src/actions.rs:777
+msgid "Configuring the security module"
+msgstr "მიმდინარეობს უსაფრთხოების მოდულის მორგება"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -870,7 +870,7 @@ msgstr ""
 
 #: agama-security/src/service.rs:234
 msgid "Self-signed certificate"
-msgstr ""
+msgstr "თვითხელმოწერილი სერტიფიკატი"
 
 #: agama-server/src/profile/web.rs:97
 msgid "Profile validation failed"
@@ -894,7 +894,7 @@ msgstr "AutoYaST-ის გადაყვანა ჩავარდა"
 
 #: agama-software/src/callbacks/commit_download.rs:46
 msgid "Package download failed"
-msgstr ""
+msgstr "პაკეტის გადმოწერა ჩავარდა"
 
 #: agama-software/src/callbacks/commit_download.rs:52
 #: agama-software/src/callbacks/install.rs:60
@@ -920,11 +920,11 @@ msgstr ""
 
 #: agama-software/src/callbacks/install.rs:88
 msgid "Package script error"
-msgstr ""
+msgstr "პაკეტის სკრიპტის შეცდომა"
 
 #: agama-software/src/callbacks/security.rs:68
 msgid "Unsigned file"
-msgstr ""
+msgstr "ხელმოუწერელი ფაილი"
 
 #. TRANSLATORS: substituting: key ID, (key name), fingerprint
 #: agama-software/src/callbacks/security.rs:113
@@ -940,11 +940,11 @@ msgstr "უცნობი GPG გასაღები"
 
 #: agama-software/src/callbacks/security.rs:203
 msgid "Signature check failed"
-msgstr ""
+msgstr "ხელმოწერის შემოწმება ჩავარდა"
 
 #: agama-software/src/callbacks/security.rs:226
 msgid "Missing checksum"
-msgstr ""
+msgstr "აკლია საკონტროლო ჯამი"
 
 #: agama-software/src/callbacks/security.rs:248
 msgid "Unknown checksum"
@@ -952,7 +952,7 @@ msgstr "უცნობი საკონტროლო ჯამი"
 
 #: agama-software/src/callbacks/security.rs:267
 msgid "Wrong checksum"
-msgstr ""
+msgstr "არასწორი საკონტროლო ჯამი"
 
 #: agama-software/src/service.rs:297
 msgid ""
@@ -1064,15 +1064,15 @@ msgstr "შეცდომა:"
 msgid "Details:"
 msgstr "დეტალები:"
 
-#: agama-utils/src/api/question.rs:252
+#: agama-utils/src/api/question.rs:254
 msgid "Question"
 msgstr "კითხვა"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "არა"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "დიახ"
 
@@ -1087,6 +1087,9 @@ msgstr "ნიმუში"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "პროდუქტი"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "SELinux-ის მორგება"
 
 #~ msgid "Continue"
 #~ msgstr "გაგრძელება"

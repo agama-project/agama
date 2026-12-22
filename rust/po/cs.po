@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:05+0000\n"
-"PO-Revision-Date: 2026-03-25 18:04+0000\n"
-"Last-Translator: Ondřej  Sedlák <sedlak.o@tutanota.com>\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
+"PO-Revision-Date: 2026-12-11 21:12+0000\n"
+"Last-Translator: Ladislav Slezák <lslezak@suse.com>\n"
 "Language-Team: Czech <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/cs/>\n"
 "Language: cs\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
@@ -120,7 +120,7 @@ msgid "Please enter the root password:"
 msgstr ""
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
 msgstr ""
 
@@ -858,10 +858,10 @@ msgstr "Ukládá se nastavení zavaděče"
 msgid "Preparing the software proposal"
 msgstr "Připravuje se návrh softwaru"
 
-#: agama-manager/src/actions.rs:769
+#: agama-manager/src/actions.rs:777
 #, fuzzy
-msgid "Configuring SELinux"
-msgstr "Konfigurují se zařízení DASD"
+msgid "Configuring the security module"
+msgstr "Nakonfigurovat systém"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1094,15 +1094,15 @@ msgstr "Chyba:"
 msgid "Details:"
 msgstr "Detaily:"
 
-#: agama-utils/src/api/question.rs:252
+#: agama-utils/src/api/question.rs:254
 msgid "Question"
 msgstr ""
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Ne"
 
-#: agama-utils/src/api/question.rs:357 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Ano"
 
@@ -1117,6 +1117,10 @@ msgstr "vzor"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "produkt"
+
+#, fuzzy
+#~ msgid "Configuring SELinux"
+#~ msgstr "Konfigurují se zařízení DASD"
 
 #~ msgid "Continue"
 #~ msgstr "Pokračovat"

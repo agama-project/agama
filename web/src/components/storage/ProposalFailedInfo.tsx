@@ -26,7 +26,7 @@ import AlertWithDetailsPopup from "~/components/core/AlertWithDetailsPopup";
 import { useConfigModel } from "~/hooks/model/storage/config-model";
 import { useAvailableDevices, useVolumeTemplates } from "~/hooks/model/system/storage";
 import * as partitionUtils from "~/components/storage/utils/partition";
-import { _, n_, formatList } from "~/i18n";
+import { _, formatList } from "~/i18n";
 import { formattedPath } from "~/components/storage/utils";
 import { sprintf } from "sprintf-js";
 import type { TranslatedString } from "~/i18n";
@@ -108,15 +108,17 @@ function SizeExplanations() {
 
   return (
     <Content component="p">
-      {sprintf(
-        n_(
-          // TRANSLATORS: %s, only in the singular, is a mount point like "/home"
-          "Bear in mind the automatically calculated sizes of the partition for '%s' is influenced by the amount of RAM in the system",
-          "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system",
-          ramPaths.length,
-        ),
-        formattedPath(ramPaths[0]),
-      )}
+      {ramPaths.length === 1
+        ? sprintf(
+            _(
+              // TRANSLATORS: %s is a mount point like "/home"
+              "Bear in mind the automatically calculated sizes of the partition for '%s' is influenced by the amount of RAM in the system",
+            ),
+            formattedPath(ramPaths[0]),
+          )
+        : _(
+            "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system",
+          )}
     </Content>
   );
 }

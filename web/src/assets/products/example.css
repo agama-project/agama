@@ -35,6 +35,7 @@
   --agm-t--brand--text--color: #47190d;
   --agm-t--link--color: #bd3314;
   --agm-t--action--background--color--hover: #ffefe9;
+  --agm-t--row--background--color--selected: #fff3ee; /* selected rows, e.g. a checked radio or an open entry */
   --agm-t--focus--color: #fe7c3f;
   --agm-t--focus--separator--color: #fff;
 
@@ -60,6 +61,7 @@
   --agm-t--brand--text--color: #141420;
   --agm-t--link--color: #a98bff;
   --agm-t--action--background--color--hover: #262640;
+  --agm-t--row--background--color--selected: #33295c;
   --agm-t--focus--color: #a98bff;
   --agm-t--focus--separator--color: #141420;
 
