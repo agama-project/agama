@@ -20,7 +20,7 @@
 # find current contact information at www.suse.com.
 
 require "yast2/equatable"
-require "y2storage/secret_attributes"
+require "yast2/secret_attributes"
 
 module Agama
   module Storage
@@ -28,7 +28,7 @@ module Agama
       # Configuration setting describing the desired encryption for a device
       class Encryption
         include Yast2::Equatable
-        include Y2Storage::SecretAttributes
+        include Yast2::SecretAttributes
 
         eql_attr :eql_method, :password, :eql_pbkd_function, :label, :cipher, :key_size, :apqns,
           :pervasive_key_type

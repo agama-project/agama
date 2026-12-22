@@ -19,14 +19,14 @@
 # To contact SUSE LLC about this file by physical or electronic mail, you may
 # find current contact information at www.suse.com.
 
-require "y2storage/secret_attributes"
+require "yast2/secret_attributes"
 require "y2storage/encryption_method"
 
 module Agama
   module Storage
     # Settings regarding encryption for the Agama storage proposal
     class EncryptionSettings
-      include Y2Storage::SecretAttributes
+      include Yast2::SecretAttributes
 
       # @see .encryption_methods
       METHODS = [

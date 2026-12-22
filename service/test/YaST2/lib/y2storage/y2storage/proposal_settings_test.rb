@@ -42,7 +42,7 @@ describe Y2Storage::ProposalSettings do
 
   # Used to test the mechanism to inject an encryption password into the settings
   class TestInjectedPassword
-    include Y2Storage::SecretAttributes
+    include Yast2::SecretAttributes
 
     # Real password
     secret_attr :password

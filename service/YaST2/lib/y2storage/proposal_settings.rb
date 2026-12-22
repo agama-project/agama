@@ -20,7 +20,7 @@
 require "yast"
 require "forwardable"
 require "y2storage/disk_size"
-require "y2storage/secret_attributes"
+require "yast2/secret_attributes"
 require "y2storage/volume_specification"
 require "y2storage/subvol_specification"
 require "y2storage/filesystems/type"
@@ -39,7 +39,7 @@ module Y2Storage
   # When a new object is created, all settings are nil or [] in case of a list is
   # expected. See {#for_current_product} to initialize settings with some values.
   class ProposalSettings
-    include SecretAttributes
+    include Yast2::SecretAttributes
     include PartitioningFeatures
     include EqualByInstanceVariables
     extend Forwardable
