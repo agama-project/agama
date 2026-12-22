@@ -52,8 +52,7 @@ module Y2Storage
     # @return [String]
     def build_description
       _("If you continue, the volume group will be deleted later as part of the installation " \
-        "process. Moreover, incomplete volume groups are ignored by the partitioning proposal " \
-        "and are not visible in the Expert Partitioner.")
+        "process. Moreover, incomplete volume groups are ignored by the partitioning proposal.")
     end
   end
 end
