@@ -83,6 +83,10 @@ impl Error {
         match self {
             Error::ConfigSchema(e) => e.into_problem_details(),
             Error::Json(e) => ProblemDetails::invalid_json(e.to_string()),
+            Error::Manager(manager::service::Error::PendingIssues { issues }) => {
+                let flat: Vec<agama_utils::api::Issue> = issues.into_values().flatten().collect();
+                ProblemDetails::pending_issues("Cannot install due to pending issues", flat)
+            }
             Error::Manager(e) => ProblemDetails::internal_error(e.to_string()),
             Error::Questions(e) => ProblemDetails::internal_error(e.to_string()),
             Error::Profile(e) => e.into_problem_details(),
