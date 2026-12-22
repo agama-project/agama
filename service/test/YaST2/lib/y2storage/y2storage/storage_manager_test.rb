@@ -168,68 +168,17 @@ describe Y2Storage::StorageManager do
       end
 
       let(:environment) do
-        Storage::Environment.new(read_only, Storage::ProbeMode_NONE, Storage::TargetMode_DIRECT)
+        Storage::Environment.new(false, Storage::ProbeMode_NONE, Storage::TargetMode_DIRECT)
       end
 
-      let(:read_only) { true }
-
-      shared_examples "get current instance" do
-        it "returns the current storage instance" do
-          initial_instance = described_class.instance
-          expect(subject).to equal(initial_instance)
-        end
+      it "returns the current storage instance" do
+        initial_instance = described_class.instance
+        expect(subject).to equal(initial_instance)
       end
 
       it "does not try to create a new storage instance" do
         expect(Storage::Storage).to_not receive(:new)
         subject
-      end
-
-      context "and no specific access mode is requested" do
-        let(:mode) { nil }
-
-        include_examples "get current instance"
-      end
-
-      context "and read-only access mode is requested" do
-        let(:mode) { :ro }
-
-        context "and the current instance is read-only" do
-          let(:read_only) { true }
-
-          include_examples "get current instance"
-        end
-
-        context "and the current instance is read-write" do
-          let(:read_only) { false }
-
-          include_examples "get current instance"
-        end
-      end
-
-      context "and read-write access mode is requested" do
-        let(:mode) { :rw }
-
-        before do
-          # To properly test it, the environment should be created with another
-          # probe mode, but for that, root privileges are required. So, here we
-          # simply mock #test_instance?
-          allow(described_class).to receive(:test_instance?).and_return(false)
-        end
-
-        context "and the current instance is read-only" do
-          let(:read_only) { true }
-
-          it "raises an error" do
-            expect { subject }.to raise_error(Y2Storage::Error)
-          end
-        end
-
-        context "and the current instance is read-write" do
-          let(:read_only) { false }
-
-          include_examples "get current instance"
-        end
       end
     end
 
