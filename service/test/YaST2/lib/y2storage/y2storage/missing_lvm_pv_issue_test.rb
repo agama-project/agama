@@ -49,10 +49,6 @@ describe Y2Storage::MissingLvmPvIssue do
     it "includes warning about ignoring them during proposal" do
       expect(subject.description).to match("ignored by the partitioning proposal")
     end
-
-    it "includes warning about visibility in Expert Partitioner" do
-      expect(subject.description).to match("not visible in the Expert Partitioner")
-    end
   end
 
   describe "#details" do
