@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 22 10:00:00 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- "agama config edit" does not lose the edited content on errors:
+  it offers to open the editor again or saves the content to a
+  private temporary file. Add the --resume option to continue
+  editing a saved file (gh#agama-project/agama#4407).
+
+-------------------------------------------------------------------
 Thu Dec 17 14:27:23 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
 
 - Allow authenticating the WebSockets with the token passed as
