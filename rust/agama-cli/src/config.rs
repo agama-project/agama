@@ -18,7 +18,14 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
-use std::{io::Write, path::PathBuf, process, time::Duration};
+use std::{
+    future::Future,
+    io::Write,
+    os::unix::fs::PermissionsExt,
+    path::{Path, PathBuf},
+    process,
+    time::Duration,
+};
 
 use agama_lib::{
     http::{BaseHTTPClient, WebSocketClient},
@@ -31,7 +38,7 @@ use anyhow::{anyhow, Context};
 use clap::{Arg, ArgAction, ArgMatches, Command};
 use fluent_uri::Uri;
 use gettextrs::gettext;
-use tempfile::Builder;
+use tempfile::{Builder, NamedTempFile};
 use tokio::time::sleep;
 
 use crate::{
@@ -177,6 +184,11 @@ fn build_config_edit_cmd() -> Command {
             "\
         The changes are not applied if the editor exits with an error code.\n\
         \n\
+        If the edited content is not valid or the configuration cannot be applied, the error is \
+        displayed and you can choose to open the editor again with your changes. If you decide to \
+        quit, the content is saved to a temporary file (readable only by you) and its path is \
+        displayed. You can resume editing it later with the --resume option.\n\
+        \n\
         If an editor is not specified, it honors the EDITOR environment variable. It falls back to \
         `/usr/bin/vi` as a last resort.",
         ),
@@ -192,6 +204,17 @@ fn build_config_edit_cmd() -> Command {
                 .help(gettext(
                     // TRANSLATORS: CLI help for: agama config edit --editor <EDITOR>
                     "Editor command (including additional arguments if needed)",
+                )),
+        )
+        .arg(
+            Arg::new("resume")
+                .value_name("PATH")
+                .long("resume")
+                .value_parser(clap::value_parser!(PathBuf))
+                .help(gettext(
+                    // TRANSLATORS: CLI help for: agama config edit --resume <PATH>
+                    "Start editing from a file saved by a previous run instead of the current \
+                    configuration",
                 )),
         )
 }
@@ -238,13 +261,26 @@ pub async fn run(sub_matches: &ArgMatches, opts: GlobalOpts) -> anyhow::Result<(
         }
         Some(("edit", matches)) => {
             let editor = matches.get_one::<String>("editor").cloned();
+            let resume = matches.get_one::<PathBuf>("resume").cloned();
+            // Read the file before connecting, so a wrong path fails early.
+            let resumed = resume
+                .as_ref()
+                .map(|path| {
+                    std::fs::read_to_string(path).context(format!("Reading from file {:?}", path))
+                })
+                .transpose()?;
             let (http_client, ws) = build_clients(api_url, opts.insecure).await?;
-            let response: serde_json::Value = http_client.get("/config").await?;
+            let initial = match resumed {
+                Some(content) => content,
+                None => {
+                    let response: serde_json::Value = http_client.get("/config").await?;
+                    serde_json::to_string_pretty(&response)?
+                }
+            };
             let editor = editor
                 .or_else(|| std::env::var("EDITOR").ok())
                 .unwrap_or(DEFAULT_EDITOR.to_string());
-            let result = edit(&http_client, &response, &editor).await?;
-            patch_config(&http_client, result).await?;
+            edit(&http_client, &initial, &editor).await?;
             monitor_progress(http_client, ws).await?;
         }
         _ => {}
@@ -403,37 +439,113 @@ async fn from_json_or_jsonnet(
     }
 }
 
-/// Edit the installation settings using an external editor.
+/// Edit the installation settings using an external editor and apply them.
 ///
-/// If the editor does not return a successful error code, it returns an error.
+/// If the content cannot be applied (e.g., invalid JSON or rejected by the API), the error is
+/// displayed and the user can decide to open the editor again. If the user quits or the editor
+/// returns an error code, the content is kept in a temporary file only readable by its owner.
 ///
-/// * `http_client`: for invoking validation of the edited text
-/// * `model`: current installation settings.
+/// * `http_client`: for updating the configuration with the edited text
+/// * `initial`: initial content of the file.
 /// * `editor`: editor command.
-async fn edit(
-    http_client: &BaseHTTPClient,
-    model: &serde_json::Value,
+async fn edit(http_client: &BaseHTTPClient, initial: &str, editor: &str) -> anyhow::Result<()> {
+    let mut file = Builder::new()
+        .prefix("agama-config-")
+        .suffix(".json")
+        .permissions(std::fs::Permissions::from_mode(0o600))
+        .tempfile()?;
+    write!(file, "{}", initial)?;
+    file.flush()?;
+
+    let result = edit_loop(
+        file.path(),
+        editor,
+        |content| apply_config(http_client, content),
+        confirm_retry,
+    )
+    .await;
+    finish_edit(file, result)
+}
+
+/// Keeps the file if the result is an error, so the user does not lose the content.
+///
+/// If the result is successful, the file is removed when dropped.
+fn finish_edit(file: NamedTempFile, result: anyhow::Result<()>) -> anyhow::Result<()> {
+    let Err(error) = result else {
+        return Ok(());
+    };
+
+    let (_, path) = file.keep()?;
+    let path = path.display().to_string();
+    Err(error.context(
+        gettext(
+            "The configuration was not applied. Your changes were saved to {}. \
+            Use \"agama config edit --resume {}\" to continue editing them and \
+            remove the file when you do not need it anymore",
+        )
+        .replace("{}", &path),
+    ))
+}
+
+/// Sets the content as the new configuration (the server validates it).
+async fn apply_config(http_client: &BaseHTTPClient, content: String) -> anyhow::Result<()> {
+    let config: serde_json::Value =
+        serde_json::from_str(&content).context(gettext("The content is not valid JSON"))?;
+    patch_config(http_client, config).await?;
+    Ok(())
+}
+
+/// Runs the editor until the content is applied or the user gives up.
+///
+/// * `path`: path of the file to edit.
+/// * `editor`: editor command.
+/// * `apply`: function that applies the content of the file.
+/// * `retry`: function that decides whether to retry after an error.
+async fn edit_loop<A, Fut, R>(
+    path: &Path,
     editor: &str,
-) -> anyhow::Result<serde_json::Value> {
-    let original = serde_json::to_string_pretty(model)?;
-    let mut file = Builder::new().suffix(".json").tempfile()?;
-    let path = PathBuf::from(file.path());
-    write!(file, "{}", original)?;
+    mut apply: A,
+    mut retry: R,
+) -> anyhow::Result<()>
+where
+    A: FnMut(String) -> Fut,
+    Fut: Future<Output = anyhow::Result<()>>,
+    R: FnMut(&anyhow::Error) -> bool,
+{
+    loop {
+        let mut base_command = editor_command(editor);
+        let command = base_command.arg(path.as_os_str());
+        let status = command.status().context(format!("Running {:?}", command))?;
+        if !status.success() {
+            return Err(anyhow!(gettext(
+                "Ignoring the changes because the editor was closed with an error code."
+            )));
+        }
 
-    let mut base_command = editor_command(editor);
-    let command = base_command.arg(path.as_os_str());
-    let status = command.status().context(format!("Running {:?}", command))?;
-    // TODO: do nothing if the content of the file is unchanged
-    if status.success() {
-        let updated =
-            std::fs::read_to_string(&path).context(format!("Reading from file {:?}", path))?;
-        validate(http_client, CliInput::Full(updated.clone())).await?;
-        return Ok(serde_json::from_str(&updated)?);
+        let result = match std::fs::read_to_string(path) {
+            Ok(content) => apply(content).await,
+            Err(error) => {
+                Err(anyhow::Error::new(error).context(format!("Reading from file {:?}", path)))
+            }
+        };
+        match result {
+            Ok(()) => return Ok(()),
+            Err(error) if !retry(&error) => return Err(error),
+            Err(_) => {}
+        }
     }
+}
 
-    Err(anyhow!(gettext(
-        "Ignoring the changes because the editor was closed with an error code."
-    )))
+/// Shows the error and asks the user whether to open the editor again.
+///
+/// If the prompt cannot be shown (e.g., the standard input is not a terminal), it returns false.
+fn confirm_retry(error: &anyhow::Error) -> bool {
+    eprintln!("{}: {:#}", gettext("Error"), error);
+
+    inquire::Confirm::new(&gettext("Do you want to edit the content again?"))
+        .with_default(true)
+        .prompt()
+        .unwrap_or(false)
 }
 
 /// Return the Command to run the editor.
@@ -457,4 +569,160 @@ async fn monitor_progress(http: BaseHTTPClient, ws: WebSocketClient) -> anyhow::
     show_progress(http, ws, true).await?;
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::cell::Cell;
+
+    /// Creates an editor script that replaces the content with the given texts, one per call.
+    fn fake_editor(dir: &std::path::Path, contents: &[&str], exit_code: i32) -> String {
+        for (i, content) in contents.iter().enumerate() {
+            std::fs::write(dir.join(format!("content{i}")), content).unwrap();
+        }
+        let script = dir.join("editor.sh");
+        std::fs::write(
+            &script,
+            format!(
+                "#!/bin/sh\nD={dir}\nN=$(cat $D/count 2>/dev/null || echo 0)\n\
+                 echo $((N+1)) > $D/count\n\
+                 [ -f $D/content$N ] && cat $D/content$N > \"$1\"\n\
+                 cp \"$1\" $D/seen$N\nexit {exit_code}\n",
+                dir = dir.display()
+            ),
+        )
+        .unwrap();
+        std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755)).unwrap();
+        script.display().to_string()
+    }
+
+    #[test]
+    fn test_finish_edit_removes_file_on_success() {
+        let file = new_file("{}");
+        let path = file.path().to_path_buf();
+        assert!(finish_edit(file, Ok(())).is_ok());
+        assert!(!path.exists());
+    }
+
+    fn new_file(content: &str) -> NamedTempFile {
+        let mut file = Builder::new()
+            .suffix(".json")
+            .permissions(std::fs::Permissions::from_mode(0o600))
+            .tempfile()
+            .unwrap();
+        write!(file, "{}", content).unwrap();
+        file
+    }
+
+    #[tokio::test]
+    async fn test_edit_loop_retries_with_saved_content() {
+        let dir = tempfile::tempdir().unwrap();
+        let editor = fake_editor(dir.path(), &["{ invalid", "{}"], 0);
+        let attempts = Cell::new(0);
+        let file = new_file("{}");
+        let result = edit_loop(
+            file.path(),
+            &editor,
+            |content| {
+                attempts.set(attempts.get() + 1);
+                async move {
+                    serde_json::from_str::<serde_json::Value>(&content)?;
+                    Ok(())
+                }
+            },
+            |_| true,
+        )
+        .await;
+        assert!(result.is_ok());
+        assert_eq!(attempts.get(), 2);
+        // The second run of the editor sees the invalid content from the first one.
+        let seen = std::fs::read_to_string(dir.path().join("seen1")).unwrap();
+        assert_eq!(seen, "{}");
+        let first = std::fs::read_to_string(dir.path().join("seen0")).unwrap();
+        assert_eq!(first, "{ invalid");
+    }
+
+    #[tokio::test]
+    async fn test_edit_loop_reopens_with_invalid_content() {
+        let dir = tempfile::tempdir().unwrap();
+        // The second invocation has no content file, so the file is left untouched.
+        let editor = fake_editor(dir.path(), &["{ invalid"], 0);
+        let retries = Cell::new(0);
+        let file = new_file("{}");
+        let _ = edit_loop(
+            file.path(),
+            &editor,
+            |content| async move {
+                serde_json::from_str::<serde_json::Value>(&content)?;
+                Ok(())
+            },
+            |_| {
+                retries.set(retries.get() + 1);
+                retries.get() < 2
+            },
+        )
+        .await;
+        let seen = std::fs::read_to_string(dir.path().join("seen1")).unwrap();
+        assert_eq!(seen, "{ invalid");
+    }
+
+    #[tokio::test]
+    async fn test_edit_loop_keeps_private_file_on_quit() {
+        let dir = tempfile::tempdir().unwrap();
+        let editor = fake_editor(dir.path(), &["{ invalid"], 0);
+        let file = new_file("{}");
+        let result = edit_loop(
+            file.path(),
+            &editor,
+            |_| async { Err(anyhow!("boom")) },
+            |_| false,
+        )
+        .await;
+        let error = finish_edit(file, result).unwrap_err();
+        let message = format!("{:#}", error);
+        let path = message
+            .split_whitespace()
+            .map(|w| w.trim_end_matches('.'))
+            .find(|w| w.contains("/") && w.ends_with(".json"))
+            .unwrap();
+        let metadata = std::fs::metadata(path).unwrap();
+        assert_eq!(metadata.permissions().mode() & 0o777, 0o600);
+        assert_eq!(std::fs::read_to_string(path).unwrap(), "{ invalid");
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[tokio::test]
+    async fn test_edit_loop_editor_error_does_not_apply_nor_retry() {
+        let dir = tempfile::tempdir().unwrap();
+        let editor = fake_editor(dir.path(), &["{}"], 1);
+        let applied = Cell::new(false);
+        let asked = Cell::new(false);
+        let file = new_file("{}");
+        let result = edit_loop(
+            file.path(),
+            &editor,
+            |_| {
+                applied.set(true);
+                async { Ok(()) }
+            },
+            |_| {
+                asked.set(true);
+                true
+            },
+        )
+        .await;
+        assert!(!applied.get());
+        assert!(!asked.get());
+        // The content is kept even though the failure is not about applying it.
+        let error = finish_edit(file, result).unwrap_err();
+        let message = format!("{:#}", error);
+        let path = message
+            .split_whitespace()
+            .map(|w| w.trim_end_matches('.'))
+            .find(|w| w.contains("/") && w.ends_with(".json"))
+            .unwrap();
+        assert!(std::path::Path::new(path).exists());
+        std::fs::remove_file(path).unwrap();
+    }
 }
