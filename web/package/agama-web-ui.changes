@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 23 09:41:20 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let screen readers hear the announcements: they were hidden by a
+  CSS rule or sent just before the focus moved
+  (gh#agama-project/agama#4439).
+
+-------------------------------------------------------------------
 Tue Dec 15 17:39:57 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Keep buttons that wait for something focusable: the install
