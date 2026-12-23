@@ -522,8 +522,7 @@ const getColumnValues = (table: HTMLElement | HTMLTableElement, columnName: stri
     .map((row) => row.querySelector(`[data-label="${columnName}"]`)?.textContent?.trim());
 
 /**
- * Returns the non-empty messages held by ARIA live regions, once those just sent
- * have reached them.
+ * Returns the non-empty messages currently held by ARIA live regions.
  *
  * Use it to assert screen reader announcements without coupling the test to
  * the announcer markup.
@@ -531,16 +530,29 @@ const getColumnValues = (table: HTMLElement | HTMLTableElement, columnName: stri
  * @example
  * ```ts
  * await user.click(removeButton);
- * expect(await getAnnouncements()).toContain("alpha removed.");
+ * expect(getAnnouncements()).toContain("alpha removed.");
  * ```
  */
-const getAnnouncements = async (): Promise<string[]> => {
-  await act(() => new Promise((resolve) => setTimeout(resolve)));
-
-  return Array.from(document.body.querySelectorAll("[aria-live]"))
+const getAnnouncements = (): string[] =>
+  Array.from(document.body.querySelectorAll("[aria-live]"))
     .map((node) => node.textContent)
     .filter((text) => text !== "");
-};
+
+/**
+ * Waits for the messages just sent to reach the live regions.
+ *
+ * Only needed when nothing else is awaited after sending them, as with a
+ * `rerender`: user events already wait. Use it also before checking that
+ * nothing was announced.
+ *
+ * @example
+ * ```ts
+ * rerender(<Summary />);
+ * await waitForAnnouncements();
+ * expect(getAnnouncements()).toEqual([]);
+ * ```
+ */
+const waitForAnnouncements = () => act(() => new Promise((resolve) => setTimeout(resolve)));
 
 /**
  * Text query options that leave ARIA live regions out of the search.
@@ -593,6 +605,7 @@ export {
   resetLocalStorage,
   getColumnValues,
   getAnnouncements,
+  waitForAnnouncements,
   outsideLiveRegions,
   mockProgresses,
   mockStage,

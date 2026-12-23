@@ -21,7 +21,7 @@
  */
 
 import React from "react";
-import { getAnnouncements, installerRender } from "~/test-utils";
+import { getAnnouncements, installerRender, waitForAnnouncements } from "~/test-utils";
 import type { Issue } from "~/model/issue";
 import useAnnounceResult from "~/components/storage/storage-page/use-announce-result";
 
@@ -87,15 +87,17 @@ describe("useAnnounceResult", () => {
     const { rerender } = installerRender(<Announcer />);
     mockAvailableDevices.mockReturnValue([]);
     rerender(<Announcer />);
+    await waitForAnnouncements();
 
-    expect(await getAnnouncements()).toEqual([]);
+    expect(getAnnouncements()).toEqual([]);
   });
 
   describe("when a change turns the report into another kind", () => {
     it("says nothing about the report it starts with", async () => {
       installerRender(<Announcer />);
+      await waitForAnnouncements();
 
-      expect(await getAnnouncements()).toEqual([]);
+      expect(getAnnouncements()).toEqual([]);
     });
 
     it("says the problem once the layout can no longer be calculated", async () => {
@@ -103,8 +105,9 @@ describe("useAnnounceResult", () => {
       mockProposal.mockReturnValue(null);
       mockIssues.mockReturnValue([issue("proposal")]);
       rerender(<Announcer />);
+      await waitForAnnouncements();
 
-      expect(await getAnnouncements()).toEqual(["No layout can be calculated."]);
+      expect(getAnnouncements()).toEqual(["No layout can be calculated."]);
     });
 
     it("says what is left to fix once the configuration has issues", async () => {
@@ -112,8 +115,9 @@ describe("useAnnounceResult", () => {
       mockProposal.mockReturnValue(null);
       mockIssues.mockReturnValue([issue("configNoRoot"), issue("proposal")]);
       rerender(<Announcer />);
+      await waitForAnnouncements();
 
-      expect(await getAnnouncements()).toEqual(["There are issues to fix."]);
+      expect(getAnnouncements()).toEqual(["There are issues to fix."]);
     });
 
     it("says the plan once a layout can be calculated again", async () => {
@@ -123,16 +127,18 @@ describe("useAnnounceResult", () => {
       mockProposal.mockReturnValue({ actions: [{}, {}, {}] });
       mockIssues.mockReturnValue([]);
       rerender(<Announcer />);
+      await waitForAnnouncements();
 
-      expect(await getAnnouncements()).toEqual(["It takes 3 actions."]);
+      expect(getAnnouncements()).toEqual(["It takes 3 actions."]);
     });
 
     it("says nothing when only the number of actions changes", async () => {
       const { rerender } = installerRender(<Announcer />);
       mockProposal.mockReturnValue({ actions: [{}, {}, {}, {}, {}] });
       rerender(<Announcer />);
+      await waitForAnnouncements();
 
-      expect(await getAnnouncements()).toEqual([]);
+      expect(getAnnouncements()).toEqual([]);
     });
 
     it("says nothing when one problem gives way to another", async () => {
@@ -141,8 +147,9 @@ describe("useAnnounceResult", () => {
       const { rerender } = installerRender(<Announcer />);
       mockIssues.mockReturnValue([issue("proposal")]);
       rerender(<Announcer />);
+      await waitForAnnouncements();
 
-      expect(await getAnnouncements()).toEqual([]);
+      expect(getAnnouncements()).toEqual([]);
     });
   });
 });

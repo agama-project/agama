@@ -20,6 +20,7 @@
 import React from "react";
 import { act, render, renderHook, screen } from "@testing-library/react";
 import { _ } from "~/i18n";
+import { waitForAnnouncements } from "~/test-utils";
 import { AnnouncerProvider, AnnouncerTarget, useAnnounce } from "~/context/announcer";
 
 const wrapper = ({ children }: React.PropsWithChildren) => (
@@ -31,9 +32,6 @@ const liveNodes = (politeness: string) =>
 const politeNodes = () => liveNodes("polite");
 const assertiveNodes = () => liveNodes("assertive");
 const textsOf = (nodes: Element[]) => nodes.map((node) => node.textContent);
-
-/** Lets the messages just sent reach the regions. */
-const delivery = () => act(() => new Promise((resolve) => setTimeout(resolve)));
 
 describe("AnnouncerProvider", () => {
   it("renders empty polite and assertive regions from the start", () => {
@@ -63,7 +61,7 @@ describe("useAnnounce", () => {
     } = renderHook(() => useAnnounce(), { wrapper });
 
     act(() => announce(_("entry added")));
-    await delivery();
+    await waitForAnnouncements();
 
     expect(textsOf(politeNodes())).toContain("entry added");
     expect(textsOf(assertiveNodes())).toEqual(["", ""]);
@@ -75,7 +73,7 @@ describe("useAnnounce", () => {
     } = renderHook(() => useAnnounce(), { wrapper });
 
     act(() => announce(<strong>{_("emphasized sentence")}</strong>));
-    await delivery();
+    await waitForAnnouncements();
 
     expect(textsOf(politeNodes())).toContain("emphasized sentence");
   });
@@ -86,7 +84,7 @@ describe("useAnnounce", () => {
     } = renderHook(() => useAnnounce(), { wrapper });
 
     act(() => announce(_("session expired"), { politeness: "assertive" }));
-    await delivery();
+    await waitForAnnouncements();
 
     expect(textsOf(assertiveNodes())).toContain("session expired");
     expect(textsOf(politeNodes())).toEqual(["", ""]);
@@ -98,11 +96,11 @@ describe("useAnnounce", () => {
     } = renderHook(() => useAnnounce(), { wrapper });
 
     act(() => announce(_("alpha added")));
-    await delivery();
+    await waitForAnnouncements();
     const firstTexts = textsOf(politeNodes());
 
     act(() => announce(_("alpha added")));
-    await delivery();
+    await waitForAnnouncements();
     const secondTexts = textsOf(politeNodes());
 
     expect(firstTexts).toContain("alpha added");
@@ -117,7 +115,7 @@ describe("useAnnounce", () => {
 
     act(() => announce(_("first")));
     act(() => announce(_("second")));
-    await delivery();
+    await waitForAnnouncements();
 
     // Only one was written: a second one would be in the other node.
     expect(textsOf(politeNodes())).toEqual(["", "second"]);
@@ -129,9 +127,9 @@ describe("useAnnounce", () => {
     } = renderHook(() => useAnnounce(), { wrapper });
 
     act(() => announce(_("first")));
-    await delivery();
+    await waitForAnnouncements();
     act(() => announce(_("second")));
-    await delivery();
+    await waitForAnnouncements();
 
     const texts = textsOf(politeNodes());
     expect(texts).toContain("second");
@@ -156,7 +154,7 @@ describe("useAnnounce", () => {
 
     expect(screen.getByRole("button", { name: "Next" })).toHaveFocus();
     expect(textsOf(politeNodes())).toEqual(["", ""]);
-    await delivery();
+    await waitForAnnouncements();
     expect(textsOf(politeNodes())).toContain("name taken");
   });
 
@@ -166,9 +164,9 @@ describe("useAnnounce", () => {
     } = renderHook(() => useAnnounce(), { wrapper });
 
     act(() => announce(_("something")));
-    await delivery();
+    await waitForAnnouncements();
     act(() => announce(""));
-    await delivery();
+    await waitForAnnouncements();
 
     expect(textsOf(politeNodes())).toEqual(["", ""]);
   });
@@ -197,7 +195,7 @@ describe("AnnouncerTarget", () => {
     render(<Harness withTarget />);
 
     act(() => announce(_("inside the dialog")));
-    await delivery();
+    await waitForAnnouncements();
 
     const section = document.querySelector("section");
     const nodes = document.querySelectorAll("[aria-live]");
@@ -211,7 +209,7 @@ describe("AnnouncerTarget", () => {
 
     act(() => announce(_("sent before the dialog opens")));
     rerender(<Harness withTarget />);
-    await delivery();
+    await waitForAnnouncements();
 
     expect(textsOf(politeNodes())).toEqual(["", ""]);
   });
@@ -220,10 +218,10 @@ describe("AnnouncerTarget", () => {
     const { rerender } = render(<Harness withTarget />);
 
     act(() => announce(_("inside the dialog")));
-    await delivery();
+    await waitForAnnouncements();
     rerender(<Harness withTarget={false} />);
     act(() => announce(_("back at the page")));
-    await delivery();
+    await waitForAnnouncements();
 
     expect(document.querySelector("section")).toBeNull();
     expect(textsOf(politeNodes())).toContain("back at the page");

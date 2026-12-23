@@ -22,7 +22,7 @@
 
 import React from "react";
 import { screen } from "@testing-library/react";
-import { getAnnouncements, installerRender } from "~/test-utils";
+import { getAnnouncements, installerRender, waitForAnnouncements } from "~/test-utils";
 import type { Storage as Proposal } from "~/model/proposal";
 import Summary from "~/components/storage/storage-page/Summary";
 
@@ -90,24 +90,27 @@ describe("Summary", () => {
   describe("announcements", () => {
     it("says nothing on the first render", async () => {
       installerRender(<Summary />);
+      await waitForAnnouncements();
 
-      expect(await getAnnouncements()).toEqual([]);
+      expect(getAnnouncements()).toEqual([]);
     });
 
     it("says nothing when only the count changes", async () => {
       const { rerender } = installerRender(<Summary />);
       mockActions.mockReturnValue([action(), action()]);
       rerender(<Summary />);
+      await waitForAnnouncements();
 
-      expect(await getAnnouncements()).toEqual([]);
+      expect(getAnnouncements()).toEqual([]);
     });
 
     it("reads the summary when the setup starts losing data", async () => {
       const { rerender } = installerRender(<Summary />);
       mockActions.mockReturnValue([action(), action({ delete: true })]);
       rerender(<Summary />);
+      await waitForAnnouncements();
 
-      expect(await getAnnouncements()).toEqual([
+      expect(getAnnouncements()).toEqual([
         "Applying the configuration will take 2 actions during final installation, with potential data loss.",
       ]);
     });
@@ -117,8 +120,9 @@ describe("Summary", () => {
       mockHasUnseenChanges.mockReturnValue(true);
       rerender(<Summary />);
       rerender(<Summary />);
+      await waitForAnnouncements();
 
-      expect(await getAnnouncements()).toEqual([
+      expect(getAnnouncements()).toEqual([
         "The planned changes are different since you last reviewed them.",
       ]);
     });
