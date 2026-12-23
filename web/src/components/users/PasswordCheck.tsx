@@ -48,7 +48,11 @@ const PasswordCheck = ({ password }: { password: string }) => {
       return;
     }
 
+    let isCurrent = true;
+
     passwordCheck(password).then((result) => {
+      if (!isCurrent) return;
+
       if (result.failure) {
         setError(result.failure);
       } else if (result.success && result.success < MINIMAL_SCORE) {
@@ -57,6 +61,10 @@ const PasswordCheck = ({ password }: { password: string }) => {
         setError(undefined);
       }
     });
+
+    return () => {
+      isCurrent = false;
+    };
   }, [password]);
 
   useEffect(() => {

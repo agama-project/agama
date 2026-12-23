@@ -64,6 +64,22 @@ describe("when an invalid password is removed", () => {
   });
 });
 
+describe("when the answers come in another order", () => {
+  it("keeps the one for the current password", async () => {
+    let answerFirst: (result: object) => void;
+    mockPasswordCheckFn.mockReturnValueOnce(new Promise((resolve) => (answerFirst = resolve)));
+    mockPasswordCheckFn.mockResolvedValueOnce({ success: 30 });
+    const { rerender } = plainRender(<PasswordCheck password="short" />);
+    rerender(<PasswordCheck password="weak-password" />);
+    await screen.findByText("The password is weak");
+
+    await act(async () => answerFirst({ failure: "Shorter than 8 characters" }));
+
+    screen.getByText("The password is weak");
+    expect(screen.queryByText("Shorter than 8 characters")).toBeNull();
+  });
+});
+
 describe("when the password is weak", () => {
   beforeEach(() => {
     mockPasswordCheckFn.mockResolvedValueOnce({
