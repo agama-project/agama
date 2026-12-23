@@ -573,7 +573,6 @@ async fn monitor_progress(http: BaseHTTPClient, ws: WebSocketClient) -> anyhow::
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::cell::Cell;
 
     /// Creates an editor script that replaces the content with the given texts, one per call.
     fn fake_editor(dir: &std::path::Path, contents: &[&str], exit_code: i32) -> String {
@@ -618,13 +617,13 @@ mod tests {
     async fn test_edit_loop_retries_with_saved_content() {
         let dir = tempfile::tempdir().unwrap();
         let editor = fake_editor(dir.path(), &["{ invalid", "{}"], 0);
-        let attempts = Cell::new(0);
+        let mut attempts = 0;
         let file = new_file("{}");
         let result = edit_loop(
             file.path(),
             &editor,
-            |content| {
-                attempts.set(attempts.get() + 1);
+            |content: String| {
+                attempts += 1;
                 async move {
                     serde_json::from_str::<serde_json::Value>(&content)?;
                     Ok(())
@@ -634,7 +633,7 @@ mod tests {
         )
         .await;
         assert!(result.is_ok());
-        assert_eq!(attempts.get(), 2);
+        assert_eq!(attempts, 2);
         // The second run of the editor sees the invalid content from the first one.
         let seen = std::fs::read_to_string(dir.path().join("seen1")).unwrap();
         assert_eq!(seen, "{}");
@@ -647,18 +646,18 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         // The second invocation has no content file, so the file is left untouched.
         let editor = fake_editor(dir.path(), &["{ invalid"], 0);
-        let retries = Cell::new(0);
+        let mut retries = 0;
         let file = new_file("{}");
         let _ = edit_loop(
             file.path(),
             &editor,
-            |content| async move {
+            |content: String| async move {
                 serde_json::from_str::<serde_json::Value>(&content)?;
                 Ok(())
             },
             |_| {
-                retries.set(retries.get() + 1);
-                retries.get() < 2
+                retries += 1;
+                retries < 2
             },
         )
         .await;
@@ -695,24 +694,24 @@ mod tests {
     async fn test_edit_loop_editor_error_does_not_apply_nor_retry() {
         let dir = tempfile::tempdir().unwrap();
         let editor = fake_editor(dir.path(), &["{}"], 1);
-        let applied = Cell::new(false);
-        let asked = Cell::new(false);
+        let mut applied = false;
+        let mut asked = false;
         let file = new_file("{}");
         let result = edit_loop(
             file.path(),
             &editor,
             |_| {
-                applied.set(true);
+                applied = true;
                 async { Ok(()) }
             },
             |_| {
-                asked.set(true);
+                asked = true;
                 true
             },
         )
         .await;
-        assert!(!applied.get());
-        assert!(!asked.get());
+        assert!(!applied);
+        assert!(!asked);
         // The content is kept even though the failure is not about applying it.
         let error = finish_edit(file, result).unwrap_err();
         let message = format!("{:#}", error);
