@@ -544,7 +544,7 @@ fn confirm_retry(error: &anyhow::Error) -> bool {
     inquire::Confirm::new(&gettext("Do you want to edit the content again?"))
         .with_default(true)
         .prompt()
-        .unwrap_or(false)
+        .unwrap_or(false) // returns "false" if not running on a terminal
 }
 
 /// Return the Command to run the editor.
