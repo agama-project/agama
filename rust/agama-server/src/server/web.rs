@@ -256,9 +256,10 @@ fn get_extended_config_docs(op: TransformOperation) -> TransformOperation {
     op.id("getExtendedConfiguration")
         .summary("Get extended configuration")
         .description(
-            "Returns the extended configuration including computed defaults and \
-            system-generated values. Use this endpoint to see the complete configuration \
-            including values not explicitly set by the user.",
+            "Returns the extended configuration: the configuration set by the user plus the \
+            values inferred from the system and the selected product. It has the same shape \
+            as the configuration, but the values not set by the user are filled in. It is \
+            the configuration used to calculate the proposal.",
         )
         .tag("Configuration")
         .response_with::<200, Json<Config>, _>(|res| {
@@ -376,9 +377,9 @@ fn get_proposal_docs(op: TransformOperation) -> TransformOperation {
         .id("getInstallationProposal")
         .summary("Get installation proposal")
         .description(
-            "Returns the proposed configuration for the target system. The proposal is \
-            generated based on the current configuration and represents how the system \
-            will be configured when installed.",
+            "Returns what is going to be done in the target system as a result of applying \
+            the extended configuration (e.g., the storage actions or the packages to \
+            install). It is read-only.",
         )
         .tag("Configuration")
         .response_with::<200, Json<Proposal>, _>(|res| {
