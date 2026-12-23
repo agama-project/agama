@@ -574,25 +574,15 @@ async fn monitor_progress(http: BaseHTTPClient, ws: WebSocketClient) -> anyhow::
 mod tests {
     use super::*;
 
-    /// Creates an editor script that replaces the content with the given texts, one per call.
+    /// Returns the command for the fake editor (see share/bin/fake-editor).
+    ///
+    /// It replaces the content of the file with the given texts, one per call.
     fn fake_editor(dir: &std::path::Path, contents: &[&str], exit_code: i32) -> String {
         for (i, content) in contents.iter().enumerate() {
             std::fs::write(dir.join(format!("content{i}")), content).unwrap();
         }
-        let script = dir.join("editor.sh");
-        std::fs::write(
-            &script,
-            format!(
-                "#!/bin/sh\nD={dir}\nN=$(cat $D/count 2>/dev/null || echo 0)\n\
-                 echo $((N+1)) > $D/count\n\
-                 [ -f $D/content$N ] && cat $D/content$N > \"$1\"\n\
-                 cp \"$1\" $D/seen$N\nexit {exit_code}\n",
-                dir = dir.display()
-            ),
-        )
-        .unwrap();
-        std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755)).unwrap();
-        script.display().to_string()
+        let script = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../share/bin/fake-editor");
+        format!("{} {} {}", script.display(), dir.display(), exit_code)
     }
 
     #[test]

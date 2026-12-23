@@ -1,0 +1,17 @@
+#!/usr/bin/sh
+# Fake editor for testing "agama config edit".
+#
+# Usage: fake-editor STATE_DIR EXIT_CODE FILE
+#
+# On the N-th call (starting at 0), it replaces the content of FILE with STATE_DIR/content<N>, if it
+# exists. It always copies the resulting content to STATE_DIR/seen<N> and exits with EXIT_CODE.
+
+dir="$1"
+exit_code="$2"
+file="$3"
+
+n=$(cat "$dir/count" 2>/dev/null || echo 0)
+echo $((n + 1)) > "$dir/count"
+[ -f "$dir/content$n" ] && cat "$dir/content$n" > "$file"
+cp "$file" "$dir/seen$n"
+exit "$exit_code"
