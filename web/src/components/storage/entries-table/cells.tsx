@@ -22,7 +22,7 @@
 
 import React from "react";
 import { sprintf } from "sprintf-js";
-import { formattedPath } from "~/components/storage/utils";
+import { formattedName, formattedPath } from "~/components/storage/utils";
 import { useFlattenDevices as useSystemDevices } from "~/hooks/model/system/storage";
 import Interpolate from "~/components/core/Interpolate";
 import Text from "~/components/core/Text";
@@ -47,14 +47,25 @@ function isUsed(volume: Volume): boolean {
   return !!volume.name && !!volume.mountPath;
 }
 
-/** Names such as mount points, joined as a list in the current language. */
-function Names({ names }: { names: string[] }) {
-  return <>{formatList(names.map((n) => formattedPath(n)))}</>;
+type Format = (name: string) => string;
+
+/** Names, formatted and joined as a list in the current language. */
+function Names({ names, format }: { names: string[]; format: Format }) {
+  return <>{formatList(names.map(format))}</>;
 }
 
-/** A sentence with one `%s`, filled with names. */
-function withNames(sentence: string, names: string[]): React.ReactNode {
-  return <Interpolate sentence={sentence}>{() => <Names names={names} />}</Interpolate>;
+/**
+ * A sentence with one `%s`, filled with names. They are formatted as mount
+ * points unless another format is given.
+ */
+function withNames(
+  sentence: string,
+  names: string[],
+  format: Format = formattedPath,
+): React.ReactNode {
+  return (
+    <Interpolate sentence={sentence}>{() => <Names names={names} format={format} />}</Interpolate>
+  );
 }
 
 /** What a disk or a RAID is used for. */
@@ -95,6 +106,7 @@ function driveUsedFor(
         // TRANSLATORS: %s is a list of volume group names, such as "system and data"
         n_("Hosting the volume group %s", "Hosting the volume groups %s", groups.length),
         groups,
+        formattedName,
       ),
     );
   } else if (groups.length) {
