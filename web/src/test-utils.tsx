@@ -32,7 +32,7 @@ import React from "react";
 import { MemoryRouter, useParams } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import userEvent from "@testing-library/user-event";
-import { render, renderHook, within } from "@testing-library/react";
+import { act, render, renderHook, within } from "@testing-library/react";
 import { isObject, noop } from "radashi";
 import { createClient } from "~/client/index";
 import { TerminalProvider } from "~/context/terminal";
@@ -522,7 +522,8 @@ const getColumnValues = (table: HTMLElement | HTMLTableElement, columnName: stri
     .map((row) => row.querySelector(`[data-label="${columnName}"]`)?.textContent?.trim());
 
 /**
- * Returns the non-empty messages currently held by ARIA live regions.
+ * Returns the non-empty messages held by ARIA live regions, once those just sent
+ * have reached them.
  *
  * Use it to assert screen reader announcements without coupling the test to
  * the announcer markup.
@@ -530,13 +531,16 @@ const getColumnValues = (table: HTMLElement | HTMLTableElement, columnName: stri
  * @example
  * ```ts
  * await user.click(removeButton);
- * expect(getAnnouncements()).toContain("alpha removed.");
+ * expect(await getAnnouncements()).toContain("alpha removed.");
  * ```
  */
-const getAnnouncements = (): string[] =>
-  Array.from(document.body.querySelectorAll("[aria-live]"))
+const getAnnouncements = async (): Promise<string[]> => {
+  await act(() => new Promise((resolve) => setTimeout(resolve)));
+
+  return Array.from(document.body.querySelectorAll("[aria-live]"))
     .map((node) => node.textContent)
     .filter((text) => text !== "");
+};
 
 /**
  * Text query options that leave ARIA live regions out of the search.

@@ -111,7 +111,7 @@ describe("HostnameFields", () => {
       await user.click(screen.getByLabelText("Mode"));
       await user.click(screen.getByRole("option", { name: /Static/ }));
 
-      expect(getAnnouncements()).toContain(
+      expect(await getAnnouncements()).toContain(
         "Hostname will remain unchanged across reboots and network changes.",
       );
     });
