@@ -31,7 +31,7 @@ import {
   filesystemType,
   filesystemLabel,
   partitionIdLabel,
-  formattedPath,
+  formattedName,
   sizeDescription,
 } from "~/components/storage/utils";
 import { useDetailsSectionTitleId } from "~/components/storage/device-details/DetailsSection";
@@ -87,7 +87,7 @@ function action(vol: Planned, entry: Entry) {
   const keepsData = Boolean(vol.name) && vol.filesystem?.reuse === true;
 
   if (source) {
-    const name = formattedPath(baseName(source.name, { truncate: true }));
+    const name = formattedName(baseName(source.name, { truncate: true }));
 
     // TRANSLATORS: %s is the short-name of a partition, like sda3
     if (keepsData) return sprintf(_("Mount %s"), name);
@@ -97,8 +97,8 @@ function action(vol: Planned, entry: Entry) {
   }
 
   if (entry.isVolumeGroup) {
-    // TRANSLATORS: refers to an LVM logical volume, %s is its escaped name
-    return sprintf(_("Create %s"), formattedPath((vol as ConfigModel.LogicalVolume).lvName));
+    // TRANSLATORS: refers to an LVM logical volume, %s is its name, such as "root"
+    return sprintf(_("Create %s"), formattedName((vol as ConfigModel.LogicalVolume).lvName));
   }
 
   return _("Create");

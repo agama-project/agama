@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
 "PO-Revision-Date: 2026-02-26 19:04+0000\n"
 "Last-Translator: Topalski <fujinami_goops@slmail.me>\n"
 "Language-Team: Bulgarian <https://l10n.opensuse.org/projects/agama/agama-"
@@ -844,9 +844,10 @@ msgstr ""
 msgid "Preparing the software proposal"
 msgstr ""
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr ""
+#: agama-manager/src/actions.rs:777
+#, fuzzy
+msgid "Configuring the security module"
+msgstr "Конфигурирай системата"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"

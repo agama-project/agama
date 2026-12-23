@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
 "PO-Revision-Date: 2026-12-11 21:13+0000\n"
 "Last-Translator: yakup <mtopac2027@gmail.com>\n"
 "Language-Team: Turkish <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -735,7 +735,8 @@ msgstr ""
 #. TRANSLATORS: %s is replaced by the script name.
 #: agama-files/src/service.rs:208
 msgid "Failed to write the file %s. Do you want to try again?"
-msgstr "%s dosyasına yazma işlemi başarısız oldu. Tekrar denemek ister misiniz?"
+msgstr ""
+"%s dosyasına yazma işlemi başarısız oldu. Tekrar denemek ister misiniz?"
 
 #: agama-files/src/service.rs:210
 #, fuzzy
@@ -849,9 +850,10 @@ msgstr "Önyükleyici ayarlarının saklanması"
 msgid "Preparing the software proposal"
 msgstr "Yazılım teklifinin hazırlanması"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "SELinux yapılandırılıyor"
+#: agama-manager/src/actions.rs:777
+#, fuzzy
+msgid "Configuring the security module"
+msgstr "Sistem yapılandırılıyor"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1106,6 +1108,9 @@ msgstr "desen"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "ürün"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "SELinux yapılandırılıyor"
 
 #~ msgid "Continue"
 #~ msgstr "Devam et"
