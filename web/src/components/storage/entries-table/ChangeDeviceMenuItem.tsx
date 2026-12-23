@@ -24,6 +24,7 @@ import React from "react";
 import { sprintf } from "sprintf-js";
 import { MenuButtonItem } from "~/components/core/MenuButton";
 import configModel from "~/model/storage/config-model";
+import { formattedName } from "~/components/storage/utils";
 import { useConfigModel } from "~/hooks/model/storage/config-model";
 import { _ } from "~/i18n";
 import Icon from "~/components/layout/Icon";
@@ -81,14 +82,14 @@ const Description = ({ modelDevice, actionDescription }: DescriptionProps) => {
       }
       if (isExplicitBoot) {
         return sprintf(
-          // TRANSLATORS: %s is the name of the LVM
-          _("It is chosen for booting and for the LVM group '%s'"),
-          vgName,
+          // TRANSLATORS: %s is a volume group name, such as "system"
+          _("It is chosen for booting and for the LVM group %s"),
+          formattedName(vgName),
         );
       }
 
-      // TRANSLATORS: %s is the name of the LVM
-      return sprintf(_("It is chosen for the LVM group '%s'"), vgName);
+      // TRANSLATORS: %s is a volume group name, such as "system"
+      return sprintf(_("It is chosen for the LVM group %s"), formattedName(vgName));
     }
 
     if (isExplicitBoot) {

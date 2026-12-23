@@ -91,7 +91,10 @@ describe("configModel", () => {
         {
           vgName: "system",
           targetDevices: [],
-          logicalVolumes: [{ mountPath: "/var" }, { name: "/dev/system/opt", mountPath: "/opt" }],
+          logicalVolumes: [
+            { lvName: "var", mountPath: "/var" },
+            { name: "/dev/system/opt", mountPath: "/opt" },
+          ],
         },
       ],
     };
@@ -129,11 +132,12 @@ describe("configModel", () => {
       });
     });
 
-    it("finds a new logical volume", () => {
+    it("finds a new logical volume, with its name", () => {
       expect(configModel.findMountPathHolder(config, "/var")).toMatchObject({
         kind: "newLogicalVolume",
         index: 0,
         deviceName: "system",
+        lvName: "var",
       });
     });
 

@@ -592,7 +592,7 @@ describe("PartitionForm", () => {
       const { user } = installerRender(<PartitionForm />);
       await enterData(user);
       screen.getByText(
-        '"/data" is already assigned to a new logical volume in system',
+        '"/data" is already assigned to a new logical volume in the volume group "system"',
         outsideLiveRegions,
       );
     });
@@ -600,9 +600,12 @@ describe("PartitionForm", () => {
     it("says it once for screen readers when it appears", async () => {
       const { user } = installerRender(<PartitionForm />);
       await enterData(user);
-      screen.getByText('"/data" is already assigned to a new logical volume in system', {
-        selector: "[aria-live]",
-      });
+      screen.getByText(
+        '"/data" is already assigned to a new logical volume in the volume group "system"',
+        {
+          selector: "[aria-live]",
+        },
+      );
     });
 
     it("offers to discard those settings and assign it to the chosen partition", async () => {
@@ -626,7 +629,7 @@ describe("PartitionForm", () => {
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await screen.findByText("Already assigned to another device");
       screen.getByText(
-        '"/data" is already assigned to a new logical volume in system',
+        '"/data" is already assigned to a new logical volume in the volume group "system"',
         outsideLiveRegions,
       );
       expect(mockAddPartition).not.toHaveBeenCalled();

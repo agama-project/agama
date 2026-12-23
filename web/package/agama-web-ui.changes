@@ -1,7 +1,20 @@
 -------------------------------------------------------------------
+Wed Dec 23 16:21:55 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Name the menu items that have a description by their title, and
+  tell screen reader users why the storage add device item is
+  unavailable (gh#agama-project/agama#4417).
+
+-------------------------------------------------------------------
 Mon Dec 21 12:45:51 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Upgrade React to version 19 (gh#agama-project/agama#4436).
+
+-------------------------------------------------------------------
+Tue Dec 15 20:40:34 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Name the logical volume and its volume group when telling where
+  a mount point is already assigned (gh#agama-project/agama#4415).
 
 -------------------------------------------------------------------
 Tue Dec 15 17:39:57 UTC 2026 - David Díaz <dgonzalez@suse.com>

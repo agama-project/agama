@@ -95,7 +95,7 @@ describe("ChangeDeviceMenuItem", () => {
     await openMenu(user);
 
     screen.getByRole("menuitem", { name: /Selected disk cannot be changed/ });
-    screen.getByText("It is chosen for the LVM group 'system'");
+    screen.getByText('It is chosen for the LVM group "system"');
   });
 
   it("refuses for a disk only chosen for booting", async () => {

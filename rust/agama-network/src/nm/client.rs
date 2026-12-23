@@ -32,7 +32,7 @@ use super::error::NmError;
 use super::model::{NmConnectionState, NmConnectivityState, NmDeviceType};
 use super::proxies::{
     AccessPointProxy, ActiveConnectionProxy, ConnectionProxy, DeviceProxy, NetworkManagerProxy,
-    SettingsProxy, WirelessProxy,
+    SettingsProxy, StateChangedStream, WirelessProxy,
 };
 use crate::model::{
     Connection, ConnectionConfig, GeneralState, SecurityProtocol, NOT_COPY_NETWORK_PATH,
@@ -395,6 +395,32 @@ impl<'a> NetworkManagerClient<'a> {
             .activate_connection(&path.as_ref(), &root, &root)
             .await?;
         Ok(path)
+    }
+
+    /// Subscribes to the state changes of the devices of an active connection.
+    ///
+    /// They tell why the connection failed (see [crate::nm::model::NmDeviceStateReason]), which
+    /// the active connection itself does not.
+    ///
+    /// * `path`: D-Bus path of the active connection.
+    pub async fn device_state_changes(
+        &self,
+        path: &ObjectPath<'_>,
+    ) -> Result<Vec<StateChangedStream>, NmError> {
+        let proxy = ActiveConnectionProxy::builder(&self.connection)
+            .path(path)?
+            .build()
+            .await?;
+        let paths = proxy.devices().await?;
+        let mut streams = Vec::with_capacity(paths.len());
+        for device_path in paths {
+            let device = DeviceProxy::builder(&self.connection)
+                .path(device_path)?
+                .build()
+                .await?;
+            streams.push(device.receive_device_state_changed().await?);
+        }
+        Ok(streams)
     }
 
     /// Retrieves the state of an active connection.

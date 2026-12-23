@@ -24,7 +24,7 @@ import React from "react";
 import { sprintf } from "sprintf-js";
 import Interpolate from "~/components/core/Interpolate";
 import DataLoss from "~/components/storage/shared/DataLoss";
-import { baseName, formattedPath, filesystemLabel } from "~/components/storage/utils";
+import { baseName, formattedName, filesystemLabel } from "~/components/storage/utils";
 import { useFlattenDevices as useSystemDevices } from "~/hooks/model/system/storage";
 import { _ } from "~/i18n";
 import type { Entry } from "~/components/storage/device-details/entry";
@@ -87,7 +87,7 @@ export default function ExistingContent({ entry, isDeleted = false }: ExistingCo
               // the data loss.
               "LVM physical volume: [the whole volume group %s will be deleted and its data lost].",
             ),
-            formattedPath(baseName(group.name)),
+            formattedName(baseName(group.name)),
           )}
         />
       );
@@ -98,7 +98,7 @@ export default function ExistingContent({ entry, isDeleted = false }: ExistingCo
         {sprintf(
           // TRANSLATORS: %s is a volume group name, like "system"
           _("LVM physical volume for the volume group %s."),
-          formattedPath(baseName(group.name)),
+          formattedName(baseName(group.name)),
         )}
       </p>
     );
@@ -113,7 +113,7 @@ export default function ExistingContent({ entry, isDeleted = false }: ExistingCo
             // TRANSLATORS: %s is an MD RAID name, like "md0". Keep the brackets: they mark the data
             // loss.
             _("Part of a RAID: [the whole RAID %s will be deleted and its data lost]."),
-            formattedPath(baseName(raid.name)),
+            formattedName(baseName(raid.name)),
           )}
         />
       );
@@ -124,7 +124,7 @@ export default function ExistingContent({ entry, isDeleted = false }: ExistingCo
         {sprintf(
           // TRANSLATORS: %s is an MD RAID name, like "md0".
           _("Part of the RAID %s."),
-          formattedPath(baseName(raid.name)),
+          formattedName(baseName(raid.name)),
         )}
       </p>
     );
