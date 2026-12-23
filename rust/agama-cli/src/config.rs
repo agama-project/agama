@@ -19,7 +19,6 @@
 // find current contact information at www.suse.com.
 
 use std::{
-    future::Future,
     io::Write,
     os::unix::fs::PermissionsExt,
     path::{Path, PathBuf},
@@ -501,15 +500,14 @@ async fn apply_config(http_client: &BaseHTTPClient, content: String) -> anyhow::
 /// * `editor`: editor command.
 /// * `apply`: function that applies the content of the file.
 /// * `retry`: function that decides whether to retry after an error.
-async fn edit_loop<A, Fut, R>(
+async fn edit_loop<A, R>(
     path: &Path,
     editor: &str,
     mut apply: A,
     mut retry: R,
 ) -> anyhow::Result<()>
 where
-    A: FnMut(String) -> Fut,
-    Fut: Future<Output = anyhow::Result<()>>,
+    A: AsyncFnMut(String) -> anyhow::Result<()>,
     R: FnMut(&anyhow::Error) -> bool,
 {
     loop {
@@ -528,10 +526,11 @@ where
                 Err(anyhow::Error::new(error).context(format!("Reading from file {:?}", path)))
             }
         };
-        match result {
-            Ok(()) => return Ok(()),
-            Err(error) if !retry(&error) => return Err(error),
-            Err(_) => {}
+
+        let Err(error) = result else { return Ok(()) };
+
+        if !retry(&error) {
+            return Err(error);
         }
     }
 }
