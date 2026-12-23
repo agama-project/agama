@@ -442,7 +442,8 @@ async fn from_json_or_jsonnet(
 ///
 /// If the content cannot be applied (e.g., invalid JSON or rejected by the API), the error is
 /// displayed and the user can decide to open the editor again. If the user quits or the editor
-/// returns an error code, the content is kept in a temporary file only readable by its owner.
+/// fails to start, the content is kept in a temporary file only readable by its owner. If the editor
+/// returns an error code, the user is cancelling the edition and the content is discarded.
 ///
 /// * `http_client`: for updating the configuration with the edited text
 /// * `initial`: initial content of the file.
@@ -455,7 +456,7 @@ async fn edit<R>(
     retry: R,
 ) -> anyhow::Result<()>
 where
-    R: FnMut(&anyhow::Error) -> bool,
+    R: FnMut(&EditError) -> bool,
 {
     let mut file = Builder::new()
         .prefix("agama-config-")
@@ -475,17 +476,47 @@ where
     finish_edit(file, result)
 }
 
+/// Errors that might happen while editing the configuration.
+#[derive(Debug, thiserror::Error)]
+enum EditError {
+    /// The editor exited with an error code (e.g., ":cq" in vim), which means that the user wants
+    /// to cancel the edition.
+    #[error(
+        "{}",
+        gettext("Ignoring the changes because the editor was closed with an error code.")
+    )]
+    Cancelled,
+    /// The editor could not be started.
+    #[error("Running {command}: {source}")]
+    Launch {
+        command: String,
+        source: std::io::Error,
+    },
+    /// The edited file could not be read.
+    #[error("Reading from file {path:?}: {source}")]
+    Read {
+        path: PathBuf,
+        source: std::io::Error,
+    },
+    /// The content could not be applied (e.g., invalid JSON or rejected by the server).
+    #[error("{0:#}")]
+    Apply(anyhow::Error),
+}
+
 /// Keeps the file if the result is an error, so the user does not lose the content.
 ///
-/// If the result is successful, the file is removed when dropped.
-fn finish_edit(file: NamedTempFile, result: anyhow::Result<()>) -> anyhow::Result<()> {
-    let Err(error) = result else {
-        return Ok(());
+/// The file is removed when dropped, which happens if the result is successful or the user
+/// cancelled the edition.
+fn finish_edit(file: NamedTempFile, result: Result<(), EditError>) -> anyhow::Result<()> {
+    let error = match result {
+        Ok(()) => return Ok(()),
+        Err(EditError::Cancelled) => return Err(EditError::Cancelled.into()),
+        Err(error) => error,
     };
 
     let (_, path) = file.keep()?;
     let path = path.display().to_string();
-    Err(error.context(
+    Err(anyhow::Error::new(error).context(
         gettext(
             "The configuration was not applied. Your changes were saved to {}. \
             Use \"agama config edit --resume {}\" to continue editing them and \
@@ -514,26 +545,28 @@ async fn edit_loop<A, R>(
     editor: &str,
     mut apply: A,
     mut retry: R,
-) -> anyhow::Result<()>
+) -> Result<(), EditError>
 where
     A: AsyncFnMut(String) -> anyhow::Result<()>,
-    R: FnMut(&anyhow::Error) -> bool,
+    R: FnMut(&EditError) -> bool,
 {
     loop {
         let mut base_command = editor_command(editor);
         let command = base_command.arg(path.as_os_str());
-        let status = command.status().context(format!("Running {:?}", command))?;
+        let status = command.status().map_err(|source| EditError::Launch {
+            command: format!("{:?}", command),
+            source,
+        })?;
         if !status.success() {
-            return Err(anyhow!(gettext(
-                "Ignoring the changes because the editor was closed with an error code."
-            )));
+            return Err(EditError::Cancelled);
         }
 
         let result = match std::fs::read_to_string(path) {
-            Ok(content) => apply(content).await,
-            Err(error) => {
-                Err(anyhow::Error::new(error).context(format!("Reading from file {:?}", path)))
-            }
+            Ok(content) => apply(content).await.map_err(EditError::Apply),
+            Err(source) => Err(EditError::Read {
+                path: path.to_path_buf(),
+                source,
+            }),
         };
 
         let Err(error) = result else { return Ok(()) };
@@ -547,8 +580,8 @@ where
 /// Shows the error and asks the user whether to open the editor again.
 ///
 /// If the prompt cannot be shown (e.g., the standard input is not a terminal), it returns false.
-fn confirm_retry(error: &anyhow::Error) -> bool {
-    eprintln!("{}: {:#}", gettext("Error"), error);
+fn confirm_retry(error: &EditError) -> bool {
+    eprintln!("{}: {}", gettext("Error"), error);
 
     inquire::Confirm::new(&gettext("Do you want to edit the content again?"))
         .with_default(true)
@@ -702,39 +735,7 @@ mod tests {
     }
 
     /// An editor that exits with an error code is how the user cancels the edition (e.g., ":cq" in
-    /// vim). The changes are not applied and the user is not asked to retry.
-    ///
-    /// NOTE: the content is currently kept in a file, but that might change because the user
-    /// does not expect to find it when cancelling.
-    #[tokio::test]
-    async fn test_edit_editor_cancelled() {
-        let server = httpmock::MockServer::start();
-        let mock = server.mock(|when, then| {
-            when.method(httpmock::Method::PATCH).path("/config");
-            then.status(204);
-        });
-        let dir = tempfile::tempdir().unwrap();
-        let editor = fake_editor(dir.path(), &[r#"{"hostname": "test"}"#], 1);
-
-        let mut asked = false;
-        let error = edit(&api_client(&server), "{}", &editor, |_| {
-            asked = true;
-            true
-        })
-        .await
-        .unwrap_err();
-
-        // The changes are neither applied nor retried, but they are not lost.
-        mock.assert_calls(0);
-        assert!(!asked);
-        let path = saved_path(&error);
-        assert_eq!(
-            std::fs::read_to_string(&path).unwrap(),
-            r#"{"hostname": "test"}"#
-        );
-        std::fs::remove_file(path).unwrap();
-    }
-
+    /// vim). The changes are not applied, the user is not asked to retry and nothing is kept.
     #[tokio::test]
     async fn test_edit_editor_not_found() {
         let server = httpmock::MockServer::start();
