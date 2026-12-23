@@ -20,7 +20,7 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import a11yStyles from "@patternfly/react-styles/css/utilities/Accessibility/accessibility";
 import { last } from "radashi";
@@ -132,6 +132,10 @@ function LiveRegion({ politeness, slot }: { politeness: Politeness; slot: Slot }
  * Announcements use last-wins semantics per politeness level: each new message
  * replaces any pending one instead of queueing behind it.
  *
+ * A message reaches the regions a moment after it is sent, so that it is not
+ * lost when the focus moves right after. Tests have to wait for it, for example
+ * with `findByText`.
+ *
  * The regions must stay in the accessibility tree while they are empty: never
  * hide them with `display: none`.
  *
@@ -142,36 +146,51 @@ function AnnouncerProvider({ children }: React.PropsWithChildren) {
   const [slots, setSlots] = useState<Slots>(emptySlots);
   const [targets, setTargets] = useState<HTMLElement[]>([]);
 
+  // Messages about to be written, one per politeness level.
+  const pending = useRef<Partial<Record<Politeness, ReturnType<typeof setTimeout>>>>({});
+
+  const dropPending = useCallback(() => {
+    Object.values(pending.current).forEach(clearTimeout);
+    pending.current = {};
+  }, []);
+
+  useEffect(() => dropPending, [dropPending]);
+
   // Stable identity prevents every announcement from re-rendering all context
   // consumers.
   const announce = useCallback<Announce>((message, options = {}) => {
     const { politeness = "polite" } = options;
-    setSlots((current) => ({ ...current, [politeness]: nextSlot(current[politeness], message) }));
+    // Written a moment later, not now: many messages are sent while the focus
+    // is moving (on blur, or when a list closes and gives the focus back), and
+    // Orca drops what it has not said yet when the focus moves.
+    clearTimeout(pending.current[politeness]);
+    pending.current[politeness] = setTimeout(() => {
+      setSlots((current) => ({ ...current, [politeness]: nextSlot(current[politeness], message) }));
+    });
   }, []);
 
   // The regions move when a dialog opens or closes; see AnnouncerTarget
   // below for why. Any message waiting to be read at that moment is thrown
-  // away instead of being shown again at the new location. That's a
-  // deliberate choice, not an oversight: a live
-  // region only gets announced reliably if it already existed, empty,
-  // before its text was set. A region that just moved is brand new from
-  // the browser's point of view, so writing the old message into it right
-  // away would hit the same problem this file works around everywhere
-  // else. Waiting a moment before writing it would avoid that, but adds an
-  // unreliable delay instead. Losing an announcement here is rare and
-  // preferable to that.
+  // away instead of being shown again at the new location: a region that has
+  // just moved is new to the browser, which may not announce what is written
+  // in it.
   //
   // Stable identity prevents AnnouncerTarget from repeatedly unregistering
   // and registering itself in an endless render loop.
-  const registerTarget = useCallback<RegisterTarget>((element) => {
-    setTargets((current) => [...current, element]);
-    setSlots(emptySlots);
-
-    return () => {
-      setTargets((current) => current.filter((target) => target !== element));
+  const registerTarget = useCallback<RegisterTarget>(
+    (element) => {
+      dropPending();
+      setTargets((current) => [...current, element]);
       setSlots(emptySlots);
-    };
-  }, []);
+
+      return () => {
+        dropPending();
+        setTargets((current) => current.filter((target) => target !== element));
+        setSlots(emptySlots);
+      };
+    },
+    [dropPending],
+  );
 
   const target = last(targets) ?? document.body;
 
