@@ -52,6 +52,18 @@ describe("when the password is not valid", () => {
   });
 });
 
+describe("when an invalid password is removed", () => {
+  it("removes the warning", async () => {
+    mockPasswordCheckFn.mockResolvedValueOnce({ failure: "Shorter than 8 characters" });
+    const { rerender } = plainRender(<PasswordCheck password="short" />);
+    await screen.findByText("Shorter than 8 characters");
+
+    rerender(<PasswordCheck password="" />);
+
+    expect(screen.queryByText("Shorter than 8 characters")).toBeNull();
+  });
+});
+
 describe("when the password is weak", () => {
   beforeEach(() => {
     mockPasswordCheckFn.mockResolvedValueOnce({

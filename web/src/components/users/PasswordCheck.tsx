@@ -43,7 +43,10 @@ const PasswordCheck = ({ password }: { password: string }) => {
   const announce = useAnnounce();
 
   useEffect(() => {
-    if (!password) return;
+    if (!password) {
+      setError(undefined);
+      return;
+    }
 
     passwordCheck(password).then((result) => {
       if (result.failure) {
