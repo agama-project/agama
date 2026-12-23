@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec 29 08:38:10 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let screen readers hear the announcements: they were hidden by a
+  CSS rule or sent just before the focus moved
+  (gh#agama-project/agama#4439).
+
+-------------------------------------------------------------------
 Thu Dec 24 12:19:41 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Upgrade React to version 19 (gh#agama-project/agama#4436).
