@@ -37,6 +37,7 @@ use anyhow::{anyhow, Context};
 use clap::{Arg, ArgAction, ArgMatches, Command};
 use fluent_uri::Uri;
 use gettextrs::gettext;
+use i18n_format::i18n_format;
 use tempfile::{Builder, NamedTempFile};
 use tokio::time::sleep;
 
@@ -265,7 +266,10 @@ pub async fn run(sub_matches: &ArgMatches, opts: GlobalOpts) -> anyhow::Result<(
             let resumed = resume
                 .as_ref()
                 .map(|path| {
-                    std::fs::read_to_string(path).context(format!("Reading from file {:?}", path))
+                    std::fs::read_to_string(path).with_context(|| {
+                        // TRANSLATORS: {0} is a file path
+                        i18n_format!("Could not read {0}", path.display())
+                    })
                 })
                 .transpose()?;
             let (http_client, ws) = build_clients(api_url, opts.insecure).await?;
@@ -481,19 +485,24 @@ where
 enum EditError {
     /// The editor exited with an error code (e.g., ":cq" in vim), which means that the user wants
     /// to cancel the edition.
-    #[error(
-        "{}",
-        gettext("Ignoring the changes because the editor was closed with an error code.")
-    )]
+    #[error("{}", gettext("Ignoring the changes."))]
     Cancelled,
     /// The editor could not be started.
-    #[error("Running {command}: {source}")]
+    #[error(
+        "{}",
+        // TRANSLATORS: {0} is a command and {1} the reason why it failed.
+        i18n_format!("Could not run {0}: {1}", .command, .source)
+    )]
     Launch {
         command: String,
         source: std::io::Error,
     },
     /// The edited file could not be read.
-    #[error("Reading from file {path:?}: {source}")]
+    #[error(
+        "{}",
+        // TRANSLATORS: {0} is a file path and {1} the reason why it failed.
+        i18n_format!("Could not read {0}: {1}", .path.display(), .source)
+    )]
     Read {
         path: PathBuf,
         source: std::io::Error,
@@ -515,15 +524,13 @@ fn finish_edit(file: NamedTempFile, result: Result<(), EditError>) -> anyhow::Re
     };
 
     let (_, path) = file.keep()?;
-    let path = path.display().to_string();
-    Err(anyhow::Error::new(error).context(
-        gettext(
-            "The configuration was not applied. Your changes were saved to {}. \
-            Use \"agama config edit --resume {}\" to continue editing them and \
-            remove the file when you do not need it anymore",
-        )
-        .replace("{}", &path),
-    ))
+    Err(anyhow::Error::new(error).context(i18n_format!(
+        // TRANSLATORS: {0} is a file path
+        "The configuration was not applied. Your changes were saved to {0}. \
+        Use \"agama config edit --resume {0}\" to continue editing them and \
+        remove the file when you do not need it anymore",
+        path.display()
+    )))
 }
 
 /// Sets the content as the new configuration (the server validates it).
