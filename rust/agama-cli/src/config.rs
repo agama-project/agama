@@ -701,8 +701,13 @@ mod tests {
         assert_eq!(before, "{ invalid");
     }
 
+    /// An editor that exits with an error code is how the user cancels the edition (e.g., ":cq" in
+    /// vim). The changes are not applied and the user is not asked to retry.
+    ///
+    /// NOTE: the content is currently kept in a file, but that might change because the user
+    /// does not expect to find it when cancelling.
     #[tokio::test]
-    async fn test_edit_editor_error() {
+    async fn test_edit_editor_cancelled() {
         let server = httpmock::MockServer::start();
         let mock = server.mock(|when, then| {
             when.method(httpmock::Method::PATCH).path("/config");
@@ -727,6 +732,25 @@ mod tests {
             std::fs::read_to_string(&path).unwrap(),
             r#"{"hostname": "test"}"#
         );
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[tokio::test]
+    async fn test_edit_editor_not_found() {
+        let server = httpmock::MockServer::start();
+        let mock = server.mock(|when, then| {
+            when.method(httpmock::Method::PATCH).path("/config");
+            then.status(204);
+        });
+
+        let error = edit(&api_client(&server), "{}", "/does/not/exist", |_| true)
+            .await
+            .unwrap_err();
+
+        // The content is kept even though the editor could not be started.
+        mock.assert_calls(0);
+        let path = saved_path(&error);
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "{}");
         std::fs::remove_file(path).unwrap();
     }
 }
