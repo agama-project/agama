@@ -53,7 +53,7 @@ const OPTION = {
 };
 
 async function chooseMode(user: UserEvent, option: RegExp) {
-  await user.click(screen.getByRole("button", { name: "Encryption" }));
+  await user.click(screen.getByRole("button", { name: /^Encryption/ }));
   await user.click(screen.getByRole("option", { name: option }));
 }
 
@@ -86,7 +86,7 @@ describe("EncryptionForm", () => {
   describe("when there is no encryption", () => {
     it("starts with encryption disabled and no password fields", () => {
       installerRender(<EncryptionForm />);
-      expect(screen.getByRole("button", { name: "Encryption" })).toHaveTextContent("Disabled");
+      expect(screen.getByRole("button", { name: /^Encryption/ })).toHaveTextContent("Disabled");
       expect(screen.queryByLabelText("Password")).toBeNull();
     });
 
@@ -139,7 +139,7 @@ describe("EncryptionForm", () => {
     it("keeps the TPM when it is used and available", async () => {
       mockUseConfigModel.mockReturnValue(tpmConfig);
       const { user } = installerRender(<EncryptionForm />);
-      expect(screen.getByRole("button", { name: "Encryption" })).toHaveTextContent(
+      expect(screen.getByRole("button", { name: /^Encryption/ })).toHaveTextContent(
         "Enabled with TPM unlocking",
       );
       await user.click(screen.getByRole("button", { name: "Accept" }));
@@ -152,7 +152,7 @@ describe("EncryptionForm", () => {
       mockUseConfigModel.mockReturnValue(tpmConfig);
       mockUseIsTpmAvailable.mockReturnValue(false);
       const { user } = installerRender(<EncryptionForm />);
-      expect(screen.getByRole("button", { name: "Encryption" })).toHaveTextContent(/^Enabled$/);
+      expect(screen.getByRole("button", { name: /^Encryption/ })).toHaveTextContent(/^Enabled$/);
       await user.click(screen.getByRole("button", { name: "Accept" }));
       await waitFor(() =>
         expect(mockSetEncryption).toHaveBeenCalledWith({ password: "12345", tpm: false }),
@@ -163,14 +163,14 @@ describe("EncryptionForm", () => {
   describe("LUKS2 with TPM option", () => {
     it("is offered when a TPM is available", async () => {
       const { user } = installerRender(<EncryptionForm />);
-      await user.click(screen.getByRole("button", { name: "Encryption" }));
+      await user.click(screen.getByRole("button", { name: /^Encryption/ }));
       screen.getByRole("option", { name: OPTION.luks2Tpm });
     });
 
     it("is not offered when no TPM is available", async () => {
       mockUseIsTpmAvailable.mockReturnValue(false);
       const { user } = installerRender(<EncryptionForm />);
-      await user.click(screen.getByRole("button", { name: "Encryption" }));
+      await user.click(screen.getByRole("button", { name: /^Encryption/ }));
       expect(screen.queryByRole("option", { name: OPTION.luks2Tpm })).toBeNull();
     });
   });
@@ -197,7 +197,7 @@ describe("EncryptionForm", () => {
 
     it("keeps the TPM option description short in the menu", async () => {
       const { user } = installerRender(<EncryptionForm />);
-      await user.click(screen.getByRole("button", { name: "Encryption" }));
+      await user.click(screen.getByRole("button", { name: /^Encryption/ }));
       const option = screen.getByRole("option", { name: OPTION.luks2Tpm });
       expect(option).toHaveTextContent("use the TPM to decrypt automatically");
       expect(option).not.toHaveTextContent("Trusted Platform Module");

@@ -130,6 +130,12 @@ export default function DropdownField<T extends string>({
     "aria-labelledby": ariaLabelledBy,
     labelPrefixedBy,
   });
+  const valueId = `${field.name}-value`;
+  // For screen readers a label replaces the text of a button, which here is the
+  // chosen value. So the name has both, as PatternFly plans to do:
+  // https://github.com/patternfly/patternfly-react/issues/11805
+  // With an aria-label, the button takes the label from itself.
+  const nameId = labelProps["aria-labelledby"] ?? (ariaLabel ? field.name : labelId);
   const { isOpen, setIsOpen, menuRef, getToggleRef, onToggleKeydown } = useComboboxKeyboard();
 
   const selectedOption = options.find(
@@ -161,9 +167,14 @@ export default function DropdownField<T extends string>({
             isExpanded={isOpen}
             aria-haspopup="listbox"
             isDisabled={isDisabled}
-            {...labelProps}
+            aria-label={labelProps["aria-label"]}
+            aria-labelledby={`${nameId} ${valueId}`}
           >
-            {selectedOption && "label" in selectedOption ? selectedOption.label : field.state.value}
+            <span id={valueId}>
+              {selectedOption && "label" in selectedOption
+                ? selectedOption.label
+                : field.state.value}
+            </span>
           </MenuToggle>
         )}
       >
