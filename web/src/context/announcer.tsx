@@ -132,6 +132,9 @@ function LiveRegion({ politeness, slot }: { politeness: Politeness; slot: Slot }
  * Announcements use last-wins semantics per politeness level: each new message
  * replaces any pending one instead of queueing behind it.
  *
+ * The regions must stay in the accessibility tree while they are empty: never
+ * hide them with `display: none`.
+ *
  * @see https://www.w3.org/TR/wai-aria-1.2/#aria-live
  * @see https://inclusive-components.design/notifications/#live-regions
  */
