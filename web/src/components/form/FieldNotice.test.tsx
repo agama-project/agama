@@ -32,9 +32,9 @@ describe("FieldNotice", () => {
     screen.getByText("/data is already assigned", outsideLiveRegions);
   });
 
-  it("announces the title to screen readers", () => {
+  it("announces the title to screen readers", async () => {
     installerRender(<FieldNotice title={_("/data is already assigned")} />);
-    screen.getByText("/data is already assigned", { selector: "[aria-live]" });
+    await screen.findByText("/data is already assigned", { selector: "[aria-live]" });
   });
 
   it("renders its content in order", () => {
