@@ -158,6 +158,27 @@ impl TryFrom<u8> for NmDeviceState {
     }
 }
 
+/// Reason why a device changed its state, as in NMDeviceStateReason.
+///
+/// It only includes the reasons the user can do something about (see
+/// <https://networkmanager.dev/docs/api/latest/nm-dbus-types.html#NMDeviceStateReason>).
+#[derive(Debug, PartialEq, Eq, Copy, Clone, strum::FromRepr)]
+#[repr(u32)]
+pub enum NmDeviceStateReason {
+    ConfigFailed = 4,
+    IpConfigUnavailable = 5,
+    NoSecrets = 7,
+    SupplicantDisconnect = 8,
+    SupplicantConfigFailed = 9,
+    SupplicantFailed = 10,
+    SupplicantTimeout = 11,
+    DhcpStartFailed = 15,
+    DhcpError = 16,
+    DhcpFailed = 17,
+    Carrier = 40,
+    SsidNotFound = 53,
+}
+
 /// Connection type
 ///
 /// As we are just converting the number to its high-level representation,
