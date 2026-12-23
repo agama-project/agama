@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 23 11:13:23 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let screen readers know the value of a dropdown, not only its
+  label (gh#agama-project/agama#4440).
+
+-------------------------------------------------------------------
 Tue Dec 15 17:39:57 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Keep buttons that wait for something focusable: the install
