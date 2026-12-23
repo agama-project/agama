@@ -130,7 +130,7 @@ const optionList = () => screen.getByRole("listbox", { name: "Bond ports" });
 const entries = () => screen.getByRole("listbox", { name: "Bond ports entries" });
 
 /** Everything the live regions are saying right now, as one text. */
-const announcement = async () => (await getAnnouncements()).join(" ");
+const announcement = () => getAnnouncements().join(" ");
 
 /** What the keyboard is on, which the text box points at. */
 const activeElement = (): HTMLElement | null => {
@@ -244,14 +244,14 @@ describe("MultiSelectField", () => {
       const { user } = installerRender(<TestForm />);
       await user.type(combobox(), "Ethernet");
 
-      await waitFor(async () => expect(await announcement()).toContain("2 options available."));
+      await waitFor(() => expect(announcement()).toContain("2 options available."));
     });
 
     it("says when nothing matches", async () => {
       const { user } = installerRender(<TestForm />);
       await user.type(combobox(), "zzz");
 
-      await waitFor(async () => expect(await announcement()).toContain("No options match."));
+      await waitFor(() => expect(announcement()).toContain("No options match."));
     });
 
     it("commits the option the text names exactly", async () => {
@@ -267,7 +267,7 @@ describe("MultiSelectField", () => {
       await user.type(combobox(), "nothing{Enter}");
 
       expect(screen.queryByRole("listbox", { name: "Bond ports entries" })).toBeNull();
-      expect(await announcement()).toContain("nothing is not available.");
+      expect(announcement()).toContain("nothing is not available.");
     });
 
     it("commits what the text names when focus leaves", async () => {
@@ -315,7 +315,7 @@ describe("MultiSelectField", () => {
       await user.keyboard("{ArrowDown}{Enter}");
 
       within(entries()).getByRole("option", { name: "Ethernet 0" });
-      expect(await announcement()).toContain("Ethernet 0 added.");
+      expect(announcement()).toContain("Ethernet 0 added.");
       expect(within(optionList()).getAllByRole("option")).toHaveLength(3);
     });
 
@@ -325,7 +325,7 @@ describe("MultiSelectField", () => {
       await user.keyboard("{ArrowDown}{Enter}");
 
       expect(screen.queryByRole("listbox", { name: "Bond ports entries" })).toBeNull();
-      expect(await announcement()).toContain("Ethernet 0 removed.");
+      expect(announcement()).toContain("Ethernet 0 removed.");
     });
 
     it("adds the option that is pressed", async () => {
@@ -375,7 +375,7 @@ describe("MultiSelectField", () => {
       await user.tab();
 
       within(entries()).getByRole("option", { name: "Ethernet 0" });
-      expect(await announcement()).toContain("Ethernet 0 is already selected.");
+      expect(announcement()).toContain("Ethernet 0 is already selected.");
     });
 
     it("commits the text and moves on", async () => {
@@ -443,7 +443,7 @@ describe("MultiSelectField", () => {
 
       expect(within(entries()).queryByRole("option", { name: "Ethernet 1" })).toBeNull();
       expect(activeElement()).toHaveAccessibleName("Ethernet 0");
-      expect(await announcement()).toContain("Ethernet 1 removed.");
+      expect(announcement()).toContain("Ethernet 1 removed.");
     });
 
     it("goes back to typing once the last value is gone", async () => {
@@ -460,9 +460,9 @@ describe("MultiSelectField", () => {
       await user.keyboard("{ArrowLeft}{Enter}");
 
       expect(activeElement()).toHaveTextContent("Ethernet 0");
-      expect(await announcement()).toContain("Ethernet 0 shown in the list of options.");
+      expect(announcement()).toContain("Ethernet 0 shown in the list of options.");
       // The hint for the part just reached is added to the news, not said over it.
-      expect(await announcement()).toContain("Enter selects or deselects an option");
+      expect(announcement()).toContain("Enter selects or deselects an option");
     });
 
     it("takes a value the user wrote back into the text box on Enter", async () => {
@@ -472,7 +472,7 @@ describe("MultiSelectField", () => {
 
       expect(combobox()).toHaveValue("custom0");
       expect(screen.queryByRole("listbox", { name: "Bond ports entries" })).toBeNull();
-      expect(await announcement()).toContain("custom0 moved to the text box for editing.");
+      expect(announcement()).toContain("custom0 moved to the text box for editing.");
     });
 
     it("edits the text rather than the values that are left", async () => {
@@ -519,7 +519,7 @@ describe("MultiSelectField", () => {
 
       await user.keyboard("{Enter}");
       expect(screen.queryByRole("listbox", { name: "Bond ports entries" })).toBeNull();
-      expect(await announcement()).toContain("All values removed.");
+      expect(announcement()).toContain("All values removed.");
     });
 
     it("goes back to the text box on Left", async () => {
@@ -641,7 +641,7 @@ describe("MultiSelectField", () => {
       await user.type(combobox(), "eth0{Enter}");
 
       expect(within(entries()).getAllByRole("option")).toHaveLength(1);
-      expect(await announcement()).toContain("Ethernet 0 is already selected.");
+      expect(announcement()).toContain("Ethernet 0 is already selected.");
     });
   });
 
@@ -728,11 +728,11 @@ describe("MultiSelectField", () => {
 
       await user.keyboard("{Enter}");
       expect(within(entries()).getAllByRole("option")).toHaveLength(3);
-      expect(await announcement()).toContain("Showing all 3 values.");
+      expect(announcement()).toContain("Showing all 3 values.");
 
       await user.keyboard("{Enter}");
       expect(within(entries()).getAllByRole("option")).toHaveLength(2);
-      expect(await announcement()).toContain("Showing 2 of 3 values.");
+      expect(announcement()).toContain("Showing 2 of 3 values.");
     });
   });
 
@@ -743,7 +743,7 @@ describe("MultiSelectField", () => {
       await user.paste("eth0, eth1");
 
       expect(within(entries()).getAllByRole("option")).toHaveLength(2);
-      expect(await announcement()).toContain("2 entries added.");
+      expect(announcement()).toContain("2 entries added.");
     });
 
     it("leaves out what the field already holds and what it does not offer", async () => {
@@ -752,9 +752,7 @@ describe("MultiSelectField", () => {
       await user.paste("eth0 eth1 nothing");
 
       expect(within(entries()).getAllByRole("option")).toHaveLength(2);
-      expect(await announcement()).toContain(
-        "1 entries added, 1 not available, 1 duplicates skipped.",
-      );
+      expect(announcement()).toContain("1 entries added, 1 not available, 1 duplicates skipped.");
     });
 
     it("takes a value in once when the paste itself repeats it", async () => {
@@ -763,7 +761,7 @@ describe("MultiSelectField", () => {
       await user.paste("eth0 eth0 eth1");
 
       expect(within(entries()).getAllByRole("option")).toHaveLength(2);
-      expect(await announcement()).toContain("2 entries added, 1 duplicates skipped.");
+      expect(announcement()).toContain("2 entries added, 1 duplicates skipped.");
     });
 
     it("leaves a single value in the text box", async () => {
