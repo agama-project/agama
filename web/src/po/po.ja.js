@@ -39,6 +39,18 @@ export default {
   "%1$s and [%2$d more]": [
     "%1$s [さらに %2$d 個のアドレスがあります]"
   ],
+  "%1$s is already assigned to %2$s": [
+    "%1$s は既に %2$s に割り当て済みです"
+  ],
+  "%1$s is already assigned to a new logical volume in %2$s": [
+    "%1$s は既に %2$s 内の新しい論理ボリュームに割り当て済みです"
+  ],
+  "%1$s is already assigned to a new partition on %2$s": [
+    "%1$s は既に %2$s 内の新しいパーティションに割り当て済みです"
+  ],
+  "%1$s is already assigned to the logical volume %2$s in %3$s": [
+    "%1$s は既に %3$s 内の論理ボリューム %2$s に割り当て済みです"
+  ],
   "%1$s keyboard - %2$s timezone": [
     "%1$s キーボード - %2$s タイムゾーン"
   ],
@@ -402,6 +414,9 @@ export default {
   "All volume group content will be deleted": [
     "全てのボリュームグループを削除します"
   ],
+  "Already assigned to another device": [
+    "他のデバイスに割り当て済み"
+  ],
   "Already using all available devices": [
     "既に利用可能な全てのデバイスを使用しています"
   ],
@@ -439,13 +454,22 @@ export default {
     "論理ボリュームで必要となる分だけ"
   ],
   "Assign %1$s to %2$s instead": [
-    ""
+    "代わりに %1$s を %2$s に割り当てます"
   ],
   "Assign %1$s to the RAID %2$s instead": [
-    ""
+    "代わりに %1$s を RAID %2$s に割り当てます"
   ],
   "Assign %1$s to the disk %2$s instead": [
-    ""
+    "代わりに %1$s をディスク %2$s に割り当てます"
+  ],
+  "Assign %1$s to the logical volume %2$s instead": [
+    "代わりに %1$s を論理ボリューム %2$s に割り当てます"
+  ],
+  "Assign %s to this new logical volume instead": [
+    "代わりに %s をこの新しいボリュームに割り当てます"
+  ],
+  "Assign %s to this new partition instead": [
+    "代わりに %s をこの新しいパーティションに割り当てます"
   ],
   "Assign a mount point": [
     "マウントポイントの割り当て"
@@ -697,13 +721,13 @@ export default {
     "変更を適用することができませんでした"
   ],
   "Changing the partitions or adjusting its size limits.": [
-    "パーティションもしくはそのサイズ制限を変更しています。"
+    "パーティションもしくはそのサイズ制限を変更してください。"
   ],
   "Changing the product will reset your current settings.": [
     "製品を変更すると、現在までに設定した内容がリセットされます。"
   ],
   "Changing the way the partitions are distributed on the different disks.": [
-    "複数のディスクにパーティションを分散する方式を変更しています。"
+    "複数のディスクにパーティションを分散する際、その方式を変更してください。"
   ],
   "Channel": [
     "チャネル"
@@ -898,7 +922,7 @@ export default {
     "接続が見つからないか、接続が失われています"
   ],
   "Consider adjusting one or several of the following aspects.": [
-    "以下の要素のうち、 1 つもしくは複数に対して変更することをお考えください。"
+    "下記のいずれか (複数でもかまいません) を検討してください。"
   ],
   "Content": [
     "内容"
@@ -1705,7 +1729,7 @@ export default {
     "壊れたパッケージをインストールしてしまうと、システムの安定性が損なわれるほか、セキュリティ上のリスクにもなります！"
   ],
   "Installing into another disk or distributing the partitions over several disks.": [
-    "別のディスクへのインストール、もしくは複数のディスクにまたがってパーティションを配置しようとしています。"
+    "別のディスクを選択するか、もしくは複数のディスクにまたがってパーティションを配置してインストールしてください。"
   ],
   "Installing the system": [
     "システムをインストールします"
@@ -3316,7 +3340,7 @@ export default {
     "再無効化の試行"
   ],
   "Trying to find more space by configuring more partitions to be deleted or shrunk.": [
-    "より多くの領域を確保するため、さらにパーティションを削除もしくは縮小しようとしています。"
+    "より多くの領域を確保するため、さらに多くのパーティションを削除もしくは縮小してください。"
   ],
   "Type": [
     "種類"

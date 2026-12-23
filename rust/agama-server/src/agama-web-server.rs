@@ -110,7 +110,9 @@ struct ServeArgs {
     mcp_token: Option<String>,
 
     /// Enable CORS using the given value for the Access-Control-Allow-Origin header, e.g.,
-    /// "*" or "https://example.com" (disabled by default).
+    /// "*" or "https://example.com" (disabled by default). With "*", the WebSockets accept
+    /// any origin only when the token is passed explicitly (e.g., "?token=<jwt>"), not in
+    /// the cookie.
     #[arg(long, value_name = "ORIGIN")]
     enable_cors: Option<HeaderValue>,
 }

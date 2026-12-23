@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
 "PO-Revision-Date: 2026-12-11 21:13+0000\n"
 "Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -323,8 +323,8 @@ msgstr ""
 "On mahdollista, että monilla määritysasetuksilla ei ole arvoa. Kyseiset "
 "asetukset eivät sisälly tulosteeseen.\n"
 "\n"
-"Komennon tulostetta voidaan käyttää syötteenä ”agama config load” -"
-"toiminnolle."
+"Komennon tulostetta voidaan käyttää syötteenä ”agama config load” "
+"-toiminnolle."
 
 #. TRANSLATORS: CLI help for: agama config show --output <FILE_PATH>
 #: agama-cli/src/config.rs:103
@@ -346,8 +346,8 @@ msgid ""
 "\"agama config\" commands."
 msgstr ""
 "Skeema on saatavilla osoitteessa /usr/share/agama/openapi/nightly/schemas/"
-"config.schema.json. Huomautus: validointi suoritetaan aina kaikkien muiden ”"
-"agama config” -komentojen yhteydessä."
+"config.schema.json. Huomautus: validointi suoritetaan aina kaikkien muiden "
+"”agama config” -komentojen yhteydessä."
 
 #. TRANSLATORS: CLI help for: agama config validate <URL_OR_PATH>
 #: agama-cli/src/config.rs:129
@@ -616,7 +616,8 @@ msgstr "Asennus on valmis."
 
 #: agama-cli/src/monitor/ui/content.rs:65
 msgid "You can reboot the machine to log in to the new system."
-msgstr "Voit käynnistää laitteen uudelleen kirjautuaksesi uuteen järjestelmään."
+msgstr ""
+"Voit käynnistää laitteen uudelleen kirjautuaksesi uuteen järjestelmään."
 
 #: agama-cli/src/monitor/ui/content.rs:68
 msgid "Installation failed."
@@ -756,8 +757,8 @@ msgstr ""
 "Agama saattaa milloin tahansa vaatia käyttäjän toimia. Syitä voivat olla "
 "esimerkiksi puuttuvien tietojen antaminen (kuten tiedostojärjestelmän "
 "salauksen purkamiseen tarvittava salasana) tai päätös siitä, miten toimitaan "
-"virhetilanteessa (kuten kun yhteyttä asennuslähteeseen ei saada muodostettua)"
-".\n"
+"virhetilanteessa (kuten kun yhteyttä asennuslähteeseen ei saada "
+"muodostettua).\n"
 "\n"
 "Tämän komennon avulla tällaisiin kysymyksiin voi vastata suoraan "
 "komentoriviltä."
@@ -962,9 +963,10 @@ msgstr "Tallennetaan käynnistyslataajan asetuksia"
 msgid "Preparing the software proposal"
 msgstr "Valmistellaan ohjelmistoehdotusta"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "Määritetään SELinuxia"
+#: agama-manager/src/actions.rs:777
+#, fuzzy
+msgid "Configuring the security module"
+msgstr "Määritetään järjestelmän asetuksia"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1216,6 +1218,9 @@ msgstr "ohjelmistoryhmä"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "tuote"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "Määritetään SELinuxia"
 
 #~ msgid "Continue"
 #~ msgstr "Jatka"

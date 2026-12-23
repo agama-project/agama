@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
 "PO-Revision-Date: 2026-02-23 21:04+0000\n"
 "Last-Translator: Efstathios Iosifidis <eiosifidis@yandex.com>\n"
 "Language-Team: Greek <https://l10n.opensuse.org/projects/agama/agama-rust-"
@@ -857,10 +857,10 @@ msgstr "Αποθήκευση ρυθμίσεων του διαχειριστή ε
 msgid "Preparing the software proposal"
 msgstr "Προετοιμασία της πρότασης λογισμικού"
 
-#: agama-manager/src/actions.rs:769
+#: agama-manager/src/actions.rs:777
 #, fuzzy
-msgid "Configuring SELinux"
-msgstr "Ρύθμιση παραμέτρων συσκευών DASD"
+msgid "Configuring the security module"
+msgstr "Ρύθμιση του συστήματος"
 
 #: agama-network/src/service.rs:163
 #, fuzzy
@@ -1120,6 +1120,10 @@ msgstr ""
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "προϊόν"
+
+#, fuzzy
+#~ msgid "Configuring SELinux"
+#~ msgstr "Ρύθμιση παραμέτρων συσκευών DASD"
 
 #~ msgid "Continue"
 #~ msgstr "Συνέχεια"

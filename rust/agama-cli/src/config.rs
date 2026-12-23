@@ -18,7 +18,13 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
-use std::{io::Write, path::PathBuf, process, time::Duration};
+use std::{
+    io::Write,
+    os::unix::fs::PermissionsExt,
+    path::{Path, PathBuf},
+    process,
+    time::Duration,
+};
 
 use agama_lib::{
     http::{BaseHTTPClient, WebSocketClient},
@@ -31,7 +37,8 @@ use anyhow::{anyhow, Context};
 use clap::{Arg, ArgAction, ArgMatches, Command};
 use fluent_uri::Uri;
 use gettextrs::gettext;
-use tempfile::Builder;
+use i18n_format::i18n_format;
+use tempfile::{Builder, NamedTempFile};
 use tokio::time::sleep;
 
 use crate::{
@@ -177,6 +184,11 @@ fn build_config_edit_cmd() -> Command {
             "\
         The changes are not applied if the editor exits with an error code.\n\
         \n\
+        If the edited content is not valid or the configuration cannot be applied, the error is \
+        displayed and you can choose to open the editor again with your changes. If you decide to \
+        quit, the content is saved to a temporary file (readable only by you) and its path is \
+        displayed. You can resume editing it later with the --resume option.\n\
+        \n\
         If an editor is not specified, it honors the EDITOR environment variable. It falls back to \
         `/usr/bin/vi` as a last resort.",
         ),
@@ -192,6 +204,17 @@ fn build_config_edit_cmd() -> Command {
                 .help(gettext(
                     // TRANSLATORS: CLI help for: agama config edit --editor <EDITOR>
                     "Editor command (including additional arguments if needed)",
+                )),
+        )
+        .arg(
+            Arg::new("resume")
+                .value_name("PATH")
+                .long("resume")
+                .value_parser(clap::value_parser!(PathBuf))
+                .help(gettext(
+                    // TRANSLATORS: CLI help for: agama config edit --resume <PATH>
+                    "Start editing from a file saved by a previous run instead of the current \
+                    configuration",
                 )),
         )
 }
@@ -238,13 +261,29 @@ pub async fn run(sub_matches: &ArgMatches, opts: GlobalOpts) -> anyhow::Result<(
         }
         Some(("edit", matches)) => {
             let editor = matches.get_one::<String>("editor").cloned();
+            let resume = matches.get_one::<PathBuf>("resume").cloned();
+            // Read the file before connecting, so a wrong path fails early.
+            let resumed = resume
+                .as_ref()
+                .map(|path| {
+                    std::fs::read_to_string(path).with_context(|| {
+                        // TRANSLATORS: {0} is a file path
+                        i18n_format!("Could not read {0}", path.display())
+                    })
+                })
+                .transpose()?;
             let (http_client, ws) = build_clients(api_url, opts.insecure).await?;
-            let response: serde_json::Value = http_client.get("/config").await?;
+            let initial = match resumed {
+                Some(content) => content,
+                None => {
+                    let response: serde_json::Value = http_client.get("/config").await?;
+                    serde_json::to_string_pretty(&response)?
+                }
+            };
             let editor = editor
                 .or_else(|| std::env::var("EDITOR").ok())
                 .unwrap_or(DEFAULT_EDITOR.to_string());
-            let result = edit(&http_client, &response, &editor).await?;
-            patch_config(&http_client, result).await?;
+            edit(&http_client, &initial, &editor, confirm_retry).await?;
             monitor_progress(http_client, ws).await?;
         }
         _ => {}
@@ -403,37 +442,158 @@ async fn from_json_or_jsonnet(
     }
 }
 
-/// Edit the installation settings using an external editor.
+/// Edit the installation settings using an external editor and apply them.
 ///
-/// If the editor does not return a successful error code, it returns an error.
+/// If the content cannot be applied (e.g., invalid JSON or rejected by the API), the error is
+/// displayed and the user can decide to open the editor again. If the user quits or the editor
+/// fails to start, the content is kept in a temporary file only readable by its owner. If the editor
+/// returns an error code, the user is cancelling the edition and the content is discarded.
 ///
-/// * `http_client`: for invoking validation of the edited text
-/// * `model`: current installation settings.
+/// * `http_client`: for updating the configuration with the edited text
+/// * `initial`: initial content of the file.
 /// * `editor`: editor command.
-async fn edit(
+/// * `retry`: function that decides whether to retry after an error.
+async fn edit<R>(
     http_client: &BaseHTTPClient,
-    model: &serde_json::Value,
+    initial: &str,
     editor: &str,
-) -> anyhow::Result<serde_json::Value> {
-    let original = serde_json::to_string_pretty(model)?;
-    let mut file = Builder::new().suffix(".json").tempfile()?;
-    let path = PathBuf::from(file.path());
-    write!(file, "{}", original)?;
+    retry: R,
+) -> anyhow::Result<()>
+where
+    R: FnMut(&EditError) -> bool,
+{
+    let mut file = Builder::new()
+        .prefix("agama-config-")
+        .suffix(".json")
+        .permissions(std::fs::Permissions::from_mode(0o600))
+        .tempfile()?;
+    write!(file, "{}", initial)?;
+    file.flush()?;
 
-    let mut base_command = editor_command(editor);
-    let command = base_command.arg(path.as_os_str());
-    let status = command.status().context(format!("Running {:?}", command))?;
-    // TODO: do nothing if the content of the file is unchanged
-    if status.success() {
-        let updated =
-            std::fs::read_to_string(&path).context(format!("Reading from file {:?}", path))?;
-        validate(http_client, CliInput::Full(updated.clone())).await?;
-        return Ok(serde_json::from_str(&updated)?);
-    }
+    let result = edit_loop(
+        file.path(),
+        editor,
+        |content| apply_config(http_client, content),
+        retry,
+    )
+    .await;
+    finish_edit(file, result)
+}
 
-    Err(anyhow!(gettext(
-        "Ignoring the changes because the editor was closed with an error code."
+/// Errors that might happen while editing the configuration.
+#[derive(Debug, thiserror::Error)]
+enum EditError {
+    /// The editor exited with an error code (e.g., ":cq" in vim), which means that the user wants
+    /// to cancel the edition.
+    #[error("{}", gettext("Ignoring the changes."))]
+    Cancelled,
+    /// The editor could not be started.
+    #[error(
+        "{}",
+        // TRANSLATORS: {0} is a command and {1} the reason why it failed.
+        i18n_format!("Could not run {0}: {1}", .command, .source)
+    )]
+    Launch {
+        command: String,
+        source: std::io::Error,
+    },
+    /// The edited file could not be read.
+    #[error(
+        "{}",
+        // TRANSLATORS: {0} is a file path and {1} the reason why it failed.
+        i18n_format!("Could not read {0}: {1}", .path.display(), .source)
+    )]
+    Read {
+        path: PathBuf,
+        source: std::io::Error,
+    },
+    /// The content could not be applied (e.g., invalid JSON or rejected by the server).
+    #[error("{0:#}")]
+    Apply(anyhow::Error),
+}
+
+/// Keeps the file if the result is an error, so the user does not lose the content.
+///
+/// The file is removed when dropped, which happens if the result is successful or the user
+/// cancelled the edition.
+fn finish_edit(file: NamedTempFile, result: Result<(), EditError>) -> anyhow::Result<()> {
+    let error = match result {
+        Ok(()) => return Ok(()),
+        Err(EditError::Cancelled) => return Err(EditError::Cancelled.into()),
+        Err(error) => error,
+    };
+
+    let (_, path) = file.keep()?;
+    Err(anyhow::Error::new(error).context(i18n_format!(
+        // TRANSLATORS: {0} is a file path
+        "The configuration was not applied. Your changes were saved to {0}. \
+        Use \"agama config edit --resume {0}\" to continue editing them and \
+        remove the file when you do not need it anymore",
+        path.display()
     )))
+}
+
+/// Sets the content as the new configuration (the server validates it).
+async fn apply_config(http_client: &BaseHTTPClient, content: String) -> anyhow::Result<()> {
+    let config: serde_json::Value =
+        serde_json::from_str(&content).context(gettext("The content is not valid JSON"))?;
+    patch_config(http_client, config).await?;
+    Ok(())
+}
+
+/// Runs the editor until the content is applied or the user gives up.
+///
+/// * `path`: path of the file to edit.
+/// * `editor`: editor command.
+/// * `apply`: function that applies the content of the file.
+/// * `retry`: function that decides whether to retry after an error.
+async fn edit_loop<A, R>(
+    path: &Path,
+    editor: &str,
+    mut apply: A,
+    mut retry: R,
+) -> Result<(), EditError>
+where
+    A: AsyncFnMut(String) -> anyhow::Result<()>,
+    R: FnMut(&EditError) -> bool,
+{
+    loop {
+        let mut base_command = editor_command(editor);
+        let command = base_command.arg(path.as_os_str());
+        let status = command.status().map_err(|source| EditError::Launch {
+            command: format!("{:?}", command),
+            source,
+        })?;
+        if !status.success() {
+            return Err(EditError::Cancelled);
+        }
+
+        let result = match std::fs::read_to_string(path) {
+            Ok(content) => apply(content).await.map_err(EditError::Apply),
+            Err(source) => Err(EditError::Read {
+                path: path.to_path_buf(),
+                source,
+            }),
+        };
+
+        let Err(error) = result else { return Ok(()) };
+
+        if !retry(&error) {
+            return Err(error);
+        }
+    }
+}
+
+/// Shows the error and asks the user whether to open the editor again.
+///
+/// If the prompt cannot be shown (e.g., the standard input is not a terminal), it returns false.
+fn confirm_retry(error: &EditError) -> bool {
+    eprintln!("{}: {}", gettext("Error"), error);
+
+    inquire::Confirm::new(&gettext("Do you want to edit the content again?"))
+        .with_default(true)
+        .prompt()
+        .unwrap_or(false) // returns "false" if not running on a terminal
 }
 
 /// Return the Command to run the editor.
@@ -457,4 +617,148 @@ async fn monitor_progress(http: BaseHTTPClient, ws: WebSocketClient) -> anyhow::
     show_progress(http, ws, true).await?;
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Returns the command for the fake editor (see share/bin/fake-editor).
+    ///
+    /// It replaces the content of the file with the given texts, one per call.
+    fn fake_editor(dir: &std::path::Path, contents: &[&str], exit_code: i32) -> String {
+        for (i, content) in contents.iter().enumerate() {
+            std::fs::write(dir.join(format!("content{i}")), content).unwrap();
+        }
+        let script = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../share/bin/fake-editor");
+        format!("{} {} {}", script.display(), dir.display(), exit_code)
+    }
+
+    fn api_client(server: &httpmock::MockServer) -> BaseHTTPClient {
+        BaseHTTPClient::new(server.base_url()).unwrap()
+    }
+
+    /// Extracts the path of the saved file from the error message.
+    fn saved_path(error: &anyhow::Error) -> String {
+        format!("{:#}", error)
+            .split_whitespace()
+            .map(|w| w.trim_end_matches('.'))
+            .find(|w| w.contains("/") && w.ends_with(".json"))
+            .unwrap()
+            .to_string()
+    }
+
+    #[tokio::test]
+    async fn test_edit_applies_the_content() {
+        let server = httpmock::MockServer::start();
+        let mock = server.mock(|when, then| {
+            when.method(httpmock::Method::PATCH)
+                .path("/config")
+                .body_includes("\"hostname\"");
+            then.status(204);
+        });
+        let dir = tempfile::tempdir().unwrap();
+        let editor = fake_editor(dir.path(), &[r#"{"hostname": "test"}"#], 0);
+
+        let result = edit(&api_client(&server), "{}", &editor, |_| false).await;
+
+        assert!(result.is_ok());
+        mock.assert();
+        // The temporary file is removed.
+        let path = std::fs::read_to_string(dir.path().join("path0")).unwrap();
+        assert!(!std::path::Path::new(path.trim()).exists());
+    }
+
+    #[tokio::test]
+    async fn test_edit_keeps_the_content_if_the_server_fails() {
+        let server = httpmock::MockServer::start();
+        let mock = server.mock(|when, then| {
+            when.method(httpmock::Method::PATCH).path("/config");
+            then.status(400)
+                .header("content-type", "application/json")
+                .body(r#"{"title": "Invalid configuration", "status": 400}"#);
+        });
+        let dir = tempfile::tempdir().unwrap();
+        let editor = fake_editor(dir.path(), &[r#"{"hostname": "test"}"#], 0);
+
+        let error = edit(&api_client(&server), "{}", &editor, |_| false)
+            .await
+            .unwrap_err();
+
+        mock.assert();
+        let path = saved_path(&error);
+        let metadata = std::fs::metadata(&path).unwrap();
+        assert_eq!(metadata.permissions().mode() & 0o777, 0o600);
+        assert_eq!(
+            std::fs::read_to_string(&path).unwrap(),
+            r#"{"hostname": "test"}"#
+        );
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[tokio::test]
+    async fn test_edit_does_not_send_invalid_json() {
+        let server = httpmock::MockServer::start();
+        let mock = server.mock(|when, then| {
+            when.method(httpmock::Method::PATCH).path("/config");
+            then.status(204);
+        });
+        let dir = tempfile::tempdir().unwrap();
+        let editor = fake_editor(dir.path(), &["{ invalid"], 0);
+
+        let error = edit(&api_client(&server), "{}", &editor, |_| false)
+            .await
+            .unwrap_err();
+
+        mock.assert_calls(0);
+        let path = saved_path(&error);
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "{ invalid");
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[tokio::test]
+    async fn test_edit_retries_after_an_error() {
+        let server = httpmock::MockServer::start();
+        let mock = server.mock(|when, then| {
+            when.method(httpmock::Method::PATCH).path("/config");
+            then.status(204);
+        });
+        let dir = tempfile::tempdir().unwrap();
+        let editor = fake_editor(dir.path(), &["{ invalid", r#"{"hostname": "test"}"#], 0);
+
+        let mut retried = false;
+        let result = edit(&api_client(&server), "{}", &editor, |_| {
+            retried = true;
+            true
+        })
+        .await;
+
+        assert!(result.is_ok());
+        assert!(retried);
+        mock.assert_calls(1);
+        // The second editor run starts with the invalid content saved by the first one.
+        let before = std::fs::read_to_string(dir.path().join("before1")).unwrap();
+        assert_eq!(before, "{ invalid");
+    }
+
+    /// An editor that exits with an error code is how the user cancels the edition (e.g., ":cq" in
+    /// vim). The changes are not applied, the user is not asked to retry and nothing is kept.
+    #[tokio::test]
+    async fn test_edit_editor_not_found() {
+        let server = httpmock::MockServer::start();
+        let mock = server.mock(|when, then| {
+            when.method(httpmock::Method::PATCH).path("/config");
+            then.status(204);
+        });
+
+        let error = edit(&api_client(&server), "{}", "/does/not/exist", |_| true)
+            .await
+            .unwrap_err();
+
+        // The content is kept even though the editor could not be started.
+        mock.assert_calls(0);
+        let path = saved_path(&error);
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "{}");
+        std::fs::remove_file(path).unwrap();
+    }
 }

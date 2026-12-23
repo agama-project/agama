@@ -1,4 +1,35 @@
 -------------------------------------------------------------------
+Wed Dec 23 13:30:37 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- "agama config edit" does not lose the edited content on errors:
+  it offers to open the editor again or saves the content to a
+  private temporary file. Add the --resume option to continue
+  editing a saved file (gh#agama-project/agama#4407).
+
+-------------------------------------------------------------------
+Tue Dec 22 12:00:17 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Report the issues found when applying the network configuration
+  (a rejected configuration, or connections that could not be
+  activated, deactivated or removed) in the network system
+  information. They do not block the installation
+  (gh#agama-project/agama#4095, gh#agama-project/agama#4335).
+
+-------------------------------------------------------------------
+Thu Dec 17 14:27:23 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Allow authenticating the WebSockets with the token passed as
+  a query parameter (GET /api/ws?token=<jwt>) as browsers cannot
+  set the Authorization header for WebSockets when running from
+  different origin. Only /api/ws and /api/terminal/ws accept it.
+- Do not log URL queries containing the authentication token.
+- Reject cross-origin connections to the /api/ws WebSocket
+  (Cross-Site WebSocket Hijacking), like /api/terminal/ws does.
+- With "--enable-cors '*'", allow the WebSockets from any origin
+  when the token is passed explicitly (query parameter or the
+  Authorization header), but not when using the cookie.
+
+-------------------------------------------------------------------
 Tue Dec 15 16:56:53 UTC 2026 - Michal Filka <mfilka@suse.com>
 
 - Version 26

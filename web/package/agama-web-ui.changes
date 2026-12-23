@@ -5,6 +5,14 @@ Tue Dec 15 20:40:34 UTC 2026 - David Díaz <dgonzalez@suse.com>
   a mount point is already assigned (gh#agama-project/agama#4415).
 
 -------------------------------------------------------------------
+Tue Dec 15 17:39:57 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Keep buttons that wait for something focusable: the install
+  button, the device selectors' confirm, the storage add device
+  item, unavailable question actions and the product selection
+  submit (gh#agama-project/agama#4412).
+
+-------------------------------------------------------------------
 Tue Dec 15 16:56:53 UTC 2026 - Michal Filka <mfilka@suse.com>
 
 - Version 26

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:57+0000\n"
-"PO-Revision-Date: 2026-12-11 21:13+0000\n"
+"POT-Creation-Date: 2026-12-15 16:49+0000\n"
+"PO-Revision-Date: 2026-12-16 01:14+0000\n"
 "Last-Translator: Yasuhiko Kamata <belphegor@belbel.or.jp>\n"
 "Language-Team: Japanese <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/ja/>\n"
@@ -17,13 +17,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
 "Configuration cannot be applied because it is invalid or could not be "
 "reached."
-msgstr "内容が正しくないか、もしくはアクセスできないため、設定を適用できません。"
+msgstr ""
+"内容が正しくないか、もしくはアクセスできないため、設定を適用できません。"
 
 #: agama-autoinstall/src/auto_loader.rs:169
 msgid "Configuration error"
@@ -94,8 +95,8 @@ msgstr ""
 "存されているマスタートークンを自動的に使用しますので、認証は不要になります。"
 "このファイルは root ユーザのみがアクセスできるものであるためです。\n"
 "\n"
-"なお、 \"auth logout\" コマンドを使用することでログアウトを行うこともできます"
-"。 root ユーザの場合は何も行いません。"
+"なお、 \"auth logout\" コマンドを使用することでログアウトを行うこともできま"
+"す。 root ユーザの場合は何も行いません。"
 
 #. TRANSLATORS: CLI help for: agama auth logout
 #: agama-cli/src/auth.rs:88
@@ -121,9 +122,9 @@ msgid ""
 "authenticate the following requests."
 msgstr ""
 "このコマンドではパスワードを標準入力から読み込もうとします。標準入力が存在し"
-"ない場合は、ユーザに対して対話的な入力を求めます。ログインが成功すると、"
-"トークンは .agama/agama-jwt に保存されます。保存されたトークンは、以降の"
-"リクエストで自動的に送信されます。"
+"ない場合は、ユーザに対して対話的な入力を求めます。ログインが成功すると、トー"
+"クンは .agama/agama-jwt に保存されます。保存されたトークンは、以降のリクエス"
+"トで自動的に送信されます。"
 
 #: agama-cli/src/auth.rs:141
 msgid "Please enter the root password:"
@@ -147,10 +148,10 @@ msgid ""
 "devices, and more. The 'probe' command initiates this analysis process and "
 "returns immediately."
 msgstr ""
-"Agama では 'probe' とはシステムの分析処理のことを指します。分析処理では"
-"ソフトウエアのリポジトリの読み込みのほか、ストレージデバイスの分析なども行い"
-"ます。 'probe' コマンドではこのような分析処理を裏で開始し、コマンド自体はすぐ"
-"に終了します。"
+"Agama では 'probe' とはシステムの分析処理のことを指します。分析処理ではソフト"
+"ウエアのリポジトリの読み込みのほか、ストレージデバイスの分析なども行います。 "
+"'probe' コマンドではこのような分析処理を裏で開始し、コマンド自体はすぐに終了"
+"します。"
 
 #. TRANSLATORS: CLI help for: agama install
 #: agama-cli/src/commands.rs:53
@@ -190,11 +191,10 @@ msgid ""
 "\"agama config generate\"."
 msgstr ""
 "このコマンドは、 AutoYaST で対応している様々なスキーマ (例: device://) から"
-"ファイルをダウンロードします。追加のスクリプトや設定ファイルなどを"
-"ダウンロードして使用することができますし、 Agama の自動"
-"インストールプロファイルをダウンロードすることもできます。 AutoYaST で使用し"
-"ていたプロファイルを変換したい場合は、 \"agama config generate\" コマンドをお"
-"使いください。"
+"ファイルをダウンロードします。追加のスクリプトや設定ファイルなどをダウンロー"
+"ドして使用することができますし、 Agama の自動インストールプロファイルをダウン"
+"ロードすることもできます。 AutoYaST で使用していたプロファイルを変換したい場"
+"合は、 \"agama config generate\" コマンドをお使いください。"
 
 #. TRANSLATORS: CLI help for: agama download <URL>
 #: agama-cli/src/commands.rs:94
@@ -232,8 +232,8 @@ msgstr ""
 "インストールの完了後に実施すべきことを指定します。指定可能な値は下記のとおり"
 "です:\n"
 "\n"
-"   stop - 再起動を行わず、 Agama バックエンドを動作させたままの状態にします"
-"。\n"
+"   stop - 再起動を行わず、 Agama バックエンドを動作させたままの状態にしま"
+"す。\n"
 "\n"
 "   reboot - システムを再起動してインストール済みのシステムに移行します。この"
 "値が既定値です。なお、カーネルのコマンドラインパラメータ inst.finish を指定す"
@@ -413,8 +413,8 @@ msgstr ""
 "外部エディタの終了コードがエラーを表すものであった場合、変更点は適用されませ"
 "ん。\n"
 "\n"
-"外部エディタの指定がない場合、 EDITOR 環境変数で指定したエディタを起動します"
-"。 EDITOR 環境変数にも設定がない場合は、 `/usr/bin/vi` を使用します。"
+"外部エディタの指定がない場合、 EDITOR 環境変数で指定したエディタを起動しま"
+"す。 EDITOR 環境変数にも設定がない場合は、 `/usr/bin/vi` を使用します。"
 
 #. TRANSLATORS: CLI help for: agama config edit --editor <EDITOR>
 #: agama-cli/src/config.rs:194
@@ -443,9 +443,9 @@ msgid ""
 "\n"
 "Please, use the \"help\" command to learn more."
 msgstr ""
-"このプログラムは Agama の設定を調査／変更したりすることができるほか、"
-"インストールプロファイルの処理方法やインストールの開始、そしてインストール処"
-"理の監視などを行うことができます。\n"
+"このプログラムは Agama の設定を調査／変更したりすることができるほか、インス"
+"トールプロファイルの処理方法やインストールの開始、そしてインストール処理の監"
+"視などを行うことができます。\n"
 "\n"
 "詳しくは \"help\" コマンドをお使いください。"
 
@@ -484,9 +484,9 @@ msgid ""
 "inspection. The file includes system and Agama-specific logs and "
 "configuration files. They are crucial to troubleshoot and debug problems."
 msgstr ""
-"インストーラログは今後の調査のため、圧縮書庫形式で保存されます。"
-"インストーラログにはシステムログや Agama 固有のログのほか、設定ファイルそのも"
-"含まれます。これらは問題の調査やバグの解決に不可欠のものです。"
+"インストーラログは今後の調査のため、圧縮書庫形式で保存されます。インストーラ"
+"ログにはシステムログや Agama 固有のログのほか、設定ファイルそのも含まれます。"
+"これらは問題の調査やバグの解決に不可欠のものです。"
 
 #. TRANSLATORS: CLI help for: agama logs store
 #: agama-cli/src/logs.rs:50
@@ -768,7 +768,8 @@ msgstr "JSON 形式で回答待ちの問題点一覧を出力します"
 msgid ""
 "Reads a question definition in JSON from stdin and prints the response when "
 "it is answered"
-msgstr "標準入力から JSON 形式で問題点を読み込み、回答があった場合にそれを出力します"
+msgstr ""
+"標準入力から JSON 形式で問題点を読み込み、回答があった場合にそれを出力します"
 
 #. TRANSLATORS: CLI help for: agama questions answers
 #: agama-cli/src/questions.rs:72
@@ -821,8 +822,8 @@ msgid ""
 "There are unanswered questions. Use the \"agama monitor\" command or the web "
 "user interface to answer them:"
 msgstr ""
-"未回答の問題点が残っています。 `agama monitor` コマンドか Web "
-"ユーザインターフェイスを利用して回答してください:"
+"未回答の問題点が残っています。 `agama monitor` コマンドか Web ユーザインター"
+"フェイスを利用して回答してください:"
 
 #: agama-files/src/runner.rs:152
 msgid "Failed to run a script"
@@ -950,9 +951,9 @@ msgstr "ブートローダ設定を保存しています"
 msgid "Preparing the software proposal"
 msgstr "ソフトウエアの提案内容を準備しています"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "SELinux を設定しています"
+#: agama-manager/src/actions.rs:777
+msgid "Configuring the security module"
+msgstr "セキュリティモジュールを設定しています"
 
 #: agama-network/src/service.rs:163
 msgid "Writing network configuration"
@@ -1028,8 +1029,8 @@ msgid ""
 "There was a problem running a package script. You can try running the script "
 "again or ignore the error and continue."
 msgstr ""
-"パッケージスクリプトの実行時に問題が発生しました。スクリプトを再度実行するか"
-"、エラーを無視して続行することができます。"
+"パッケージスクリプトの実行時に問題が発生しました。スクリプトを再度実行する"
+"か、エラーを無視して続行することができます。"
 
 #: agama-software/src/callbacks/install.rs:88
 msgid "Package script error"
@@ -1044,7 +1045,8 @@ msgstr "未署名のファイル"
 msgid ""
 "The key {0} ({1}) with fingerprint {2} is unknown. Do you want to trust this "
 "key?"
-msgstr "指紋 {2} の鍵 {0} ({1}) は未知の鍵です。この鍵を信頼してよろしいですか？"
+msgstr ""
+"指紋 {2} の鍵 {0} ({1}) は未知の鍵です。この鍵を信頼してよろしいですか？"
 
 #: agama-software/src/callbacks/security.rs:119
 #: agama-software/src/callbacks/security.rs:160
@@ -1113,7 +1115,8 @@ msgstr "リポジトリの読み込みができませんでした"
 msgid ""
 "Failed to find the product in the repositories. You might need to register "
 "the system."
-msgstr "リポジトリ内の製品検索に失敗しました。システムの登録が必要と思われます。"
+msgstr ""
+"リポジトリ内の製品検索に失敗しました。システムの登録が必要と思われます。"
 
 #: agama-software/src/zypp_server.rs:516
 msgid "Failed to find the product in the repositories."
@@ -1136,7 +1139,8 @@ msgstr "システムの登録に失敗しました"
 #: agama-users/src/service.rs:177
 msgid ""
 "Defining a user, setting the root password or a SSH public key is required"
-msgstr "ユーザの設定、 root パスワードの設定、 SSH 公開鍵の設定のいずれかが必要です"
+msgstr ""
+"ユーザの設定、 root パスワードの設定、 SSH 公開鍵の設定のいずれかが必要です"
 
 #: agama-users/src/service.rs:190
 msgid "First user information is incomplete"
@@ -1197,6 +1201,9 @@ msgstr "パターン"
 #: agama-utils/src/resolvable.rs:67
 msgid "product"
 msgstr "製品"
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "SELinux を設定しています"
 
 #~ msgid "Continue"
 #~ msgstr "続行"

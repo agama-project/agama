@@ -207,8 +207,10 @@ describe("ConfigureDeviceMenu", () => {
       const toggler = screen.getByRole("button", { name: /More devices/ });
       await user.click(toggler);
       const disksMenuItem = screen.getByRole("menuitem", { name: "Add device menu" });
-      expect(disksMenuItem).toBeDisabled();
+      expect(disksMenuItem).toHaveAttribute("aria-disabled", "true");
       within(disksMenuItem).getByText("Already using all available disks");
+      await user.click(disksMenuItem);
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
   });
 
