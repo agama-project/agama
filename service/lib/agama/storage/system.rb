@@ -32,7 +32,7 @@ module Agama
         return unless devicegraph
 
         @devicegraph = devicegraph
-        @disk_analizer = Y2Storage::DiskAnalyzer.new(devicegraph)
+        @disk_analyzer = Y2Storage::DiskAnalyzer.new(devicegraph)
       end
 
       # All devices that are considered as a valid target for the boot partitions and, as such, as

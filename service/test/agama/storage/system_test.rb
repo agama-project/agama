@@ -105,4 +105,37 @@ describe Agama::Storage::System do
       expect(subject.available_volume_groups.map(&:name)).to_not include("/dev/vg3")
     end
   end
+
+  describe "#devicegraph and #analyzer" do
+    let(:scenario) { "disks.yaml" }
+
+    context "if no devicegraph is given" do
+      it "uses the probed devicegraph and its analyzer" do
+        manager = Y2Storage::StorageManager.instance
+
+        expect(subject.devicegraph).to eq(manager.probed)
+        expect(subject.analyzer).to eq(manager.probed_disk_analyzer)
+      end
+
+      it "uses the new probed devicegraph after reprobing" do
+        old_devicegraph = subject.devicegraph
+        mock_storage(devicegraph: "md_raids.yaml")
+
+        expect(subject.devicegraph).to eq(Y2Storage::StorageManager.instance.probed)
+        expect(subject.devicegraph).to_not eq(old_devicegraph)
+      end
+    end
+
+    context "if a devicegraph is given" do
+      subject { described_class.new(devicegraph) }
+
+      let(:devicegraph) { Y2Storage::StorageManager.instance.staging }
+
+      it "uses the given devicegraph and an analyzer of it" do
+        expect(subject.devicegraph).to eq(devicegraph)
+        expect(subject.analyzer).to be_a(Y2Storage::DiskAnalyzer)
+        expect(subject.analyzer).to_not eq(Y2Storage::StorageManager.instance.probed_disk_analyzer)
+      end
+    end
+  end
 end

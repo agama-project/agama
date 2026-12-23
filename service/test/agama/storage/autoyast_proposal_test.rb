@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Copyright (c) [2024] SUSE LLC
+# Copyright (c) [2024-2026] SUSE LLC
 #
 # All Rights Reserved.
 #
@@ -36,7 +36,7 @@ describe Agama::Storage::Proposal do
   include Agama::RSpec::StorageHelpers
   using Y2Storage::Refinements::SizeCasts
 
-  subject(:proposal) { described_class.new(config, logger: logger) }
+  subject(:proposal) { described_class.new(Agama::Storage::System.new, logger: logger) }
 
   let(:logger) { Logger.new($stdout, level: :warn) }
 
@@ -46,6 +46,12 @@ describe Agama::Storage::Proposal do
   end
 
   let(:scenario) { "windows-linux-pc.yml" }
+
+  let(:bootloader_config) do
+    Agama::Storage::BootloaderConfig.new.tap do |bootloader_config|
+      Agama::Storage::BootloaderConfigSolver.new(config).solve(bootloader_config)
+    end
+  end
 
   let(:arch) do
     instance_double(Y2Storage::Arch, x86?: true, efiboot?: true, ram_size: 4.GiB.to_i)
@@ -76,7 +82,7 @@ describe Agama::Storage::Proposal do
       end
 
       before do
-        subject.calculate_autoyast(partitioning)
+        subject.calculate_autoyast(config, partitioning, bootloader_config)
       end
 
       context "and the proposal was successful" do
@@ -113,12 +119,12 @@ describe Agama::Storage::Proposal do
         end
 
         it "returns true and stores a successful proposal" do
-          expect(subject.calculate_autoyast(partitioning)).to eq true
+          expect(subject.calculate_autoyast(config, partitioning, bootloader_config)).to eq true
           expect(Y2Storage::StorageManager.instance.proposal.failed?).to eq false
         end
 
         it "proposes a layout including specified partitions" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
 
           sda_partitions = staging.find_by_name("/dev/sda").partitions.sort_by(&:number)
           expect(sda_partitions.size).to eq(3)
@@ -144,13 +150,13 @@ describe Agama::Storage::Proposal do
         end
 
         it "registers no issues" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
           expect(subject.issues).to be_empty
         end
 
         context "in an EFI system with grub2 as the product's default EFI bootloader" do
           it "proposes the expected EFI partition" do
-            subject.calculate_autoyast(partitioning)
+            subject.calculate_autoyast(config, partitioning, bootloader_config)
 
             efi = staging.find_by_name("/dev/sda").partitions.min_by(&:number)
             expect(efi.size).to eq 512.MiB
@@ -171,7 +177,7 @@ describe Agama::Storage::Proposal do
           end
 
           it "proposes the expected EFI partition" do
-            subject.calculate_autoyast(partitioning)
+            subject.calculate_autoyast(config, partitioning, bootloader_config)
 
             efi = staging.find_by_name("/dev/sda").partitions.min_by(&:number)
             expect(efi.size).to eq 1.GiB
@@ -185,14 +191,14 @@ describe Agama::Storage::Proposal do
         end
 
         it "returns false and stores the resulting proposal" do
-          expect(subject.calculate_autoyast(partitioning)).to eq false
+          expect(subject.calculate_autoyast(config, partitioning, bootloader_config)).to eq false
           # From the AutoinstProposal POV, a proposal without root is not an error
           # if root was not requested
           expect(Y2Storage::StorageManager.instance.proposal.failed?).to eq false
         end
 
         it "proposes a layout including only the specified partitions" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
 
           sda_partitions = staging.find_by_name("/dev/sda").partitions
           # Only /boot/efi and /home, no root filesystem
@@ -200,7 +206,7 @@ describe Agama::Storage::Proposal do
         end
 
         it "registers a fatal issue due to the lack of root" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
           expect(subject.issues).to include(
             an_object_having_attributes(description: /No root/)
           )
@@ -214,12 +220,12 @@ describe Agama::Storage::Proposal do
       end
 
       it "returns false and stores a failed proposal" do
-        expect(subject.calculate_autoyast(partitioning)).to eq false
+        expect(subject.calculate_autoyast(config, partitioning, bootloader_config)).to eq false
         expect(Y2Storage::StorageManager.instance.proposal.failed?).to eq true
       end
 
       it "register a fatal issue about the missing 'use' element" do
-        subject.calculate_autoyast(partitioning)
+        subject.calculate_autoyast(config, partitioning, bootloader_config)
         expect(subject.issues).to include(
           an_object_having_attributes(
             description: /Missing element 'use'/
@@ -237,7 +243,7 @@ describe Agama::Storage::Proposal do
         let(:disk) { "sdb" }
 
         it "proposes a layout including previous and new partitions" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
           sdb_partitions = staging.find_by_name("/dev/sdb").partitions
           expect(sdb_partitions.size).to eq 3
         end
@@ -247,12 +253,12 @@ describe Agama::Storage::Proposal do
         let(:disk) { "sda" }
 
         it "returns false and stores a failed proposal" do
-          expect(subject.calculate_autoyast(partitioning)).to eq false
+          expect(subject.calculate_autoyast(config, partitioning, bootloader_config)).to eq false
           expect(Y2Storage::StorageManager.instance.proposal.failed?).to eq true
         end
 
         it "register issues" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
           expect(subject.issues).to include(
             an_object_having_attributes(
               description: /Cannot calculate/
@@ -268,7 +274,7 @@ describe Agama::Storage::Proposal do
       end
 
       it "keeps all partitions except Linux ones" do
-        subject.calculate_autoyast(partitioning)
+        subject.calculate_autoyast(config, partitioning, bootloader_config)
         partitions = staging.find_by_name("/dev/sda").partitions
         expect(partitions.map(&:filesystem_label)).to contain_exactly("windows", "", "new_root")
       end
@@ -284,12 +290,12 @@ describe Agama::Storage::Proposal do
       end
 
       it "returns true and registers no issues" do
-        expect(subject.calculate_autoyast(partitioning)).to eq true
+        expect(subject.calculate_autoyast(config, partitioning, bootloader_config)).to eq true
         expect(subject.issues).to be_empty
       end
 
       it "reuses the indicated partition" do
-        subject.calculate_autoyast(partitioning)
+        subject.calculate_autoyast(config, partitioning, bootloader_config)
         root, efi = staging.find_by_name("/dev/sdb").partitions.sort_by(&:number)
         expect(root).to have_attributes(
           filesystem_type:       Y2Storage::Filesystems::Type::XFS,
@@ -314,19 +320,19 @@ describe Agama::Storage::Proposal do
         end
 
         it "returns true and stores a successful proposal" do
-          expect(subject.calculate_autoyast(partitioning)).to eq true
+          expect(subject.calculate_autoyast(config, partitioning, bootloader_config)).to eq true
           expect(Y2Storage::StorageManager.instance.proposal.failed?).to eq false
         end
 
         it "does not create the boot partitions" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
           partitions = staging.find_by_name("/dev/sda").partitions
           expect(partitions.size).to eq 3
           expect(partitions.map(&:id)).to_not include Y2Storage::PartitionId::ESP
         end
 
         it "does not register an issue" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
           expect(subject.issues).to_not include(
             an_object_having_attributes(
               description: /partitions recommended for booting/
@@ -339,7 +345,7 @@ describe Agama::Storage::Proposal do
           expect(logger).to receive(:warn) do |issue|
             expect(issue.message).to match(/partitions recommended for booting/)
           end
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
         end
       end
     end
@@ -357,7 +363,7 @@ describe Agama::Storage::Proposal do
         let(:skip_device) { "sdc" }
 
         it "does not skip any disk" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
           sda = staging.find_by_name("/dev/sda")
           expect(root_filesystem(sda)).to_not be_nil
         end
@@ -367,7 +373,7 @@ describe Agama::Storage::Proposal do
         let(:skip_device) { "sda" }
 
         it "skips the given disk" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
           sda = staging.find_by_name("/dev/sda")
           sdb = staging.find_by_name("/dev/sdb")
           expect(root_filesystem(sda)).to be_nil
@@ -382,12 +388,12 @@ describe Agama::Storage::Proposal do
         end
 
         it "returns false and stores a failed proposal" do
-          expect(subject.calculate_autoyast(partitioning)).to eq false
+          expect(subject.calculate_autoyast(config, partitioning, bootloader_config)).to eq false
           expect(Y2Storage::StorageManager.instance.proposal.failed?).to eq true
         end
 
         it "register issues" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
           expect(subject.issues).to include(
             an_object_having_attributes(
               description: /Cannot calculate/
@@ -430,12 +436,12 @@ describe Agama::Storage::Proposal do
       end
 
       it "returns true and registers no issues" do
-        expect(subject.calculate_autoyast(partitioning)).to eq true
+        expect(subject.calculate_autoyast(config, partitioning, bootloader_config)).to eq true
         expect(subject.issues).to be_empty
       end
 
       it "creates the expected layout" do
-        subject.calculate_autoyast(partitioning)
+        subject.calculate_autoyast(config, partitioning, bootloader_config)
         expect(staging.md_raids).to contain_exactly(
           an_object_having_attributes(
             "number"   => 1,
@@ -465,7 +471,7 @@ describe Agama::Storage::Proposal do
       end
 
       it "returns true and stores a successful proposal" do
-        expect(subject.calculate_autoyast(partitioning)).to eq true
+        expect(subject.calculate_autoyast(config, partitioning, bootloader_config)).to eq true
         expect(Y2Storage::StorageManager.instance.proposal.failed?).to eq false
       end
 
@@ -473,7 +479,7 @@ describe Agama::Storage::Proposal do
       #  - Fix AutoinstProposal to honor the passed ProposalSettings everywhere
       #  - Mock ProposalSettings.new_for_current_product to return settings obtained from Agama
       it "fallbacks to legacy settings hardcoded at YaST" do
-        subject.calculate_autoyast(partitioning)
+        subject.calculate_autoyast(config, partitioning, bootloader_config)
         partitions = staging.find_by_name("/dev/sda").partitions.sort_by(&:number)
         expect(partitions.size).to eq(3)
         expect(partitions[0].id.is?(:esp)).to eq(true)
@@ -493,12 +499,12 @@ describe Agama::Storage::Proposal do
       end
 
       it "returns true and stores a successful proposal" do
-        expect(subject.calculate_autoyast(partitioning)).to eq true
+        expect(subject.calculate_autoyast(config, partitioning, bootloader_config)).to eq true
         expect(Y2Storage::StorageManager.instance.proposal.failed?).to eq false
       end
 
       it "creates the expected layout" do
-        subject.calculate_autoyast(partitioning)
+        subject.calculate_autoyast(config, partitioning, bootloader_config)
         partitions = staging.find_by_name("/dev/sda").partitions.sort_by(&:number)
         expect(partitions.size).to eq(2)
         expect(partitions[0].id.is?(:esp)).to eq(true)
@@ -523,7 +529,7 @@ describe Agama::Storage::Proposal do
       let(:snapshots) { true }
 
       it "falls back to the initial guided proposal with the given disk" do
-        subject.calculate_autoyast(partitioning)
+        subject.calculate_autoyast(config, partitioning, bootloader_config)
 
         partitions = staging.find_by_name("/dev/sda").partitions.sort_by(&:number)
         expect(partitions.size).to eq(3)
@@ -537,7 +543,7 @@ describe Agama::Storage::Proposal do
 
         # Since we use :bigger_resize, there is no compatibility with "use"
         it "keeps partitions that should not be removed" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
 
           partitions = staging.find_by_name("/dev/sda").partitions
           partitions.reject! { |p| p.type.is?(:extended) }
@@ -549,7 +555,7 @@ describe Agama::Storage::Proposal do
         let(:snapshots) { true }
 
         it "configures snapshots for root" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
 
           sda = staging.find_by_name("/dev/sda")
           root = root_filesystem(sda)
@@ -561,7 +567,7 @@ describe Agama::Storage::Proposal do
         let(:snapshots) { false }
 
         it "does not configure snapshots for root" do
-          subject.calculate_autoyast(partitioning)
+          subject.calculate_autoyast(config, partitioning, bootloader_config)
 
           sda = staging.find_by_name("/dev/sda")
           root = root_filesystem(sda)

@@ -25,14 +25,18 @@ require "agama/issue"
 require "agama/storage/actions_generator"
 require "agama/storage/bootloader_manager"
 require "agama/storage/callbacks"
-require "agama/storage/configurator"
+require "agama/storage/config_checker"
+require "agama/storage/config_conversions"
+require "agama/storage/config_solver"
+require "agama/storage/model_support_checker"
+require "agama/storage/config_json_generator"
 require "agama/storage/finisher"
 require "agama/storage/umounter"
 require "agama/storage/iscsi/manager"
 require "agama/storage/proposal"
+require "agama/storage/system"
 require "agama/with_locale"
 require "yast/i18n"
-require "y2storage/bootloader_type"
 require "y2storage/clients/inst_prepdisk"
 require "y2storage/feature"
 require "y2storage/luks"
@@ -48,11 +52,30 @@ module Agama
       # @return [Agama::Config]
       attr_reader :product_config
 
-      # @return [Hash, nil]
+      # Storage config as given to {#configure}.
+      #
+      # @return [Hash, nil] nil if no config was given (the default configs were used).
+      attr_reader :source_config_json
+
+      # Storage config used for calculating the proposal. It is the given config or, if none was
+      # given, the generated one. It is set even if the proposal failed.
+      #
+      # @return [Hash, nil] nil if storage was not configured yet.
       attr_reader :config_json
 
       # @return [BootloaderManager]
       attr_reader :bootloader
+
+      # Solved storage config.
+      #
+      # @return [Storage::Config, nil] nil if the storage was not configured yet or if the config
+      #   is not an Agama config (e.g., AutoYaST).
+      attr_reader :solved_config
+
+      # Storage system (probed devices).
+      #
+      # @return [Storage::System]
+      attr_reader :storage_system
 
       # @return [Array<Issue>]
       attr_reader :issues
@@ -62,6 +85,8 @@ module Agama
         @logger = logger || Logger.new($stdout)
         @bootloader = BootloaderManager.new(logger)
         @issues = []
+        @config_issues = []
+        @storage_system = Storage::System.new
         update_product_config(Agama::Config.new)
       end
 
@@ -69,8 +94,9 @@ module Agama
       #
       # @param product_config [Agama::Config]
       def update_product_config(product_config)
+        # The solved bootloader config depends on the product.
+        bootloader.discard_solved if @product_config != product_config
         @product_config = product_config
-        proposal.product_config = product_config
       end
 
       def activated?
@@ -96,33 +122,84 @@ module Agama
       end
 
       # Whether the current proposal was already calculated for the given product and config
-      # (assuming the bootloader config has not changed).
+      # (assuming the bootloader config has not changed, see {#proposal_outdated?}).
       #
       # @param product_config_json [Hash]
       # @param config_json [Hash]
       #
       # @return [Boolean]
       def configured?(product_config_json, config_json)
-        product_config.data == product_config_json && self.config_json == config_json
+        product_config.data == product_config_json && source_config_json == config_json
       end
 
-      # Whether the current proposal was already calculated for the given bootloader config
-      # (assuming the product and storage config have not changed).
+      # Whether the proposal is outdated, that is, any of its inputs (product config, storage config
+      # or bootloader type) changed since the last time storage was configured.
       #
-      # @param boot_config_json [Hash]
       # @return [Boolean]
-      def configured_for_bootloader?(boot_config_json)
-        # Check only the bootloader type since we know the rest of the bootloader configuration is
-        # irrelevant (ie. does not influence the calculation of the storage setup).
-        # Although formally it is a bit wrong since the manager should not know those details.
-        bootloader_config.type == Y2Storage::BootloaderType.find(boot_config_json[:type])
+      def proposal_outdated?
+        proposal_inputs != @calculated_inputs
       end
 
       # Proposed bootloader.
       #
       # @return [Hash, nil]
       def bootloader_proposal
-        bootloader.proposal(product_config)
+        solve_bootloader
+        bootloader.proposal
+      end
+
+      # Config model according to the JSON schema.
+      #
+      # The config model is generated only if all the config features are supported by the model.
+      #
+      # @return [Hash, nil] nil if there is no solved config or if the config model cannot be
+      #   generated.
+      def model_json
+        return unless solved_config && ModelSupportChecker.new(solved_config).supported?
+
+        ConfigConversions::ToModel.new(
+          solved_config,
+          product_config:    product_config,
+          bootloader_config: solved_bootloader_config
+        ).convert
+      end
+
+      # Solves a given model.
+      #
+      # @param model_json [Hash] Config model according to the JSON schema.
+      # @return [Hash, nil] Solved config model or nil if the model cannot be solved yet.
+      def solve_model(model_json)
+        return unless storage_probed?
+
+        config = ConfigConversions::FromModel.new(
+          model_json,
+          product_config:    product_config,
+          bootloader_config: solved_bootloader_config,
+          storage_system:    storage_system
+        ).convert
+
+        ConfigSolver.new(product_config, solved_bootloader_config, storage_system).solve(config)
+
+        ConfigConversions::ToModel.new(
+          config,
+          product_config:    product_config,
+          bootloader_config: solved_bootloader_config
+        ).convert
+      end
+
+      # Converts the given config model to a config.
+      #
+      # @param model_json [Hash] Config model according to the JSON schema.
+      # @return [Hash] Config according to the JSON schema.
+      def convert_model(model_json)
+        config = ConfigConversions::FromModel.new(
+          model_json,
+          product_config:    product_config,
+          bootloader_config: solved_bootloader_config,
+          storage_system:    storage_system
+        ).convert
+
+        { storage: ConfigConversions::ToJSON.new(config).convert }
       end
 
       # Probes the devices.
@@ -132,14 +209,27 @@ module Agama
 
       # Configures storage.
       #
+      # The bootloader and the storage configs are solved and checked before calculating the
+      # proposal. The proposal is not calculated if there are issues in the configs.
+      #
       # @param config_json [Hash, nil] Storage config according to the JSON schema. If nil, then
-      #   the default config is applied.
+      #   the default configs are tried (see {#default_config_jsons}).
       # @return [Boolean] Whether storage was successfully configured.
       def configure(config_json = nil)
-        @config_json = config_json
-        result = Configurator.new(proposal).configure(config_json)
+        @source_config_json = config_json
+        solve_bootloader
+
+        jsons = config_json ? [config_json] : default_config_jsons
+        # Repeat the first config if everything fails.
+        jsons << jsons.first if jsons.size > 1
+        jsons.each do |json|
+          calculate_proposal(json)
+          break if proposal.success?
+        end
+
+        @calculated_inputs = proposal_inputs
         update_issues
-        result
+        proposal.success?
       end
 
       # Commits the storage changes.
@@ -166,9 +256,7 @@ module Agama
       #
       # @return [Storage::Proposal]
       def proposal
-        @proposal ||= Proposal.new(
-          product_config, bootloader_config: bootloader_config, logger: logger
-        )
+        @proposal ||= Proposal.new(storage_system, logger: logger)
       end
 
       # iSCSI manager
@@ -244,14 +332,15 @@ module Agama
       #
       # @param config_json [Hash]
       def update_bootloader_config(config_json)
-        bootloader_config.load_json(config_json)
+        bootloader.update_config(config_json)
       end
 
       # Configures the bootloader
       #
       # @see BootloaderManager#configure
       def configure_bootloader
-        bootloader.configure(product_config)
+        solve_bootloader
+        bootloader.configure
       end
 
       # Installs the bootloader
@@ -270,11 +359,29 @@ module Agama
 
     private
 
+      # Solved bootloader config. The config is solved if it was not solved yet.
+      #
+      # @return [BootloaderConfig]
+      def solved_bootloader_config
+        solve_bootloader
+        bootloader.solved_config
+      end
+
+      # Solves the bootloader config if it is not solved yet.
+      def solve_bootloader
+        bootloader.solve(product_config) unless bootloader.solved_config
+      end
+
       PROPOSAL_ID = "storage_proposal"
       private_constant :PROPOSAL_ID
 
       # @return [Logger]
       attr_reader :logger
+
+      # Issues of the solved storage config (see {#solved_config}).
+      #
+      # @return [Array<Issue>]
+      attr_reader :config_issues
 
       # Packages required by iSCSI.
       #
@@ -297,9 +404,121 @@ module Agama
         Y2Storage::StorageManager.instance.staging
       end
 
+      # Inputs used for calculating the proposal.
+      #
+      # Only the bootloader type is considered because the rest of the bootloader configuration is
+      # irrelevant (i.e., it does not influence the calculation of the storage setup). Although
+      # formally it is a bit wrong because the manager should not know those details.
+      #
+      # @return [Array]
+      def proposal_inputs
+        [product_config.data, source_config_json, solved_bootloader_config.type]
+      end
+
+      MAX_CONFIGS = 5
+      private_constant :MAX_CONFIGS
+
+      # Solves and checks the given config, and calculates the proposal if there are no issues.
+      #
+      # @param config_json [Hash] Config with the key :storage or :legacyAutoyastStorage.
+      def calculate_proposal(config_json)
+        @config_json = config_json
+        @solved_config = nil
+        @config_issues = []
+
+        storage_json = config_json[:storage]
+        autoyast_json = config_json[:legacyAutoyastStorage]
+        raise "Invalid JSON config: #{config_json}" unless storage_json || autoyast_json
+
+        return unless storage_probed?
+
+        solve_config(storage_json) if storage_json
+
+        if issues_before_proposal?
+          proposal.reset
+        elsif storage_json
+          proposal.calculate_agama(product_config, solved_config, solved_bootloader_config)
+        else
+          proposal.calculate_autoyast(product_config, autoyast_json, solved_bootloader_config)
+        end
+      end
+
+      # Whether there are issues in the configs that prevent calculating the proposal.
+      #
+      # @return [Boolean]
+      def issues_before_proposal?
+        config_issues.any? || bootloader.issues.any?
+      end
+
+      # Solves and checks the given storage config.
+      #
+      # @param storage_json [Hash] Storage config according to the JSON schema.
+      def solve_config(storage_json)
+        config = ConfigConversions::FromJSON.new(
+          storage_json,
+          bootloader_config: solved_bootloader_config,
+          default_paths:     product_config.default_paths,
+          mandatory_paths:   product_config.mandatory_paths
+        ).convert
+
+        ConfigSolver.new(product_config, solved_bootloader_config, storage_system).solve(config)
+
+        @solved_config = config
+        @config_issues = ConfigChecker.new(
+          config, bootloader_config: solved_bootloader_config, product_config: product_config
+        ).issues
+      end
+
+      # Default storage configs to try if no config is given.
+      #
+      # There is a config for each candidate device (up to {MAX_CONFIGS}). If there are BOSS
+      # devices, then the installation is only tried in such devices. The candidate devices are
+      # sorted, placing boot-optimized devices at the beginning and removable devices (like USB) at
+      # the end.
+      #
+      # @return [Array<Hash>]
+      def default_config_jsons
+        candidate_devices.first(MAX_CONFIGS).map do |device|
+          { storage: ConfigJSONGenerator.new(product_config, device: device).generate }
+        end
+      end
+
+      # Candidate devices to use for configuring storage.
+      #
+      # @return [Array<Y2Storage::BlkDevice>]
+      def candidate_devices
+        candidates = storage_system.candidate_md_raids + storage_system.candidate_drives
+
+        boss = candidates.select(&:boss?)
+        return boss if boss.any?
+
+        removable, rest = candidates.partition { |d| maybe_removable?(d) }
+        rest + removable
+      end
+
+      # Whether the given device is potentially a removable device.
+      #
+      # It's not always possible to detect whether a given device is physically removable or not
+      # (e.g., a fixed device may be connected to the USB bus or an SD card may be internal), but
+      # this returns true if the device is suspicious enough so it's better to avoid it in the
+      # automatic proposal if possible.
+      #
+      # @param device [Y2Storage::BlkDevice]
+      # @return [boolean]
+      def maybe_removable?(device)
+        [:sd_card?, :usb?, :firewire?].any? do |method|
+          device.respond_to?(method) && device.public_send(method)
+        end
+      end
+
+      # @return [Boolean]
+      def storage_probed?
+        Y2Storage::StorageManager.instance.probed?
+      end
+
       # Recalculates the list of issues
       def update_issues
-        @issues = proposal.issues
+        @issues = config_issues + bootloader.issues + proposal.issues
       end
 
       # Issues from the probing phase
@@ -318,7 +537,7 @@ module Agama
       #
       # @return [Issue, nil]
       def candidate_devices_issue
-        return if proposal.storage_system.candidate_devices.any?
+        return if storage_system.candidate_devices.any?
 
         Issue.new(_("There is no suitable device for installation"))
       end

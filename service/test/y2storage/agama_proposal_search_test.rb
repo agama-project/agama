@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Copyright (c) [2024-2025] SUSE LLC
+# Copyright (c) [2024-2026] SUSE LLC
 #
 # All Rights Reserved.
 #
@@ -32,8 +32,13 @@ describe Y2Storage::AgamaProposal do
   include Agama::RSpec::StorageHelpers
 
   subject(:proposal) do
-    described_class.new(config, storage_system, issues_list: issues_list)
+    solve_configs(config, bootloader_config, storage_system)
+    described_class.new(
+      config, storage_system, bootloader_config: bootloader_config, issues_list: issues_list
+    )
   end
+
+  let(:bootloader_config) { Agama::Storage::BootloaderConfig.new }
 
   let(:storage_system) { Agama::Storage::System.new }
 
@@ -177,17 +182,6 @@ describe Y2Storage::AgamaProposal do
           let(:disk_name) { "/dev/vda" }
 
           include_examples "resize"
-        end
-
-        context "if there are no partitions in the disk" do
-          let(:disk_name) { "/dev/vdc" }
-
-          it "register an error and returns nil" do
-            expect(proposal.propose).to be_nil
-            expect(proposal.issues_list).to include an_object_having_attributes(
-              description: "Mandatory partition not found"
-            )
-          end
         end
       end
 

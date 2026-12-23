@@ -22,7 +22,6 @@
 require "agama/storage/proposal_strategies/base"
 require "agama/storage/proposal_settings"
 require "agama/storage/proposal_settings_reader"
-require "agama/storage/bootloader_config_solver"
 
 module Agama
   module Storage
@@ -122,7 +121,6 @@ module Agama
         # configured in YaST to never use that kind of bootloaders. The plan is to re-evaluate the
         # changes needed in Y2Storage::BootRequirementsChecker in the short future.
         def disable_bls_bootloader
-          BootloaderConfigSolver.new(product_config).solve(@bootloader_config)
           value = @bootloader_config.type == Y2Storage::BootloaderType::GRUB2 ? "1" : "0"
           ENV["YAST_NO_BLS_BOOT"] = value
           # Avoiding problems with cached values
