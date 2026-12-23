@@ -10,7 +10,7 @@ dir="$1"
 exit_code="$2"
 file="$3"
 
-n=$(cat "$dir/count" 2>/dev/null || echo 0)
+n=$(cat "$dir/count" 2> /dev/null || echo 0)
 echo $((n + 1)) > "$dir/count"
 [ -f "$dir/content$n" ] && cat "$dir/content$n" > "$file"
 cp "$file" "$dir/seen$n"
