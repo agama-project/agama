@@ -68,6 +68,7 @@ dependencies = [
  "futures-util",
  "gettext-rs",
  "home",
+ "httpmock",
  "i18n-format",
  "inquire",
  "ratatui",

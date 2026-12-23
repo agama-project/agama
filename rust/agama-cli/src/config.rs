@@ -279,7 +279,7 @@ pub async fn run(sub_matches: &ArgMatches, opts: GlobalOpts) -> anyhow::Result<(
             let editor = editor
                 .or_else(|| std::env::var("EDITOR").ok())
                 .unwrap_or(DEFAULT_EDITOR.to_string());
-            edit(&http_client, &initial, &editor).await?;
+            edit(&http_client, &initial, &editor, confirm_retry).await?;
             monitor_progress(http_client, ws).await?;
         }
         _ => {}
@@ -447,7 +447,16 @@ async fn from_json_or_jsonnet(
 /// * `http_client`: for updating the configuration with the edited text
 /// * `initial`: initial content of the file.
 /// * `editor`: editor command.
-async fn edit(http_client: &BaseHTTPClient, initial: &str, editor: &str) -> anyhow::Result<()> {
+/// * `retry`: function that decides whether to retry after an error.
+async fn edit<R>(
+    http_client: &BaseHTTPClient,
+    initial: &str,
+    editor: &str,
+    retry: R,
+) -> anyhow::Result<()>
+where
+    R: FnMut(&anyhow::Error) -> bool,
+{
     let mut file = Builder::new()
         .prefix("agama-config-")
         .suffix(".json")
@@ -460,7 +469,7 @@ async fn edit(http_client: &BaseHTTPClient, initial: &str, editor: &str) -> anyh
         file.path(),
         editor,
         |content| apply_config(http_client, content),
-        confirm_retry,
+        retry,
     )
     .await;
     finish_edit(file, result)
@@ -585,132 +594,139 @@ mod tests {
         format!("{} {} {}", script.display(), dir.display(), exit_code)
     }
 
-    #[test]
-    fn test_finish_edit_removes_file_on_success() {
-        let file = new_file("{}");
-        let path = file.path().to_path_buf();
-        assert!(finish_edit(file, Ok(())).is_ok());
-        assert!(!path.exists());
+    fn api_client(server: &httpmock::MockServer) -> BaseHTTPClient {
+        BaseHTTPClient::new(server.base_url()).unwrap()
     }
 
-    fn new_file(content: &str) -> NamedTempFile {
-        let mut file = Builder::new()
-            .suffix(".json")
-            .permissions(std::fs::Permissions::from_mode(0o600))
-            .tempfile()
-            .unwrap();
-        write!(file, "{}", content).unwrap();
-        file
-    }
-
-    #[tokio::test]
-    async fn test_edit_loop_retries_with_saved_content() {
-        let dir = tempfile::tempdir().unwrap();
-        let editor = fake_editor(dir.path(), &["{ invalid", "{}"], 0);
-        let mut attempts = 0;
-        let file = new_file("{}");
-        let result = edit_loop(
-            file.path(),
-            &editor,
-            |content: String| {
-                attempts += 1;
-                async move {
-                    serde_json::from_str::<serde_json::Value>(&content)?;
-                    Ok(())
-                }
-            },
-            |_| true,
-        )
-        .await;
-        assert!(result.is_ok());
-        assert_eq!(attempts, 2);
-        // The second run of the editor sees the invalid content from the first one.
-        let seen = std::fs::read_to_string(dir.path().join("seen1")).unwrap();
-        assert_eq!(seen, "{}");
-        let first = std::fs::read_to_string(dir.path().join("seen0")).unwrap();
-        assert_eq!(first, "{ invalid");
-    }
-
-    #[tokio::test]
-    async fn test_edit_loop_reopens_with_invalid_content() {
-        let dir = tempfile::tempdir().unwrap();
-        // The second invocation has no content file, so the file is left untouched.
-        let editor = fake_editor(dir.path(), &["{ invalid"], 0);
-        let mut retries = 0;
-        let file = new_file("{}");
-        let _ = edit_loop(
-            file.path(),
-            &editor,
-            |content: String| async move {
-                serde_json::from_str::<serde_json::Value>(&content)?;
-                Ok(())
-            },
-            |_| {
-                retries += 1;
-                retries < 2
-            },
-        )
-        .await;
-        let seen = std::fs::read_to_string(dir.path().join("seen1")).unwrap();
-        assert_eq!(seen, "{ invalid");
-    }
-
-    #[tokio::test]
-    async fn test_edit_loop_keeps_private_file_on_quit() {
-        let dir = tempfile::tempdir().unwrap();
-        let editor = fake_editor(dir.path(), &["{ invalid"], 0);
-        let file = new_file("{}");
-        let result = edit_loop(
-            file.path(),
-            &editor,
-            |_| async { Err(anyhow!("boom")) },
-            |_| false,
-        )
-        .await;
-        let error = finish_edit(file, result).unwrap_err();
-        let message = format!("{:#}", error);
-        let path = message
+    /// Extracts the path of the saved file from the error message.
+    fn saved_path(error: &anyhow::Error) -> String {
+        format!("{:#}", error)
             .split_whitespace()
             .map(|w| w.trim_end_matches('.'))
             .find(|w| w.contains("/") && w.ends_with(".json"))
-            .unwrap();
-        let metadata = std::fs::metadata(path).unwrap();
+            .unwrap()
+            .to_string()
+    }
+
+    #[tokio::test]
+    async fn test_edit_applies_the_content() {
+        let server = httpmock::MockServer::start();
+        let mock = server.mock(|when, then| {
+            when.method(httpmock::Method::PATCH)
+                .path("/config")
+                .body_includes("\"hostname\"");
+            then.status(204);
+        });
+        let dir = tempfile::tempdir().unwrap();
+        let editor = fake_editor(dir.path(), &[r#"{"hostname": "test"}"#], 0);
+
+        let result = edit(&api_client(&server), "{}", &editor, |_| false).await;
+
+        assert!(result.is_ok());
+        mock.assert();
+        // The temporary file is removed.
+        let path = std::fs::read_to_string(dir.path().join("path0")).unwrap();
+        assert!(!std::path::Path::new(path.trim()).exists());
+    }
+
+    #[tokio::test]
+    async fn test_edit_keeps_the_content_if_the_server_fails() {
+        let server = httpmock::MockServer::start();
+        let mock = server.mock(|when, then| {
+            when.method(httpmock::Method::PATCH).path("/config");
+            then.status(400)
+                .header("content-type", "application/json")
+                .body(r#"{"title": "Invalid configuration", "status": 400}"#);
+        });
+        let dir = tempfile::tempdir().unwrap();
+        let editor = fake_editor(dir.path(), &[r#"{"hostname": "test"}"#], 0);
+
+        let error = edit(&api_client(&server), "{}", &editor, |_| false)
+            .await
+            .unwrap_err();
+
+        mock.assert();
+        let path = saved_path(&error);
+        let metadata = std::fs::metadata(&path).unwrap();
         assert_eq!(metadata.permissions().mode() & 0o777, 0o600);
-        assert_eq!(std::fs::read_to_string(path).unwrap(), "{ invalid");
+        assert_eq!(
+            std::fs::read_to_string(&path).unwrap(),
+            r#"{"hostname": "test"}"#
+        );
         std::fs::remove_file(path).unwrap();
     }
 
     #[tokio::test]
-    async fn test_edit_loop_editor_error_does_not_apply_nor_retry() {
+    async fn test_edit_does_not_send_invalid_json() {
+        let server = httpmock::MockServer::start();
+        let mock = server.mock(|when, then| {
+            when.method(httpmock::Method::PATCH).path("/config");
+            then.status(204);
+        });
         let dir = tempfile::tempdir().unwrap();
-        let editor = fake_editor(dir.path(), &["{}"], 1);
-        let mut applied = false;
-        let mut asked = false;
-        let file = new_file("{}");
-        let result = edit_loop(
-            file.path(),
-            &editor,
-            |_| {
-                applied = true;
-                async { Ok(()) }
-            },
-            |_| {
-                asked = true;
-                true
-            },
-        )
+        let editor = fake_editor(dir.path(), &["{ invalid"], 0);
+
+        let error = edit(&api_client(&server), "{}", &editor, |_| false)
+            .await
+            .unwrap_err();
+
+        mock.assert_calls(0);
+        let path = saved_path(&error);
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "{ invalid");
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[tokio::test]
+    async fn test_edit_retries_after_an_error() {
+        let server = httpmock::MockServer::start();
+        let mock = server.mock(|when, then| {
+            when.method(httpmock::Method::PATCH).path("/config");
+            then.status(204);
+        });
+        let dir = tempfile::tempdir().unwrap();
+        let editor = fake_editor(dir.path(), &["{ invalid", r#"{"hostname": "test"}"#], 0);
+
+        let mut retried = false;
+        let result = edit(&api_client(&server), "{}", &editor, |_| {
+            retried = true;
+            true
+        })
         .await;
-        assert!(!applied);
+
+        assert!(result.is_ok());
+        assert!(retried);
+        mock.assert_calls(1);
+        // The second editor run starts with the invalid content saved by the first one.
+        let before = std::fs::read_to_string(dir.path().join("before1")).unwrap();
+        assert_eq!(before, "{ invalid");
+    }
+
+    #[tokio::test]
+    async fn test_edit_editor_error() {
+        let server = httpmock::MockServer::start();
+        let mock = server.mock(|when, then| {
+            when.method(httpmock::Method::PATCH).path("/config");
+            then.status(204);
+        });
+        let dir = tempfile::tempdir().unwrap();
+        let editor = fake_editor(dir.path(), &[r#"{"hostname": "test"}"#], 1);
+
+        let mut asked = false;
+        let error = edit(&api_client(&server), "{}", &editor, |_| {
+            asked = true;
+            true
+        })
+        .await
+        .unwrap_err();
+
+        // The changes are neither applied nor retried, but they are not lost.
+        mock.assert_calls(0);
         assert!(!asked);
-        // The content is kept even though the failure is not about applying it.
-        let error = finish_edit(file, result).unwrap_err();
-        let message = format!("{:#}", error);
-        let path = message
-            .split_whitespace()
-            .map(|w| w.trim_end_matches('.'))
-            .find(|w| w.contains("/") && w.ends_with(".json"))
-            .unwrap();
-        assert!(std::path::Path::new(path).exists());
+        let path = saved_path(&error);
+        assert_eq!(
+            std::fs::read_to_string(&path).unwrap(),
+            r#"{"hostname": "test"}"#
+        );
         std::fs::remove_file(path).unwrap();
     }
 }
