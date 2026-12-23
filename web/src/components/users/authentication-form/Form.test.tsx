@@ -262,7 +262,7 @@ describe("AuthenticationForm", () => {
       const { user } = installerRender(<AuthenticationForm />);
 
       const rootGroup = screen.getByRole("group", { name: "Root account" });
-      const passwordInput = within(rootGroup).getByLabelText("Password");
+      const passwordInput = within(rootGroup).getByLabelText("Password", { selector: "input" });
       const confirmationInput = within(rootGroup).getByLabelText("Password confirmation");
 
       await user.clear(passwordInput);

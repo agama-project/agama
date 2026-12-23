@@ -140,7 +140,7 @@ describe("ProductRegistrationForm", () => {
 
   it("allows registering using a custom server", async () => {
     const { user } = installerRender(<ProductRegistrationForm />);
-    const registrationServerButton = screen.getByRole("button", { name: "Registration server" });
+    const registrationServerButton = screen.getByRole("button", { name: /^Registration server/ });
     await user.click(registrationServerButton);
     const customServer = screen.getByRole("option", { name: /^Custom/ });
     await user.click(customServer);
@@ -179,7 +179,7 @@ describe("ProductRegistrationForm", () => {
     it("shows an error when no server URL is provided", async () => {
       const { user } = installerRender(<ProductRegistrationForm />);
       const registrationServerButton = screen.getByRole("button", {
-        name: "Registration server",
+        name: /^Registration server/,
       });
       await user.click(registrationServerButton);
       const customServer = screen.getByRole("option", { name: /^Custom/ });
@@ -194,7 +194,7 @@ describe("ProductRegistrationForm", () => {
     it("allows providing an optional registration code", async () => {
       const { user } = installerRender(<ProductRegistrationForm />);
       const registrationServerButton = screen.getByRole("button", {
-        name: "Registration server",
+        name: /^Registration server/,
       });
       await user.click(registrationServerButton);
       const customServer = screen.getByRole("option", { name: /^Custom/ });
