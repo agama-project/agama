@@ -29,7 +29,7 @@ mod builder;
 mod client;
 mod dbus;
 mod error;
-mod model;
+pub(crate) mod model;
 mod proxies;
 mod streams;
 mod watcher;
