@@ -24,14 +24,32 @@ module Y2Storage
   module Filesystems
     # This class represents the version of a NFS device
     class NfsVersion
+      include Yast::I18n
       extend Yast::I18n
       include Yast2::Equatable
 
       textdomain "storage"
 
-      KNOWN_VERSIONS = ["any", "3", "4", "4.1", "4.2"].freeze
+      # Properties for each NFS version
+      VERSIONS = {
+        "any" => {
+          name: N_("Any")
+        },
+        "3"   => {
+          name: N_("NFSv3")
+        },
+        "4"   => {
+          name: N_("NFSv4")
+        },
+        "4.1" => {
+          name: N_("NFSv4.1")
+        },
+        "4.2" => {
+          name: N_("NFSv4.2")
+        }
+      }.freeze
 
-      private_constant :KNOWN_VERSIONS
+      private_constant :VERSIONS
 
       # Version value
       #
@@ -44,7 +62,7 @@ module Y2Storage
       #
       # @return [Array<NfsVersion>]
       def self.all
-        @all ||= KNOWN_VERSIONS.map { |v| new(v) }
+        @all ||= VERSIONS.keys.map { |v| new(v) }
       end
 
       # Find a version by the given value
@@ -57,12 +75,17 @@ module Y2Storage
         all.find { |v| v.value == value }
       end
 
-      # Name of the version
+      # Name of the version, translated for display
       #
       # @return [String]
       def name
-        any? ? "Any" : "NFSv#{value}"
+        textdomain "storage"
+
+        _(VERSIONS[value][:name])
       end
+
+      alias_method :to_human_string, :name
+      alias_method :label, :name
 
       # Whether the version represents any version
       #
