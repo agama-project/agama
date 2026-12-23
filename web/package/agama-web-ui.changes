@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 23 16:21:55 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Name the menu items that have a description by their title, and
+  tell screen reader users why the storage add device item is
+  unavailable (gh#agama-project/agama#4417).
+
+-------------------------------------------------------------------
 Tue Dec 15 20:40:34 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Name the logical volume and its volume group when telling where
