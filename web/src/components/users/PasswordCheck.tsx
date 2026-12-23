@@ -20,15 +20,27 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import SmallWarning from "~/components/core/SmallWarning";
 import { passwordCheck } from "~/api";
+import { useAnnounce } from "~/context/announcer";
 import { _, TranslatedString } from "~/i18n";
 
 const MINIMAL_SCORE = 50;
 
+/** How long the typing has to stop, in milliseconds, before the warning is announced. */
+const ANNOUNCE_DELAY = 500;
+
+/**
+ * Warns when a password is not valid or is weak.
+ *
+ * Screen reader users hear the warning once they stop typing, and only when it
+ * changes: each key would interrupt it.
+ */
 const PasswordCheck = ({ password }: { password: string }) => {
   const [error, setError] = useState<TranslatedString | undefined>();
+  const announced = useRef<TranslatedString | undefined>();
+  const announce = useAnnounce();
 
   useEffect(() => {
     if (!password) return;
@@ -44,13 +56,21 @@ const PasswordCheck = ({ password }: { password: string }) => {
     });
   }, [password]);
 
+  useEffect(() => {
+    if (!error) announced.current = undefined;
+    if (!error || error === announced.current) return;
+
+    const timer = setTimeout(() => {
+      announced.current = error;
+      announce(error);
+    }, ANNOUNCE_DELAY);
+
+    return () => clearTimeout(timer);
+  }, [password, error, announce]);
+
   if (!error) return;
 
-  return (
-    <div aria-live="polite">
-      <SmallWarning text={error} />
-    </div>
-  );
+  return <SmallWarning text={error} />;
 };
 
 export default PasswordCheck;
