@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 23 11:46:32 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let screen readers hear the password warning, and do not show an
+  outdated one (gh#agama-project/agama#4441).
+
+-------------------------------------------------------------------
 Wed Dec 23 09:41:20 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Let screen readers hear the announcements: they were hidden by a
