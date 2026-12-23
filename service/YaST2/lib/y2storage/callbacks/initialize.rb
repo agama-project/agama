@@ -43,9 +43,14 @@ module Y2Storage
       # Callback to ask the user whether to retry or abort when the storage lock
       # cannot be acquired.
       #
+      # Note: Uses Yast2::Popup which only helps if the AutoYaST converter
+      # monkey-patches it; during standard Agama execution no question is
+      # raised and Ruby crashes if storage is locked.
+      #
       # @return [Boolean] true if the user decides to retry.
       def retry?
-        log.info "Storage subsystem is locked by process #{locker_pid}, asking to user whether to retry"
+        log.info "Storage subsystem is locked by process #{locker_pid}, " \
+                 "asking to user whether to retry"
 
         headline = _("Accessing the Storage Subsystem Failed")
 
