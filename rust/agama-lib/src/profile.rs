@@ -199,7 +199,10 @@ impl ProfileValidator {
 
     /// Creates a [`ProfileValidator`] directly from an in-memory JSON schema value.
     pub fn from_value(schema: &serde_json::Value) -> Result<Self, ProfileError> {
-        let validator = jsonschema::validator_for(schema).expect("A valid schema");
+        let validator = jsonschema::options()
+            .should_validate_formats(true)
+            .build(schema)
+            .expect("A valid schema");
         Ok(Self { validator })
     }
 
