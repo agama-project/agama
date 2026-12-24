@@ -26,6 +26,9 @@ use regex::Regex;
 
 use super::{Error, TransferResult};
 
+/// Directory where the temporary mount points are created.
+pub(crate) const MOUNT_BASE_PATH: &str = "/run/agama";
+
 /// Represents a file system from the underlying system.
 ///
 /// It only includes the elements that are relevant for the transfer API.
@@ -39,11 +42,6 @@ pub struct FileSystem {
 }
 
 impl FileSystem {
-    /// Whether the file system was mounted.
-    pub fn is_mounted(&self) -> bool {
-        self.mount_point.is_some()
-    }
-
     /// Kernel name of the block device containing the file system.
     pub fn device(&self) -> String {
         format!("/dev/{}", self.block_device)
@@ -51,7 +49,12 @@ impl FileSystem {
 
     /// Mounts the file system and runs the given function.
     ///
-    /// It does not try to mount the file system if it is already mounted.
+    /// It does not try to mount the file system if it is already mounted. Otherwise, it
+    /// mounts the file system in a unique temporary directory, so a leftover mount or a
+    /// concurrent transfer cannot interfere. The file system is unmounted afterwards.
+    ///
+    /// If the file system cannot be unmounted, the temporary directory is kept, because removing
+    /// it could delete the content of the file system.
     ///
     /// * `func`: function to run. It receives the mount point.
     ///
@@ -61,19 +64,25 @@ impl FileSystem {
     where
         F: FnOnce(&Path) -> TransferResult<()>,
     {
-        const DEFAULT_MOUNT_PATH: &str = "/run/agama/mount";
-        let default_mount_point = PathBuf::from(DEFAULT_MOUNT_PATH);
-        let mount_point = self.mount_point.clone().unwrap_or(default_mount_point);
-
-        if !self.is_mounted() {
-            self.mount(&mount_point)?;
-        }
-        let result = func(&mount_point);
-        if !self.is_mounted() {
-            self.umount(&mount_point)?;
+        if let Some(mount_point) = &self.mount_point {
+            return func(mount_point);
         }
 
-        result
+        std::fs::create_dir_all(MOUNT_BASE_PATH)?;
+        let mount_point = tempfile::Builder::new()
+            .prefix("mount-")
+            .tempdir_in(MOUNT_BASE_PATH)?;
+
+        self.mount(mount_point.path())?;
+        let result = func(mount_point.path());
+        let umount_result = self.umount(mount_point.path());
+        if umount_result.is_err() {
+            let _ = mount_point.keep();
+        }
+
+        // Report the error of the function first, if any.
+        result?;
+        umount_result
     }
 
     /// Whether the file system can be mounted.
@@ -106,9 +115,12 @@ impl FileSystem {
 
     /// Umounts file system from the given mount point.
     fn umount(&self, mount_point: &Path) -> TransferResult<()> {
-        Command::new("umount")
+        let output = Command::new("umount")
             .arg(mount_point.display().to_string())
             .output()?;
+        if !output.status.success() {
+            return Err(Error::FileSystemUmount(self.device()));
+        }
         Ok(())
     }
 }

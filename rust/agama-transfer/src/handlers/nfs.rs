@@ -26,10 +26,7 @@ use std::{
 use percent_encoding::percent_decode_str;
 use url::Url;
 
-use crate::{Error, TransferResult};
-
-/// Directory where the temporary mount points are created.
-const MOUNT_BASE_PATH: &str = "/run/agama";
+use crate::{file_systems::MOUNT_BASE_PATH, Error, TransferResult};
 
 /// Mount options to try, in order (the same ones used by YaST).
 const MOUNT_OPTIONS: [&str; 2] = ["ro,noatime,nolock", "ro,noatime,vers=4"];
