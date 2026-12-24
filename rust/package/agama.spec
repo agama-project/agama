@@ -76,6 +76,8 @@ Requires:       agama-yast
 Requires:       agama-common
 # required for importing SSL certificates
 Requires:       ca-certificates
+# required for NFS transfers (mount.nfs)
+Requires:       nfs-client
 %ifarch s390x
 # s390 specific frame title that is read from readvalues from s390-tools
 # needed also for tests, so build require it

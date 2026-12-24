@@ -450,6 +450,7 @@ name = "agama-transfer"
 version = "0.1.0"
 dependencies = [
  "curl",
+ "percent-encoding",
  "regex",
  "tempfile",
  "thiserror 2.0.18",

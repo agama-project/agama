@@ -25,9 +25,9 @@
 //! installer](https://github.com/yast/yast-installation/blob/master/doc/url.md) for further
 //! information.
 //!
-//! This API supports the following URLs from YaST: `device:`, `usb:`, `label:`, ! `hd:`, `dvd:` and
-//! `cd:`. The support for well-known URLs (e.g., `file:`, `http:`, `https:`, ! `ftp:`, `nfs:`,
-//!  etc.) is implemented using CURL.
+//! This API supports the following URLs from YaST: `device:`, `usb:`, `label:`, `hd:`, `dvd:`,
+//! `cd:` and `nfs:`. The support for well-known URLs (e.g., `file:`, `http:`, `https:`, `ftp:`,
+//! etc.) is implemented using CURL.
 //!
 //! ## SSL
 //!
@@ -51,7 +51,7 @@ mod file_finder;
 mod file_systems;
 mod handlers;
 
-use handlers::{DeviceHandler, GenericHandler, HdHandler, LabelHandler};
+use handlers::{DeviceHandler, GenericHandler, HdHandler, LabelHandler, NfsHandler};
 
 #[derive(thiserror::Error, Debug)]
 pub enum Error {
@@ -69,6 +69,10 @@ pub enum Error {
     FileSystemMount(String),
     #[error("Missing file path '{0}'")]
     MissingPath(Url),
+    #[error("Could not unmount the file system {0}")]
+    FileSystemUmount(String),
+    #[error("Missing host '{0}'")]
+    MissingHost(Url),
     #[error("Missing device '{0}'")]
     MissingDevice(Url),
     #[error("Missing file system label '{0}'")]
@@ -91,6 +95,7 @@ impl Transfer {
             "device" | "usb" => DeviceHandler::default().get(url, out_fd),
             "label" => LabelHandler::default().get(url, out_fd),
             "cd" | "dvd" | "hd" => HdHandler::default().get(url, out_fd),
+            "nfs" => NfsHandler::default().get(url, out_fd),
             _ => GenericHandler::default().get(url, out_fd, insecure),
         }
     }

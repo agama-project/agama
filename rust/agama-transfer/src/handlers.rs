@@ -19,7 +19,9 @@
 // find current contact information at www.suse.com.
 
 mod generic;
+mod nfs;
 mod yast;
 
 pub use generic::GenericHandler;
+pub use nfs::NfsHandler;
 pub use yast::{DeviceHandler, HdHandler, LabelHandler};
