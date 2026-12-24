@@ -21,17 +21,31 @@
  */
 
 import React from "react";
-import { Flex, Icon } from "@patternfly/react-core";
+import { Flex, FlexItem, Icon } from "@patternfly/react-core";
 import PFWarningIcon from "@patternfly/react-icons/dist/esm/icons/exclamation-triangle-icon";
-import { TranslatedString } from "~/i18n";
 
-export default function SmallWarning({ text }: { text: TranslatedString }) {
+/**
+ * A compact warning with an icon and a bold text.
+ *
+ * The text can also contain elements, e.g. a link built with `<Interpolate>`.
+ */
+export default function SmallWarning({ text }: { text: React.ReactNode }) {
   return (
-    <Flex alignItems={{ default: "alignItemsCenter" }} gap={{ default: "gapXs" }}>
-      <Icon status="warning">
-        <PFWarningIcon />
-      </Icon>
-      <strong>{text}</strong>
+    // do not wrap, otherwise a long text is moved below the icon instead of
+    // being wrapped next to it
+    <Flex
+      alignItems={{ default: "alignItemsFlexStart" }}
+      gap={{ default: "gapXs" }}
+      flexWrap={{ default: "nowrap" }}
+    >
+      <FlexItem>
+        <Icon status="warning">
+          <PFWarningIcon />
+        </Icon>
+      </FlexItem>
+      <FlexItem>
+        <strong>{text}</strong>
+      </FlexItem>
     </Flex>
   );
 }
