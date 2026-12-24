@@ -3,7 +3,8 @@ Thu Dec 24 10:00:00 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
 
 - Add support for nfs:// URLs in "agama download" and in the other
   places where a URL can be used, like YaST did. Add nfs-client
-  as a dependency.
+  as a dependency. Mount the file systems used by the transfers
+  in unique temporary directories (jsc#PED-16097).
 
 -------------------------------------------------------------------
 Wed Dec 23 13:30:37 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
