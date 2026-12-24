@@ -15,8 +15,6 @@ require "installation/finish_client"
 require "yast2/execute"
 
 Yast.import "Arch"
-Yast.import "Misc"
-Yast.import "Mode"
 
 module Bootloader
   # Finish client for bootloader configuration
@@ -29,18 +27,6 @@ module Bootloader
       super
     end
 
-    def steps
-      3
-    end
-
-    def title
-      _("Saving bootloader configuration...")
-    end
-
-    def modes
-      [:installation, :live_installation, :update, :autoinst]
-    end
-
     def write
       # message after first round of packet installation
       # now the installed system is run and more packages installed
@@ -49,8 +35,6 @@ module Bootloader
       set_boot_msg
 
       bl_current = ::Bootloader::BootloaderFactory.current
-      # we do nothing in upgrade unless we have to change bootloader
-      return true if Yast::Mode.update && !bl_current.read? && !bl_current.proposed?
 
       # we do not manage bootloader, so relax :)
       return true if bl_current.name == "none"
@@ -95,19 +79,13 @@ module Bootloader
       # Tell the firmware/hypervisor to re-IPL (reboot) from the /boot/zipl bootmap on the next
       # boot - matters for s390 guests (LPAR/z/VM) so the newly-installed system actually boots.
       # See the DEVIATION FROM UPSTREAM note at the top of this file.
-      if Yast::Arch.s390
-        begin
-          Yast::Execute.on_target!("chreipl", "node", "/boot/zipl")
-        rescue Cheetah::ExecutionFailed => e
-          raise CommandError.new(_("Failed to configure reipl:"), e)
-        end
-      end
+      return unless Yast::Arch.s390
 
-      # Final message after all packages from CD1 are installed
-      # and we're ready to start (boot into) the installed system
-      # Message that will be displayed along with information
-      # how the boot loader was installed
-      Yast::Misc.boot_msg = _("The system will reboot now...")
+      begin
+        Yast::Execute.on_target!("chreipl", "node", "/boot/zipl")
+      rescue Cheetah::ExecutionFailed => e
+        raise CommandError.new(_("Failed to configure reipl:"), e)
+      end
     end
   end
 end

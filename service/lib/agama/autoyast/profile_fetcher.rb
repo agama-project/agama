@@ -20,6 +20,7 @@
 # find current contact information at www.suse.com.
 
 require "yast"
+require "autoinstall/script_runner"
 require "agama/autoyast/pre_script"
 require "y2storage/storage_manager"
 require "agama/autoyast/storage_manager"
@@ -174,7 +175,6 @@ module Agama
 
       def import_yast
         Yast.import "AutoinstConfig"
-        Yast.import "AutoinstScripts"
         Yast.import "Profile"
         Yast.import "ProfileLocation"
         require "agama/autoyast/report_patching"

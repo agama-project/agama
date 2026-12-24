@@ -124,6 +124,12 @@ describe Y2Storage::Filesystems::NfsVersion do
     it "returns 'NFSv4.2' for version 4.2" do
       expect(described_class.find_by_value("4.2").name).to eq("NFSv4.2")
     end
+
+    it "is aliased as #to_human_string and #label" do
+      version = described_class.find_by_value("any")
+      expect(version.to_human_string).to eq("Any")
+      expect(version.label).to eq("Any")
+    end
   end
 
   describe "#any?" do

@@ -26,12 +26,6 @@ require "y2storage/proposal_settings"
 require "y2storage/with_security_policies"
 require "y2storage/storage_manager"
 
-# This 'import' is necessary to load the control file (/etc/YaST/control.xml)
-# when running in an installed system. During installation, this module
-# is imported by WorkflowManager.
-Yast.import "ProductControl"
-Yast.import "Mode"
-
 module Y2Storage
   # Class to check whether a setup (devicegraph) fulfills the storage requirements
   #
@@ -158,8 +152,6 @@ module Y2Storage
     #
     # @return [Array<Y2Security::SecurityPolicies::Rule>]
     def security_policy_failing_rules
-      return [] unless Yast::Mode.installation
-
       failing_rules = with_security_policies do
         policies_manager = Y2Security::SecurityPolicies::Manager.instance
         target_config = Y2Security::SecurityPolicies::TargetConfig.new.tap do |config|

@@ -34,14 +34,15 @@ describe Y2Storage::Callbacks::Initialize do
 
   describe "#retry?" do
     it "displays the lock error message" do
-      expect(Yast::Report).to receive(:yesno_popup) do |message|
+      expect(Yast2::Popup).to receive(:show) do |message|
         expect(message).to match(/storage subsystem is locked/)
+        :yes
       end
       subject.retry?
     end
 
     it "asks the user whether to retry and returns the answer" do
-      allow(Yast::Report).to receive(:yesno_popup).and_return(true, true, false)
+      allow(Yast2::Popup).to receive(:show).and_return(:yes, :yes, :no)
       expect(subject.retry?).to eq(true)
       expect(subject.retry?).to eq(true)
       expect(subject.retry?).to eq(false)

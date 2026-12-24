@@ -2,12 +2,10 @@
 
 require "yast"
 require "y2storage"
-require "bootloader/bootloader_factory"
 require "bootloader/sysconfig"
 require "yast2/execute"
 
 Yast.import "Arch"
-Yast.import "BootStorage"
 
 module Bootloader
   # Provide system and architecture dependent information

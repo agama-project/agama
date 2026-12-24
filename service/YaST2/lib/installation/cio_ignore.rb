@@ -73,7 +73,6 @@ module Installation
 
     USABLE_WORKFLOWS = [
       :installation,
-      :live_installation,
       :autoinst
     ].freeze
 
@@ -98,9 +97,7 @@ module Installation
         {
           "steps" => 1,
           # progress step title
-          "title" => _(
-            "Blacklisting Devices..."
-          ),
+          "title" => "Blacklisting Devices...",
           "when"  => usable ? USABLE_WORKFLOWS : []
         }
 

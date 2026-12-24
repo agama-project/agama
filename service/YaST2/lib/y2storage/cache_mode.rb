@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # Copyright (c) [2018] SUSE LLC
 #
 # All Rights Reserved.
@@ -25,32 +27,7 @@ module Y2Storage
   # This is a wrapper for the Storage::CacheMode enum
   class CacheMode
     include StorageEnumWrapper
-    include Yast::I18n
-    extend Yast::I18n
 
     wrap_enum "CacheMode"
-
-    TRANSLATIONS = {
-      # TRANSLATORS: operation mode for cache. If you are not sure how to translate keep it as it is.
-      writethrough: N_("Writethrough"),
-      # TRANSLATORS: operation mode for cache. If you are not sure how to translate keep it as it is.
-      writeback:    N_("Writeback"),
-      # TRANSLATORS: operation mode for cache. If you are not sure how to translate keep it as it is.
-      writearound:  N_("Writearound"),
-      # TRANSLATORS: operation mode for cache. If you are not sure how to translate keep it as it is.
-      none:         N_("None")
-    }
-    private_constant :TRANSLATIONS
-
-    # Returns human readable representation of enum which is already translated.
-    # @return [String]
-    # @raise [RuntimeError] when called on enum value for which translation is not yet defined.
-    def to_human_string
-      textdomain "storage"
-
-      string = TRANSLATIONS[to_sym] or raise "Unhandled Cache mode value '#{inspect}'"
-
-      _(string)
-    end
   end
 end

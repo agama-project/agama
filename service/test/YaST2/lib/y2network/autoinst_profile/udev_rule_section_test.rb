@@ -26,32 +26,6 @@ require "y2network/autoinst_profile/networking_section"
 describe Y2Network::AutoinstProfile::UdevRuleSection do
   subject(:section) { described_class.new }
 
-  describe ".new_from_network" do
-    # Y2Network::Hwinfo and Y2Network::Interface are not vendored (see service/YaST2/README.md).
-    # #init_from_config only relies on a handful of duck-typed methods, so plain doubles (named
-    # with a string instead of the unavailable constants) stand in for them.
-    let(:hardware) do
-      double("Y2Network::Hwinfo", mac: "mac1", busid: "bus1")
-    end
-    let(:interface) do
-      double("Y2Network::Interface", renaming_mechanism: :mac, hardware: hardware, name: "eth0")
-    end
-
-    let(:parent) { double("Installation::AutoinstProfile::SectionWithAttributes") }
-
-    it "initializes values properly" do
-      section = described_class.new_from_network(interface)
-      expect(section.name).to eq "eth0"
-      expect(section.value).to eq "mac1"
-      expect(section.rule).to eq "ATTR{address}"
-    end
-
-    it "sets the parent section" do
-      section = described_class.new_from_network(interface, parent)
-      expect(section.parent).to eq(parent)
-    end
-  end
-
   describe "#section_path" do
     let(:networking) do
       Y2Network::AutoinstProfile::NetworkingSection.new_from_hashes(

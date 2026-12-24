@@ -25,47 +25,19 @@ module Yast
       @installInf2Url = nil
     end
 
-    # Hide Password
-    # @param [String] url original URL
-    # @return [String] new URL with hidden password
-    def HidePassword(url)
-      Builtins.y2warning(
-        "InstURL::HidePassword() is obsoleted, use URL::HidePassword() instead"
-      )
-      URL.HidePassword(url)
-    end
-
-    # check if SSL certificate check is enabled (default) or explicitely disabled by user
-    #
-    # This used to read the "ssl_verify" option from /etc/install.inf (written by linuxrc), which
-    # does not exist in Agama at all (no classic linuxrc boot stage) - so this is always enabled.
-    def SSLVerificationEnabled
-      true
-    end
-
     # Convert install.inf to a URL useable by the package manager
     #
     # Return an empty string if no repository URL has been defined.
     #
-    # @param [String] extra_dir append path to original URL
+    # @param [String] _extra_dir append path to original URL
     # @return [String] new repository URL
-    def installInf2Url(extra_dir = "")
+    def installInf2Url(_extra_dir = "")
       return @installInf2Url unless @installInf2Url.nil?
 
-      # This used to read the "ZyppRepoURL" option from /etc/install.inf (written by linuxrc),
-      # which does not exist in Agama at all (no classic linuxrc boot stage) - so this is always
-      # nil here, and the fallback repository branch below is always taken.
-      @installInf2Url = nil
-
-      if @installInf2Url.to_s.empty?
-        # If possible, use the fallback repository containing only products information
-        log.info "No install URL specified through ZyppRepoURL"
-        @installInf2Url = fallback_repo? ? fallback_repo_url.to_s : ""
-      else
-        # The URL is parsed/built only if needed to avoid potential problems with corner cases.
-        @installInf2Url = add_extra_dir_to_url(@installInf2Url, extra_dir) unless extra_dir.empty?
-        @installInf2Url = add_ssl_verify_no_to_url(@installInf2Url) unless SSLVerificationEnabled()
-      end
+      # In Agama there is no linuxrc /etc/install.inf ZyppRepoURL, so use the
+      # fallback repository containing products information if present.
+      log.info "No install URL specified through ZyppRepoURL"
+      @installInf2Url = fallback_repo? ? fallback_repo_url.to_s : ""
 
       # escape spaces otherwise it would be invalid and rejected by libzypp
       @installInf2Url.gsub!(" ", "%20")
@@ -96,36 +68,6 @@ module Yast
       ::File.exist?(FALLBACK_REPO_PATH)
     end
 
-  private
-
-    # Helper method to add extra_dir to a given URL
-    #
-    # @param url       [String] URL
-    # @param extra_dir [String] Path to add
-    # @return [String] URL with the added path
-    def add_extra_dir_to_url(url, extra_dir)
-      parts = URL.Parse(url)
-      parts["path"] = File.join(parts["path"], extra_dir)
-      URL.Build(parts)
-    end
-
-    # Helper method to add ssl_verify parameter if needed
-    #
-    # Only applicable if scheme is 'https'.
-    #
-    # @param url       [String] URL
-    # @return [String] URL (with ssl_verify set to 'no' if needed)
-    def add_ssl_verify_no_to_url(url)
-      parts = URL.Parse(url)
-      return url if !parts["scheme"].casecmp("https").zero?
-
-      log.warn "Disabling certificate check for the installation repository"
-      parts["query"] << "&" unless parts["query"].empty?
-      parts["query"] << "ssl_verify=no"
-      URL.Build(parts)
-    end
-
-    publish function: :HidePassword, type: "string (string)"
     publish function: :installInf2Url, type: "string (string)"
   end
 

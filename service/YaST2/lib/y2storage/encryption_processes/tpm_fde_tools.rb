@@ -23,8 +23,6 @@ require "y2storage/encryption_type"
 require "y2storage/encryption_processes/fde_tools"
 require "y2storage/encryption_processes/fde_tools_config"
 
-Yast.import "Mode"
-
 module Y2Storage
   module EncryptionProcesses
     # Encryption process that allow to setup device unlocking via the TPM2 chip
@@ -115,8 +113,6 @@ module Y2Storage
       #
       # @param device [Encryption] encryption that has just been created in the system
       def post_commit(device)
-        return unless Yast::Mode.installation
-
         self.class.devices ||= []
         self.class.devices << device
       end

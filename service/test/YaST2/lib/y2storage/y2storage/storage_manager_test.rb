@@ -99,59 +99,28 @@ describe Y2Storage::StorageManager do
 
     context "if the storage instance is already created" do
       before do
-        described_class.create_instance(environment)
+        described_class.create_instance(environment: environment)
       end
 
       let(:environment) do
-        Storage::Environment.new(read_only, Storage::ProbeMode_NONE, Storage::TargetMode_DIRECT)
+        Storage::Environment.new(false, Storage::ProbeMode_NONE, Storage::TargetMode_DIRECT)
       end
 
-      context "and it can be reused for the requested access mode" do
-        let(:read_only) { false }
+      it "does not modify the current storage instance" do
+        initial_instance = described_class.instance
+        described_class.setup
 
-        let(:mode) { :ro }
-
-        it "does not modify the current storage instance" do
-          initial_instance = described_class.instance
-          described_class.setup(mode: mode)
-
-          expect(described_class.instance).to equal(initial_instance)
-        end
-
-        it "returns true" do
-          expect(described_class.setup(mode: mode)).to eq(true)
-        end
+        expect(described_class.instance).to equal(initial_instance)
       end
 
-      context "and it cannot be reused for the requested access mode" do
-        let(:read_only) { true }
-
-        let(:mode) { :rw }
-
-        before do
-          # To properly test it, the environment should be created with another
-          # probe mode, but for that, root privileges are required. So, here we
-          # simply mock #test_instance?
-          allow(described_class).to receive(:test_instance?).and_return(false)
-        end
-
-        it "raises an error" do
-          expect { described_class.setup(mode: mode) }.to raise_error(Y2Storage::AccessModeError)
-        end
+      it "returns true" do
+        expect(described_class.setup).to eq(true)
       end
     end
   end
 
   describe ".instance" do
-    before do
-      allow(Yast::Mode).to receive(:installation).and_return(installation)
-    end
-
-    subject { described_class.instance(mode: mode) }
-
-    let(:installation) { false }
-
-    let(:mode) { :ro }
+    subject { described_class.instance }
 
     context "if the storage instance is not created yet" do
       before do
@@ -164,52 +133,12 @@ describe Y2Storage::StorageManager do
           allow_any_instance_of(Y2Storage::Configuration).to receive(:default_mount_by=)
         end
 
-        shared_examples "creates read-only instance" do
-          it "creates a new read-only storage instance" do
-            expect(Storage::Storage).to receive(:new) do |environment|
-              expect(environment.read_only?).to eq(true)
-            end
-
-            subject
-          end
-        end
-
-        shared_examples "creates read-write instance" do
-          it "creates a new read-write storage instance" do
-            expect(Storage::Storage).to receive(:new) do |environment|
-              expect(environment.read_only?).to eq(false)
-            end
-
-            subject
-          end
-        end
-
-        context "and no specific access mode is requested" do
-          let(:mode) { nil }
-
-          context "and it is running during installation" do
-            let(:installation) { true }
-
-            include_examples "creates read-write instance"
+        it "creates a new storage instance" do
+          expect(Storage::Storage).to receive(:new) do |environment|
+            expect(environment.read_only?).to eq(false)
           end
 
-          context "and it is not running during installation" do
-            let(:installation) { false }
-
-            include_examples "creates read-only instance"
-          end
-        end
-
-        context "and read-only mode is requested" do
-          let(:mode) { :ro }
-
-          include_examples "creates read-only instance"
-        end
-
-        context "and read-write mode is requested" do
-          let(:mode) { :rw }
-
-          include_examples "creates read-write instance"
+          subject
         end
       end
 
@@ -235,72 +164,21 @@ describe Y2Storage::StorageManager do
 
     context "if the storage instance is already created" do
       before do
-        described_class.create_instance(environment)
+        described_class.create_instance(environment: environment)
       end
 
       let(:environment) do
-        Storage::Environment.new(read_only, Storage::ProbeMode_NONE, Storage::TargetMode_DIRECT)
+        Storage::Environment.new(false, Storage::ProbeMode_NONE, Storage::TargetMode_DIRECT)
       end
 
-      let(:read_only) { true }
-
-      shared_examples "get current instance" do
-        it "returns the current storage instance" do
-          initial_instance = described_class.instance
-          expect(subject).to equal(initial_instance)
-        end
+      it "returns the current storage instance" do
+        initial_instance = described_class.instance
+        expect(subject).to equal(initial_instance)
       end
 
       it "does not try to create a new storage instance" do
         expect(Storage::Storage).to_not receive(:new)
         subject
-      end
-
-      context "and no specific access mode is requested" do
-        let(:mode) { nil }
-
-        include_examples "get current instance"
-      end
-
-      context "and read-only access mode is requested" do
-        let(:mode) { :ro }
-
-        context "and the current instance is read-only" do
-          let(:read_only) { true }
-
-          include_examples "get current instance"
-        end
-
-        context "and the current instance is read-write" do
-          let(:read_only) { false }
-
-          include_examples "get current instance"
-        end
-      end
-
-      context "and read-write access mode is requested" do
-        let(:mode) { :rw }
-
-        before do
-          # To properly test it, the environment should be created with another
-          # probe mode, but for that, root privileges are required. So, here we
-          # simply mock #test_instance?
-          allow(described_class).to receive(:test_instance?).and_return(false)
-        end
-
-        context "and the current instance is read-only" do
-          let(:read_only) { true }
-
-          it "raises an error" do
-            expect { subject }.to raise_error(Y2Storage::Error)
-          end
-        end
-
-        context "and the current instance is read-write" do
-          let(:read_only) { false }
-
-          include_examples "get current instance"
-        end
       end
     end
 
@@ -1012,23 +890,16 @@ describe Y2Storage::StorageManager do
   end
 
   describe "#activate" do
-    it "starts libstorage-ng activation using the default callbacks" do
-      expect(manager.storage).to receive(:activate).with(Y2Storage::Callbacks::Activate)
-      manager.activate
-    end
+    let(:callbacks) { double("callbacks", issues: Y2Issues::List.new) }
 
-    context "when callbacks are given" do
-      let(:custom_callbacks) { Y2Storage::Callbacks::Activate.new }
-
-      it "starts libstorage-ng activation using given callbacks" do
-        expect(manager.storage).to receive(:activate).with(custom_callbacks)
-        manager.activate(custom_callbacks)
-      end
+    it "starts libstorage-ng activation using given callbacks" do
+      expect(manager.storage).to receive(:activate).with(callbacks)
+      manager.activate(callbacks)
     end
 
     it "returns true if everything goes fine" do
       expect(manager.storage).to receive(:activate)
-      expect(manager.activate).to eq true
+      expect(manager.activate(callbacks)).to eq true
     end
 
     context "if libstorage-ng fails and the user decides to abort" do
@@ -1037,7 +908,7 @@ describe Y2Storage::StorageManager do
       end
 
       it "returns false" do
-        expect(manager.activate).to eq false
+        expect(manager.activate(callbacks)).to eq false
       end
     end
   end
@@ -1085,7 +956,7 @@ describe Y2Storage::StorageManager do
     subject { described_class.instance }
 
     before do
-      described_class.create_instance(environment)
+      described_class.create_instance(environment: environment)
     end
 
     let(:environment) do

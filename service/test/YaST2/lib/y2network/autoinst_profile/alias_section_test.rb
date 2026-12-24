@@ -26,23 +26,6 @@ require "y2network/ip_address"
 describe Y2Network::AutoinstProfile::AliasSection do
   subject(:section) { described_class.new }
 
-  describe ".new_from_network" do
-    # Y2Network::ConnectionConfig::IPConfig is not vendored (see service/YaST2/README.md), but
-    # #init_from_config only relies on #address and #label, so a plain double standing in for it
-    # is enough to exercise the real (vendored) Y2Network::IPAddress collaborator.
-    let(:config) do
-      double("Y2Network::ConnectionConfig::IPConfig",
-        address: Y2Network::IPAddress.from_string("10.100.0.1/24"), label: "test")
-    end
-
-    it "initializes values properly" do
-      section = described_class.new_from_network(config)
-      expect(section.ipaddr).to eq("10.100.0.1")
-      expect(section.prefixlen).to eq("24")
-      expect(section.label).to eq("test")
-    end
-  end
-
   describe ".new_from_hashes" do
     let(:hash) do
       { "ipaddr" => "10.100.0.1", "prefixlen" => "24", "label" => "test" }

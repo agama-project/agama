@@ -44,6 +44,10 @@ module Yast2
         # use deep instrospection
         []
       end
+
+      def ==(other)
+        other.class == self.class && other.value == value
+      end
     end
 
     # Class methods for the mixin

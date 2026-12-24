@@ -43,39 +43,12 @@ module Y2Storage
       # - `:name` for human string
       # - `:stability` to rate how stable is the corresponding name
       PROPERTIES = {
-        device: {
-          name:      N_("Device Name"),
-          stability: 1
-        },
-        path:   {
-          name:      N_("Device Path"),
-          stability: 2
-        },
-        id:     {
-          name:      N_("Device ID"),
-          stability: 3
-        },
-        label:  {
-          name:      N_("Volume Label"),
-          stability: 4
-        },
-        uuid:   {
-          name:      N_("UUID"),
-          stability: 5
-        }
+        device: { stability: 1 },
+        path:   { stability: 2 },
+        id:     { stability: 3 },
+        label:  { stability: 4 },
+        uuid:   { stability: 5 }
       }.freeze
-
-      # Human readable text for a mount by
-      #
-      # @note A default value is returned in case there is no a name
-      #   defined for the mount by type. The value is translated.
-      #
-      # @return [String]
-      def to_human_string
-        textdomain "storage"
-
-        name.nil? ? to_s : _(name)
-      end
 
       # Full path of the udev by-* link for this type, given a value of the
       # referenced attribute

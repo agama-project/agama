@@ -84,7 +84,7 @@ module Installation
 
     # @return [String] a title used to display to the user what is happening.
     def title
-      raise NotImplementedError, "Calling abstract method 'title'"
+      ""
     end
 
     # Adapt the metadata for inst_finish API

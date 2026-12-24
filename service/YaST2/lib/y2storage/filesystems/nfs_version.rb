@@ -24,6 +24,7 @@ module Y2Storage
   module Filesystems
     # This class represents the version of a NFS device
     class NfsVersion
+      include Yast::I18n
       extend Yast::I18n
       include Yast2::Equatable
 
@@ -74,12 +75,17 @@ module Y2Storage
         all.find { |v| v.value == value }
       end
 
-      # Name of the version
+      # Name of the version, translated for display
       #
       # @return [String]
       def name
-        VERSIONS[value][:name]
+        textdomain "storage"
+
+        _(VERSIONS[value][:name])
       end
+
+      alias_method :to_human_string, :name
+      alias_method :label, :name
 
       # Whether the version represents any version
       #

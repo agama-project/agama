@@ -19,10 +19,9 @@
 
 require "yast"
 require "yast/i18n"
+require "yast2/popup"
 
-Yast.import "Report"
 Yast.import "Mode"
-Yast.import "Label"
 
 module Y2Storage
   module Callbacks
@@ -44,16 +43,21 @@ module Y2Storage
       # Callback to ask the user whether to retry or abort when the storage lock
       # cannot be acquired.
       #
+      # Note: Uses Yast2::Popup which only helps if the AutoYaST converter
+      # monkey-patches it; during standard Agama execution no question is
+      # raised and Ruby crashes if storage is locked.
+      #
       # @return [Boolean] true if the user decides to retry.
       def retry?
-        log.info "Storage subsystem is locked by process #{locker_pid}, asking to user whether to retry"
+        log.info "Storage subsystem is locked by process #{locker_pid}, " \
+                 "asking to user whether to retry"
 
         headline = _("Accessing the Storage Subsystem Failed")
 
-        answer = Yast::Report.yesno_popup(message,
+        answer = Yast2::Popup.show(message,
           headline: headline,
-          buttons:  buttons,
-          focus:    focus_button)
+          buttons:  :yes_no,
+          focus:    focus_button) == :yes
 
         log.info "User answer: #{answer}"
 
@@ -103,27 +107,6 @@ module Y2Storage
             "Would you like to abort or try again?"
           )
         end
-      end
-
-      # Label for the retry button displayed by {#retry?}
-      #
-      # @return [String]
-      def retry_button_label
-        Yast::Label.RetryButton
-      end
-
-      # Label for the abort button displayed by {#retry?}
-      #
-      # @return [String]
-      def abort_button_label
-        Yast::Mode.installation ? Yast::Label.AbortInstallationButton : Yast::Label.AbortButton
-      end
-
-      # Buttons to retry or abort
-      #
-      # @return [Hash<Symbol, String>]
-      def buttons
-        { yes: retry_button_label, no: abort_button_label }
       end
 
       # Button with focus by default

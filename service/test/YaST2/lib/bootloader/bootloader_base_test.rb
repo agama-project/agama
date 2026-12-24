@@ -9,21 +9,10 @@ describe Bootloader::BootloaderBase do
   include_context "yast2-bootloader test setup"
 
   describe "#prepare" do
-    let(:initial_sysconfig) { double(Bootloader::Sysconfig, write: nil) }
     let(:new_sysconfig) { double(Bootloader::Sysconfig, write: nil) }
-    let(:bootloader) { "funny_bootloader" }
-    let(:normal_mode) { false }
 
     before do
-      allow(Yast::Mode).to receive(:normal).and_return(normal_mode)
-
       allow(Bootloader::Sysconfig).to receive(:new).and_return(new_sysconfig)
-      allow(Bootloader::Sysconfig).to receive(:from_system).and_return(initial_sysconfig)
-
-      allow(Yast::Package).to receive(:InstallAll)
-
-      allow(Yast2::Popup).to receive(:show).and_return(true)
-
       subject.define_singleton_method(:name) { "funny_bootloader" }
     end
 
@@ -35,51 +24,8 @@ describe Bootloader::BootloaderBase do
       subject.prepare
     end
 
-    context "when is not Mode.normal" do
-      it "returns true" do
-        expect(subject.prepare).to eq(true)
-      end
-    end
-
-    context "when is Mode.normal" do
-      let(:normal_mode) { true }
-
-      it "tries to install required packages" do
-        expect(Yast::Package).to receive(:InstallAll).with(["dracut", "kexec-tools"])
-
-        subject.prepare
-      end
-
-      context "and the user accepts the installation" do
-        before do
-          allow(Yast::Package).to receive(:InstallAll).with(["dracut", "kexec-tools"])
-            .and_return(true)
-        end
-
-        it "returns true" do
-          expect(subject.prepare).to eq(true)
-        end
-
-        it "does not rollback the sysconfig" do
-          expect(initial_sysconfig).to_not receive(:write)
-        end
-      end
-
-      context "and the user does not accept the installation" do
-        before do
-          allow(Yast::Package).to receive(:InstallAll).with(["kexec-tools"]).and_return(false)
-        end
-
-        it "restores the initial sysconfig" do
-          expect(initial_sysconfig).to receive(:write)
-
-          subject.prepare
-        end
-
-        it "returns false" do
-          expect(subject.prepare).to eq(false)
-        end
-      end
+    it "returns true" do
+      expect(subject.prepare).to eq(true)
     end
   end
 
@@ -103,31 +49,9 @@ describe Bootloader::BootloaderBase do
     end
   end
 
-  describe "#summary" do
-    it "returns empty string" do
-      expect(subject.summary).to eq([])
-    end
-  end
-
   describe "#packages" do
-    context "live-installation" do
-      before do
-        allow(Yast::Mode).to receive(:live_installation).and_return(true)
-      end
-
-      it "returns package list with dracut" do
-        expect(subject.packages).to eq(["dracut"])
-      end
-    end
-
-    context "not a live installation" do
-      before do
-        allow(Yast::Mode).to receive(:live_installation).and_return(false)
-      end
-
-      it "returns list containing kexec-tools package" do
-        expect(subject.packages).to include("kexec-tools")
-      end
+    it "returns list containing dracut and kexec-tools packages" do
+      expect(subject.packages).to include("dracut", "kexec-tools")
     end
   end
 

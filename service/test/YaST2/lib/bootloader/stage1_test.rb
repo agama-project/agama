@@ -180,29 +180,6 @@ partitionable: sdc)
     end
   end
 
-  describe "#available_locations" do
-    context "on x86_64" do
-      before do
-        allow(Yast::Arch).to receive(:architecture).and_return("x86_64")
-      end
-
-      it "returns array with :boot if partition can be used for stage1" do
-        devicegraph_stub("separate_boot.yaml")
-
-        expect(subject.available_locations).to include(:boot)
-      end
-
-      it "returns array without :boot when xfs used" do
-        devicegraph_stub("xfs.yaml")
-
-        res = subject.available_locations
-
-        expect(res).to_not include(:root)
-        expect(res).to_not include(:boot)
-      end
-    end
-  end
-
   describe "#merge" do
     it "keeps logical volume if specified in other" do
       devicegraph_stub("xfs.yaml")

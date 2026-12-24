@@ -65,38 +65,6 @@ module Y2Network
       # @!attribute router
       #   @return [String] IUCV router/user
 
-      # Clones a network s390 connection config into an AutoYaST s390 device section
-      #
-      # @param connection_config [Y2Network::ConnectionConfig] Network connection config
-      # @param parent [SectionWithAttributes,nil] Parent section
-      # @return [S390DeviceSection]
-      def self.new_from_network(connection_config, parent = nil)
-        result = new(parent)
-        result.init_from_config(connection_config)
-        result
-      end
-
-      # Method used by {.new_from_network} to populate the attributes when cloning a network s390
-      # device
-      #
-      # @param config [Y2Network::ConnectionConfig]
-      # @return [Boolean]
-      def init_from_config(config)
-        @type = config.type.short_name
-        case config
-        when ConnectionConfig::Qeth
-          @chanids = config.device_id
-          @layer2 = config.layer2
-        when ConnectionConfig::Ctc
-          @chanids = config.device_id
-          @protocol = config.protocol
-        when ConnectionConfig::Lcs
-          @chanids = config.device_id
-        end
-
-        true
-      end
-
       # Method used by {.new_from_hashes} to populate the attributes when importing a profile
       #
       # @param hash [Hash] see {.new_from_hashes}
