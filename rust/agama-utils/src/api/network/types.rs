@@ -667,14 +667,6 @@ impl FromStr for Status {
     }
 }
 
-impl TryFrom<&str> for Status {
-    type Error = InvalidStatus;
-
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
-        value.parse()
-    }
-}
-
 /// Bond mode
 #[derive(Serialize, Deserialize, Debug, Default, PartialEq, Eq, Clone, Copy, JsonSchema)]
 pub enum BondMode {
@@ -731,14 +723,6 @@ impl FromStr for BondMode {
             "balance-alb" => Ok(BondMode::BalanceALB),
             _ => Err(InvalidBondMode(value.to_string())),
         }
-    }
-}
-
-impl TryFrom<&str> for BondMode {
-    type Error = InvalidBondMode;
-
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
-        value.parse()
     }
 }
 impl TryFrom<u8> for BondMode {

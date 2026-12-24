@@ -133,7 +133,7 @@ pub fn stacked_connections() -> Vec<Connection> {
     bond0.interface = Some("bond0".to_string());
     bond0.config = ConnectionConfig::Bond(BondConfig {
         mode: BondMode::LACP,
-        options: BondOptions::try_from("miimon=100 lacp_rate=fast").unwrap(),
+        options: "miimon=100 lacp_rate=fast".parse::<BondOptions>().unwrap(),
     });
 
     let mut br0 = Connection::new("br0".to_string(), DeviceType::Bridge);

@@ -1171,11 +1171,12 @@ impl TryFrom<WirelessSettings> for WirelessConfig {
 
     fn try_from(settings: WirelessSettings) -> Result<Self, Self::Error> {
         let ssid = SSID(settings.ssid.as_bytes().into());
-        let mode = WirelessMode::try_from(settings.mode.as_str())?;
-        let security = SecurityProtocol::try_from(settings.security.as_str())?;
+        let mode = settings.mode.as_str().parse::<WirelessMode>()?;
+        let security = settings.security.as_str().parse::<SecurityProtocol>()?;
         let band = if let Some(band) = &settings.band {
             Some(
-                WirelessBand::try_from(band.as_str())
+                band.as_str()
+                    .parse::<WirelessBand>()
                     .map_err(|_| NetworkStateError::InvalidWirelessBand(band.to_string()))?,
             )
         } else {
@@ -1296,14 +1297,6 @@ impl FromStr for WirelessMode {
     }
 }
 
-impl TryFrom<&str> for WirelessMode {
-    type Error = NetworkStateError;
-
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
-        value.parse()
-    }
-}
-
 impl fmt::Display for WirelessMode {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let name = match &self {
@@ -1360,14 +1353,6 @@ impl FromStr for SecurityProtocol {
                 value.to_string(),
             )),
         }
-    }
-}
-
-impl TryFrom<&str> for SecurityProtocol {
-    type Error = NetworkStateError;
-
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
-        value.parse()
     }
 }
 
@@ -1545,14 +1530,6 @@ impl FromStr for WEPAuthAlg {
     }
 }
 
-impl TryFrom<&str> for WEPAuthAlg {
-    type Error = NetworkStateError;
-
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
-        value.parse()
-    }
-}
-
 impl fmt::Display for WEPAuthAlg {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let name = match &self {
@@ -1593,14 +1570,6 @@ impl FromStr for WirelessBand {
     }
 }
 
-impl TryFrom<&str> for WirelessBand {
-    type Error = NetworkStateError;
-
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
-        value.parse()
-    }
-}
-
 #[derive(Debug, Default, Clone, PartialEq, Deserialize, Serialize, JsonSchema)]
 pub struct BondOptions(pub HashMap<String, String>);
 
@@ -1619,14 +1588,6 @@ impl FromStr for BondOptions {
         }
 
         Ok(BondOptions(options))
-    }
-}
-
-impl TryFrom<&str> for BondOptions {
-    type Error = NetworkStateError;
-
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
-        value.parse()
     }
 }
 
@@ -1901,11 +1862,14 @@ impl TryFrom<BondCommon> for BondConfig {
     type Error = NetworkStateError;
 
     fn try_from(settings: BondCommon) -> Result<Self, Self::Error> {
-        let mode = BondMode::try_from(settings.mode.as_str())
+        let mode = settings
+            .mode
+            .as_str()
+            .parse::<BondMode>()
             .map_err(|_| NetworkStateError::InvalidBondMode(settings.mode))?;
         let mut options = BondOptions::default();
         if let Some(setting_options) = settings.options {
-            options = BondOptions::try_from(setting_options.as_str())?;
+            options = setting_options.as_str().parse::<BondOptions>()?;
         }
 
         Ok(BondConfig { mode, options })

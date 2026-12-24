@@ -119,11 +119,3 @@ impl FromStr for LanguageTag {
         })
     }
 }
-
-impl TryFrom<&str> for LanguageTag {
-    type Error = InvalidLanguageCode;
-
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
-        value.parse()
-    }
-}
