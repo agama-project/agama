@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 24 18:20:52 UTC 2026 - and910805 <83979247+and910805@users.noreply.github.com>
+
+- Fix reading the Open vSwitch connections from NetworkManager: the
+  RSTP and STP settings of a bridge, the ports with a VLAN tag and
+  the regular devices (e.g. ethernet) attached to a port
+  (gh#agama-project/agama#4194).
+
+-------------------------------------------------------------------
 Wed Dec 23 13:30:37 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
 
 - "agama config edit" does not lose the edited content on errors:

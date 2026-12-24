@@ -267,8 +267,12 @@ pub fn connection_from_dbus(conn: OwnedNestedHash) -> Result<Connection, NmError
     }
 
     if let Some(ovs_interface) = ovs_interface_from_dbus(&conn)? {
-        connection.config = ConnectionConfig::OvsInterface(ovs_interface);
-        return Ok(connection);
+        // NetworkManager adds an ovs-interface section of type "system" to any regular device
+        // (e.g. an ethernet card) attached to an ovs-port. The connection keeps its own type.
+        if ovs_interface.interface_type != OvsInterfaceType::System {
+            connection.config = ConnectionConfig::OvsInterface(ovs_interface);
+            return Ok(connection);
+        }
     }
 
     if conn.contains_key(DUMMY_KEY) {
@@ -955,16 +959,17 @@ fn ovs_bridge_from_dbus(conn: &OwnedNestedHash) -> Result<Option<OvsBridgeConfig
 
     Ok(Some(OvsBridgeConfig {
         mcast_snooping_enable: get_optional_property::<bool>(ovs_bridge, "mcast-snooping-enable")?,
-        rstp_enable: get_optional_property::<bool>(ovs_bridge, "srtp-enable")?,
-        stp_enable: get_optional_property::<bool>(ovs_bridge, "stp")?,
+        rstp_enable: get_optional_property::<bool>(ovs_bridge, "rstp-enable")?,
+        stp_enable: get_optional_property::<bool>(ovs_bridge, "stp-enable")?,
     }))
 }
 
 fn ovs_port_config_to_dbus(config: &OvsPortConfig) -> HashMap<&str, zvariant::Value<'_>> {
     let mut port_config: HashMap<&str, zvariant::Value> = HashMap::new();
 
-    if let Some(tag) = &config.tag {
-        port_config.insert("tag", tag.into());
+    if let Some(tag) = config.tag {
+        // NetworkManager defines the tag as uint32.
+        port_config.insert("tag", u32::from(tag).into());
     }
 
     port_config
@@ -975,9 +980,12 @@ fn ovs_port_from_dbus(conn: &OwnedNestedHash) -> Result<Option<OvsPortConfig>, N
         return Ok(None);
     };
 
-    Ok(Some(OvsPortConfig {
-        tag: get_optional_property(ovs_port, "tag")?,
-    }))
+    let tag = get_optional_property::<u32>(ovs_port, "tag")?
+        .map(u16::try_from)
+        .transpose()
+        .map_err(|_| NmError::InvalidDBUSValue("tag".to_string()))?;
+
+    Ok(Some(OvsPortConfig { tag }))
 }
 
 fn ovs_interface_config_to_dbus(config: &OvsInterfaceConfig) -> HashMap<&str, zvariant::Value<'_>> {
@@ -1708,15 +1716,15 @@ fn is_empty_value(value: &zvariant::Value) -> bool {
 #[cfg(test)]
 mod test {
     use super::{
-        connection_from_dbus, connection_to_dbus, merge_dbus_connections, vlan_config_to_dbus,
-        NestedHash, OwnedNestedHash,
+        connection_from_dbus, connection_to_dbus, merge_dbus_connections, to_owned_hash,
+        vlan_config_to_dbus, NestedHash, OwnedNestedHash,
     };
     use crate::{
         model::*,
         nm::{
             dbus::{
-                BOND_KEY, BRIDGE_KEY, BRIDGE_PORT_KEY, ETHERNET_KEY, INFINIBAND_KEY, VLAN_KEY,
-                WIRELESS_KEY, WIRELESS_SECURITY_KEY,
+                BOND_KEY, BRIDGE_KEY, BRIDGE_PORT_KEY, DUMMY_KEY, ETHERNET_KEY, INFINIBAND_KEY,
+                OVS_INTERFACE, OVS_PORT, VLAN_KEY, WIRELESS_KEY, WIRELESS_SECURITY_KEY,
             },
             error::NmError,
         },
@@ -3010,6 +3018,200 @@ mod test {
         );
         assert!(!eth_dbus.contains_key("ipv4"));
         assert!(!eth_dbus.contains_key("ipv6"));
+    }
+
+    /// Converts the connection to D-Bus and reads the result back.
+    fn round_trip(
+        conn: &Connection,
+        controller: Option<&Connection>,
+    ) -> anyhow::Result<Connection> {
+        let conn_dbus =
+            connection_to_dbus(conn, controller, semver::Version::parse("1.50.0").unwrap());
+        let mut owned = OwnedNestedHash::new();
+        for (key, section) in &conn_dbus {
+            owned.insert(key.to_string(), to_owned_hash(section)?);
+        }
+        // The UUID is not written, but NetworkManager always reports it.
+        let (key, uuid) = hi("uuid", conn.uuid.to_string())?;
+        owned.get_mut("connection").unwrap().insert(key, uuid);
+
+        Ok(connection_from_dbus(owned)?)
+    }
+
+    #[test]
+    fn test_ovs_bridge_round_trip() -> anyhow::Result<()> {
+        // Use different values to make sure that the properties are not mixed up.
+        let configs = [
+            (Some(true), Some(true), Some(false)),
+            (Some(false), Some(false), Some(true)),
+            (None, None, None),
+        ];
+
+        for (mcast_snooping_enable, rstp_enable, stp_enable) in configs {
+            let mut bridge = build_base_connection();
+            bridge.config = ConnectionConfig::OvsBridge(OvsBridgeConfig {
+                mcast_snooping_enable,
+                rstp_enable,
+                stp_enable,
+            });
+
+            assert_eq!(round_trip(&bridge, None)?.config, bridge.config);
+        }
+
+        Ok(())
+    }
+
+    #[test]
+    fn test_ovs_port_round_trip() -> anyhow::Result<()> {
+        let mut bridge = build_base_connection();
+        bridge.config = ConnectionConfig::OvsBridge(OvsBridgeConfig::default());
+
+        for tag in [None, Some(0), Some(4095)] {
+            let mut port = build_base_connection();
+            port.config = ConnectionConfig::OvsPort(OvsPortConfig { tag });
+
+            assert_eq!(round_trip(&port, Some(&bridge))?.config, port.config);
+        }
+
+        Ok(())
+    }
+
+    #[test]
+    fn test_ovs_port_tag_is_uint32() -> anyhow::Result<()> {
+        let mut port = build_base_connection();
+        port.config = ConnectionConfig::OvsPort(OvsPortConfig { tag: Some(100) });
+        let port_dbus = connection_to_dbus(&port, None, semver::Version::parse("1.50.0").unwrap());
+        assert_eq!(
+            port_dbus.get(OVS_PORT).unwrap().get("tag"),
+            Some(&Value::from(100_u32))
+        );
+
+        let from_dbus = |tag: u32| -> anyhow::Result<_> {
+            let uuid = Uuid::new_v4().to_string();
+            Ok(connection_from_dbus(HashMap::from([
+                (
+                    "connection".to_string(),
+                    HashMap::from([hi("id", "port0")?, hi("uuid", uuid)?]),
+                ),
+                (OVS_PORT.to_string(), HashMap::from([hi("tag", tag)?])),
+            ])))
+        };
+        assert_eq!(from_dbus(100)??.config, port.config);
+        assert!(matches!(
+            from_dbus(65536)?,
+            Err(NmError::InvalidDBUSValue(_))
+        ));
+
+        Ok(())
+    }
+
+    #[test]
+    fn test_ovs_interface_round_trip() -> anyhow::Result<()> {
+        let mut port = build_base_connection();
+        port.config = ConnectionConfig::OvsPort(OvsPortConfig::default());
+
+        for interface_type in [
+            OvsInterfaceType::Internal,
+            OvsInterfaceType::Patch,
+            OvsInterfaceType::Dpdk,
+        ] {
+            let mut interface = build_base_connection();
+            interface.config =
+                ConnectionConfig::OvsInterface(OvsInterfaceConfig { interface_type });
+
+            assert_eq!(
+                round_trip(&interface, Some(&port))?.config,
+                interface.config
+            );
+        }
+
+        Ok(())
+    }
+
+    #[test]
+    fn test_connection_from_dbus_ovs_internal_interface_with_ethernet_settings(
+    ) -> anyhow::Result<()> {
+        // An internal interface can have an ethernet section too, e.g. to set the MAC address.
+        let uuid = Uuid::new_v4().to_string();
+        let connection = connection_from_dbus(HashMap::from([
+            (
+                "connection".to_string(),
+                HashMap::from([
+                    hi("id", "ovs0")?,
+                    hi("uuid", uuid)?,
+                    hi("type", OVS_INTERFACE)?,
+                ]),
+            ),
+            (ETHERNET_KEY.to_string(), build_ethernet_section_from_dbus()),
+            (
+                OVS_INTERFACE.to_string(),
+                HashMap::from([hi("type", "internal")?]),
+            ),
+        ]))?;
+
+        assert_eq!(
+            connection.config,
+            ConnectionConfig::OvsInterface(OvsInterfaceConfig {
+                interface_type: OvsInterfaceType::Internal,
+            })
+        );
+
+        Ok(())
+    }
+
+    #[test]
+    fn test_system_port_of_an_ovs_port_keeps_its_type() -> anyhow::Result<()> {
+        let mut ovs_port = build_base_connection();
+        ovs_port.config = ConnectionConfig::OvsPort(OvsPortConfig::default());
+
+        for (key, config) in [
+            (ETHERNET_KEY, ConnectionConfig::Ethernet),
+            (DUMMY_KEY, ConnectionConfig::Dummy),
+        ] {
+            let uuid = Uuid::new_v4().to_string();
+            // NetworkManager adds the ovs-interface section to the ports of an ovs-port.
+            let original = || -> anyhow::Result<OwnedNestedHash> {
+                Ok(HashMap::from([
+                    (
+                        "connection".to_string(),
+                        HashMap::from([
+                            hi("id", "port0")?,
+                            hi("uuid", uuid.as_str())?,
+                            hi("type", key)?,
+                            hi("port-type", OVS_PORT)?,
+                        ]),
+                    ),
+                    (key.to_string(), HashMap::new()),
+                    (
+                        OVS_INTERFACE.to_string(),
+                        HashMap::from([hi("type", "system")?]),
+                    ),
+                ]))
+            };
+
+            let connection = connection_from_dbus(original()?)?;
+            assert_eq!(connection.config, config);
+
+            let updated = connection_to_dbus(
+                &connection,
+                Some(&ovs_port),
+                semver::Version::parse("1.50.0").unwrap(),
+            );
+            let original = original()?;
+            let merged = merge_dbus_connections(&original, &updated)?;
+            let connection_dbus = merged.get("connection").unwrap();
+            assert_eq!(connection_dbus.get("type"), Some(&Value::from(key)));
+            assert_eq!(
+                connection_dbus.get("port-type"),
+                Some(&Value::from(OVS_PORT))
+            );
+            assert_eq!(
+                merged.get(OVS_INTERFACE).unwrap().get("type"),
+                Some(&Value::from("system"))
+            );
+        }
+
+        Ok(())
     }
 
     #[test]
