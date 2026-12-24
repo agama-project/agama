@@ -264,7 +264,7 @@ export default function Icon({
   className,
   style,
   ...otherProps
-}: IconProps): JSX.Element | null {
+}: IconProps): React.JSX.Element | null {
   // NOTE: Reaching this is unlikely, but let's be safe.
   if (!name || !icons[name]) {
     console.error(`Icon '${name}' not found.`);

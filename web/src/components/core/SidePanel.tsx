@@ -281,13 +281,7 @@ export default function SidePanel({
           </DrawerPanelContent>
         }
       >
-        <DrawerContentBody
-          // @ts-expect-error: React 18 types have no `inert`, which the DOM
-          // takes as an empty string.
-          inert={isOpen ? "" : undefined}
-        >
-          {page}
-        </DrawerContentBody>
+        <DrawerContentBody inert={isOpen}>{page}</DrawerContentBody>
       </DrawerContent>
     </Drawer>
   );

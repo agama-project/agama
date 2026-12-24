@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Thu Dec 24 12:19:41 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Upgrade React to version 19 (gh#agama-project/agama#4436).
+
+-------------------------------------------------------------------
 Wed Dec 23 16:21:55 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Name the menu items that have a description by their title, and

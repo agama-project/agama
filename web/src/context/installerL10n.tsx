@@ -215,9 +215,9 @@ function InstallerL10nProvider({
   // Setting the key forces to reload the children when the language changes
   // (see https://react.dev/learn/preserving-and-resetting-state).
   return (
-    <L10nContext.Provider key={language} value={value}>
+    <L10nContext key={language} value={value}>
       {children}
-    </L10nContext.Provider>
+    </L10nContext>
   );
 }
 

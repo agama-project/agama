@@ -48,7 +48,7 @@ function rowValue(row: OptionRow): string {
 
 type OptionListProps = {
   /** Element the list hangs from and takes its widest measure from. */
-  triggerRef: React.RefObject<HTMLElement>;
+  triggerRef: React.RefObject<HTMLElement | null>;
   /** Whether the list is on screen. */
   isOpen: boolean;
   /** The rows to show, in order. */

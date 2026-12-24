@@ -65,7 +65,7 @@ type UseComboboxKeyboardReturn = {
   /** Function to programmatically open or close the menu. */
   setIsOpen: (isOpen: boolean) => void;
   /** Ref to attach to the PatternFly component (forwards to underlying Menu). */
-  menuRef: React.RefObject<HTMLDivElement>;
+  menuRef: React.RefObject<HTMLDivElement | null>;
   /**
    * Merges PatternFly's toggle ref with the hook's internal focus restoration ref.
    *
