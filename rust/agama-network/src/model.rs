@@ -680,8 +680,8 @@ impl Connection {
     /// `ovs-port` have none.
     ///
     /// A `system` interface is a regular device (e.g. an ethernet card) attached to an `ovs-port`,
-    /// so it is a regular port too. NetworkManager adds an `ovs-interface` section to it, which
-    /// is why it can be read as an [`ConnectionConfig::OvsInterface`].
+    /// so it is a regular port too. NetworkManager adds an `ovs-interface` section to it, but the
+    /// connection keeps its own type (e.g. [`ConnectionConfig::Ethernet`]).
     pub fn keeps_ip_config_as_port(&self) -> bool {
         matches!(
             &self.config,
