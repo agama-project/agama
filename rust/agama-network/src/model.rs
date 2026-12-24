@@ -1281,10 +1281,10 @@ pub enum WirelessMode {
     Mesh = 4,
 }
 
-impl TryFrom<&str> for WirelessMode {
-    type Error = NetworkStateError;
+impl FromStr for WirelessMode {
+    type Err = NetworkStateError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "unknown" => Ok(WirelessMode::Unknown),
             "adhoc" => Ok(WirelessMode::AdHoc),
@@ -1293,6 +1293,14 @@ impl TryFrom<&str> for WirelessMode {
             "mesh" => Ok(WirelessMode::Mesh),
             _ => Err(NetworkStateError::InvalidWirelessMode(value.to_string())),
         }
+    }
+}
+
+impl TryFrom<&str> for WirelessMode {
+    type Error = NetworkStateError;
+
+    fn try_from(value: &str) -> Result<Self, Self::Error> {
+        value.parse()
     }
 }
 
@@ -1336,10 +1344,10 @@ impl fmt::Display for SecurityProtocol {
     }
 }
 
-impl TryFrom<&str> for SecurityProtocol {
-    type Error = NetworkStateError;
+impl FromStr for SecurityProtocol {
+    type Err = NetworkStateError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "none" => Ok(SecurityProtocol::WEP),
             "owe" => Ok(SecurityProtocol::OWE),
@@ -1352,6 +1360,14 @@ impl TryFrom<&str> for SecurityProtocol {
                 value.to_string(),
             )),
         }
+    }
+}
+
+impl TryFrom<&str> for SecurityProtocol {
+    type Error = NetworkStateError;
+
+    fn try_from(value: &str) -> Result<Self, Self::Error> {
+        value.parse()
     }
 }
 
@@ -1515,10 +1531,10 @@ pub enum WEPAuthAlg {
     Leap,
 }
 
-impl TryFrom<&str> for WEPAuthAlg {
-    type Error = NetworkStateError;
+impl FromStr for WEPAuthAlg {
+    type Err = NetworkStateError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "open" => Ok(WEPAuthAlg::Open),
             "shared" => Ok(WEPAuthAlg::Shared),
@@ -1526,6 +1542,14 @@ impl TryFrom<&str> for WEPAuthAlg {
             "" => Ok(WEPAuthAlg::Unset),
             _ => Err(NetworkStateError::InvalidWEPAuthAlg(value.to_string())),
         }
+    }
+}
+
+impl TryFrom<&str> for WEPAuthAlg {
+    type Error = NetworkStateError;
+
+    fn try_from(value: &str) -> Result<Self, Self::Error> {
+        value.parse()
     }
 }
 
@@ -1557,10 +1581,10 @@ impl fmt::Display for WirelessBand {
     }
 }
 
-impl TryFrom<&str> for WirelessBand {
-    type Error = NetworkStateError;
+impl FromStr for WirelessBand {
+    type Err = NetworkStateError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "a" => Ok(WirelessBand::A),
             "bg" => Ok(WirelessBand::BG),
@@ -1569,13 +1593,21 @@ impl TryFrom<&str> for WirelessBand {
     }
 }
 
-#[derive(Debug, Default, Clone, PartialEq, Deserialize, Serialize, JsonSchema)]
-pub struct BondOptions(pub HashMap<String, String>);
-
-impl TryFrom<&str> for BondOptions {
+impl TryFrom<&str> for WirelessBand {
     type Error = NetworkStateError;
 
     fn try_from(value: &str) -> Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+
+#[derive(Debug, Default, Clone, PartialEq, Deserialize, Serialize, JsonSchema)]
+pub struct BondOptions(pub HashMap<String, String>);
+
+impl FromStr for BondOptions {
+    type Err = NetworkStateError;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         let mut options = HashMap::new();
 
         for opt in value.split_whitespace() {
@@ -1587,6 +1619,14 @@ impl TryFrom<&str> for BondOptions {
         }
 
         Ok(BondOptions(options))
+    }
+}
+
+impl TryFrom<&str> for BondOptions {
+    type Error = NetworkStateError;
+
+    fn try_from(value: &str) -> Result<Self, Self::Error> {
+        value.parse()
     }
 }
 
