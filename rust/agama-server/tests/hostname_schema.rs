@@ -21,41 +21,37 @@
 //! Checks the hostname part of the profile schema, generated from the types of the API.
 
 pub mod common;
-use agama_lib::profile::{ProfileValidator, ValidationOutcome};
+use agama_lib::profile::ValidationOutcome;
 use serde_json::json;
 
-async fn validator() -> ProfileValidator {
-    common::build_test_validator("Config").await
-}
-
-async fn validate(profile: serde_json::Value) -> ValidationOutcome {
-    validator()
-        .await
-        .validate_str(&profile.to_string())
-        .unwrap()
-}
-
-#[tokio::test]
-async fn test_valid_static_hostnames() {
-    let fqdn_64 = format!("a.{}", "b".repeat(62));
-    assert_eq!(fqdn_64.len(), 64);
-
-    for name in ["agama", "my-host.example.com", "a", "", &fqdn_64] {
-        let profile = json!({ "hostname": { "static": name } });
-        let outcome = validate(profile).await;
-        assert!(
+async fn assert_hostnames(field: &str, names: &[&str], valid: bool) {
+    let validator = common::build_test_validator("Config").await;
+    for name in names {
+        let profile = json!({ "hostname": { field: name } }).to_string();
+        let outcome = validator.validate_str(&profile).unwrap();
+        assert_eq!(
             matches!(outcome, ValidationOutcome::Valid),
-            "Expected valid static hostname '{name}', got: {outcome:?}"
+            valid,
+            "{field} '{name}': expected valid={valid}, got {outcome:?}"
         );
     }
 }
 
 #[tokio::test]
-async fn test_invalid_static_hostnames() {
+async fn test_hostnames_valid_for_both_fields() {
+    let fqdn_64 = format!("a.{}", "b".repeat(62));
+    assert_eq!(fqdn_64.len(), 64);
+    let names = ["agama", "my-host.example.com", "a", &fqdn_64];
+    for field in ["static", "hostname"] {
+        assert_hostnames(field, &names, true).await;
+    }
+}
+
+#[tokio::test]
+async fn test_hostnames_invalid_for_both_fields() {
     let too_long = "a".repeat(65);
     let label_64 = "a".repeat(64);
-
-    for name in [
+    let names = [
         "agama abc",
         "-leading",
         "trailing-",
@@ -63,47 +59,14 @@ async fn test_invalid_static_hostnames() {
         "invalid_underscore",
         &too_long,
         &label_64,
-    ] {
-        let profile = json!({ "hostname": { "static": name } });
-        let outcome = validate(profile).await;
-        assert!(
-            matches!(outcome, ValidationOutcome::NotValid(_)),
-            "Expected invalid static hostname '{name}' to be rejected"
-        );
+    ];
+    for field in ["static", "hostname"] {
+        assert_hostnames(field, &names, false).await;
     }
 }
 
 #[tokio::test]
-async fn test_valid_transient_hostnames() {
-    let fqdn_64 = format!("a.{}", "b".repeat(62));
-
-    for name in ["agama", "my-host.example.com", "a", &fqdn_64] {
-        let profile = json!({ "hostname": { "hostname": name } });
-        let outcome = validate(profile).await;
-        assert!(
-            matches!(outcome, ValidationOutcome::Valid),
-            "Expected valid transient hostname '{name}', got: {outcome:?}"
-        );
-    }
-}
-
-#[tokio::test]
-async fn test_invalid_transient_hostnames() {
-    let too_long = "a".repeat(65);
-
-    for name in [
-        "",
-        "agama abc",
-        "-leading",
-        "trailing-",
-        "empty..label",
-        &too_long,
-    ] {
-        let profile = json!({ "hostname": { "hostname": name } });
-        let outcome = validate(profile).await;
-        assert!(
-            matches!(outcome, ValidationOutcome::NotValid(_)),
-            "Expected invalid transient hostname '{name}' to be rejected"
-        );
-    }
+async fn test_empty_hostname_handling() {
+    assert_hostnames("static", &[""], true).await;
+    assert_hostnames("hostname", &[""], false).await;
 }

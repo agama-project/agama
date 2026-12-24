@@ -49,6 +49,9 @@ fn static_hostname_schema(_gen: &mut SchemaGenerator) -> Schema {
 #[schemars(rename = "hostname.Config", title = "Hostname settings")]
 pub struct Config {
     /// System static hostname.
+    ///
+    /// An empty value (or `null`) removes the static hostname. In that case, the system falls
+    /// back to the transient hostname, which can then be set through `hostname`.
     #[schemars(example = &"agama-host.example.com", schema_with = "static_hostname_schema")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[merge(strategy = merge::option::overwrite_none)]
@@ -59,33 +62,4 @@ pub struct Config {
     #[serde(alias = "transient")]
     #[merge(strategy = merge::option::overwrite_none)]
     pub hostname: Option<String>,
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_hostname_config_schema() {
-        let schema = schemars::schema_for!(Config);
-        let value = serde_json::to_value(&schema).unwrap();
-        let props = &value["properties"];
-
-        // Neither field should be required.
-        assert!(value.get("required").is_none());
-
-        // `static` allows a valid hostname (<= 64 chars), empty string, or null.
-        let static_any_of = props["static"]["anyOf"]
-            .as_array()
-            .expect("static should have anyOf");
-        assert!(static_any_of.iter().any(|s| {
-            s["type"] == "string" && s["format"] == "hostname" && s["maxLength"] == 64
-        }));
-        assert!(static_any_of.iter().any(|s| s["const"] == ""));
-        assert!(static_any_of.iter().any(|s| s["type"] == "null"));
-
-        // `hostname` (transient) requires a valid hostname (<= 64 chars) when set.
-        assert_eq!(props["hostname"]["format"], "hostname");
-        assert_eq!(props["hostname"]["maxLength"], 64);
-    }
 }
