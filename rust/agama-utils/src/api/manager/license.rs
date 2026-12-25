@@ -20,7 +20,7 @@
 
 //! Implements support for reading software licenses.
 
-use std::fmt::Display;
+use std::{fmt::Display, str::FromStr};
 
 use agama_locale_data::LocaleId;
 use regex::Regex;
@@ -103,10 +103,10 @@ impl From<&LocaleId> for LanguageTag {
 #[error("Not a valid language code: {0}")]
 pub struct InvalidLanguageCode(String);
 
-impl TryFrom<&str> for LanguageTag {
-    type Error = InvalidLanguageCode;
+impl FromStr for LanguageTag {
+    type Err = InvalidLanguageCode;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         let language_regexp: Regex = Regex::new(r"^([[:alpha:]]+)(?:[_-]([A-Z]+))?").unwrap();
 
         let captures = language_regexp

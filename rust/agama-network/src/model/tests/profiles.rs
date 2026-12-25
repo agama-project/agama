@@ -100,7 +100,14 @@ fn test_a_nested_profile_gives_the_same_result_as_ports_given_by_name() {
     let normalized = |state: NetworkState| {
         let mut reported = exposed(&state);
         let bond = bond_mut(&mut reported, "bond0");
-        let options = BondOptions::try_from(bond.common.options.take().unwrap().as_str()).unwrap();
+        let options = bond
+            .common
+            .options
+            .take()
+            .unwrap()
+            .as_str()
+            .parse::<BondOptions>()
+            .unwrap();
         (reported, options)
     };
 
