@@ -122,6 +122,11 @@ export type ConfigEditorProps = {
    */
   onOutdatedChange?: (isOutdated: boolean) => void;
   /**
+   * Called with `true` when the text is not the one the editor was opened with,
+   * and with `false` when it is the same again.
+   */
+  onModifiedChange?: (isModified: boolean) => void;
+  /**
    * Called with the type of the content when it changes. The content is JSON
    * unless a Jsonnet file was opened, which needs to be evaluated on the server
    * before using it.
@@ -183,6 +188,7 @@ export default function ConfigEditor({
   onValidationChange,
   height = "360px",
   onOutdatedChange,
+  onModifiedChange,
   onFileTypeChange,
   isReadOnly = false,
   onValidate,
@@ -268,6 +274,14 @@ export default function ConfigEditor({
   useEffect(() => {
     onOutdatedChangeRef.current?.(isOutdated);
   }, [isOutdated]);
+
+  const onModifiedChangeRef = useRef(onModifiedChange);
+  onModifiedChangeRef.current = onModifiedChange;
+
+  const isModified = config !== loaded;
+  useEffect(() => {
+    onModifiedChangeRef.current?.(isModified);
+  }, [isModified]);
 
   useEffect(() => {
     if (monacoInstance && schema) {

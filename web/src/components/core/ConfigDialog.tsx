@@ -77,6 +77,7 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
   const [isSchemaValid, setIsSchemaValid] = useState(true);
   const [isMaximized, setIsMaximized] = useState(false);
   const [isOutdated, setIsOutdated] = useState(false);
+  const [isModified, setIsModified] = useState(false);
   const [isValidating, setIsValidating] = useState(false);
   // result of validating the Jsonnet file on the server
   const [validationResult, setValidationResult] = useState<ValidationResult | undefined>();
@@ -216,9 +217,16 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
                 <SmallWarning
                   text={
                     <Interpolate
-                      sentence={_(
-                        "The configuration was changed outside of this editor. [Reload it] to discard your changes.",
-                      )}
+                      sentence={
+                        isModified
+                          ? _(
+                              "The configuration was changed outside of this editor. [Reload it] to discard your changes.",
+                            )
+                          : // TRANSLATORS: the text in square brackets [] is a link
+                            _(
+                              "The configuration was changed outside of this editor. [Reload it] to see the changes.",
+                            )
+                      }
                     >
                       {(text) => (
                         <Button
@@ -287,6 +295,7 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
           <ConfigEditor
             key={editorKey}
             onOutdatedChange={setIsOutdated}
+            onModifiedChange={setIsModified}
             onFileTypeChange={setFileType}
             isReadOnly={isApplying}
             onValidate={handleValidate}

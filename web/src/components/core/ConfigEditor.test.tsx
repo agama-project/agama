@@ -784,6 +784,17 @@ describe("ConfigEditor", () => {
       expect(requests()).toBe(before);
     });
 
+    it("reports whether the text is modified", async () => {
+      const onModifiedChange = jest.fn();
+      mockServerConfig(mockConfig);
+      const { user } = renderEditor(<ConfigEditor onModifiedChange={onModifiedChange} />);
+      await screen.findByLabelText("Configuration code");
+      expect(onModifiedChange).toHaveBeenLastCalledWith(false);
+
+      await user.click(screen.getByRole("button", { name: "Update code" }));
+      expect(onModifiedChange).toHaveBeenLastCalledWith(true);
+    });
+
     it("does nothing if the event did not change the configuration", async () => {
       const { user } = await renderLoaded();
       // modify the content, the notice must not be displayed either

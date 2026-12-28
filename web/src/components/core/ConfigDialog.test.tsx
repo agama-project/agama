@@ -41,6 +41,7 @@ jest.mock("~/components/core/ConfigEditor", () => {
     onChange,
     onValidationChange,
     onOutdatedChange,
+    onModifiedChange,
     onFileTypeChange,
     isReadOnly,
     onValidate,
@@ -49,6 +50,7 @@ jest.mock("~/components/core/ConfigEditor", () => {
     onChange?: (code: string) => void;
     onValidationChange?: (isValid: boolean) => void;
     onOutdatedChange?: (isOutdated: boolean) => void;
+    onModifiedChange?: (isModified: boolean) => void;
     onFileTypeChange?: (type: "json" | "jsonnet") => void;
     isReadOnly?: boolean;
     onValidate?: () => void;
@@ -106,6 +108,9 @@ jest.mock("~/components/core/ConfigEditor", () => {
         </button>
         <button onClick={() => onOutdatedChange?.(true)} aria-label="Set Outdated">
           Set Outdated
+        </button>
+        <button onClick={() => onModifiedChange?.(true)} aria-label="Set Modified">
+          Set Modified
         </button>
         <button onClick={() => onOutdatedChange?.(false)} aria-label="Set Up To Date">
           Set Up To Date
@@ -238,6 +243,19 @@ describe("ConfigDialog", () => {
 
     await user.click(screen.getByRole("button", { name: "Set Up To Date" }));
     expect(within(footer).queryByText(/changed outside of this editor/)).toBeNull();
+  });
+
+  it("mentions discarding changes in the notice only if there are any", async () => {
+    const { user } = renderConfigDialog();
+    await screen.findByText("ConfigEditor Mock");
+
+    await user.click(screen.getByRole("button", { name: "Set Outdated" }));
+    screen.getByText(/to see the changes/);
+    expect(screen.queryByText(/to discard your changes/)).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Set Modified" }));
+    screen.getByText(/to discard your changes/);
+    expect(screen.queryByText(/to see the changes/)).toBeNull();
   });
 
   it("evaluates a Jsonnet config on the server before applying it", async () => {
