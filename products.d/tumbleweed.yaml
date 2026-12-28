@@ -60,6 +60,10 @@ translations:
     lo: ລຸ້ນ rolling release ແທ້ຂອງ openSUSE ທີ່ລວມເອົາຊອບແວລຸ້ນ "ໝັ້ນຄົງ"
       ຫຼ້າສຸດທຸກຢ່າງ ໂດຍບໍ່ໄດ້ອີງໃສ່ຮອບວຽນການປ່ອຍຕົວຕາມກຳນົດເວລາທີ່ຕາຍຕົວ.
       ໂຄງການນີ້ເຮັດຂຶ້ນເພື່ອຜູ້ໃຊ້ ທີ່ຕ້ອງການຊອບແວທີ່ໝັ້ນຄົງ ແລະ ໃໝ່ທີ່ສຸດ.
+    lv: openSUSE versija ar nepārtrauktiem laidieniem, kurā ir visas programmatūras
+      jaunākās „stabilās” versijas un kura nav atkarīga no stingriem periodisku
+      laidienu cikliem. Projekts to veido lietotājiem, kuri vēlas jaunāko
+      stabilo programmatūru.
     nb_NO: Tumbleweed distribusjonen er en ren rullerende utgivelsesversjon av
       openSUSE som inneholder de siste "stabile" versjonene av all programvare i
       stedet for å stole på et rigid periodisk utgivelsessykluser. Prosjektet
