@@ -264,7 +264,7 @@ mod test {
 
     #[test]
     fn test_find_license() {
-        let es_language: LanguageTag = "es".try_into().unwrap();
+        let es_language: LanguageTag = "es".parse().unwrap();
         let repo = build_registry(es_language.clone());
         let license = repo.find("license.final").unwrap();
         assert_eq!(
@@ -274,19 +274,19 @@ mod test {
         assert!(license.body.starts_with("Acuerdo de licencia"));
         assert_eq!(license.language, es_language);
 
-        let language: LanguageTag = "es-ES".try_into().unwrap();
+        let language: LanguageTag = "es-ES".parse().unwrap();
         let repo = build_registry(language);
         let license = repo.find("license.final").unwrap();
         assert!(license.body.starts_with("Acuerdo de licencia"));
         assert_eq!(license.language, es_language);
 
-        let language: LanguageTag = "zh-CN".try_into().unwrap();
+        let language: LanguageTag = "zh-CN".parse().unwrap();
         let repo = build_registry(language.clone());
         let license = repo.find("license.final").unwrap();
         assert!(license.body.starts_with("SUSE 软件"));
         assert_eq!(license.language, language);
 
-        let language: LanguageTag = "xx".try_into().unwrap();
+        let language: LanguageTag = "xx".parse().unwrap();
         let repo = build_registry(language);
         let license = repo.find("license.final").unwrap();
         assert_eq!(license.name, "End User License Agreement for SUSE Software");
@@ -309,8 +309,8 @@ mod test {
     #[test]
     fn test_find_alternate_license() {
         // Tries to use the main language for the territory.
-        let ca_language: LanguageTag = "ca-ES".try_into().unwrap();
-        let es_language: LanguageTag = "es".try_into().unwrap();
+        let ca_language: LanguageTag = "ca-ES".parse().unwrap();
+        let es_language: LanguageTag = "es".parse().unwrap();
         let repo = build_registry(ca_language);
         let license = repo.find("license.final").unwrap();
         assert_eq!(license.language, es_language);
@@ -322,7 +322,7 @@ mod test {
         let license = repo.find("license.final").unwrap();
         assert!(license.body.starts_with("End User License"));
 
-        let es_language: LanguageTag = "es".try_into().unwrap();
+        let es_language: LanguageTag = "es".parse().unwrap();
         repo.read(&es_language).unwrap();
         let license = repo.find("license.final").unwrap();
         assert!(license.body.starts_with("Acuerdo de licencia"));
@@ -330,7 +330,7 @@ mod test {
 
     #[test]
     fn test_language_tag() {
-        let tag: LanguageTag = "zh-CH".try_into().unwrap();
+        let tag: LanguageTag = "zh-CH".parse().unwrap();
         assert_eq!(tag.language, "zh");
         assert_eq!(tag.territory, Some("CH".to_string()));
     }

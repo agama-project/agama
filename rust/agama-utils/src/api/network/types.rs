@@ -653,10 +653,10 @@ impl fmt::Display for Status {
 #[error("Invalid status: {0}")]
 pub struct InvalidStatus(String);
 
-impl TryFrom<&str> for Status {
-    type Error = InvalidStatus;
+impl FromStr for Status {
+    type Err = InvalidStatus;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "up" => Ok(Status::Up),
             "down" => Ok(Status::Down),
@@ -709,10 +709,10 @@ impl std::fmt::Display for BondMode {
 #[error("Invalid bond mode: {0}")]
 pub struct InvalidBondMode(String);
 
-impl TryFrom<&str> for BondMode {
-    type Error = InvalidBondMode;
+impl FromStr for BondMode {
+    type Err = InvalidBondMode;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "balance-rr" => Ok(BondMode::RoundRobin),
             "active-backup" => Ok(BondMode::ActiveBackup),

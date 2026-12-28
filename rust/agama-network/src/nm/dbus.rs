@@ -1384,7 +1384,7 @@ fn wireless_config_from_dbus(conn: &OwnedNestedHash) -> Result<Option<WirelessCo
     };
 
     if let Some(band) = get_optional_property::<String>(wireless, "band")? {
-        wireless_config.band = WirelessBand::try_from(band.as_str()).ok();
+        wireless_config.band = band.as_str().parse::<WirelessBand>().ok();
     }
 
     if let Some(bssid) = get_optional_property::<zvariant::Array>(wireless, "bssid")? {
@@ -1422,7 +1422,7 @@ fn wireless_config_from_dbus(conn: &OwnedNestedHash) -> Result<Option<WirelessCo
                 let wep_key_type = WEPKeyType::try_from(wep_key_type).unwrap_or_default();
 
                 let auth_alg = get_property::<String>(security, "auth-alg")?;
-                let auth_alg = WEPAuthAlg::try_from(auth_alg.as_str()).unwrap_or_default();
+                let auth_alg = auth_alg.as_str().parse::<WEPAuthAlg>().unwrap_or_default();
 
                 let wep_key_index = security
                     .get("wep-tx-keyidx")
@@ -1497,7 +1497,7 @@ fn bond_config_from_dbus(conn: &OwnedNestedHash) -> Result<Option<BondConfig>, N
     };
 
     if let Some(mode) = mode {
-        bond.mode = BondMode::try_from(mode.as_str()).unwrap_or_default();
+        bond.mode = mode.as_str().parse::<BondMode>().unwrap_or_default();
     }
 
     Ok(Some(bond))
@@ -2331,7 +2331,7 @@ mod test {
             .unwrap()
             .downcast_ref::<String>()?
             .as_str()
-            .try_into()?;
+            .parse()?;
         assert_eq!(auth_alg, WEPAuthAlg::Open);
 
         let wep_key_type: u32 = security

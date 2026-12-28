@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 28 10:53:33 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Replace TryFrom<&str> implementations with FromStr to
+  try_from_instead_of_from_str lint from Clippy
+  (gh#agama-project/agama#4445).
+
+-------------------------------------------------------------------
 Wed Dec 23 13:30:37 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
 
 - "agama config edit" does not lose the edited content on errors:
