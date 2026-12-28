@@ -172,3 +172,25 @@ WEBLATE_API_KEY="your_weblate_api_key" ./create_maintenance_branch.sh <branch_na
    `agama-project/agama-weblate` repository using the GitHub API.
 7. **Weblate Components**: Automatically creates new translation components (`products`, `service`,
    `rust` and `web`) on Weblate based on the configurations of the existing `sle-16-1` components.
+
+## Updating staging packages in OBS manually
+
+The [update_staging.sh](./update_staging.sh) script updates the staging packages in OBS for a
+given Git branch. It serves as a local workaround when GitHub Actions CI autosubmission cannot run
+(e.g., due to disabled shared CI credentials).
+
+```bash
+# Update all 5 packages for the current Git branch
+./devel/update_staging.sh
+
+# Update all packages for a specific branch
+./devel/update_staging.sh my-branch
+
+# Update only specific packages
+./devel/update_staging.sh my-branch agama agama-web-ui
+```
+
+The target OBS project is resolved from the `OBS_PROJECTS` GitHub repository variable (if `gh`
+is installed), defaulting to `systemsmanagement:Agama:Devel` for `master`, or
+`systemsmanagement:Agama:branches:<branch>` (or `home:<user>:Agama:branches:<branch>` in forks).
+Set the `OBS_PROJECT` environment variable to override it manually.
