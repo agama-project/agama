@@ -9,12 +9,14 @@ use agama_utils::{
 };
 use zypp_agama::callbacks::pkg_download::{Callback, DownloadError};
 
-use crate::callbacks::ask_software_question;
+use crate::{callbacks::ask_software_question, service::DUD_REPO_URL};
 
 #[derive(Clone)]
 pub struct CommitDownload {
     progress: Handler<progress::Service>,
     questions: Handler<question::Service>,
+    ignore_dud_gpg: bool,
+    dud_repo_url: String,
 }
 
 impl CommitDownload {
@@ -25,7 +27,18 @@ impl CommitDownload {
         Self {
             progress,
             questions,
+            ignore_dud_gpg: false,
+            dud_repo_url: DUD_REPO_URL.to_string(),
         }
+    }
+
+    pub fn set_ignore_dud_gpg(&mut self, ignore_dud_gpg: bool) {
+        self.ignore_dud_gpg = ignore_dud_gpg;
+    }
+
+    #[cfg(test)]
+    pub fn set_dud_repo_url(&mut self, url: String) {
+        self.dud_repo_url = url;
     }
 }
 
@@ -65,7 +78,7 @@ impl Callback for CommitDownload {
     fn gpg_check(
         &self,
         resolvable_name: String,
-        _repo_url: String,
+        repo_url: String,
         check_result: zypp_agama::callbacks::pkg_download::GPGCheckResult,
     ) -> Option<zypp_agama::callbacks::ProblemResponse> {
         if check_result == zypp_agama::callbacks::pkg_download::GPGCheckResult::Ok {
@@ -80,15 +93,12 @@ impl Callback for CommitDownload {
             check_result
         );
 
-        // TODO: implement the DUD case:
-        // DUD (Driver Update Disk)
-        // ignore the error when the package comes from the DUD repository and
-        // the DUD package GPG checks are disabled via a boot option
-        //
-        // if repo_url == Agama::Software::Manager.dud_repository_url && ignore_dud_packages_gpg_errors? {
-        //   logger.info "Ignoring the GPG check failure for a DUD package"
-        //   return Ok(ProblemResponse::IGNORE);
-        // }
+        if self.ignore_dud_gpg
+            && repo_url.trim_end_matches('/') == self.dud_repo_url.trim_end_matches('/')
+        {
+            tracing::info!("Ignoring the GPG check failure for a DUD package");
+            return Some(zypp_agama::callbacks::ProblemResponse::IGNORE);
+        }
 
         None
     }
@@ -118,5 +128,96 @@ impl Callback for CommitDownload {
             // mess us steps.
             tracing::info!("preload failed with {:?}", error_details);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use agama_utils::{
+        actor, api::event::Event, progress::service::Starter as ProgressStarter,
+        question::service::Service as QuestionService,
+    };
+    use tokio::sync::broadcast;
+    use zypp_agama::callbacks::{pkg_download::GPGCheckResult, ProblemResponse};
+
+    fn test_callback() -> CommitDownload {
+        let (event_tx, _event_rx) = broadcast::channel::<Event>(10);
+        let progress = ProgressStarter::new(event_tx.clone()).start();
+        let questions = actor::spawn(QuestionService::new(event_tx));
+        CommitDownload::new(progress, questions)
+    }
+
+    #[tokio::test]
+    async fn test_gpg_check_ok() {
+        let mut cb = test_callback();
+        cb.set_ignore_dud_gpg(true);
+        let result = cb.gpg_check(
+            "test-pkg".to_string(),
+            DUD_REPO_URL.to_string(),
+            GPGCheckResult::Ok,
+        );
+        assert_eq!(result, None);
+    }
+
+    #[tokio::test]
+    async fn test_gpg_check_failed_when_dud_gpg_not_ignored() {
+        let cb = test_callback();
+        assert!(!cb.ignore_dud_gpg);
+        let result = cb.gpg_check(
+            "test-pkg".to_string(),
+            DUD_REPO_URL.to_string(),
+            GPGCheckResult::NoKey,
+        );
+        assert_eq!(result, None);
+    }
+
+    #[tokio::test]
+    async fn test_gpg_check_failed_for_regular_repo_when_dud_gpg_ignored() {
+        let mut cb = test_callback();
+        cb.set_ignore_dud_gpg(true);
+        let result = cb.gpg_check(
+            "test-pkg".to_string(),
+            "http://example.com/repo".to_string(),
+            GPGCheckResult::NoKey,
+        );
+        assert_eq!(result, None);
+    }
+
+    #[tokio::test]
+    async fn test_gpg_check_failed_for_dud_repo_when_dud_gpg_ignored() {
+        let mut cb = test_callback();
+        cb.set_ignore_dud_gpg(true);
+        let result = cb.gpg_check(
+            "test-pkg".to_string(),
+            DUD_REPO_URL.to_string(),
+            GPGCheckResult::NoKey,
+        );
+        assert_eq!(result, Some(ProblemResponse::IGNORE));
+    }
+
+    #[tokio::test]
+    async fn test_gpg_check_failed_for_dud_repo_with_trailing_slash() {
+        let mut cb = test_callback();
+        cb.set_ignore_dud_gpg(true);
+        let result = cb.gpg_check(
+            "test-pkg".to_string(),
+            format!("{DUD_REPO_URL}/"),
+            GPGCheckResult::Fail,
+        );
+        assert_eq!(result, Some(ProblemResponse::IGNORE));
+    }
+
+    #[tokio::test]
+    async fn test_gpg_check_failed_for_custom_dud_repo_url() {
+        let mut cb = test_callback();
+        cb.set_ignore_dud_gpg(true);
+        cb.set_dud_repo_url("dir:/custom/dud/repo".to_string());
+        let result = cb.gpg_check(
+            "test-pkg".to_string(),
+            "dir:/custom/dud/repo".to_string(),
+            GPGCheckResult::NoKey,
+        );
+        assert_eq!(result, Some(ProblemResponse::IGNORE));
     }
 }

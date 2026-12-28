@@ -512,6 +512,9 @@ pub(crate) const INSTALLATION_REPO_ALIAS: &str = "Installation";
 /// Alias of the repository holding the Driver Update Disk (DUD) packages.
 pub(crate) const DUD_REPO_ALIAS: &str = "AgamaDriverUpdate";
 
+/// Default URL of the repository holding the Driver Update Disk (DUD) packages.
+pub(crate) const DUD_REPO_URL: &str = "dir:/var/lib/agama/dud/repo";
+
 /// Returns the local repositories that will be used during installation.
 ///
 /// By now it considers:

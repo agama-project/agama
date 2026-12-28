@@ -155,6 +155,7 @@ pub struct ZyppServer {
     unsigned_repos: Vec<String>,
     only_required: bool,
     save_solver_testcase: bool,
+    ignore_dud_gpg: bool,
 }
 
 impl ZyppServer {
@@ -177,6 +178,7 @@ impl ZyppServer {
             unsigned_repos: vec![],
             only_required: false,
             save_solver_testcase: cmdline.get_last("inst.solver_testcase") == Some("1".to_string()),
+            ignore_dud_gpg: cmdline.get_last("inst.dud_packages.gpg").as_deref() == Some("0"),
         };
 
         // drop the returned JoinHandle: the thread will be detached
@@ -281,6 +283,7 @@ impl ZyppServer {
     ) -> ZyppServerResult<bool> {
         let mut download_callback =
             callbacks::CommitDownload::new(progress.clone(), question.clone());
+        download_callback.set_ignore_dud_gpg(self.ignore_dud_gpg);
         let mut install_callback = callbacks::Install::new(progress.clone(), question.clone());
         let mut security_callback = callbacks::Security::new(question.clone());
         security_callback.set_trusted_gpg_keys(self.trusted_keys.clone());
@@ -1149,6 +1152,7 @@ mod tests {
             unsigned_repos: vec![],
             only_required: false,
             save_solver_testcase: false,
+            ignore_dud_gpg: false,
         };
 
         server.remove_installation_only_repos(&zypp).unwrap();
@@ -1182,5 +1186,34 @@ mod tests {
             .collect();
         assert!(enabled_repos.len() == 1);
         assert!(enabled_repos.contains(&"other-repo".to_string()));
+    }
+
+    #[test]
+    fn test_ignore_dud_packages_gpg_cmdline() {
+        use agama_utils::kernel_cmdline::KernelCmdline;
+
+        let cmdline = KernelCmdline::parse_str("inst.dud_packages.gpg=0");
+        assert_eq!(
+            cmdline.get_last("inst.dud_packages.gpg").as_deref(),
+            Some("0")
+        );
+
+        let cmdline = KernelCmdline::parse_str("inst.dud_packages.gpg=1");
+        assert_ne!(
+            cmdline.get_last("inst.dud_packages.gpg").as_deref(),
+            Some("0")
+        );
+
+        let cmdline = KernelCmdline::parse_str("inst.dud_packages.gpg=false");
+        assert_ne!(
+            cmdline.get_last("inst.dud_packages.gpg").as_deref(),
+            Some("0")
+        );
+
+        let cmdline = KernelCmdline::parse_str("");
+        assert_ne!(
+            cmdline.get_last("inst.dud_packages.gpg").as_deref(),
+            Some("0")
+        );
     }
 }
