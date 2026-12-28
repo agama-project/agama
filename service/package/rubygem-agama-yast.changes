@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec 16 16:40:00 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Assume multipath for iSCSI disks: register their WWIDs as soon as
+  a session is created or restored (and remove them on logout),
+  activate multipath without asking when there are iSCSI sessions
+  and copy the multipath configuration, including the WWIDs, to the
+  target system. This avoids activating LVM on a single raw path
+  that multipath cannot claim later (bsc#1290096,
+  gh#agama-project/agama#4251).
+
+-------------------------------------------------------------------
 Wed Dec  9 10:00:00 UTC 2026 - José Iván López González <jlopez@suse.com>
 
 - Do not shrink partitions without detected content when applying

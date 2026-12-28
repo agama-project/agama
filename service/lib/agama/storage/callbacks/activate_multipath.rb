@@ -20,6 +20,7 @@
 # find current contact information at www.suse.com.
 
 require "agama/question"
+require "agama/storage/iscsi/multipath"
 require "y2storage"
 
 module Agama
@@ -38,12 +39,16 @@ module Agama
 
         # Asks whether to activate multipath devices
         #
+        # Multipath is always activated if there is any iSCSI session, without asking. Networked
+        # storage is assumed to be multipath, see {ISCSI::Multipath}.
+        #
         # @note The process waits until the question is answered.
         #
         # @param looks_like_real_multipath [Boolean] see {Callbacks::Activate#multipath}.
         # @return [Boolean]
         def call(looks_like_real_multipath)
           return true if Y2Storage::StorageEnv.instance.forced_multipath?
+          return true if iscsi_multipath.sessions?
           return false unless looks_like_real_multipath
 
           questions_client.ask(question) do |answer|
@@ -58,6 +63,11 @@ module Agama
 
         # @return [Logger]
         attr_reader :logger
+
+        # @return [ISCSI::Multipath]
+        def iscsi_multipath
+          @iscsi_multipath ||= ISCSI::Multipath.new(logger: logger)
+        end
 
         # Question to ask for multipath activation
         #

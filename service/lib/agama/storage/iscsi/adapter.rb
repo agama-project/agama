@@ -20,6 +20,7 @@
 # find current contact information at www.suse.com.
 
 require "agama/storage/iscsi/initiator"
+require "agama/storage/iscsi/multipath"
 require "agama/storage/iscsi/node"
 require "yast"
 require "yast2/execute"
@@ -33,6 +34,11 @@ module Agama
     module ISCSI
       # This class is a wrapper over the YaST code dealing with iSCSI.
       class Adapter
+        # @param logger [Logger, nil]
+        def initialize(logger: nil)
+          @logger = logger || ::Logger.new($stdout)
+        end
+
         # Performs actions for activating iSCSI.
         def activate
           Yast::IscsiClientLib.getiBFT
@@ -47,7 +53,10 @@ module Agama
           # Why we need to sleep here? This was copied from yast2-iscsi-client.
           sleep(0.5)
           Yast::IscsiClientLib.getConfig
-          Yast::IscsiClientLib.autoLogOn
+          result = Yast::IscsiClientLib.autoLogOn
+          # Sessions not created by Agama (e.g., automatic login) are also assumed multipath.
+          multipath.register_all
+          result
         end
 
         # Performs an iSCSI discovery.
@@ -116,8 +125,14 @@ module Agama
           startup ||= Yast::IscsiClientLib.default_startup_status
 
           Yast::IscsiClientLib.currentRecord = record_from(node)
-          Yast::IscsiClientLib.login_into_current(authentication(credentials), silent: true) &&
-            Yast::IscsiClientLib.setStartupStatus(startup)
+          success = Yast::IscsiClientLib.login_into_current(
+            authentication(credentials), silent: true
+          ) && Yast::IscsiClientLib.setStartupStatus(startup)
+          return false unless success
+
+          # Multipath is assumed for networked storage, see Multipath.
+          multipath.register_target(node.target)
+          true
         end
 
         # Closes an iSCSI session.
@@ -125,6 +140,8 @@ module Agama
         # @param node [Node]
         # @return [Boolean] Whether the action successes.
         def logout(node)
+          # The disks must still exist to remove their WWIDs.
+          multipath.unregister_target(node.target)
           Yast::IscsiClientLib.currentRecord = record_from(node)
           # Yes, this is the correct method name for logging out
           Yast::IscsiClientLib.deleteRecord
@@ -142,6 +159,14 @@ module Agama
         end
 
       private
+
+        # @return [Logger]
+        attr_reader :logger
+
+        # @return [Multipath]
+        def multipath
+          @multipath ||= Multipath.new(logger: logger)
+        end
 
         # Creates an iSCSI authentication object.
         #

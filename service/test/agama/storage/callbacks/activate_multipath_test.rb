@@ -35,6 +35,24 @@ describe Agama::Storage::Callbacks::ActivateMultipath do
   describe "#call" do
     before do
       allow(questions_client).to receive(:ask).and_yield(answer)
+      allow_any_instance_of(Agama::Storage::ISCSI::Multipath)
+        .to receive(:sessions?).and_return(iscsi_sessions)
+    end
+
+    let(:iscsi_sessions) { false }
+
+    context "if there is any iSCSI session" do
+      let(:iscsi_sessions) { true }
+
+      it "does not ask a question" do
+        expect(questions_client).to_not receive(:ask)
+
+        subject.call(false)
+      end
+
+      it "returns true" do
+        expect(subject.call(false)).to eq(true)
+      end
     end
 
     context "if the devices do not look like real multipath" do
