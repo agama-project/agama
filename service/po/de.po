@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-11 14:58+0000\n"
-"PO-Revision-Date: 2026-12-11 21:11+0000\n"
-"Last-Translator: Gemineo <vistatec@gemineo.de>\n"
+"PO-Revision-Date: 2026-12-25 23:14+0000\n"
+"Last-Translator: Ettore Atalan <atalanttore@googlemail.com>\n"
 "Language-Team: German <https://l10n.opensuse.org/projects/agama/agama-"
 "service-master/de/>\n"
 "Language: de\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #. Keep in sync with real Yast2::Popup
 #. at first construct agama question to display.
@@ -489,15 +489,14 @@ msgstr ""
 #. @return [String, nil] nil if there is content or there is any other reasons.
 #: service/lib/agama/storage/device_shrinking.rb:157
 msgid "No content was detected on the device."
-msgstr ""
+msgstr "Auf dem Gerät wurde kein Inhalt gefunden."
 
 #. Text of the reason preventing to shrink because there is no valid minimum size.
 #.
 #. @return [String, nil] nil if there is a minimum size or there is any other reasons.
 #: service/lib/agama/storage/device_shrinking.rb:166
-#, fuzzy
 msgid "Shrinking is not supported by this device."
-msgstr "Verkleinern wird von diesem Gerät nicht unterstützt"
+msgstr "Verkleinern wird von diesem Gerät nicht unterstützt."
 
 #. Copy /etc/nvme/host* to keep NVMe working after installation, bsc#1238038
 #: service/lib/agama/storage/finisher.rb:130
