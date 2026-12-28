@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-11 09:59+0000\n"
-"PO-Revision-Date: 2026-12-10 20:14+0000\n"
+"PO-Revision-Date: 2026-12-23 18:14+0000\n"
 "Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "sle-16-1/fi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: agama-autoinstall/src/auto_loader.rs:142
 msgid ""
@@ -96,9 +96,8 @@ msgstr "Poista todennus poistamalla tunniste"
 
 #. TRANSLATORS: CLI help for: agama auth show
 #: agama-cli/src/auth.rs:93
-#, fuzzy
 msgid "Print the used token to the standard output"
-msgstr "Tulosta käytetty tunnus vakiolähtöön"
+msgstr "Tulosta käytetty tunniste vakiotulosteeseen"
 
 #. TRANSLATORS: CLI help for: agama auth login
 #: agama-cli/src/auth.rs:99
@@ -332,6 +331,9 @@ msgid ""
 "Schema is available at /usr/share/agama/schema/profile.schema.json Note: "
 "validation is always done as part of all other \"agama config\" commands."
 msgstr ""
+"Skeema on saatavilla osoitteessa /usr/share/agama/schema/"
+"profile.schema.json. Huomautus: validointi suoritetaan aina kaikkien muiden ”"
+"agama config” -komentojen yhteydessä."
 
 #. TRANSLATORS: CLI help for: agama config validate <URL_OR_PATH>
 #: agama-cli/src/config.rs:129
@@ -502,9 +504,8 @@ msgstr "Käynnistyslataaja"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:43
-#, fuzzy
 msgid "Manager"
-msgstr "Hallinnoija"
+msgstr "Hallinta"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:45
@@ -513,7 +514,6 @@ msgstr "Verkko"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:47
-#, fuzzy
 msgid "NTP"
 msgstr "NTP"
 
@@ -559,13 +559,11 @@ msgstr "iSCSI"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:65
-#, fuzzy
 msgid "DASD"
 msgstr "DASD"
 
 #. TRANSLATORS: an installation "scope", used in the "agama monitor" command
 #: agama-cli/src/monitor/ui.rs:67
-#, fuzzy
 msgid "zFCP"
 msgstr "zFCP"
 

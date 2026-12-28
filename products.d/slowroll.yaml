@@ -61,6 +61,9 @@ translations:
       ການອັບເດດໜ້ອຍກວ່າ Tumbleweed ແຕ່ຫຼາຍກວ່າ Leap
       ໂດຍທີ່ຜູ້ໃຊ້ບໍ່ຈຳເປັນຕ້ອງເລືອກ ລະຫວ່າງຊຸດຊອບແວທີ່ "ໝັ້ນຄົງ" ຫຼື
       ຊຸດຊອບແວທີ່ໃໝ່ກວ່າ.
+    lv: Eksperimentāla un nedaudz lēnāka openSUSE versija ar nepārtrauktiem
+      laidieniem, ko atjaunina retāk nekā Tumbleweed, bet biežāk nekā Leap,
+      neliekot lietotājiem izvēlēties starp „stabilām” un jaunākām pakotnēm.
     nb_NO: En eksperimentell og en litt saktere rullende utgivelse av openSUSE, som
       er designet for å oppdatere sjeldnere enn Tumbleweed men oftere enn Leap
       uten å måtte tvinge brukere til å velge mellom "stabile" og nyere pakker.
