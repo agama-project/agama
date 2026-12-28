@@ -22,8 +22,9 @@
 
 import React from "react";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import ConfigEditor from "./ConfigEditor";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { plainRender } from "~/test-utils";
+import ConfigEditor from "./ConfigEditor";
 
 const mockIsoTimestamp = jest.fn();
 jest.mock("~/utils", () => ({
@@ -132,19 +133,28 @@ jest.mock("@monaco-editor/react", () => ({
 
 jest.mock("monaco-editor", () => ({}));
 
-// the handler registered by the editor for the server events
-let mockEventHandler: ((event: unknown) => void) | undefined;
-const mockClient = {
-  onEvent: (handler: (event: unknown) => void) => {
-    mockEventHandler = handler;
-    return () => {
-      mockEventHandler = undefined;
-    };
-  },
-};
-jest.mock("~/hooks/use-installer-client", () => ({
-  useInstallerClient: () => mockClient,
+// fetchSpy answers the requests for both the configuration and the schema
+jest.mock("~/api", () => ({
+  ...jest.requireActual("~/api"),
+  getConfig: async () => JSON.parse(await (await global.fetch("/api/config")).text()),
 }));
+
+let queryClient: QueryClient;
+// refreshes the configuration on the server events, as the app does
+const emitEvent = (event: { type: string; scope?: string }) => {
+  if (event.type === "ProposalChanged") queryClient.invalidateQueries({ queryKey: ["config"] });
+};
+
+const renderEditor = (ui: React.ReactElement) => {
+  queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false, refetchOnMount: false, structuralSharing: false } },
+  });
+  const wrap = (e: React.ReactElement) => (
+    <QueryClientProvider client={queryClient}>{e}</QueryClientProvider>
+  );
+  const result = plainRender(wrap(ui));
+  return { ...result, rerender: (e: React.ReactElement) => result.rerender(wrap(e)) };
+};
 
 const mockConfig = { software: { product: "Agama" } };
 
@@ -152,7 +162,7 @@ global.fetch = jest.fn();
 const fetchSpy = global.fetch as jest.Mock;
 
 const renderConfigEditorDialog = () => {
-  const { user } = plainRender(<ConfigEditor />);
+  const { user } = renderEditor(<ConfigEditor />);
   return { user };
 };
 
@@ -250,7 +260,7 @@ describe("ConfigEditor", () => {
       text: () => Promise.resolve(JSON.stringify(mockConfig)),
     } as Response);
 
-    const { user } = plainRender(<ConfigEditor onChange={mockOnChange} />);
+    const { user } = renderEditor(<ConfigEditor onChange={mockOnChange} />);
 
     await waitFor(() => {
       expect(mockOnChange).toHaveBeenCalledWith(JSON.stringify(mockConfig, null, 2));
@@ -339,7 +349,7 @@ describe("ConfigEditor", () => {
         ok: true,
         text: () => Promise.resolve(JSON.stringify(mockConfig)),
       } as Response);
-      const result = plainRender(<ConfigEditor onChange={onChange} />);
+      const result = renderEditor(<ConfigEditor onChange={onChange} />);
       await screen.findByLabelText("Configuration code");
       return result;
     };
@@ -365,7 +375,7 @@ describe("ConfigEditor", () => {
           text: () => Promise.resolve(JSON.stringify(mockConfig)),
         } as Response);
         const onChange = jest.fn();
-        const result = plainRender(<ConfigEditor onChange={onChange} isReadOnly />);
+        const result = renderEditor(<ConfigEditor onChange={onChange} isReadOnly />);
         await screen.findByLabelText("Configuration code");
         onChange.mockClear();
         return { ...result, onChange };
@@ -435,7 +445,7 @@ describe("ConfigEditor", () => {
         ok: true,
         text: () => Promise.resolve(JSON.stringify(mockConfig)),
       } as Response);
-      const { user } = plainRender(<ConfigEditor onValidate={onValidate} />);
+      const { user } = renderEditor(<ConfigEditor onValidate={onValidate} />);
       await screen.findByLabelText("Configuration code");
       const input = screen.getByTestId("config-file-input");
       expect(screen.queryByRole("button", { name: "Validate" })).toBeNull();
@@ -454,7 +464,7 @@ describe("ConfigEditor", () => {
           ok: true,
           text: () => Promise.resolve(JSON.stringify(mockConfig)),
         } as Response);
-        const result = plainRender(<ConfigEditor validationResult={validationResult} />);
+        const result = renderEditor(<ConfigEditor validationResult={validationResult} />);
         await screen.findByLabelText("Configuration code");
         return result;
       };
@@ -548,7 +558,7 @@ describe("ConfigEditor", () => {
           ok: true,
           text: () => Promise.resolve(JSON.stringify(mockConfig)),
         } as Response);
-        plainRender(<ConfigEditor />);
+        renderEditor(<ConfigEditor />);
         await screen.findByLabelText("Configuration code");
         expect(screen.queryByText("The file is valid, it can be applied.")).toBeNull();
         expect(screen.queryByRole("button", { name: /errors?$/ })).toBeNull();
@@ -560,7 +570,7 @@ describe("ConfigEditor", () => {
         ok: true,
         text: () => Promise.resolve(JSON.stringify(mockConfig)),
       } as Response);
-      const { user, rerender } = plainRender(<ConfigEditor onValidate={jest.fn()} />);
+      const { user, rerender } = renderEditor(<ConfigEditor onValidate={jest.fn()} />);
       await screen.findByLabelText("Configuration code");
       await user.upload(
         screen.getByTestId("config-file-input"),
@@ -582,7 +592,7 @@ describe("ConfigEditor", () => {
         ok: true,
         text: () => Promise.resolve(JSON.stringify(mockConfig)),
       } as Response);
-      const { user } = plainRender(
+      const { user } = renderEditor(
         <ConfigEditor onChange={onChange} onFileTypeChange={onFileTypeChange} />,
       );
       await screen.findByLabelText("Configuration code");
@@ -733,37 +743,53 @@ describe("ConfigEditor", () => {
     const renderLoaded = async (onChange?: (code: string) => void) => {
       onOutdatedChange.mockClear();
       mockServerConfig(mockConfig);
-      const result = plainRender(
+      const result = renderEditor(
         <ConfigEditor onChange={onChange} onOutdatedChange={onOutdatedChange} />,
       );
       await screen.findByLabelText("Configuration code");
-      await waitFor(() => expect(mockEventHandler).toBeDefined());
       return result;
     };
 
-    it.each(["ConfigChanged", "ProposalChanged"])(
-      "reloads the content on the %s event if it was not modified",
-      async (type) => {
-        const onChange = jest.fn();
-        await renderLoaded(onChange);
+    it("keeps the text and reports the outdated content if it was not modified", async () => {
+      const onChange = jest.fn();
+      await renderLoaded(onChange);
 
-        mockServerConfig(newConfig);
-        mockEventHandler?.({ type, scope: "software" });
+      mockServerConfig(newConfig);
+      emitEvent({ type: "ProposalChanged" });
 
-        await waitFor(() =>
-          expect(screen.getByLabelText("Configuration code").textContent).toBe(newFormatted),
-        );
-        expect(onChange).toHaveBeenLastCalledWith(newFormatted);
-        expect(onOutdatedChange).not.toHaveBeenCalledWith(true);
-      },
-    );
+      await waitFor(() => expect(onOutdatedChange).toHaveBeenLastCalledWith(true));
+      expect(screen.getByLabelText("Configuration code").textContent).toBe(
+        JSON.stringify(mockConfig, null, 2),
+      );
+      expect(onChange).not.toHaveBeenCalledWith(newFormatted);
+    });
+
+    it("shows the newer configuration at once when it is mounted again", async () => {
+      const onChange = jest.fn();
+      const { user, rerender } = await renderLoaded(onChange);
+      await user.click(screen.getByRole("button", { name: "Update code" }));
+      mockServerConfig(newConfig);
+      emitEvent({ type: "ProposalChanged" });
+      await waitFor(() => expect(onOutdatedChange).toHaveBeenLastCalledWith(true));
+      const requests = () => fetchSpy.mock.calls.filter(([url]) => url === "/api/config").length;
+      const before = requests();
+
+      rerender(
+        <ConfigEditor key="reloaded" onChange={onChange} onOutdatedChange={onOutdatedChange} />,
+      );
+
+      expect(screen.getByLabelText("Configuration code").textContent).toBe(newFormatted);
+      expect(onChange).toHaveBeenLastCalledWith(newFormatted);
+      expect(onOutdatedChange).toHaveBeenLastCalledWith(false);
+      expect(requests()).toBe(before);
+    });
 
     it("does nothing if the event did not change the configuration", async () => {
       const { user } = await renderLoaded();
-      // modify the content, the warning must not be displayed either
+      // modify the content, the notice must not be displayed either
       await user.click(screen.getByRole("button", { name: "Update code" }));
 
-      mockEventHandler?.({ type: "ProposalChanged", scope: "l10n" });
+      emitEvent({ type: "ProposalChanged", scope: "l10n" });
       await waitFor(() => expect(fetchSpy.mock.calls.length).toBeGreaterThan(2));
 
       expect(onOutdatedChange).not.toHaveBeenCalledWith(true);
@@ -777,7 +803,7 @@ describe("ConfigEditor", () => {
       const calls = fetchSpy.mock.calls.length;
 
       mockServerConfig(newConfig);
-      mockEventHandler?.({ type: "IssuesChanged", scope: "software" });
+      emitEvent({ type: "IssuesChanged", scope: "software" });
 
       // let any pending promise settle
       await new Promise((resolve) => setTimeout(resolve, 0));
@@ -793,7 +819,7 @@ describe("ConfigEditor", () => {
       await user.click(screen.getByRole("button", { name: "Update code" }));
 
       mockServerConfig(newConfig);
-      mockEventHandler?.({ type: "ConfigChanged", scope: "software" });
+      emitEvent({ type: "ProposalChanged" });
 
       await waitFor(() => expect(onOutdatedChange).toHaveBeenLastCalledWith(true));
       expect(screen.getByLabelText("Configuration code").textContent).toBe(
@@ -808,11 +834,11 @@ describe("ConfigEditor", () => {
       await user.click(screen.getByRole("button", { name: "Update code" }));
 
       mockServerConfig(newConfig);
-      mockEventHandler?.({ type: "ConfigChanged", scope: "software" });
+      emitEvent({ type: "ProposalChanged" });
       await waitFor(() => expect(onOutdatedChange).toHaveBeenLastCalledWith(true));
 
       mockServerConfig(mockConfig);
-      mockEventHandler?.({ type: "ConfigChanged", scope: "software" });
+      emitEvent({ type: "ProposalChanged" });
       await waitFor(() => expect(onOutdatedChange).toHaveBeenLastCalledWith(false));
     });
   });

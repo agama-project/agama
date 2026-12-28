@@ -31,20 +31,22 @@ import {
   Stack,
   StackItem,
 } from "@patternfly/react-core";
+import { useQuery } from "@tanstack/react-query";
 import { CodeEditor, CodeEditorControl, Language } from "@patternfly/react-code-editor";
 import CheckCircleIcon from "@patternfly/react-icons/dist/esm/icons/rh-ui-check-circle-icon";
 import AlignTextLeftIcon from "@patternfly/react-icons/dist/esm/icons/rh-ui-align-text-left-icon";
 import FolderOpenIcon from "@patternfly/react-icons/dist/esm/icons/rh-ui-folder-open-icon";
 import * as monaco from "monaco-editor";
 import { loader } from "@monaco-editor/react";
-import { useInstallerClient } from "~/hooks/use-installer-client";
 import { JSONNET_LANGUAGE_ID, registerJsonnet } from "~/components/core/jsonnet-language";
 import { parseJsonnetError, JsonnetErrorLocation } from "~/components/core/jsonnet-errors";
 import { useAppearance } from "~/context/appearance";
+import { configQuery } from "~/hooks/model/config";
 import { ROOT } from "~/routes/paths";
 import { isoTimestamp } from "~/utils";
 import { sprintf } from "sprintf-js";
 import { _, n_ } from "~/i18n";
+import type { Config } from "~/model/config";
 
 type MonacoWithJson = typeof monaco & {
   languages?: {
@@ -115,9 +117,8 @@ export type ConfigEditorProps = {
   /** Height of the editor, use "100%" to fill the available room */
   height?: string;
   /**
-   * Called with `true` when the configuration was changed on the server while
-   * the user has unsaved changes in the editor (so it was not reloaded), and
-   * with `false` when that is no longer the case.
+   * Called with `true` when the configuration was changed on the server after
+   * opening the editor, and with `false` when that is no longer the case.
    */
   onOutdatedChange?: (isOutdated: boolean) => void;
   /**
@@ -167,23 +168,15 @@ const ErrorList = ({ count, children }: React.PropsWithChildren<{ count: number 
   );
 };
 
-/**
- * Reads the current configuration from the server, pretty printed.
- */
-const fetchConfig = async (): Promise<string> => {
-  const response = await fetch(ROOT.config);
-  const text = await response.text();
-  return JSON.stringify(JSON.parse(text), null, 2);
-};
-
-// Events which mean that the configuration might have been changed by someone
-// else. Most of the services report a changed configuration (applied by the
-// "config" API, the command line, etc.) with the proposal event.
-const CONFIG_EVENTS = ["ConfigChanged", "ProposalChanged"];
+const formatConfig = (config: Config | null) => JSON.stringify(config, null, 2);
 
 /**
  * Component showing the installation configuration in JSON format, with
  * options to copy, download, and edit the content with schema validation.
+ *
+ * The text never changes on its own. If the configuration is changed on the
+ * server, it reports so with `onOutdatedChange`. To load the newer one, mount
+ * the editor again with a different `key`.
  */
 export default function ConfigEditor({
   onChange,
@@ -197,22 +190,27 @@ export default function ConfigEditor({
   validationResult,
 }: ConfigEditorProps) {
   const { isDark } = useAppearance();
-  const [config, setConfig] = useState<string | undefined>(undefined);
+  // Request the configuration only if the known one is outdated, so mounting the
+  // editor again to load the newer one does not need to wait.
+  const { data, isStale, isError } = useQuery({
+    ...configQuery,
+    staleTime: Infinity,
+    refetchOnMount: true,
+  });
+  // The text the editor was opened with
+  const [loaded, setLoaded] = useState<string | undefined>(undefined);
+  if (loaded === undefined && (isError || (data !== undefined && !isStale))) {
+    setLoaded(isError ? "" : formatConfig(data));
+  }
+  // The text once the user changes it
+  const [edited, setEdited] = useState<string | undefined>(undefined);
+  const config = edited ?? loaded;
   const [schema, setSchema] = useState<object | null>(null);
   const [problems, setProblems] = useState<Problem[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const dragDepthRef = useRef(0);
   const [isDragOver, setIsDragOver] = useState(false);
-  const client = useInstallerClient();
-  // the configuration loaded from the server the last time, the editor content
-  // is "modified" when it differs from it
-  const loadedConfigRef = useRef<string | undefined>(undefined);
-  // newer configuration from the server which was not loaded because the user
-  // has modified the editor content
   const [fileType, setFileType] = useState<ConfigFileType>("json");
-  const [pendingConfig, setPendingConfig] = useState<string | undefined>(undefined);
-  const configRef = useRef<string | undefined>(undefined);
-  configRef.current = config;
   const [monacoInstance, setMonacoInstance] = useState<unknown>(null);
   const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
   const editorModelUriRef = useRef<string | undefined>(undefined);
@@ -229,20 +227,7 @@ export default function ConfigEditor({
   loader.config({ monaco });
 
   useEffect(() => {
-    const loadConfigAndSchema = async () => {
-      try {
-        const formatted = await fetchConfig();
-        loadedConfigRef.current = formatted;
-        setConfig(formatted);
-        onChangeRef.current?.(formatted);
-        setDownloadFileName(`agama-config-${isoTimestamp()}`);
-      } catch (error) {
-        console.error("Failed to load config:", error);
-        loadedConfigRef.current = "";
-        setConfig("");
-        onChangeRef.current?.("");
-      }
-
+    const loadSchema = async () => {
       try {
         const schemaResponse = await fetch(ROOT.configSchema);
         if (schemaResponse?.ok) {
@@ -262,45 +247,14 @@ export default function ConfigEditor({
       }
     };
 
-    loadConfigAndSchema();
+    loadSchema();
   }, []);
 
-  // Watch the server events and keep the editor up to date with the configuration
   useEffect(() => {
-    if (!client) return;
-
-    return client.onEvent(async (event) => {
-      if (!CONFIG_EVENTS.includes(event?.type)) return;
-      // the initial configuration has not been loaded yet
-      if (loadedConfigRef.current === undefined) return;
-
-      let latest: string;
-      try {
-        latest = await fetchConfig();
-      } catch (error) {
-        console.error("Failed to reload config:", error);
-        return;
-      }
-
-      // the event did not change the configuration (e.g. a proposal change)
-      if (latest === loadedConfigRef.current) {
-        setPendingConfig(undefined);
-        return;
-      }
-
-      if (configRef.current === loadedConfigRef.current) {
-        // not modified by the user, reload it automatically
-        loadedConfigRef.current = latest;
-        setPendingConfig(undefined);
-        setFileType("json");
-        setConfig(latest);
-        onChangeRef.current?.(latest);
-      } else {
-        // the user has changes, do not overwrite them without asking
-        setPendingConfig(latest);
-      }
-    });
-  }, [client]);
+    if (loaded === undefined) return;
+    onChangeRef.current?.(loaded);
+    setDownloadFileName(`agama-config-${isoTimestamp()}`);
+  }, [loaded]);
 
   const onOutdatedChangeRef = useRef(onOutdatedChange);
   onOutdatedChangeRef.current = onOutdatedChange;
@@ -310,7 +264,7 @@ export default function ConfigEditor({
     onFileTypeChangeRef.current?.(fileType);
   }, [fileType]);
 
-  const isOutdated = pendingConfig !== undefined;
+  const isOutdated = loaded !== undefined && data !== undefined && formatConfig(data) !== loaded;
   useEffect(() => {
     onOutdatedChangeRef.current?.(isOutdated);
   }, [isOutdated]);
@@ -363,7 +317,7 @@ export default function ConfigEditor({
   }, [validationResult, monacoInstance]);
 
   const handleCodeChange = (newCode: string) => {
-    setConfig(newCode);
+    setEdited(newCode);
     onChangeRef.current?.(newCode);
   };
 
