@@ -6,6 +6,9 @@ export default {
   " Timezone selection": [
     " Aikavyöhykkeen valinta"
   ],
+  "\"%s\"": [
+    "\"%s\""
+  ],
   "\"%s\" does not exist or is no longer available.": [
     "\"%s\" ei ole olemassa tai se ei ole enää käytettävissä."
   ],
@@ -250,10 +253,13 @@ export default {
     "Automaattinen (DHCP)"
   ],
   "Automatic LUN scan is [disabled]. LUNs have to be manually       configured after activating a controller.": [
-    "Automaattinen LUN-skannaus on [pois käytöstä]. LUNien asetukset tulee määrittää       käsin ohjaimen aktivoinnin jälkeen."
+    "Automaattinen LUN-skannaus on [pois käytöstä]. LUNien asetukset on määritettävä       manuaalisesti ohjaimen aktivoinnin jälkeen."
   ],
   "Automatic LUN scan is [enabled]. Activating a controller which is       running in NPIV mode will automatically configures all its LUNs.": [
     "Automaattinen LUN-skannaus on [käytössä]. NPIV-tilassa toimivan ohjaimen       aktivoiminen määrittää automaattisesti kaikkien LUNien asetukset."
+  ],
+  "Available file systems": [
+    "Käytettävissä olevat tiedostojärjestelmät"
   ],
   "Available products": [
     "Saatavilla olevat tuotteet"
@@ -376,7 +382,7 @@ export default {
     "Tarkista seuraavat ennen jatkamista"
   ],
   "Choose a disk for placing the boot loader": [
-    "Valitse levy jolle käynnistyslatain asennetaan"
+    "Valitse levy käynnistyslataajan sijoittamista varten"
   ],
   "Choose device to bind by MAC": [
     "Valitse laite joka sidotaan MAC-osoitteeseen"
@@ -439,7 +445,7 @@ export default {
     "Määritä zFCP"
   ],
   "Configured for installation only": [
-    "Asetukset tehty vain asennuksen ajaksi"
+    "Määritetty vain asennusta varten"
   ],
   "Configuring the product, please wait ...": [
     "Tehdään tuotteen asetuksia, odota hetki ..."
@@ -558,6 +564,9 @@ export default {
   "DNS": [
     "DNS"
   ],
+  "DNS data list": [
+    "DNS-tietoluettelo"
+  ],
   "Deactivate": [
     "Deaktivoi"
   ],
@@ -666,6 +675,9 @@ export default {
   "Do not format %s and keep the data": [
     "Älä alusta kohdetta %s ja säilytä tiedot"
   ],
+  "Do not modify": [
+    "Älä muokkaa"
+  ],
   "Do not use": [
     "Älä käytä"
   ],
@@ -757,12 +769,12 @@ export default {
     "Ext4"
   ],
   "Extend the installation beyond the currently selected device": [
-    "Laajenna asennusta käyttämään muutakin kuin nykyistä laitetta",
-    "Laajenna asennusta käyttämään muutakin kuin nykyisiä %d laitteita"
+    "Laajenna asennus tällä hetkellä valitun %d laitteen ulkopuolelle",
+    "Laajenna asennus nykyisten %d laitteen ulkopuolelle"
   ],
   "Extend the installation beyond the currently selected disk": [
-    "Laajenna asennusta käyttämään muutakin kuin nykyistä levyä",
-    "Laajenna asennusta käyttämään muutakin kuin nykyisiä %d levyjä"
+    "Laajenna asennus tällä hetkellä valitun levyn ulkopuolelle",
+    "Laajenna asennus nykyisten %d levyn ulkopuolelle"
   ],
   "Extensions": [
     "Laajennukset"
@@ -998,6 +1010,9 @@ export default {
   ],
   "Installing the system, please wait...": [
     "Asennetaan järjestelmää, ole hyvä ja odota..."
+  ],
+  "Interface": [
+    "Liittymä"
   ],
   "Invalid storage settings": [
     "Virheelliset tallennustilan asetukset"
@@ -1464,10 +1479,10 @@ export default {
     "Julkinen verkko"
   ],
   "Question": [
-    "Kysmys"
+    "Kysymys"
   ],
   "Read zFCP devices": [
-    "Tunnista zFCP-laitteet"
+    "Lue zFCP-laitteet"
   ],
   "Reboot": [
     "Käynnistä uudelleen"
@@ -1488,7 +1503,7 @@ export default {
     "Rekisteröinti"
   ],
   "Registration certificate": [
-    "Rekisteröintivarmenn"
+    "Rekisteröintitodistus"
   ],
   "Registration code": [
     "Rekisteröintikoodi"
@@ -1530,7 +1545,7 @@ export default {
     "Palauta oletusasetuksiin"
   ],
   "Resource not found or lost": [
-    "Resurssia ei löytynyt, tai se on kadonnut"
+    "Resurssia ei löytynyt tai se on kadonnut"
   ],
   "Result": [
     "Tulos"
@@ -1578,7 +1593,7 @@ export default {
     "Hae"
   ],
   "Secured network": [
-    "Turvallinen verkko"
+    "Suojattu verkko"
   ],
   "Security": [
     "Tietoturva"
@@ -2064,7 +2079,7 @@ export default {
     "Tämä käyttää levyn olemassa olevaa tiedostojärjestelmää"
   ],
   "This will affect only the installer interface, not the product to be installed. You can adjust the product’s localization later in the Localization settings page.": [
-    "Tämä vaikuttaa vain asennusohjelman käyttöliittymään, ei asennettavaan tuotteeseen. Voit muuttaa tuotteen kotoistamisesta myöhemmin asetussivulta."
+    "Tämä vaikuttaa vain asennusohjelman käyttöliittymään, ei asennettavaan tuotteeseen. Voit muuttaa tuotteen kotoistamista myöhemmin asetussivulla."
   ],
   "Time zone": [
     "Aikavyöhyke"
@@ -2319,7 +2334,7 @@ export default {
     "Yhdistetään julkiseen verkkoon ilman salausta. Tietosi eivät välttämättä ole turvassa."
   ],
   "Your system is rebooting": [
-    "Järjestelmä käynnistyy uudelleen"
+    "Järjestelmäsi käynnistyy uudelleen"
   ],
   "ZFCP": [
     "ZFCP"
