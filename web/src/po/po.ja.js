@@ -42,14 +42,17 @@ export default {
   "%1$s is already assigned to %2$s": [
     "%1$s は既に %2$s に割り当て済みです"
   ],
-  "%1$s is already assigned to a new logical volume in %2$s": [
-    "%1$s は既に %2$s 内の新しい論理ボリュームに割り当て済みです"
+  "%1$s is already assigned to a new logical volume in the volume group %2$s": [
+    "%1$s は既にボリュームグループ %2$s 内の新しい論理ボリュームに割り当て済みです"
   ],
   "%1$s is already assigned to a new partition on %2$s": [
     "%1$s は既に %2$s 内の新しいパーティションに割り当て済みです"
   ],
-  "%1$s is already assigned to the logical volume %2$s in %3$s": [
-    "%1$s は既に %3$s 内の論理ボリューム %2$s に割り当て済みです"
+  "%1$s is already assigned to the logical volume %2$s in the volume group %3$s": [
+    "%1$s は既にボリュームグループ %3$s 内の論理ボリューム %2$s に割り当て済みです"
+  ],
+  "%1$s is already assigned to the new logical volume %2$s in the volume group %3$s": [
+    "%1$s は既にボリュームグループ %3$s 内の新しい論理ボリューム %2$s に割り当て済みです"
   ],
   "%1$s keyboard - %2$s timezone": [
     "%1$s キーボード - %2$s タイムゾーン"
@@ -57,8 +60,8 @@ export default {
   "%1$s will be created as a partition at %2$s": [
     "%1$s を %2$s 内のパーティションとして作成します"
   ],
-  "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
-    "%1$s には起動に必要な設定済み LVM グループ '%2$s' とパーティションが含まれています"
+  "%1$s will still contain the LVM group %2$s and any partition needed to boot": [
+    "%1$s にはまだ LVM グループ %2$s と起動に必要なパーティションが含まれています"
   ],
   "%1$s+%2$s+%3$s to move focus out": [
     "フォーカスを外すには %1$s+%2$s+%3$s を押してください"
@@ -347,9 +350,6 @@ export default {
   ],
   "Add connection": [
     "接続の追加"
-  ],
-  "Add device menu": [
-    "デバイスメニューの追加"
   ],
   "Add logical volume": [
     "論理ボリュームの追加"
@@ -1806,14 +1806,14 @@ export default {
   "It is chosen for booting and for some LVM groups": [
     "起動用といくつかの LVM グループ向けに選択済み"
   ],
-  "It is chosen for booting and for the LVM group '%s'": [
-    "起動用と LVM グループ '%s' 向けに選択済み"
+  "It is chosen for booting and for the LVM group %s": [
+    "起動用と LVM グループ %s 向けに選択済み"
   ],
   "It is chosen for some LVM groups": [
     "いくつかの LVM グループ向けに選択済み"
   ],
-  "It is chosen for the LVM group '%s'": [
-    "LVM グループ '%s' 向けに選択済み"
+  "It is chosen for the LVM group %s": [
+    "LVM グループ %s 向けに選択済み"
   ],
   "It is offline and must be activated before formatting it.": [
     "オフライン状態になっています。フォーマットを実施するには、あらかじめ有効化しなければなりません。"
@@ -3072,8 +3072,8 @@ export default {
   "The 'primary' option is only valid for %s modes": [
     "'primary' オプションは %s モードの時にのみ有効です"
   ],
-  "The LVM group '%1$s' will remain at %2$s": [
-    "LVM グループ '%1$s' が %2$s に残されます"
+  "The LVM group %1$s will remain at %2$s": [
+    "LVM グループ %1$s が %2$s に残されます"
   ],
   "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
     "Trusted Platform Module (TPM) が起動時に毎回システムの完全性を確認し、問題がなければ情報の解読を行います。"
@@ -3528,8 +3528,8 @@ export default {
   "Volume group": [
     "ボリュームグループ"
   ],
-  "Volume group '%s' already exists. Enter a different name.": [
-    "ボリュームグループ '%s' は既に存在しています。別の名前を入力してください。"
+  "Volume group %s already exists. Enter a different name.": [
+    "ボリュームグループ %s は既に存在しています。別の名前を入力してください。"
   ],
   "Volume groups cannot be formatted": [
     "ボリュームグループはフォーマットできません"

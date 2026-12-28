@@ -43,13 +43,16 @@ export default {
   "%1$s is already assigned to %2$s": [
     "%1$s უკვე მინიჭებულია %2$s-ზე"
   ],
-  "%1$s is already assigned to a new logical volume in %2$s": [
+  "%1$s is already assigned to a new logical volume in the volume group %2$s": [
     "%1$s უკვე მინიჭებულია ახალ ლოგიკურ ტომზე ჯგუფიდან %2$s"
   ],
   "%1$s is already assigned to a new partition on %2$s": [
     "%1$s უკვე მინიჭებულია ახალ დანაყოფზე დისკზე %2$s"
   ],
-  "%1$s is already assigned to the logical volume %2$s in %3$s": [
+  "%1$s is already assigned to the logical volume %2$s in the volume group %3$s": [
+    "%1$s უკვე მინიჭებულია ლოგიკურ ტომზე %2$s ტომების ჯგუფიდან %3$s"
+  ],
+  "%1$s is already assigned to the new logical volume %2$s in the volume group %3$s": [
     "%1$s უკვე მინიჭებულია ლოგიკურ ტომზე %2$s ჯგუფიდან %3$s"
   ],
   "%1$s keyboard - %2$s timezone": [
@@ -59,8 +62,8 @@ export default {
     "%1$s შეიქმნება დანაყოფის სახით %2$s-ზე",
     "%1$s შეიქმნება დანაყოფების სახით %2$s-ზე"
   ],
-  "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
-    "%1$s, მხოლოდ, შეიცავს LVM ჯგუფს '%2$s' და ყველა დანაყოფს, რომელიც ჩატვირთვისთვისაა საჭირო"
+  "%1$s will still contain the LVM group %2$s and any partition needed to boot": [
+    "%1$s მაინც შეიცავს LVM ჯგუფს '%2$s' და ყველა დანაყოფს, რომელიც ჩატვირთვისთვისაა საჭირო"
   ],
   "%1$s+%2$s+%3$s to move focus out": [
     "%1$s+%2$s+%3$s ფოკუსის გასატანად"
@@ -375,9 +378,6 @@ export default {
   ],
   "Add connection": [
     "კავშირის დამატება"
-  ],
-  "Add device menu": [
-    "მოწყობილობის მენიუს დამატება"
   ],
   "Add logical volume": [
     "ლოგიკური ტომის დამატება"
@@ -1854,14 +1854,14 @@ export default {
   "It is chosen for booting and for some LVM groups": [
     "ის არჩეულია ჩასატვირთად და ზოგიერთი LVM ჯგუფებისთვის"
   ],
-  "It is chosen for booting and for the LVM group '%s'": [
-    "არჩეულია ჩასატვირთად და LVM-ის ჯგუფისთვის '%s'"
+  "It is chosen for booting and for the LVM group %s": [
+    "არჩეულია ჩასატვირთად და LVM-ის ჯგუფისთვის %s"
   ],
   "It is chosen for some LVM groups": [
     "ის არჩეულია ზოგიერთი LVM ჯგუფისთვის"
   ],
-  "It is chosen for the LVM group '%s'": [
-    "არჩეულია LVM ჯგუფისთვის '%s'"
+  "It is chosen for the LVM group %s": [
+    "არჩეულია LVM ჯგუფისთვის %s"
   ],
   "It is offline and must be activated before formatting it.": [
     "გათიშულია და უნდა გაააქტიუროთ, სანამ დააფორმატებთ."
@@ -3129,8 +3129,8 @@ export default {
   "The 'primary' option is only valid for %s modes": [
     "პარამეტრი 'primary', მხოლოდ, %s რეჟიმებისთვისაა"
   ],
-  "The LVM group '%1$s' will remain at %2$s": [
-    "LVM ჯგუფი '%1$s' დარჩება დისკზე '%2$s'"
+  "The LVM group %1$s will remain at %2$s": [
+    "LVM ჯგუფი %1$s დარჩება დისკზე %2$s"
   ],
   "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
     ""
@@ -3591,8 +3591,8 @@ export default {
   "Volume group": [
     "ტომების ჯგუფი"
   ],
-  "Volume group '%s' already exists. Enter a different name.": [
-    "ტომების ჯგუფი '%s' უკვე არსებობს. შეიყვანეთ განსხვავებული სახელი."
+  "Volume group %s already exists. Enter a different name.": [
+    "ტომების ჯგუფი %s უკვე არსებობს. შეიყვანეთ განსხვავებული სახელი."
   ],
   "Volume groups cannot be formatted": [
     "ტომის ჯგუფების დაფორმატება შეუძლებელია"

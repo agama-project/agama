@@ -42,14 +42,17 @@ export default {
   "%1$s is already assigned to %2$s": [
     "%1$s sudah ditetapkan ke %2$s"
   ],
-  "%1$s is already assigned to a new logical volume in %2$s": [
-    "%1$s sudah ditetapkan ke logical volume baru di %2$s"
+  "%1$s is already assigned to a new logical volume in the volume group %2$s": [
+    "%1$s sudah ditetapkan ke logical volume baru di volume group %2$s"
   ],
   "%1$s is already assigned to a new partition on %2$s": [
     "%1$s sudah ditetapkan ke partisi baru di %2$s"
   ],
-  "%1$s is already assigned to the logical volume %2$s in %3$s": [
-    "%1$s sudah ditetapkan ke logical volume %2$s di %3$s"
+  "%1$s is already assigned to the logical volume %2$s in the volume group %3$s": [
+    "%1$s sudah ditetapkan ke logical volume %2$s di volume group %3$s"
+  ],
+  "%1$s is already assigned to the new logical volume %2$s in the volume group %3$s": [
+    "%1$s sudah ditetapkan ke logical volume baru %2$s di volume group %3$s"
   ],
   "%1$s keyboard - %2$s timezone": [
     "Keyboard %1$s - zona waktu %2$s"
@@ -57,8 +60,8 @@ export default {
   "%1$s will be created as a partition at %2$s": [
     "%1$s akan dibuat sebagai partisi di %2$s"
   ],
-  "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
-    "%1$s masih akan berisi grup LVM ‘%2$s’ dan partisi apa pun yang diperlukan untuk booting"
+  "%1$s will still contain the LVM group %2$s and any partition needed to boot": [
+    "%1$s akan tetap berisi grup LVM %2$s dan partisi apa pun yang diperlukan untuk booting"
   ],
   "%1$s+%2$s+%3$s to move focus out": [
     "%1$s+%2$s+%3$s untuk memindahkan fokus keluar"
@@ -347,9 +350,6 @@ export default {
   ],
   "Add connection": [
     "Tambahkan koneksi"
-  ],
-  "Add device menu": [
-    "Tambahkan menu perangkat"
   ],
   "Add logical volume": [
     "Tambahkan volume logis"
@@ -1806,14 +1806,14 @@ export default {
   "It is chosen for booting and for some LVM groups": [
     "Ini dipilih untuk booting dan untuk beberapa grup LVM"
   ],
-  "It is chosen for booting and for the LVM group '%s'": [
-    "Ini dipilih untuk booting dan untuk grup LVM '%s'"
+  "It is chosen for booting and for the LVM group %s": [
+    "Dipilih untuk booting dan untuk grup LVM %s"
   ],
   "It is chosen for some LVM groups": [
     "Ini dipilih untuk beberapa grup LVM"
   ],
-  "It is chosen for the LVM group '%s'": [
-    "Ini dipilih untuk grup LVM '%s'"
+  "It is chosen for the LVM group %s": [
+    "Dipilih untuk grup LVM %s"
   ],
   "It is offline and must be activated before formatting it.": [
     "Perangkat ini dalam keadaan luring dan harus diaktifkan terlebih dahulu sebelum diformat."
@@ -3072,8 +3072,8 @@ export default {
   "The 'primary' option is only valid for %s modes": [
     "Opsi 'primary' hanya berlaku untuk mode %s"
   ],
-  "The LVM group '%1$s' will remain at %2$s": [
-    "Grup LVM ‘%1$s’ akan tetap berada di %2$s"
+  "The LVM group %1$s will remain at %2$s": [
+    "Grup LVM %1$s akan tetap berada di %2$s"
   ],
   "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
     "Trusted Platform Module (TPM) akan memverifikasi integritas sistem pada setiap boot lalu mendekripsi informasi."
@@ -3528,8 +3528,8 @@ export default {
   "Volume group": [
     "Volume group"
   ],
-  "Volume group '%s' already exists. Enter a different name.": [
-    "Grup volume ‘%s’ sudah ada. Masukkan nama yang berbeda."
+  "Volume group %s already exists. Enter a different name.": [
+    "Volume group %s sudah ada. Masukkan nama yang berbeda."
   ],
   "Volume groups cannot be formatted": [
     "Grup volume tidak dapat diformat"

@@ -43,14 +43,8 @@ export default {
   "%1$s is already assigned to %2$s": [
     "%1$s ja s'ha assignat a %2$s"
   ],
-  "%1$s is already assigned to a new logical volume in %2$s": [
-    "%1$s ja s'ha assignat a un volum lògic nou a %2$s"
-  ],
   "%1$s is already assigned to a new partition on %2$s": [
     "%1$s ja s'assignat a una partició nova a %2$s"
-  ],
-  "%1$s is already assigned to the logical volume %2$s in %3$s": [
-    "%1$s ja s'ha assignat al volum lògic %2$s a %3$s"
   ],
   "%1$s keyboard - %2$s timezone": [
     "Teclat: %1$s - Zona horària: %2$s"
@@ -58,9 +52,6 @@ export default {
   "%1$s will be created as a partition at %2$s": [
     "%1$s es crearà com a partició a %2$s",
     "%1$s es crearan com a particions a %2$s"
-  ],
-  "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
-    "%1$s encara contindrà el grup d'LVM %2$s i qualsevol partició necessària per a arrencar"
   ],
   "%1$s+%2$s+%3$s to move focus out": [
     "%1$s+%2$s+%3$s per moure el focus fora"
@@ -375,9 +366,6 @@ export default {
   ],
   "Add connection": [
     "Afegeix-hi una connexió"
-  ],
-  "Add device menu": [
-    "Afegeix el menú del dispositiu"
   ],
   "Add logical volume": [
     "Afegeix un volum lògic"
@@ -1854,14 +1842,8 @@ export default {
   "It is chosen for booting and for some LVM groups": [
     "S'ha triat per a l'arrencada i per a alguns grups d'LVM"
   ],
-  "It is chosen for booting and for the LVM group '%s'": [
-    "S'ha triat per a l'arrencada i per al grup d'LVM %s"
-  ],
   "It is chosen for some LVM groups": [
     "S'ha triat per a alguns grups d'LVM"
-  ],
-  "It is chosen for the LVM group '%s'": [
-    "S'ha triat per al grup d'LVM %s"
   ],
   "It is offline and must be activated before formatting it.": [
     "És fora de línia i s'ha d'activar abans de formatar-lo."
@@ -3129,9 +3111,6 @@ export default {
   "The 'primary' option is only valid for %s modes": [
     "L'opció primària només és vàlida per als modes %s"
   ],
-  "The LVM group '%1$s' will remain at %2$s": [
-    "El grup d'LVM %1$s es mantindrà a %2$s"
-  ],
   "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
     "El Trusted Platform Module (TPM) verificarà la integritat del sistema a cada arrencada i, tot seguit, desencriptarà la informació."
   ],
@@ -3590,9 +3569,6 @@ export default {
   ],
   "Volume group": [
     "Grup de volums"
-  ],
-  "Volume group '%s' already exists. Enter a different name.": [
-    "El grup de volums %s ja existeix. Introduïu un nom diferent."
   ],
   "Volume groups cannot be formatted": [
     "Els grups de volums no es poden formatar"

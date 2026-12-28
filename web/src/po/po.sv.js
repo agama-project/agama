@@ -43,14 +43,17 @@ export default {
   "%1$s is already assigned to %2$s": [
     "%1$s är redan tilldelad till %2$s"
   ],
-  "%1$s is already assigned to a new logical volume in %2$s": [
-    "%1$s är redan tilldelad en ny logisk volym i %2$s"
+  "%1$s is already assigned to a new logical volume in the volume group %2$s": [
+    "%1$s är redan tilldelad en ny logisk volym i volymgruppen %2$s"
   ],
   "%1$s is already assigned to a new partition on %2$s": [
     "%1$s är redan tilldelad en ny partition på %2$s"
   ],
-  "%1$s is already assigned to the logical volume %2$s in %3$s": [
-    "%1$s är redan tilldelad den logiska volymen %2$s i %3$s"
+  "%1$s is already assigned to the logical volume %2$s in the volume group %3$s": [
+    "%1$s är redan tilldelad den logiska volymen %2$s i volymgruppen %3$s"
+  ],
+  "%1$s is already assigned to the new logical volume %2$s in the volume group %3$s": [
+    "%1$s är redan tilldelad den nya logiska volymen %2$s i volymgruppen %3$s"
   ],
   "%1$s keyboard - %2$s timezone": [
     "%1$s tangentbord - %2$s tidszon"
@@ -59,8 +62,8 @@ export default {
     "%1$s kommer att skapas som en partition på %2$s",
     "%1$s kommer att skapa partitioner på %2$s"
   ],
-  "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
-    "%1$s kommer fortfarande att innehålla LVM-gruppen '%2$s' och eventuell partition som behövs för att starta systemet"
+  "%1$s will still contain the LVM group %2$s and any partition needed to boot": [
+    "%1$s kommer fortfarande att innehålla LVM-grupp %2$s och eventuell partition som krävs för uppstart"
   ],
   "%1$s+%2$s+%3$s to move focus out": [
     "%1$s+%2$s+%3$s för att flytta fokus utåt"
@@ -375,9 +378,6 @@ export default {
   ],
   "Add connection": [
     "Lägg till anslutning"
-  ],
-  "Add device menu": [
-    "Lägg till enhetsmeny"
   ],
   "Add logical volume": [
     "Lägg till logisk volym"
@@ -1854,14 +1854,14 @@ export default {
   "It is chosen for booting and for some LVM groups": [
     "Den är vald för uppstart och för vissa LVM-grupper"
   ],
-  "It is chosen for booting and for the LVM group '%s'": [
-    "Den är vald för uppstart och för LVM-gruppen '%s'"
+  "It is chosen for booting and for the LVM group %s": [
+    "Den är vald för uppstart och för LVM-gruppen %s"
   ],
   "It is chosen for some LVM groups": [
     "Den är vald för vissa LVM-grupper"
   ],
-  "It is chosen for the LVM group '%s'": [
-    "Den är vald för LVM-gruppen '%s'"
+  "It is chosen for the LVM group %s": [
+    "Den är vald för LVM-gruppen %s"
   ],
   "It is offline and must be activated before formatting it.": [
     "Den är offline och måste aktiveras innan den formateras."
@@ -3129,8 +3129,8 @@ export default {
   "The 'primary' option is only valid for %s modes": [
     "Det 'primära' alternativet är endast giltigt för %s lägen"
   ],
-  "The LVM group '%1$s' will remain at %2$s": [
-    "LVM-gruppen '%1$s' kommer att vara kvar på %2$s"
+  "The LVM group %1$s will remain at %2$s": [
+    "LVM-grupp %1$s kommer att vara kvar på %2$s"
   ],
   "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
     "TPM (Trusted Platform Module) verifierar systemets integritet vid varje uppstart och dekrypterar sedan informationen."
@@ -3591,8 +3591,8 @@ export default {
   "Volume group": [
     "Volymgrupp"
   ],
-  "Volume group '%s' already exists. Enter a different name.": [
-    "Volymgrupp '%s' existerar redan. Ange ett annat namn."
+  "Volume group %s already exists. Enter a different name.": [
+    "Volymgrupp %s existerar redan. Ange ett annat namn."
   ],
   "Volume groups cannot be formatted": [
     "Volymgrupper kan inte formateras"

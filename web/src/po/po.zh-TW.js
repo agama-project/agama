@@ -45,9 +45,6 @@ export default {
   "%1$s will be created as a partition at %2$s": [
     "%1$s 將建立為 %2$s 上的分割區"
   ],
-  "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
-    "%1$s 仍將包含 LVM 群組 '%2$s' 和開機所需的任何分割區"
-  ],
   "%1$s+%2$s+%3$s to move focus out": [
     ""
   ],
@@ -245,9 +242,6 @@ export default {
   ],
   "Add connection": [
     "新增連接"
-  ],
-  "Add device menu": [
-    "新增裝置功能表"
   ],
   "Add logical volume": [
     "新增邏輯磁碟區"
@@ -1413,14 +1407,8 @@ export default {
   "It is chosen for booting and for some LVM groups": [
     "該裝置選定用於開機及部分 LVM 群組"
   ],
-  "It is chosen for booting and for the LVM group '%s'": [
-    "該裝置選定用於開機及 LVM 群組 '%s'"
-  ],
   "It is chosen for some LVM groups": [
     "該裝置選定用於部分 LVM 群組"
-  ],
-  "It is chosen for the LVM group '%s'": [
-    "該裝置選定用於 LVM 群組 '%s'"
   ],
   "It is offline and must be activated before formatting it.": [
     "該裝置已離線，必須將其啟用才能進行格式化。"
@@ -2511,9 +2499,6 @@ export default {
   "The 'primary' option is only valid for %s modes": [
     "'主裝置' 選項僅適用於 %s 模式"
   ],
-  "The LVM group '%1$s' will remain at %2$s": [
-    "LVM 群組 '%1$s' 將保留在 %2$s 中"
-  ],
   "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
     ""
   ],
@@ -2891,9 +2876,6 @@ export default {
   ],
   "View license": [
     "檢視授權合約"
-  ],
-  "Volume group '%s' already exists. Enter a different name.": [
-    "磁碟區群組 '%s' 已存在。請輸入其他名稱。"
   ],
   "Volume groups cannot be formatted": [
     "無法格式化磁碟區群組"

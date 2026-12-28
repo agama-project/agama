@@ -47,9 +47,6 @@ export default {
     "%1$s wird als Partition unter %2$s erstellt",
     "%1$s werden als Partitionen unter %2$s erstellt"
   ],
-  "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
-    "%1$s wird weiterhin die LVM-Gruppe ‚%2$s‘ und alle zum Booten benötigten Partitionen enthalten"
-  ],
   "%1$s+%2$s+%3$s to move focus out": [
     "%1$s+%2$s+%3$s, um den Fokus zu verlagern"
   ],
@@ -291,9 +288,6 @@ export default {
   ],
   "Add connection": [
     "Verbindung hinzufügen"
-  ],
-  "Add device menu": [
-    "Gerätemenü hinzufügen"
   ],
   "Add logical volume": [
     "Logisches Volume hinzufügen"
@@ -1561,14 +1555,8 @@ export default {
   "It is chosen for booting and for some LVM groups": [
     "Es wird zum Booten und für einige LVM-Gruppen ausgewählt"
   ],
-  "It is chosen for booting and for the LVM group '%s'": [
-    "Es wird zum Booten und für die LVM-Gruppe ‚%s‘ ausgewählt"
-  ],
   "It is chosen for some LVM groups": [
     "Es wird für einige LVM-Gruppen ausgewählt"
-  ],
-  "It is chosen for the LVM group '%s'": [
-    "Es wird für die LVM-Gruppe ‚%s‘ ausgewählt"
   ],
   "It is offline and must be activated before formatting it.": [
     "Es ist offline und muss vor dem Formatieren aktiviert werden."
@@ -2706,14 +2694,14 @@ export default {
   "The 'primary' option is only valid for %s modes": [
     "Die Option ‚primary‘ ist nur für %s-Modi gültig"
   ],
-  "The LVM group '%1$s' will remain at %2$s": [
-    "Die LVM-Gruppe ‚%1$s‘ wird bei %2$s bleiben"
-  ],
   "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
     ""
   ],
   "The [language and region] settings for the product may offer more options to choose from.": [
     "Die Einstellungen für [Sprache und Region] des Produkts bieten möglicherweise weitere Auswahlmöglichkeiten."
+  ],
+  "The configuration is not valid to install the system": [
+    "Die Konfiguration ist für die Installation des Systems ungültig"
   ],
   "The configuration is read-only.": [
     "Die Konfiguration ist nur lesbar."
@@ -3092,9 +3080,6 @@ export default {
   ],
   "View license": [
     "Lizenz ansehen"
-  ],
-  "Volume group '%s' already exists. Enter a different name.": [
-    "Volume-Gruppe ‚%s‘ existiert bereits. Geben Sie einen anderen Namen ein."
   ],
   "Volume groups cannot be formatted": [
     "Volume-Gruppen können nicht formatiert werden"
