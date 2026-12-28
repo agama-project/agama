@@ -229,6 +229,12 @@ impl<A: Actor> Clone for Handler<A> {
 }
 
 impl<A: Actor> Handler<A> {
+    /// Creates a dummy handler with a disconnected receiver, useful for testing.
+    pub fn dummy() -> Self {
+        let (tx, _rx) = mpsc::unbounded_channel();
+        Self { sender: tx }
+    }
+
     /// Sends a message and waits for the answer.
     ///
     /// * `msg`: message to send to the actor.

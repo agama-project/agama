@@ -504,7 +504,7 @@ impl MessageHandler<message::IsPatternSelected> for Service {
 }
 
 const LIVE_REPO_DIR: &str = "run/initramfs/live/install";
-const DUD_REPO_DIR: &str = "var/lib/agama/dud/repo";
+pub(crate) const DUD_REPO_DIR: &str = "var/lib/agama/dud/repo";
 
 /// Alias used for the predefined repository pointing to the local (off-line) installation media.
 pub(crate) const INSTALLATION_REPO_ALIAS: &str = "Installation";
