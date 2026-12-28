@@ -32,90 +32,87 @@ jest.mock("~/utils", () => ({
 }));
 
 // Monaco editor used in <ConfigEditor> is too heavy to render in tests
-const mockReload = jest.fn();
+const mockMounted = jest.fn();
 jest.mock("~/components/core/ConfigEditor", () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { forwardRef, useImperativeHandle } = require("react");
+  const { useEffect } = require("react");
 
-  return forwardRef(
-    (
-      {
-        onChange,
-        onValidationChange,
-        onOutdatedChange,
-        onFileTypeChange,
-        isReadOnly,
-        onValidate,
-        validationResult,
-      }: {
-        onChange?: (code: string) => void;
-        onValidationChange?: (isValid: boolean) => void;
-        onOutdatedChange?: (isOutdated: boolean) => void;
-        onFileTypeChange?: (type: "json" | "jsonnet") => void;
-        isReadOnly?: boolean;
-        onValidate?: () => void;
-        validationResult?: { isValid: boolean; errors: string[] };
-      },
-      ref: React.Ref<unknown>,
-    ) => {
-      useImperativeHandle(ref, () => ({ reload: mockReload }));
+  return ({
+    onChange,
+    onValidationChange,
+    onOutdatedChange,
+    onFileTypeChange,
+    isReadOnly,
+    onValidate,
+    validationResult,
+  }: {
+    onChange?: (code: string) => void;
+    onValidationChange?: (isValid: boolean) => void;
+    onOutdatedChange?: (isOutdated: boolean) => void;
+    onFileTypeChange?: (type: "json" | "jsonnet") => void;
+    isReadOnly?: boolean;
+    onValidate?: () => void;
+    validationResult?: { isValid: boolean; errors: string[] };
+  }) => {
+    useEffect(() => {
+      mockMounted();
+    }, []);
 
-      return (
-        <div>
-          <div>ConfigEditor Mock</div>
-          <div aria-label="Validation result">{JSON.stringify(validationResult ?? null)}</div>
-          <div aria-label="Editor state">{isReadOnly ? "read only" : "writable"}</div>
-          <button
-            onClick={() => {
-              onChange?.('{"software":{"product":"Agama"}}');
-              onFileTypeChange?.("json");
-              onValidationChange?.(true);
-            }}
-            aria-label="Set Valid Config"
-          >
-            Set Valid
-          </button>
-          <button
-            onClick={() => {
-              onChange?.("{invalid-json}");
-              onValidationChange?.(false);
-            }}
-            aria-label="Set Invalid Config"
-          >
-            Set Invalid
-          </button>
-          <button
-            onClick={() => {
-              onChange?.('{"software":{"unknownProp":123}}');
-              onValidationChange?.(false);
-            }}
-            aria-label="Set Schema Invalid Config"
-          >
-            Set Schema Invalid
-          </button>
-          <button
-            onClick={() => {
-              onChange?.("local product = 'Agama'; { software: { product } }");
-              onFileTypeChange?.("jsonnet");
-              onValidationChange?.(true);
-            }}
-            aria-label="Set Jsonnet Config"
-          >
-            Set Jsonnet
-          </button>
-          <button onClick={() => onValidate?.()} aria-label="Validate">
-            Validate
-          </button>
-          <button onClick={() => onOutdatedChange?.(true)} aria-label="Set Outdated">
-            Set Outdated
-          </button>
-          <button onClick={() => onOutdatedChange?.(false)} aria-label="Set Up To Date">
-            Set Up To Date
-          </button>
-        </div>
-      );
-    },
-  );
+    return (
+      <div>
+        <div>ConfigEditor Mock</div>
+        <div aria-label="Validation result">{JSON.stringify(validationResult ?? null)}</div>
+        <div aria-label="Editor state">{isReadOnly ? "read only" : "writable"}</div>
+        <button
+          onClick={() => {
+            onChange?.('{"software":{"product":"Agama"}}');
+            onFileTypeChange?.("json");
+            onValidationChange?.(true);
+          }}
+          aria-label="Set Valid Config"
+        >
+          Set Valid
+        </button>
+        <button
+          onClick={() => {
+            onChange?.("{invalid-json}");
+            onValidationChange?.(false);
+          }}
+          aria-label="Set Invalid Config"
+        >
+          Set Invalid
+        </button>
+        <button
+          onClick={() => {
+            onChange?.('{"software":{"unknownProp":123}}');
+            onValidationChange?.(false);
+          }}
+          aria-label="Set Schema Invalid Config"
+        >
+          Set Schema Invalid
+        </button>
+        <button
+          onClick={() => {
+            onChange?.("local product = 'Agama'; { software: { product } }");
+            onFileTypeChange?.("jsonnet");
+            onValidationChange?.(true);
+          }}
+          aria-label="Set Jsonnet Config"
+        >
+          Set Jsonnet
+        </button>
+        <button onClick={() => onValidate?.()} aria-label="Validate">
+          Validate
+        </button>
+        <button onClick={() => onOutdatedChange?.(true)} aria-label="Set Outdated">
+          Set Outdated
+        </button>
+        <button onClick={() => onOutdatedChange?.(false)} aria-label="Set Up To Date">
+          Set Up To Date
+        </button>
+      </div>
+    );
+  };
 });
 
 const mockPutConfig = jest.fn();
@@ -234,8 +231,10 @@ describe("ConfigDialog", () => {
     await user.click(screen.getByRole("button", { name: "Set Outdated" }));
     expect(within(footer).getByText(/changed outside of this editor/)).toBeVisible();
 
+    mockMounted.mockClear();
     await user.click(within(footer).getByRole("button", { name: "Reload it" }));
-    expect(mockReload).toHaveBeenCalled();
+    // mounted again, so it loads the configuration from the server
+    expect(mockMounted).toHaveBeenCalledTimes(1);
 
     await user.click(screen.getByRole("button", { name: "Set Up To Date" }));
     expect(within(footer).queryByText(/changed outside of this editor/)).toBeNull();

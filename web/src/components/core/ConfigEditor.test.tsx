@@ -21,8 +21,8 @@
  */
 
 import React from "react";
-import { act, fireEvent, screen, waitFor } from "@testing-library/react";
-import ConfigEditor, { ConfigEditorHandle } from "./ConfigEditor";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
+import ConfigEditor from "./ConfigEditor";
 import { plainRender } from "~/test-utils";
 
 const mockIsoTimestamp = jest.fn();
@@ -723,13 +723,12 @@ describe("ConfigEditor", () => {
       } as Response);
 
     const onOutdatedChange = jest.fn();
-    const editorRef = React.createRef<ConfigEditorHandle>();
 
     const renderLoaded = async (onChange?: (code: string) => void) => {
       onOutdatedChange.mockClear();
       mockServerConfig(mockConfig);
       const result = plainRender(
-        <ConfigEditor ref={editorRef} onChange={onChange} onOutdatedChange={onOutdatedChange} />,
+        <ConfigEditor onChange={onChange} onOutdatedChange={onOutdatedChange} />,
       );
       await screen.findByLabelText("Configuration code");
       await waitFor(() => expect(mockEventHandler).toBeDefined());
@@ -795,11 +794,7 @@ describe("ConfigEditor", () => {
         '{"software":{"product":"Updated"}}',
       );
 
-      act(() => editorRef.current?.reload());
-
-      expect(screen.getByLabelText("Configuration code").textContent).toBe(newFormatted);
-      expect(onChange).toHaveBeenLastCalledWith(newFormatted);
-      expect(onOutdatedChange).toHaveBeenLastCalledWith(false);
+      expect(onChange).not.toHaveBeenCalledWith(newFormatted);
     });
 
     it("reports up to date content when the server configuration goes back to the loaded one", async () => {

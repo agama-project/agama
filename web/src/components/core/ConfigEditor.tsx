@@ -20,7 +20,7 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Button,
   ExpandableSection,
@@ -143,12 +143,6 @@ export type ConfigEditorProps = {
   validationResult?: ValidationResult;
 };
 
-/** Actions the editor offers to its parent component. */
-export type ConfigEditorHandle = {
-  /** Replaces the editor content with the newer configuration from the server. */
-  reload: () => void;
-};
-
 /**
  * Collapsed list of errors, it only shows how many errors there are until it
  * is expanded.
@@ -191,20 +185,17 @@ const CONFIG_EVENTS = ["ConfigChanged", "ProposalChanged"];
  * Component showing the installation configuration in JSON format, with
  * options to copy, download, and edit the content with schema validation.
  */
-export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor(
-  {
-    onChange,
-    onValidationChange,
-    height = "360px",
-    onOutdatedChange,
-    onFileTypeChange,
-    isReadOnly = false,
-    onValidate,
-    isValidating = false,
-    validationResult,
-  },
-  ref,
-) {
+export default function ConfigEditor({
+  onChange,
+  onValidationChange,
+  height = "360px",
+  onOutdatedChange,
+  onFileTypeChange,
+  isReadOnly = false,
+  onValidate,
+  isValidating = false,
+  validationResult,
+}: ConfigEditorProps) {
   const { isDark } = useAppearance();
   const [config, setConfig] = useState<string | undefined>(undefined);
   const [schema, setSchema] = useState<object | null>(null);
@@ -310,17 +301,6 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
       }
     });
   }, [client]);
-
-  const reloadConfig = () => {
-    if (isReadOnly || pendingConfig === undefined) return;
-    loadedConfigRef.current = pendingConfig;
-    setFileType("json");
-    setConfig(pendingConfig);
-    onChangeRef.current?.(pendingConfig);
-    setPendingConfig(undefined);
-  };
-
-  useImperativeHandle(ref, () => ({ reload: reloadConfig }));
 
   const onOutdatedChangeRef = useRef(onOutdatedChange);
   onOutdatedChangeRef.current = onOutdatedChange;
@@ -683,4 +663,4 @@ export default forwardRef<ConfigEditorHandle, ConfigEditorProps>(function Editor
       )}
     </>
   );
-});
+}

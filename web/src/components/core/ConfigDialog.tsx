@@ -20,7 +20,7 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { Suspense, useMemo, useRef, useState } from "react";
+import React, { Suspense, useMemo, useState } from "react";
 import {
   Alert,
   Bullseye,
@@ -38,11 +38,7 @@ import { keyNames, withKeys } from "~/components/core/keys";
 import { _ } from "~/i18n";
 import { evaluateJsonnet, putConfig, validateConfig } from "~/api";
 import type { AxiosError } from "axios";
-import type {
-  ConfigEditorHandle,
-  ConfigFileType,
-  ValidationResult,
-} from "~/components/core/ConfigEditor";
+import type { ConfigFileType, ValidationResult } from "~/components/core/ConfigEditor";
 
 type ConfigDialogProps = {
   onClose: () => void;
@@ -85,7 +81,8 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
   // result of validating the Jsonnet file on the server
   const [validationResult, setValidationResult] = useState<ValidationResult | undefined>();
   const [fileType, setFileType] = useState<ConfigFileType>("json");
-  const editorRef = useRef<ConfigEditorHandle>(null);
+  // a new key mounts the editor again, which loads the configuration from the server
+  const [editorKey, setEditorKey] = useState(0);
 
   const { ctrl, space } = keyNames();
 
@@ -224,7 +221,12 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
                       )}
                     >
                       {(text) => (
-                        <Button variant="link" isInline onClick={() => editorRef.current?.reload()}>
+                        <Button
+                          variant="link"
+                          isInline
+                          isDisabled={isApplying}
+                          onClick={() => setEditorKey((key) => key + 1)}
+                        >
                           {text}
                         </Button>
                       )}
@@ -283,7 +285,7 @@ export default function ConfigDialog({ onClose }: ConfigDialogProps) {
         )}
         <Suspense fallback={fallback}>
           <ConfigEditor
-            ref={editorRef}
+            key={editorKey}
             onOutdatedChange={setIsOutdated}
             onFileTypeChange={setFileType}
             isReadOnly={isApplying}
