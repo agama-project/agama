@@ -39,6 +39,8 @@ translations:
       Enterprise Server.
     lo: ລຸ້ນຫຼ້າສຸດຂອງລະບົບປະຕິບັດການພັດທະນາໂດຍຊຸມຊົນ ທີ່ອີງໃສ່ SUSE Linux
       Enterprise Server ລຸ້ນຫຼ້າສຸດ.
+    lv: Jaunākā versija kopienas distributīvam, kura pamatā ir jaunākais SUSE Linux
+      Enterprise Server.
     nb_NO: Den nyeste versjonen av en fellesskapsbasert distribusjon basert på den
       nyeste SUSE Linux Enterprise Server.
     nl: De nieuwste versie van een community distributie gebaseerd op de laatse SUSE
@@ -77,6 +79,7 @@ translations:
         ka: სტანდარტული
         kab: Tizeɣt
         lo: ມາດຕະຖານ
+        lv: Standarta
         nb_NO: Standard
         nl: Standaard
         pl: Standardowy
@@ -104,6 +107,7 @@ translations:
         ka: სტანდარტული სისტემა
         kab: Anagraw n tizeɣt
         lo: ລະບົບມາດຕະຖານ
+        lv: Standarta sistēma
         pl: Standardowy system
         pt_BR: Sistema padrão
         ru: Стандартная система
@@ -129,6 +133,7 @@ translations:
         ja: 不変型
         ka: უცვლადი
         lo: ປ່ຽນແປງບໍ່ໄດ້ (Immutable)
+        lv: Nemaināma
         nb_NO: Immutable
         pl: Niezmienny
         pt_BR: Imutável
@@ -154,6 +159,7 @@ translations:
         ja: 不可分な更新機能を持つ不変型システム
         ka: უცვლელი სისტემა ატომური განახლებებით
         lo: ລະບົບທີ່ປ່ຽນແປງບໍ່ໄດ້ ພ້ອມກັບການອັບເດດແບບ atomic
+        lv: Nemaināma sistēma ar atomāriem atjauninājumiem
         nb_NO: Et uforanderlig system med atomiske oppdateringer
         pl: Niezmienny system z atomowymi aktualizacjami
         pt_BR: Sistema imutável com atualizações atômicas
