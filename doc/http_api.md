@@ -17,6 +17,8 @@ The API is designed around 3 main concepts: *system*, *config* and *proposal*.
 * *config*: represents the configuration for installing the target system.
 * *proposal*: represents what is going to be done in the target system.
 
+See [Main concepts](./concepts.md) for the precise definition of *system*, *config*, *extended config* and *proposal*.
+
 The *config* contains elements that can modify the *system*, the *proposal* or both. For example, the *dasd* config changes the *system*, and the *storage* config changes the *proposal*. In other cases like *network*, the config can affect to both *system* and *proposal*.
 
 ~~~
