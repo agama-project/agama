@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 08:14+0000\n"
-"PO-Revision-Date: 2026-12-19 18:14+0000\n"
+"PO-Revision-Date: 2026-12-27 18:14+0000\n"
 "Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/agama/agama-"
 "service-sle-16/fi/>\n"
@@ -369,7 +369,7 @@ msgstr "Organisaatioyksikkö (OU): "
 #: service/lib/agama/storage/config_checkers/alias.rb:74
 #, c-format
 msgid "The device with alias '%s' is used by more than one device"
-msgstr "Aliaksella ”%s” varustettua laitetta käyttää useampi kuin yksi laite"
+msgstr "Laitetta aliaksella \"%s\" käyttää useampi kuin yksi laite"
 
 #. Issue when the device has both filesystem and a user.
 #.
@@ -380,7 +380,7 @@ msgid ""
 "The device with alias '%s' cannot be formatted because it is used by other "
 "device"
 msgstr ""
-"Laitetta aliaksella ”%s” ei voi alustaa koska se on toisen laitteen käytössä"
+"Laitetta aliaksella ”%s” ei voi alustaa, koska se on toisen laitteen käytössä"
 
 #. Issue when the device has both partitions and a user.
 #.
@@ -391,7 +391,7 @@ msgid ""
 "The device with alias '%s' cannot be partitioned because it is used by other "
 "device"
 msgstr ""
-"Laitetta aliaksella ”%s” ei voi osioida koska se on toisen laitteen käytössä"
+"Laitetta aliaksella ”%s” ei voi osioida, koska se on toisen laitteen käytössä"
 
 #. Error if a boot device is required and unknown.
 #.
@@ -444,7 +444,7 @@ msgstr "Tiedostojärjestelmän tyyppi puuttuu kohteelle ”%s”"
 #, perl-brace-format
 msgid "The file system type '%{filesystem}' is not suitable for '%{path}'"
 msgstr ""
-"Tiedostojärjestelmän tyyppi ”%{filesystem}” ei ole sopiva kohteelle ”%{path}”"
+"Tiedostojärjestelmän tyyppi ”%{filesystem}” ei sovellu kohteelle ”%{path}”"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "pv1").
 #: service/lib/agama/storage/config_checkers/logical_volume.rb:82
@@ -557,13 +557,13 @@ msgstr "Salaustapa ”%{method}” ei ole sopiva fyysisten taltioiden salaamisee
 #: service/lib/agama/storage/config_checkers/search.rb:74
 #, c-format
 msgid "Mandatory device %s not found"
-msgstr "Pakollista laitetta %s ei löytynyt"
+msgstr "Pakollista laitetta %s ei löydy"
 
 #. TRANSLATORS: %s is replaced by a device type (e.g., "drive").
 #: service/lib/agama/storage/config_checkers/search.rb:77
 #, c-format
 msgid "Mandatory %s not found"
-msgstr "Pakollista %s ei löytynyt"
+msgstr "Pakollista laitetta %s ei löydy"
 
 #. @return [String]
 #: service/lib/agama/storage/config_checkers/search.rb:85
@@ -580,7 +580,7 @@ msgstr "osio"
 
 #: service/lib/agama/storage/config_checkers/search.rb:91
 msgid "LVM logical volume"
-msgstr "Looginen LVM-taltio"
+msgstr "LVM -looginen taltio"
 
 #: service/lib/agama/storage/config_checkers/search.rb:93
 msgid "device"
@@ -597,7 +597,7 @@ msgstr "Järjestelmässä on nimetön taltioryhmä"
 #: service/lib/agama/storage/config_checkers/volume_group.rb:106
 #, c-format
 msgid "There is no LVM physical volume with alias '%s'"
-msgstr "LVM fyysistä-taltiota aliaksella ”%s” ei ole"
+msgstr "LVM-fyysistä taltiota aliaksella ”%s” ei ole"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "pv1").
 #: service/lib/agama/storage/config_checkers/volume_group.rb:133
@@ -606,8 +606,8 @@ msgid ""
 "The list of target devices for the volume group '%s' is mixing reused "
 "devices and new devices"
 msgstr ""
-"Taltioryhmän ”%s” luettelo kohdelaitteista sekoittaa uudelleenkäytettyjä "
-"laitteita ja uusia laitteita"
+"Taltioryhmän ”%s” kohdelaiteluettelossa on sekä uudelleen käytettyjä että "
+"uusia laitteita"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "disk1").
 #: service/lib/agama/storage/config_checkers/volume_group.rb:153
@@ -651,27 +651,27 @@ msgstr "Kopioidaan tärkeitä asennustiedostoja kohdejärjestelmään"
 #. Constructor
 #: service/lib/agama/storage/finisher.rb:186
 msgid "Writing Linux Security Modules configuration"
-msgstr "Kirjoitetaan Linuxin tietoturvamoduuleiden (LSM) asetuksia"
+msgstr "Kirjoitetaan Linux-tietoturvamoduulien (LSM) määritystä"
 
 #. Step to write the bootloader configuration
 #: service/lib/agama/storage/finisher.rb:197
 msgid "Installing bootloader"
-msgstr "Asennetaan käynnistyslatainta"
+msgstr "Asennetaan käynnistyslataajaa"
 
 #. Step to finish the Y2Storage configuration
 #: service/lib/agama/storage/finisher.rb:214
 msgid "Adjusting storage configuration"
-msgstr "Tallennustilamääritysten säätäminen"
+msgstr "Säädetään tallennustilamääritystä"
 
 #. Step to finish the iSCSI configuration
 #: service/lib/agama/storage/finisher.rb:225
 msgid "Adjusting iSCSI configuration"
-msgstr "Määritetään iSCSI-asetuksia"
+msgstr "Säädetään iSCSI-määritystä"
 
 #. Step to configure the file-system snapshots
 #: service/lib/agama/storage/finisher.rb:236
 msgid "Configuring file systems snapshots"
-msgstr "Määritetään tiedostojärjestelmän tilannekuvia"
+msgstr "Määritetään tiedostojärjestelmien tilannekuvia"
 
 #. Step to copy the installation logs
 #: service/lib/agama/storage/finisher.rb:254
@@ -738,7 +738,7 @@ msgstr "Lasketaan tallennustilan käyttöehdotusta"
 #. Prepares the partitioning to install the system
 #: service/lib/agama/storage/manager.rb:161
 msgid "Preparing bootloader proposal"
-msgstr "Valmistellaan alkulatausohjelman ehdotusta"
+msgstr "Valmistellaan käynnistyslataajaehdotusta"
 
 #. then also apply changes to that proposal
 #: service/lib/agama/storage/manager.rb:168
@@ -751,7 +751,7 @@ msgstr "Valmistellaan tallennuslaitteita"
 
 #: service/lib/agama/storage/manager.rb:170
 msgid "Writing bootloader sysconfig"
-msgstr "Kirjoitetaan alkulatausohjelman asetuksia"
+msgstr "Kirjoitetaan käynnistyslataajan järjestelmäasetuksia"
 
 #. Issue representing the proposal is not valid.
 #.
