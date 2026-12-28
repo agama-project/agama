@@ -3,6 +3,9 @@ export default {
     "plural-forms": (n) => n != 1,
     "language": "fi"
   },
+  "\"%s\"": [
+    "\"%s\""
+  ],
   "\"%s\" does not exist or is no longer available.": [
     "\"%s\" ei ole olemassa tai se ei ole enää käytettävissä."
   ],
@@ -167,6 +170,12 @@ export default {
   ],
   "%s with %d partitions": [
     "%s-osiotaulu, %d osiota"
+  ],
+  "(bound by MAC)": [
+    "(MAC-osoitteeseen sidottu)"
+  ],
+  "(bound by name)": [
+    "(nimen mukaan sidottu)"
   ],
   "(optional)": [
     "(valinnainen)"
@@ -414,6 +423,9 @@ export default {
   "Automatic": [
     "Automaattinen"
   ],
+  "Automatic + manual": [
+    "Automaattinen + manuaalinen"
+  ],
   "Automatic LUN scan is disabled": [
     "Automaattinen LUN-skannaus on pois käytöstä"
   ],
@@ -623,7 +635,7 @@ export default {
     "Valitse RAID-laite osioiden määrittämiseen tai liittämiseen"
   ],
   "Choose a disk for placing the boot loader": [
-    "Valitse levy, jolle käynnistyslataaja asennetaan"
+    "Valitse levy käynnistyslataajan sijoittamista varten"
   ],
   "Choose a disk to define partitions or to mount": [
     "Valitse levy osioiden määrittämiseen tai liittämiseen"
@@ -677,7 +689,7 @@ export default {
     "Määritykset luettu kohteesta iSCSI Boot Firmware Table (iBFT). Alullepanijaa ei voi muuttaa."
   ],
   "Configure": [
-    "Määritä"
+    "Määritys"
   ],
   "Configure DASD": [
     "Määritä DASD"
@@ -788,6 +800,9 @@ export default {
   "Copy to the clipboard": [
     "Kopioi leikepöydälle"
   ],
+  "Could not authenticate against the server.": [
+    "Palvelimelle ei voitu tunnistautua."
+  ],
   "Could not log in": [
     "Ei voitu kirjautua"
   ],
@@ -829,6 +844,9 @@ export default {
   ],
   "Custom": [
     "Mukautettu"
+  ],
+  "DASD": [
+    "DASD"
   ],
   "DASD %s": [
     "DASD %s"
@@ -1152,12 +1170,12 @@ export default {
     "Ext4"
   ],
   "Extend the installation beyond the currently selected device": [
-    "Laajenna asennusta tällä hetkellä valitun laitteen ulkopuolelle",
-    "Laajenna asennusta nykyisen %d laitteen ulkopuolelle"
+    "Laajenna asennus tällä hetkellä valitun %d laitteen ulkopuolelle",
+    "Laajenna asennus nykyisten %d laitteen ulkopuolelle"
   ],
   "Extend the installation beyond the currently selected disk": [
-    "Laajenna asennusta tällä hetkellä valitun levyn ulkopuolelle",
-    "Laajenna asennusta nykyisen %d levyn ulkopuolelle"
+    "Laajenna asennus tällä hetkellä valitun levyn ulkopuolelle",
+    "Laajenna asennus nykyisten %d levyn ulkopuolelle"
   ],
   "Extensions": [
     "Laajennukset"
@@ -1449,6 +1467,9 @@ export default {
   "Installing a broken package affects system stability and is a big security risk!": [
     "Rikkinäisen paketin asentaminen vaikuttaa järjestelmän vakauteen ja on iso tietoturvariski!"
   ],
+  "Interface": [
+    "Liittymä"
+  ],
   "Invalid DNS search domain": [
     "Virheellinen DNS-hakudomain"
   ],
@@ -1557,6 +1578,9 @@ export default {
   "LUNs have to be manually configured after activating a controller.": [
     "LUNien asetukset tulee määrittää käsin ohjaimen aktivoinnin jälkeen."
   ],
+  "LVM": [
+    "LVM"
+  ],
   "LVM physical volumes will be added as partitions on the chosen disks.": [
     "LVM-fyysiset taltiot lisätään osioina valituille levyille."
   ],
@@ -1658,6 +1682,9 @@ export default {
   ],
   "Login form": [
     "Kirjautumislomake"
+  ],
+  "Loopback": [
+    "Takaisinkytkentä"
   ],
   "MAC address": [
     "MAC-osoite"
@@ -2664,8 +2691,8 @@ export default {
     "Vaihda toiseen tilaan"
   ],
   "Switch to a different mode or another product": [
-    "Vaihda toiseen tilaan tai toiseen tuotteeseen",
-    "Vaihda toiseen tilaan tai johonkin %d saatavilla olevasta tuotteesta"
+    "Vaihda eri tilaan tai toiseen tuotteeseen",
+    "Vaihda eri tilaan tai muuhun saatavilla olevaan tuotteeseen (%d )"
   ],
   "Switch to another product": [
     "Vaihda toiseen tuotteeseen",
@@ -2705,7 +2732,7 @@ export default {
     "Pääte"
   ],
   "The 'primary' option is only valid for %s modes": [
-    "'primary'-vaihtoehto on pätevä vain %s-tiloissa"
+    "\"primary\"-vaihtoehto on kelvollinen vain %s-tiloissa"
   ],
   "The LVM group '%1$s' will remain at %2$s": [
     "LVM-ryhmä ”%1$s” säilyy levyllä %2$s"
@@ -2727,7 +2754,7 @@ export default {
     "Yhteyttä ei voitu tallentaa"
   ],
   "The connection does not exist or is no longer available.": [
-    "Yhteyttä ei ole olemassa tai se ei ole enää saatavilla."
+    "Yhteyttä ei ole olemassa tai se ei ole enää käytettävissä."
   ],
   "The connection is available for all devices": [
     "Yhteys on käytettävissä kaikille laitteille"
@@ -2923,7 +2950,7 @@ export default {
     "Tämä tuote ei salli ohjelmistojen valitsemista asennuksen aikana. On kuitenkin mahdollista lisätä lisäohjelmistoja asennuksen jälkeen."
   ],
   "This product does not provide additional patterns.": [
-    "Tämä tuote ei sisällä lisäohjelmistoryhmiä"
+    "Tämä tuote ei sisällä lisäohjelmistoryhmiä."
   ],
   "This product does not provide desktop environments.": [
     "Tämä tuote ei sisällä työpöytäympäristöjä."
@@ -2944,7 +2971,7 @@ export default {
     "Tämä taltioryhmä vie vain sen loogisten levyjen tarvitseman tilan. Jos haluat laajentaa sen kattamaan kaiken käytettävissä olevan levytilan, luo taltioryhmä uudelleen."
   ],
   "This will affect only the installer interface, not the product to be installed. You can adjust the product’s localization later in the Localization settings page.": [
-    "Tämä vaikuttaa vain asennusohjelman käyttöliittymään, ei asennettavaan tuotteeseen. Voit muuttaa tuotteen kotoistamista myöhemmin asetussivulta."
+    "Tämä vaikuttaa vain asennusohjelman käyttöliittymään, ei asennettavaan tuotteeseen. Voit muuttaa tuotteen kotoistamista myöhemmin asetussivulla."
   ],
   "This will be injected to the command to create the file system (%s).": [
     "Tämä lisätään tiedostojärjestelmän luomiskomentoon (%s)."
@@ -3187,6 +3214,12 @@ export default {
   "Using transient name, which may change after reboot or network changes": [
     "Käytetään väliaikaista verkkonimeä, joka voi muuttua uudelleenkäynnistyksen jälkeen tai verkon muuttuessa"
   ],
+  "VLAN": [
+    "VLAN"
+  ],
+  "VLAN ID": [
+    "VLAN ID"
+  ],
   "VLAN ID is required": [
     "VLAN ID vaaditaan"
   ],
@@ -3312,6 +3345,9 @@ export default {
   ],
   "size for %s with the current settings": [
     "koko kohteelle %s nykyisillä asetuksilla"
+  ],
+  "zFCP": [
+    "zFCP"
   ],
   "zFCP controllers": [
     "zFCP-ohjaimet"
