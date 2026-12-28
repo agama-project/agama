@@ -504,16 +504,13 @@ impl MessageHandler<message::IsPatternSelected> for Service {
 }
 
 const LIVE_REPO_DIR: &str = "run/initramfs/live/install";
-const DUD_REPO_DIR: &str = "var/lib/agama/dud/repo";
+pub(crate) const DUD_REPO_DIR: &str = "var/lib/agama/dud/repo";
 
 /// Alias used for the predefined repository pointing to the local (off-line) installation media.
 pub(crate) const INSTALLATION_REPO_ALIAS: &str = "Installation";
 
 /// Alias of the repository holding the Driver Update Disk (DUD) packages.
 pub(crate) const DUD_REPO_ALIAS: &str = "AgamaDriverUpdate";
-
-/// Default URL of the repository holding the Driver Update Disk (DUD) packages.
-pub(crate) const DUD_REPO_URL: &str = "dir:/var/lib/agama/dud/repo";
 
 /// Returns the local repositories that will be used during installation.
 ///

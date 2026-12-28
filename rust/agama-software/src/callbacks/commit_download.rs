@@ -9,7 +9,7 @@ use agama_utils::{
 };
 use zypp_agama::callbacks::pkg_download::{Callback, DownloadError};
 
-use crate::{callbacks::ask_software_question, service::DUD_REPO_URL};
+use crate::{callbacks::ask_software_question, service::DUD_REPO_DIR};
 
 #[derive(Clone)]
 pub struct CommitDownload {
@@ -28,7 +28,7 @@ impl CommitDownload {
             progress,
             questions,
             ignore_dud_gpg: false,
-            dud_repo_url: DUD_REPO_URL.to_string(),
+            dud_repo_url: format!("dir:/{DUD_REPO_DIR}"),
         }
     }
 
@@ -134,46 +134,39 @@ impl Callback for CommitDownload {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use agama_utils::{
-        actor, api::event::Event, progress::service::Starter as ProgressStarter,
-        question::service::Service as QuestionService,
-    };
-    use tokio::sync::broadcast;
+    use agama_utils::actor::Handler;
     use zypp_agama::callbacks::{pkg_download::GPGCheckResult, ProblemResponse};
 
     fn test_callback() -> CommitDownload {
-        let (event_tx, _event_rx) = broadcast::channel::<Event>(10);
-        let progress = ProgressStarter::new(event_tx.clone()).start();
-        let questions = actor::spawn(QuestionService::new(event_tx));
-        CommitDownload::new(progress, questions)
+        CommitDownload::new(Handler::dummy(), Handler::dummy())
     }
 
-    #[tokio::test]
-    async fn test_gpg_check_ok() {
+    #[test]
+    fn test_gpg_check_ok() {
         let mut cb = test_callback();
         cb.set_ignore_dud_gpg(true);
         let result = cb.gpg_check(
             "test-pkg".to_string(),
-            DUD_REPO_URL.to_string(),
+            cb.dud_repo_url.clone(),
             GPGCheckResult::Ok,
         );
         assert_eq!(result, None);
     }
 
-    #[tokio::test]
-    async fn test_gpg_check_failed_when_dud_gpg_not_ignored() {
+    #[test]
+    fn test_gpg_check_failed_when_dud_gpg_not_ignored() {
         let cb = test_callback();
         assert!(!cb.ignore_dud_gpg);
         let result = cb.gpg_check(
             "test-pkg".to_string(),
-            DUD_REPO_URL.to_string(),
+            cb.dud_repo_url.clone(),
             GPGCheckResult::NoKey,
         );
         assert_eq!(result, None);
     }
 
-    #[tokio::test]
-    async fn test_gpg_check_failed_for_regular_repo_when_dud_gpg_ignored() {
+    #[test]
+    fn test_gpg_check_failed_for_regular_repo_when_dud_gpg_ignored() {
         let mut cb = test_callback();
         cb.set_ignore_dud_gpg(true);
         let result = cb.gpg_check(
@@ -184,32 +177,32 @@ mod tests {
         assert_eq!(result, None);
     }
 
-    #[tokio::test]
-    async fn test_gpg_check_failed_for_dud_repo_when_dud_gpg_ignored() {
+    #[test]
+    fn test_gpg_check_failed_for_dud_repo_when_dud_gpg_ignored() {
         let mut cb = test_callback();
         cb.set_ignore_dud_gpg(true);
         let result = cb.gpg_check(
             "test-pkg".to_string(),
-            DUD_REPO_URL.to_string(),
+            cb.dud_repo_url.clone(),
             GPGCheckResult::NoKey,
         );
         assert_eq!(result, Some(ProblemResponse::IGNORE));
     }
 
-    #[tokio::test]
-    async fn test_gpg_check_failed_for_dud_repo_with_trailing_slash() {
+    #[test]
+    fn test_gpg_check_failed_for_dud_repo_with_trailing_slash() {
         let mut cb = test_callback();
         cb.set_ignore_dud_gpg(true);
         let result = cb.gpg_check(
             "test-pkg".to_string(),
-            format!("{DUD_REPO_URL}/"),
+            format!("{}/", cb.dud_repo_url),
             GPGCheckResult::Fail,
         );
         assert_eq!(result, Some(ProblemResponse::IGNORE));
     }
 
-    #[tokio::test]
-    async fn test_gpg_check_failed_for_custom_dud_repo_url() {
+    #[test]
+    fn test_gpg_check_failed_for_custom_dud_repo_url() {
         let mut cb = test_callback();
         cb.set_ignore_dud_gpg(true);
         cb.set_dud_repo_url("dir:/custom/dud/repo".to_string());
