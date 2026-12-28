@@ -75,6 +75,11 @@ translations:
       openSUSE MicroOS ໃຫ້ການອັບເດດແບບ transactional (atomic) ຢູ່ເທິງລະບົບໄຟລ໌
       root btrfs ແບບອ່ານຢ່າງດຽວ (read-only). ໃນຖານະທີ່ເປັນລະບົບແບບ rolling
       release, ຊອບແວຈຶ່ງມີຄວາມທັນສະໄໝຢູ່ສະເໝີ.
+    lv: Ātrs, neliels distributīvs konteineru darba slodzēm ar automatizētu
+      administrēšanu un ielāpu uzstādīšanu. openSUSE MicroOS nodrošina
+      transakcionālus (atomārus) atjauninājumus ar tikai lasāmu btrfs saknes
+      datņu sistēmu. Tā kā distributīvam ir nepārtraukti laidieni, programmatūra
+      vienmēr ir aktuāla.
     nb_NO: En rask, liten distribusjon laget for å være vert til container
       arbeidsoppgaver med automatisk administrasjon & lapping. openSUSE MicroOS
       gir transaksjonelle (atomisk) oppdateringer oppå en skrivebeskyttet btrfs
