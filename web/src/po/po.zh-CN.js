@@ -45,9 +45,6 @@ export default {
   "%1$s will be created as a partition at %2$s": [
     "%1$s 将会创建为 %2$s 上的分区"
   ],
-  "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
-    "%1$s 仍将包含 LVM 组 '%2$s' 和引导所需的任何分区"
-  ],
   "%1$s+%2$s+%3$s to move focus out": [
     ""
   ],
@@ -245,9 +242,6 @@ export default {
   ],
   "Add connection": [
     "添加连接"
-  ],
-  "Add device menu": [
-    "添加设备菜单"
   ],
   "Add logical volume": [
     "添加逻辑卷"
@@ -1419,14 +1413,8 @@ export default {
   "It is chosen for booting and for some LVM groups": [
     "该设备选定用于引导及部分 LVM 组"
   ],
-  "It is chosen for booting and for the LVM group '%s'": [
-    "该设备选定用于引导及 LVM 组 '%s'"
-  ],
   "It is chosen for some LVM groups": [
     "该设备选定用于部分 LVM 组"
-  ],
-  "It is chosen for the LVM group '%s'": [
-    "该设备选定用于 LVM 组 '%s'"
   ],
   "It is offline and must be activated before formatting it.": [
     "该设备已脱机，必须将其激活才能格式化。"
@@ -2511,9 +2499,6 @@ export default {
   "The 'primary' option is only valid for %s modes": [
     "'主设备' 选项仅适用于 %s 模式"
   ],
-  "The LVM group '%1$s' will remain at %2$s": [
-    "LVM 组 '%1$s' 将保留在 %2$s 中"
-  ],
   "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
     ""
   ],
@@ -2891,9 +2876,6 @@ export default {
   ],
   "View license": [
     "查看许可协议"
-  ],
-  "Volume group '%s' already exists. Enter a different name.": [
-    "卷组 '%s' 已存在。请输入其他名称。"
   ],
   "Volume groups cannot be formatted": [
     "无法格式化卷组"
