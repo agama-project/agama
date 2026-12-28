@@ -495,16 +495,22 @@ describe("ConfigEditor", () => {
           ],
         });
 
-        expect(mockSetModelMarkers).toHaveBeenLastCalledWith(mockModel, "agama-server-validation", [
-          {
-            severity: mockMonaco.MarkerSeverity.Error,
-            message: 'Expected token then but got (IDENTIFIER, "th")',
-            startLineNumber: 28,
-            startColumn: 32,
-            endLineNumber: 28,
-            endColumn: 34,
-          },
-        ]);
+        await waitFor(() =>
+          expect(mockSetModelMarkers).toHaveBeenLastCalledWith(
+            mockModel,
+            "agama-server-validation",
+            [
+              {
+                severity: mockMonaco.MarkerSeverity.Error,
+                message: 'Expected token then but got (IDENTIFIER, "th")',
+                startLineNumber: 28,
+                startColumn: 32,
+                endLineNumber: 28,
+                endColumn: 34,
+              },
+            ],
+          ),
+        );
       });
 
       it("moves the cursor to the error location when its link is clicked", async () => {
