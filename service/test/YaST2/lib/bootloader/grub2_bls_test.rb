@@ -51,7 +51,7 @@ describe Bootloader::Grub2Bls do
     it "reads entries from /etc/kernel/cmdline" do
       subject.read
 
-      expect(subject.cpu_mitigations.to_human_string).to eq "Off"
+      expect(subject.cpu_mitigations.value).to eq :off
       expect(subject.grub_default.kernel_params.serialize).to include cmdline_content
     end
   end
@@ -118,7 +118,7 @@ describe Bootloader::Grub2Bls do
       subject.write
       # Checking written kernel parameters
       subject.read
-      expect(subject.cpu_mitigations.to_human_string).to eq "Off"
+      expect(subject.cpu_mitigations.value).to eq :off
       expect(subject.grub_default.kernel_params.serialize).to include cmdline_content
     end
 
@@ -144,13 +144,6 @@ describe Bootloader::Grub2Bls do
     end
   end
 
-  describe "#summary" do
-    it "returns line with boot loader type specified" do
-      expect(subject.summary).to include("Boot Loader Type: GRUB2 BLS")
-    end
-
-  end
-
   describe "#merge" do
     it "overwrite mitigations, nvram handling and menu timeout if specified in merged one" do
       other_cmdline = "splash=silent quiet mitigations=auto"
@@ -167,7 +160,7 @@ describe Bootloader::Grub2Bls do
 
       expect(subject.update_nvram).to eq true
       expect(subject.grub_default.timeout).to eq 12
-      expect(subject.cpu_mitigations.to_human_string).to eq "Auto"
+      expect(subject.cpu_mitigations.value).to eq :auto
       expect(subject.grub_default.kernel_params.serialize)
         .to include "security=apparmor splash=silent quiet mitigations=auto"
     end

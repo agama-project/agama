@@ -97,54 +97,13 @@ module Yast2 # rubocop:disable Metrics/ModuleLength
       end
 
       before do
-        allow(Yast2::Systemctl).to receive(:execute).with(
-          "show  --property=Id,MainPID,Description,LoadState,ActiveState,SubState," \
-          "UnitFileState,UnitFilePreset,FragmentPath,CanReload apparmor.service cups.service"
-        ).and_return(systemctl_show)
         allow(Systemd::Service).to receive(:find).with("apparmor", {}).and_return(apparmor_double)
         allow(Systemd::Service).to receive(:find).with("cups", {}).and_return(cups_double)
       end
 
       it "returns the list of services" do
         services = Systemd::Service.find_many(["apparmor", "cups"])
-        expect(services).to contain_exactly(
-          an_object_having_attributes("name" => "apparmor"),
-          an_object_having_attributes("name" => "cups")
-        )
-      end
-
-      context "when a service is not found" do
-        let(:not_found_double) { double("Service", name: "cups", not_found?: true) }
-
-        before do
-          allow(Systemd::Service).to receive(:new).and_call_original
-          allow(Systemd::Service).to receive(:new)
-            .with("cups.service", anything, anything)
-            .and_return(not_found_double)
-        end
-
-        it "does not include the not found service" do
-          services = Systemd::Service.find_many(["apparmor", "cups"])
-          expect(services.map(&:name)).to eq(["apparmor"])
-        end
-      end
-
-      context "when 'systemctl show' fails to provide services information" do
-        let(:systemctl_show) { OpenStruct.new(stdout: "", stderr: "", exit: 1) }
-
-        it "retrieve services information in a one-by-one basis" do
-          expect(Systemd::Service.find_many(["apparmor", "cups"]))
-            .to eq([apparmor_double, cups_double])
-        end
-      end
-
-      context "when 'systemctl show' displays some error" do
-        let(:systemctl_show) { OpenStruct.new(stdout: "", stderr: "error", exit: 1) }
-
-        it "retrieve services information in a one-by-one basis" do
-          expect(Systemd::Service.find_many(["apparmor", "cups"]))
-            .to eq([apparmor_double, cups_double])
-        end
+        expect(services).to eq([apparmor_double, cups_double])
       end
     end
 

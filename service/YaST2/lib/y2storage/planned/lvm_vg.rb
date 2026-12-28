@@ -19,7 +19,7 @@
 
 require "yast"
 require "y2storage/planned/device"
-require "y2storage/secret_attributes"
+require "yast2/secret_attributes"
 require "y2storage/planned/mixins"
 require "y2storage/planned/partition"
 
@@ -31,7 +31,7 @@ module Y2Storage
     # @see Device
     class LvmVg < Device
       include Planned::HasSize
-      include SecretAttributes
+      include Yast2::SecretAttributes
 
       DEFAULT_EXTENT_SIZE = DiskSize.MiB(4)
       private_constant :DEFAULT_EXTENT_SIZE

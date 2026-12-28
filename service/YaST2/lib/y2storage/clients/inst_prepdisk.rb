@@ -22,8 +22,6 @@ require "y2storage"
 
 Yast.import "Installation"
 Yast.import "FileUtils"
-Yast.import "Mode"
-Yast.import "Report"
 
 module Y2Storage
   module Clients
@@ -46,8 +44,6 @@ module Y2Storage
       end
 
       def run
-        return :auto if Mode.update
-
         log.info("BEGIN of inst_prepdisk")
         if commit
           log.info("END of inst_prepdisk")
@@ -98,8 +94,7 @@ module Y2Storage
         log.info "Cmd: mount #{options} #{device} #{target_path}"
 
         if !SCR.Execute(path(".target.mount"), [device, target_path], options)
-          # TRANSLATORS: %s is the path of a system mount like "/dev", "/proc", "/sys"
-          Yast::Report.Warning(_("Could not mount %s") % path)
+          log.warn("Could not mount #{path}")
         end
 
         nil

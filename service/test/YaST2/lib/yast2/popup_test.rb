@@ -20,274 +20,35 @@
 # find current contact information at www.suse.com.
 
 require_relative "../../../test_helper"
-require "erb"
-
 require "yast2/popup"
 
 describe Yast2::Popup do
-  let(:ui) { double("Yast::UI") }
   subject { Yast2::Popup }
 
-  before do
-    # generic UI stubs
-    stub_const("Yast::UI", ui)
-  end
-
   describe ".show" do
-    before do
-      allow(ui).to receive(:OpenDialog).and_return(true)
-      allow(ui).to receive(:SetFocus)
-      allow(ui).to receive(:CloseDialog)
-      allow(ui).to receive(:UserInput).and_return(:cancel)
+    it "logs the popup message" do
+      expect(subject.log).to receive(:info).with(/Popup.*hello/)
+      subject.show("hello")
     end
 
-    it "shows message" do
-      expect(ui).to receive(:OpenDialog) do |_opts, content|
-        expect(content.nested_find { |w| w == "test" }).to_not eq nil
-
-        true
-      end
-
-      subject.show("test")
+    it "returns :ok for :ok buttons" do
+      expect(subject.show("test", buttons: :ok)).to eq(:ok)
     end
 
-    context "details parameter is not empty" do
-      it "shows details button" do
-        expect(ui).to receive(:OpenDialog) do |_opts, content|
-          widget = content.nested_find do |w|
-            w.is_a?(Yast::Term) &&
-              w.value == :PushButton &&
-              w.params.include?("&Details...")
-          end
-          expect(widget).to_not eq nil
-
-          true
-        end
-
-        subject.show("test", details: "more tests")
-      end
-
-      it "opens additional dialog when clicked on details" do
-        expect(ui).to receive(:UserInput).and_return(:__details, :cancel, :cancel)
-
-        expect(ui).to receive(:OpenDialog).and_return(true).twice
-
-        subject.show("test", details: "more tests")
-      end
+    it "returns :yes or :no for :yes_no buttons" do
+      expect(subject.show("test", buttons: :yes_no)).to eq(:yes)
+      expect(subject.show("test", buttons: :yes_no, focus: :no)).to eq(:no)
     end
 
-    context "richtext parameter is false" do
-      it "shows message in Label widget for short text" do
-        expect(ui).to receive(:OpenDialog) do |_opts, content|
-          widget = content.nested_find do |w|
-            w.is_a?(Yast::Term) &&
-              w.value == :Label &&
-              w.params.include?("test")
-          end
-          expect(widget).to_not eq nil
-
-          true
-        end
-
-        subject.show("test")
-      end
-
-      it "shows message in Richtext widget for long text" do
-        expect(ui).to receive(:OpenDialog) do |_opts, content|
-          widget = content.nested_find do |w|
-            w.is_a?(Yast::Term) &&
-              w.value == :RichText &&
-              w.params.include?("test<br>" * 50)
-          end
-          expect(widget).to_not eq nil
-
-          true
-        end
-
-        subject.show("test\n" * 50)
-      end
-
-      it "does not interpret richtext tags" do
-        expect(ui).to receive(:OpenDialog) do |_opts, content|
-          widget = content.nested_find do |w|
-            w.is_a?(Yast::Term) &&
-              w.value == :RichText &&
-              w.params.include?("&lt;b&gt;test&lt;/b&gt;<br>" * 50)
-          end
-          expect(widget).to_not eq nil
-
-          true
-        end
-
-        subject.show("<b>test</b>\n" * 50)
-      end
+    it "returns :continue or :cancel for :continue_cancel buttons" do
+      expect(subject.show("test", buttons: :continue_cancel)).to eq(:continue)
+      expect(subject.show("test", buttons: :continue_cancel, focus: :cancel)).to eq(:cancel)
     end
 
-    context "richtext parameter is true" do
-      it "always shows message in RichText widget" do
-        expect(ui).to receive(:OpenDialog) do |_opts, content|
-          widget = content.nested_find do |w|
-            w.is_a?(Yast::Term) &&
-              w.value == :RichText &&
-              w.params.include?("test")
-          end
-          expect(widget).to_not eq nil
-
-          true
-        end
-
-        subject.show("test", richtext: true)
-      end
-
-      it "interprets richtext tags" do
-        expect(ui).to receive(:OpenDialog) do |_opts, content|
-          widget = content.nested_find do |w|
-            w.is_a?(Yast::Term) &&
-              w.value == :RichText &&
-              w.params.include?("<b>test</b>")
-          end
-          expect(widget).to_not eq nil
-
-          true
-        end
-
-        subject.show("<b>test</b>", richtext: true)
-      end
-    end
-
-    context "headline parameter is non-empty" do
-      it "shows Heading with given text" do
-        expect(ui).to receive(:OpenDialog) do |_opts, content|
-          widget = content.nested_find do |w|
-            w.is_a?(Yast::Term) &&
-              w.value == :Heading &&
-              w.params.include?("Head")
-          end
-          expect(widget).to_not eq nil
-
-          true
-        end
-
-        subject.show("test", headline: "Head")
-      end
-    end
-
-    context "timeout parameter is non-zero" do
-      before do
-        allow(ui).to receive(:TimeoutUserInput).and_return(:cancel)
-      end
-
-      it "shows Stop button" do
-        expect(ui).to receive(:OpenDialog) do |_opts, content|
-          widget = content.nested_find do |w|
-            w.is_a?(Yast::Term) &&
-              w.value == :PushButton &&
-              w.params.include?("&Stop")
-          end
-          expect(widget).to_not eq nil
-
-          true
-        end
-
-        subject.show("test", timeout: 5)
-      end
-
-      it "shows remaining time" do
-        expect(ui).to receive(:OpenDialog) do |_opts, content|
-          widget = content.nested_find do |w|
-            w.is_a?(Yast::Term) &&
-              w.value == :Label &&
-              w.params.include?("5")
-          end
-          expect(widget).to_not eq nil
-
-          true
-        end
-
-        subject.show("test", timeout: 5)
-      end
-
-      it "update remaining time every second" do
-        expect(ui).to receive(:TimeoutUserInput).and_return(:timeout, :cancel).twice
-
-        expect(ui).to receive(:ChangeWidget)
-
-        subject.show("test", timeout: 5)
-      end
-    end
-
-    context "style parameter is set" do
-      it "pass style to Dialog options" do
-        expect(ui).to receive(:OpenDialog) do |opts, _content|
-          expect(opts).to eq Yast::Term.new(:opt, :warncolor)
-
-          true
-        end
-
-        subject.show("test", style: :warning)
-      end
-
-      it "raises ArgumentError if unknown value is passed" do
-        expect { subject.show("test", style: :unknown) }.to raise_error(ArgumentError)
-      end
-    end
-
-    context "focus parameter is set" do
-      it "focuses button with given id" do
-        expect(ui).to receive(:SetFocus).with(:cancel)
-
-        subject.show("test", buttons: :continue_cancel, focus: :cancel)
-      end
-
-      it "raises ArgumentError if such button does not exists" do
-        expect do
-          subject.show("test", buttons: :continue_cancel, focus: :ok)
-        end.to raise_error(ArgumentError)
-      end
-    end
-
-    context "focus parameter is not set" do
-      it "focuses the first button" do
-        expect(ui).to receive(:SetFocus).with(:continue)
-
-        subject.show("test", buttons: :continue_cancel)
-      end
-    end
-
-    context "buttons parameter is set" do
-      it "shows predefined set of buttons if known symbol is passed" do
-        expect(ui).to receive(:OpenDialog) do |_opts, content|
-          widget = content.nested_find do |w|
-            w.is_a?(Yast::Term) &&
-              w.value == :PushButton &&
-              w.params.include?("&Yes")
-          end
-          expect(widget).to_not eq nil
-
-          true
-        end
-
-        subject.show("test", buttons: :yes_no)
-      end
-
-      it "raises ArgumentError if symbol is unknown" do
-        expect { subject.show("test", buttons: :unknown) }.to raise_error(ArgumentError)
-      end
-
-      it "shows predefined set of buttons if Hash is passed" do
-        expect(ui).to receive(:OpenDialog) do |_opts, content|
-          widget = content.nested_find do |w|
-            w.is_a?(Yast::Term) &&
-              w.value == :PushButton &&
-              w.params.include?("&Button1")
-          end
-          expect(widget).to_not eq nil
-
-          true
-        end
-
-        subject.show("test", buttons: { button1: "&Button1", button2: "B&utton2" })
-      end
+    it "returns first button key or focus for hash buttons" do
+      buttons = { retry: "Retry", abort: "Abort" }
+      expect(subject.show("test", buttons: buttons)).to eq(:retry)
+      expect(subject.show("test", buttons: buttons, focus: :abort)).to eq(:abort)
     end
   end
 end

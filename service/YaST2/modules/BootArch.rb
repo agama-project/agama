@@ -31,7 +31,6 @@ module Yast
       Yast.import "Arch"
       Yast.import "Kernel"
       Yast.import "ProductFeatures"
-      Yast.import "Stage"
     end
 
     # list of regexp to match kernel params that should be added
@@ -101,7 +100,6 @@ module Yast
     end
 
     publish :function => :DefaultKernelParams, :type => "string (string)"
-    publish :function => :ResumeAvailable, :type => "boolean ()"
   end
 
   BootArch = BootArchClass.new

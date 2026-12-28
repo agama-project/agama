@@ -47,12 +47,6 @@ describe Y2Network::WirelessMode do
     end
   end
 
-  describe "#to_human_string" do
-    it "returns the translated name" do
-      expect(mode.to_human_string).to eq("Custom")
-    end
-  end
-
   describe "the predefined modes" do
     it "exposes 'ad-hoc' as AD_HOC" do
       expect(Y2Network::WirelessMode::AD_HOC.short_name).to eq("ad-hoc")

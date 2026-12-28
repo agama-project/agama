@@ -1,0 +1,75 @@
+name: "CI - AutoYaST Tests"
+
+permissions:
+  contents: read
+
+on:
+  push:
+    paths:
+      # NOTE: GitHub Actions do not allow using YAML references, the same path
+      # list is used below for the pull request event. Keep both lists in sync!!
+
+      # this file as well
+      - .github/workflows/ci-autoyast-tests.yml
+      # any change in the YaST2 subfolder of service
+      - service/YaST2/**
+
+  pull_request:
+    paths:
+      # NOTE: GitHub Actions do not allow using YAML references, the same path
+      # list is used above for the push event. Keep both lists in sync!!
+
+      # this file as well
+      - .github/workflows/ci-autoyast-tests.yml
+      # any change in the YaST2 subfolder of service
+      - service/YaST2/**
+
+  # allow running manually
+  workflow_dispatch:
+
+jobs:
+  autoyast-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout Agama
+        uses: actions/checkout@v7
+        with:
+          path: agama
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Checkout AutoYaST Tests
+        uses: actions/checkout@v7
+        with:
+          repository: agama-project/autoyast-tests
+          path: autoyast-tests
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: autoyast-tests/package-lock.json
+
+      - name: Install Node.js dependencies
+        working-directory: autoyast-tests
+        run: npm ci
+
+      - name: Build testing container
+        working-directory: autoyast-tests
+        run: npm run build-ci
+
+      - name: Run AutoYaST tests
+        working-directory: autoyast-tests
+        env:
+          AGAMA_SOURCES: ${{ github.workspace }}/agama
+        run: npm test
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: autoyast-test-results
+          path: autoyast-tests/results

@@ -52,18 +52,6 @@ module Y2Network
       # @!attribute devices
       #   @return [Array<S390DeviceSection>]
 
-      # Clones network s390 devices settings into an AutoYaST s390-devices section
-      #
-      # @param config [Y2Network::Config] whole config as it need both s390-devices
-      #   and connection configs
-      # @param parent [SectionWithAttributes,nil] Parent section
-      # @return [S390DevicesSection]
-      def self.new_from_network(config, parent = nil)
-        result = new(parent)
-        initialized = result.init_from_network(config)
-        initialized ? result : nil
-      end
-
       # Constructor
       def initialize(*_args)
         super
@@ -75,15 +63,6 @@ module Y2Network
       # @param hash [Array] see {.new_from_hashes}. In this case it is array of devices
       def init_from_hashes(hash)
         @devices = devices_from_hash(hash)
-      end
-
-      # Method used by {.new_from_network} to populate the attributes when cloning routing settings
-      #
-      # @param connection_configs [Y2Network::ConnectionConfigsCollection] Network settings
-      # @return [Boolean] Result true on success or false otherwise
-      def init_from_network(connection_configs)
-        @devices = s390_devices_section(connection_configs)
-        true
       end
 
       # Returns the collection name
@@ -105,16 +84,6 @@ module Y2Network
           log.info "devices section #{res.inspect} load from hash #{h.inspect}"
           res
         end
-      end
-
-      def s390_devices_section(connection_configs)
-        connection_configs
-          .select { |c| supported_device?(c) }
-          .map { |c| Y2Network::AutoinstProfile::S390DeviceSection.new_from_network(c, self) }
-      end
-
-      def supported_device?(connection)
-        connection.type && SUPPORTED_TYPES.include?(connection.type.short_name)
       end
     end
   end

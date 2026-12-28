@@ -63,17 +63,6 @@ module Y2Network
       # @!attribute routes
       #   @return [Array<RouteSection>]
 
-      # Clones network routing settings into an AutoYaST routing section
-      #
-      # @param routing [Y2Network::Routing] Routing settings
-      # @param parent [SectionWithAttributes,nil] Parent section
-      # @return [RoutingSection]
-      def self.new_from_network(routing, parent = nil)
-        result = new(parent)
-        initialized = result.init_from_network(routing)
-        initialized ? result : nil
-      end
-
       # Constructor
       def initialize(*_args)
         super
@@ -91,17 +80,6 @@ module Y2Network
         @routes = routes_from_hash(hash)
       end
 
-      # Method used by {.new_from_network} to populate the attributes when cloning routing settings
-      #
-      # @param routing [Y2Network::Routing] Network settings
-      # @return [Boolean] Result true on success or false otherwise
-      def init_from_network(routing)
-        @ipv4_forward = routing.forward_ipv4
-        @ipv6_forward = routing.forward_ipv6
-        @routes = routes_section(routing.routes)
-        true
-      end
-
     private
 
       # Returns an array of routing sections
@@ -110,10 +88,6 @@ module Y2Network
       def routes_from_hash(hash)
         hashes = hash["routes"] || []
         hashes.map { |h| RouteSection.new_from_hashes(h, self) }
-      end
-
-      def routes_section(routes)
-        routes.map { |r| Y2Network::AutoinstProfile::RouteSection.new_from_network(r, self) }
       end
     end
   end

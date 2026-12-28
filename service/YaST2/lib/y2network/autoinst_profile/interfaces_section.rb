@@ -64,18 +64,6 @@ module Y2Network
       # @!attribute interfaces
       #   @return [Array<InterfaceSection>]
 
-      # Clones network interfaces settings into an AutoYaST interfaces section
-      #
-      # @param config [Y2Network::Config] whole config as it need both interfaces and
-      #   connection configs
-      # @param parent [SectionWithAttributes,nil] Parent section
-      # @return [InterfacesSection]
-      def self.new_from_network(config, parent = nil)
-        result = new(parent)
-        initialized = result.init_from_network(config)
-        initialized ? result : nil
-      end
-
       # Constructor
       def initialize(*_args)
         super
@@ -91,15 +79,6 @@ module Y2Network
         @interfaces = interfaces_from_hash(h)
       end
 
-      # Method used by {.new_from_network} to populate the attributes when cloning routing settings
-      #
-      # @param connection_configs [Y2Network::ConnectionConfigsCollection] Network settings
-      # @return [Boolean] Result true on success or false otherwise
-      def init_from_network(connection_configs)
-        @interfaces = interfaces_section(connection_configs)
-        true
-      end
-
     private
 
       # Returns an array of interfaces sections
@@ -111,12 +90,6 @@ module Y2Network
           res = InterfaceSection.new_from_hashes(h, self)
           log.info "interfaces section #{res.inspect} load from hash #{h.inspect}"
           res
-        end
-      end
-
-      def interfaces_section(connection_configs)
-        connection_configs.map do |c|
-          Y2Network::AutoinstProfile::InterfaceSection.new_from_network(c, self)
         end
       end
     end

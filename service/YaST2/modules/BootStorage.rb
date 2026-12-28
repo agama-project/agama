@@ -45,13 +45,7 @@ module Yast
       textdomain "bootloader"
 
       Yast.import "Arch"
-      Yast.import "Mode"
       Yast.import "Kernel"
-
-      # FATE#305008: Failover boot configurations for md arrays with redundancy
-      # list <string> includes physical disks used for md raid
-
-      @md_physical_disks = []
 
       # Revision to recognize if cached values are still valid
       @storage_revision = nil

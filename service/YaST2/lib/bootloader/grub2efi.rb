@@ -5,10 +5,8 @@ require "bootloader/grub2base"
 require "bootloader/grub_install"
 require "bootloader/sysconfig"
 require "bootloader/pmbr"
-require "y2storage"
 
 Yast.import "Arch"
-Yast.import "BootStorage"
 
 module Bootloader
   # Represents grub2 bootloader with efi target
@@ -44,22 +42,6 @@ module Bootloader
       # linuxefi/initrdefi are available on x86 only
       grub_default.generic_set("GRUB_USE_LINUXEFI",
         (Yast::Arch.x86_64 || Yast::Arch.i386) ? "true" : "false")
-    end
-
-    # Display bootloader summary
-    # @return a list of summary lines
-    def summary(*)
-      result = [
-        Yast::Builtins.sformat(
-          _("Boot Loader Type: %1"),
-          "GRUB2 EFI"
-        )
-      ]
-
-      result << secure_boot_summary if Systeminfo.secure_boot_available?(name)
-      result << update_nvram_summary if Systeminfo.nvram_available?(name)
-
-      result
     end
 
     def name
