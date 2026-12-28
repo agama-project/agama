@@ -44,6 +44,7 @@ module Agama
       def default_filesystem(path = nil)
         Configs::Filesystem.new.tap do |config|
           config.type = default_fstype(path)
+          config.mount_options = volume_builder.for(path || "").mount_options.dup
         end
       end
 

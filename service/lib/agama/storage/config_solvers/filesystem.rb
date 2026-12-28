@@ -55,6 +55,11 @@ module Agama
 
           config.filesystem.type ||= default_filesystem.type
           config.filesystem.type.btrfs ||= default_filesystem.type.btrfs
+
+          if config.filesystem.mount_options.empty?
+            config.filesystem.mount_options = default_filesystem.mount_options
+          end
+
           solve_btrfs_values(config)
         end
 
@@ -76,7 +81,11 @@ module Agama
         # @param path [String, nil]
         # @return [Configs::Filesystem]
         def default_filesystem(path = nil)
-          config_builder.default_filesystem(path)
+          volume = volume_builder.for(path || "")
+          Configs::Filesystem.new.tap do |config|
+            config.type = default_fstype(path)
+            config.mount_options = volume&.mount_options&.dup || []
+          end
         end
 
         # Default btrfs config defined by the product.
