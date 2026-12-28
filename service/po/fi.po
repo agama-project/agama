@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-25 13:17+0000\n"
-"PO-Revision-Date: 2026-12-19 19:14+0000\n"
+"PO-Revision-Date: 2026-12-27 18:14+0000\n"
 "Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/agama/agama-"
 "service-sle-16-1/fi/>\n"
@@ -40,7 +40,7 @@ msgstr "Määritetään iSCSI:tä"
 #. @return [Number] 0 success; 1 failure.
 #: service/lib/agama/dbus/storage/iscsi.rb:120
 msgid "Performing iSCSI discovery"
-msgstr "Etsitään iSCSI-laitteita"
+msgstr "Suoritetaan iSCSI-etsintää"
 
 #. Implementation for the API method #Install.
 #.
@@ -48,7 +48,7 @@ msgstr "Etsitään iSCSI-laitteita"
 #. bsc#1280006.
 #: service/lib/agama/dbus/storage/manager.rb:195
 msgid "Preparing bootloader proposal"
-msgstr "Valmistellaan käynnistyslaajaehdotusta"
+msgstr "Valmistellaan käynnistyslataajaehdotusta"
 
 #: service/lib/agama/dbus/storage/manager.rb:198
 msgid "Preparing the storage devices"
@@ -88,7 +88,7 @@ msgstr "Otetaan talletustilamääritys käyttöön"
 #: service/lib/agama/storage/config_checkers/alias.rb:74
 #, c-format
 msgid "The device with alias '%s' is used by more than one device"
-msgstr "Laitetta aliaksella '%s' käyttää useampi kuin yksi laite"
+msgstr "Laitetta aliaksella \"%s\" käyttää useampi kuin yksi laite"
 
 #. Issue when the device has both filesystem and a user.
 #.
@@ -211,13 +211,13 @@ msgstr "%{method} ei sovellu fyysisten taltioiden salaamiseen."
 #: service/lib/agama/storage/config_checkers/search.rb:77
 #, c-format
 msgid "Mandatory device %s not found"
-msgstr "Pakollista laitetta %s ei löytynyt"
+msgstr "Pakollista laitetta %s ei löydy"
 
 #. TRANSLATORS: %s is replaced by a device type (e.g., "drive").
 #: service/lib/agama/storage/config_checkers/search.rb:83
 #, c-format
 msgid "Mandatory %s not found"
-msgstr "Pakollista %s ei löytynyt"
+msgstr "Pakollista laitetta %s ei löydy"
 
 #. Issue if the parent of the member device is formatted.
 #.
@@ -378,7 +378,7 @@ msgstr "osio"
 
 #: service/lib/agama/storage/config_checkers/search.rb:390
 msgid "LVM logical volume"
-msgstr "Looginen LVM-taltio"
+msgstr "LVM -looginen taltio"
 
 #: service/lib/agama/storage/config_checkers/search.rb:392
 msgid "LVM volume group"
@@ -399,7 +399,7 @@ msgstr "Järjestelmässä on nimetön taltioryhmä"
 #: service/lib/agama/storage/config_checkers/volume_group.rb:117
 #, c-format
 msgid "There is no LVM physical volume with alias '%s'"
-msgstr "LVM fyysistä-taltiota aliaksella ”%s” ei ole"
+msgstr "LVM-fyysistä taltiota aliaksella ”%s” ei ole"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "pv1").
 #: service/lib/agama/storage/config_checkers/volume_group.rb:144
@@ -408,8 +408,8 @@ msgid ""
 "The list of target devices for the volume group '%s' is mixing reused "
 "devices and new devices"
 msgstr ""
-"Taltioryhmän ”%s” luettelo kohdelaitteista sekoittaa uudelleenkäytettyjä "
-"laitteita ja uusia laitteita"
+"Taltioryhmän ”%s” kohdelaiteluettelossa on sekä uudelleen käytettyjä että "
+"uusia laitteita"
 
 #. TRANSLATORS: %s is the replaced by a device alias (e.g., "disk1").
 #: service/lib/agama/storage/config_checkers/volume_group.rb:164
@@ -458,12 +458,12 @@ msgstr "Asennetaan käynnistyslataajaa"
 #. Step to finish the Y2Storage configuration
 #: service/lib/agama/storage/finisher.rb:178
 msgid "Adjusting storage configuration"
-msgstr "Tallennustilamääritysten säätäminen"
+msgstr "Säädetään tallennustilamääritystä"
 
 #. Step to finish the iSCSI configuration
 #: service/lib/agama/storage/finisher.rb:189
 msgid "Adjusting iSCSI configuration"
-msgstr "Säädetään iSCSI-asetuksia"
+msgstr "Säädetään iSCSI-määritystä"
 
 #. Step to configure the file-system snapshots
 #: service/lib/agama/storage/finisher.rb:200
