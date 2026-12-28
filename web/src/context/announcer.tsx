@@ -173,8 +173,8 @@ function AnnouncerProvider({ children }: React.PropsWithChildren) {
   const target = last(targets) ?? document.body;
 
   return (
-    <AnnouncerContext.Provider value={announce}>
-      <AnnouncerTargetContext.Provider value={registerTarget}>
+    <AnnouncerContext value={announce}>
+      <AnnouncerTargetContext value={registerTarget}>
         {children}
         {createPortal(
           <div className={a11yStyles.screenReader}>
@@ -183,8 +183,8 @@ function AnnouncerProvider({ children }: React.PropsWithChildren) {
           </div>,
           target,
         )}
-      </AnnouncerTargetContext.Provider>
-    </AnnouncerContext.Provider>
+      </AnnouncerTargetContext>
+    </AnnouncerContext>
   );
 }
 

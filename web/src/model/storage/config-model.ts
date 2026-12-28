@@ -61,7 +61,7 @@ function usedMountPaths(config: ConfigModel.Config): string[] {
  * - "newPartition": a partition to be created on the device `deviceName`.
  * - "existingPartition": the partition `partitionName`, reused on `deviceName`.
  * - "newLogicalVolume": a logical volume to be created in the volume group
- *   `deviceName`.
+ *   `deviceName`, named `lvName` once it has a name.
  * - "existingLogicalVolume": the logical volume `logicalVolumeName`, reused in
  *   the volume group `deviceName`.
  * - "device": the whole drive or RAID `deviceName`, formatted with it.
@@ -84,6 +84,7 @@ type MountPathHolder =
       kind: "newLogicalVolume";
       index: number;
       deviceName: string;
+      lvName?: string;
     }
   | {
       kind: "existingLogicalVolume";
@@ -123,7 +124,7 @@ function findMountPathHolder(
     const at = { index, deviceName: group.vgName };
     return held.name
       ? { kind: "existingLogicalVolume", ...at, logicalVolumeName: held.name }
-      : { kind: "newLogicalVolume", ...at };
+      : { kind: "newLogicalVolume", ...at, lvName: held.lvName };
   }
 
   return null;

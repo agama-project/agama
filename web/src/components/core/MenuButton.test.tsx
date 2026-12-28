@@ -20,12 +20,14 @@
  * find current contact information at www.suse.com.
  */
 
-import React, { LegacyRef } from "react";
+import React from "react";
 import { screen, within } from "@testing-library/react";
 import { Divider } from "@patternfly/react-core";
 import { installerRender, mockNavigateFn } from "~/test-utils";
 import MenuButton, { CustomToggleProps, MenuButtonItem } from "~/components/core/MenuButton";
 import { _ } from "~/i18n";
+
+import type { Ref } from "react";
 
 // NOTE: Keyboard navigation tests (arrow keys open menu) are not duplicated here because:
 //   - The behavior is comprehensively tested in use-select-keyboard.test.tsx
@@ -274,6 +276,48 @@ it("calls the item action on click", async () => {
   expect(action).toHaveBeenCalled();
 });
 
+describe("an item with a description", () => {
+  const renderMenu = (item: React.ReactNode) =>
+    installerRender(<MenuButton items={[item]}>test</MenuButton>);
+
+  it("is named by its title and described by its description", async () => {
+    const { user } = renderMenu(
+      <MenuButtonItem key="item" description="Already using all available disks" isAriaDisabled>
+        Select another disk
+      </MenuButtonItem>,
+    );
+    await user.click(screen.getByRole("button", { name: "test" }));
+    const item = screen.getByRole("menuitem", { name: "Select another disk" });
+    expect(item).toHaveAccessibleDescription("Already using all available disks");
+  });
+
+  it("keeps an explicit label", async () => {
+    const { user } = renderMenu(
+      <MenuButtonItem key="item" description="Extra words" aria-label="Custom label">
+        Title
+      </MenuButtonItem>,
+    );
+    await user.click(screen.getByRole("button", { name: "test" }));
+    const item = screen.getByRole("menuitem", { name: "Custom label" });
+    expect(item).not.toHaveAttribute("aria-describedby");
+  });
+
+  it("is described also when it drills down", async () => {
+    const { user } = renderMenu(
+      <MenuButtonItem
+        key="item"
+        description="More choices"
+        items={[<MenuButtonItem key="sub">Sub item</MenuButtonItem>]}
+      >
+        Drill
+      </MenuButtonItem>,
+    );
+    await user.click(screen.getByRole("button", { name: "test" }));
+    const item = screen.getByRole("menuitem", { name: "Drill" });
+    expect(item).toHaveAccessibleDescription("More choices");
+  });
+});
+
 it("allows defining items as link preserving query string", async () => {
   const action = jest.fn();
   const { user } = installerRender(
@@ -297,13 +341,11 @@ it("allows defining items as link preserving query string", async () => {
 });
 
 it("allows receiving a fully custom toggle", async () => {
-  const LinkToggle = React.forwardRef(
-    (props: CustomToggleProps, ref: LegacyRef<HTMLAnchorElement>) => (
-      <a ref={ref} href="#" onClick={props.onClick}>
-        Link as a custom toggle
-      </a>
-    ),
-  );
+  const LinkToggle = React.forwardRef((props: CustomToggleProps, ref: Ref<HTMLAnchorElement>) => (
+    <a ref={ref} href="#" onClick={props.onClick}>
+      Link as a custom toggle
+    </a>
+  ));
 
   const { user } = installerRender(
     <MenuButton

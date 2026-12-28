@@ -163,7 +163,7 @@ function TerminalProvider({ children }: React.PropsWithChildren) {
     [isOpen, open, close, toggle, openFocusTarget, isMinimized, minimize, restore, height],
   );
 
-  return <TerminalContext.Provider value={value}>{children}</TerminalContext.Provider>;
+  return <TerminalContext value={value}>{children}</TerminalContext>;
 }
 
 export { TerminalProvider, useTerminal, focusTargetFor };
