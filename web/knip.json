@@ -12,11 +12,6 @@
   "ignore": [
     "src/po/po.*.js"
   ],
-  "ignoreBinaries": [
-    "eslint",
-    "stylelint",
-    "jest"
-  ],
   "ignoreExportsUsedInFile": true,
   "webpack": {
     "config": ["webpack.config.js"]
