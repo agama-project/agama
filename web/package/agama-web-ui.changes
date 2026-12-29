@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 29 08:45:47 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let screen readers know the value of a dropdown, not only its
+  label (gh#agama-project/agama#4440).
+
+-------------------------------------------------------------------
 Tue Dec 29 08:38:10 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Let screen readers hear the announcements: they were hidden by a
