@@ -31,6 +31,12 @@ const MINIMAL_SCORE = 50;
 /** How long the typing has to stop, in milliseconds, before the warning is announced. */
 const ANNOUNCE_DELAY = 500;
 
+type PasswordCheckProps = {
+  password: string;
+  /** Id for the message, so that the password field can point to it with `aria-describedby`. */
+  id: string;
+};
+
 /** Returns what is wrong with a password, if anything. */
 const problemWith = ({ failure, success }: Awaited<ReturnType<typeof passwordCheck>>) => {
   if (failure) return failure;
@@ -43,7 +49,7 @@ const problemWith = ({ failure, success }: Awaited<ReturnType<typeof passwordChe
  * Screen reader users hear the warning once they stop typing, and only when it
  * changes: each key would interrupt it. They also hear when it goes away.
  */
-const PasswordCheck = ({ password }: { password: string }) => {
+const PasswordCheck = ({ password, id }: PasswordCheckProps) => {
   const [error, setError] = useState<TranslatedString | undefined>();
   const announced = useRef<TranslatedString | undefined>(undefined);
   const announce = useAnnounce();
@@ -84,7 +90,11 @@ const PasswordCheck = ({ password }: { password: string }) => {
 
   if (!error) return;
 
-  return <SmallWarning text={error} />;
+  return (
+    <div id={id}>
+      <SmallWarning text={error} />
+    </div>
+  );
 };
 
 export default PasswordCheck;

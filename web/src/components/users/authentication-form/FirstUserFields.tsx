@@ -39,15 +39,23 @@ import { _ } from "~/i18n";
  * `labelPrefixedBy` prefixes the field labels with disambiguating context, so
  * their generic names ("Password", etc.) do not collide with identical labels
  * elsewhere in the form.
+ *
+ * `passwordCheckId` is the id of the message about the password, read with it.
  */
 const FirstUserPasswordFields = withForm({
   ...defaultOptions,
-  props: { labelPrefixedBy: "" },
-  render: function Render({ form, labelPrefixedBy }) {
+  props: { labelPrefixedBy: "", passwordCheckId: "" },
+  render: function Render({ form, labelPrefixedBy, passwordCheckId }) {
     return (
       <>
         <form.AppField name="userPassword">
-          {(field) => <field.MaskedField label={_("Password")} labelPrefixedBy={labelPrefixedBy} />}
+          {(field) => (
+            <field.MaskedField
+              label={_("Password")}
+              labelPrefixedBy={labelPrefixedBy}
+              aria-describedby={passwordCheckId}
+            />
+          )}
         </form.AppField>
 
         <form.AppField name="userPasswordConfirmation">
@@ -73,6 +81,7 @@ const FirstUserFields = withForm({
   ...defaultOptions,
   render: function Render({ form }) {
     const legendId = React.useId();
+    const passwordCheckId = React.useId();
 
     return (
       <Fieldset
@@ -144,9 +153,13 @@ const FirstUserFields = withForm({
                       isPreserving={usingHashedPassword}
                       onEdit={() => form.setFieldValue("userUsingHashedPassword", false)}
                     >
-                      <FirstUserPasswordFields form={form} labelPrefixedBy={legendId} />
+                      <FirstUserPasswordFields
+                        form={form}
+                        labelPrefixedBy={legendId}
+                        passwordCheckId={passwordCheckId}
+                      />
                       <form.Subscribe selector={(s) => s.values.userPassword}>
-                        {(password) => <PasswordCheck password={password} />}
+                        {(password) => <PasswordCheck id={passwordCheckId} password={password} />}
                       </form.Subscribe>
                     </PreservedValueField>
                   )}

@@ -57,10 +57,12 @@ function MaskedFieldForm({
   defaultValue = "",
   helperText,
   hideReminders,
+  description,
 }: {
   defaultValue?: string;
   helperText?: string;
   hideReminders?: ("keymap" | "capslock")[];
+  description?: string;
 }) {
   const form = useAppForm({ defaultValues: { secret: defaultValue } });
 
@@ -82,9 +84,11 @@ function MaskedFieldForm({
               label="Secret code"
               helperText={helperText}
               hideReminders={hideReminders}
+              aria-describedby={description && "description"}
             />
           )}
         </form.AppField>
+        <p id="description">{description}</p>
         <button type="submit">Submit</button>
       </form>
     </form.AppForm>
@@ -150,6 +154,20 @@ describe("MaskedField", () => {
       installerRender(<MaskedFieldForm hideReminders={["keymap", "capslock"]} />);
       expect(screen.queryByText(/keyboard layout/i)).not.toBeInTheDocument();
       expect(screen.queryByText(/caps lock/i)).not.toBeInTheDocument();
+    });
+  });
+
+  describe("aria-describedby", () => {
+    it("describes the input, except while typing", async () => {
+      const { user } = installerRender(<MaskedFieldForm description="Too short" />);
+      const input = screen.getByLabelText("Secret code");
+      expect(input).toHaveAccessibleDescription("Too short");
+
+      await user.type(input, "abc");
+      expect(input).not.toHaveAccessibleDescription();
+
+      await user.tab();
+      expect(input).toHaveAccessibleDescription("Too short");
     });
   });
 

@@ -64,6 +64,13 @@ export type MaskedFieldProps = FieldLabelOptions & {
    * It expect an array of reminders to hide.
    */
   hideReminders?: ReminderType[];
+  /**
+   * Id of an element with more about the value, read when reaching the field.
+   *
+   * It is not tied while the user types: some screen readers read each change of
+   * it right away. If it changes meanwhile, announce it with `useAnnounce`.
+   */
+  "aria-describedby"?: string;
 };
 
 /**
@@ -162,6 +169,7 @@ export default function MaskedField({
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   labelPrefixedBy,
+  "aria-describedby": ariaDescribedBy,
 }: MaskedFieldProps) {
   const field = useFieldContext<string>();
   const { labelId, labelProps } = useFieldLabel(field.name, {
@@ -171,6 +179,7 @@ export default function MaskedField({
   });
   const error = field.state.meta.errors[0];
   const [showValue, setShowValue] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
   const visibilityIconName = showValue ? "visibility_off" : "visibility";
 
   return (
@@ -184,7 +193,12 @@ export default function MaskedField({
             size={size}
             value={field.state.value}
             validated={error ? "error" : "default"}
-            onChange={(_, value) => field.handleChange(value)}
+            onChange={(_, value) => {
+              setIsTyping(true);
+              field.handleChange(value);
+            }}
+            onBlur={() => setIsTyping(false)}
+            aria-describedby={isTyping ? undefined : ariaDescribedBy}
             {...labelProps}
           />
         </InputGroupItem>

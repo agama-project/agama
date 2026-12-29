@@ -34,7 +34,7 @@ jest.mock("~/api", () => ({
 
 describe("when the password is empty", () => {
   it("renders nothing", () => {
-    const { container } = plainRender(<PasswordCheck password={""} />);
+    const { container } = plainRender(<PasswordCheck id="password-check" password={""} />);
     expect(container).toBeEmptyDOMElement();
   });
 });
@@ -47,7 +47,7 @@ describe("when the password is not valid", () => {
   });
 
   it("informs the user", async () => {
-    plainRender(<PasswordCheck password={"short"} />);
+    plainRender(<PasswordCheck id="password-check" password={"short"} />);
     await screen.findByText("Shorter than 8 characters");
   });
 });
@@ -55,10 +55,10 @@ describe("when the password is not valid", () => {
 describe("when an invalid password is removed", () => {
   it("removes the warning", async () => {
     mockPasswordCheckFn.mockResolvedValueOnce({ failure: "Shorter than 8 characters" });
-    const { rerender } = plainRender(<PasswordCheck password="short" />);
+    const { rerender } = plainRender(<PasswordCheck id="password-check" password="short" />);
     await screen.findByText("Shorter than 8 characters");
 
-    rerender(<PasswordCheck password="" />);
+    rerender(<PasswordCheck id="password-check" password="" />);
 
     expect(screen.queryByText("Shorter than 8 characters")).toBeNull();
   });
@@ -69,8 +69,8 @@ describe("when the answers come in another order", () => {
     let answerFirst: (result: object) => void;
     mockPasswordCheckFn.mockReturnValueOnce(new Promise((resolve) => (answerFirst = resolve)));
     mockPasswordCheckFn.mockResolvedValueOnce({ success: 30 });
-    const { rerender } = plainRender(<PasswordCheck password="short" />);
-    rerender(<PasswordCheck password="weak-password" />);
+    const { rerender } = plainRender(<PasswordCheck id="password-check" password="short" />);
+    rerender(<PasswordCheck id="password-check" password="weak-password" />);
     await screen.findByText("The password is weak");
 
     await act(async () => answerFirst({ failure: "Shorter than 8 characters" }));
@@ -88,7 +88,7 @@ describe("when the password is weak", () => {
   });
 
   it("informs the user", async () => {
-    plainRender(<PasswordCheck password={"weak-password"} />);
+    plainRender(<PasswordCheck id="password-check" password={"weak-password"} />);
     await screen.findByText("The password is weak");
   });
 });
@@ -101,7 +101,7 @@ describe("when the password is strong", () => {
   });
 
   it("renders nothing", () => {
-    const { container } = plainRender(<PasswordCheck password={""} />);
+    const { container } = plainRender(<PasswordCheck id="password-check" password={""} />);
     expect(container).toBeEmptyDOMElement();
   });
 });
@@ -126,9 +126,9 @@ describe("announcements", () => {
   });
 
   it("waits until the user stops typing", async () => {
-    const { rerender } = plainRender(<PasswordCheck password="a" />);
+    const { rerender } = plainRender(<PasswordCheck id="password-check" password="a" />);
     await wait(400);
-    rerender(<PasswordCheck password="ab" />);
+    rerender(<PasswordCheck id="password-check" password="ab" />);
     await wait(400);
     expect(getAnnouncements()).toEqual([]);
 
@@ -137,55 +137,55 @@ describe("announcements", () => {
   });
 
   it("does not announce the problem of an older password while waiting for the answer", async () => {
-    const { rerender } = plainRender(<PasswordCheck password="short" />);
+    const { rerender } = plainRender(<PasswordCheck id="password-check" password="short" />);
     await wait(100);
     screen.getByText("Shorter than 8 characters");
 
     mockPasswordCheckFn.mockReturnValue(new Promise(() => {}));
-    rerender(<PasswordCheck password="strong-password" />);
+    rerender(<PasswordCheck id="password-check" password="strong-password" />);
     await wait(600);
 
     expect(getAnnouncements()).toEqual([]);
   });
 
   it("does not repeat a warning that has not changed", async () => {
-    const { rerender } = plainRender(<PasswordCheck password="a" />);
+    const { rerender } = plainRender(<PasswordCheck id="password-check" password="a" />);
     await wait(600);
     const before = document.body.innerHTML;
 
-    rerender(<PasswordCheck password="ab" />);
+    rerender(<PasswordCheck id="password-check" password="ab" />);
     await wait(600);
 
     expect(document.body.innerHTML).toEqual(before);
   });
 
   it("announces the new warning when it changes", async () => {
-    const { rerender } = plainRender(<PasswordCheck password="short" />);
+    const { rerender } = plainRender(<PasswordCheck id="password-check" password="short" />);
     await wait(600);
 
     mockPasswordCheckFn.mockResolvedValue({ success: 30 });
-    rerender(<PasswordCheck password="weak-password" />);
+    rerender(<PasswordCheck id="password-check" password="weak-password" />);
     await wait(600);
 
     expect(getAnnouncements()).toEqual(["The password is weak"]);
   });
 
   it("tells when the problem is gone", async () => {
-    const { rerender } = plainRender(<PasswordCheck password="short" />);
+    const { rerender } = plainRender(<PasswordCheck id="password-check" password="short" />);
     await wait(600);
 
     mockPasswordCheckFn.mockResolvedValue({ success: 90 });
-    rerender(<PasswordCheck password="strong-password" />);
+    rerender(<PasswordCheck id="password-check" password="strong-password" />);
     await wait(600);
 
     expect(getAnnouncements()).toEqual(["The password is acceptable now"]);
   });
 
   it("says nothing when the password is removed after a problem", async () => {
-    const { rerender } = plainRender(<PasswordCheck password="short" />);
+    const { rerender } = plainRender(<PasswordCheck id="password-check" password="short" />);
     await wait(600);
 
-    rerender(<PasswordCheck password="" />);
+    rerender(<PasswordCheck id="password-check" password="" />);
     await wait(600);
 
     // Still the previous message: nothing replaced it.
@@ -194,7 +194,7 @@ describe("announcements", () => {
 
   it("says nothing about a strong password", async () => {
     mockPasswordCheckFn.mockResolvedValue({ success: 90 });
-    plainRender(<PasswordCheck password="strong-password" />);
+    plainRender(<PasswordCheck id="password-check" password="strong-password" />);
     await wait(600);
 
     expect(mockPasswordCheckFn).toHaveBeenCalledWith("strong-password");
