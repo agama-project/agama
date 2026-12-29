@@ -177,16 +177,10 @@ describe("localConnection", () => {
   });
 
   it("uses window.location when no argument is provided", () => {
-    const originalLocation = window.location;
-    delete window.location;
-    // @ts-expect-error: https://github.com/microsoft/TypeScript/issues/48949
-    window.location = localhostURL;
-
+    // jsdom serves the tests from http://localhost and does not allow
+    // replacing window.location
+    expect(window.location.hostname).toBe("localhost");
     expect(localConnection()).toBe(true);
-
-    // Restore
-    // @ts-expect-error: https://github.com/microsoft/TypeScript/issues/48949
-    window.location = originalLocation;
   });
 
   it("returns true for 'localhost' hostname", () => {
