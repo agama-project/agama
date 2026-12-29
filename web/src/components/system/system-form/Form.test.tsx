@@ -76,8 +76,8 @@ describe("SystemForm", () => {
 
   it("renders Mode dropdowns with unique accessible names", () => {
     installerRender(<SystemForm />);
-    screen.getByRole("button", { name: "Hostname Mode" });
-    screen.getByRole("button", { name: "Time Synchronization Servers Mode" });
+    screen.getByRole("button", { name: /^Hostname Mode/ });
+    screen.getByRole("button", { name: /^Time Synchronization Servers Mode/ });
   });
 
   describe("form submission", () => {
@@ -111,7 +111,7 @@ describe("SystemForm", () => {
       const { user } = installerRender(<SystemForm />);
 
       const ntpModeButton = screen.getByRole("button", {
-        name: "Time Synchronization Servers Mode",
+        name: /^Time Synchronization Servers Mode/,
       });
       await user.click(ntpModeButton);
 
@@ -143,7 +143,7 @@ describe("SystemForm", () => {
 
       // Switch to custom mode
       const ntpModeButton = screen.getByRole("button", {
-        name: "Time Synchronization Servers Mode",
+        name: /^Time Synchronization Servers Mode/,
       });
       await user.click(ntpModeButton);
 
@@ -170,7 +170,7 @@ describe("SystemForm", () => {
       const { user } = installerRender(<SystemForm />);
 
       // Change hostname mode to static
-      const hostnameModeButton = screen.getByRole("button", { name: "Hostname Mode" });
+      const hostnameModeButton = screen.getByRole("button", { name: /^Hostname Mode/ });
       await user.click(hostnameModeButton);
 
       const staticOption = screen.getByRole("option", { name: /Static/ });
@@ -182,7 +182,7 @@ describe("SystemForm", () => {
 
       // Change NTP to custom
       const ntpModeButton = screen.getByRole("button", {
-        name: "Time Synchronization Servers Mode",
+        name: /^Time Synchronization Servers Mode/,
       });
       await user.click(ntpModeButton);
 
@@ -216,7 +216,7 @@ describe("SystemForm", () => {
 
       // Make a change to trigger an update
       const ntpModeButton = screen.getByRole("button", {
-        name: "Time Synchronization Servers Mode",
+        name: /^Time Synchronization Servers Mode/,
       });
       await user.click(ntpModeButton);
 
@@ -238,7 +238,7 @@ describe("SystemForm", () => {
 
       // Change something to trigger API call
       const ntpModeButton = screen.getByRole("button", {
-        name: "Time Synchronization Servers Mode",
+        name: /^Time Synchronization Servers Mode/,
       });
       await user.click(ntpModeButton);
 
@@ -260,7 +260,7 @@ describe("SystemForm", () => {
     it("shows error when static hostname is empty", async () => {
       const { user } = installerRender(<SystemForm />);
 
-      const hostnameModeButton = screen.getByRole("button", { name: "Hostname Mode" });
+      const hostnameModeButton = screen.getByRole("button", { name: /^Hostname Mode/ });
       await user.click(hostnameModeButton);
 
       const staticOption = screen.getByRole("option", { name: /Static/ });
@@ -280,7 +280,7 @@ describe("SystemForm", () => {
       const { user } = installerRender(<SystemForm />);
 
       const ntpModeButton = screen.getByRole("button", {
-        name: "Time Synchronization Servers Mode",
+        name: /^Time Synchronization Servers Mode/,
       });
       await user.click(ntpModeButton);
 
@@ -298,7 +298,7 @@ describe("SystemForm", () => {
       const { user } = installerRender(<SystemForm />);
 
       const ntpModeButton = screen.getByRole("button", {
-        name: "Time Synchronization Servers Mode",
+        name: /^Time Synchronization Servers Mode/,
       });
       await user.click(ntpModeButton);
 
@@ -322,7 +322,7 @@ describe("SystemForm", () => {
       const { user } = installerRender(<SystemForm />);
 
       const ntpModeButton = screen.getByRole("button", {
-        name: "Time Synchronization Servers Mode",
+        name: /^Time Synchronization Servers Mode/,
       });
       await user.click(ntpModeButton);
 

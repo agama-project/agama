@@ -24,7 +24,9 @@ import React from "react";
 import { screen } from "@testing-library/react";
 import { installerRender } from "~/test-utils";
 import { useAppForm } from "~/hooks/form";
+import type { FieldLabelOptions } from "~/hooks/use-field-label";
 
+import { _ } from "~/i18n";
 import type { TranslatedString } from "~/i18n";
 
 const OPTIONS = [
@@ -40,7 +42,8 @@ function TestForm({
   options = OPTIONS,
   opensDialog = true,
   hint,
-}: {
+  ...labelOptions
+}: FieldLabelOptions & {
   defaultValue?: string;
   withFooterEntry?: boolean;
   options?: typeof OPTIONS;
@@ -62,6 +65,7 @@ function TestForm({
           label="IPv4 Settings"
           options={options}
           footerEntry={withFooterEntry ? footerEntry : undefined}
+          {...labelOptions}
         >
           {(value) => value === "custom" && <div>Custom content</div>}
         </field.DropdownField>
@@ -86,8 +90,32 @@ describe("DropdownField", () => {
 
   it("tells screen readers the toggle opens a list of options", () => {
     installerRender(<TestForm />);
-    const toggle = screen.getByRole("button", { name: "IPv4 Settings" });
+    const toggle = screen.getByRole("button", { name: /^IPv4 Settings/ });
     expect(toggle).toHaveAttribute("aria-haspopup", "listbox");
+  });
+
+  it("names the toggle by its label and its value", async () => {
+    const { user } = installerRender(<TestForm />);
+    const toggle = screen.getByRole("button", { name: "IPv4 Settings Default" });
+
+    await user.click(toggle);
+    await user.click(screen.getByRole("option", { name: /^Custom/ }));
+
+    expect(toggle).toHaveAccessibleName("IPv4 Settings Custom");
+  });
+
+  it("keeps the value in the name when the label is replaced or prefixed", () => {
+    const { unmount } = installerRender(<TestForm aria-label={_("Protocol")} />);
+    screen.getByRole("button", { name: "Protocol Default" });
+    unmount();
+
+    installerRender(
+      <>
+        <span id="legend">Network</span>
+        <TestForm labelPrefixedBy="legend" />
+      </>,
+    );
+    screen.getByRole("button", { name: "Network IPv4 Settings Default" });
   });
 
   it("shows the selected option label", () => {
