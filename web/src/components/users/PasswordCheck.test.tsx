@@ -136,6 +136,18 @@ describe("announcements", () => {
     expect(getAnnouncements()).toEqual(["Shorter than 8 characters"]);
   });
 
+  it("does not announce the problem of an older password while waiting for the answer", async () => {
+    const { rerender } = plainRender(<PasswordCheck password="short" />);
+    await wait(100);
+    screen.getByText("Shorter than 8 characters");
+
+    mockPasswordCheckFn.mockReturnValue(new Promise(() => {}));
+    rerender(<PasswordCheck password="strong-password" />);
+    await wait(600);
+
+    expect(getAnnouncements()).toEqual([]);
+  });
+
   it("does not repeat a warning that has not changed", async () => {
     const { rerender } = plainRender(<PasswordCheck password="a" />);
     await wait(600);

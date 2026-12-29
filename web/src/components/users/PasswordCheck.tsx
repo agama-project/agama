@@ -31,6 +31,12 @@ const MINIMAL_SCORE = 50;
 /** How long the typing has to stop, in milliseconds, before the warning is announced. */
 const ANNOUNCE_DELAY = 500;
 
+/** Returns what is wrong with a password, if anything. */
+const problemWith = ({ failure, success }: Awaited<ReturnType<typeof passwordCheck>>) => {
+  if (failure) return failure;
+  if (success && success < MINIMAL_SCORE) return _("The password is weak");
+};
+
 /**
  * Warns when a password is not valid or is weak.
  *
@@ -45,39 +51,35 @@ const PasswordCheck = ({ password }: { password: string }) => {
   useEffect(() => {
     if (!password) {
       setError(undefined);
+      announced.current = undefined;
       return;
     }
 
     let isCurrent = true;
+    let timer: ReturnType<typeof setTimeout>;
 
     passwordCheck(password).then((result) => {
       if (!isCurrent) return;
 
-      if (result.failure) {
-        setError(result.failure);
-      } else if (result.success && result.success < MINIMAL_SCORE) {
-        setError(_("The password is weak"));
-      } else {
-        setError(undefined);
-      }
+      const problem = problemWith(result);
+      setError(problem);
+
+      if (!problem) announced.current = undefined;
+      if (!problem || problem === announced.current) return;
+
+      // Started with the answer and not with the key, or a slow answer would let
+      // the problem of an older password be announced.
+      timer = setTimeout(() => {
+        announced.current = problem;
+        announce(problem);
+      }, ANNOUNCE_DELAY);
     });
 
     return () => {
       isCurrent = false;
+      clearTimeout(timer);
     };
-  }, [password]);
-
-  useEffect(() => {
-    if (!error) announced.current = undefined;
-    if (!error || error === announced.current) return;
-
-    const timer = setTimeout(() => {
-      announced.current = error;
-      announce(error);
-    }, ANNOUNCE_DELAY);
-
-    return () => clearTimeout(timer);
-  }, [password, error, announce]);
+  }, [password, announce]);
 
   if (!error) return;
 
