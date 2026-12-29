@@ -77,8 +77,9 @@ const PasswordCheck = ({ password, id }: PasswordCheckProps) => {
       timer = setTimeout(() => {
         announced.current = problem;
         // TRANSLATORS: read by screen readers when the password has no problems
-        // anymore. Do not say that it is strong.
-        announce(problem || _("The password is acceptable now"));
+        // anymore. It only means that the password passed the checks, so please
+        // avoid words like "strong" or "secure".
+        announce(problem || _("The password meets the requirements"));
       }, ANNOUNCE_DELAY);
     });
 

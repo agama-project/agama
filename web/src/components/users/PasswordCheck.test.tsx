@@ -178,7 +178,7 @@ describe("announcements", () => {
     rerender(<PasswordCheck id="password-check" password="strong-password" />);
     await wait(600);
 
-    expect(getAnnouncements()).toEqual(["The password is acceptable now"]);
+    expect(getAnnouncements()).toEqual(["The password meets the requirements"]);
   });
 
   it("says nothing when the password is removed after a problem", async () => {
