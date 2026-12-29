@@ -65,7 +65,7 @@
     "eslint-plugin-promise": "^7.3.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-webpack-plugin": "^5.0.3",
+    "eslint-webpack-plugin": "^6.0.0",
     "fork-ts-checker-webpack-plugin": "^9.2.4",
     "gettext-parser": "^10.0.4",
     "glob": "^15.0.19",
