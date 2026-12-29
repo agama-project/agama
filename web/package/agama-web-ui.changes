@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec 29 08:51:16 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let screen readers hear the password warning, also when it goes
+  away or when coming back to the field
+  (gh#agama-project/agama#4441).
+- Report the weakest passwords, and do not show an outdated
+  password warning (gh#agama-project/agama#4441).
+
+-------------------------------------------------------------------
 Tue Dec 29 08:45:47 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Let screen readers know the value of a dropdown, not only its

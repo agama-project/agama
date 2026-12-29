@@ -31,7 +31,9 @@ const mockUseConfigModel = jest.fn();
 const mockSetEncryption = jest.fn();
 const mockUseIsTpmAvailable = jest.fn();
 
-jest.mock("~/components/users/PasswordCheck", () => () => <div>PasswordCheck Mock</div>);
+jest.mock("~/components/users/PasswordCheck", () => ({ id }: { id: string }) => (
+  <div id={id}>PasswordCheck Mock</div>
+));
 
 jest.mock("~/hooks/model/storage/config-model", () => ({
   useConfigModel: () => mockUseConfigModel(),
@@ -126,6 +128,12 @@ describe("EncryptionForm", () => {
       installerRender(<EncryptionForm />);
       expect(screen.getByLabelText("Password")).toHaveValue("12345");
       expect(screen.getByLabelText("Password confirmation")).toHaveValue("12345");
+    });
+
+    it("ties the message about the password to its field", () => {
+      mockUseConfigModel.mockReturnValue(luks2Config);
+      installerRender(<EncryptionForm />);
+      expect(screen.getByLabelText("Password")).toHaveAccessibleDescription("PasswordCheck Mock");
     });
 
     it("disables encryption when choosing Disabled", async () => {

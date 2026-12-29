@@ -44,10 +44,18 @@ const FirstUserPasswordFields = withForm({
   ...defaultOptions,
   props: { labelPrefixedBy: "" },
   render: function Render({ form, labelPrefixedBy }) {
+    const passwordCheckId = React.useId();
+
     return (
       <>
         <form.AppField name="userPassword">
-          {(field) => <field.MaskedField label={_("Password")} labelPrefixedBy={labelPrefixedBy} />}
+          {(field) => (
+            <field.MaskedField
+              label={_("Password")}
+              labelPrefixedBy={labelPrefixedBy}
+              aria-describedby={passwordCheckId}
+            />
+          )}
         </form.AppField>
 
         <form.AppField name="userPasswordConfirmation">
@@ -59,6 +67,10 @@ const FirstUserPasswordFields = withForm({
             />
           )}
         </form.AppField>
+
+        <form.Subscribe selector={(s) => s.values.userPassword}>
+          {(password) => <PasswordCheck id={passwordCheckId} password={password} />}
+        </form.Subscribe>
       </>
     );
   },
@@ -145,9 +157,6 @@ const FirstUserFields = withForm({
                       onEdit={() => form.setFieldValue("userUsingHashedPassword", false)}
                     >
                       <FirstUserPasswordFields form={form} labelPrefixedBy={legendId} />
-                      <form.Subscribe selector={(s) => s.values.userPassword}>
-                        {(password) => <PasswordCheck password={password} />}
-                      </form.Subscribe>
                     </PreservedValueField>
                   )}
                 </form.Subscribe>

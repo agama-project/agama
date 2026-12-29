@@ -46,10 +46,18 @@ const RootPasswordFields = withForm({
   ...defaultOptions,
   props: { labelPrefixedBy: "" },
   render: function Render({ form, labelPrefixedBy }) {
+    const passwordCheckId = React.useId();
+
     return (
       <>
         <form.AppField name="rootPassword">
-          {(field) => <field.MaskedField label={_("Password")} labelPrefixedBy={labelPrefixedBy} />}
+          {(field) => (
+            <field.MaskedField
+              label={_("Password")}
+              labelPrefixedBy={labelPrefixedBy}
+              aria-describedby={passwordCheckId}
+            />
+          )}
         </form.AppField>
 
         <form.AppField name="rootPasswordConfirmation">
@@ -61,6 +69,10 @@ const RootPasswordFields = withForm({
             />
           )}
         </form.AppField>
+
+        <form.Subscribe selector={(s) => s.values.rootPassword}>
+          {(password) => <PasswordCheck id={passwordCheckId} password={password} />}
+        </form.Subscribe>
       </>
     );
   },
@@ -154,9 +166,6 @@ const RootAuthFields = withForm({
                       onEdit={() => form.setFieldValue("rootUsingHashedPassword", false)}
                     >
                       <RootPasswordFields form={form} labelPrefixedBy={legendId} />
-                      <form.Subscribe selector={(s) => s.values.rootPassword}>
-                        {(password) => <PasswordCheck password={password} />}
-                      </form.Subscribe>
                     </PreservedValueField>
                   </NestedContent>
                 )}

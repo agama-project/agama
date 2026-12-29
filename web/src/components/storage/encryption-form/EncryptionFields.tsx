@@ -141,6 +141,8 @@ const EncryptionFields = withForm({
   ...defaultOptions,
   props: { config: null, isTpmAvailable: false } as EncryptionFieldsProps,
   render: function Render({ form, config, isTpmAvailable }) {
+    const passwordCheckId = React.useId();
+
     return (
       <>
         <form.AppField
@@ -171,7 +173,9 @@ const EncryptionFields = withForm({
             isEncrypting(mode) && (
               <NestedContent margin="mxLg">
                 <form.AppField name="password">
-                  {(field) => <field.MaskedField label={_("Password")} />}
+                  {(field) => (
+                    <field.MaskedField label={_("Password")} aria-describedby={passwordCheckId} />
+                  )}
                 </form.AppField>
                 <form.AppField name="passwordConfirmation">
                   {(field) => (
@@ -200,7 +204,7 @@ const EncryptionFields = withForm({
                   </Flex>
                 )}
                 <form.Subscribe selector={(s) => s.values.password}>
-                  {(password) => <PasswordCheck password={password} />}
+                  {(password) => <PasswordCheck id={passwordCheckId} password={password} />}
                 </form.Subscribe>
               </NestedContent>
             )

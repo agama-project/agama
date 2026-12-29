@@ -40,7 +40,9 @@ const mockUpdateConfig = jest.fn((patch) =>
   ),
 );
 
-jest.mock("~/components/users/PasswordCheck", () => () => <div>PasswordCheck Mock</div>);
+jest.mock("~/components/users/PasswordCheck", () => ({ id }: { id: string }) => (
+  <div id={id}>PasswordCheck Mock</div>
+));
 
 jest.mock("~/hooks/model/config", () => ({
   ...jest.requireActual("~/hooks/model/config"),
@@ -183,6 +185,19 @@ describe("AuthenticationForm", () => {
       screen.getByLabelText("Root account Password");
       screen.getByLabelText("Root account Password confirmation");
       screen.getByLabelText("Root account SSH Public Keys");
+    });
+
+    it("ties the message about each password to its field", async () => {
+      mockRootUser = { password: "secret123", hashedPassword: false };
+      const { user } = installerRender(<AuthenticationForm />);
+      await enableFirstUser(user);
+
+      expect(screen.getByLabelText("Administrator account Password")).toHaveAccessibleDescription(
+        "PasswordCheck Mock",
+      );
+      expect(screen.getByLabelText("Root account Password")).toHaveAccessibleDescription(
+        "PasswordCheck Mock",
+      );
     });
   });
 
