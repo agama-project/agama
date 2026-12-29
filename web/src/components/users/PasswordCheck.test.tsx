@@ -64,20 +64,6 @@ describe("when an invalid password is removed", () => {
   });
 });
 
-describe("when the answer about an older password comes late", () => {
-  it("ignores it", async () => {
-    let answerLate: (result: object) => void;
-    mockPasswordCheckFn.mockReturnValueOnce(new Promise((resolve) => (answerLate = resolve)));
-    const { rerender } = plainRender(<PasswordCheck id="password-check" password="short" />);
-
-    mockPasswordCheckFn.mockResolvedValueOnce({ success: 90 });
-    rerender(<PasswordCheck id="password-check" password="strong-password" />);
-    await act(async () => answerLate({ failure: "Shorter than 8 characters" }));
-
-    expect(screen.queryByText("Shorter than 8 characters")).toBeNull();
-  });
-});
-
 describe("when the password is weak", () => {
   beforeEach(() => {
     mockPasswordCheckFn.mockResolvedValueOnce({
@@ -147,6 +133,15 @@ describe("announcements", () => {
     screen.getByText("Shorter than 8 characters");
 
     mockPasswordCheckFn.mockReturnValue(new Promise(() => {}));
+    rerender(<PasswordCheck id="password-check" password="strong-password" />);
+    await wait(600);
+
+    expect(getAnnouncements()).toEqual([]);
+  });
+
+  it("ignores the answer about an older password", async () => {
+    const { rerender } = plainRender(<PasswordCheck id="password-check" password="short" />);
+    mockPasswordCheckFn.mockResolvedValue({ success: 90 });
     rerender(<PasswordCheck id="password-check" password="strong-password" />);
     await wait(600);
 
