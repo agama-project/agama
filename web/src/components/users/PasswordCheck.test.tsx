@@ -106,8 +106,13 @@ describe("when the password is strong", () => {
     });
   });
 
-  it("renders nothing", () => {
-    const { container } = plainRender(<PasswordCheck id="password-check" password={""} />);
+  it("renders nothing", async () => {
+    const { container } = plainRender(
+      <PasswordCheck id="password-check" password="strong-password" />,
+    );
+    await act(async () => {});
+
+    expect(mockPasswordCheckFn).toHaveBeenCalledWith("strong-password");
     expect(container).toBeEmptyDOMElement();
   });
 });
