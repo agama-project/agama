@@ -28,26 +28,26 @@ import { _, TranslatedString } from "~/i18n";
 
 const MINIMAL_SCORE = 50;
 
-/** How long the typing has to stop, in milliseconds, before the warning is announced. */
+/** Milliseconds to wait before announcing, or the next key would cut the message. */
 const ANNOUNCE_DELAY = 500;
 
 type PasswordCheckProps = {
   password: string;
-  /** Id for the message, so that the password field can point to it with `aria-describedby`. */
+  /** Id of the message, for the `aria-describedby` of the password field. */
   id: string;
 };
 
-/** Returns what is wrong with a password, if anything. */
+/** What is wrong with the password, if anything. */
 const problemWith = ({ failure, success }: Awaited<ReturnType<typeof passwordCheck>>) => {
   if (failure) return failure;
   if (success && success < MINIMAL_SCORE) return _("The password is weak");
 };
 
 /**
- * Warns when a password is not valid or is weak.
+ * Tells when a password is weak or not accepted.
  *
- * Screen reader users hear the warning once they stop typing, and only when it
- * changes: each key would interrupt it. They also hear when it goes away.
+ * Screen readers say it when the user stops typing, and again only if it
+ * changes or is solved.
  */
 const PasswordCheck = ({ password, id }: PasswordCheckProps) => {
   const [error, setError] = useState<TranslatedString | undefined>();
@@ -72,12 +72,12 @@ const PasswordCheck = ({ password, id }: PasswordCheckProps) => {
 
       if (problem === announced.current) return;
 
-      // Started with the answer and not with the key, or a slow answer would let
-      // the problem of an older password be announced.
+      // Wait only once there is an answer: until then, the known problem is the
+      // one of the previous password.
       timer = setTimeout(() => {
         announced.current = problem;
-        // TRANSLATORS: read by screen readers when the message about a problem in
-        // the password goes away. It should not say that the password is strong.
+        // TRANSLATORS: read by screen readers when the password has no problems
+        // anymore. Do not say that it is strong.
         announce(problem || _("The password is acceptable now"));
       }, ANNOUNCE_DELAY);
     });

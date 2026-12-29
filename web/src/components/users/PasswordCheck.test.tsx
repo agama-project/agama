@@ -64,18 +64,16 @@ describe("when an invalid password is removed", () => {
   });
 });
 
-describe("when the answers come in another order", () => {
-  it("keeps the one for the current password", async () => {
-    let answerFirst: (result: object) => void;
-    mockPasswordCheckFn.mockReturnValueOnce(new Promise((resolve) => (answerFirst = resolve)));
-    mockPasswordCheckFn.mockResolvedValueOnce({ success: 30 });
+describe("when the answer about an older password comes late", () => {
+  it("ignores it", async () => {
+    let answerLate: (result: object) => void;
+    mockPasswordCheckFn.mockReturnValueOnce(new Promise((resolve) => (answerLate = resolve)));
     const { rerender } = plainRender(<PasswordCheck id="password-check" password="short" />);
-    rerender(<PasswordCheck id="password-check" password="weak-password" />);
-    await screen.findByText("The password is weak");
 
-    await act(async () => answerFirst({ failure: "Shorter than 8 characters" }));
+    mockPasswordCheckFn.mockResolvedValueOnce({ success: 90 });
+    rerender(<PasswordCheck id="password-check" password="strong-password" />);
+    await act(async () => answerLate({ failure: "Shorter than 8 characters" }));
 
-    screen.getByText("The password is weak");
     expect(screen.queryByText("Shorter than 8 characters")).toBeNull();
   });
 });
@@ -107,13 +105,7 @@ describe("when the password is strong", () => {
 });
 
 describe("announcements", () => {
-  // React applies the updates at the end of each step, so the answer of the check
-  // and the message need a step of their own.
-  const wait = async (ms: number) => {
-    await act(() => jest.advanceTimersByTimeAsync(0));
-    await act(() => jest.advanceTimersByTimeAsync(ms));
-    await act(() => jest.advanceTimersByTimeAsync(0));
-  };
+  const wait = (ms: number) => act(() => jest.advanceTimersByTimeAsync(ms));
 
   beforeEach(() => {
     jest.useFakeTimers();

@@ -41,8 +41,6 @@ import { _ } from "~/i18n";
  * `labelPrefixedBy` prefixes the field labels with disambiguating context, so
  * their generic names ("Password", etc.) do not collide with identical labels
  * elsewhere in the form.
- *
- * `passwordCheckId` is the id of the message about the password, read with it.
  */
 const RootPasswordFields = withForm({
   ...defaultOptions,
