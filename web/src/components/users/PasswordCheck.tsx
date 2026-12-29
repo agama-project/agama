@@ -40,7 +40,7 @@ type PasswordCheckProps = {
 /** What is wrong with the password, if anything. */
 const problemWith = ({ failure, success }: Awaited<ReturnType<typeof passwordCheck>>) => {
   if (failure) return failure;
-  if (success && success < MINIMAL_SCORE) return _("The password is weak");
+  if (success !== undefined && success < MINIMAL_SCORE) return _("The password is weak");
 };
 
 /**

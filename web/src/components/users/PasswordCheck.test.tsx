@@ -91,6 +91,14 @@ describe("when the password is weak", () => {
   });
 });
 
+describe("when the password has the lowest score", () => {
+  it("informs the user that it is weak", async () => {
+    mockPasswordCheckFn.mockResolvedValueOnce({ success: 0 });
+    plainRender(<PasswordCheck id="password-check" password="rwrkrxtx" />);
+    await screen.findByText("The password is weak");
+  });
+});
+
 describe("when the password is strong", () => {
   beforeEach(() => {
     mockPasswordCheckFn.mockResolvedValueOnce({
