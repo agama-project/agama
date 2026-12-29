@@ -39,7 +39,7 @@ const ANNOUNCE_DELAY = 500;
  */
 const PasswordCheck = ({ password }: { password: string }) => {
   const [error, setError] = useState<TranslatedString | undefined>();
-  const announced = useRef<TranslatedString | undefined>();
+  const announced = useRef<TranslatedString | undefined>(undefined);
   const announce = useAnnounce();
 
   useEffect(() => {
