@@ -138,7 +138,7 @@ export default function InstallerOptionsMenu({ hideLabel = false }: InstallerOpt
                     configuration as a JSON file: the machine-readable
                     representation of the same settings the UI otherwise shows
                     as widgets across its screens. */}
-                <ItemContent icon="file_json" text={_("Show configuration")} />
+                <ItemContent icon="file_json" text={_("Configuration editor")} />
               </DropdownItem>
               <DropdownItem key="download-logs" onClick={downloadLogs}>
                 {/* TRANSLATORS: menu entry to download the installer logs as an archive */}

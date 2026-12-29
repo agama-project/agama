@@ -36,6 +36,7 @@ import Article from "@icons/article.svg?component";
 import ArrowDropDown from "@icons/arrow_drop_down.svg?component";
 import Backspace from "@icons/backspace.svg?component";
 import Block from "@icons/block.svg?component";
+import CloseFullscreen from "@icons/close_fullscreen.svg?component";
 import CheckCircle from "@icons/check_circle.svg?component";
 import ChevronLeft from "@icons/chevron_left.svg?component";
 import ChevronRight from "@icons/chevron_right.svg?component";
@@ -86,6 +87,7 @@ import NetworkWifi from "@icons/network_wifi.svg?component";
 import NetworkWifi1Bar from "@icons/network_wifi_1_bar.svg?component";
 import NetworkWifi3Bar from "@icons/network_wifi_3_bar.svg?component";
 import NotificationsActive from "@icons/notifications_active.svg?component";
+import OpenInFull from "@icons/open_in_full.svg?component";
 import Pending from "@icons/pending.svg?component";
 import Report from "@icons/report.svg?component";
 import RestartAlt from "@icons/restart_alt.svg?component";
@@ -139,6 +141,7 @@ const icons = {
   chevron_right: ChevronRight,
   clear_all: ClearAll,
   close: Close,
+  close_fullscreen: CloseFullscreen,
   compress: Compress,
   drag_indicator: DragIndicator,
   terminal: Terminal,
@@ -192,6 +195,7 @@ const icons = {
   more_time: MoreTime,
   task_alt: TaskAlt,
   hourglass_disabled: HourglassDisabled,
+  open_in_full: OpenInFull,
   pending: Pending,
   power_settings_new: PowerSettingsNew,
   power_settings_circle: PowerSettingsCircle,
