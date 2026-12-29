@@ -170,6 +170,28 @@ describe("announcements", () => {
     expect(getAnnouncements()).toEqual(["The password is weak"]);
   });
 
+  it("tells when the problem is gone", async () => {
+    const { rerender } = plainRender(<PasswordCheck password="short" />);
+    await wait(600);
+
+    mockPasswordCheckFn.mockResolvedValue({ success: 90 });
+    rerender(<PasswordCheck password="strong-password" />);
+    await wait(600);
+
+    expect(getAnnouncements()).toEqual(["The password is acceptable now"]);
+  });
+
+  it("says nothing when the password is removed after a problem", async () => {
+    const { rerender } = plainRender(<PasswordCheck password="short" />);
+    await wait(600);
+
+    rerender(<PasswordCheck password="" />);
+    await wait(600);
+
+    // Still the previous message: nothing replaced it.
+    expect(getAnnouncements()).toEqual(["Shorter than 8 characters"]);
+  });
+
   it("says nothing about a strong password", async () => {
     mockPasswordCheckFn.mockResolvedValue({ success: 90 });
     plainRender(<PasswordCheck password="strong-password" />);

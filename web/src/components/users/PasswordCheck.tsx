@@ -41,7 +41,7 @@ const problemWith = ({ failure, success }: Awaited<ReturnType<typeof passwordChe
  * Warns when a password is not valid or is weak.
  *
  * Screen reader users hear the warning once they stop typing, and only when it
- * changes: each key would interrupt it.
+ * changes: each key would interrupt it. They also hear when it goes away.
  */
 const PasswordCheck = ({ password }: { password: string }) => {
   const [error, setError] = useState<TranslatedString | undefined>();
@@ -64,14 +64,15 @@ const PasswordCheck = ({ password }: { password: string }) => {
       const problem = problemWith(result);
       setError(problem);
 
-      if (!problem) announced.current = undefined;
-      if (!problem || problem === announced.current) return;
+      if (problem === announced.current) return;
 
       // Started with the answer and not with the key, or a slow answer would let
       // the problem of an older password be announced.
       timer = setTimeout(() => {
         announced.current = problem;
-        announce(problem);
+        // TRANSLATORS: read by screen readers when the message about a problem in
+        // the password goes away. It should not say that the password is strong.
+        announce(problem || _("The password is acceptable now"));
       }, ANNOUNCE_DELAY);
     });
 
