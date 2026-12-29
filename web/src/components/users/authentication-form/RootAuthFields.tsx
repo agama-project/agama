@@ -44,8 +44,10 @@ import { _ } from "~/i18n";
  */
 const RootPasswordFields = withForm({
   ...defaultOptions,
-  props: { labelPrefixedBy: "", passwordCheckId: "" },
-  render: function Render({ form, labelPrefixedBy, passwordCheckId }) {
+  props: { labelPrefixedBy: "" },
+  render: function Render({ form, labelPrefixedBy }) {
+    const passwordCheckId = React.useId();
+
     return (
       <>
         <form.AppField name="rootPassword">
@@ -67,6 +69,10 @@ const RootPasswordFields = withForm({
             />
           )}
         </form.AppField>
+
+        <form.Subscribe selector={(s) => s.values.rootPassword}>
+          {(password) => <PasswordCheck id={passwordCheckId} password={password} />}
+        </form.Subscribe>
       </>
     );
   },
@@ -118,7 +124,6 @@ const RootAuthFields = withForm({
   ...defaultOptions,
   render: function Render({ form }) {
     const legendId = React.useId();
-    const passwordCheckId = React.useId();
 
     return (
       <Fieldset
@@ -160,14 +165,7 @@ const RootAuthFields = withForm({
                       isPreserving={usingHashedPassword}
                       onEdit={() => form.setFieldValue("rootUsingHashedPassword", false)}
                     >
-                      <RootPasswordFields
-                        form={form}
-                        labelPrefixedBy={legendId}
-                        passwordCheckId={passwordCheckId}
-                      />
-                      <form.Subscribe selector={(s) => s.values.rootPassword}>
-                        {(password) => <PasswordCheck id={passwordCheckId} password={password} />}
-                      </form.Subscribe>
+                      <RootPasswordFields form={form} labelPrefixedBy={legendId} />
                     </PreservedValueField>
                   </NestedContent>
                 )}
