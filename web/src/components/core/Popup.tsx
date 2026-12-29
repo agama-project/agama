@@ -315,7 +315,7 @@ const Popup = ({
       aria-labelledby={title ? titleId : undefined}
       aria-describedby={contentId}
     >
-      <CloseContext.Provider value={onClose}>
+      <CloseContext value={onClose}>
         <AnnouncerTarget />
         {title && (
           <ModalHeader
@@ -330,7 +330,7 @@ const Popup = ({
           {isLoading ? <Loading text={loadingText} /> : children}
         </ModalBody>
         {actions && <ModalFooter>{actions}</ModalFooter>}
-      </CloseContext.Provider>
+      </CloseContext>
     </Modal>
   );
 };

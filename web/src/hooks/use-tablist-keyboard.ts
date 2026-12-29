@@ -25,7 +25,7 @@ import React, { useRef } from "react";
 type Tablist = {
   /** Props for the element wrapping the tabs. */
   containerProps: {
-    ref: React.RefObject<HTMLDivElement>;
+    ref: React.RefObject<HTMLDivElement | null>;
     onKeyDown: (event: React.KeyboardEvent) => void;
   };
   /** Props for each tab, making the tabs a single Tab stop. */

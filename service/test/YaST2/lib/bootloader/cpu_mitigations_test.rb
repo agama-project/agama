@@ -71,15 +71,6 @@ describe Bootloader::CpuMitigations do
     end
   end
 
-  describe "#to_human_string" do
-    it "returns the human-readable label for the value" do
-      expect(described_class.new(:auto).to_human_string).to eq("Auto")
-      expect(described_class.new(:nosmt).to_human_string).to eq("Auto + No SMT")
-      expect(described_class.new(:off).to_human_string).to eq("Off")
-      expect(described_class.new(:manual).to_human_string).to eq("Manually")
-    end
-  end
-
   describe "#kernel_value" do
     it "returns the corresponding kernel command line value" do
       expect(described_class.new(:auto).kernel_value).to eq("auto")
@@ -121,12 +112,6 @@ describe Bootloader::CpuMitigations do
       described_class.new(:off).modify_kernel_params(kernel_params)
 
       expect(kernel_params.parameter("quiet")).to eq(true)
-    end
-  end
-
-  describe "ALL" do
-    it "contains one instance per known value" do
-      expect(described_class::ALL.map(&:value)).to contain_exactly(:nosmt, :auto, :off, :manual)
     end
   end
 

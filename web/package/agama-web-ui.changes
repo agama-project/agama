@@ -1,15 +1,33 @@
 -------------------------------------------------------------------
-Wed Dec 23 11:46:32 UTC 2026 - David Díaz <dgonzalez@suse.com>
+Tue Dec 29 08:51:16 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Let screen readers hear the password warning, and do not show an
   outdated one (gh#agama-project/agama#4441).
 
 -------------------------------------------------------------------
-Wed Dec 23 09:41:20 UTC 2026 - David Díaz <dgonzalez@suse.com>
+Tue Dec 29 08:38:10 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Let screen readers hear the announcements: they were hidden by a
   CSS rule or sent just before the focus moved
   (gh#agama-project/agama#4439).
+
+-------------------------------------------------------------------
+Thu Dec 24 12:19:41 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Upgrade React to version 19 (gh#agama-project/agama#4436).
+
+-------------------------------------------------------------------
+Wed Dec 23 16:21:55 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Name the menu items that have a description by their title, and
+  tell screen reader users why the storage add device item is
+  unavailable (gh#agama-project/agama#4417).
+
+-------------------------------------------------------------------
+Tue Dec 15 20:40:34 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Name the logical volume and its volume group when telling where
+  a mount point is already assigned (gh#agama-project/agama#4415).
 
 -------------------------------------------------------------------
 Tue Dec 15 17:39:57 UTC 2026 - David Díaz <dgonzalez@suse.com>

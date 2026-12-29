@@ -9,7 +9,7 @@ describe Bootloader::DevicePath do
   include_context "yast2-bootloader test setup"
 
   subject(:dev_path) { Bootloader::DevicePath.new(param) }
-  let(:storage_manager) { double(Y2Storage::StorageManager, system: device_graph) }
+  let(:storage_manager) { double(Y2Storage::StorageManager, staging: device_graph) }
 
   context "When activated with path for device file" do
     let(:param) { "/dev/sda1" }

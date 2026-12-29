@@ -24,6 +24,7 @@
 
 pub mod adapter;
 pub mod error;
+pub mod issues;
 pub mod message;
 pub mod model;
 mod nm;
@@ -40,10 +41,10 @@ pub mod test_utils;
 #[cfg(test)]
 mod tests {
     use crate::{
-        message,
+        issues, message,
         model::{Connection, GeneralState},
         test_utils::{stacked_connections, TestAdapter},
-        types::{Config, Device},
+        types::{Config, ConnectionState, Device, NetworkIssueClass},
         NetworkState, Service, Starter,
     };
     use agama_utils::{
@@ -210,6 +211,206 @@ mod tests {
 
         let system = ctx.handler.call(message::GetSystem).await?;
         assert!(system.connections.0.iter().any(|c| c.common.id == "eth2"));
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
+    async fn test_report_apply_issues(ctx: &mut Context) -> Result<(), Box<dyn std::error::Error>> {
+        let eth0 = stacked_connections().remove(0);
+        ctx.adapter
+            .set_issues(vec![issues::activation_failed(&eth0, None)]);
+
+        ctx.handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await?;
+
+        let system = ctx.handler.call(message::GetSystem).await?;
+        let [issue] = system.issues.as_slice() else {
+            panic!("expected one issue, got {:?}", system.issues);
+        };
+        assert_eq!(issue.class, NetworkIssueClass::ActivationFailed);
+        assert_eq!(issue.connection.as_deref(), Some("eth0"));
+        assert_eq!(issue.device.as_deref(), Some("eth0"));
+
+        // An apply that leaves eth0 alone cannot tell whether it is fine now, so it is kept.
+        ctx.adapter.set_issues(vec![]);
+        ctx.handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await?;
+        let system = ctx.handler.call(message::GetSystem).await?;
+        let classes: Vec<_> = system.issues.iter().map(|i| i.class).collect();
+        assert_eq!(classes, [NetworkIssueClass::ActivationFailed]);
+
+        // A rejected configuration does not touch the network, so it is still there too.
+        let rejected: Config = serde_json::from_value(serde_json::json!({
+            "connections": [{ "id": "eth9" }, { "id": "eth9" }]
+        }))?;
+        let _ = ctx.handler.call(message::SetConfig::new(rejected)).await;
+        let system = ctx.handler.call(message::GetSystem).await?;
+        let classes: Vec<_> = system.issues.iter().map(|i| i.class).collect();
+        assert_eq!(
+            classes,
+            [
+                NetworkIssueClass::ActivationFailed,
+                NetworkIssueClass::ConfigRejected
+            ]
+        );
+
+        // The rejection only concerns that attempt.
+        ctx.handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await?;
+        let system = ctx.handler.call(message::GetSystem).await?;
+        let classes: Vec<_> = system.issues.iter().map(|i| i.class).collect();
+        assert_eq!(classes, [NetworkIssueClass::ActivationFailed]);
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
+    async fn test_keep_issues_when_applying_what_the_system_reports(
+        ctx: &mut Context,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        let eth0 = stacked_connections().remove(0);
+        ctx.adapter
+            .set_issues(vec![issues::activation_failed(&eth0, None)]);
+        ctx.handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await?;
+
+        // A client that changes something else sends back the configuration it got, in which
+        // the connections that are not active (e.g. the one that failed) are down.
+        let mut connections = stacked_connections();
+        connections.iter_mut().for_each(|c| c.set_down());
+        let state = NetworkState::new(None, GeneralState::default(), vec![], vec![], connections);
+        let config: Config = state.try_into().unwrap();
+        ctx.adapter.set_issues(vec![]);
+        ctx.handler.call(message::SetConfig::new(config)).await?;
+
+        let system = ctx.handler.call(message::GetSystem).await?;
+        let classes: Vec<_> = system.issues.iter().map(|i| i.class).collect();
+        assert_eq!(classes, [NetworkIssueClass::ActivationFailed]);
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
+    async fn test_report_rejected_config(
+        ctx: &mut Context,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        let config: Config = serde_json::from_value(serde_json::json!({
+            "connections": [{ "id": "eth0" }, { "id": "eth0" }]
+        }))?;
+
+        let result = ctx.handler.call(message::SetConfig::new(config)).await;
+        assert!(result.is_err());
+        assert_eq!(ctx.network_events(), ["SystemChanged"]);
+
+        let system = ctx.handler.call(message::GetSystem).await?;
+        let [issue] = system.issues.as_slice() else {
+            panic!("expected one issue, got {:?}", system.issues);
+        };
+        assert_eq!(issue.class, NetworkIssueClass::ConfigRejected);
+        assert_eq!(issue.connection.as_deref(), Some("eth0"));
+        assert!(issue.details.is_some());
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
+    async fn test_notify_connection_state_change(
+        ctx: &mut Context,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        ctx.handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await?;
+        ctx.network_events();
+        let uuid = ctx
+            .adapter
+            .state()
+            .connections
+            .iter()
+            .find(|c| c.id == "eth0")
+            .map(|c| c.uuid)
+            .expect("eth0 was written");
+
+        // There are no issues, but the clients still need to know about the new state.
+        ctx.handler
+            .call(message::ChangeConnectionState {
+                uuid,
+                state: ConnectionState::Activated,
+            })
+            .await?;
+        assert_eq!(ctx.network_events(), ["SystemChanged"]);
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
+    async fn test_report_config_not_applied(
+        ctx: &mut Context,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        ctx.adapter.fail_writes(true);
+
+        let result = ctx
+            .handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await;
+        assert!(result.is_err());
+        assert_eq!(ctx.network_events(), ["SystemChanged"]);
+
+        let system = ctx.handler.call(message::GetSystem).await?;
+        let [issue] = system.issues.as_slice() else {
+            panic!("expected one issue, got {:?}", system.issues);
+        };
+        assert_eq!(issue.class, NetworkIssueClass::ConfigNotApplied);
+        assert!(issue.details.is_some());
+
+        // The next attempt that works replaces it.
+        ctx.adapter.fail_writes(false);
+        ctx.handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await?;
+        let system = ctx.handler.call(message::GetSystem).await?;
+        assert!(system.issues.is_empty());
+        Ok(())
+    }
+
+    #[test_context(Context)]
+    #[tokio::test]
+    async fn test_clear_issues_once_activated(
+        ctx: &mut Context,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        let eth0 = stacked_connections().remove(0);
+        ctx.adapter
+            .set_issues(vec![issues::activation_failed(&eth0, None)]);
+        ctx.handler
+            .call(message::SetConfig::new(stacked_config()))
+            .await?;
+        ctx.network_events();
+
+        let system = ctx.handler.call(message::GetSystem).await?;
+        assert_eq!(system.issues.len(), 1);
+        let uuid = ctx
+            .adapter
+            .state()
+            .connections
+            .iter()
+            .find(|c| c.id == "eth0")
+            .map(|c| c.uuid)
+            .expect("eth0 was written");
+
+        ctx.handler
+            .call(message::ChangeConnectionState {
+                uuid,
+                state: ConnectionState::Activated,
+            })
+            .await?;
+        assert_eq!(ctx.network_events(), ["SystemChanged"]);
+
+        let system = ctx.handler.call(message::GetSystem).await?;
+        assert!(system.issues.is_empty());
         Ok(())
     }
 }

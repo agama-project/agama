@@ -18,7 +18,6 @@
 # find current contact information at www.suse.com.
 
 require "y2storage/callbacks/initialize"
-require "y2storage/callbacks/activate"
 require "y2storage/callbacks/probe"
 require "y2storage/callbacks/commit"
 require "y2storage/callbacks/check"

@@ -18,21 +18,12 @@ module Yast
     include Yast::Logger
 
     def main
-      Yast.import "UI"
       textdomain "autoinst"
 
       Yast.import "Arch"
-      Yast.import "Stage"
-      Yast.import "Installation"
       Yast.import "AutoinstConfig"
       Yast.import "XML"
-      Yast.import "Kernel"
-      Yast.import "Mode"
       Yast.import "Profile"
-      Yast.import "Label"
-      Yast.import "Report"
-      Yast.import "Popup"
-      Yast.import "URL"
       Yast.import "IP"
       Yast.import "Hostname"
       Yast.import "OSRelease"
@@ -104,7 +95,9 @@ module Yast
 
       @tomerge = []
       @element2file = {}
-      AutoInstallRules()
+      @mac = nil
+      @hostid = nil
+      @efi = nil
     end
 
     # Cleanup XML file from namespaces put by xslt
@@ -117,43 +110,14 @@ module Yast
       XML.YCPToXMLFile(:profile, ycpin, out)
     end
 
-    # StdErrLog()
-    # Dialog for error messages
-    def StdErrLog(stderr)
-      UI.OpenDialog(
-        Opt(:decorated),
-        VBox(
-          VSpacing(0.5),
-          HSpacing(50),
-          HBox(
-            HSpacing(0.5),
-            LogView(Id(:log), Label.ErrorMsg, 10, 100),
-            HSpacing(0.5)
-          ),
-          VSpacing(0.2),
-          PushButton(Id(:ok), Opt(:default), Label.OKButton),
-          VSpacing(0.5)
-        )
-      )
-
-      UI.ChangeWidget(Id(:log), :Value, stderr)
-      UI.UserInput
-      UI.CloseDialog
-
-      nil
-    end
-
     # getMAC()
     # Return MAC address of active device
     # @return [String] mac address
     def getMAC
-      tmpmac = ""
-      if Stage.initial
-        cmd = 'ip link show | grep link/ether | head -1 | sed -e "s:^.*link/ether.::" -e "s: .*::"'
-        ret = SCR.Execute(path(".target.bash_output"), cmd)
-        Builtins.y2milestone("mac Addr ret:%1", ret)
-        tmpmac = ret.fetch("stdout", "")
-      end
+      cmd = 'ip link show | grep link/ether | head -1 | sed -e "s:^.*link/ether.::" -e "s: .*::"'
+      ret = SCR.Execute(path(".target.bash_output"), cmd)
+      Builtins.y2milestone("mac Addr ret:%1", ret)
+      tmpmac = ret.fetch("stdout", "")
       Builtins.y2milestone("mac Addr tmp:%1", tmpmac)
       cleanmac = Builtins.deletechars(tmpmac || "", ":\n")
       Builtins.y2milestone("mac Addr mac:%1", cleanmac)
@@ -445,8 +409,7 @@ module Yast
       begin
         @UserRules = XML.XMLToYCPFile(AutoinstConfig.local_rules_file)
       rescue XMLDeserializationError => e
-        message = _("Parsing the rules file failed. XML parser reports:\n")
-        Popup.Error(message + e.message)
+        log.error("Parsing rules file failed: #{e.message}")
         @UserRules = nil
       end
       Builtins.y2milestone("Rules: %1", @UserRules)
@@ -651,169 +614,6 @@ module Yast
         end
       end
 
-      dialogOrder = []
-      Builtins.y2milestone("element2file=%1", @element2file)
-      Builtins.foreach(rulelist) do |rule|
-        if Builtins.haskey(rule, "dialog") &&
-            !Builtins.contains(
-              dialogOrder,
-              Ops.get_integer(rule, ["dialog", "dialog_nr"], 0)
-            )
-          dialogOrder = Builtins.add(
-            dialogOrder,
-            Ops.get_integer(rule, ["dialog", "dialog_nr"], 0)
-          )
-        end
-      end
-      dialogOrder = Builtins.sort(dialogOrder)
-
-      dialogIndex = 0
-      while Ops.less_or_equal(
-        dialogIndex,
-        Ops.subtract(Builtins.size(dialogOrder), 1)
-      )
-        dialogNr = Ops.get(dialogOrder, dialogIndex, 0)
-        dialog_term = VBox()
-        element_nr = 0
-        timeout = 0
-        title = "Choose XML snippets to merge"
-        conflictsCounter = {}
-        Builtins.foreach(rulelist) do |rule|
-          if Builtins.haskey(rule, "dialog")
-            element_nr = Ops.get_integer(
-              rule,
-              ["dialog", "element"],
-              element_nr
-            )
-            file = Ops.get(@element2file, element_nr, "")
-            element_nr = Ops.add(element_nr, 1)
-            if Builtins.contains(@tomerge, file)
-              Builtins.foreach(Ops.get_list(rule, ["dialog", "conflicts"], [])) do |c|
-                conflictsCounter[c] = 0
-              end
-            end
-          end
-        end
-
-        Builtins.foreach(rulelist) do |rule|
-          if Builtins.haskey(rule, "dialog") &&
-              Ops.get_integer(rule, ["dialog", "dialog_nr"], 0) == dialogNr
-            element_nr = Ops.get_integer(
-              rule,
-              ["dialog", "element"],
-              element_nr
-            )
-            title = Ops.get_string(rule, ["dialog", "title"], title)
-            file = Ops.get(@element2file, element_nr, "")
-            on = Builtins.contains(@tomerge, file) ? true : false
-            button = Left(
-              CheckBox(
-                Id(element_nr),
-                Opt(:notify),
-                Ops.get_string(rule, ["dialog", "question"], file),
-                on
-              )
-            )
-            if Builtins.haskey(Ops.get(rule, "dialog", {}), "timeout")
-              timeout = Ops.get_integer(rule, ["dialog", "timeout"], 0)
-            end
-            dialog_term = Builtins.add(dialog_term, button)
-            element_nr = Ops.add(element_nr, 1)
-          end
-        end
-
-        if Ops.greater_than(element_nr, 0)
-          UI.OpenDialog(
-            Opt(:decorated),
-            VBox(
-              Label(title),
-              VSpacing(1),
-              dialog_term,
-              VSpacing(1),
-              HBox(
-                HStretch(),
-                PushButton(Id(:back), Label.BackButton),
-                PushButton(Id(:ok), Label.OKButton)
-              )
-            )
-          )
-          UI.ChangeWidget(Id(:back), :Enabled, false) if dialogIndex == 0
-
-          # If there are conflicting items set them all to enabled/not_selected
-          # in order to let the user decide at first.
-          conflictsCounter.each do |c, _n|
-            UI.ChangeWidget(Id(c), :Enabled, true)
-            UI.ChangeWidget(Id(c), :Value, false)
-          end
-
-          loop do
-            ret = nil
-            ret = if timeout == 0
-              UI.UserInput
-            else
-              UI.TimeoutUserInput(Ops.multiply(timeout, 1000))
-            end
-            timeout = 0
-            element_nr = 0
-            if ret == :ok || ret == :timeout || ret == :back
-              dialogIndex = Ops.subtract(dialogIndex, 2) if ret == :back
-              break
-            else
-              if Convert.to_boolean(UI.QueryWidget(Id(ret), :Value))
-                @tomerge = Builtins.add(
-                  @tomerge,
-                  Ops.get(@element2file, Builtins.tointeger(ret), "")
-                )
-              else
-                file = Ops.get(@element2file, Builtins.tointeger(ret), "")
-                @tomerge = Builtins.filter(@tomerge) { |f| file != f }
-              end
-              conflicts = []
-              Builtins.foreach(rulelist) do |r|
-                if Ops.get_integer(r, ["dialog", "element"], -1) ==
-                    Builtins.tointeger(ret)
-                  conflicts = Ops.get_list(r, ["dialog", "conflicts"], [])
-                  raise Break
-                end
-              end
-              Builtins.foreach(conflicts) do |element|
-                if Convert.to_boolean(UI.QueryWidget(Id(ret), :Value))
-                  Ops.set(
-                    conflictsCounter,
-                    element,
-                    Ops.add(Ops.get(conflictsCounter, element, 0), 1)
-                  )
-                elsif Ops.greater_than(Ops.get(conflictsCounter, element, 0), 0)
-                  Ops.set(
-                    conflictsCounter,
-                    element,
-                    Ops.subtract(Ops.get(conflictsCounter, element, 0), 1)
-                  )
-                end
-              end
-              Builtins.foreach(conflictsCounter) do |key, v|
-                if Ops.greater_than(v, 0)
-                  UI.ChangeWidget(Id(key), :Enabled, false)
-                  UI.ChangeWidget(Id(key), :Value, false)
-                else
-                  UI.ChangeWidget(Id(key), :Enabled, true)
-                end
-              end
-            end
-            Builtins.y2milestone("tomerge is now = %1", @tomerge)
-            Builtins.y2milestone(
-              "conflictsCounter is now = %1",
-              conflictsCounter
-            )
-          end
-          UI.CloseDialog
-          dialogIndex = Ops.add(dialogIndex, 1)
-        end
-        Builtins.y2milestone(
-          "changing rules to merge to %1 because of user selection",
-          @tomerge
-        )
-      end
       nil
     end
 
@@ -953,8 +753,7 @@ module Yast
 
           log.info("Merge result: #{xsltret}")
           if xsltret["exit"] != 0 || xsltret.fetch("stderr", "") != ""
-            log.error("Merge Failed")
-            StdErrLog(xsltret.fetch("stderr", ""))
+            log.error("Merge Failed: #{xsltret.fetch('stderr', '')}")
             ok = false
           end
 
@@ -973,13 +772,7 @@ module Yast
 
     def read_xml(profile)
       if !Profile.ReadXML(profile)
-        Popup.Error(
-          _(
-            "Error while parsing the control file.\n" \
-            "Check the log files for more details or fix the\n" \
-            "control file and try again.\n"
-          )
-        )
+        log.error("Error while parsing control file #{profile}")
         return false
       end
 
@@ -1034,15 +827,7 @@ module Yast
           @tomerge.prepend("prefinal_autoinst.xml")
           ok = Merge(result_profile)
         else
-          Report.Error(
-            _(
-              "\n" \
-              "User-defined classes could not be retrieved.  Make sure all classes \n" \
-              "are defined correctly and available for this system via the network\n" \
-              "or locally. The system cannot be installed with the original control \n" \
-              "file without using classes.\n"
-            )
-          )
+          log.error("User-defined classes could not be retrieved")
 
           ok = false
           SCR.Execute(path(".target.bash"), "cp #{prefinal} #{result_profile}")
@@ -1083,16 +868,6 @@ module Yast
     def CreateFile(filename)
       @tomerge = Builtins.add(@tomerge, filename)
       Builtins.y2milestone("Created default rules: %1", @tomerge)
-      nil
-    end
-
-    # Constructor
-    #
-    def AutoInstallRules
-      @mac = getMAC
-      @hostid = getHostid
-      @efi = boot_efi?
-      log.info "init mac:#{@mac} hostid: #{@hostid} efi: #{@efi}"
       nil
     end
 
@@ -1151,7 +926,6 @@ module Yast
     publish variable: :tomerge, type: "list <string>"
     publish function: :hostaddress, type: "string ()"
     publish function: :XML_cleanup, type: "boolean (string, string)"
-    publish function: :StdErrLog, type: "void (string)"
     publish function: :getMAC, type: "string ()"
     publish function: :getHostid, type: "string ()"
     publish function: :getHostname, type: "string ()"
@@ -1163,7 +937,6 @@ module Yast
     publish function: :Process, type: "boolean (string)"
     publish function: :CreateDefault, type: "void ()"
     publish function: :CreateFile, type: "void (string)"
-    publish function: :AutoInstallRules, type: "void ()"
   end
 
   AutoInstallRules = AutoInstallRulesClass.new

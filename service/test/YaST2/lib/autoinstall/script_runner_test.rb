@@ -29,14 +29,6 @@ describe Y2Autoinstall::ScriptRunner do
   let(:script) { Y2Autoinstallation::PreScript.new(spec) }
   let(:spec) { { "filename" => "test.sh" } }
 
-  # Report.Error/Warning/Message would otherwise try to pop up a real UI dialog, which
-  # is not available (nor mocked) in Agama's test environment.
-  before do
-    allow(Yast::Report).to receive(:Error)
-    allow(Yast::Report).to receive(:Warning)
-    allow(Yast::Report).to receive(:Message)
-  end
-
   describe "#run" do
     let(:logs_content) { "logs content" }
 
@@ -61,10 +53,8 @@ describe Y2Autoinstall::ScriptRunner do
         { "notification" => "A script is running..." }
       end
 
-      it "displays the notification" do
-        expect(Yast::Popup).to receive(:ShowFeedback)
-          .with("", "A script is running...")
-        expect(Yast::Popup).to receive(:ClearFeedback)
+      it "logs the notification" do
+        expect(runner.log).to receive(:info).with("Script notification: A script is running...")
         runner.run(script)
       end
 
@@ -73,17 +63,16 @@ describe Y2Autoinstall::ScriptRunner do
           allow(script).to receive(:execute).and_return(nil)
         end
 
-        it "closes the notification" do
-          expect(Yast::Popup).to receive(:ShowFeedback)
-          expect(Yast::Popup).to receive(:ClearFeedback)
+        it "logs the notification" do
+          expect(runner.log).to receive(:info).with("Script notification: A script is running...")
           runner.run(script)
         end
       end
     end
 
     context "when a notification is not defined" do
-      it "does not display the notification" do
-        expect(Yast::Popup).to_not receive(:ShowFeedback)
+      it "does not log the notification" do
+        expect(runner.log).to_not receive(:info).with(/Script notification/)
         runner.run(script)
       end
     end
@@ -92,8 +81,8 @@ describe Y2Autoinstall::ScriptRunner do
       context "but the type is not set" do
         let(:spec) { { "feedback" => true } }
 
-        it "displays the logs in a pop-up" do
-          expect(Yast::Popup).to receive(:LongText)
+        it "logs the feedback as info" do
+          expect(runner.log).to receive(:info).with(logs_content)
           runner.run(script)
         end
       end
@@ -102,7 +91,7 @@ describe Y2Autoinstall::ScriptRunner do
         let(:logs_content) { "" }
 
         it "does not report or display anything" do
-          expect(Yast::Popup).to_not receive(:ShowFeedback)
+          expect(runner.log).to_not receive(:info)
           runner.run(script)
         end
       end
@@ -113,8 +102,8 @@ describe Y2Autoinstall::ScriptRunner do
         { "feedback" => true, "feedback_type" => "message" }
       end
 
-      it "displays the logs as a regular message" do
-        expect(Yast::Report).to receive(:Message).with(logs_content)
+      it "logs the feedback as info" do
+        expect(runner.log).to receive(:info).with(logs_content)
         runner.run(script)
       end
     end
@@ -124,8 +113,8 @@ describe Y2Autoinstall::ScriptRunner do
         { "feedback" => true, "feedback_type" => "warning" }
       end
 
-      it "displays the logs as a warning" do
-        expect(Yast::Report).to receive(:Warning).with(logs_content)
+      it "logs the feedback as a warning" do
+        expect(runner.log).to receive(:warn).with(logs_content)
         runner.run(script)
       end
     end
@@ -135,8 +124,8 @@ describe Y2Autoinstall::ScriptRunner do
         { "feedback" => true, "feedback_type" => "error" }
       end
 
-      it "displays the logs as a error" do
-        expect(Yast::Report).to receive(:Error).with(logs_content)
+      it "logs the feedback as an error" do
+        expect(runner.log).to receive(:error).with(logs_content)
         runner.run(script)
       end
     end
@@ -155,9 +144,9 @@ describe Y2Autoinstall::ScriptRunner do
           { "feedback" => false }
         end
 
-        it "reports the error as a warning" do
-          expect(Yast::Report).to receive(:Warning)
-            .with(/User script/, any_args)
+        it "logs the error as a warning" do
+          expect(runner.log).to receive(:warn)
+            .with(/User script/)
           runner.run(script)
         end
       end
@@ -168,7 +157,7 @@ describe Y2Autoinstall::ScriptRunner do
         end
 
         it "does not report the error but the feedback" do
-          expect(Yast::Report).to_not receive(:Warning)
+          expect(runner.log).to_not receive(:warn).with(/User script/)
           runner.run(script)
         end
       end

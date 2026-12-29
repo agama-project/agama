@@ -4,7 +4,10 @@ export default {
     "language": "fi"
   },
   " (updated)": [
-    ""
+    " (päivitetty)"
+  ],
+  "\"%s\"": [
+    "\"%s\""
   ],
   "\"%s\" does not exist or is no longer available.": [
     "\"%s\" ei ole olemassa tai se ei ole enää käytettävissä."
@@ -40,14 +43,17 @@ export default {
   "%1$s is already assigned to %2$s": [
     "%1$s on jo määritetty kohteelle %2$s"
   ],
-  "%1$s is already assigned to a new logical volume in %2$s": [
+  "%1$s is already assigned to a new logical volume in the volume group %2$s": [
     "%1$s on jo määritetty uudelle loogiselle taltiolle taltioryhmässä %2$s"
   ],
   "%1$s is already assigned to a new partition on %2$s": [
     "%1$s on jo määritetty uudelle osiolle levyllä %2$s"
   ],
-  "%1$s is already assigned to the logical volume %2$s in %3$s": [
+  "%1$s is already assigned to the logical volume %2$s in the volume group %3$s": [
     "%1$s on jo määritetty loogiselle taltiolle %2$s taltioryhmässä %3$s"
+  ],
+  "%1$s is already assigned to the new logical volume %2$s in the volume group %3$s": [
+    "%1$s on jo määritetty uudelle loogiselle taltiolle %2$s taltioryhmässä %3$s"
   ],
   "%1$s keyboard - %2$s timezone": [
     "Näppäimistö %1$s - aikavyöhyke %2$s"
@@ -56,8 +62,8 @@ export default {
     "%1$s luodaan osiona levylle %2$s",
     "%1$s luodaan osioina levylle %2$s"
   ],
-  "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
-    "%1$s sisältää edelleen LVM-ryhmän \"%2$s\" sekä käynnistykseen tarvittavat osiot"
+  "%1$s will still contain the LVM group %2$s and any partition needed to boot": [
+    "%1$s sisältää edelleen LVM-ryhmän %2$s sekä käynnistykseen tarvittavat osiot"
   ],
   "%1$s+%2$s+%3$s to move focus out": [
     "%1$s+%2$s+%3$s siirtääksesi kohdistuksen pois"
@@ -72,6 +78,10 @@ export default {
   "%d NTP server": [
     "%d NTP-palvelin",
     "%d NTP-palvelinta"
+  ],
+  "%d additional partition": [
+    "%d lisäosio",
+    "%d lisäosiota"
   ],
   "%d connections available": [
     "%d yhteyttä käytettävissä"
@@ -104,8 +114,24 @@ export default {
   "%d entries added.": [
     "%d merkintää lisätty."
   ],
+  "%d existing logical volume": [
+    "%d olemassa oleva looginen taltio",
+    "%d olemassa olevaa loogista taltiota"
+  ],
+  "%d existing logical volume will be formatted": [
+    "%d olemassa oleva looginen taltio alustetaan",
+    "%d olemassa olevaa loogista taltiota alustetaan"
+  ],
+  "%d existing partition": [
+    "%d olemassa oleva osio",
+    "%d olemassa olevaa osiota"
+  ],
   "%d invalid entries removed.": [
     "%d virheellistä merkintää poistettu."
+  ],
+  "%d logical volume will be deleted": [
+    "%d looginen taltio poistetaan",
+    "%d loogista taltiota poistetaan"
   ],
   "%d matches the filter": [
     "%d vastaa suodatinta",
@@ -118,12 +144,32 @@ export default {
   "%d more": [
     "%d lisää"
   ],
+  "%d new logical volume": [
+    "%d uusi looginen taltio",
+    "%d uutta loogista taltiota"
+  ],
+  "%d new partition": [
+    "%d uusi osio",
+    "%d uutta osiota"
+  ],
   "%d options available.": [
     "%d vaihtoehtoa saatavilla."
   ],
   "%d other mode available": [
     "%d muu tila käytettävissä",
     "%d muuta tilaa käytettävissä"
+  ],
+  "%d partition may be shrunk": [
+    "%d osiota saatetaan pienentää",
+    "%d osiota saatetaan pienentää"
+  ],
+  "%d partition will be deleted": [
+    "%d osio poistetaan",
+    "%d osiota poistetaan"
+  ],
+  "%d partition will be formatted": [
+    "%d osio alustetaan",
+    "%d osiota alustetaan"
   ],
   "%d pattern found": [
     "%d ohjelmistoryhmä löytyi",
@@ -156,6 +202,18 @@ export default {
   "%s and %s": [
     "%s ja %s"
   ],
+  "%s as a new logical volume": [
+    "%s uutena loogisena taltiona",
+    "%s uusina loogisina taltioina"
+  ],
+  "%s as a new partition": [
+    "%s uutena osiona",
+    "%s uusina osioina"
+  ],
+  "%s as an additional partition": [
+    "%s lisäosiona",
+    "%s lisäosioina"
+  ],
   "%s at portal %s does not exist or cannot be reached.": [
     "%s portaalissa %s ei ole olemassa tai sitä ei voi tavoittaa."
   ],
@@ -168,8 +226,11 @@ export default {
   "%s entries": [
     "%s-merkinnät"
   ],
+  "%s file system.": [
+    "%s -tiedostojärjestelmä."
+  ],
   "%s file system: [it will be deleted and its data lost].": [
-    ""
+    "%s-tiedostojärjestelmä: [se poistetaan ja sen tiedot menetetään]."
   ],
   "%s has been registered with below information.": [
     "%s on rekisteröity alla olevilla tiedoilla."
@@ -195,6 +256,14 @@ export default {
   "%s moved to the text box for editing.": [
     "%s siirretty tekstikenttään muokattavaksi."
   ],
+  "%s on an existing logical volume": [
+    "%s olemassa olevalla loogisella taltiolla",
+    "%s olemassa olevilla loogisilla taltioilla"
+  ],
+  "%s on an existing partition": [
+    "%s olemassa olevalla osiolla",
+    "%s olemassa olevilla osioilla"
+  ],
   "%s removed.": [
     "%s poistettu."
   ],
@@ -214,6 +283,12 @@ export default {
   ],
   "%s with %d partitions": [
     "%s-osiotaulu, %d osiota"
+  ],
+  "(bound by MAC)": [
+    "(MAC-osoitteeseen sidottu)"
+  ],
+  "(bound by name)": [
+    "(nimen mukaan sidottu)"
   ],
   "(optional)": [
     "(valinnainen)"
@@ -252,9 +327,21 @@ export default {
   "Actions for %s at portal %s": [
     "Toiminnot %s:lle portaalissa %s"
   ],
+  "Actions for all logical volumes": [
+    "Toiminnot kaikille loogisille taltioille"
+  ],
+  "Actions for all partitions": [
+    "Toiminnot kaikille osioille"
+  ],
   "Actions for the selected device:": [
     "Toiminnot valitulle laitteelle:",
     "Toiminnot %s valitulle laitteelle:"
+  ],
+  "Actions for this configuration": [
+    "Toiminnot tälle määritykselle"
+  ],
+  "Actions on current content": [
+    "Toiminnot nykyiselle sisällölle"
   ],
   "Activate": [
     "Aktivoi"
@@ -292,17 +379,23 @@ export default {
   "Add connection": [
     "Lisää yhteys"
   ],
-  "Add device menu": [
-    "Lisää laitevalikko"
-  ],
   "Add logical volume": [
     "Lisää looginen taltio"
+  ],
+  "Add more devices": [
+    "Lisää laitteita"
+  ],
+  "Add partition": [
+    "Lisää osio"
   ],
   "Additional CHAP authentication performed by the initiator": [
     "Alullepanijan suorittama lisä-CHAP-tunnistautuminen"
   ],
   "Additional format arguments": [
     "Alustuksen lisäargumentit"
+  ],
+  "Additional partitions to boot the system may be created if needed.": [
+    "Tarvittaessa voidaan luoda lisää osioita järjestelmän käynnistystä varten."
   ],
   "Additional patterns": [
     "Lisäohjelmistoryhmät"
@@ -322,6 +415,12 @@ export default {
   "All background tasks completed": [
     "Kaikki taustatehtävät on suoritettu"
   ],
+  "All data will be deleted": [
+    "Kaikki tiedot poistetaan"
+  ],
+  "All disk content will be deleted": [
+    "Kaikki levyn sisältö poistetaan"
+  ],
   "All fields are required.": [
     "Kaikki kentät vaaditaan."
   ],
@@ -334,8 +433,14 @@ export default {
   "All the available zFCP controllers are already activated.": [
     "Kaikki käytettävissä olevat zFCP-ohjaimet on jo aktivoitu."
   ],
+  "All the content of the device will be deleted": [
+    "Kaikki laitteen sisältö poistetaan"
+  ],
   "All values removed.": [
     "Kaikki arvot poistettu."
+  ],
+  "All volume group content will be deleted": [
+    "Kaikki taltioryhmän sisältö poistetaan"
   ],
   "Already assigned to another device": [
     "Määritetty jo toiselle laitteelle"
@@ -346,31 +451,58 @@ export default {
   "Already using all available disks": [
     "Kaikki saatavilla olevat levyt ovat jo käytössä"
   ],
+  "Already using existing logical volumes": [
+    "Olemassa olevia loogisia taltioita käytetään jo"
+  ],
+  "Already using existing partitions": [
+    "Olemassa olevia osioita käytetään jo"
+  ],
+  "An existing logical volume may be shrunk": [
+    "Olemassa olevaa loogista taltiota saatetaan pienentää"
+  ],
   "Any existing data on %s will be destroyed when installation begins.": [
     "Kaikki tiedot laitteelta %s poistetaan, kun asennus alkaa."
   ],
   "Appearance": [
     "Ulkonäkö"
   ],
+  "Applying the configuration implies allocating %s.": [
+    "Määrityksen käyttöönotto tarkoittaa liitospisteiden %s varaamista."
+  ],
+  "Applying the configuration implies allocating the boot partition and also %s.": [
+    "Määrityksen käyttöönotto tarkoittaa käynnistysosion ja myös liitospisteiden %s varaamista."
+  ],
   "Applying the configuration will take [%d action] during final installation, [with potential data loss].": [
-    "",
-    ""
+    "Määrityksen käyttöönotto vaatii [%d toiminnon] lopullisen asennuksen aikana. [Tietoja saatetaan menettää].",
+    "Määrityksen käyttöönotto vaatii [%d toimintoa] lopullisen asennuksen aikana. [Tietoja saatetaan menettää]."
   ],
   "Applying the configuration will take [%d action] during final installation, with no expected data loss.": [
-    "",
-    ""
+    "Määrityksen käyttöönotto vaatii [%d toiminnon] lopullisen asennuksen aikana. Tietojen menetystä ei ole odotettavissa.",
+    "Määrityksen käyttöönotto vaatii [%d toimintoa] lopullisen asennuksen aikana. Tietojen menetystä ei ole odotettavissa."
   ],
   "As required by the logical volumes": [
     "Loogisten taltioiden vaatimusten mukaisesti"
   ],
   "Assign %1$s to %2$s instead": [
-    ""
+    "Määritä %1$s sen sijaan osiolle %2$s"
   ],
   "Assign %1$s to the RAID %2$s instead": [
-    ""
+    "Määritä %1$s sen sijaan RAID-laitteelle %2$s"
   ],
   "Assign %1$s to the disk %2$s instead": [
-    "Aseta %1$s levylle %2$s sen sijaan"
+    "Määritä %1$s sen sijaan levylle %2$s"
+  ],
+  "Assign %1$s to the logical volume %2$s instead": [
+    "Määritä %1$s sen sijaan loogiselle taltiolle %2$s"
+  ],
+  "Assign %s to this new logical volume instead": [
+    "Määritä %s sen sijaan tälle uudelle loogiselle taltiolle"
+  ],
+  "Assign %s to this new partition instead": [
+    "Määritä %s sen sijaan tälle uudelle osiolle"
+  ],
+  "Assign a mount point": [
+    "Määritä liitospiste"
   ],
   "At least one DNS search domain is required": [
     "Ainakin yksi DNS-hakudomain on vaaditaan"
@@ -411,6 +543,9 @@ export default {
   "Automatic": [
     "Automaattinen"
   ],
+  "Automatic + manual": [
+    "Automaattinen + manuaalinen"
+  ],
   "Automatic LUN scan is disabled": [
     "Automaattinen LUN-skannaus on pois käytöstä"
   ],
@@ -423,6 +558,9 @@ export default {
   "Automatic contrast": [
     "Automaattinen kontrasti"
   ],
+  "BIOS boot partition": [
+    "BIOS-käynnistysosio"
+  ],
   "Back": [
     "Takaisin"
   ],
@@ -433,13 +571,19 @@ export default {
     "Bcachefs"
   ],
   "Bear in mind that using Btrfs snapshots results in a bigger auto-calculated size of the partition for %s.": [
-    ""
+    "Ota huomioon, että Btrfs-tilannekuvien käyttö johtaa suurempaan automaattisesti laskettuun %s-liitospisteen osioon."
   ],
   "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system": [
-    ""
+    "Ota huomioon, että järjestelmän RAM-muistin määrä vaikuttaa joidenkin osioiden automaattisesti laskettuihin kokoihin"
+  ],
+  "Bear in mind the automatically calculated sizes of some partitions are influenced by the amount of RAM in the system and, in the case of %s, by the usage of Btrfs snapshots.": [
+    "Ota huomioon, että järjestelmän RAM-muistin määrä vaikuttaa joidenkin osioiden automaattisesti laskettuihin kokoihin; %s:n tapauksessa kokoon vaikuttaa myös Btrfs-tilannekuvien käyttö."
+  ],
+  "Bear in mind the automatically calculated sizes of the partition for %s is influenced by the usage of Btrfs snapshots and the amount of RAM in the system.": [
+    "Ota huomioon, että Btrfs-tilannekuvien käyttö ja järjestelmän RAM-muistin määrä vaikuttavat automaattisesti laskettuun %s-liitospisteen osion kokoon."
   ],
   "Bear in mind the automatically calculated sizes of the partition for '%s' is influenced by the amount of RAM in the system": [
-    ""
+    "Ota huomioon, että järjestelmän RAM-muistin määrä vaikuttaa automaattisesti laskettuun %s-liitospisteen osion kokoon"
   ],
   "Below %s devices are offline and cannot be formatted.": [
     "Alla olevia %s-laitteita ei ole kytketty, eikä niitä voi alustaa."
@@ -468,8 +612,17 @@ export default {
   "Bond ports": [
     "Sidoksen portit"
   ],
+  "Boot disk: %s": [
+    "Käynnistyslevy: %s"
+  ],
   "Boot disk: [auto]": [
-    ""
+    "Käynnistyslevy: [automaattinen]"
+  ],
+  "Boot disk: [not configured]": [
+    "Käynnistyslevy: [ei määritetty]"
+  ],
+  "Boot disk: [not selected]": [
+    "Käynnistyslevy: [ei valittu]"
   ],
   "Boot options": [
     "Käynnistysvalinnat"
@@ -540,6 +693,9 @@ export default {
   "Cannot be changed in remote installation": [
     "Ei voida muuttaa etäasennuksessa"
   ],
+  "Cannot be shrunk": [
+    "Ei voi pienentää"
+  ],
   "Cannot connect": [
     "Ei voi yhdistää"
   ],
@@ -565,6 +721,9 @@ export default {
   "Change filters and try again.": [
     "Muuta suodattimia ja yritä uudelleen."
   ],
+  "Change how the volume group will be created": [
+    "Muuta kuinka looginen taltio luodaan"
+  ],
   "Change keyboard": [
     "Vaihda näppäimistöä"
   ],
@@ -580,8 +739,11 @@ export default {
   "Change product or mode": [
     "Vaihda tuotetta tai tilaa"
   ],
+  "Change target disk": [
+    "Vaihda kohdelevy"
+  ],
   "Change the partitions or adjust its size limits.": [
-    ""
+    "Muuta osioita tai säädä niiden kokorajoituksia."
   ],
   "Change to %s": [
     "Vaihda laitteeseen %s"
@@ -590,13 +752,13 @@ export default {
     "Muutoksia ei voitu ottaa käyttöön"
   ],
   "Changing the partitions or adjusting its size limits.": [
-    ""
+    "Muutetaan osioita tai säädetään niiden kokorajoituksia."
   ],
   "Changing the product will reset your current settings.": [
     "Tuotteen vaihtaminen nollaa nykyiset asetuksesi."
   ],
   "Changing the way the partitions are distributed on the different disks.": [
-    ""
+    "Muutetaan kuinka osiot jaetaan eri levyille."
   ],
   "Channel": [
     "Laitekanava"
@@ -610,8 +772,20 @@ export default {
   "Choose a RAID device to define partitions or to mount": [
     "Valitse RAID-laite osioiden määrittämiseen tai liittämiseen"
   ],
+  "Choose a different device to configure": [
+    "Valitse eri määritettävä laite"
+  ],
+  "Choose a different device to create %s": [
+    "Valitse eri laite liitospisteiden %s luomista varten"
+  ],
+  "Choose a different device to format as %s": [
+    "Valitse eri laite, joka alustetaan liitospisteeksi ”%s”"
+  ],
+  "Choose a different device to install the system": [
+    "Valitse eri laite järjestelmän asentamista varten"
+  ],
   "Choose a disk for placing the boot loader": [
-    "Valitse levy, jolle käynnistyslataaja asennetaan"
+    "Valitse levy käynnistyslataajan sijoittamista varten"
   ],
   "Choose a disk to define partitions or to mount": [
     "Valitse levy osioiden määrittämiseen tai liittämiseen"
@@ -674,7 +848,7 @@ export default {
     "Määritykset luettu kohteesta iSCSI Boot Firmware Table (iBFT). Alullepanijaa ei voi muuttaa."
   ],
   "Configure": [
-    "Määritä"
+    "Määritys"
   ],
   "Configure DASD": [
     "Määritä DASD"
@@ -684,6 +858,9 @@ export default {
   ],
   "Configure device menu": [
     "Laitteen asetusvalikko"
+  ],
+  "Configure encryption": [
+    "Salauksen määritys"
   ],
   "Configure iSCSI": [
     "Määritä iSCSI"
@@ -697,8 +874,14 @@ export default {
   "Configure the Network Time Protocol (NTP) servers used to set the system date and time.": [
     "Määritä Network Time Protocol (NTP) -palvelimet, joita käytetään järjestelmän päivämäärän ja kellonajan asettamiseen."
   ],
+  "Configure whether to delete or shrink logical volumes": [
+    "Määritä, poistetaanko loogiset taltiot vai pienennetäänkö niitä"
+  ],
   "Configure whether to delete or shrink partitions": [
-    ""
+    "Määritä, poistetaanko osiot vai pienennetäänkö niitä"
+  ],
+  "Configure which storage devices will be used to install and how": [
+    "Määritä, mitä tallennuslaitteita asennukseen käytetään ja miten"
   ],
   "Configure zFCP": [
     "Määritä zFCP"
@@ -771,7 +954,7 @@ export default {
     "Yhetyttä ei löytynyt tai se on kadonnut"
   ],
   "Consider adjusting one or several of the following aspects.": [
-    ""
+    "Harkitse yhden tai useamman seuraavan asian säätämistä."
   ],
   "Content": [
     "Sisältö"
@@ -794,8 +977,17 @@ export default {
   "Copy to the clipboard": [
     "Kopioi leikepöydälle"
   ],
+  "Could not authenticate against the server": [
+    "Palvelimelle ei voitu tunnistautua"
+  ],
   "Could not log in": [
     "Ei voitu kirjautua"
+  ],
+  "Create": [
+    "Luo"
+  ],
+  "Create %s": [
+    "Luo %s"
   ],
   "Create LVM volume group on %s": [
     "Luo LVM-taltioryhmä levylle %s"
@@ -821,6 +1013,12 @@ export default {
   "Current content": [
     "Nykyinen sisältö"
   ],
+  "Current logical volumes": [
+    "Nykyiset loogiset taltiot"
+  ],
+  "Current partitions": [
+    "Nykyiset osiot"
+  ],
   "Current selection": [
     "Nykyinen valinta"
   ],
@@ -830,14 +1028,20 @@ export default {
   "Customize how the disk will be used": [
     "Määritä levyn käyttötapa"
   ],
+  "Customize how the new volume group will be created and define its logical volumes.": [
+    "Määritä, miten uusi taltioryhmä luodaan, ja määrittele sen loogiset taltiot."
+  ],
   "Customize how the system will use this disk, any current content may be affected.": [
-    ""
+    "Määritä, miten järjestelmä käyttää tätä levyä. Tämä voi vaikuttaa levyn nykyiseen sisältöön."
   ],
   "Customize how the volume group will be used": [
     "Määritä, miten taltioryhmää käytetään"
   ],
   "Customize how this disk will be used, existing partitions can be deleted or reduced to make space for the new system or can be used by it.": [
-    ""
+    "Määritä, miten tätä levyä käytetään; olemassa olevia osioita voidaan poistaa tai pienentää, jotta uudelle järjestelmälle saadaan tilaa, tai ne voidaan ottaa sen käyttöön."
+  ],
+  "DASD": [
+    "DASD"
   ],
   "DASD %s": [
     "DASD %s"
@@ -869,11 +1073,20 @@ export default {
   "Data collection may take a while. The download will start automatically once the file is ready.": [
     "Tietojen kerääminen voi kestää jonkin aikaa. Lataus alkaa automaattisesti, kun tiedosto on valmis."
   ],
+  "Data will be kept, not used by the new system.": [
+    "Tiedot säilytetään, uusi järjestelmä ei käytä niitä."
+  ],
   "Data will be kept, up to %s may be freed for new logical volumes.": [
-    ""
+    "Tiedot säilytetään; enintään %s voidaan vapauttaa uusille loogisille taltioille."
   ],
   "Data will be kept, up to %s may be freed for new partitions.": [
-    ""
+    "Tiedot säilytetään; enintään %s voidaan vapauttaa uusille osioille."
+  ],
+  "Data will be lost, %s will be freed for new logical volumes.": [
+    "Tiedot menetetään, %s vapautetaan uusille loogisille taltioille."
+  ],
+  "Data will be lost, %s will be freed for new partitions.": [
+    "Tiedot menetetään, %s vapautetaan uusille osioille."
   ],
   "Deactivate": [
     "Deaktivoi"
@@ -905,17 +1118,38 @@ export default {
   "Define an administrator user": [
     "Määritä järjestelmänvalvojakäyttäjä"
   ],
+  "Define logical volumes for the new system.": [
+    "Määritä loogiset taltiot uutta järjestelmää varten."
+  ],
   "Define more file system settings": [
     "Määritä lisää tiedostojärjestelmäasetuksia"
   ],
+  "Define some partitions or format the whole device.": [
+    "Määritä osioita tai alusta koko laite."
+  ],
   "Define some partitions to be created, mounted or formatted during instalation, or set the device to be formatted with no partitions.": [
-    ""
+    "Määritä osioita, jotka luodaan, liitetään tai alustetaan asennuksen aikana, tai aseta laite alustettavaksi ilman osioita."
+  ],
+  "Define some partitions, format the whole device or mount the existing %s file system.": [
+    "Määritä osioita, alusta koko laite tai liitä olemassa oleva %s -tiedostojärjestelmä."
   ],
   "Define the logical volumes, existing volumes can be deleted or reduced to make space for the new system or can be used by it.": [
-    ""
+    "Määritä loogiset taltiot; olemassa olevia taltioita voidaan poistaa tai pienentää, jotta uudelle järjestelmälle saadaan tilaa, tai ne voidaan ottaa sen käyttöön."
   ],
   "Delete": [
     "Poista"
+  ],
+  "Delete all logical volumes": [
+    "Poista kaikki loogiset taltiot"
+  ],
+  "Delete all logical volumes with no mount point": [
+    "Poista kaikki loogiset taltiot, joilla ei ole liitospistettä"
+  ],
+  "Delete all partitions": [
+    "Poista kaikki osiot"
+  ],
+  "Delete all partitions with no mount point": [
+    "Poista kaikki osiot, joilla ei ole liitospistettä"
   ],
   "Delete existing data and install %s?": [
     "Poistetaanko olemassa olevat tiedot ja asennetaan %s?"
@@ -958,6 +1192,9 @@ export default {
   ],
   "Device not found": [
     "Laitetta ei löytynyt"
+  ],
+  "Devices of the installation": [
+    "Asennuksen laitteet"
   ],
   "Disabled": [
     "Ei käytössä"
@@ -1009,6 +1246,12 @@ export default {
   ],
   "Do not modify": [
     "Älä muokkaa"
+  ],
+  "Do not modify logical volumes": [
+    "Älä muokkaa loogisia taltioita"
+  ],
+  "Do not modify partitions": [
+    "Älä muokkaa osioita"
   ],
   "Do not register": [
     "Älä rekisteröi"
@@ -1073,6 +1316,9 @@ export default {
   "E.g., example.com": [
     "Esim. example.com"
   ],
+  "EFI system partition": [
+    "EFI-järjestelmäosio"
+  ],
   "Edit": [
     "Muokkaa"
   ],
@@ -1081,6 +1327,9 @@ export default {
   ],
   "Edit connection settings": [
     "Muokkaa yhteysasetuksia"
+  ],
+  "Edit the volume group": [
+    "Muokkaa taltioryhmää"
   ],
   "Email": [
     "Sähköposti"
@@ -1091,20 +1340,35 @@ export default {
   "Enabled": [
     "Käytössä"
   ],
+  "Enabled with TPM unlocking": [
+    "Käytössä TPM-avaamisella"
+  ],
   "Enabled with the system default settings": [
     "Käytössä järjestelmän oletusasetuksilla"
   ],
   "Encapsulation protocol": [
     "Kapselointiprotokolla"
   ],
+  "Encrypt the information and use the TPM to decrypt automatically": [
+    "Salaa tiedot ja käytä TPM-moduulia automaattiseen purkamiseen"
+  ],
   "Encrypt the information, the password will be requested on each boot": [
-    ""
+    "Salaa tiedot; salasanaa kysytään jokaisen käynnistyksen yhteydessä"
   ],
   "Encryption": [
     "Salaus"
   ],
+  "Encryption could not be configured": [
+    "Salausta ei voitu määrittää"
+  ],
   "Encryption password": [
     "Salauksen salasana"
+  ],
+  "Encryption: [disabled]": [
+    "Salaus: [ei käytössä]"
+  ],
+  "Encryption: [enabled]": [
+    "Salaus: [käytössä]"
   ],
   "Enter": [
     "Enter-näppäin"
@@ -1179,12 +1443,12 @@ export default {
     "Ext4"
   ],
   "Extend the installation beyond the currently selected device": [
-    "Laajenna asennusta tällä hetkellä valitun laitteen ulkopuolelle",
-    "Laajenna asennusta nykyisen %d laitteen ulkopuolelle"
+    "Laajenna asennus tällä hetkellä valitun %d laitteen ulkopuolelle",
+    "Laajenna asennus nykyisten %d laitteen ulkopuolelle"
   ],
   "Extend the installation beyond the currently selected disk": [
-    "Laajenna asennusta tällä hetkellä valitun levyn ulkopuolelle",
-    "Laajenna asennusta nykyisen %d levyn ulkopuolelle"
+    "Laajenna asennus tällä hetkellä valitun levyn ulkopuolelle",
+    "Laajenna asennus nykyisten %d levyn ulkopuolelle"
   ],
   "Extensions": [
     "Laajennukset"
@@ -1200,6 +1464,9 @@ export default {
   ],
   "Failed to calculate a storage layout": [
     "Tallennustila-asettelun laskeminen epäonnistui"
+  ],
+  "Failed to plan storage changes": [
+    "Tallennustilan muutosten suunnittelu epäonnistui"
   ],
   "File system": [
     "Tiedostojärjestelmä"
@@ -1237,11 +1504,23 @@ export default {
   "Format": [
     "Alusta"
   ],
+  "Format %s": [
+    "Alusta %s"
+  ],
+  "Format device": [
+    "Alusta laite"
+  ],
   "Format device %s": [
     "Alusta laite %s"
   ],
+  "Format for %s": [
+    "Alusta liitospisteelle %s"
+  ],
   "Format now": [
     "Alusta nyt"
+  ],
+  "Format or mount": [
+    "Alusta tai liitä"
   ],
   "Format selected devices?": [
     "Alustetaanko valitut laitteet?"
@@ -1252,11 +1531,17 @@ export default {
   "Formatting devices": [
     "Alustetaan laitteita"
   ],
+  "Formatting it for %s": [
+    "Sitä alustetaan liitospistettä %s varten"
+  ],
   "Forward delay": [
     "Eteenpäinlähetysviive"
   ],
   "Forward delay must be between 4 and 30 seconds": [
     "Eteenpäinlähetysviiveen on oltava välillä 4-30 sekuntia"
+  ],
+  "Free space": [
+    "Vapaa tila"
   ],
   "Full name": [
     "Koko nimi"
@@ -1297,6 +1582,14 @@ export default {
   "Hide %d subvolume action": [
     "Piilota %d alitaltion toiminto",
     "Piilota %d alitaltion toimintoa"
+  ],
+  "Hide details of existing logical volume": [
+    "Piilota olemassa olevan loogisen taltion tiedot",
+    "Piilota olemassa olevien loogisten taltioiden tiedot"
+  ],
+  "Hide details of existing partition": [
+    "Piilota olemassa olevan osion tiedot",
+    "Piilota olemassa olevien osioiden tiedot"
   ],
   "Hide technical details": [
     "Piilota tekniset tiedot"
@@ -1394,21 +1687,37 @@ export default {
     "Sisältää %1$d lisäohjelmistoryhmän. Vaatii %2$s",
     "Sisältää %1$d lisäohjelmistoryhmää. Vaatii %2$s"
   ],
+  "Includes %1$d destructive action affecting %2$s.": [
+    "Sisältää %1$d tietoja tuhoavan toiminnon, joka vaikuttaa kohteeseen %2$s.",
+    "Sisältää %1$d tietoja tuhoavaa toimintoa, jotka vaikuttavat ainakin kohteisiin %2$s."
+  ],
+  "Includes %d destructive action": [
+    "Sisältää %d tietoja tuhoavan toiminnon",
+    "Sisältää %d tietoja tuhoavaa toimintoa"
+  ],
+  "Includes a non-destructive reduction of %1$d logical volume affecting %2$s.": [
+    "Sisältää %1$d loogisen taltion tuhoamattoman pienentämisen, mikä vaikuttaa käyttöjärjestelmään %2$s.",
+    "Sisältää %1$d loogisen taltion tuhoamattoman pienentämisen, mikä vaikuttaa ainakin käyttöjärjestelmiin %2$s."
+  ],
+  "Includes a non-destructive reduction of %1$d partition affecting %2$s.": [
+    "Sisältää %1$d osion tuhoamattoman pienentämisen, mikä vaikuttaa käyttöjärjestelmään %2$s.",
+    "Sisältää %1$d osion tuhoamattoman pienentämisen, mikä vaikuttaa ainakin käyttöjärjestelmiin %2$s."
+  ],
   "Includes a non-destructive reduction of %1$d partition and logical volume affecting %2$s.": [
-    "",
-    ""
+    "Sisältää %1$d osion ja loogisen taltion tuhoamattoman pienentämisen, mikä vaikuttaa käyttöjärjestelmiin %2$s.",
+    "Sisältää %1$d osion ja loogisen taltion tuhoamattoman pienentämisen, mikä vaikuttaa ainakin käyttöjärjestelmiin %2$s."
   ],
   "Includes a non-destructive reduction of %d logical volume.": [
-    "",
-    ""
+    "Sisältää %d loogisen taltion tuhoamattoman pienentämisen.",
+    "Sisältää %d loogisen taltion tuhoamattoman pienentämisen."
   ],
   "Includes a non-destructive reduction of %d partition and logical volume.": [
-    "",
-    ""
+    "Sisältää %d osion ja loogisen taltion tuhoamattoman pienentämisen.",
+    "Sisältää %d osion ja loogisen taltion tuhoamattoman pienentämisen."
   ],
   "Includes a non-destructive reduction of %d partition.": [
-    "",
-    ""
+    "Sisältää %d osion tuhoamattoman pienentämisen.",
+    "Sisältää %d osion tuhoamattoman pienentämisen."
   ],
   "Increase font size": [
     "Suurenna fonttikokoa"
@@ -1468,7 +1777,13 @@ export default {
     "Rikkinäisen paketin asentaminen vaikuttaa järjestelmän vakauteen ja on iso tietoturvariski!"
   ],
   "Installing into another disk or distributing the partitions over several disks.": [
-    ""
+    "Asennetaan toiselle levylle tai jaetaan osiot usealle levylle."
+  ],
+  "Installing the system": [
+    "Asennetaan järjestelmää"
+  ],
+  "Interface": [
+    "Liittymä"
   ],
   "Invalid DNS search domain": [
     "Virheellinen DNS-hakudomain"
@@ -1539,14 +1854,14 @@ export default {
   "It is chosen for booting and for some LVM groups": [
     "Se on valittu käynnistykseen ja joillekin LVM-ryhmille"
   ],
-  "It is chosen for booting and for the LVM group '%s'": [
-    "Se on valittu käynnistykseen ja LVM-ryhmälle '%s'"
+  "It is chosen for booting and for the LVM group %s": [
+    "Se on valittu käynnistykseen ja LVM-ryhmälle %s"
   ],
   "It is chosen for some LVM groups": [
     "Se on valittu joillekin LVM-ryhmille"
   ],
-  "It is chosen for the LVM group '%s'": [
-    "Se on valittu LVM-ryhmälle '%s'"
+  "It is chosen for the LVM group %s": [
+    "Se on valittu LVM-ryhmälle %s"
   ],
   "It is offline and must be activated before formatting it.": [
     "Sitä ei ole kytketty ja se tulee aktivoida ennen alustusta."
@@ -1557,8 +1872,14 @@ export default {
   "Keep %s": [
     "Säilytä %s"
   ],
+  "Keep current data": [
+    "Säilytä nykyiset tiedot"
+  ],
   "Keep editing": [
     "Jatka muokkaamista"
+  ],
+  "Keep the new file systems unencrypted": [
+    "Pidä uudet tiedostojärjestelmät salaamattomina"
   ],
   "Keyboard": [
     "Näppäimistö"
@@ -1571,6 +1892,9 @@ export default {
   ],
   "LUNs have to be manually configured after activating a controller.": [
     "LUNien asetukset tulee määrittää käsin ohjaimen aktivoinnin jälkeen."
+  ],
+  "LVM": [
+    "LVM"
   ],
   "LVM physical volume": [
     "LVM-fyysinen taltio"
@@ -1606,6 +1930,9 @@ export default {
   "Language and region": [
     "Kieli ja alue"
   ],
+  "Left arrow reaches the %d values already added.": [
+    "Siirry vasemmalla nuolella jo lisättyihin arvoihin (%d)."
+  ],
   "Let the installer set the size": [
     "Anna asennusohjelman asettaa koko"
   ],
@@ -1624,8 +1951,17 @@ export default {
   "Light color scheme": [
     "Vaalea värimaailma"
   ],
+  "Link": [
+    "Kytketty"
+  ],
+  "Link up": [
+    "Kytketty"
+  ],
   "Linux command-line with administrative privileges on the installer system.": [
     "Linux-komentorivi, jolla on järjestelmänvalvojan oikeudet asennusjärjestelmässä."
+  ],
+  "Linux partition": [
+    "Linux-osio"
   ],
   "Listening and learning time (4-30 seconds).": [
     "Kuuntelu- ja oppimisaika (4–30 sekuntia)."
@@ -1672,11 +2008,17 @@ export default {
   "Logical volumes": [
     "Loogiset taltiot"
   ],
+  "Logical volumes for the new system": [
+    "Loogiset taltiot uudelle järjestelmälle"
+  ],
   "Login": [
     "Kirjaudu"
   ],
   "Login form": [
     "Kirjautumislomake"
+  ],
+  "Loopback": [
+    "Takaisinkytkentä"
   ],
   "MAC address": [
     "MAC-osoite"
@@ -1711,6 +2053,9 @@ export default {
   "Maximum is required": [
     "Maksimi vaaditaan"
   ],
+  "May be used to boot the new system.": [
+    "Saatetaan käyttää uuden järjestelmän käynnistykseen."
+  ],
   "Members": [
     "Jäsenet"
   ],
@@ -1741,8 +2086,11 @@ export default {
   "Model": [
     "Malli"
   ],
+  "Modify how the logical volume is used": [
+    "Muokkaa loogisen taltion käyttötapaa"
+  ],
   "Modify how the partition is used": [
-    ""
+    "Muokkaa osion käyttötapaa"
   ],
   "More": [
     "Lisää"
@@ -1759,6 +2107,12 @@ export default {
   "More storage options": [
     "Lisää tallenustilavalintoja"
   ],
+  "Mount %s": [
+    "Liitä %s"
+  ],
+  "Mount at %s": [
+    "Liitä liitospisteeseen %s"
+  ],
   "Mount options": [
     "Liitosvalinnat"
   ],
@@ -1767,6 +2121,9 @@ export default {
   ],
   "Mount point is required": [
     "Liitospiste vaaditaan"
+  ],
+  "Mounting it at %s": [
+    "Sitä liitetään liitospisteeseen %s"
   ],
   "Move mount points": [
     "Siirrä liitospisteitä"
@@ -1783,8 +2140,11 @@ export default {
   "Must be smaller than maximum size": [
     "On oltava pienempi kuin enimmäiskoko"
   ],
+  "Must match the password.": [
+    "Täytyy vastata salasanaa."
+  ],
   "Must not be empty.": [
-    ""
+    "Ei saa olla tyhjä."
   ],
   "NFS": [
     "NFS"
@@ -1840,8 +2200,11 @@ export default {
   "New partitions may be added as LVM physical volumes for %s.": [
     "Uusia osioita voidaan lisätä LVM-fyysisinä taltioina LVM-taltioryhmille %s."
   ],
+  "New volume group": [
+    "Uusi taltioryhmä"
+  ],
   "Newly created": [
-    ""
+    "Vasta luotu"
   ],
   "No": [
     "Ei"
@@ -1864,11 +2227,20 @@ export default {
   "No Wi-Fi networks were found": [
     "Wi-Fi-verkkoja ei löytynyt"
   ],
+  "No actions planned yet.": [
+    "Toimenpiteitä ei ole vielä suunniteltu."
+  ],
   "No additional patterns available": [
     "Lisäohjelmistoryhmiä ei ole saatavilla"
   ],
   "No connections match filters": [
     "Mikään yhteys ei vastaa suodattimia"
+  ],
+  "No content detected": [
+    "Sisältöä ei havaittu"
+  ],
+  "No content detected.": [
+    "Sisältöä ei havaittu."
   ],
   "No content found": [
     "Sisältöä ei löytynyt"
@@ -1884,6 +2256,9 @@ export default {
   ],
   "No desktops available": [
     "Ei työpöytiä saatavilla"
+  ],
+  "No device chosen yet for its physical volumes.": [
+    "Laitetta ei ole vielä valittu sen fyysisille taltioille."
   ],
   "No device is currently using this connection.": [
     "Mikään laite ei käytä tätä yhteyttä."
@@ -1909,14 +2284,26 @@ export default {
   "No disks found": [
     "Levyjä ei löytynyt"
   ],
+  "No existing data": [
+    "Ei olemassa olevia tietoja"
+  ],
   "No iSCSI Boot Firmware Table (iBFT) found. The initiator can be [configured manually.]": [
     "iSCSI Boot Firmware Tablea (iBFT) ei löytynyt. Alullepanija voidaan [määrittää manuaalisesti.]"
   ],
   "No information available yet": [
     "Tietoja ei ole vielä saatavilla"
   ],
+  "No link": [
+    "Ei kytketty"
+  ],
   "No logical volumes detected.": [
     "Loogisia taltioita ei havaittu."
+  ],
+  "No new logical volumes planned yet.": [
+    "Uusia loogisia taltioita ei ole vielä suunniteltu."
+  ],
+  "No new partitions planned yet.": [
+    "Uusia osioita ei ole vielä suunniteltu."
   ],
   "No options match": [
     "Ei vastaavia vaihtoehtoja"
@@ -1953,6 +2340,9 @@ export default {
   ],
   "No targets matches filters": [
     "Mikään kohde ei vastaa suodattimia"
+  ],
+  "No usage defined yet": [
+    "Käyttötapaa ei ole vielä määritelty"
   ],
   "No valid address.": [
     "Ei kelvollista osoitetta."
@@ -2008,8 +2398,11 @@ export default {
   "Not used by this bridge": [
     "Ei tämän sillan käytössä"
   ],
+  "Nothing yet": [
+    "Ei vielä mitään"
+  ],
   "Nothing yet (skipped)": [
-    ""
+    "Ei vielä mitään (ohitettu)"
   ],
   "Numeric identifier (0–4094)": [
     "Numerotunniste (0–4094)"
@@ -2024,7 +2417,10 @@ export default {
     "Kun tuote on valittu, sen kieli- ja alueasetuksissa saattaa olla lisää vaihtoehtoja, joista valita."
   ],
   "Only the currently available space will be used for new partitions.": [
-    ""
+    "Uusiin osioihin käytetään vain tällä hetkellä vapaana olevaa tilaa."
+  ],
+  "Only the currently available space will be used for new volumes.": [
+    "Uusiin taltioihin käytetään vain tällä hetkellä vapaana olevaa tilaa."
   ],
   "Open terminal": [
     "Avaa pääte"
@@ -2032,14 +2428,23 @@ export default {
   "Opens a dialog": [
     "Avaa valintaikkunan"
   ],
+  "Options": [
+    "Vaihtoehdot"
+  ],
   "Organization": [
     "Organisaatio"
+  ],
+  "PReP boot partition": [
+    "PReP-käynnistysosio"
   ],
   "Parent device": [
     "Emolaite"
   ],
   "Part of a RAID: [the whole RAID %s will be deleted and its data lost].": [
-    ""
+    "Osa RAIDia: [koko RAID %s poistetaan ja sen tiedot menetetään]."
+  ],
+  "Part of the RAID %s.": [
+    "RAID %s:n osa."
   ],
   "Partition": [
     "Osio"
@@ -2051,7 +2456,7 @@ export default {
     "Osiota ei voitu määrittää"
   ],
   "Partitions for the new system": [
-    ""
+    "Osiot uudelle järjestelmälle"
   ],
   "Partitions needed for booting will also be adapted": [
     "Myös käynnistykseen tarvittavia osioita mukautetaan"
@@ -2099,7 +2504,7 @@ export default {
     "Liitä tai kirjoita yksi tai useampi julkinen SSH-avain (esim. ssh-ed25519 AAAA...)"
   ],
   "Path": [
-    ""
+    "Polku"
   ],
   "Patterns selection": [
     "Ohjelmistoryhmien valinta"
@@ -2119,6 +2524,12 @@ export default {
   "Physical volumes may be created on some of the chosen disks based on the logical volumes total size.": [
     "Joillekin valituista levyistä voidaan luoda fyysisiä taltioita loogisten taltioiden kokonaiskoon perusteella."
   ],
+  "Planned content": [
+    "Suunniteltu sisältö"
+  ],
+  "Planned storage changes": [
+    "Suunnitellut tallennustilamuutokset"
+  ],
   "Port": [
     "Portti"
   ],
@@ -2135,10 +2546,10 @@ export default {
     "Paina %1$s tai %2$s kirjoittaaksesi tähän, tai %3$s jatkaaksesi."
   ],
   "Preview result": [
-    ""
+    "Esikatsele tulosta"
   ],
   "Preview result…": [
-    ""
+    "Esikatsele tulosta…"
   ],
   "Priority": [
     "Prioriteetti"
@@ -2156,7 +2567,7 @@ export default {
     "Tuotetta ei löytynyt"
   ],
   "Properties": [
-    ""
+    "Ominaisuudet"
   ],
   "Protection for the information stored at the new file systems, including data, programs, and system files.": [
     "Uusiin tiedostojärjestelmiin tallennettujen tietojen suojaaminen, mukaan lukien data, ohjelmistot ja järjestelmätiedostot."
@@ -2194,8 +2605,12 @@ export default {
   "RAID": [
     "RAID"
   ],
+  "RAID device": [
+    "RAID-laite",
+    "RAID-laitteet"
+  ],
   "RAID member": [
-    ""
+    "RAID-jäsen"
   ],
   "Range": [
     "Kokoalue"
@@ -2226,6 +2641,9 @@ export default {
   ],
   "Recommended": [
     "Suositeltu"
+  ],
+  "Reformatted": [
+    "Alustettu uudelleen"
   ],
   "Refreshing data...": [
     "Virkistetään tietoja…"
@@ -2270,7 +2688,7 @@ export default {
     "Poista %s"
   ],
   "Remove all data": [
-    ""
+    "Poista kaikki tiedot"
   ],
   "Remove the configuration for this disk": [
     "Poista tämän levyn määritykset"
@@ -2484,7 +2902,7 @@ export default {
     "Asettaa molemmat ja käyttää kumpaa tahansa kirjautumiseen"
   ],
   "Setting up the system boot": [
-    ""
+    "Määritetään järjestelmän käynnistystä"
   ],
   "Settings": [
     "Asetukset"
@@ -2503,7 +2921,21 @@ export default {
     "Näytä määritykset"
   ],
   "Show details about the failed storage calculation.": [
-    ""
+    "Näytä tiedot epäonnistuneesta tallennustilan laskemisesta."
+  ],
+  "Show details of existing logical volume": [
+    "Näytä olemassa olevan loogisen taltion tiedot",
+    "Näytä olemassa olevien loogisten taltioiden tiedot"
+  ],
+  "Show details of existing partition": [
+    "Näytä olemassa olevan osion tiedot",
+    "Näytä olemassa olevien osioiden tiedot"
+  ],
+  "Show details…": [
+    "Näytä tiedot…"
+  ],
+  "Show issues…": [
+    "Näytä ongelmat…"
   ],
   "Show less": [
     "Näytä vähemmän"
@@ -2524,13 +2956,16 @@ export default {
     "Näytetään kaikki %d arvoa."
   ],
   "Shrink if needed": [
-    ""
+    "Pienennä tarvittaessa"
+  ],
+  "Shrink logical volumes if needed and possible": [
+    "Pienennä loogisia taltioita, jos se on tarpeen ja mahdollista"
   ],
   "Shrink partitions if needed and possible": [
-    ""
+    "Pienennä osioita, jos se on tarpeen ja mahdollista"
   ],
   "Shrunk from %s": [
-    ""
+    "Pienennetty koosta %s"
   ],
   "Shut down": [
     "Sammuta"
@@ -2577,8 +3012,14 @@ export default {
   "Some existing logical volumes may be shrunk": [
     "Joitain olemassa olevia loogisia taltioita saatetaan pienentää"
   ],
+  "Some logical volumes may be reduced if needed": [
+    "Joitain loogisia taltioita voidaan tarvittaessa pienentää"
+  ],
   "Some of the elements in your AutoYaST profile are not supported.": [
     "Joitain AutoYaST-profiilisi elementtejä ei tueta."
+  ],
+  "Some partitions may be reduced if needed": [
+    "Joitain osioita voidaan tarvittaessa pienentää"
   ],
   "Something went wrong": [
     "Jokin meni pieleen"
@@ -2630,7 +3071,7 @@ export default {
     "Vaihe %1$d/%2$d"
   ],
   "Stop using": [
-    ""
+    "Lopeta käyttö"
   ],
   "Storage": [
     "Tallennustila"
@@ -2638,12 +3079,15 @@ export default {
   "Swap": [
     "Sivutustila"
   ],
+  "Swap partition": [
+    "Sivutusosio"
+  ],
   "Switch to a different mode": [
     "Vaihda toiseen tilaan"
   ],
   "Switch to a different mode or another product": [
-    "Vaihda toiseen tilaan tai toiseen tuotteeseen",
-    "Vaihda toiseen tilaan tai johonkin %d saatavilla olevasta tuotteesta"
+    "Vaihda eri tilaan tai toiseen tuotteeseen",
+    "Vaihda eri tilaan tai muuhun saatavilla olevaan tuotteeseen (%d )"
   ],
   "Switch to another product": [
     "Vaihda toiseen tuotteeseen",
@@ -2683,19 +3127,35 @@ export default {
     "Pääte"
   ],
   "The 'primary' option is only valid for %s modes": [
-    "'primary'-vaihtoehto on pätevä vain %s-tiloissa"
+    "\"primary\"-vaihtoehto on kelvollinen vain %s-tiloissa"
   ],
-  "The LVM group '%1$s' will remain at %2$s": [
-    "LVM-ryhmä ”%1$s” säilyy levyllä %2$s"
+  "The LVM group %1$s will remain at %2$s": [
+    "LVM-ryhmä %1$s säilyy levyllä %2$s"
   ],
   "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
-    ""
+    "Trusted Platform Module (TPM) tarkistaa järjestelmän eheyden jokaisen käynnistyksen yhteydessä ja purkaa sen jälkeen tiedot."
   ],
   "The [language and region] settings for the product may offer more options to choose from.": [
     "Tuotteen [kieli- ja alue]asetuksissa saattaa olla tarjolla lisää vaihtoehtoja."
   ],
+  "The configuration cannot be applied": [
+    "Määritystä ei voida ottaa käyttöön"
+  ],
+  "The configuration is not valid to install the system": [
+    "Määritys ei kelpaa järjestelmän asentamiseen"
+  ],
   "The configuration is read-only.": [
     "Määritys on vain luku -tilassa."
+  ],
+  "The configuration must be adapted to address the following issue.": [
+    "Määritystä on mukautettava seuraavan ongelman ratkaisemiseksi.",
+    "Määritystä on mukautettava seuraavien ongelmien ratkaisemiseksi."
+  ],
+  "The configuration will be applied during installation with no expected data loss": [
+    "Määritykset otetaan käyttöön asennuksen yhteydessä, eikä tietojen menetystä ole odotettavissa"
+  ],
+  "The configuration will be applied during installation with potential data loss": [
+    "Määritykset otetaan käyttöön asennuksen yhteydessä, mikä voi johtaa tietojen menetykseen"
   ],
   "The configured LVM groups will remain at %s": [
     "Määritetyt LVM-ryhmät säilyvät levyllä %s"
@@ -2715,12 +3175,27 @@ export default {
   "The current configuration will be discarded to apply the default settings of the new product.": [
     "Nykyiset määritykset hylätään uuden tuotteen oletusasetusten käyttöönottamiseksi."
   ],
+  "The current data and logical volumes will be kept": [
+    "Nykyiset tiedot ja loogiset taltiot säilytetään"
+  ],
+  "The current data and partitions will be kept": [
+    "Nykyiset tiedot ja osiot säilytetään"
+  ],
+  "The current data will be kept": [
+    "Nykyiset tiedot säilytetään"
+  ],
   "The current storage configuration has the following issue:": [
     "Nykyisissä tallennustilamäärityksissä on seuraava ongelma:",
     "Nykyisissä tallennustilamäärityksissä on seuraavat ongelmat:"
   ],
   "The device does not exist or is no longer available.": [
     "Laitetta ei ole olemassa tai se ei ole enää käytettävissä."
+  ],
+  "The device will be formatted and mounted at %s.": [
+    "Laite alustetaan ja liitetään liitospisteeseen %s."
+  ],
+  "The device will be formatted as %1$s and mounted at %2$s.": [
+    "Laite alustetaan %1$s-tiedostojärjestelmäksi ja liitetään liitospisteeseen %2$s."
   ],
   "The disk is used for LVM": [
     "Levyä käytetään LVM:ään"
@@ -2733,6 +3208,12 @@ export default {
   ],
   "The encryption password did not work": [
     "Salauksen salasana ei toiminut"
+  ],
+  "The existing %1$s file system will be mounted at %2$s.": [
+    "Olemassa oleva %1$s-tiedostojärjestelmä liitetään liitospisteeseen %2$s."
+  ],
+  "The existing file system will be mounted at %s.": [
+    "Olemassa oleva tiedostojärjestelmä liitetään liitospisteeseen %s."
   ],
   "The extension has been registered with key %s.": [
     "Laajennus on rekisteröity avaimella %s."
@@ -2769,10 +3250,10 @@ export default {
     "Salasana on heikko"
   ],
   "The password will be requested only if TPM unlocking fails.": [
-    ""
+    "Salasanaa kysytään vain, jos TPM-avaaminen epäonnistuu."
   ],
   "The planned changes are different since you last reviewed them.": [
-    ""
+    "Suunnitellut muutokset ovat muuttuneet siitä, kun tarkastelit niitä viimeksi."
   ],
   "The product is already registered. Hostname changes will not affect the hostname stored at the registration server.": [
     "Tuote on jo rekisteröity. Verkkonimen muutokset eivät vaikuta rekisteröintipalvelimelle tallennettuun verkkonimeen."
@@ -2780,14 +3261,20 @@ export default {
   "The product was not found in the repositories so it is not possible to proceed with the installation.": [
     "Tuotetta ei löytynyt asennuslähteistä, joten asennusta ei voi jatkaa."
   ],
+  "The settings used the TPM, which is not available on this system.": [
+    "Asetuksissa käytettiin TPM:ää, jota ei ole käytettävissä tässä järjestelmässä."
+  ],
   "The size of some existing partitions may be reduced, keeping their data.": [
     "Joidenkin olemassa olevien osioiden kokoa saatetaan pienentää siten, että niiden sisältämät tiedot säilyvät."
   ],
   "The size of some existing volumes may be reduced, keeping their data.": [
-    ""
+    "Joidenkin olemassa olevien taltioiden kokoa voidaan pienentää siten, että niiden tiedot säilyvät."
   ],
   "The software selection could not be loaded.": [
     "Ohjelmistovalintaa ei voitu ladata."
+  ],
+  "The space will be available for the new system": [
+    "Tila on käytettävissä uudelle järjestelmälle"
   ],
   "The storage configuration is correct and the installation can proceed, but it uses elements not supported by this interface.": [
     "Tallennustilamääritys on kelvollinen (katso tulos alta), mutta se käyttää elementtejä, joita tämä liitäntä ei tue."
@@ -2808,7 +3295,7 @@ export default {
     "Pääte vaatii suuremman näytön"
   ],
   "Their data will be lost and their space will be freed.": [
-    ""
+    "Niiden tiedot menetetään ja tallennustila vapautuu."
   ],
   "Then %1$s+%2$s+%3$s to move out.": [
     "Sitten %1$s+%2$s+%3$s siirtyäksesi pois."
@@ -2849,8 +3336,14 @@ export default {
   "This license is not available in %s.": [
     "Tätä lisenssiä ei ole saatavilla kielellä %s."
   ],
+  "This logical volume cannot be made smaller.": [
+    "Tätä loogista taltiota ei voi pienentää."
+  ],
   "This might be due to network connectivity.": [
     "Tämä saattaa johtua verkkoyhteydestä."
+  ],
+  "This partition cannot be made smaller.": [
+    "Tätä osiota ei voi pienentää."
   ],
   "This pattern strikes a balance between clarity and efficiency: the modal keeps things lightweight for simple selections, while the full view supports deeper exploration and more complex actions, specially for users with tons of devices.": [
     "Tämä ohjelmistoryhmä tarjoaa tasapainon selkeyden ja tehokkuuden välillä: modaalinäkymä pitää käyttöliittymän kevyenä yksinkertaisia valintoja varten, kun taas täysi näkymä mahdollistaa syvemmän tarkastelun ja monimutkaisemmat toiminnot – erityisesti käyttäjille, joilla on käytössään suuri määrä laitteita."
@@ -2859,7 +3352,7 @@ export default {
     "Tämä tuote ei salli ohjelmistojen valitsemista asennuksen aikana. On kuitenkin mahdollista lisätä lisäohjelmistoja asennuksen jälkeen."
   ],
   "This product does not provide additional patterns.": [
-    "Tämä tuote ei sisällä lisäohjelmistoryhmiä"
+    "Tämä tuote ei sisällä lisäohjelmistoryhmiä."
   ],
   "This product does not provide desktop environments.": [
     "Tämä tuote ei sisällä työpöytäympäristöjä."
@@ -2886,7 +3379,7 @@ export default {
     "Tmpfs"
   ],
   "To boot the system, some existing partition may be used if possible and additional new partitions may be created.": [
-    ""
+    "Järjestelmän käynnistykseen voidaan hyödyntää joitain olemassa olevia osioita, jos mahdollista. Lisäksi voidaan luoda uusia osioita."
   ],
   "To change that name, visit [system] section settings before registering.": [
     "Muuttaaksesi sitä nimeä, siirry [järjestelmä]-osion asetuksiin ennen rekisteröitymistä."
@@ -2907,7 +3400,7 @@ export default {
     "Yritä deaktivoida uudelleen"
   ],
   "Trying to find more space by configuring more partitions to be deleted or shrunk.": [
-    ""
+    "Yritetään saada lisää tilaa määrittämällä lisää osioita poistettavaksi tai pienennettäväksi."
   ],
   "Type": [
     "Tyyppi"
@@ -2946,13 +3439,13 @@ export default {
     "Käyttämätöntä tilaa"
   ],
   "Up to %s may be freed": [
-    ""
+    "Enintään %s voidaan vapauttaa"
   ],
   "Update available disks and activate crypt devices": [
     "Päivitä käytettävissä olevat levyt ja ota salauslaitteet käyttöön"
   ],
   "Usage": [
-    ""
+    "Käyttö"
   ],
   "Use \"%s\"": [
     "Käytä \"%s\""
@@ -2979,7 +3472,7 @@ export default {
     "Käytä myös valitulle tuotteelle"
   ],
   "Use if needed": [
-    ""
+    "Käytä tarvittaessa"
   ],
   "Use product's default NTP servers": [
     "Käytä tuotteen oletusarvoisia NTP-palvelimia"
@@ -3012,7 +3505,14 @@ export default {
     "Käyttää"
   ],
   "Used by the new system, keeping or deleting data.": [
-    ""
+    "Uuden järjestelmän käytössä, tietojen säilytys tai poisto."
+  ],
+  "Used disk": [
+    "Käytti levyä",
+    "Käytti levyjä"
+  ],
+  "Used for": [
+    "Käytetään"
   ],
   "User name": [
     "Käyttäjänimi"
@@ -3057,6 +3557,12 @@ export default {
   "Using transient name, which may change after reboot or network changes": [
     "Käytetään väliaikaista verkkonimeä, joka voi muuttua uudelleenkäynnistyksen jälkeen tai verkon muuttuessa"
   ],
+  "VLAN": [
+    "VLAN"
+  ],
+  "VLAN ID": [
+    "VLAN ID"
+  ],
   "VLAN ID is required": [
     "VLAN ID vaaditaan"
   ],
@@ -3078,8 +3584,15 @@ export default {
   "View license": [
     "Näytä käyttöoikeussopimus"
   ],
-  "Volume group '%s' already exists. Enter a different name.": [
-    "Taltioryhmä ”%s” on jo olemassa. Anna toinen nimi."
+  "Volume %s": [
+    "%s-taltio",
+    "%s-taltiot"
+  ],
+  "Volume group": [
+    "Taltioryhmä"
+  ],
+  "Volume group %s already exists. Enter a different name.": [
+    "Taltioryhmä %s on jo olemassa. Anna toinen nimi."
   ],
   "Volume groups cannot be formatted": [
     "Taltioryhmiä ei voi alustaa"
@@ -3100,7 +3613,7 @@ export default {
     "Odotetaan ehdotusta"
   ],
   "What will happen": [
-    ""
+    "Mitä tulee tapahtumaan"
   ],
   "When ready, click on the [install] button at the end of the page.": [
     "Kun olet valmis, napsauta sivun lopussa olevaa [asenna]-painiketta."
@@ -3142,72 +3655,164 @@ export default {
     "Yhdistetään julkiseen verkkoon ilman salausta. Tietosi eivät välttämättä ole turvassa."
   ],
   "[%1$d logical volume]: %2$d may be shrunk and %3$d will be mounted.": [
-    "",
-    ""
+    "[%1$d looginen taltio]: %2$d saatetaan pienentää ja %3$d liitetään.",
+    "[%1$d loogista taltiota]: %2$d saatetaan pienentää ja %3$d liitetään."
+  ],
+  "[%1$d logical volume]: %2$d may be shrunk.": [
+    "[%1$d looginen taltio]: %2$d saatetaan pienentää.",
+    "[%1$d loogista taltiota]: %2$d saatetaan pienentää."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d may be shrunk.": [
+    "[%1$d looginen taltio]: %2$d poistetaan ja %3$d saatetaan pienentää.",
+    "[%1$d loogista taltiota]: %2$d poistetaan ja %3$d saatetaan pienentää."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d will be formatted.": [
+    "[%1$d looginen taltio]: %2$d poistetaan ja %3$d alustetaan.",
+    "[%1$d loogista taltiota]: %2$d poistetaan ja %3$d alustetaan."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted and %3$d will be mounted.": [
+    "[%1$d looginen taltio]: %2$d poistetaan ja %3$d liitetään.",
+    "[%1$d loogista taltiota]: %2$d poistetaan ja %3$d liitetään."
   ],
   "[%1$d logical volume]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
-    "",
-    ""
+    "[%1$d looginen taltio]: %2$d poistetaan, %3$d saatetaan pienentää ja %4$d liitetään.",
+    "[%1$d loogista taltiota]: %2$d poistetaan, %3$d saatetaan pienentää ja %4$d liitetään."
   ],
   "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
-    "",
-    ""
+    "[%1$d looginen taltio]: %2$d poistetaan, %3$d alustetaan ja %4$d saatetaan pienentää.",
+    "[%1$d loogista taltiota]: %2$d poistetaan, %3$d alustetaan ja %4$d saatetaan pienentää."
   ],
   "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
-    "",
-    ""
+    "[%1$d looginen taltio]: %2$d poistetaan, %3$d alustetaan ja %4$d liitetään.",
+    "[%1$d loogista taltiota]: %2$d poistetaan, %3$d alustetaan ja %4$d liitetään."
   ],
   "[%1$d logical volume]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
-    "",
-    ""
+    "[%1$d looginen taltio]: %2$d poistetaan, %3$d alustetaan %4$d saatetaan pienentää ja %5$d liitetään.",
+    "[%1$d loogista taltiota]: %2$d poistetaan, %3$d alustetaan %4$d saatetaan pienentää ja %5$d liitetään."
+  ],
+  "[%1$d logical volume]: %2$d will be deleted.": [
+    "[%1$d looginen taltio]: %2$d poistetaan.",
+    "[%1$d loogista taltiota]: %2$d poistetaan."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted and %3$d may be shrunk.": [
+    "[%1$d looginen taltio]: %2$d alustetaan ja %3$d saatetaan pienentää.",
+    "[%1$d loogista taltiota]: %2$d alustetaan ja %3$d saatetaan pienentää."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted and %3$d will be mounted.": [
+    "[%1$d looginen taltio]: %2$d alustetaan ja %3$d liitetään.",
+    "[%1$d loogista taltiota]: %2$d alustetaan ja %3$d liitetään."
   ],
   "[%1$d logical volume]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
-    "",
-    ""
+    "[%1$d looginen taltio]: %2$d alustetaan, %3$d saatetaan pienentää ja %4$d liitetään.",
+    "[%1$d loogista taltiota]: %2$d alustetaan, %3$d saatetaan pienentää ja %4$d liitetään."
+  ],
+  "[%1$d logical volume]: %2$d will be formatted.": [
+    "[%1$d looginen taltio]: %2$d alustetaan.",
+    "[%1$d loogista taltiota]: %2$d alustetaan."
+  ],
+  "[%1$d logical volume]: %2$d will be mounted.": [
+    "[%1$d looginen taltio]: %2$d liitetään.",
+    "[%1$d loogista taltiota]: %2$d liitetään."
+  ],
+  "[%1$d logical volume]: it may be shrunk.": [
+    "[%1$d looginen taltio]: sitä saatetaan pienentää.",
+    "[%1$d loogista taltiota]: kaikkia saatetaan pienentää."
+  ],
+  "[%1$d logical volume]: it will be deleted.": [
+    "[%1$d looginen taltio]: se poistetaan.",
+    "[%1$d loogista taltiota]: kaikki poistetaan."
+  ],
+  "[%1$d logical volume]: it will be formatted.": [
+    "[%1$d looginen taltio]: se alustetaan.",
+    "[%1$d loogista taltiota]: kaikki alustetaan."
+  ],
+  "[%1$d logical volume]: it will be kept.": [
+    "[%1$d looginen taltio]: se säilytetään.",
+    "[%1$d loogista taltiota]: kaikki säilytetään."
+  ],
+  "[%1$d logical volume]: it will be mounted.": [
+    "[%1$d looginen taltio]: se liitetään.",
+    "[%1$d loogista taltiota]: kaikki liitetään."
   ],
   "[%1$d partition]: %2$d may be shrunk and %3$d will be mounted.": [
-    "",
-    ""
+    "[%1$d osio]: %2$d saatetaan pienentää ja %3$d liitetään.",
+    "[%1$d osiota]: %2$d saatetaan pienentää ja %3$d liitetään."
+  ],
+  "[%1$d partition]: %2$d may be shrunk.": [
+    "[%1$d osio]: %2$d saatetaan pienentää.",
+    "[%1$d osiota]: %2$d saatetaan pienentää."
   ],
   "[%1$d partition]: %2$d will be deleted and %3$d may be shrunk.": [
-    "",
-    ""
+    "[%1$d osio]: %2$d poistetaan ja %3$d saatetaan pienentää.",
+    "[%1$d osiota]: %2$d poistetaan ja %3$d saatetaan pienentää."
   ],
   "[%1$d partition]: %2$d will be deleted and %3$d will be formatted.": [
-    "",
-    ""
+    "[%1$d osio]: %2$d poistetaan ja %3$d alustetaan.",
+    "[%1$d osiota]: %2$d poistetaan ja %3$d alustetaan."
   ],
   "[%1$d partition]: %2$d will be deleted and %3$d will be mounted.": [
-    "",
-    ""
+    "[%1$d osio]: %2$d poistetaan ja %3$d liitetään.",
+    "[%1$d osiota]: %2$d poistetaan ja %3$d liitetään."
   ],
   "[%1$d partition]: %2$d will be deleted, %3$d may be shrunk and %4$d will be mounted.": [
-    "",
-    ""
+    "[%1$d osio]: %2$d poistetaan, %3$d saatetaan pienentää ja %4$d liitetään.",
+    "[%1$d osiota]: %2$d poistetaan, %3$d saatetaan pienentää ja %4$d liitetään."
   ],
   "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d may be shrunk.": [
-    "",
-    ""
+    "[%1$d osio]: %2$d poistetaan, %3$d alustetaan ja %4$d saatetaan pienentää.",
+    "[%1$d osiota]: %2$d poistetaan, %3$d alustetaan ja %4$d saatetaan pienentää."
   ],
   "[%1$d partition]: %2$d will be deleted, %3$d will be formatted and %4$d will be mounted.": [
-    "",
-    ""
+    "[%1$d osio]: %2$d poistetaan, %3$d alustetaan ja %4$d liitetään.",
+    "[%1$d osiota]: %2$d poistetaan, %3$d alustetaan ja %4$d liitetään."
   ],
   "[%1$d partition]: %2$d will be deleted, %3$d will be formatted, %4$d may be shrunk and %5$d will be mounted.": [
-    "",
-    ""
+    "[%1$d osio]: %2$d poistetaan, %3$d alustetaan %4$d saatetaan pienentää ja %5$d liitetään.",
+    "[%1$d osiota]: %2$d poistetaan, %3$d alustetaan %4$d saatetaan pienentää ja %5$d liitetään."
+  ],
+  "[%1$d partition]: %2$d will be deleted.": [
+    "[%1$d osio]: %2$d poistetaan.",
+    "[%1$d osiota]: %2$d poistetaan."
   ],
   "[%1$d partition]: %2$d will be formatted and %3$d may be shrunk.": [
-    "",
-    ""
+    "[%1$d osio]: %2$d alustetaan ja %3$d saatetaan pienentää.",
+    "[%1$d osiota]: %2$d alustetaan ja %3$d saatetaan pienentää."
   ],
   "[%1$d partition]: %2$d will be formatted and %3$d will be mounted.": [
-    "",
-    ""
+    "[%1$d osio]: %2$d alustetaan ja %3$d liitetään.",
+    "[%1$d osiota]: %2$d alustetaan ja %3$d liitetään."
   ],
   "[%1$d partition]: %2$d will be formatted, %3$d may be shrunk and %4$d will be mounted.": [
-    "",
-    ""
+    "[%1$d osio]: %2$d alustetaan, %3$d saatetaan pienentää ja %4$d liitetään.",
+    "[%1$d osiota]: %2$d alustetaan, %3$d saatetaan pienentää ja %4$d liitetään."
+  ],
+  "[%1$d partition]: %2$d will be formatted.": [
+    "[%1$d osio]: %2$d alustetaan.",
+    "[%1$d osiota]: %2$d alustetaan."
+  ],
+  "[%1$d partition]: %2$d will be mounted.": [
+    "[%1$d osio]: %2$d liitetään.",
+    "[%1$d osiota]: %2$d liitetään."
+  ],
+  "[%1$d partition]: it may be shrunk.": [
+    "[%1$d osio]: sitä saatetaan pienentää.",
+    "[%1$d osiota]: kaikkia saatetaan pienentää."
+  ],
+  "[%1$d partition]: it will be deleted.": [
+    "[%1$d osio]: se poistetaan.",
+    "[%1$d osiota]: kaikki poistetaan."
+  ],
+  "[%1$d partition]: it will be formatted.": [
+    "[%1$d osio]: se alustetaan.",
+    "[%1$d osiota]: kaikki alustetaan."
+  ],
+  "[%1$d partition]: it will be kept.": [
+    "[%1$d osio]: se säilytetään.",
+    "[%1$d osiota]: kaikki säilytetään."
+  ],
+  "[%1$d partition]: it will be mounted.": [
+    "[%1$d osio]: se liitetään.",
+    "[%1$d osiota]: kaikki liitetään."
   ],
   "[CAPS LOCK] is on": [
     "[CAPS LOCK] on päällä"
@@ -3220,6 +3825,9 @@ export default {
   ],
   "default size for %s": [
     "oletuskoko kohteelle %s"
+  ],
+  "encrypted": [
+    "salattu"
   ],
   "iBFT": [
     "iBFT"
@@ -3234,7 +3842,10 @@ export default {
     "koko kohteelle %s nykyisillä asetuksilla"
   ],
   "unrecognized": [
-    ""
+    "tunnistamaton"
+  ],
+  "zFCP": [
+    "zFCP"
   ],
   "zFCP controllers": [
     "zFCP-ohjaimet"

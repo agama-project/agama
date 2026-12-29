@@ -173,10 +173,6 @@ module Y2Storage
 
       HOME_FILESYSTEMS = [:ext2, :ext3, :ext4, :btrfs, :xfs]
 
-      LEGACY_ROOT_FILESYSTEMS = [:reiserfs]
-
-      LEGACY_HOME_FILESYSTEMS = [:reiserfs]
-
       ZIPL_FILESYSTEMS = [:ext2, :ext3, :ext4, :xfs]
 
       # filesystems that can embed grub
@@ -185,8 +181,7 @@ module Y2Storage
       WINDOWS_FILESYSTEMS = [:ntfs, :vfat, :bitlocker]
 
       private_constant :PROPERTIES, :ROOT_FILESYSTEMS, :HOME_FILESYSTEMS,
-        :COMMON_FSTAB_OPTIONS, :EXT_FSTAB_OPTIONS, :LEGACY_ROOT_FILESYSTEMS,
-        :LEGACY_HOME_FILESYSTEMS, :ZIPL_FILESYSTEMS, :JOURNAL_OPTIONS,
+        :COMMON_FSTAB_OPTIONS, :EXT_FSTAB_OPTIONS, :ZIPL_FILESYSTEMS, :JOURNAL_OPTIONS,
         :IOCHARSET_OPTIONS, :CODEPAGE_OPTIONS, :LANG_ENCODINGS
 
       # Allowed filesystems for root
@@ -196,25 +191,11 @@ module Y2Storage
         ROOT_FILESYSTEMS.map { |f| find(f) }
       end
 
-      # Legacy filesystems allowed for root
-      #
-      # @return [Array<Filesystems::Type>]
-      def self.legacy_root_filesystems
-        LEGACY_ROOT_FILESYSTEMS.map { |f| find(f) }
-      end
-
       # Allowed filesystems for home
       #
       # @return [Array<Filesystems::Type>]
       def self.home_filesystems
         HOME_FILESYSTEMS.map { |f| find(f) }
-      end
-
-      # Legacy filesystems allowed for home
-      #
-      # @return [Array<Filesystems::Type>]
-      def self.legacy_home_filesystems
-        LEGACY_HOME_FILESYSTEMS.map { |f| find(f) }
       end
 
       # Allowed filesystems for zipl boot partition
@@ -257,19 +238,6 @@ module Y2Storage
         Type.root_filesystems.include?(self)
       end
 
-      # Check if filesystem was usable as root (mountpoint "/") filesystem.
-      #
-      # @return [Boolean]
-      #
-      # @example
-      #   devicegraph.filesystems.each do |fs|
-      #     puts "#{fs.type}: #{fs.type.legacy_root?}"
-      #   end
-      #
-      def legacy_root?
-        Type.legacy_root_filesystems.include?(self)
-      end
-
       # Check if filesystem is usable as home (mountpoint "/home") filesystem.
       #
       # @return [Boolean]
@@ -296,19 +264,6 @@ module Y2Storage
       # @return [Boolean]
       def grub_ok?
         Type.grub_filesystems.include?(self)
-      end
-
-      # Check if filesystem was usable as home (mountpoint "/home") filesystem.
-      #
-      # @return [Boolean]
-      #
-      # @example
-      #   devicegraph.filesystems.each do |fs|
-      #     puts "#{fs.type}: #{fs.type.legacy_home?}"
-      #   end
-      #
-      def legacy_home?
-        Type.legacy_home_filesystems.include?(self)
       end
 
       # Whether is usable for installing a Windows system.

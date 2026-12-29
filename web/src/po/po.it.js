@@ -47,9 +47,6 @@ export default {
     "%1$s sarà creato come partizione in %2$s",
     "%1$s saranno creati come partizioni in %2$s"
   ],
-  "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
-    "%1$s conterrà ancora il gruppo LVM '%2$s' e qualsiasi partizione necessaria per l'avvio"
-  ],
   "%1$s+%2$s+%3$s to move focus out": [
     ""
   ],
@@ -258,9 +255,6 @@ export default {
   ],
   "Add connection": [
     "Aggiungi connessione"
-  ],
-  "Add device menu": [
-    "Aggiungi menu del dispositivo"
   ],
   "Add logical volume": [
     "Aggiungi volume logico"
@@ -1441,14 +1435,8 @@ export default {
   "It is chosen for booting and for some LVM groups": [
     "Viene scelto per l'avvio e per alcuni gruppi LVM"
   ],
-  "It is chosen for booting and for the LVM group '%s'": [
-    "Viene scelto per l'avvio e il gruppo LVM '%s'"
-  ],
   "It is chosen for some LVM groups": [
     "Viene scelto per alcuni gruppi LVM"
-  ],
-  "It is chosen for the LVM group '%s'": [
-    "Viene scelto per il gruppo LVM '%s'"
   ],
   "It is offline and must be activated before formatting it.": [
     "È offline e deve essere attivato prima di poter essere formattato."
@@ -2544,9 +2532,6 @@ export default {
   "The 'primary' option is only valid for %s modes": [
     "L'opzione 'primary' è valida solo per le modalità %s"
   ],
-  "The LVM group '%1$s' will remain at %2$s": [
-    "Il gruppo LVM '%1$s' rimarrá su %2$s"
-  ],
   "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
     ""
   ],
@@ -2927,9 +2912,6 @@ export default {
   ],
   "View license": [
     "Visualizza licenza"
-  ],
-  "Volume group '%s' already exists. Enter a different name.": [
-    "Gruppo di volumi '%s' già esistente. Immettere un nome diverso."
   ],
   "Volume groups cannot be formatted": [
     "I gruppi di volumi non possono essere formattati"

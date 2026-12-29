@@ -62,26 +62,6 @@ module Y2Network
       # @!attribute netmask
       #  @return [String] IP netmask
 
-      # Clones an IP config into an AutoYaST alias section
-      #
-      # @param config [Y2Network::ConnectionConfig::IPConfig] IP address configuration
-      # @return [AliasSection]
-      def self.new_from_network(config)
-        result = new
-        result.init_from_config(config)
-        result
-      end
-
-      # Method used by {.new_from_network} to populate the attributes when cloning an IP config
-      #
-      # @param config [Y2Network::ConnectionConfig]
-      # @return [Boolean]
-      def init_from_config(config)
-        @ipaddr = config.address&.address&.to_s
-        @label = config.label
-        @prefixlen = config.address&.prefix&.to_s
-      end
-
       # Method used by {.new_from_hashes} to populate the attributes using a hash
       #
       # @param config [Hash]

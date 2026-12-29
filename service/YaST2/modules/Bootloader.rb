@@ -33,13 +33,7 @@ require "bootloader/systemdboot"
 
 Yast.import "Arch"
 Yast.import "BootStorage"
-Yast.import "Initrd"
-Yast.import "Installation"
-Yast.import "Mode"
-Yast.import "Package"
-Yast.import "Report"
 Yast.import "Stage"
-Yast.import "UI"
 
 module Yast
   class BootloaderClass < Module
@@ -49,28 +43,6 @@ module Yast
 
     def main
       textdomain "bootloader"
-
-      # installation proposal help variables
-
-      # Configuration was changed during inst. proposal if true
-      @proposed_cfg_changed = false
-
-      # old vga value handling function
-
-      # old value of vga parameter of default bootloader section
-      @old_vga = nil
-
-      # general functions
-
-      @test_abort = nil
-    end
-
-    # Check whether abort was pressed
-    # @return [Boolean] true if abort was pressed
-    def testAbort
-      return false if Mode.commandline
-
-      UI.PollInput == :abort
     end
 
     # NOTE: upstream's #Export/#Import (AutoYaST profile export/import) and the private
@@ -82,75 +54,25 @@ module Yast
     def Read
       log.info "Reading configuration"
 
-      return false if testAbort
-      return false if testAbort
-
       begin
         ::Bootloader::BootloaderFactory.current.read
       rescue ::Bootloader::UnsupportedBootloader => e
-        ret = Yast::Report.AnyQuestion(_("Unsupported Bootloader"),
-          _("Unsupported bootloader '%s' detected. Use proposal of supported configuration instead?") %
-            e.bootloader_name,
-          _("Use"),
-          _("Quit"),
-          :yes) # focus proposing new one
-        return false unless ret
+        log.warn("Unsupported bootloader #{e.bootloader_name} detected, using proposed configuration")
 
         ::Bootloader::BootloaderFactory.current = ::Bootloader::BootloaderFactory.proposed
         ::Bootloader::BootloaderFactory.current.propose
       rescue ::Bootloader::BrokenConfiguration, ::Bootloader::UnsupportedOption => e
-        msg = if e.is_a?(::Bootloader::BrokenConfiguration)
-          # TRANSLATORS: %s stands for readon why yast cannot process it
-          _("YaST cannot process current bootloader configuration (%s). " \
-            "Propose new configuration from scratch?") % e.reason
-        else
-          e.message
-        end
-
-        ret = Yast::Report.AnyQuestion(_("Unsupported Configuration"),
-          # TRANSLATORS: %s stands for readon why yast cannot process it
-          msg,
-          _("Propose"),
-          _("Quit"),
-          :yes) # focus proposing new one
-        return false unless ret
+        log.warn("Cannot process bootloader configuration (#{e.message}), proposing from scratch")
 
         ::Bootloader::BootloaderFactory.current = ::Bootloader::BootloaderFactory.proposed
         ::Bootloader::BootloaderFactory.current.propose
       rescue Errno::EACCES
-        # If the access to any needed file (e.g., grub.cfg when using GRUB bootloader) is not
-        # allowed, just abort the execution. Using Yast::Confirm.MustBeRoot early in the
-        # wizard/client is not enough since it allows continue.
-
-        Yast2::Popup.show(
-          # TRANSLATORS: pop-up message, beware the line breaks
-          _("The module is running without enough privileges to perform all possible actions.\n\n" \
-            "Cannot continue. Please, try again as root."),
-          headline: :error
-        )
+        log.error("Cannot read bootloader configuration: permission denied")
 
         return false
       end
 
       true
-    end
-
-    # Reset bootloader settings
-    def Reset
-      return if Mode.autoinst
-
-      log.info "Resetting configuration"
-
-      ::Bootloader::BootloaderFactory.clear_cache
-      if Stage.initial
-        config = ::Bootloader::BootloaderFactory.proposed
-        config.propose
-      else
-        config = ::Bootloader::BootloaderFactory.system
-        config.read
-      end
-      ::Bootloader::BootloaderFactory.current = config
-      nil
     end
 
     # Propose bootloader settings
@@ -158,58 +80,7 @@ module Yast
       log.info "Proposing configuration"
       ::Bootloader::BootloaderFactory.current.propose
 
-      log.info "Proposed settings: #{Export()}"
-
       nil
-    end
-
-    # Display bootloader summary
-    # @return a list of summary lines
-    def Summary(simple_mode: false)
-      # kokso: additional warning that root partition is nfs type -> bootloader will not be installed
-      if BootStorage.boot_filesystem.is?(:nfs)
-        log.info "Bootloader::Summary() -> Boot partition is nfs type, bootloader will not be installed."
-        return [_("The boot partition is of type NFS. Bootloader cannot be installed.")]
-      end
-
-      ::Bootloader::BootloaderFactory.current.summary(simple_mode: simple_mode)
-    end
-
-    # Update the whole configuration
-    # @return [Boolean] true on success
-    def Update
-      Write() # write also reads the configuration and updates it
-    end
-
-    # Write bootloader settings to disk
-    # @return [Boolean] true on success
-    def Write
-      ReadOrProposeIfNeeded()
-
-      mark_as_changed
-
-      log.info "Writing bootloader configuration"
-
-      # Prepare system
-      if !::Bootloader::BootloaderFactory.current.prepare
-        log.error("System could not be prepared successfully, required packages were not installed")
-        Yast2::Popup.show(_("Cannot continue without install required packages"))
-        return false
-      end
-
-      transactional = Package.IsTransactionalSystem
-
-      # Create initrd
-      write_initrd || log.error("Error occurred while creating initrd") if !transactional
-
-      # Save boot loader configuration
-      ::Bootloader::BootloaderFactory.current.write(etc_only: transactional)
-      if transactional
-        # all writing to target is done in specific transactional command
-        Yast::Execute.on_target!("transactional-update", "--continue", "bootloader")
-      end
-
-      true
     end
 
     FLAVOR_KERNEL_LINE_MAP = {
@@ -359,63 +230,15 @@ module Yast
       current_bl = ::Bootloader::BootloaderFactory.current
       return if current_bl.read? || current_bl.proposed?
 
-      if Mode.config || (Stage.initial && !Mode.update)
+      if Stage.initial
         Propose()
       else
-        if Stage.initial && Mode.update
-          # SCR has been currently set to inst-sys. So we have
-          # set the SCR to installed system in order to read
-          # grub settings
-          old_SCR = WFM.SCRGetDefault
-          new_SCR = WFM.SCROpen("chroot=#{Yast::Installation.destdir}:scr",
-            false)
-          WFM.SCRSetDefault(new_SCR)
-        end
         Read()
-        if Stage.initial && Mode.update
-          # settings have been read from the target system
-          current_bl.read
-          # reset target system to inst-sys
-          WFM.SCRSetDefault(old_SCR)
-          WFM.SCRClose(new_SCR)
-        end
       end
-    end
-
-  private
-
-    def mark_as_changed
-      # always run mkinitrd at the end of S/390 installation (bsc#933177)
-      # otherwise cio_ignore settings are not honored in initrd
-      Initrd.changed = true if Arch.s390 && Stage.initial
-    end
-
-    NONSPLASH_VGA_VALUES = ["", "false", "ask"].freeze
-
-    # regenerates initrd if needed
-    # @return boolean true if succeed
-    def write_initrd
-      return true unless Initrd.changed
-
-      # save initrd
-      Initrd.Write
     end
 
     publish :function => :Propose, :type => "void ()"
     publish :function => :Read, :type => "boolean ()"
-    publish :function => :Reset, :type => "void ()"
-    publish :function => :Write, :type => "boolean ()"
-    publish :function => :getDefaultSection, :type => "string ()"
-    publish :function => :getLoaderType, :type => "string ()"
-    publish :variable => :proposed_cfg_changed, :type => "boolean"
-    publish :function => :blRead, :type => "boolean (boolean, boolean)"
-    publish :function => :blSave, :type => "boolean (boolean, boolean, boolean)"
-    publish :function => :blWidgetMaps, :type => "map <string, map <string, any>> ()"
-    publish :function => :blDialogs, :type => "map <string, symbol ()> ()"
-    publish :variable => :test_abort, :type => "boolean ()"
-    publish :function => :Summary, :type => "list <string> ()"
-    publish :function => :Update, :type => "boolean ()"
-    publish :function => :WriteInstallation, :type => "boolean ()"
   end
 
   Bootloader = BootloaderClass.new

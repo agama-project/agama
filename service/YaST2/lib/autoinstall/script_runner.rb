@@ -22,8 +22,6 @@
 # RPM is no longer a runtime dependency of Agama.
 
 require "yast"
-Yast.import "Popup"
-Yast.import "Report"
 
 module Y2Autoinstall
   # This class takes care of running ExecutedScript instances
@@ -31,8 +29,8 @@ module Y2Autoinstall
   # Apart from running the script, the class takes care of
   # showing notifications, feedback and reporting errors to the user.
   class ScriptRunner
+    include Yast::Logger
     include Yast::I18n
-    include Yast::UIShortcuts
 
     def initialize
       textdomain "autoinst"
@@ -57,14 +55,10 @@ module Y2Autoinstall
     def show_notification(script)
       return unless notify?(script)
 
-      Yast::Popup.ShowFeedback("", script.notification)
+      log.info("Script notification: #{script.notification}")
     end
 
-    def clear_notification(script)
-      return unless notify?(script)
-
-      Yast::Popup.ClearFeedback
-    end
+    def clear_notification(_script); end
 
     def notify?(script)
       !script.notification.empty?
@@ -77,14 +71,12 @@ module Y2Autoinstall
       return if feedback.to_s.strip.empty?
 
       case script.feedback.value
-      when :popup
-        Yast::Popup.LongText("", RichText(Opt(:plainText), feedback), 50, 20)
-      when :message
-        Yast::Report.Message(feedback)
+      when :popup, :message
+        log.info(feedback)
       when :warning
-        Yast::Report.Warning(feedback)
+        log.warn(feedback)
       when :error
-        Yast::Report.Error(feedback)
+        log.error(feedback)
       else
         raise "Unexpected feedback_type #{script.feedback.inspect}"
       end
@@ -93,7 +85,7 @@ module Y2Autoinstall
     def report_error(script)
       return unless script.feedback.value == :no
 
-      Yast::Report.Warning(
+      log.warn(
         format(
           _("User script %{script_name} failed.\nDetails:\n%{output}"),
           script_name: script.filename,

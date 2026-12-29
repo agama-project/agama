@@ -235,7 +235,7 @@ fn test_stacked_connections_survive_a_round_trip() {
         bond0.config,
         ConnectionConfig::Bond(BondConfig {
             mode: BondMode::LACP,
-            options: BondOptions::try_from("miimon=100 lacp_rate=fast").unwrap(),
+            options: "miimon=100 lacp_rate=fast".parse::<BondOptions>().unwrap(),
         })
     );
     assert_eq!(

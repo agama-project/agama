@@ -633,6 +633,20 @@ impl Connection {
         self.status == Status::Removed
     }
 
+    /// Whether the connection is for a physical device (Ethernet or wireless), as opposed to a
+    /// virtual one (e.g. a bond or a bridge) that the connection itself creates.
+    pub fn is_physical(&self) -> bool {
+        matches!(
+            self.config,
+            ConnectionConfig::Ethernet | ConnectionConfig::Wireless(_)
+        )
+    }
+
+    /// Name of the interface the connection is bound to, if any.
+    pub fn bound_interface(&self) -> Option<&str> {
+        self.interface.as_deref().filter(|name| !name.is_empty())
+    }
+
     pub fn is_up(&self) -> bool {
         self.status == Status::Up
     }
@@ -1157,11 +1171,12 @@ impl TryFrom<WirelessSettings> for WirelessConfig {
 
     fn try_from(settings: WirelessSettings) -> Result<Self, Self::Error> {
         let ssid = SSID(settings.ssid.as_bytes().into());
-        let mode = WirelessMode::try_from(settings.mode.as_str())?;
-        let security = SecurityProtocol::try_from(settings.security.as_str())?;
+        let mode = settings.mode.as_str().parse::<WirelessMode>()?;
+        let security = settings.security.as_str().parse::<SecurityProtocol>()?;
         let band = if let Some(band) = &settings.band {
             Some(
-                WirelessBand::try_from(band.as_str())
+                band.as_str()
+                    .parse::<WirelessBand>()
                     .map_err(|_| NetworkStateError::InvalidWirelessBand(band.to_string()))?,
             )
         } else {
@@ -1267,10 +1282,10 @@ pub enum WirelessMode {
     Mesh = 4,
 }
 
-impl TryFrom<&str> for WirelessMode {
-    type Error = NetworkStateError;
+impl FromStr for WirelessMode {
+    type Err = NetworkStateError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "unknown" => Ok(WirelessMode::Unknown),
             "adhoc" => Ok(WirelessMode::AdHoc),
@@ -1322,10 +1337,10 @@ impl fmt::Display for SecurityProtocol {
     }
 }
 
-impl TryFrom<&str> for SecurityProtocol {
-    type Error = NetworkStateError;
+impl FromStr for SecurityProtocol {
+    type Err = NetworkStateError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "none" => Ok(SecurityProtocol::WEP),
             "owe" => Ok(SecurityProtocol::OWE),
@@ -1501,10 +1516,10 @@ pub enum WEPAuthAlg {
     Leap,
 }
 
-impl TryFrom<&str> for WEPAuthAlg {
-    type Error = NetworkStateError;
+impl FromStr for WEPAuthAlg {
+    type Err = NetworkStateError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "open" => Ok(WEPAuthAlg::Open),
             "shared" => Ok(WEPAuthAlg::Shared),
@@ -1543,10 +1558,10 @@ impl fmt::Display for WirelessBand {
     }
 }
 
-impl TryFrom<&str> for WirelessBand {
-    type Error = NetworkStateError;
+impl FromStr for WirelessBand {
+    type Err = NetworkStateError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "a" => Ok(WirelessBand::A),
             "bg" => Ok(WirelessBand::BG),
@@ -1558,10 +1573,10 @@ impl TryFrom<&str> for WirelessBand {
 #[derive(Debug, Default, Clone, PartialEq, Deserialize, Serialize, JsonSchema)]
 pub struct BondOptions(pub HashMap<String, String>);
 
-impl TryFrom<&str> for BondOptions {
-    type Error = NetworkStateError;
+impl FromStr for BondOptions {
+    type Err = NetworkStateError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         let mut options = HashMap::new();
 
         for opt in value.split_whitespace() {
@@ -1813,6 +1828,7 @@ impl TryFrom<NetworkState> for SystemInfo {
             connections,
             devices: state.devices,
             state: state.general_state.try_into()?,
+            issues: vec![],
         })
     }
 }
@@ -1846,11 +1862,14 @@ impl TryFrom<BondCommon> for BondConfig {
     type Error = NetworkStateError;
 
     fn try_from(settings: BondCommon) -> Result<Self, Self::Error> {
-        let mode = BondMode::try_from(settings.mode.as_str())
+        let mode = settings
+            .mode
+            .as_str()
+            .parse::<BondMode>()
             .map_err(|_| NetworkStateError::InvalidBondMode(settings.mode))?;
         let mut options = BondOptions::default();
         if let Some(setting_options) = settings.options {
-            options = BondOptions::try_from(setting_options.as_str())?;
+            options = setting_options.as_str().parse::<BondOptions>()?;
         }
 
         Ok(BondConfig { mode, options })

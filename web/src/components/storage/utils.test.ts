@@ -25,6 +25,7 @@ import {
   deviceBaseName,
   deviceLabel,
   deviceChildren,
+  formattedName,
   parseToBytes,
   partitionIdLabel,
   splitSize,
@@ -320,5 +321,11 @@ describe("hasSnapshots", () => {
 
   it("returns true if the volume has Btrfs file system and snapshots enabled", () => {
     expect(hasSnapshots(volume({ fsType: "BtrfsSnapshots" }))).toBe(true);
+  });
+});
+
+describe("formattedName", () => {
+  it("quotes the name", () => {
+    expect(formattedName("system")).toBe('"system"');
   });
 });

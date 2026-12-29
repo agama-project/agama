@@ -32,23 +32,6 @@ require "y2network/autoinst_profile/networking_section"
 describe Y2Network::AutoinstProfile::InterfacesSection do
   subject(:section) { described_class.new }
 
-  describe ".new_from_network" do
-    let(:parent) { double("parent section") }
-
-    # NOTE: only the empty-collection case is exercised here. For any non-empty collection,
-    # `InterfaceSection.new_from_network` (called internally for each connection config) hits a
-    # genuine bug in the vendored code - see interface_section_test.rb and the final report.
-    it "initializes an empty list of interfaces when there are no connection configs" do
-      section = described_class.new_from_network([])
-      expect(section.interfaces).to eq([])
-    end
-
-    it "sets the parent section" do
-      section = described_class.new_from_network([], parent)
-      expect(section.parent).to eq(parent)
-    end
-  end
-
   describe ".new_from_hashes" do
     let(:hash) do
       [

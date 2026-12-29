@@ -49,9 +49,6 @@ export default {
     "%1$s будут созданы как разделы на %2$s",
     "%1$s будут созданы как разделы на %2$s"
   ],
-  "%1$s will still contain the LVM group '%2$s' and any partition needed to boot": [
-    "Диск %1$s по-прежнему будет содержать группу LVM „%2$s“ и все разделы, необходимые для загрузки"
-  ],
   "%1$s+%2$s+%3$s to move focus out": [
     "%1$s+%2$s+%3$s для выхода фокуса"
   ],
@@ -298,9 +295,6 @@ export default {
   ],
   "Add connection": [
     "Добавить подключение"
-  ],
-  "Add device menu": [
-    "Меню добавления устройств"
   ],
   "Add logical volume": [
     "Добавить логический том"
@@ -1535,14 +1529,8 @@ export default {
   "It is chosen for booting and for some LVM groups": [
     "Он выбран для загрузки и для некоторых групп LVM"
   ],
-  "It is chosen for booting and for the LVM group '%s'": [
-    "Он выбран для загрузки и для группы LVM «%s»"
-  ],
   "It is chosen for some LVM groups": [
     "Он выбран для некоторых групп LVM"
-  ],
-  "It is chosen for the LVM group '%s'": [
-    "Он выбран для группы LVM «%s»"
   ],
   "It is offline and must be activated before formatting it.": [
     "Устройство офлайн, перед форматированием его необходимо активировать."
@@ -2667,9 +2655,6 @@ export default {
   "The 'primary' option is only valid for %s modes": [
     "Опция 'primary' допустима только для режимов %s"
   ],
-  "The LVM group '%1$s' will remain at %2$s": [
-    "Группа LVM „%1$s“ останется на диске %2$s"
-  ],
   "The Trusted Platform Module (TPM) will verify the integrity of the system on each boot and will then decrypt the information.": [
     ""
   ],
@@ -3059,9 +3044,6 @@ export default {
   ],
   "View license": [
     "Показать лицензию"
-  ],
-  "Volume group '%s' already exists. Enter a different name.": [
-    "Группа томов „%s“ уже существует. Введите другое имя."
   ],
   "Volume groups cannot be formatted": [
     "Группы томов не могут быть отформатированы"

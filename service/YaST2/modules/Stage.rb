@@ -52,12 +52,6 @@ module Yast
           case WFM.Args(arg_no)
           when "initial"
             @_stage = "initial"
-          when "continue"
-            @_stage = "continue"
-          when "firstboot"
-            @_stage = "firstboot"
-          when "reprobe"
-            @_stage = "hardware_probed"
           end
 
           arg_no = Ops.add(arg_no, 1)
@@ -70,7 +64,7 @@ module Yast
     # @param [String] new_stage string currently processed stage
     def Set(new_stage)
       if !Builtins.contains(
-        ["normal", "initial", "continue", "firstboot", "hardware_probed"],
+        ["normal", "initial"],
         new_stage
       )
         Builtins.y2error("Unknown stage %1", new_stage)
@@ -88,39 +82,16 @@ module Yast
       stage == "initial"
     end
 
-    # continuing installation in target system
-    # @return [Boolean] true if installation continues on the target system
-    def cont
-      stage == "continue"
-    end
-
-    # Firstboot stage
-    # @return [Boolean] true if first-boot installation is running
-    def firstboot
-      stage == "firstboot"
-    end
-
     # normal, running system
     # @return [Boolean] true if YaST was started normally
     def normal
       stage == "normal"
     end
 
-    # This flag indicates that a config module has been called due to
-    # a change in the system hardware that has been detected on boot
-    # time.
-    # @return [Boolean] true if YaST was invoked because new hardware was probed
-    def reprobe
-      stage == "hardware_probed"
-    end
-
     publish function: :stage, type: "string ()"
     publish function: :Set, type: "void (string)"
     publish function: :initial, type: "boolean ()"
-    publish function: :cont, type: "boolean ()"
-    publish function: :firstboot, type: "boolean ()"
     publish function: :normal, type: "boolean ()"
-    publish function: :reprobe, type: "boolean ()"
   end
 
   Stage = StageClass.new

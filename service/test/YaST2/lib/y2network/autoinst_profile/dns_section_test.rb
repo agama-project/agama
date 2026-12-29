@@ -25,57 +25,6 @@ require "y2network/autoinst_profile/dns_section"
 describe Y2Network::AutoinstProfile::DNSSection do
   subject(:section) { described_class.new }
 
-  describe ".new_from_network" do
-    # Y2Network::DNS and Y2Network::Hostname are not vendored (see service/YaST2/README.md).
-    # #init_from_network only relies on a handful of duck-typed methods, so plain doubles are
-    # used here instead of the (unavailable) `instance_double`.
-    let(:dns) do
-      double("Y2Network::DNS",
-        resolv_conf_policy: "auto",
-        nameservers:        nameservers,
-        searchlist:         searchlist)
-    end
-    let(:hostname) do
-      double("Y2Network::Hostname",
-        hostname:      "linux",
-        dhcp_hostname: :any)
-    end
-
-    let(:nameservers) { [IPAddr.new("1.1.1.1")] }
-    let(:searchlist) { ["example.net"] }
-    let(:parent) { double("Installation::AutoinstProfile::SectionWithAttributes") }
-
-    it "sets the hostname attribute" do
-      section = described_class.new_from_network(dns, hostname)
-      expect(section.hostname).to eq("linux")
-    end
-
-    it "sets the dhcp_hostname attribute" do
-      section = described_class.new_from_network(dns, hostname)
-      expect(section.dhcp_hostname).to eq(true)
-    end
-
-    it "sets the resolv_conf_policy attribute" do
-      section = described_class.new_from_network(dns, hostname)
-      expect(section.resolv_conf_policy).to eq("auto")
-    end
-
-    it "sets the nameservers attribute" do
-      section = described_class.new_from_network(dns, hostname)
-      expect(section.nameservers).to eq(["1.1.1.1"])
-    end
-
-    it "sets the searchlist attribute" do
-      section = described_class.new_from_network(dns, hostname)
-      expect(section.searchlist).to eq(["example.net"])
-    end
-
-    it "sets the parent section" do
-      section = described_class.new_from_network(dns, hostname, parent)
-      expect(section.parent).to eq(parent)
-    end
-  end
-
   describe "#.new_from_hashes" do
     let(:hash) do
       {

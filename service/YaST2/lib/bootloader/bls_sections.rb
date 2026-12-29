@@ -5,10 +5,6 @@ require "yast"
 require "yast2/execute"
 require "bootloader/bls"
 
-Yast.import "Misc"
-Yast.import "Mode"
-Yast.import "Stage"
-
 module Bootloader
   # Represents available sections and handling of default BLS boot entry
   class BlsSections
@@ -75,11 +71,7 @@ module Bootloader
                                  "Command `%{command}`.\n" \
                                  "Error output: %{stderr}"
                                ), command: e.commands.inspect, stderr: e.stderr)
-        if Yast::Stage.initial && Yast::Mode.update
-          Yast::Report.Warning(error_message)
-        else
-          Yast::Report.Error(error_message)
-        end
+        log.error(error_message)
       end
       return [] if output.nil?
 

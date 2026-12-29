@@ -29,7 +29,6 @@ require "yast2/systemd/unit_properties"
 require "yast2/systemd/service"
 require "yast2/systemd/socket"
 require "yast2/systemd/socket_finder"
-require "yast2/systemd/target"
 
 SYSTEMD_DATA_PATH = File.join(FIXTURES_PATH, "yast2", "systemd")
 
@@ -42,9 +41,6 @@ module SystemctlStubs
     when :service
       stub_service_unit_files
       stub_service_units
-    when :target
-      stub_target_unit_files
-      stub_target_units
     end
     stub_execute
   end
@@ -82,20 +78,6 @@ module SystemctlStubs
                                                                    )
   end
 
-  def stub_target_unit_files
-    allow(Yast2::Systemctl).to receive(:list_unit_files).and_return(<<~LIST
-      graphical.target          enabled
-      halt.target               disabled
-      hibernate.target          static
-      sleep.target              static
-      initrd-root-fs.target     static
-      initrd.target             static
-      kexec.target              disabled
-      multi-user.target         disabled
-    LIST
-                                                                   )
-  end
-
   def stub_service_units
     allow(Yast2::Systemctl).to receive(:list_units).and_return(<<~LIST
       rsyslog.service                       loaded active   running System Logging Service
@@ -117,20 +99,6 @@ module SystemctlStubs
       dm-event.socket              loaded inactive dead      Device-mapper event daemon FIFOs
       lvm2-lvmetad.socket          loaded inactive dead      LVM2 metadata daemon socket
       pcscd.socket                 loaded active   listening PC/SC Smart Card Daemon Activation Socket
-    LIST
-                                                              )
-  end
-
-  def stub_target_units
-    allow(Yast2::Systemctl).to receive(:list_units).and_return(<<~LIST
-      getty.target           loaded active   active Login Prompts
-      graphical.target       loaded inactive dead   Graphical Interface
-      local-fs-pre.target    loaded active   active Local File Systems (Pre)
-      local-fs.target        loaded active   active Local File Systems
-      multi-user.target      loaded active   active Multi-User System
-      network-online.target  loaded inactive dead   Network is Online
-      network.target         loaded active   active Network
-      nss-lookup.target      loaded active   active Host and Network Name Lookups
     LIST
                                                               )
   end
@@ -188,28 +156,6 @@ module SystemdServiceStubs
   def load_service_properties(service_name)
     OpenStruct.new(
       stdout: File.read(File.join(SYSTEMD_DATA_PATH, "#{service_name}_service_properties")),
-      stderr: +"",
-      exit:   0
-    )
-  end
-end
-
-module SystemdTargetStubs
-  include SystemctlStubs
-  include SystemdUnitStubs
-
-  def stub_targets(target: "graphical")
-    stub_unit_command
-    stub_systemctl(:target)
-    properties = load_target_properties(target)
-    allow_any_instance_of(Yast2::Systemd::UnitProperties)
-      .to receive(:load_systemd_properties)
-      .and_return(properties)
-  end
-
-  def load_target_properties(target_name)
-    OpenStruct.new(
-      stdout: File.read(File.join(SYSTEMD_DATA_PATH, "#{target_name}_target_properties")),
       stderr: +"",
       exit:   0
     )

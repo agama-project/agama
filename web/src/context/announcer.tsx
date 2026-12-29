@@ -166,8 +166,8 @@ function AnnouncerProvider({ children }: React.PropsWithChildren) {
   const target = last(targets) ?? document.body;
 
   return (
-    <AnnouncerContext.Provider value={announce}>
-      <AnnouncerTargetContext.Provider value={registerTarget}>
+    <AnnouncerContext value={announce}>
+      <AnnouncerTargetContext value={registerTarget}>
         {children}
         {/* In a portal, so that the styles of the page do not affect the regions. */}
         {createPortal(
@@ -177,8 +177,8 @@ function AnnouncerProvider({ children }: React.PropsWithChildren) {
           </div>,
           target,
         )}
-      </AnnouncerTargetContext.Provider>
-    </AnnouncerContext.Provider>
+      </AnnouncerTargetContext>
+    </AnnouncerContext>
   );
 }
 

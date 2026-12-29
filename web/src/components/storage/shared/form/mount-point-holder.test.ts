@@ -81,8 +81,16 @@ describe("holderTitle", () => {
       }),
     ).toBe('"/home" is already assigned to sdb');
     expect(holderTitle("/home", { kind: "newLogicalVolume", index: 0, deviceName: "system" })).toBe(
-      '"/home" is already assigned to a new logical volume in system',
+      '"/home" is already assigned to a new logical volume in the volume group "system"',
     );
+    expect(
+      holderTitle("/", {
+        kind: "newLogicalVolume",
+        index: 0,
+        deviceName: "system",
+        lvName: "root",
+      }),
+    ).toBe('"/" is already assigned to the new logical volume "root" in the volume group "system"');
     expect(
       holderTitle("/home", {
         kind: "existingLogicalVolume",
@@ -90,6 +98,6 @@ describe("holderTitle", () => {
         deviceName: "system",
         logicalVolumeName: "/dev/system/home",
       }),
-    ).toBe('"/home" is already assigned to the logical volume home in system');
+    ).toBe('"/home" is already assigned to the logical volume "home" in the volume group "system"');
   });
 });

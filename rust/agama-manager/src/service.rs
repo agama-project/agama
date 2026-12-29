@@ -524,7 +524,7 @@ impl Service {
                 s390.cast(s390::message::SetLocale::new(locale.clone()))?;
             }
 
-            let lang: LanguageTag = locale.as_str().try_into().map_err(licenses::Error::from)?;
+            let lang: LanguageTag = locale.as_str().parse().map_err(licenses::Error::from)?;
             self.licenses.read(&lang)?;
         }
         Ok(())
