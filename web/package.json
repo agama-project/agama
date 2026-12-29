@@ -86,7 +86,7 @@
     "stylelint-prettier": "^5.1.0",
     "stylelint-webpack-plugin": "^5.1.0",
     "ts-jest": "^29.4.16",
-    "type-fest": "^5.4.4",
+    "type-fest": "^5.10.0",
     "webpack-dev-server": "^5.2.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
