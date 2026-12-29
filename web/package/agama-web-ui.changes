@@ -1,7 +1,8 @@
 -------------------------------------------------------------------
 Tue Dec 29 08:51:16 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
-- Let screen readers hear the password warning, and do not show an
+- Let screen readers hear the password warning, also when it goes
+  away or when coming back to the field, and do not show an
   outdated one (gh#agama-project/agama#4441).
 
 -------------------------------------------------------------------
