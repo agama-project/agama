@@ -24,7 +24,10 @@ use url::Url;
 use crate::{file_finder::FileFinder, file_systems::FileSystem, Error, TransferResult};
 
 /// Extra mount options to try, in order (the same ones used by YaST).
-const MOUNT_OPTIONS: [&str; 2] = ["noatime,nolock", "noatime,vers=4"];
+///
+/// "retry=0" makes a failed attempt return immediately. Otherwise, mount keeps retrying for about
+/// two minutes, and a server that is not reachable would block each attempt for that long.
+const MOUNT_OPTIONS: [&str; 2] = ["noatime,nolock,retry=0", "noatime,vers=4,retry=0"];
 
 /// Handler for the nfs: scheme.
 ///
