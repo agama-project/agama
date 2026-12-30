@@ -235,7 +235,7 @@ module.exports = {
         test: /\.svg$/i,
         issuer: /\.(j|t)sx?$/,
         resourceQuery: /component/, // *.svg?component
-        use: ["@svgr/webpack"],
+        loader: path.resolve(__dirname, "loaders/svg-component-loader.js"),
       },
     ],
   },
