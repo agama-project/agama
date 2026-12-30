@@ -175,7 +175,9 @@ function convertToPartitionable(
 
   if (!targetDeviceConfig) {
     targetDeviceConfig = { name: targetDevice };
-    config[targetCollection || "drives"].push(targetDeviceConfig);
+    const collection = targetCollection || "drives";
+    config[collection] ||= [];
+    config[collection].push(targetDeviceConfig);
   }
 
   const logicalVolumes = config.volumeGroups[index].logicalVolumes || [];

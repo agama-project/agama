@@ -83,4 +83,12 @@ describe("convertToPartitionable", () => {
       }),
     ]);
   });
+  it("creates the collection of the target device if the config has none", () => {
+    const config: ConfigModel.Config = {
+      volumeGroups: [{ vgName: "system", targetDevices: ["/dev/vdb"], logicalVolumes }],
+    };
+
+    const result = volumeGroup.convertToMdRaid(config, "system", "/dev/md0");
+    expect(result.mdRaids).toEqual([expect.objectContaining({ name: "/dev/md0" })]);
+  });
 });
