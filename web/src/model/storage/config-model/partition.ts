@@ -114,6 +114,8 @@ function remove(
   if (!device) return config;
 
   const partitionIndex = indexByPath(device, mountPath);
+  if (partitionIndex === -1) return config;
+
   device.partitions.splice(partitionIndex, 1);
 
   // Do not delete anything if the device is not really used
