@@ -181,7 +181,7 @@ module.exports = {
   // A map from regular expressions to paths to transformers
   // transform: undefined,
   transform: {
-    "\\.m?jsx?$": "babel-jest",
+    "\\.m?jsx?$": "ts-jest",
     "\\.(css|svg)$": "jest-transform-stub",
   },
 
