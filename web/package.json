@@ -108,7 +108,7 @@
     "fast-sort": "^3.4.1",
     "ipaddr.js": "^2.5.0",
     "monaco-editor": "^0.55.1",
-    "radashi": "^12.9.8",
+    "radashi": "^13.1.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "7.18.8",
