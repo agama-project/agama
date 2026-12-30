@@ -177,6 +177,20 @@ describe("SearchableSelectField", () => {
     expect(screen.queryByText("Spain")).not.toBeInTheDocument();
   });
 
+  it("waits for a pause in the typing before filtering, also after clearing the text", async () => {
+    const { user } = installerRender(<TestForm />);
+    await user.click(combobox());
+    await user.keyboard("german");
+    await waitFor(() => expect(screen.getAllByRole("option")).toHaveLength(1));
+
+    await user.clear(combobox());
+    expect(screen.getAllByRole("option")).toHaveLength(OPTIONS.length);
+
+    await user.paste("german");
+    expect(screen.getAllByRole("option")).toHaveLength(OPTIONS.length);
+    await waitFor(() => expect(screen.getAllByRole("option")).toHaveLength(1));
+  });
+
   it("matches a filterText term that is not part of the visible label", async () => {
     const { user } = installerRender(<TestForm />);
     await user.click(combobox());

@@ -23,7 +23,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import a11yStyles from "@patternfly/react-styles/css/utilities/Accessibility/accessibility";
-import { last } from "radashi";
 import type { TranslatedString } from "~/i18n";
 
 /**
@@ -163,7 +162,7 @@ function AnnouncerProvider({ children }: React.PropsWithChildren) {
     [dropPending],
   );
 
-  const target = last(targets) ?? document.body;
+  const target = targets.at(-1) ?? document.body;
 
   return (
     <AnnouncerContext value={announce}>

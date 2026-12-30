@@ -167,7 +167,10 @@ function convert(
     return config;
   }
 
-  const [newPartitions, existingPartitions] = fork(device.partitions, configModel.volume.isNew);
+  const [newPartitions, existingPartitions] = fork(
+    device.partitions || [],
+    configModel.volume.isNew,
+  );
   const reusedPartitions = existingPartitions.filter(configModel.volume.isReused);
   const keepEntry =
     configModel.boot.hasExplicitDevice(config, device.name) || reusedPartitions.length;

@@ -21,7 +21,6 @@
  */
 
 import React, { useId, useState } from "react";
-import { first } from "radashi";
 import { sprintf } from "sprintf-js";
 import {
   ButtonProps,
@@ -290,7 +289,7 @@ export default function DeviceSelectorModal({
   const shownTabs = TAB_KEYS.filter((key) => tabs.includes(key));
   const tabLists: Record<TabKey, Storage.Device[]> = { disks, mdRaids, volumeGroups };
   const shownDevices = shownTabs.flatMap((key) => tabLists[key]);
-  const initialDevice = previousDevice ?? first(shownDevices);
+  const initialDevice = previousDevice ?? shownDevices[0];
   const [selectedDevices, setSelectedDevices] = useState<Storage.Device[]>(
     initialDevice ? [initialDevice] : [],
   );
@@ -311,7 +310,7 @@ export default function DeviceSelectorModal({
   const onTabClick = (_, tabKey: TabKey) => {
     setActiveTab(tabKey);
     if (autoSelectOnTabChange) {
-      const device = first(tabLists[tabKey]);
+      const device = tabLists[tabKey][0];
       setSelectedDevices(device ? [device] : []);
     }
   };
