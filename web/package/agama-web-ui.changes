@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 30 10:34:48 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Update web dependencies to their latest versions, except some
+  majors that need their own migration
+  (gh#agama-project/agama#4467).
+
+-------------------------------------------------------------------
 Tue Dec 29 08:45:47 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Let screen readers know the value of a dropdown, not only its
