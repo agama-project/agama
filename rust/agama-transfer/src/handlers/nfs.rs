@@ -59,10 +59,16 @@ where
     F: FnMut(&str) -> TransferResult<()>,
 {
     let mut result = Ok(());
-    for option in options {
+    for (i, option) in options.iter().enumerate() {
         result = attempt(option);
-        if !matches!(result, Err(Error::FileSystemMount(_))) {
-            break;
+        match &result {
+            Err(error @ Error::FileSystemMount { .. }) => {
+                if i + 1 < options.len() {
+                    // Do not lose the reason of the failure if the next attempt works.
+                    eprintln!("{error}; trying again with different mount options");
+                }
+            }
+            _ => break,
         }
     }
     result
@@ -156,7 +162,10 @@ mod tests {
     }
 
     fn mount_failure() -> TransferResult<()> {
-        Err(Error::FileSystemMount("server:/exports".to_string()))
+        Err(Error::FileSystemMount {
+            file_system: "server:/exports".to_string(),
+            message: "access denied".to_string(),
+        })
     }
 
     #[test]
@@ -192,7 +201,7 @@ mod tests {
             tried += 1;
             mount_failure()
         });
-        assert!(matches!(result, Err(Error::FileSystemMount(_))));
+        assert!(matches!(result, Err(Error::FileSystemMount { .. })));
         assert_eq!(tried, 2);
     }
 

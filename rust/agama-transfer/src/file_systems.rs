@@ -21,7 +21,7 @@
 /// Module to search for file systems.
 use std::fmt;
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Command, Output};
 
 use regex::Regex;
 
@@ -165,7 +165,10 @@ impl FileSystem {
             .arg(mount_point)
             .output()?;
         if !output.status.success() {
-            return Err(Error::FileSystemMount(self.source.to_string()));
+            return Err(Error::FileSystemMount {
+                file_system: self.source.to_string(),
+                message: error_message(&output),
+            });
         }
         Ok(())
     }
@@ -176,10 +179,18 @@ impl FileSystem {
             .arg(mount_point.display().to_string())
             .output()?;
         if !output.status.success() {
-            return Err(Error::FileSystemUmount(self.source.to_string()));
+            return Err(Error::FileSystemUmount {
+                file_system: self.source.to_string(),
+                message: error_message(&output),
+            });
         }
         Ok(())
     }
+}
+
+/// Returns the error message that a command wrote to the standard error.
+fn error_message(output: &Output) -> String {
+    String::from_utf8_lossy(&output.stderr).trim().to_string()
 }
 
 /// Creates a unique temporary directory to be used as a mount point.

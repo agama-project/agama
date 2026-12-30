@@ -65,12 +65,18 @@ pub enum Error {
     FileNotFound(String),
     #[error("IO error: {0}")]
     IO(#[from] std::io::Error),
-    #[error("Could not mount the file system {0}")]
-    FileSystemMount(String),
+    #[error("Could not mount the file system {file_system}{}", details(.message))]
+    FileSystemMount {
+        file_system: String,
+        message: String,
+    },
     #[error("Missing file path '{0}'")]
     MissingPath(Url),
-    #[error("Could not unmount the file system {0}")]
-    FileSystemUmount(String),
+    #[error("Could not unmount the file system {file_system}{}", details(.message))]
+    FileSystemUmount {
+        file_system: String,
+        message: String,
+    },
     #[error("Missing host '{0}'")]
     MissingHost(Url),
     #[error("Missing device '{0}'")]
@@ -78,6 +84,15 @@ pub enum Error {
     #[error("Missing file system label '{0}'")]
     MissingLabel(Url),
 }
+/// Formats the message reported by an external command (e.g., `mount`) to append it to an error.
+fn details(message: &str) -> String {
+    if message.is_empty() {
+        String::new()
+    } else {
+        format!(": {message}")
+    }
+}
+
 pub type TransferResult<T> = Result<T, Error>;
 
 /// File transfer API
@@ -98,5 +113,43 @@ impl Transfer {
             "nfs" => NfsHandler::default().get(url, out_fd),
             _ => GenericHandler::default().get(url, out_fd, insecure),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Error;
+
+    #[test]
+    fn test_mount_error_includes_the_details() {
+        let error = Error::FileSystemMount {
+            file_system: "server:/exports".to_string(),
+            message: "access denied".to_string(),
+        };
+        assert_eq!(
+            error.to_string(),
+            "Could not mount the file system server:/exports: access denied"
+        );
+
+        let error = Error::FileSystemMount {
+            file_system: "server:/exports".to_string(),
+            message: "".to_string(),
+        };
+        assert_eq!(
+            error.to_string(),
+            "Could not mount the file system server:/exports"
+        );
+    }
+
+    #[test]
+    fn test_umount_error_includes_the_details() {
+        let error = Error::FileSystemUmount {
+            file_system: "server:/exports".to_string(),
+            message: "target is busy".to_string(),
+        };
+        assert_eq!(
+            error.to_string(),
+            "Could not unmount the file system server:/exports: target is busy"
+        );
     }
 }
