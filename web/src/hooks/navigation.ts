@@ -22,15 +22,6 @@
 
 import { useNavigate } from "react-router";
 
-// The DOM types of TypeScript 5 do not cover the Navigation API: only the part
-// read here, optional because not every browser has it. TypeScript 6 includes
-// it and rejects this declaration, so it goes away with that upgrade.
-declare global {
-  interface Window {
-    navigation?: { currentEntry: { index: number } | null };
-  }
-}
-
 /**
  * Whether the current history entry has an earlier one in the same tab that
  * belongs to the installer.
@@ -43,6 +34,7 @@ declare global {
  * @see https://developer.mozilla.org/docs/Web/API/Navigation_API
  */
 export function hasEarlierEntry(): boolean {
+  // Not every browser has the Navigation API, although the types say so.
   return (window.navigation?.currentEntry?.index ?? 0) > 0;
 }
 
