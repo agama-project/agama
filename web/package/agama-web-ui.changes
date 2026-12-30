@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 30 13:12:11 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Drop Babel from the build, which makes the web UI smaller and
+  its package need fewer dependencies (gh#agama-project/agama#4472).
+
+-------------------------------------------------------------------
 Wed Dec 30 11:49:49 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Update TypeScript to version 6 (gh#agama-project/agama#4471).
