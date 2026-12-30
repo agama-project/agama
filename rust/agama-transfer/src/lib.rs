@@ -69,6 +69,8 @@ pub enum Error {
     FileSystemMount(String),
     #[error("Missing file path '{0}'")]
     MissingPath(Url),
+    #[error("Could not unmount the file system {0}")]
+    FileSystemUmount(String),
     #[error("Missing device '{0}'")]
     MissingDevice(Url),
     #[error("Missing file system label '{0}'")]

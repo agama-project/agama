@@ -60,7 +60,7 @@ impl FileFinder {
         file_name: &str,
         writer: &mut impl Write,
     ) -> TransferResult<()> {
-        eprintln!("Searching {} in {}", file_name, file_system.block_device);
+        eprintln!("Searching {} in {}", file_name, file_system.source);
 
         file_system.ensure_mounted(|mount_point: &Path| {
             let file_name = file_name.strip_prefix("/").unwrap_or(file_name);
@@ -71,8 +71,37 @@ impl FileFinder {
 
     /// Reads and write the file content to the given writer.
     fn copy_file<P: AsRef<Path>>(source: P, out_fd: &mut impl Write) -> TransferResult<()> {
-        let mut reader = std::fs::File::open(source)?;
+        let source = source.as_ref();
+        let mut reader = std::fs::File::open(source).map_err(|e| match e.kind() {
+            std::io::ErrorKind::NotFound => Error::FileNotFound(source.display().to_string()),
+            _ => Error::IO(e),
+        })?;
         std::io::copy(&mut reader, out_fd)?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_copy_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("file");
+        std::fs::write(&path, b"content").unwrap();
+
+        let mut out = Vec::new();
+        FileFinder::copy_file(&path, &mut out).unwrap();
+        assert_eq!(out, b"content");
+    }
+
+    #[test]
+    fn test_copy_file_missing() {
+        let dir = tempfile::tempdir().unwrap();
+
+        let mut out = Vec::new();
+        let result = FileFinder::copy_file(dir.path().join("missing"), &mut out);
+        assert!(matches!(result, Err(Error::FileNotFound(_))));
     }
 }
