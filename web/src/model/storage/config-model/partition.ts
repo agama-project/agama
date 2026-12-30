@@ -64,10 +64,11 @@ function add(
     device.spacePolicy = null;
 
   const partition = create(data);
-  const partitionIndex = indexByName(device, partition.name);
+  const partitions = device.partitions || [];
+  const partitionIndex = partition.name ? indexByName(device, partition.name) : -1;
 
-  if (partitionIndex === -1) device.partitions.push(partition);
-  else device.partitions[partitionIndex] = partition;
+  device.partitions =
+    partitionIndex === -1 ? [...partitions, partition] : partitions.with(partitionIndex, partition);
 
   return config;
 }

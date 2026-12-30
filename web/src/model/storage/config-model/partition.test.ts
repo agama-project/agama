@@ -109,3 +109,12 @@ describe("remove", () => {
     expect(result.drives[0].partitions).toEqual(config.drives[0].partitions);
   });
 });
+
+describe("add", () => {
+  it("adds the first partition of a device without partitions", () => {
+    const config: ConfigModel.Config = { drives: [{ name: "/dev/vda" }] };
+
+    const result = partition.add(config, "drives", 0, { mountPath: "/" });
+    expect(result.drives[0].partitions).toEqual([expect.objectContaining({ mountPath: "/" })]);
+  });
+});
