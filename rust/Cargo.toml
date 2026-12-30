@@ -25,9 +25,6 @@ members = [
     "agama-transfer",
     "agama-utils",
     "agama-users",
-#   suse connect members below are build only if agama-software require it to avoid build on 32-bit arch
-#   "suseconnect-agama",
-#   "suseconnect-agama/suseconnect-agama-sys",
     "xtask",
     "zypp-agama",
     "zypp-agama/zypp-agama-sys"
@@ -91,7 +88,6 @@ serde_json = { version = "1.0.145", features = ["raw_value"] }
 serde_with = { version = "3.16.1" }
 serde_yaml = { version = "0.9.34" }
 strum = { version = "0.27.2", features = ["derive"] }
-suseconnect-agama = { path = "suseconnect-agama" }
 tempfile = { version = "3.27.0" }
 test-context = { version = "0.4.1" }
 thiserror = { version = "2.0.18" }
