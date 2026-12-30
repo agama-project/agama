@@ -69,4 +69,18 @@ describe("convertToPartitionable", () => {
 
     expect(volumeGroup.convertToPartitionable(config, "system")).toEqual(config);
   });
+  it("names a new entry for the target device after the device", () => {
+    const config: ConfigModel.Config = {
+      drives: [],
+      volumeGroups: [{ vgName: "system", targetDevices: ["/dev/vdb"], logicalVolumes }],
+    };
+
+    const result = volumeGroup.convertToPartitionable(config, "system");
+    expect(result.drives).toEqual([
+      expect.objectContaining({
+        name: "/dev/vdb",
+        partitions: [expect.objectContaining({ mountPath: "/" })],
+      }),
+    ]);
+  });
 });

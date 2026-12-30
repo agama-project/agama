@@ -174,7 +174,7 @@ function convertToPartitionable(
     .find((d) => d.name === targetDevice);
 
   if (!targetDeviceConfig) {
-    targetDeviceConfig ||= { name: targetName };
+    targetDeviceConfig = { name: targetDevice };
     config[targetCollection || "drives"].push(targetDeviceConfig);
   }
 
