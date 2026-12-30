@@ -34,7 +34,8 @@ import { useNavigate } from "react-router";
  * @see https://developer.mozilla.org/docs/Web/API/Navigation_API
  */
 export function hasEarlierEntry(): boolean {
-  // Not every browser has the Navigation API, although the types say so.
+  // Keep the `?.` after `navigation`: the types say it always exists, but not
+  // every browser has the Navigation API.
   return (window.navigation?.currentEntry?.index ?? 0) > 0;
 }
 
