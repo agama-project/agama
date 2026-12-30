@@ -95,12 +95,12 @@ function usedMountPaths(device: Device): string[] {
 }
 
 function isUsed(config: ConfigModel.Config, deviceName: string): boolean {
-  const device = all(config).find((d) => d.name === deviceName);
+  const device = findByName(config, deviceName);
 
   return (
     configModel.boot.hasExplicitDevice(config, deviceName) ||
     configModel.isTargetDevice(config, deviceName) ||
-    usedMountPaths(device).length > 0
+    (device !== null && usedMountPaths(device).length > 0)
   );
 }
 

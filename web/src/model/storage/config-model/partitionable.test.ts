@@ -46,3 +46,10 @@ describe("convertToDrive", () => {
     expect(result.drives).toEqual([{ name: "/dev/sdb", partitions: [] }]);
   });
 });
+
+describe("isUsed", () => {
+  it("returns false for a device that is not in the config", () => {
+    const config: ConfigModel.Config = { drives: [{ name: "/dev/vda", mountPath: "/" }] };
+    expect(configModel.partitionable.isUsed(config, "/dev/vdb")).toBe(false);
+  });
+});
