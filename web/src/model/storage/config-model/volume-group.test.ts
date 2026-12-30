@@ -92,3 +92,12 @@ describe("convertToPartitionable", () => {
     expect(result.mdRaids).toEqual([expect.objectContaining({ name: "/dev/md0" })]);
   });
 });
+
+describe("add", () => {
+  it("adds a volume group without target devices when moving content", () => {
+    const config: ConfigModel.Config = { drives: [{ name: "/dev/vda" }] };
+
+    const result = volumeGroup.add(config, { vgName: "data" }, true);
+    expect(result.volumeGroups).toEqual([expect.objectContaining({ vgName: "data" })]);
+  });
+});

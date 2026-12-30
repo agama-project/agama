@@ -86,14 +86,15 @@ function add(
   moveContent: boolean,
 ): ConfigModel.Config {
   config = configModel.clone(config);
-  adjustSpacePolicies(config, data.targetDevices || []);
+  const targetDevices = data.targetDevices || [];
+  adjustSpacePolicies(config, targetDevices);
 
   const volumeGroup = create(data);
 
   if (moveContent) {
     configModel.partitionable
       .all(config)
-      .filter((d) => data.targetDevices.includes(d.name))
+      .filter((d) => targetDevices.includes(d.name))
       .forEach((d) => configModel.partitionable.convertPartitionsToLogicalVolumes(d, volumeGroup));
   }
 
