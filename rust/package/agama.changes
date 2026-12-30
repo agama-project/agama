@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:04:26 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Add support for nfs:// URLs in "agama download" and in the other
+  places where a URL can be used, like YaST did. Add nfs-client
+  as a dependency. Mount the file systems used by the transfers
+  in unique temporary directories (jsc#PED-16097).
+
+-------------------------------------------------------------------
 Mon Dec 28 10:53:33 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
 
 - Replace TryFrom<&str> implementations with FromStr to
