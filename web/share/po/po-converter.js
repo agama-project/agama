@@ -7,6 +7,7 @@
 // https://github.com/cockpit-project/cockpit/blob/main/pkg/lib/cockpit-po-plugin.js
 //
 // Usage:
+//   (cd web/share/po && npm ci)
 //   cd web/src/po
 //   SRCDIR=../../../../agama-weblate/web ../../share/po/po-converter.js
 
