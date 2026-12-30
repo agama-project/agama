@@ -57,7 +57,7 @@ function add(
   config = configModel.clone(config);
   const device = configModel.partitionable.find(config, collection, index);
 
-  if (device === undefined) return config;
+  if (!device) return config;
 
   // Reset the spacePolicy to the default value if the device goes from unused to used
   if (!configModel.partitionable.isUsed(config, device.name) && device.spacePolicy === "keep")
@@ -82,7 +82,7 @@ function edit(
   config = configModel.clone(config);
   const device = configModel.partitionable.find(config, collection, index);
 
-  if (device === undefined) return config;
+  if (!device) return config;
 
   const partitionIndex = indexByPath(device, mountPath);
   if (partitionIndex === -1) return config;
@@ -111,7 +111,7 @@ function remove(
   config = configModel.clone(config);
   const device = configModel.partitionable.find(config, collection, index);
 
-  if (device === undefined) return config;
+  if (!device) return config;
 
   const partitionIndex = indexByPath(device, mountPath);
   device.partitions.splice(partitionIndex, 1);

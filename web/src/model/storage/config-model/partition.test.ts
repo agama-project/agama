@@ -74,3 +74,19 @@ describe("edit", () => {
     });
   });
 });
+
+describe("when the device is not in the config", () => {
+  const config: ConfigModel.Config = { drives: [{ name: "/dev/vda", partitions: [] }] };
+
+  it("add leaves the config unchanged", () => {
+    expect(partition.add(config, "drives", 1, { mountPath: "/" })).toEqual(config);
+  });
+
+  it("edit leaves the config unchanged", () => {
+    expect(partition.edit(config, "drives", 1, "/", { mountPath: "/home" })).toEqual(config);
+  });
+
+  it("remove leaves the config unchanged", () => {
+    expect(partition.remove(config, "drives", 1, "/")).toEqual(config);
+  });
+});
