@@ -212,8 +212,6 @@ module.exports = {
             options: {
               sourceMap: development,
               sassOptions: {
-                includePaths: ["node_modules"],
-                outputStyle: production ? "compressed" : undefined,
                 // Never emit a @charset or a byte-order mark. Compressed output
                 // marks a non-ASCII stylesheet with a BOM, and the extracted
                 // stylesheets are concatenated into a single file, so that BOM
