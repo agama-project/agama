@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:49:49 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Update TypeScript to version 6 (gh#agama-project/agama#4471).
+
+-------------------------------------------------------------------
 Wed Dec 30 10:48:35 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Remove dependencies used only by the PO converter, which already
