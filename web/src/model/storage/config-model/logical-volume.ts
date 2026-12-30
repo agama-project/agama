@@ -47,7 +47,9 @@ function add(
 ): ConfigModel.Config {
   config = configModel.clone(config);
 
-  const volumeGroup = config.volumeGroups[vgIndex];
+  const volumeGroup = configModel.volumeGroup.find(config, vgIndex);
+  if (!volumeGroup) return config;
+
   const logicalVolume = create(data);
 
   volumeGroup.logicalVolumes ||= [];
@@ -64,7 +66,8 @@ function edit(
 ): ConfigModel.Config {
   config = configModel.clone(config);
 
-  const volumeGroup = config.volumeGroups[vgIndex];
+  const volumeGroup = configModel.volumeGroup.find(config, vgIndex);
+  if (!volumeGroup) return config;
 
   const lvIndex = findIndex(volumeGroup, lvMountPath);
   if (lvIndex === -1) return config;

@@ -77,3 +77,15 @@ describe("edit", () => {
     });
   });
 });
+
+describe("when the volume group is not in the config", () => {
+  const config: ConfigModel.Config = { volumeGroups: [{ vgName: "system" }] };
+
+  it("add leaves the config unchanged", () => {
+    expect(logicalVolume.add(config, 1, { mountPath: "/" })).toEqual(config);
+  });
+
+  it("edit leaves the config unchanged", () => {
+    expect(logicalVolume.edit(config, 1, "/", { mountPath: "/home" })).toEqual(config);
+  });
+});
