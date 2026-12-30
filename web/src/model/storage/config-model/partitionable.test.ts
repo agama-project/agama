@@ -46,3 +46,23 @@ describe("convertToDrive", () => {
     expect(result.drives).toEqual([{ name: "/dev/sdb", partitions: [] }]);
   });
 });
+
+describe("isUsed", () => {
+  it("returns false for a device that is not in the config", () => {
+    const config: ConfigModel.Config = { drives: [{ name: "/dev/vda", mountPath: "/" }] };
+    expect(configModel.partitionable.isUsed(config, "/dev/vdb")).toBe(false);
+  });
+});
+
+describe("convertToMdRaid", () => {
+  it("creates the collection of RAIDs if the config has none", () => {
+    const config: ConfigModel.Config = {
+      drives: [{ name: "/dev/vda", mountPath: "/", filesystem: { default: true } }],
+    };
+
+    const result = configModel.partitionable.convertToMdRaid(config, "/dev/vda", {
+      name: "/dev/md0",
+    });
+    expect(result.mdRaids).toEqual([expect.objectContaining({ name: "/dev/md0", mountPath: "/" })]);
+  });
+});

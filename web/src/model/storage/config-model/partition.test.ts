@@ -74,3 +74,47 @@ describe("edit", () => {
     });
   });
 });
+
+describe("when the device is not in the config", () => {
+  const config: ConfigModel.Config = { drives: [{ name: "/dev/vda", partitions: [] }] };
+
+  it("add leaves the config unchanged", () => {
+    expect(partition.add(config, "drives", 1, { mountPath: "/" })).toEqual(config);
+  });
+
+  it("edit leaves the config unchanged", () => {
+    expect(partition.edit(config, "drives", 1, "/", { mountPath: "/home" })).toEqual(config);
+  });
+
+  it("remove leaves the config unchanged", () => {
+    expect(partition.remove(config, "drives", 1, "/")).toEqual(config);
+  });
+});
+
+describe("remove", () => {
+  it("leaves the partitions unchanged if none has the given mount path", () => {
+    const config: ConfigModel.Config = {
+      drives: [
+        {
+          name: "/dev/vda",
+          partitions: [
+            { mountPath: "/", filesystem: { default: true } },
+            { mountPath: "/home", filesystem: { default: true } },
+          ],
+        },
+      ],
+    };
+
+    const result = partition.remove(config, "drives", 0, "/var");
+    expect(result.drives[0].partitions).toEqual(config.drives[0].partitions);
+  });
+});
+
+describe("add", () => {
+  it("adds the first partition of a device without partitions", () => {
+    const config: ConfigModel.Config = { drives: [{ name: "/dev/vda" }] };
+
+    const result = partition.add(config, "drives", 0, { mountPath: "/" });
+    expect(result.drives[0].partitions).toEqual([expect.objectContaining({ mountPath: "/" })]);
+  });
+});

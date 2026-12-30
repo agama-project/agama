@@ -60,3 +60,44 @@ describe("filterReusedLogicalVolumes", () => {
     expect(volumeGroup.filterReusedLogicalVolumes(vg)).toEqual([]);
   });
 });
+
+describe("convertToPartitionable", () => {
+  const logicalVolumes = [{ lvName: "root", mountPath: "/", filesystem: { default: true } }];
+
+  it("leaves the config unchanged if the volume group has no target devices", () => {
+    const config: ConfigModel.Config = { volumeGroups: [{ vgName: "system", logicalVolumes }] };
+
+    expect(volumeGroup.convertToPartitionable(config, "system")).toEqual(config);
+  });
+  it("names a new entry for the target device after the device", () => {
+    const config: ConfigModel.Config = {
+      drives: [],
+      volumeGroups: [{ vgName: "system", targetDevices: ["/dev/vdb"], logicalVolumes }],
+    };
+
+    const result = volumeGroup.convertToPartitionable(config, "system");
+    expect(result.drives).toEqual([
+      expect.objectContaining({
+        name: "/dev/vdb",
+        partitions: [expect.objectContaining({ mountPath: "/" })],
+      }),
+    ]);
+  });
+  it("creates the collection of the target device if the config has none", () => {
+    const config: ConfigModel.Config = {
+      volumeGroups: [{ vgName: "system", targetDevices: ["/dev/vdb"], logicalVolumes }],
+    };
+
+    const result = volumeGroup.convertToMdRaid(config, "system", "/dev/md0");
+    expect(result.mdRaids).toEqual([expect.objectContaining({ name: "/dev/md0" })]);
+  });
+});
+
+describe("add", () => {
+  it("adds a volume group without target devices when moving content", () => {
+    const config: ConfigModel.Config = { drives: [{ name: "/dev/vda" }] };
+
+    const result = volumeGroup.add(config, { vgName: "data" }, true);
+    expect(result.volumeGroups).toEqual([expect.objectContaining({ vgName: "data" })]);
+  });
+});
