@@ -166,7 +166,7 @@ function convertToPartitionable(
   const index = (config.volumeGroups || []).findIndex((v) => v.vgName === vgName);
   if (index === -1) return config;
 
-  const targetDevice = targetName || config.volumeGroups[index].targetDevices[0];
+  const targetDevice = targetName || config.volumeGroups[index].targetDevices?.[0];
   if (!targetDevice) return config;
 
   let targetDeviceConfig = configModel.partitionable

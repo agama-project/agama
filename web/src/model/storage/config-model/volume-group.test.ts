@@ -60,3 +60,13 @@ describe("filterReusedLogicalVolumes", () => {
     expect(volumeGroup.filterReusedLogicalVolumes(vg)).toEqual([]);
   });
 });
+
+describe("convertToPartitionable", () => {
+  const logicalVolumes = [{ lvName: "root", mountPath: "/", filesystem: { default: true } }];
+
+  it("leaves the config unchanged if the volume group has no target devices", () => {
+    const config: ConfigModel.Config = { volumeGroups: [{ vgName: "system", logicalVolumes }] };
+
+    expect(volumeGroup.convertToPartitionable(config, "system")).toEqual(config);
+  });
+});
