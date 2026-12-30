@@ -6,10 +6,14 @@
 // Inspired by the Cockpit Webpack plugin
 // https://github.com/cockpit-project/cockpit/blob/main/pkg/lib/cockpit-po-plugin.js
 //
-// Usage:
+// Usage, from the root of the repository. The parentheses run each command in a
+// subshell, so there is no need to go back to the root after the "cd":
+//
+//   # install the libraries needed by this script
 //   (cd web/share/po && npm ci)
-//   cd web/src/po
-//   SRCDIR=../../../../agama-weblate/web ../../share/po/po-converter.js
+//
+//   # convert the files
+//   (cd web/src/po && SRCDIR=../../../../agama-weblate/web ../../share/po/po-converter.js)
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 
