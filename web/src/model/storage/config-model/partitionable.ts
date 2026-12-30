@@ -155,6 +155,7 @@ function convert(
       target.filesystem = device.filesystem;
       target.spacePolicy = "keep";
     } else {
+      config[collection] ||= [];
       config[collection].push({
         name,
         mountPath: device.mountPath,
@@ -185,6 +186,7 @@ function convert(
     target.partitions ||= [];
     target.partitions = [...target.partitions, ...newPartitions];
   } else {
+    config[collection] ||= [];
     config[collection].push({
       name,
       partitions: newPartitions,
