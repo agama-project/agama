@@ -1,3 +1,7 @@
+/**
+ * @jest-environment-options {"url": "http://example.com"}
+ */
+
 /*
  * Copyright (c) [2022-2026] SUSE LLC
  *
@@ -177,10 +181,10 @@ describe("localConnection", () => {
   });
 
   it("uses window.location when no argument is provided", () => {
-    // jsdom serves the tests from http://localhost and does not allow
-    // replacing window.location
-    expect(window.location.hostname).toBe("localhost");
-    expect(localConnection()).toBe(true);
+    // The address is set at the top of this file, because jsdom does not
+    // allow replacing window.location
+    expect(window.location.hostname).toBe("example.com");
+    expect(localConnection()).toBe(false);
   });
 
   it("returns true for 'localhost' hostname", () => {
