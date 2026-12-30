@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:23:10 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Keep the text of each overview section right under its title
+  (gh#agama-project/agama#4470).
+
+-------------------------------------------------------------------
 Wed Dec 30 10:48:35 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Remove dependencies used only by the PO converter, which already

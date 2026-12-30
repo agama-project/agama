@@ -117,6 +117,9 @@ svg[data-icon-name] {
   grid-template-columns: auto 1fr;
   column-gap: var(--pf-t--global--spacer--xs);
   align-items: center;
+  // A summary is as tall as the one beside it: leave the spare room at the
+  // bottom instead of between the title and the text.
+  align-content: start;
 }
 
 .agm-summary__body {
