@@ -173,12 +173,6 @@ module.exports = {
         exclude: /node_modules/,
         use: [
           {
-            loader: "babel-loader",
-            options: {
-              plugins: [development && require.resolve("react-refresh/babel")].filter(Boolean),
-            },
-          },
-          {
             loader: require.resolve("ts-loader"),
             options: {
               getCustomTransformers: () => ({
@@ -241,7 +235,7 @@ module.exports = {
         test: /\.svg$/i,
         issuer: /\.(j|t)sx?$/,
         resourceQuery: /component/, // *.svg?component
-        use: ["@svgr/webpack"],
+        loader: path.resolve(__dirname, "loaders/svg-component-loader.js"),
       },
     ],
   },
