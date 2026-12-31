@@ -42,8 +42,8 @@ impl NfsHandler {
         let finder = FileFinder::default();
 
         retry_on_mount_failure(&MOUNT_OPTIONS, |options| {
-            let file_system =
-                FileSystem::nfs(&location.host, &location.directory).with_mount_options(options);
+            let file_system = FileSystem::nfs(&location.host, &location.directory)
+                .with_mount_options(&location.mount_options(options));
             finder.copy_from_file_system(&file_system, &location.file_name, out_fd)
         })
     }
@@ -81,12 +81,13 @@ where
 #[derive(Debug, PartialEq)]
 struct NfsLocation {
     host: String,
+    port: Option<u16>,
     directory: String,
     file_name: String,
 }
 
 impl NfsLocation {
-    /// Extracts the host, the exported directory and the file name from the URL.
+    /// Extracts the host, the port, the exported directory and the file name from the URL.
     ///
     /// The directory is the one that gets mounted. The file name is the last component of the path.
     fn from_url(url: &Url) -> TransferResult<Self> {
@@ -106,9 +107,20 @@ impl NfsLocation {
         let directory = if directory.is_empty() { "/" } else { directory };
         Ok(Self {
             host: host.to_string(),
+            port: url.port(),
             directory: directory.to_string(),
             file_name: file_name.to_string(),
         })
+    }
+
+    /// Returns the mount options for the connection to the server.
+    ///
+    /// * `options`: base mount options. The port is added if the URL specified it.
+    fn mount_options(&self, options: &str) -> String {
+        match self.port {
+            Some(port) => format!("{options},port={port}"),
+            None => options.to_string(),
+        }
     }
 }
 
@@ -126,6 +138,31 @@ mod tests {
         assert_eq!(location.host, "server.example.net");
         assert_eq!(location.directory, "/exports/profiles");
         assert_eq!(location.file_name, "autoinst.json");
+    }
+
+    #[test]
+    fn test_location_port() {
+        let with_port = location("nfs://server:2050/exports/autoinst.json").unwrap();
+        assert_eq!(with_port.host, "server");
+        assert_eq!(with_port.port, Some(2050));
+        assert_eq!(
+            with_port.mount_options("noatime,nolock"),
+            "noatime,nolock,port=2050"
+        );
+
+        let without_port = location("nfs://server/exports/autoinst.json").unwrap();
+        assert_eq!(without_port.port, None);
+        assert_eq!(
+            without_port.mount_options("noatime,nolock"),
+            "noatime,nolock"
+        );
+    }
+
+    #[test]
+    fn test_location_ipv6_port() {
+        let location = location("nfs://[2001:db8::1]:2050/exports/autoinst.json").unwrap();
+        assert_eq!(location.host, "[2001:db8::1]");
+        assert_eq!(location.port, Some(2050));
     }
 
     #[test]
