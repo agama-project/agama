@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Dec 31 16:34:56 UTC 2026 - Aaryan Pawar <pawararyan989@gmail.com>
+
+- Move the form to configure an LVM volume group to the new form
+  stack. The disks are chosen from a list, or from a dialog showing
+  their details (gh#agama-project/agama#4166).
+- Check the name of an LVM volume group against what LVM accepts
+  (gh#agama-project/agama#2652).
+
+-------------------------------------------------------------------
 Wed Dec 30 13:12:11 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Drop Babel from the build, which makes the web UI smaller and
