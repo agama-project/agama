@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 31 14:15:04 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Adapt code base to ruby4.1 (bsc#1291313)
+- drop rubygem-eventmachine dependency as its upstream looks quite
+  dead and our usage shrink to minimal usage that can be
+  straighforward replaced
+
+-------------------------------------------------------------------
 Tue Dec 15 16:56:53 UTC 2026 - Michal Filka <mfilka@suse.com>
 
 - Version 26
