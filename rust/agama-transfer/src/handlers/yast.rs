@@ -22,7 +22,11 @@ use std::io::Write;
 
 use url::Url;
 
-use crate::{file_finder::FileFinder, file_systems::FileSystemsList, Error, TransferResult};
+use crate::{
+    file_finder::{file_not_found, FileFinder},
+    file_systems::FileSystemsList,
+    Error, TransferResult,
+};
 
 /// Handler for the cd:, dvd: and hd: schemes
 ///
@@ -119,12 +123,14 @@ impl DeviceHandler {
         let mut path = full_path.to_string();
         let mut dev = "".to_string();
         let finder = FileFinder::default();
+        let mut searched = vec![];
 
         while let Some((device_name, file_name)) = path.split_once('/') {
             dev = format!("{}/{}", dev, device_name)
                 .trim_start_matches('/')
                 .to_string();
             if let Some(file_system) = file_systems.find_by_name(&dev) {
+                searched.push(file_system);
                 if finder
                     .copy_from_file_system(file_system, file_name, out_fd)
                     .is_ok()
@@ -134,7 +140,7 @@ impl DeviceHandler {
             }
             path = file_name.to_string();
         }
-        Err(Error::FileNotFound(full_path.to_string()))
+        Err(file_not_found(searched, full_path))
     }
 
     /// Try to search in all devices.
