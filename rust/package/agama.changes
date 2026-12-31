@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec 31 10:10:56 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Replace the unmaintained pam and pam-sys crates with nonstick
+  for the PAM authentication. It does not need libclang or the PAM
+  development headers at build time and fixes CVE-2025-5791 without
+  relying on a pinned git revision.
+- Update the Rust dependencies to their latest compatible versions
+  and drop suseconnect-agama from the main Cargo.toml.
+
+-------------------------------------------------------------------
 Wed Dec 30 11:04:26 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
 
 - Add support for nfs:// URLs in "agama download" and in the other
