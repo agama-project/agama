@@ -31,7 +31,9 @@ describe Agama::DBus::ServiceRunner do
 
   let(:storage) { instance_double(Agama::Storage::Manager) }
   let(:bus) { instance_double(Agama::DBus::Bus) }
-  let(:service) { instance_double(Agama::DBus::StorageService, start: nil, bus: bus, tear_down: nil) }
+  let(:service) do
+    instance_double(Agama::DBus::StorageService, start: nil, bus: bus, tear_down: nil)
+  end
   let(:main_loop) { instance_double(::DBus::Main, run: nil, quit: nil) }
 
   before do
