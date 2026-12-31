@@ -61,8 +61,13 @@ pub enum Error {
     CurlTransferError(String, #[source] curl::Error),
     #[error("Could not parse the URL {0}")]
     ParseError(String, #[source] url::ParseError),
-    #[error("File not found '{0}'")]
-    FileNotFound(String),
+    /// The file was not found. `sources` are the places where it was searched for (e.g.,
+    /// "/dev/sda1" or "server:/exports"), and `file_name` is the name of the file.
+    #[error("Could not find file '{file_name}' in {}", describe_sources(.sources))]
+    FileNotFound {
+        sources: Vec<String>,
+        file_name: String,
+    },
     #[error("IO error: {0}")]
     IO(#[from] std::io::Error),
     #[error("Could not mount the file system {file_system}{}", details(.message))]
@@ -91,6 +96,19 @@ fn details(message: &str) -> String {
     } else {
         format!(": {message}")
     }
+}
+
+/// Formats the places where a file was searched for to be used in an error message.
+fn describe_sources(sources: &[String]) -> String {
+    if sources.is_empty() {
+        return "any file system".to_string();
+    }
+
+    sources
+        .iter()
+        .map(|source| format!("'{source}'"))
+        .collect::<Vec<_>>()
+        .join(", ")
 }
 
 pub type TransferResult<T> = Result<T, Error>;

@@ -247,9 +247,12 @@ mod tests {
         let mut tried = 0;
         let result = retry_on_mount_failure(&["a", "b"], |_| {
             tried += 1;
-            Err(Error::FileNotFound("autoinst.json".to_string()))
+            Err(Error::FileNotFound {
+                sources: vec!["server:/exports".to_string()],
+                file_name: "autoinst.json".to_string(),
+            })
         });
-        assert!(matches!(result, Err(Error::FileNotFound(_))));
+        assert!(matches!(result, Err(Error::FileNotFound { .. })));
         assert_eq!(tried, 1);
     }
 }

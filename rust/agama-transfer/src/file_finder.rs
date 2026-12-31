@@ -41,12 +41,13 @@ impl FileFinder {
         file_name: &str,
         writer: &mut impl Write,
     ) -> TransferResult<()> {
-        for fs in file_systems.to_vec().iter() {
+        let file_systems = file_systems.to_vec();
+        for fs in file_systems.iter() {
             if self.copy_from_file_system(fs, file_name, writer).is_ok() {
                 return Ok(());
             }
         }
-        Err(Error::FileNotFound(file_name.to_string()))
+        Err(file_not_found(&file_systems, file_name))
     }
 
     /// Copies the file from the file system to the given writer.
@@ -65,19 +66,38 @@ impl FileFinder {
         file_system.ensure_mounted(|mount_point: &Path| {
             let file_name = file_name.strip_prefix("/").unwrap_or(file_name);
             let source = mount_point.join(file_name);
-            Self::copy_file(source, writer)
+            Self::copy_file(source, writer).map_err(|e| match e.kind() {
+                // Report the name of the file system and the file, not the temporary path.
+                std::io::ErrorKind::NotFound => {
+                    file_not_found(std::iter::once(file_system), file_name)
+                }
+                _ => Error::IO(e),
+            })
         })
     }
 
     /// Reads and write the file content to the given writer.
-    fn copy_file<P: AsRef<Path>>(source: P, out_fd: &mut impl Write) -> TransferResult<()> {
-        let source = source.as_ref();
-        let mut reader = std::fs::File::open(source).map_err(|e| match e.kind() {
-            std::io::ErrorKind::NotFound => Error::FileNotFound(source.display().to_string()),
-            _ => Error::IO(e),
-        })?;
+    fn copy_file<P: AsRef<Path>>(source: P, out_fd: &mut impl Write) -> std::io::Result<()> {
+        let mut reader = std::fs::File::open(source)?;
         std::io::copy(&mut reader, out_fd)?;
         Ok(())
+    }
+}
+
+/// Builds the error for a file that was not found in the given file systems.
+///
+/// * `file_systems`: file systems where the file was searched for.
+/// * `file_name`: name of the file, relative to the file systems.
+pub(crate) fn file_not_found<'a>(
+    file_systems: impl IntoIterator<Item = &'a FileSystem>,
+    file_name: &str,
+) -> Error {
+    Error::FileNotFound {
+        sources: file_systems
+            .into_iter()
+            .map(|fs| fs.source.to_string())
+            .collect(),
+        file_name: file_name.to_string(),
     }
 }
 
@@ -86,22 +106,55 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_copy_file() {
+    fn test_copy_from_file_system() {
         let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("file");
-        std::fs::write(&path, b"content").unwrap();
+        std::fs::write(dir.path().join("file"), b"content").unwrap();
+        let file_system = FileSystem {
+            mount_point: Some(dir.path().to_path_buf()),
+            ..FileSystem::device("sda1")
+        };
 
         let mut out = Vec::new();
-        FileFinder::copy_file(&path, &mut out).unwrap();
+        FileFinder::default()
+            .copy_from_file_system(&file_system, "/file", &mut out)
+            .unwrap();
         assert_eq!(out, b"content");
     }
 
     #[test]
-    fn test_copy_file_missing() {
+    fn test_copy_from_file_system_missing_file() {
         let dir = tempfile::tempdir().unwrap();
+        let file_system = FileSystem {
+            mount_point: Some(dir.path().to_path_buf()),
+            ..FileSystem::device("sda1")
+        };
 
         let mut out = Vec::new();
-        let result = FileFinder::copy_file(dir.path().join("missing"), &mut out);
-        assert!(matches!(result, Err(Error::FileNotFound(_))));
+        let result =
+            FileFinder::default().copy_from_file_system(&file_system, "/missing", &mut out);
+        let Err(error @ Error::FileNotFound { .. }) = result else {
+            panic!("expected Error::FileNotFound, got {result:?}");
+        };
+        // The temporary mount point must not be part of the message.
+        assert_eq!(
+            error.to_string(),
+            "Could not find file 'missing' in '/dev/sda1'"
+        );
+    }
+
+    #[test]
+    fn test_file_not_found() {
+        let file_systems = [
+            FileSystem::device("sda1"),
+            FileSystem::nfs("server", "/exports"),
+        ];
+        assert_eq!(
+            file_not_found(&file_systems, "file").to_string(),
+            "Could not find file 'file' in '/dev/sda1', 'server:/exports'"
+        );
+        assert_eq!(
+            file_not_found(&[] as &[FileSystem], "file").to_string(),
+            "Could not find file 'file' in any file system"
+        );
     }
 }
