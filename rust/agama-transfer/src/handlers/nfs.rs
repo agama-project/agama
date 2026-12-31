@@ -62,14 +62,11 @@ where
     F: FnMut(&str) -> TransferResult<()>,
 {
     let mut result = Ok(());
-    for (i, option) in options.iter().enumerate() {
+    for option in options {
         result = attempt(option);
         match &result {
             Err(error @ Error::FileSystemMount { .. }) => {
-                if i + 1 < options.len() {
-                    // Do not lose the reason of the failure if the next attempt works.
-                    eprintln!("{error}; trying again with different mount options");
-                }
+                eprintln!("{error}; trying again with different mount options");
             }
             _ => break,
         }
