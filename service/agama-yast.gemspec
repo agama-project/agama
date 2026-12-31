@@ -56,7 +56,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency "cfa", "~> 1.0.2"
   spec.add_dependency "cfa_grub2", "~> 2.0.0"
   spec.add_dependency "cheetah", "~> 1.0.0"
-  spec.add_dependency "eventmachine", "~> 1.2.7"
   spec.add_dependency "fast_gettext", "~> 2.3.0"
   spec.add_dependency "nokogiri", "~> 1.15"
   spec.add_dependency "rexml", "~> 3.2"

@@ -928,4 +928,4 @@ export default function MultiSelectField({
   );
 }
 
-export type { MultiSelectFieldProps, MultiSelectOption };
+export type { MultiSelectFieldProps };

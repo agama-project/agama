@@ -25,11 +25,14 @@ import {
   deviceBaseName,
   deviceLabel,
   deviceChildren,
+  formattedName,
   parseToBytes,
+  partitionIdLabel,
   splitSize,
   hasFS,
   hasSnapshots,
 } from "./utils";
+import type { ConfigModel } from "~/model/storage/config-model";
 import type { Storage } from "~/model/system";
 import type { Volume } from "~/model/system/storage";
 
@@ -281,6 +284,18 @@ describe("splitSize", () => {
   });
 });
 
+describe("partitionIdLabel", () => {
+  it("gives the words for what a partition is for", () => {
+    expect(partitionIdLabel("bios_boot")).toEqual("BIOS boot partition");
+    expect(partitionIdLabel("esp")).toEqual("EFI system partition");
+    expect(partitionIdLabel("lvm")).toEqual("LVM physical volume");
+  });
+
+  it("falls back to the kind of thing it is for an id it has no words for", () => {
+    expect(partitionIdLabel("whatever" as ConfigModel.PartitionId)).toEqual("Partition");
+  });
+});
+
 describe("hasFS", () => {
   it("returns true if volume has given filesystem", () => {
     expect(hasFS(volume({ fsType: "Btrfs" }), "Btrfs")).toBe(true);
@@ -306,5 +321,11 @@ describe("hasSnapshots", () => {
 
   it("returns true if the volume has Btrfs file system and snapshots enabled", () => {
     expect(hasSnapshots(volume({ fsType: "BtrfsSnapshots" }))).toBe(true);
+  });
+});
+
+describe("formattedName", () => {
+  it("quotes the name", () => {
+    expect(formattedName("system")).toBe('"system"');
   });
 });

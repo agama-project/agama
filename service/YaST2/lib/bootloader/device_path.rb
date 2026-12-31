@@ -58,11 +58,7 @@ module Bootloader
     end
 
     def devicegraph
-      if Yast::Mode.installation
-        Y2Storage::StorageManager.instance.staging
-      else
-        Y2Storage::StorageManager.instance.system
-      end
+      Y2Storage::StorageManager.instance.staging
     end
   end
 end

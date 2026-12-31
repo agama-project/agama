@@ -157,6 +157,17 @@ describe("DeviceSelectorModal", () => {
     });
   });
 
+  describe("when there is no device to pick", () => {
+    it("keeps the confirmation reachable, saying why it does nothing", async () => {
+      const { user } = renderModal({ devices: [] });
+      const accept = screen.getByRole("button", { name: "Accept" });
+      expect(accept).toHaveAttribute("aria-disabled", "true");
+      expect(accept).toHaveAccessibleDescription("Select a device");
+      await user.click(accept);
+      expect(onConfirm).not.toHaveBeenCalled();
+    });
+  });
+
   describe("when a device is selected", () => {
     it("reports it on confirm", async () => {
       const { user } = renderModal({ selected: [ethernet] });

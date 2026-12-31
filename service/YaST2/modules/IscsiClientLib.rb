@@ -108,13 +108,9 @@ module Yast
       textdomain "iscsi-client"
 
       Yast.import "Service"
-      Yast.import "Popup"
       Yast.import "Hostname"
       Yast.import "Stage"
-      Yast.import "ModuleLoading"
       Yast.import "Mode"
-      Yast.import "String"
-      Yast.import "Arch"
 
       # For information about these variables, see the YARDoc documentation above
       @sessions = []
@@ -134,8 +130,6 @@ module Yast
       @initiatorname = ""
       # map used for autoYaST
       @ay_settings = nil
-      # iscsi interface for hardware offloading
-      @offload_card = "default"
       # iscsi iface for discovering
       @iface = "default"
 
@@ -147,8 +141,8 @@ module Yast
       # any module from this list
       # load_modules => modules to load if the given type of card is used
       @offload = [
-        ["default", _("default (Software)"), [], []],
-        ["all", _("all"), [], []],
+        ["default", "default (Software)", [], []],
+        ["all", "all", [], []],
         ["bnx2", "bnx2/bnx2i/bnx2x", ["bnx2", "bnx2i", "bnx2x"], ["bnx2i"]],
         ["cxgb3", "cxgb3/cxgb3i", ["cxgb3", "cxgb3i"], ["cxgb3i"]],
         ["enic", "enic/cnic/fnic", ["enic", "fnic"], ["fnic"]],
@@ -180,99 +174,6 @@ module Yast
       #          { "iface" => "eth0", "macaddr" => "00:....:11", "modules => "be2iscsi" }]
       # }
       @offload_valid = nil
-
-      # Very likely, these two instance variables should NOT be directly accessed everywhere in
-      # this class. It would be more sane to rely on accessors with memoization like this:
-      #
-      #   def iscsid_socket
-      #     @iscsid_socket ||= Yast2::Systemd::Socket.find!("iscsid")
-      #   end
-      #
-      # Currently there are several methods that seem to rely on these variables been initialized,
-      # which only happens during #getServiceStatus.
-      #
-      # But having sane accessors and breaking those dependencies between method calls would
-      # introduce changes in behavior, so it must be done carefully. Maybe some functionality relies
-      # on the current logic, even if it looks broken by design.
-      @iscsid_socket = nil
-      @iscsiuio_socket = nil
-    end
-
-    def socketActive?(socket)
-      if socket
-        socket.active?
-      else
-        log.error "socket not available"
-        false
-      end
-    end
-
-    def socketStart(socket)
-      if socket
-        socket.start
-      else
-        log.error "socket not available"
-        false
-      end
-    end
-
-    def socketStop(socket)
-      if socket
-        socket.stop
-      else
-        log.error "socket not available"
-        false
-      end
-    end
-
-    def socketEnabled?(socket)
-      if socket
-        socket.enabled?
-      else
-        log.error "socket not available"
-        false
-      end
-    end
-
-    def socketDisabled?(socket)
-      if socket
-        socket.disabled?
-      else
-        log.error "socket not available"
-        false
-      end
-    end
-
-    def socketEnable(socket)
-      if socket
-        socket.enable
-      else
-        log.error "socket not available"
-        false
-      end
-    end
-
-    def socketDisable(socket)
-      if socket
-        socket.disable
-      else
-        log.error "socket not available"
-        false
-      end
-    end
-
-    def GetOffloadCard
-      @offload_card
-    end
-
-    def selected_iface
-      @iface || "default"
-    end
-
-    def iface=(iface)
-      return if @iface == iface
-      log.info "Changing the iface from #{iface} to #{@iface}"
-      @iface = iface
     end
 
     # Create and return complete iscsciadm command by adding the string
@@ -354,46 +255,6 @@ module Yast
       @ibft
     end
 
-    # get accessor for service status
-    #
-    # NOTE: this is reliable only if {#getServiceStatus} has been called before (since that's
-    # the only way to initialize @iscsid_socket and @iscsiuio_socket). Not sure if that method
-    # interdependency is intentional (looks dangerous).
-    def GetStartService
-      status_d = socketEnabled?(@iscsid_socket)
-      status_uio = socketEnabled?(@iscsiuio_socket)
-      status = Service.Enabled("iscsi")
-      log.info "Start at boot enabled for iscsid.socket: #{status_d}, iscsi: #{status}, iscsiuio.socket: #{status_uio}"
-      log.info "Is iscsiuio relevant? #{iscsiuio_relevant?}"
-      return status_d && status && !(iscsiuio_relevant? && !status_uio)
-    end
-
-    # set accessor for service status
-    #
-    # NOTE: this can handle the iscsid and iscsiuio sockets only if {#getServiceStatus} has been
-    # called before. Not sure if that method interdependency is intentional (looks dangerous).
-    def SetStartService(status)
-      msg =
-        if iscsiuio_relevant?
-          "Set start at boot for iscsid.socket, iscsiuio.socket and iscsi.service to #{status}"
-        else
-          "Set start at boot for iscsid.socket and iscsi.service to #{status}"
-        end
-      log.info msg
-
-      if status == true
-        Service.Enable("iscsi")
-        socketEnable(@iscsid_socket)
-        socketEnable(@iscsiuio_socket) if iscsiuio_relevant?
-      else
-        Service.Disable("iscsi")
-        socketDisable(@iscsid_socket)
-        socketDisable(@iscsiuio_socket) if iscsiuio_relevant?
-      end
-
-      nil
-    end
-
     # Current configuration
     #
     # returns an array with all the entries of the configuration, each entry
@@ -437,45 +298,6 @@ module Yast
       Builtins.y2milestone("Store temporary config")
       @config.save
       nil
-    end
-
-    def getNode
-      cmdline = GetAdmCmd("-S -m node -I #{current_iface} -T #{current_target} -p #{current_portal}")
-      cmd = SCR.Execute(path(".target.bash_output"), cmdline)
-      return {} if Ops.get_integer(cmd, "exit", 0) != 0
-      auth = {}
-      Builtins.foreach(
-        Builtins.splitstring(Ops.get_string(cmd, "stdout", ""), "\n")
-      ) do |row|
-        key = Ops.get(Builtins.splitstring(row, " = "), 0, "")
-        val = Ops.get(Builtins.splitstring(row, " = "), 3, "")
-        val = "" if val == "<empty>"
-        case key
-        when "node.session.auth.authmethod"
-          Ops.set(auth, "authmethod", val)
-        when "node.session.auth.username"
-          Ops.set(auth, "username", val)
-        when "node.session.auth.password"
-          Ops.set(auth, "password", val)
-        when "node.session.auth.username_in"
-          Ops.set(auth, "username_in", val)
-        when "node.session.auth.password_in"
-          Ops.set(auth, "password_in", val)
-        end
-      end
-      deep_copy(auth)
-    end
-
-    # @see #save_auth_config
-    #
-    # Offered for backwards compatibility
-    def saveConfig(user_in, pass_in, user_out, pass_out)
-      values = {
-        "username_in" => user_in, "password_in" => pass_in,
-        "username" => user_out, "password" => pass_out
-      }
-      auth = Y2IscsiClient::Authentication.new_from_legacy(values)
-      save_auth_config(auth)
     end
 
     # Temporary change config for discovery authentication
@@ -546,10 +368,6 @@ module Yast
       false
     end
 
-    def setISNSConfig(address, port)
-      @config.set_isns(address, port)
-    end
-
     # Called for data (output) of commands:
     #  iscsiadm -m node -P 1
     #  iscsiadm -m session -P 1
@@ -609,12 +427,6 @@ module Yast
       retcode = SCR.Execute(path(".target.bash_output"), GetAdmCmd("-m node -P 1"))
       @discovered =
         retcode["stderr"].to_s.empty? ? ScanDiscovered(retcode["stdout"].to_s.split("\n")) : []
-    end
-
-    def start_services_initial
-      # start service 'iscsiuio' and daemon 'iscsid'
-      Service.Start("iscsiuio")
-      start_iscsid_initial
     end
 
     def restart_iscsid_initial
@@ -772,18 +584,8 @@ module Yast
         )
         if Ops.greater_than(Builtins.size(name_from_bios), 0) &&
             name_from_bios != @initiatorname
-          if !silent
-            Popup.Warning(
-              _(
-                "InitiatorName from iBFT and from <tt>/etc/iscsi/initiatorname.iscsi</tt>\n" \
-                  "differ. The old initiator name will be replaced by the value of iBFT and a \n" \
-                  "backup created. If you want to use a different initiator name, change it \n" \
-                  "in the BIOS.\n"
-              )
-            )
-          end
-          Builtins.y2milestone(
-            "replacing old name %1 by name %2 from iBFT",
+          Builtins.y2warning(
+            "Replacing initiator name %1 with iBFT BIOS name %2",
             @initiatorname,
             name_from_bios
           )
@@ -815,26 +617,6 @@ module Yast
 
       readSessions
       ret
-    end
-
-    # Delete the current node from the database of discovered targets
-    #
-    # It does not check whether the node is connected. Bear in mind the result in that case is
-    # uncertain. According to our manual tests, if you try to delete a node upon which a session is
-    # based, iscsiadm will refuse the request leaving the node entry in the database intact. On the
-    # other hand iscsiadm manpage states the following. "Delete should not be used on a running
-    # session. If it is iscsiadm will stop the session and then delete the record."
-    #
-    # @return [Boolean] whether the operation succeeded with no incidences
-    def removeRecord
-      log.info "Remove record #{@currentRecord}"
-
-      result = SCR.Execute(
-        path(".target.bash_output"),
-        GetAdmCmd("-m node -T #{current_target} -p #{current_portal} -I #{current_iface} --op=delete")
-      )
-      log.info(result.inspect)
-      result["exit"].zero?
     end
 
     # Get info about current iSCSI node
@@ -981,12 +763,6 @@ module Yast
       false
     end
 
-    # check if given target is connected
-    def connected(check_ip)
-      log.info "check connected status for #{@currentRecord} with IP check:#{check_ip}"
-      !!find_session(check_ip)
-    end
-
     # Find the current record in the list of sessions
     #
     # @param check_ip [Boolean] whether the ip address must be considered in the comparison
@@ -1058,31 +834,6 @@ module Yast
       ret
     end
 
-    # Perform an iSCSI login operation into the specified target
-    #
-    # Modifies {#currentRecord}
-    # @see #login_into_current
-    #
-    # @param target [Hash{String => String}] a hash with the mandatory keys "portal", "target" and
-    #   "iface" and with the optional "authmethod", "username", "username_in", "password" and
-    #   "password_in".
-    def loginIntoTarget(target)
-      target = deep_copy(target)
-      @currentRecord = [target["portal"].to_s, target["target"].to_s, target["iface"].to_s]
-
-      auth = Y2IscsiClient::Authentication.new_from_legacy(target)
-      login_into_current(auth)
-
-      # This line was added a long time ago (in the context of bnc#400610) when the YaST UI didn't
-      # offer the possibility of specifying the startup mode as part of the login action.
-      # The effect back then was to set "onboot" as the default mode. Likely its only effect
-      # nowadays in YaST is to set the status twice with no benefit, first to "onboot" and then to
-      # the value specified by the user. Nevertheless, we decided to keep the line to not alter the
-      # behavior of loginIntoTarget, which is part of the module API.
-      setStartupStatus(default_startup_status) if !Mode.autoinst
-      true
-    end
-
     # Perform an iSCSI login operation into the node described at {#currentRecord}
     #
     # @param auth [Y2IscsiClient::Authentication] auth information for the login operation
@@ -1119,160 +870,12 @@ module Yast
         if silent
           Builtins.y2milestone("Target connection failed %1", output["stderr"] || "")
         else
-          Report.Warning(_("Target connection failed.\n") + output["stderr"] || "")
+          Builtins.y2warning("Target connection failed: %1", output["stderr"] || "")
         end
         return false
       end
 
       true
-    end
-
-    # Starts iscsi-related services if they are not running
-    #
-    # As a side effect, it also takes care of initializing the @iscsid_socket and @iscsiuio_socket
-    # instance variables that are basic for other methods to work as expected.
-    #
-    # FIXME: The name gives a totally wrong impression on the method responsibilities and
-    # functionality. It seems to suggest it should simply return the status of the services.
-    #
-    # @return [Boolean] true in all cases, which looks suspicious
-    def getServiceStatus
-      ret = true
-      if Stage.initial
-        load_modules
-        # start daemon manually (systemd not available in inst-sys)
-        start_services_initial
-      else
-        # find sockets (only in installed system)
-        # throw exception if socket not found
-        @iscsid_socket = Yast2::Systemd::Socket.find!("iscsid")
-        @iscsiuio_socket = Yast2::Systemd::Socket.find!("iscsiuio")
-
-        iscsi_service_stat = Service.active?("iscsi")
-        iscsid_socket_stat = socketActive?(@iscsid_socket)
-        iscsiuio_socket_stat = socketActive?(@iscsiuio_socket)
-
-        log.info "Status of iscsi.service: #{iscsi_service_stat}, iscsid.socket: #{iscsid_socket_stat}, iscsiuio.socket: #{iscsiuio_socket_stat}"
-
-        # if not running, start iscsi.service, iscsid.socket and iscsiuio.socket
-        if !iscsid_socket_stat
-          Service.Stop("iscsid") if Service.active?("iscsid")
-          log.error "Cannot start iscsid.socket" if !socketStart(@iscsid_socket)
-        end
-        if !iscsiuio_socket_stat
-          Service.Stop("iscsiuio") if Service.active?("iscsiuio")
-          log.error "Cannot start iscsiuio.socket" if !socketStart(@iscsiuio_socket)
-        end
-        if !iscsi_service_stat && !Service.Start("iscsi")
-          log.error "Cannot start iscsi.service"
-        end
-      end
-      ret
-    end
-
-    # Stops immediately all iscsi-related services and sockets if those services are disabled and
-    # there are no running sessions.
-    #
-    # NOTE: this only works in the installed system, it does nothing during installation.
-    #
-    # NOTE: this is reliable only if {#getServiceStatus} has been called before (since that's
-    # the only way to initialize @iscsid_socket and @iscsiuio_socket). Not sure if that method
-    # interdependency is intentional (looks dangerous).
-    #
-    # FIXME: The name gives a totally wrong impression on the method functionality. This method
-    # is only useful to stop services, it never starts/enables/disables any service.
-    #
-    # @return [Boolean] true in all cases, which looks suspicious
-    def setServiceStatus
-      ret = true
-      # only makes sense in installed system
-      if !Stage.initial
-        # if disabled and no connected targets - stop it
-        # otherwise keep it running
-        if !GetStartService()
-          readSessions
-          if Builtins.size(@sessions) == 0
-            log.info "No active sessions - stopping iscsi service and iscsid/iscsiuio service and socket"
-            # stop iscsid.socket and iscsid.service
-            socketStop(@iscsid_socket)
-            Service.Stop("iscsid")
-            # stop iscsiuio.socket and iscsiuio.service
-            socketStop(@iscsiuio_socket)
-            Service.Stop("iscsiuio")
-            # stop iscsi.service
-            Service.Stop("iscsi")
-          end
-        end
-      end
-      log.info "Status service for iscsid: #{ret}"
-      ret
-    end
-
-    def autoyastPrepare
-      @initiatorname = Ops.get_string(@ay_settings, "initiatorname", "")
-      if Ops.greater_than(Builtins.size(@initiatorname), 0)
-        file = "/etc/iscsi/initiatorname.iscsi"
-        SCR.Write(
-          path(".target.string"),
-          [file, 384],
-          Builtins.sformat("InitiatorName=%1\n", @initiatorname)
-        )
-      else
-        checkInitiatorName
-      end
-      # start daemon before
-      start_services_initial
-
-      nil
-    end
-
-    def autoyastWrite
-      # do discovery first
-      portals = []
-      ifaces = []
-      ifacepar = ""
-      @ay_settings.fetch("targets", []).each do |target|
-        iface = target.fetch("iface", "default")
-        next if ifaces.include?(iface) # already added
-
-        ifacepar << " " unless ifacepar.empty?
-        ifacepar << "-I " << iface.shellescape
-        ifaces << iface
-      end
-
-      # rubocop:disable Style/CombinableLoops
-      @ay_settings.fetch("targets", []).each do |target|
-        next if portals.include? target["portal"]
-        SCR.Execute(
-          path(".target.bash"),
-          GetAdmCmd(%(-m discovery #{ifacepar} -t st -p #{target["portal"].shellescape}))
-        )
-        portals << target["portal"]
-        log.info "login into target #{target}"
-        loginIntoTarget(target)
-        @currentRecord = [target["portal"], target["target"], target["iface"]]
-        setStartupStatus(target.fetch("startup", "manual"))
-      end
-      # rubocop:enable Style/CombinableLoops
-      true
-    end
-
-    def Overview
-      overview = _("Configuration summary...")
-      unless (@ay_settings || {}).empty?
-        overview = ""
-        initiatorname = @ay_settings.fetch("initiatorname", "")
-        targets = @ay_settings.fetch("targets", [])
-        unless initiatorname.empty?
-          overview << "<p><b>Initiatorname: </b>#{initiatorname}</p>"
-        end
-        unless targets.empty?
-          targets.each do |t|
-            overview << "<p>#{t["portal"]}, #{t["target"]}, #{t["iface"]}, #{t["startup"]}</p>"
-          end
-        end
-      end
-      overview
     end
 
     def InitIface
@@ -1336,27 +939,6 @@ module Yast
       nil
     end
 
-    def default_item
-      Item(Id(@offload[0][0]), @offload[0][1], @iface == @offload[0][0])
-    end
-
-    def all_item
-      Item(Id(@offload[1][0]), @offload[1][1], @iface == @offload[1][0])
-    end
-
-    def iface_items
-      if @iface_file.nil?
-        InitIfaceFile()
-        InitIface()
-      end
-
-      items = [default_item]
-      items << all_item if @iface_file.any?
-
-      @iface_file.each { |n, e| items << Item(Id(n), iface_label(e), @iface == n) }
-      items
-    end
-
     # Modules to use for all the cards detected in the system and that support hardware
     # offloading, no matter whether those cards are indeed configured
     #
@@ -1376,7 +958,7 @@ module Yast
       mods = GetOffloadModules()
       mods.each do |s|
         log.info "Loading module #{s}"
-        ModuleLoading.Load(s, "", "", "", false, true)
+        SCR.Execute(path(".target.modprobe"), s, "")
       end
       mods
     end
@@ -1447,7 +1029,7 @@ module Yast
 
     # Loads the kernel modules needed to configure the iscsi client
     def load_modules
-      ModuleLoading.Load("iscsi_tcp", "", "", "", false, true)
+      SCR.Execute(path(".target.modprobe"), "iscsi_tcp", "")
     end
 
     publish :variable => :sessions, :type => "list <string>"
@@ -1459,34 +1041,20 @@ module Yast
     publish :function => :GetAdmCmd, :type => "string (string)"
     publish :function => :hidePassword, :type => "map <string, any> (map <string, any>)"
     publish :function => :getiBFT, :type => "map <string, any> ()"
-    publish :function => :GetStartService, :type => "boolean ()"
-    publish :function => :SetStartService, :type => "void (boolean)"
     publish :function => :getConfig, :type => "list <map <string, any>> ()"
     publish :function => :setConfig, :type => "void (list)"
     publish :function => :useISNS, :type => "map <string, any> ()"
     publish :function => :oldConfig, :type => "void ()"
-    publish :function => :getNode, :type => "map <string, any> ()"
-    publish :function => :saveConfig, :type => "void (string, string, string, string)"
-    publish :function => :setISNSConfig, :type => "void (string, string)"
     publish :function => :ScanDiscovered, :type => "list <string> (list <string>)"
     publish :function => :getDiscovered, :type => "list <string> ()"
-    publish :function => :start_services_initial, :type => "void ()"
     publish :function => :readSessions, :type => "boolean ()"
     publish :function => :writeInitiatorName, :type => "boolean (string)"
     publish :function => :checkInitiatorName, :type => "boolean ()"
     publish :function => :deleteRecord, :type => "boolean ()"
     publish :function => :getStartupStatus, :type => "string ()"
     publish :function => :setValue, :type => "boolean (string, string)"
-    publish :function => :connected, :type => "boolean (boolean)"
     publish :function => :setStartupStatus, :type => "boolean (string)"
     publish :function => :autoLogOn, :type => "boolean ()"
-    publish :function => :loginIntoTarget, :type => "boolean (map)"
-    publish :function => :getServiceStatus, :type => "boolean ()"
-    publish :function => :setServiceStatus, :type => "boolean ()"
-    publish :function => :autoyastPrepare, :type => "boolean ()"
-    publish :function => :autoyastWrite, :type => "boolean ()"
-    publish :function => :Overview, :type => "string ()"
-    publish :function => :iface_items, :type => "list <term> ()"
     publish :function => :GetOffloadModules, :type => "list <string> ()"
     publish :function => :LoadOffloadModules, :type => "list <string> ()"
     publish :function => :getCurrentNodeValues, :type => "map <string, any> ()"
@@ -1588,41 +1156,6 @@ module Yast
       end
 
       result
-    end
-
-    # Current IP address of the given network interface
-    def ip_addr(dev_name)
-      stdout = Yast::Execute.on_target!("ip", "addr", "show", dev_name,
-        stdout:             :capture,
-        stderr:             :capture,
-        allowed_exitstatus: 0..127,
-        env:                { "LC_ALL" => "POSIX" })[0]
-      # Search for lines containing "inet", means IPv4 address.
-      # Regarding the IPv6 support there are no changes needed here because
-      # the IP address is not used farther.
-      address_line = stdout.split("\n").find { |l| l.start_with?(/\s*inet /) } || ""
-      log.info "IP Address Line for #{dev_name}: #{address_line}"
-
-      ipaddr = "unknown"
-
-      return ipaddr if address_line.empty?
-
-      ipaddr = address_line.gsub!(/\s*inet /, "").split("/").first
-      log.info "IP Address for #{dev_name}: #{ipaddr}"
-
-      ipaddr
-    end
-
-    def iface_label(data)
-      [data[:name], data[:ip]].compact.join(" - ")
-    end
-
-    def card_label(card, type_label)
-      dev_name = card[0]
-      hwaddr = card[1]
-      hwaddr = nil if hwaddr&.empty?
-
-      [dev_name, hwaddr, type_label].compact.join(" - ")
     end
 
     # Method to be called after an iBFT login, to mitigate some known timing issues.

@@ -10,7 +10,6 @@ require "bootloader/systemdboot"
 require "bootloader/exceptions"
 
 Yast.import "Arch"
-Yast.import "Mode"
 Yast.import "ProductFeatures"
 
 module Bootloader
@@ -22,8 +21,6 @@ module Bootloader
       "grub2-efi"
     ].freeze
 
-    # Keyword used in autoyast for default bootloader used for given system.
-    DEFAULT_KEYWORD = "default"
     SYSTEMDBOOT = "systemd-boot"
     GRUB2BLS = "grub2-bls"
 
@@ -56,15 +53,6 @@ module Bootloader
       end
 
       def supported_names
-        if Yast::Mode.config
-          # default means bootloader use what it think is the best
-          result = BootloaderFactory::SUPPORTED_BOOTLOADERS.clone
-          result << GRUB2BLS if use_grub2_bls?
-          result << SYSTEMDBOOT if use_systemd_boot?
-          result << DEFAULT_KEYWORD
-          return result
-        end
-
         begin
           system_bl = system.name
         # rescue exception if system one is not support
@@ -107,6 +95,17 @@ module Bootloader
       end
     # rubocop:enable Metrics/CyclomaticComplexity
 
+      # Whether a BLS-compliant bootloader can be installed on this system.
+      #
+      # @return [Boolean]
+      def bls_installable?
+        ((Yast::Arch.x86_64 ||
+          Yast::Arch.i386 ||
+          Yast::Arch.aarch64 ||
+          Yast::Arch.arm ||
+          Yast::Arch.riscv64) && Systeminfo.efi?)
+      end
+
     private
 
       def use_systemd_boot?
@@ -129,14 +128,6 @@ module Bootloader
       def grub2_efi_installable?
         Systeminfo.efi_mandatory? ||
           ((Yast::Arch.x86_64 || Yast::Arch.i386) && Systeminfo.efi?)
-      end
-
-      def bls_installable?
-        ((Yast::Arch.x86_64 ||
-          Yast::Arch.i386 ||
-          Yast::Arch.aarch64 ||
-          Yast::Arch.arm ||
-          Yast::Arch.riscv64) && Systeminfo.efi?)
       end
 
       def proposed_name

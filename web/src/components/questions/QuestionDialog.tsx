@@ -162,7 +162,8 @@ export default function QuestionDialog({
   const actions = (
     <>
       <Popup.PrimaryAction
-        isDisabled={disabledActions.includes(primary.id)}
+        id="question-primary-action"
+        isAriaDisabled={disabledActions.includes(primary.id)}
         {...(hasForm ? { type: "submit", form: formId } : { onClick: () => answer(primary.id) })}
       >
         {primary.label}
@@ -171,7 +172,7 @@ export default function QuestionDialog({
         <Popup.SecondaryAction
           key={action.id}
           onClick={() => answer(action.id)}
-          isDisabled={disabledActions.includes(action.id)}
+          isAriaDisabled={disabledActions.includes(action.id)}
         >
           {action.label}
         </Popup.SecondaryAction>
@@ -187,11 +188,7 @@ export default function QuestionDialog({
 
   if (!hasForm) return dialog;
 
-  return (
-    <QuestionFormContext.Provider value={{ formId, handleSubmit }}>
-      {dialog}
-    </QuestionFormContext.Provider>
-  );
+  return <QuestionFormContext value={{ formId, handleSubmit }}>{dialog}</QuestionFormContext>;
 }
 
 QuestionDialog.Form = QuestionForm;

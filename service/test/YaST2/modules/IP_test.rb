@@ -139,14 +139,6 @@ describe Yast::IP do
     end
   end
 
-  describe "#ToString" do
-    RESULT_MAP_INT.each_pair do |k, v|
-      it "it returns #{k} for #{v}" do
-        expect(subject.ToString(v)).to eq k
-      end
-    end
-  end
-
   describe "#ToHex" do
     RESULT_MAP_HEX = {
       "0.0.0.0"         => "00000000",
@@ -165,38 +157,4 @@ describe Yast::IP do
       expect(subject.ToHex("foobar")).to eq nil
     end
   end
-
-  RESULT_MAP_BITS = {
-    "80.25.135.2"    => "01010000000110011000011100000010",
-    "172.24.233.211" => "10101100000110001110100111010011"
-  }.freeze
-
-  describe "#IPv4ToBits" do
-    RESULT_MAP_BITS.each_pair do |k, v|
-      it "returns bitmap for #{k}" do
-        expect(subject.IPv4ToBits(k)).to eq v
-      end
-    end
-
-    it "returns nil if value is not valid IPv4" do
-      expect(subject.IPv4ToBits("blabla")).to eq nil
-    end
-  end
-
-  describe "#BitsToIPv4" do
-    RESULT_MAP_BITS.each_pair do |k, v|
-      it "returns #{k} for #{v}" do
-        expect(subject.BitsToIPv4(v)).to eq k
-      end
-    end
-
-    it "returns nil if length of bitmap is not 32" do
-      expect(subject.BitsToIPv4("101")).to eq nil
-    end
-
-    it "returns nil if value is not valid bitmap with 0 or 1 only" do
-      expect(subject.BitsToIPv4("foobar")).to eq nil
-    end
-  end
-
 end

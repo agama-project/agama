@@ -30,30 +30,12 @@ describe Bootloader::FinishClient do
       allow(Yast::Execute).to receive(:on_target!)
     end
 
-    it "sets on non-s390 systems reboot message" do
-      Yast.import "Misc"
-
-      subject.write
-
-      expect(Yast::Misc.boot_msg).to match(/will reboot/)
-    end
-
-    # NOTE: upstream's two tests here (reipl return "not different" / "different") exercised the
-    # dynamic Yast::WFM.call("reipl_bootloader_finish") dispatch and the message customization
-    # that depended on its result. That dispatch has been replaced with a direct inlined
-    # `chreipl` call (see the DEVIATION FROM UPSTREAM note in lib/bootloader/finish_client.rb and
-    # service/YaST2/README.md) - the real client always returned "different" => false anyway, so
-    # the message was always "will reboot now" in practice; this test reflects that.
-    it "calls chreipl on s390 systems and sets the reboot message" do
+    it "calls chreipl on s390 systems" do
       allow(Yast::Arch).to receive(:architecture).and_return("s390_64")
 
       expect(Yast::Execute).to receive(:on_target!).with("chreipl", "node", "/boot/zipl")
 
-      Yast.import "Misc"
-
       subject.write
-
-      expect(Yast::Misc.boot_msg).to match(/will reboot/)
     end
 
     it "does not call chreipl on non-s390 systems" do
@@ -93,23 +75,6 @@ describe Bootloader::FinishClient do
 
     it "returns true if everything goes as expect" do
       expect(subject.write).to eq true
-    end
-
-    context "in Mode update" do
-      before do
-        Yast.import "Mode"
-
-        allow(Yast::Mode).to receive(:update).and_return(true)
-      end
-
-      it "does nothing if bootloader config is not read or proposed, so no changes done" do
-        allow(@current_bl).to receive(:read?).and_return(false)
-        allow(@current_bl).to receive(:proposed?).and_return(false)
-
-        expect(@system_bl).to_not receive(:write)
-
-        subject.write
-      end
     end
 
     context "when merging the configuration fails with an exception" do

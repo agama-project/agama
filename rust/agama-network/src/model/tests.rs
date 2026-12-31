@@ -39,7 +39,7 @@ fn find(collection: &NetworkConnectionsCollection, id: &str) -> NetworkConnectio
     collection
         .flatten()
         .into_iter()
-        .find(|c| c.id == id)
+        .find(|c| c.common.id == id)
         .unwrap_or_else(|| panic!("{id} is missing from the collection"))
 }
 
@@ -53,12 +53,14 @@ fn bond_mut<'a>(
         .0
         .iter_mut()
         .find_map(|conn| {
-            if conn.id == id {
+            if conn.common.id == id {
                 return conn.bond.as_mut();
             }
             let ports = conn.bridge.as_mut()?.port_connections.as_mut()?;
             ports.iter_mut().find_map(|port| match port {
-                BridgePort::Bond(port) if port.id.as_deref() == Some(id) => Some(&mut port.bond),
+                BridgePort::Bond(port) if port.common.id.as_deref() == Some(id) => {
+                    Some(&mut port.bond)
+                }
                 _ => None,
             })
         })
@@ -74,7 +76,7 @@ fn bridge_mut<'a>(
     collection
         .0
         .iter_mut()
-        .find(|conn| conn.id == id)
+        .find(|conn| conn.common.id == id)
         .and_then(|conn| conn.bridge.as_mut())
         .unwrap_or_else(|| panic!("{id} is not a bridge"))
 }
@@ -134,7 +136,7 @@ fn port_ids(conn: &NetworkConnection) -> Vec<String> {
 
 /// Returns the sorted IDs of the root connections of an API collection.
 fn root_ids(collection: &NetworkConnectionsCollection) -> Vec<&str> {
-    let mut ids: Vec<&str> = collection.0.iter().map(|c| c.id.as_str()).collect();
+    let mut ids: Vec<&str> = collection.0.iter().map(|c| c.common.id.as_str()).collect();
     ids.sort_unstable();
     ids
 }
@@ -181,12 +183,79 @@ fn exposed(state: &NetworkState) -> NetworkConnectionsCollection {
 fn remove(state: &mut NetworkState, id: &str) {
     state
         .update_state(Config {
-            connections: Some(NetworkConnectionsCollection(vec![NetworkConnection {
-                id: id.to_string(),
-                status: Some(Status::Removed),
-                ..Default::default()
-            }])),
+            connections: Some(NetworkConnectionsCollection(vec![NetworkConnection::from(
+                ConnectionCommon {
+                    id: id.to_string(),
+                    status: Some(Status::Removed),
+                    ..Default::default()
+                },
+            )])),
             ..Default::default()
         })
         .unwrap();
+}
+
+#[test]
+fn test_wireless_config_debug() {
+    let config = WirelessConfig {
+        password: Some("wifipass".to_string()),
+        wep_security: Some(WEPSecurity {
+            keys: vec!["secretwepkey".to_string()],
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    let debug_output = format!("{:?}", config);
+    assert!(debug_output.contains("password: Some(\"[FILTERED]\")"));
+    assert!(debug_output.contains("keys: [\"[FILTERED]\"]"));
+    assert!(!debug_output.contains("wifipass"));
+    assert!(!debug_output.contains("secretwepkey"));
+
+    let empty_config = WirelessConfig::default();
+    let empty_debug = format!("{:?}", empty_config);
+    assert!(empty_debug.contains("password: None"));
+}
+
+#[test]
+fn test_wep_security_debug() {
+    let wep = WEPSecurity {
+        keys: vec!["key1".to_string(), "key2".to_string()],
+        ..Default::default()
+    };
+    let debug_output = format!("{:?}", wep);
+    assert!(debug_output.contains("keys: [\"[FILTERED]\", \"[FILTERED]\"]"));
+    assert!(!debug_output.contains("key1"));
+    assert!(!debug_output.contains("key2"));
+
+    let empty_wep = WEPSecurity::default();
+    let empty_debug = format!("{:?}", empty_wep);
+    assert!(empty_debug.contains("keys: []"));
+}
+
+#[test]
+fn test_ieee8021x_config_debug() {
+    let config = IEEE8021XConfig {
+        password: Some("secretpass".to_string()),
+        ca_cert_password: Some("capass".to_string()),
+        client_cert_password: Some("clientpass".to_string()),
+        private_key: Some("private_key_content".to_string()),
+        private_key_password: Some("keypass".to_string()),
+        ..Default::default()
+    };
+    let debug_output = format!("{:?}", config);
+    assert!(debug_output.contains("password: Some(\"[FILTERED]\")"));
+    assert!(debug_output.contains("ca_cert_password: Some(\"[FILTERED]\")"));
+    assert!(debug_output.contains("client_cert_password: Some(\"[FILTERED]\")"));
+    assert!(debug_output.contains("private_key: Some(\"[FILTERED]\")"));
+    assert!(debug_output.contains("private_key_password: Some(\"[FILTERED]\")"));
+    assert!(!debug_output.contains("secretpass"));
+    assert!(!debug_output.contains("capass"));
+    assert!(!debug_output.contains("clientpass"));
+    assert!(!debug_output.contains("private_key_content"));
+    assert!(!debug_output.contains("keypass"));
+
+    let empty_config = IEEE8021XConfig::default();
+    let empty_debug = format!("{:?}", empty_config);
+    assert!(empty_debug.contains("password: None"));
+    assert!(empty_debug.contains("ca_cert_password: None"));
 }

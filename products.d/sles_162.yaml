@@ -74,6 +74,11 @@ translations:
       ເໝາະສຳລັບໂຄງລ່າງພື້ນຖານທີ່ຮອງຮັບໄລຍະຍາວ ແລະ ພ້ອມສຳລັບນະວັດຕະກຳ
       ເພື່ອລັນວຽກງານທີ່ສຳຄັນຂອງທຸລະກິດ ທັງໃນສະຖານທີ່, ໃນຄລາວ ແລະ ຢູ່ປາຍເຄືອຂ່າຍ
       (edge).
+    lv: Atvērta, uzticama, prasībām atbilstoša un nākotnes vajadzībām gatava Linux
+      servera izvēle, kas nodrošina uzņēmuma darbības nepārtrauktību. Tā ir
+      droša un pielāgojama operētājsistēma ar ilgtermiņa atbalstu inovācijām
+      gatavai infrastruktūrai, kurā uzņēmumam kritiskas darba slodzes darbojas
+      lokāli, mākonī un tīkla malā.
     nl: Een open, betrouwbare, compliant en toekomstbestendige Linux Server keuze
       die ervoor zorgt voor continuïteit in de enterprise business. Het is een
       veilig en aanpasbaar besturingssysteem met langdurige ondersteuning,
@@ -98,6 +103,12 @@ translations:
       OS pre dlhodobo podporovanú infraštruktúru pripravenú na inovácie, ktorá
       spracováva kritické podnikové úlohy na mieste, v cloude aj na okraji
       siete.
+    su: Milih Linux Server anu kabuka, bisa diandelkeun, luyu jeung aturan, sarta
+      siap pikeun mangsa hareup sangkan kalumangsunganna bisnis pausahaan tetep
+      kajaga. Ieu sistem operasi téh aman tur gampang disaluyukeun pikeun
+      infrastruktur anu boga rojongan jangka panjang sarta siap pikeun inovasi,
+      kanggo ngajalankeun beban gawé penting bisnis boh on-premises (di tempat
+      sorangan), di cloud (awan), atanapi di edge (tungtung jaringan).
     sv: Ett öppet, pålitligt, kompatibelt och framtidssäkert Linux-serverval som
       säkerställer företagets affärskontinuitet. Det är det säkra och
       anpassningsbara operativsystemet för långsiktigt stödd, innovationsfärdig
@@ -125,7 +136,7 @@ translations:
         de: Standard
         el: Τυπικό
         es: Estándar
-        fi: Tavalinen
+        fi: Vakio
         fr: Standard
         he: מערכת רגילה
         id: Standar
@@ -134,12 +145,15 @@ translations:
         ka: სტანდარტული
         kab: Tizeɣt
         lo: ມາດຕະຖານ
+        lv: Standarta
         nb_NO: Standard
         nl: Standaard
         pl: Standardowy
         pt_BR: Padrão
         ru: Стандартный
         sk: Štandardný
+        su: 'PENERJEMAH: Ngaran mode pamasangan pikeun produk "SUSE Linux Enterprise
+          Server 16.1".'
         sv: Standard
         tr: Standart
         uk: Стандартний
@@ -161,10 +175,13 @@ translations:
         ka: სტანდარტული სისტემა
         kab: Anagraw n tizeɣt
         lo: ລະບົບມາດຕະຖານ
+        lv: Standarta sistēma
         pl: Standardowy system
         pt_BR: Sistema padrão
         ru: Стандартная система
         sk: Štandardný systém
+        su: 'PENERJEMAH: Ngaran mode pamasangan pikeun produk "SUSE Linux Enterprise
+          Server 16.1".'
         sv: Standard system
         tr: Standart sistem
         uk: Стандартна система
@@ -186,11 +203,14 @@ translations:
         ja: 不変型
         ka: უცვლადი
         lo: ປ່ຽນແປງບໍ່ໄດ້ (Immutable)
+        lv: Nemaināma
         nb_NO: Immutable
         pl: Niezmienny
         pt_BR: Imutável
         ru: Неизменяемый
         sk: Nemenný
+        su: 'PENERJEMAH: Ngaran mode pamasangan pikeun produk "SUSE Linux Enterprise
+          Server 16.1".'
         sv: Oföränderlig
         tr: Değiştirilemez
         uk: Незмінний
@@ -211,11 +231,14 @@ translations:
         ja: 不可分な更新機能を持つ不変型システム
         ka: უცვლელი სისტემა ატომური განახლებებით
         lo: ລະບົບທີ່ປ່ຽນແປງບໍ່ໄດ້ ພ້ອມກັບການອັບເດດແບບ atomic
+        lv: Nemaināma sistēma ar atomāriem atjauninājumiem
         nb_NO: Et uforanderlig system med atomiske oppdateringer
         pl: Niezmienny system z atomowymi aktualizacjami
         pt_BR: Sistema imutável com atualizações atômicas
         ru: Неизменяемая система с атомарными обновлениями
         sk: Nemenný systém s atomickými aktualizáciami
+        su: 'PENERJEMAH: Ngaran mode pamasangan pikeun produk "SUSE Linux Enterprise
+          Server 16.1".'
         sv: Oföränderligt system med atomiska uppdateringar
         tr: Atomik güncellemelerle değiştirilemez sistem
         uk: Незмінна система з атомарними оновленнями

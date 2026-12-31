@@ -42,30 +42,18 @@ module Yast
     include Yast::Logger
 
     def main
-      Yast.import "UI"
       textdomain "autoinst"
 
       Yast.import "AutoinstConfig"
       Yast.import "AutoInstallRules"
-      Yast.import "Mode"
-      Yast.import "Installation"
-      Yast.import "Report"
-      Yast.import "Label"
       Yast.import "URL"
       Yast.import "InstURL"
 
       Yast.include self, "autoinstall/io.rb"
-      ProfileLocation()
     end
 
     def profile_checker
       Y2Autoinstallation::XmlChecks.instance
-    end
-
-    # Constructor
-    # @return [void]
-    def ProfileLocation
-      nil
     end
 
     # Initiate retrieving of control files and Rules.
@@ -125,18 +113,13 @@ module Yast
           localfile
         )
         if !ret
-          # autoyast hit an error while fetching it's config file
-          error = _("An error occurred while fetching the profile:\n")
-          Report.Error(Ops.add(error, @GET_error)) if ENV["YAST_SKIP_PROFILE_FETCH_ERROR"] != "1"
+          log.error("An error occurred while fetching profile: #{@GET_error}") if ENV["YAST_SKIP_PROFILE_FETCH_ERROR"] != "1"
           return false
         end
         tmp = SCR.Read(path(".target.string"), localfile)
 
         unless tmp.valid_encoding?
-          # TRANSLATORS: %s is the filename
-          Report.Error(
-            format(_("AutoYaST file %s\nhas no valid encoding or is corrupted."), filename)
-          )
+          log.error("AutoYaST file #{filename} has no valid encoding or is corrupted")
           return false
         end
 
@@ -269,7 +252,6 @@ module Yast
       true
     end
 
-    publish function: :ProfileLocation, type: "void ()"
     publish function: :Process, type: "boolean ()"
 
   private

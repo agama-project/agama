@@ -22,13 +22,6 @@ describe Bootloader::DeviceMap do
       expect(subject).to_not be_empty
     end
 
-    xit "propose always empty map in Mode config" do
-      allow(Yast::Mode).to receive(:config).and_return(true)
-
-      subject.propose
-      expect(subject).to be_empty
-    end
-
     # TODO: I do not have sufficient target map yet
     it "do not add to device map members of raids and multipath"
 

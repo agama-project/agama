@@ -35,16 +35,6 @@ function useProposal(): Storage.Proposal | null {
   return data;
 }
 
-const selectDevices = (data: Proposal | null): Storage.Device[] => data?.storage?.devices || [];
-
-function useDevices(): Storage.Device[] {
-  const { data } = useSuspenseQuery({
-    ...proposalQuery,
-    select: selectDevices,
-  });
-  return data;
-}
-
 const selectFlattenDevices = (data: Proposal | null): Storage.Device[] =>
   data?.storage ? flatDevices(data.storage) : [];
 
@@ -66,4 +56,4 @@ function useActions(): Storage.Action[] {
   return data;
 }
 
-export { useProposal, useDevices, useFlattenDevices, useActions };
+export { useProposal, useFlattenDevices, useActions };

@@ -31,7 +31,7 @@ import { _ } from "~/i18n";
 //  * improve the showErrors thingy
 
 type PasswordAndConfirmationInputProps = {
-  inputRef?: React.RefObject<HTMLInputElement>;
+  inputRef?: React.RefObject<HTMLInputElement | null>;
   initialValue?: string;
   value?: string;
   showErrors?: boolean;

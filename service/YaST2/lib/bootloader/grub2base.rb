@@ -19,11 +19,7 @@ require "cfa/placer"
 Yast.import "Arch"
 Yast.import "BootArch"
 Yast.import "BootStorage"
-Yast.import "HTML"
-Yast.import "Initrd"
-Yast.import "Mode"
 Yast.import "ProductFeatures"
-Yast.import "Stage"
 
 module Bootloader
   # Common base for GRUB2 specialized classes
@@ -373,32 +369,6 @@ module Bootloader
       grub_default.default = "saved"
       # always propose true as grub2 itself detect if btrfs used
       grub_default.generic_set("SUSE_BTRFS_SNAPSHOT_BOOTING", "true")
-    end
-
-    # Secure boot setting shown in summary screen.
-    #
-    # @return [String]
-    def secure_boot_summary
-      link = if secure_boot
-        "<a href=\"disable_secure_boot\">(#{_("disable")})</a>"
-      else
-        "<a href=\"enable_secure_boot\">(#{_("enable")})</a>"
-      end
-
-      "#{_("Secure Boot:")} #{status_string(secure_boot)} #{link}"
-    end
-
-    # Update nvram shown in summary screen
-    #
-    # @return [String]
-    def update_nvram_summary
-      link = if update_nvram
-        "<a href=\"disable_update_nvram\">(#{_("disable")})</a>"
-      else
-        "<a href=\"enable_update_nvram\">(#{_("enable")})</a>"
-      end
-
-      "#{_("Update NVRAM:")} #{status_string(update_nvram)} #{link}"
     end
   end
   # rubocop:enable Metrics/ClassLength

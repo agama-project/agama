@@ -311,17 +311,11 @@ type PageProps =
  * breadcrumbs and its tools, the main content area, the questions and the
  * optional progress reporting.
  *
- * It serves two purposes, and works the same either way:
- *
- * - as the container of a single page, which renders its own content.
- * - as the layout of a group of routes, which renders whatever route is
- *   active when it gets no content of its own.
- *
  * @see {@link https://www.patternfly.org/components/page | PatternFly Page}
  *
- * @example <caption>A page with a title and its own content</caption>
+ * @example <caption>A page with breadcrumbs and its own content</caption>
  * ```tsx
- * <Page title="Software">
+ * <Page breadcrumbs={[{ label: "Software" }]}>
  *   <Page.Content>
  *     <Page.Section title="Patterns">
  *       <PatternSelector />
@@ -341,11 +335,6 @@ type PageProps =
  * >
  *   <SoftwareContent />
  * </Page>
- * ```
- *
- * @example <caption>The layout of a group of routes</caption>
- * ```tsx
- * { element: <Page title="Storage" />, children: storageRoutes }
  * ```
  *
  * @example <caption>A page with no header, for login and error pages</caption>

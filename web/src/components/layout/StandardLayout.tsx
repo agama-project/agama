@@ -21,7 +21,6 @@
  */
 
 import React, { Suspense } from "react";
-import { Outlet } from "react-router";
 import { Page as PFPage, PageGroup } from "@patternfly/react-core";
 import type { ProgressBackdropProps } from "~/components/core/ProgressBackdrop";
 import ProgressBackdrop from "~/components/core/ProgressBackdrop";
@@ -92,9 +91,7 @@ export default function StandardLayout({
         {/* Focusable, so that the "Skip to content" link moves the focus here,
             but not a tab stop of its own. */}
         <PageGroup tabIndex={-1} id={MAIN_CONTENT_ID}>
-          {/* Own content when used as a page, the active route when used as a
-              layout. */}
-          {children || <Outlet />}
+          {children}
           {progress && <ProgressBackdrop {...progress} />}
         </PageGroup>
       </Suspense>

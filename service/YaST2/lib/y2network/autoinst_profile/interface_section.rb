@@ -241,25 +241,10 @@ module Y2Network
       # @!attribute wireless_wpa_password
       # @!attribute wireless_wpa_psk
 
-      # Clones a network interface into an AutoYaST interface section
-      #
-      # @param connection_config [Y2Network::ConnectionConfig] Network connection config
-      # @param parent [SectionWithAttributes,nil] Parent section
-      # @return [InterfacesSection]
-      def self.new_from_network(connection_config, parent = nil)
-        result = new(parent)
-        result.init_from_config(connection_config)
-        result
-      end
-
       def initialize(*_args)
         super
 
-        # TODO: Initializing all the attributes to an empty string makes
-        # hard to know whether the value was defined or not at all. We probably
-        # should ommit this initialization
         self.class.attributes.each do |attr|
-          # init everything to empty string
           public_send(:"#{attr[:name]}=", "")
         end
 
@@ -281,70 +266,6 @@ module Y2Network
         return unless hash["aliases"].is_a?(Hash)
 
         self.aliases = hash["aliases"].values.map { |h| AliasSection.new_from_hashes(h) }
-      end
-
-      # Method used by {.new_from_network} to populate the attributes when cloning a network
-      # interface
-      #
-      # @param config [Y2Network::ConnectionConfig]
-      # @return [Boolean]
-      def init_from_config(config)
-        # nil bootproto is valid use case (missing explicit setup) - wicked defaults to static then
-        @bootproto = config.bootproto&.name
-        @name = config.name
-        @lladdr = config.lladdress
-        if config.bootproto == BootProtocol::STATIC && config.ip
-          # missing ip is valid scenario for wicked - so use empty string here
-          @ipaddr = config.ip.address&.address.to_s
-          @prefixlen = config.ip.address&.prefix.to_s
-          @remote_ipaddr = config.ip.remote_address.address.to_s if config.ip.remote_address
-          @broadcast = config.ip.broadcast.address.to_s if config.ip.broadcast
-        end
-
-        @dhclient_set_hostname = case config.dhclient_set_hostname
-        when true then "yes"
-        when false then "no"
-        when nil then ""
-        end
-        @startmode = config.startmode.name
-        @ifplugd_priority = config.startmode.priority.to_s if config.startmode.name == "ifplugd"
-        @mtu = config.mtu.to_s if config.mtu
-        @ethtool_options = config.ethtool_options if config.ethtool_options
-        @zone = config.firewall_zone.to_s
-        # see aliases for example output
-        @aliases = config.ip_aliases.map { |ip| AliasSection.new_from_network(ip) }
-
-        case config
-        when ConnectionConfig::Vlan
-          @vlan_id = config.vlan_id.to_s
-          @etherdevice = config.parent_device
-        when ConnectionConfig::Bridge
-          @bridge = "yes"
-          @bridge_ports = config.ports.join(" ")
-          @bridge_stp = config.stp ? "on" : "off"
-          @bridge_forward_delay = config.forward_delay.to_s
-        when ConnectionConfig::Bonding
-          @bonding_module_opts = config.options
-          config.ports.each_with_index do |port, index|
-            public_send(:"bonding_slave#{index}=", port)
-          end
-        when ConnectionConfig::Wireless
-          init_from_wireless(config)
-        end
-
-        true
-      end
-
-      # @see SectionWithAttributes#to_hashes
-      def to_hashes
-        hash = super
-        alias_sections = hash.delete("aliases")
-        if alias_sections && !alias_sections.empty?
-          hash["aliases"] = alias_sections.each_with_object({}).each_with_index do |(a, all), idx|
-            all["alias#{idx}"] = a
-          end
-        end
-        hash
       end
 
       # Helper to get wireless keys as array
@@ -390,33 +311,6 @@ module Y2Network
       end
 
     private
-
-      def init_from_wireless(config)
-        @wireless_mode = config.mode
-        @wireless_ap = config.ap
-        @wireless_bitrate = config.bitrate.to_s
-        @wireless_ca_cert = config.ca_cert
-        @wireless_channel = config.channel.to_s if config.channel
-        @wireless_client_cert = config.client_cert
-        @wireless_client_key = config.client_key
-        @wireless_client_key_password = config.client_key_password
-        @wireless_essid = config.essid
-        @wireless_auth_mode = config.auth_mode.to_s
-        @wireless_nick = config.nick
-        @wireless_nwid = config.nwid
-        @wireless_wpa_anonid = config.wpa_anonymous_identity
-        @wireless_wpa_identity = config.wpa_identity
-        @wireless_wpa_password = config.wpa_password
-        @wireless_wpa_psk = config.wpa_psk
-        config.keys.each_with_index do |key, index|
-          public_send(:"wireless_key#{index}=", key)
-        end
-        @wireless_key = config.default_key.to_s
-        @wireless_key_length = config.key_length.to_s
-        # power dropped
-        # peap version not supported yet
-        # on other hand ap scan mode is not in autoyast
-      end
 
       # Renames a key from the hash
       #

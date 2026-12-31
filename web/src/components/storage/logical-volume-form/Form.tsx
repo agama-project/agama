@@ -21,8 +21,9 @@
  */
 
 import React, { useMemo } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams } from "react-router";
 import { ActionGroup, Alert, Form } from "@patternfly/react-core";
+import { sprintf } from "sprintf-js";
 import Page from "~/components/layout/Page";
 import ResourceNotFound from "~/components/core/ResourceNotFound";
 import NestedContent from "~/components/core/NestedContent";
@@ -35,14 +36,17 @@ import {
   useEditLogicalVolume,
 } from "~/hooks/model/storage/config-model";
 import configModel from "~/model/storage/config-model";
+import { baseName, formattedPath } from "~/components/storage/utils";
 import { STORAGE } from "~/routes/paths";
 import { _ } from "~/i18n";
 
-import MountPointField from "~/components/storage/shared/MountPointField";
-import SizeFields from "~/components/storage/shared/SizeFields";
-import FilesystemAdditionalFields from "~/components/storage/shared/FilesystemAdditionalFields";
+import MountPointField from "~/components/storage/shared/form/MountPointField";
+import SizeFields from "~/components/storage/shared/form/SizeFields";
+import FilesystemAdditionalFields from "~/components/storage/shared/form/FilesystemAdditionalFields";
 import LogicalVolumeSourceFields from "./LogicalVolumeSourceFields";
 import LogicalVolumeNameField from "./LogicalVolumeNameField";
+import MountPointAssignment from "~/components/storage/shared/form/MountPointAssignment";
+import { mountPointHolder } from "~/components/storage/shared/form/mount-point-holder";
 import FilesystemFields from "./FilesystemFields";
 import {
   useVolumeGroupConfig,
@@ -63,6 +67,29 @@ import { defaultOptions, isReusingLogicalVolume } from "./fields";
 import type { ConfigModel as ConfigModelType } from "~/model/storage/config-model";
 import type { Storage as System } from "~/model/system";
 import type { BreadcrumbProps } from "~/components/core/Breadcrumbs";
+
+/**
+ * Offers to discard the settings of what holds the mount point and assign it
+ * to the logical volume the form configures, named as chosen in the form.
+ *
+ * @param target - The chosen existing logical volume, or an empty string for a
+ *   new one.
+ */
+function assignLabel(mountPoint: string, target: string) {
+  return isReusingLogicalVolume(target)
+    ? sprintf(
+        // TRANSLATORS: %1$s is a mount point, %2$s a logical volume (e.g. "data").
+        _("Assign %1$s to the logical volume %2$s instead"),
+        formattedPath(mountPoint),
+        baseName(target),
+      )
+    : sprintf(
+        // TRANSLATORS: %s is a mount point. "this" tells the logical volume
+        // being configured apart from what the mount point is assigned to now.
+        _("Assign %s to this new logical volume instead"),
+        formattedPath(mountPoint),
+      );
+}
 
 /**
  * Auto-fills the logical volume name from the committed mount point until the
@@ -126,9 +153,8 @@ function LogicalVolumeFormContent({
   unusedMountPoints,
   config,
 }: LogicalVolumeFormContentQuery) {
-  const { id } = useParams();
+  const { id, deviceName } = useParams();
   const volumeGroupIndex = Number(id);
-  const navigate = useNavigate();
   const addLogicalVolume = useAddLogicalVolume();
   const editLogicalVolume = useEditLogicalVolume();
 
@@ -143,7 +169,6 @@ function LogicalVolumeFormContent({
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit<
     typeof defaultOptions.defaultValues
   >({
-    scrollOnSuccess: false,
     onSubmit: async (values) => {
       const payload = buildPayload(values);
 
@@ -153,20 +178,25 @@ function LogicalVolumeFormContent({
         } else {
           addLogicalVolume(volumeGroupIndex, payload);
         }
-
-        navigate(-1);
-        return { patched: true as const };
       } catch (error) {
-        return { error: error instanceof Error ? error.message : String(error) };
+        return error instanceof Error ? error.message : String(error);
       }
     },
   });
 
   const form = useAppForm({
-    ...mergeFormDefaults(defaultOptions, toFormValues(initialLogicalVolume)),
+    /* Arriving to reuse a logical volume that is already on the volume group
+       starts the form with it chosen. Editing keeps what is stored, and a name
+       that cannot be reused is ignored. */
+    ...mergeFormDefaults(defaultOptions, {
+      ...toFormValues(initialLogicalVolume),
+      ...(!initialLogicalVolume && availableLogicalVolumes.some((lv) => lv.name === deviceName)
+        ? { target: deviceName }
+        : {}),
+    }),
     validators: {
       onSubmitAsync: async (ctx) => {
-        const fieldErrors = validate(ctx.value, usedMountPoints);
+        const fieldErrors = validate(ctx.value, usedMountPoints, config);
         if (fieldErrors) return fieldErrors;
 
         return onSubmitAsync(ctx, form);
@@ -177,6 +207,28 @@ function LogicalVolumeFormContent({
       onMount: ({ formApi }) => syncLvName(formApi),
     },
   });
+
+  /* What the mount point is already assigned to, if anything, offering to
+     assign it to the logical volume being configured. */
+  const assignment = (
+    <form.Subscribe
+      selector={(s) => ({ mountPoint: s.values.committedMountPoint, target: s.values.target })}
+    >
+      {({ mountPoint, target }) => {
+        const holder = mountPointHolder(config, usedMountPoints, mountPoint);
+        return (
+          holder && (
+            <MountPointAssignment
+              form={form}
+              mountPoint={mountPoint}
+              holder={holder}
+              label={assignLabel(mountPoint, target)}
+            />
+          )
+        );
+      }}
+    </form.Subscribe>
+  );
 
   return (
     <form.AppForm>
@@ -211,10 +263,19 @@ function LogicalVolumeFormContent({
           availableLogicalVolumes={availableLogicalVolumes}
         />
 
+        {/* With an existing volume group, the notice comes after the logical
+            volume choice, which it names. */}
+        {volumeGroup && assignment}
+
         {/* Logical volume name (only when creating a new logical volume) */}
         <form.Subscribe selector={(s) => s.values.target}>
           {(target) => !isReusingLogicalVolume(target) && <LogicalVolumeNameField form={form} />}
         </form.Subscribe>
+
+        {/* With a new volume group there is no logical volume to choose: the
+            notice comes after the name, so it is not placed right after the
+            mount point, where moving on with Tab would skip it. */}
+        {!volumeGroup && assignment}
 
         {/* Size (only when creating a new logical volume) */}
         <form.Subscribe selector={(s) => s.values.target}>

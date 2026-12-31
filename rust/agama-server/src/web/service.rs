@@ -18,14 +18,14 @@
 // To contact SUSE LLC about this file by physical or electronic mail, you may
 // find current contact information at www.suse.com.
 
+use super::auth::Authentication;
 use super::http::{login, login_from_query, logout, session};
 use super::{config::ServiceConfig, state::ServiceState};
 use crate::web::error::ProblemDetailsExt;
-use agama_lib::auth::TokenClaims;
 use agama_utils::api::{event, ProblemDetails};
 use aide::axum::ApiRouter;
-use axum::extract::State;
-use axum::http::HeaderValue;
+use axum::extract::{Query, State};
+use axum::http::{HeaderValue, Uri};
 use axum::middleware::Next;
 use axum::{
     body::Body,
@@ -42,6 +42,7 @@ use hyper::header::CACHE_CONTROL;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
+use tower_http::cors::{AllowOrigin, Any, CorsLayer};
 use tower_http::set_header::SetResponseHeaderLayer;
 use tower_http::{compression::CompressionLayer, services::ServeDir, trace::TraceLayer};
 use tracing::span::Id;
@@ -62,6 +63,7 @@ pub struct MainServiceBuilder {
     api_router: ApiRouter<ServiceState>,
     mcp_router: Option<ApiRouter<ServiceState>>,
     public_dir: PathBuf,
+    cors_origin: Option<HeaderValue>,
 }
 
 impl MainServiceBuilder {
@@ -82,6 +84,19 @@ impl MainServiceBuilder {
             mcp_router: None,
             config,
             public_dir: PathBuf::from(public_dir.as_ref()),
+            cors_origin: None,
+        }
+    }
+
+    /// Enables CORS using the given value for the `Access-Control-Allow-Origin` header, or
+    /// disables it if `None` (the default).
+    ///
+    /// When enabled, all responses include the `Access-Control-Allow-Origin` header and
+    /// preflight requests are answered. Use `*` to allow any origin.
+    pub fn with_cors(self, cors_origin: Option<HeaderValue>) -> Self {
+        Self {
+            cors_origin,
+            ..self
         }
     }
 
@@ -122,6 +137,7 @@ impl MainServiceBuilder {
             config: self.config,
             events: self.events,
             public_dir: self.public_dir.clone(),
+            cors_origin: self.cors_origin.clone(),
         };
 
         let api_router = self
@@ -150,10 +166,21 @@ impl MainServiceBuilder {
             app = app.nest("/mcp", mcp_authenticated);
         }
 
-        app.fallback_service(serve)
+        let app = app
+            .fallback_service(serve)
             .route_layer(middleware::from_fn(version_header))
             .layer(
                 TraceLayer::new_for_http()
+                    // Do not log the query if it contains the authentication token
+                    // (e.g., `/api/ws?token=...` or `/login?token=...`).
+                    .make_span_with(|request: &Request<Body>| {
+                        tracing::debug_span!(
+                            "request",
+                            method = %request.method(),
+                            uri = %loggable_uri(request.uri()),
+                            version = ?request.version(),
+                        )
+                    })
                     .on_request(|request: &Request<Body>, span: &Span| {
                         tracing::info!(
                             "request {}: {} {}",
@@ -177,19 +204,64 @@ impl MainServiceBuilder {
             .layer(SetResponseHeaderLayer::if_not_present(
                 CACHE_CONTROL,
                 HeaderValue::from_static("no-store"),
-            ))
-            .with_state(state)
+            ));
+
+        // add the CORS layer if a CORS value is set
+        let app = if let Some(origin) = self.cors_origin {
+            let allow_origin = if origin == "*" {
+                AllowOrigin::any()
+            } else {
+                AllowOrigin::exact(origin)
+            };
+            // outermost layer, so preflight requests are answered before authentication
+            app.layer(
+                CorsLayer::new()
+                    .allow_origin(allow_origin)
+                    .allow_methods(Any)
+                    .allow_headers(Any),
+            )
+        } else {
+            app
+        };
+
+        app.with_state(state)
     }
 }
 
 // Authentication middleware.
 //
 // 1. Extracts the claims of the authentication token.
-// 2. Adds the client ID as a extension to the request.
-async fn auth_middleware(claims: TokenClaims, mut request: Request, next: Next) -> Response {
-    request.extensions_mut().insert(Arc::new(claims.client_id));
+// 2. Adds the client ID and the source of the token (see [`TokenSource`]) as extensions to
+//    the request.
+//
+// [`TokenSource`]: super::auth::TokenSource
+async fn auth_middleware(auth: Authentication, mut request: Request, next: Next) -> Response {
+    request
+        .extensions_mut()
+        .insert(Arc::new(auth.claims.client_id));
+    request.extensions_mut().insert(auth.source);
     let response = next.run(request).await;
     response
+}
+
+/// Returns the URI to log, omitting the query if it contains the authentication token.
+fn loggable_uri(uri: &Uri) -> &str {
+    if uri.query().is_none() {
+        return uri.path();
+    }
+
+    // decode the query the same way the authentication does (e.g., "%74oken" is "token");
+    // if it cannot be parsed, play it safe and omit it
+    let hide_query = Query::<Vec<(String, String)>>::try_from_uri(uri)
+        .map_or(true, |Query(params)| {
+            params.iter().any(|(k, _)| k.eq_ignore_ascii_case("token"))
+        });
+
+    if hide_query {
+        uri.path()
+    } else {
+        uri.path_and_query().map_or(uri.path(), |pq| pq.as_str())
+    }
 }
 
 async fn version_header(req: Request, next: Next) -> Response {

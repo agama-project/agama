@@ -24,7 +24,7 @@ use crate::{
 };
 use agama_utils::{
     actor::{self, Actor, Handler, MessageHandler},
-    api::bootloader::Config,
+    api::bootloader::{Config, Proposal},
     message::GetResolvables,
     BoxFuture, Resolvable,
 };
@@ -106,6 +106,12 @@ impl MessageHandler<message::GetConfig> for Service {
     }
 }
 
+impl MessageHandler<message::GetProposal> for Service {
+    async fn handle(&mut self, _message: message::GetProposal) -> Result<Option<Proposal>, Error> {
+        Ok(self.client.get_proposal().await?)
+    }
+}
+
 impl MessageHandler<message::GetSystem> for Service {
     async fn handle(&mut self, _message: message::GetSystem) -> Result<Option<Value>, Error> {
         Ok(self.client.get_system().await?)
@@ -131,6 +137,13 @@ impl MessageHandler<message::SetKernelArg> for Service {
             tracing::error!("Failed to set kernel args {:?}", err);
         }
         Ok(())
+    }
+}
+
+impl MessageHandler<message::GetKernelArg> for Service {
+    /// Returns the value of a kernel argument. Mainly used by tests.
+    async fn handle(&mut self, message: message::GetKernelArg) -> Result<Option<String>, Error> {
+        Ok(self.client.get_kernel_arg(&message.id).await?)
     }
 }
 

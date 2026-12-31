@@ -457,6 +457,12 @@ module Y2Storage
       disk_name = parent
       ptable_type = str_to_ptable_type(args)
       disk = Partitionable.find_by_name(@devicegraph, disk_name)
+      # Prevent creating a partition table on a device that already has children
+      if disk&.has_children?
+        raise HierarchyError,
+          "Wrong number of children for #{disk_name} when creating partition_table"
+      end
+
       ptable = disk.create_partition_table(ptable_type)
       ptable.minimal_mbr_gap = @mbr_gap if ptable.respond_to?(:minimal_mbr_gap=) && @mbr_gap
       disk_name
@@ -588,6 +594,11 @@ module Y2Storage
         parent = encryption
       end
       blk_device = BlkDevice.find_by_name(@devicegraph, parent)
+      # Prevent formatting a block device that already has children (e.g. partition table)
+      if blk_device&.has_children?
+        raise HierarchyError, "Wrong number of children for #{parent} when creating file_system"
+      end
+
       file_system = blk_device.create_blk_filesystem(fs_type)
       assign_file_system_params(file_system, fs_param)
       parent

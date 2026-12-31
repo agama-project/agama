@@ -1,4 +1,185 @@
 -------------------------------------------------------------------
+Thu Dec 31 10:10:56 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Replace the unmaintained pam and pam-sys crates with nonstick
+  for the PAM authentication. It does not need libclang or the PAM
+  development headers at build time and fixes CVE-2025-5791 without
+  relying on a pinned git revision.
+- Update the Rust dependencies to their latest compatible versions
+  and drop suseconnect-agama from the main Cargo.toml.
+
+-------------------------------------------------------------------
+Wed Dec 30 11:04:26 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Add support for nfs:// URLs in "agama download" and in the other
+  places where a URL can be used, like YaST did. Add nfs-client
+  as a dependency. Mount the file systems used by the transfers
+  in unique temporary directories (jsc#PED-16097).
+
+-------------------------------------------------------------------
+Mon Dec 28 10:53:33 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Replace TryFrom<&str> implementations with FromStr to
+  try_from_instead_of_from_str lint from Clippy
+  (gh#agama-project/agama#4445).
+
+-------------------------------------------------------------------
+Wed Dec 23 13:30:37 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- "agama config edit" does not lose the edited content on errors:
+  it offers to open the editor again or saves the content to a
+  private temporary file. Add the --resume option to continue
+  editing a saved file (gh#agama-project/agama#4407).
+
+-------------------------------------------------------------------
+Tue Dec 22 12:00:17 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Report the issues found when applying the network configuration
+  (a rejected configuration, or connections that could not be
+  activated, deactivated or removed) in the network system
+  information. They do not block the installation
+  (gh#agama-project/agama#4095, gh#agama-project/agama#4335).
+
+-------------------------------------------------------------------
+Thu Dec 17 14:27:23 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Allow authenticating the WebSockets with the token passed as
+  a query parameter (GET /api/ws?token=<jwt>) as browsers cannot
+  set the Authorization header for WebSockets when running from
+  different origin. Only /api/ws and /api/terminal/ws accept it.
+- Do not log URL queries containing the authentication token.
+- Reject cross-origin connections to the /api/ws WebSocket
+  (Cross-Site WebSocket Hijacking), like /api/terminal/ws does.
+- With "--enable-cors '*'", allow the WebSockets from any origin
+  when the token is passed explicitly (query parameter or the
+  Authorization header), but not when using the cookie.
+
+-------------------------------------------------------------------
+Tue Dec 15 16:56:53 UTC 2026 - Michal Filka <mfilka@suse.com>
+
+- Version 26
+
+-------------------------------------------------------------------
+Tue Dec 15 16:12:16 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Fix "agama" spec file to build on 32 bits ARM CPUs without
+  requiring libsuseconnect (bsc#1287606).
+
+-------------------------------------------------------------------
+Tue Dec 15 12:02:01 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Enable apparmor if the pattern is installed unless the SELinux
+  pattern is installed too (bsc#1293232).
+
+-------------------------------------------------------------------
+Fri Dec 11 09:49:46 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Fix logging registration code and other sensitive information
+  (bsc#1294215)
+
+-------------------------------------------------------------------
+Wed Dec  9 20:13:46 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Properly handle malformed authorization token files.
+- Handle write error in agama-transfer.
+  (gh#agama-project/agama#4358)
+
+-------------------------------------------------------------------
+Wed Dec  9 18:59:42 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Do not set "YAST_SKIP_XML_VALIDATION", it has been removed
+  (related to gh#agama-project/agama#4266)
+
+-------------------------------------------------------------------
+Mon Dec  7 16:27:00 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Prevent cross-site WebSocket hijacking of the terminal: reject
+  handshakes coming from a different origin (unless it is the one
+  given to --enable-cors) and set SameSite=Strict on the
+  authentication cookie (bsc#1287606).
+
+-------------------------------------------------------------------
+Thu Nov 26 10:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Support setting the bootloader type (grub2, systemd-boot, none)
+  in the JSON configuration schema (bootloader.type).
+- Expose the proposed bootloader type in the proposal endpoint.
+  (gh#agama/agama-project#4277)
+
+-------------------------------------------------------------------
+Wed Nov 25 15:36:17 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Export deprecated aliases for question answers and IEEE 802.1X
+  in OpenAPI schema (gh#agama-project/agama#4235, bsc#1290384).
+
+-------------------------------------------------------------------
+Wed Nov 25 15:36:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Filter out `live.password`, `inst.mcp.token`, sensitive boot
+  parameters, and basic auth passwords in URLs from MCP server logs,
+  replacing secrets with `<FILTERED>` to prevent credential exposure.
+
+-------------------------------------------------------------------
+Wed Nov 25 15:34:30 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Make the wireless "mode" and "security" settings of a network
+  connection optional again in the profile, defaulting to
+  "infrastructure" and "none" as documented. The generated network
+  schema had made them required, and a profile without them failed
+  to load.
+- Accept the IEEE 802.1X settings of a network connection under the
+  "ieee-8021x" key in the profile schema too, as the profile already
+  did.
+
+-------------------------------------------------------------------
+Wed Nov 25 11:42:38 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Improve the questions API (gh#agama-project/agama#2028,
+  gh#agama-project/agama#4278):
+  - Add a title to each question.
+  - Fix the wrong checksum question which was using the wrong class
+    ID.
+
+-------------------------------------------------------------------
+Tue Nov 24 16:58:01 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Report the state of the ports nested in a bond or a bridge in the
+  network system information. Its connection types are renamed to
+  SystemNetworkConnection and SystemNetworkConnections in the
+  OpenAPI specification (gh#agama-project/agama#4255).
+
+-------------------------------------------------------------------
+Mon Nov 23 12:00:00 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Start agama-web-server after NetworkManager instead of waiting
+  for network-online.target (gh#agama-project/agama#4217).
+- Parallelize service startup and l10n database loading:
+  - Decompress and parse locales, timezones, and keymaps XML databases
+    concurrently using threads in agama-l10n.
+  - Add GetLocale message to agama-l10n to query active system locale
+    without assembling full system info.
+  - Run hardware scanning (lshw) in background task to overlap with
+    sub-service initialization in agama-manager.
+  - Start independent sub-services concurrently in agama-manager.
+  - Skip reading fallback languages in licenses registry when licenses
+    directory is empty.
+- Add fast file and disk-label existence check for predefined profile
+  locations in agama-autoinstall before delegating to YaST.
+
+-------------------------------------------------------------------
+Wed Nov 18 15:32:09 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
+
+- Added the "inst.cors=<origin>" boot option, its value is passed
+  to the "--enable-cors" option of the web server
+
+-------------------------------------------------------------------
+Tue Nov 17 11:30:16 UTC 2026 - José Iván López González <jlopez@suse.com>
+
+- Add "linux_var" and "linux_var_tmp" to the partition ids in the
+  storage schemas and allow the "xbootldr" partition id in the storage
+  config and model (jsc#PED-17039).
+
+-------------------------------------------------------------------
 Mon Nov 16 08:23:59 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
 
 - Added "x-agama-translated" vendor flag to the openAPI

@@ -41,11 +41,10 @@ translations:
       implantaciones SAP, ya que prepara el proyecto SAP para el futuro, ofrece
       un funcionamiento ininterrumpido y minimiza los riesgos y costes
       operativos.
-    fi: Johtava tietoturvallisen ja luotettavan SAP-alustan käyttöjärjestelmä. SUSE
-      Linux Enterprise Server for SAP applications on hyväksytty
-      SAP-käyttöönottoihin, joka varmistaa SAP-projektin tulevaisuuden tarjoten
-      keskeytymätöntä liiketoimintaa ja minimoi operatiiviset riskit sekä
-      kustannukset.
+    fi: Johtava käyttöjärjestelmä tietoturvalliselle ja luotettavalle SAP-alustalle.
+      SAP-käyttöönottoihin suositeltu SUSE Linux Enterprise Server for SAP
+      Applications varmistaa SAP-projektin tulevaisuuden, takaa liiketoiminnan
+      jatkuvuuden ja minimoi toimintariskit sekä kustannukset.
     fr: Le système d’exploitation leader pour une plateforme SAP sécurisée et
       fiable. Approuvé pour les déploiements SAP, SUSE Linux Enterprise Server
       for SAP assure la pérennité du projet SAP, offre une continuité des
@@ -67,6 +66,10 @@ translations:
       ສຳລັບແອັບພລິເຄຊັນ SAP ຊ່ວຍຮອງຮັບ ອະນາຄົດຂອງໂຄງການ SAP,
       ຊ່ວຍໃຫ້ທຸລະກິດດຳເນີນໄປໄດ້ຢ່າງບໍ່ຂາດສາຍ, ແລະ ຫຼຸດຜ່ອນຄວາມສ່ຽງ
       ລວມທັງຕົ້ນທຶນໃນການດຳເນີນງານ.
+    lv: Vadošā operētājsistēma drošai un uzticamai SAP platformai. SUSE Linux
+      Enterprise Server for SAP applications, kas ir apstiprināta SAP
+      izvietošanai, sagatavo SAP projektu nākotnei, nodrošina nepārtrauktu
+      uzņēmuma darbību un samazina darbības riskus un izmaksas.
     pl: Wiodący system operacyjny dla bezpiecznej i niezawodnej platformy SAP. „SUSE
       Linux Enterprise Server for SAP Applications”, zatwierdzony do wdrożeń
       SAP, zapewnia długoterminową stabilność projektu SAP, ciągłość działania
@@ -81,6 +84,11 @@ translations:
       SAP, SUSE Linux Enterprise Server pre aplikácie SAP zabezpečuje budúcnosť
       projektu SAP, poskytuje nepretržitý chod podniku a minimalizuje
       prevádzkové riziká a náklady.
+    su: Sistem operasi panghareupna pikeun platform SAP anu aman tur bisa
+      diandelkeun. Diarojong pisan pikeun pamasangan SAP, SUSE Linux Enterprise
+      Server for SAP applications ngajadikeun proyék SAP leuwih siap pikeun
+      mangsa hareup, ngajaga bisnis tetep lancar tanpa kendala, sarta ngirangan
+      résiko jeung biaya operasional.
     sv: Det ledande operativsystemet för en säker och pålitlig SAP-plattform.
       Godkänd för SAP utrullningar, SUSE Linux Enterprise Server för
       SAP-applikationer framtidssäkrar SAP-projektet, erbjuder oavbrutna affärer
@@ -104,7 +112,7 @@ translations:
         de: Standard
         el: Τυπικό
         es: Estándar
-        fi: Tavalinen
+        fi: Vakio
         fr: Standard
         he: מערכת רגילה
         id: Standar
@@ -113,12 +121,15 @@ translations:
         ka: სტანდარტული
         kab: Tizeɣt
         lo: ມາດຕະຖານ
+        lv: Standarta
         nb_NO: Standard
         nl: Standaard
         pl: Standardowy
         pt_BR: Padrão
         ru: Стандартный
         sk: Štandardný
+        su: 'PENERJEMAH: Ngaran mode pamasangan pikeun produk "SUSE Linux Enterprise
+          Server 16.1".'
         sv: Standard
         tr: Standart
         uk: Стандартний
@@ -140,10 +151,13 @@ translations:
         ka: სტანდარტული სისტემა
         kab: Anagraw n tizeɣt
         lo: ລະບົບມາດຕະຖານ
+        lv: Standarta sistēma
         pl: Standardowy system
         pt_BR: Sistema padrão
         ru: Стандартная система
         sk: Štandardný systém
+        su: 'PENERJEMAH: Ngaran mode pamasangan pikeun produk "SUSE Linux Enterprise
+          Server 16.1".'
         sv: Standard system
         tr: Standart sistem
         uk: Стандартна система
@@ -165,11 +179,14 @@ translations:
         ja: 不変型
         ka: უცვლადი
         lo: ປ່ຽນແປງບໍ່ໄດ້ (Immutable)
+        lv: Nemaināma
         nb_NO: Immutable
         pl: Niezmienny
         pt_BR: Imutável
         ru: Неизменяемый
         sk: Nemenný
+        su: 'PENERJEMAH: Ngaran mode pamasangan pikeun produk "SUSE Linux Enterprise
+          Server 16.1".'
         sv: Oföränderlig
         tr: Değiştirilemez
         uk: Незмінний
@@ -190,11 +207,14 @@ translations:
         ja: 不可分な更新機能を持つ不変型システム
         ka: უცვლელი სისტემა ატომური განახლებებით
         lo: ລະບົບທີ່ປ່ຽນແປງບໍ່ໄດ້ ພ້ອມກັບການອັບເດດແບບ atomic
+        lv: Nemaināma sistēma ar atomāriem atjauninājumiem
         nb_NO: Et uforanderlig system med atomiske oppdateringer
         pl: Niezmienny system z atomowymi aktualizacjami
         pt_BR: Sistema imutável com atualizações atômicas
         ru: Неизменяемая система с атомарными обновлениями
         sk: Nemenný systém s atomickými aktualizáciami
+        su: 'PENERJEMAH: Ngaran mode pamasangan pikeun produk "SUSE Linux Enterprise
+          Server 16.1".'
         sv: Oföränderligt system med atomiska uppdateringar
         tr: Atomik güncellemelerle değiştirilemez sistem
         uk: Незмінна система з атомарними оновленнями

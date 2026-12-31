@@ -33,7 +33,6 @@ import type {
   ConfigModel,
   Data,
   Partitionable,
-  Device,
   DeviceCollection,
 } from "~/model/storage/config-model";
 
@@ -94,18 +93,6 @@ function useDisableBoot(): DisableBootConfigFn {
   return () => putStorageModel(configModel.boot.disable(config));
 }
 
-function useDevice(collection: DeviceCollection, index: number): Device | null {
-  const { data } = useSuspenseQuery({
-    ...configModelQuery,
-    select: useCallback(
-      (data: ConfigModel.Config | null): Device | null =>
-        data ? configModel.findDevice(data, collection, index) : null,
-      [collection, index],
-    ),
-  });
-  return data;
-}
-
 function usePartitionable(
   collection: Partitionable.CollectionName,
   index: number,
@@ -116,18 +103,6 @@ function usePartitionable(
       (data: ConfigModel.Config | null): Partitionable.Device | null =>
         data ? configModel.partitionable.find(data, collection, index) : null,
       [collection, index],
-    ),
-  });
-  return data;
-}
-
-function useDrive(index: number): ConfigModel.Drive | null {
-  const { data } = useSuspenseQuery({
-    ...configModelQuery,
-    select: useCallback(
-      (data: ConfigModel.Config | null): ConfigModel.Drive | null =>
-        data ? configModel.drive.find(data, index) : null,
-      [index],
     ),
   });
   return data;
@@ -149,18 +124,6 @@ function useDeleteDrive(): DeleteDriveFn {
   return (index: number) => {
     putStorageModel(configModel.drive.remove(config, index));
   };
-}
-
-function useMdRaid(index: number): ConfigModel.MdRaid | null {
-  const { data } = useSuspenseQuery({
-    ...configModelQuery,
-    select: useCallback(
-      (data: ConfigModel.Config | null): ConfigModel.MdRaid | null =>
-        data ? configModel.mdRaid.find(data, index) : null,
-      [index],
-    ),
-  });
-  return data;
 }
 
 type AddReusedMdRaidFn = (data: Data.MdRaid) => void;
@@ -233,12 +196,32 @@ function useDeleteVolumeGroup(): DeleteVolumeGroupFn {
   };
 }
 
+/**
+ * Frees the mount path a device is saved with, unless the device itself
+ * already uses it. The forms only save a device with a mount path that
+ * something else holds when the user chose to take it over, so freeing it is
+ * either a no-op or what the user asked for. The holder stops using it the way
+ * "Stop using" does (see configModel.releaseMountPath).
+ *
+ * @param currentMountPath - The mount path the device uses before saving, if
+ *   any.
+ */
+function releaseMountPathFor(
+  config: ConfigModel.Config,
+  mountPath: string | undefined,
+  currentMountPath?: string,
+): ConfigModel.Config {
+  if (!mountPath || mountPath === currentMountPath) return config;
+  return configModel.releaseMountPath(config, mountPath);
+}
+
 type AddLogicalVolumeFn = (vgIndex: number, data: Data.LogicalVolume) => void;
 
 function useAddLogicalVolume(): AddLogicalVolumeFn {
   const config = useConfigModel();
   return (vgIndex: number, data: Data.LogicalVolume) => {
-    putStorageModel(configModel.logicalVolume.add(config, vgIndex, data));
+    const base = releaseMountPathFor(config, data.mountPath);
+    putStorageModel(configModel.logicalVolume.add(base, vgIndex, data));
   };
 }
 
@@ -247,7 +230,8 @@ type EditLogicalVolumeFn = (vgIndex: number, mountPath: string, data: Data.Logic
 function useEditLogicalVolume(): EditLogicalVolumeFn {
   const config = useConfigModel();
   return (vgIndex: number, mountPath: string, data: Data.LogicalVolume) => {
-    putStorageModel(configModel.logicalVolume.edit(config, vgIndex, mountPath, data));
+    const base = releaseMountPathFor(config, data.mountPath, mountPath);
+    putStorageModel(configModel.logicalVolume.edit(base, vgIndex, mountPath, data));
   };
 }
 
@@ -268,7 +252,8 @@ type AddPartitionFn = (
 function useAddPartition(): AddPartitionFn {
   const config = useConfigModel();
   return (collection: Partitionable.CollectionName, index: number, data: Data.Partition) => {
-    putStorageModel(configModel.partition.add(config, collection, index, data));
+    const base = releaseMountPathFor(config, data.mountPath);
+    putStorageModel(configModel.partition.add(base, collection, index, data));
   };
 }
 
@@ -287,7 +272,8 @@ function useEditPartition(): EditPartitionFn {
     mountPath: string,
     data: Data.Partition,
   ) => {
-    putStorageModel(configModel.partition.edit(config, collection, index, mountPath, data));
+    const base = releaseMountPathFor(config, data.mountPath, mountPath);
+    putStorageModel(configModel.partition.edit(base, collection, index, mountPath, data));
   };
 }
 
@@ -320,7 +306,9 @@ function useSetEncryption(): SetEncryptionFn {
 function useSetFilesystem(): SetFilesystemFn {
   const config = useConfigModel();
   return (collection: Partitionable.CollectionName, index: number, data: Data.Formattable) => {
-    putStorageModel(configModel.partitionable.setFilesystem(config, collection, index, data));
+    const device = configModel.partitionable.find(config, collection, index);
+    const base = releaseMountPathFor(config, data.mountPath, device?.mountPath);
+    putStorageModel(configModel.partitionable.setFilesystem(base, collection, index, data));
   };
 }
 
@@ -379,12 +367,9 @@ export {
   useSetBootDevice,
   useSetDefaultBootDevice,
   useDisableBoot,
-  useDevice,
   usePartitionable,
-  useDrive,
   useAddDrive,
   useDeleteDrive,
-  useMdRaid,
   useAddMdRaid,
   useDeleteMdRaid,
   useConvertPartitionableToVolumeGroup,

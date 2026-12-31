@@ -78,3 +78,6 @@ user_pref("browser.ml.linkPreview.enabled", false);
 user_pref("browser.startup.page", 1);
 // custom homepage: the value is expected to be replaced with the login URL by the startup script
 user_pref("browser.startup.homepage", "__HOMEPAGE__");
+
+// do not show the VPN promo popup
+user_pref("browser.vpn_promo.enabled", false);

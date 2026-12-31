@@ -76,19 +76,21 @@ describe("Page", () => {
   });
 
   it("renders a single banner and a single main landmark", () => {
-    installerRender(<Page title="Software">The Content</Page>);
+    installerRender(<Page breadcrumbs={[{ label: "Software" }]}>The Content</Page>);
     expect(screen.getAllByRole("banner")).toHaveLength(1);
     expect(screen.getAllByRole("main")).toHaveLength(1);
     expect(screen.queryByRole("contentinfo")).toBeNull();
   });
 
-  it("renders the given title as the top level heading", () => {
-    installerRender(<Page title="Software">The Content</Page>);
+  it("renders the current breadcrumb as the top level heading", () => {
+    installerRender(<Page breadcrumbs={[{ label: "Software" }]}>The Content</Page>);
     screen.getByRole("heading", { level: 1, name: "Software" });
   });
 
   it("moves the focus to the content when the user follows the skip link", async () => {
-    const { user } = installerRender(<Page title="Software">The Content</Page>);
+    const { user } = installerRender(
+      <Page breadcrumbs={[{ label: "Software" }]}>The Content</Page>,
+    );
     await user.click(screen.getByRole("link", { name: "Skip to content" }));
     expect(document.activeElement).toContainElement(screen.getByText("The Content"));
   });

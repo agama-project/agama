@@ -44,9 +44,9 @@ import type { L10nData } from "./queries";
  * language, keyboard layout and time zone.
  *
  * Mirrors the system and authentication forms: a single form with one Accept
- * and one Cancel, staying mounted after submit (useFormSubmit) and reading its
- * frozen initial data via withFrozenQuery so the option lists and the current
- * selection do not shift while the user is editing.
+ * and one Cancel. After a successful submit, or when nothing changed, it leaves
+ * the page. It reads its frozen initial data via withFrozenQuery so the option
+ * lists and the current selection do not shift while the user is editing.
  */
 function L10nForm({ locales, keymaps, timezones, locale, keymap, timezone }: L10nData) {
   // useFormSubmit is initialized before useAppForm so onSubmitAsync can be
@@ -55,11 +55,13 @@ function L10nForm({ locales, keymaps, timezones, locale, keymap, timezone }: L10
     onSubmit: async (formValues, fieldMeta) => {
       const l10n = buildL10nConfig(formValues, fieldMeta);
 
-      if (!l10n) return { noChanges: true };
+      if (!l10n) return;
 
-      return patchConfig({ l10n })
-        .then(() => ({ patched: true as const }))
-        .catch(({ message }) => ({ error: message }));
+      try {
+        await patchConfig({ l10n });
+      } catch ({ message }) {
+        return message;
+      }
     },
   });
 
@@ -98,7 +100,7 @@ function L10nForm({ locales, keymaps, timezones, locale, keymap, timezone }: L10
           }
         </form.Subscribe>
 
-        {/* Success / no-changes / validation error alerts, managed by useFormSubmit */}
+        {/* Validation error alert, managed by useFormSubmit */}
         <AlertSubscribe form={form} />
 
         <LanguageField form={form} locales={locales} />

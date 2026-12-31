@@ -41,47 +41,24 @@ module Yast2
       end
     end
 
-    describe ".find!" do
-      it "returns the unit object specified in parameter" do
-        socket = systemd_socket.find "iscsid"
-        expect(socket).to be_a(Systemd::Unit)
-        expect(socket.unit_type).to eq("socket")
-        expect(socket.unit_name).to eq("iscsid")
+    describe ".for_service" do
+      let(:finder) { instance_double(Yast2::Systemd::SocketFinder, for_service: socket) }
+      let(:socket) { instance_double(Systemd::Socket) }
+
+      before do
+        subject.reset
+        allow(Yast2::Systemd::SocketFinder).to receive(:new).and_return(finder)
       end
 
-      it "raises Systemd::SocketNotFound error if unit does not exist" do
-        stub_sockets(socket: "unknown")
-        expect { systemd_socket.find!("unknown") }.to raise_error(Systemd::SocketNotFound)
-      end
-    end
-
-    describe ".all" do
-      it "returns all supported sockets found" do
-        sockets = systemd_socket.all
-        expect(sockets).to be_a(Array)
-        expect(sockets).not_to be_empty
-        sockets.each { |s| expect(s.unit_type).to eq("socket") }
+      it "returns the socket for the given service" do
+        expect(subject.for_service("cups")).to eq(socket)
       end
 
-      describe ".for_service" do
-        let(:finder) { instance_double(Yast2::Systemd::SocketFinder, for_service: socket) }
-        let(:socket) { instance_double(Systemd::Socket) }
+      context "when there is no associated socket" do
+        let(:socket) { nil }
 
-        before do
-          subject.reset
-          allow(Yast2::Systemd::SocketFinder).to receive(:new).and_return(finder)
-        end
-
-        it "returns the socket for the given service" do
-          expect(subject.for_service("cups")).to eq(socket)
-        end
-
-        context "when there is no associated socket" do
-          let(:socket) { nil }
-
-          it "returns nil" do
-            expect(subject.for_service("cups")).to be_nil
-          end
+        it "returns nil" do
+          expect(subject.for_service("cups")).to be_nil
         end
       end
     end

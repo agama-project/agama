@@ -86,6 +86,8 @@ function buildNtpConfig(
  * - Hostname: choose between a transient hostname (provided by the network) or
  *   a static one (set manually)
  * - NTP: choose between default NTP servers or custom ones
+ *
+ * After a successful submit, or when nothing changed, it leaves the page.
  */
 export default function SystemForm() {
   const { ntp } = useConfig();
@@ -104,11 +106,13 @@ export default function SystemForm() {
         ntp: buildNtpConfig(formValues, fieldMeta),
       });
 
-      if (isEmpty(config)) return { noChanges: true };
+      if (isEmpty(config)) return;
 
-      return patchConfig(config)
-        .then(() => ({ patched: true as const }))
-        .catch(({ message }) => ({ error: message }));
+      try {
+        await patchConfig(config);
+      } catch ({ message }) {
+        return message;
+      }
     },
   });
 
@@ -154,7 +158,7 @@ export default function SystemForm() {
           }
         </form.Subscribe>
 
-        {/* Success / no-changes / validation error alerts — managed by useFormSubmit */}
+        {/* Validation error alert, managed by useFormSubmit */}
         <AlertSubscribe form={form} />
 
         <HostnameFields form={form} />

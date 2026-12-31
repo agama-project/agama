@@ -330,10 +330,14 @@ pub fn api_url(host: String) -> anyhow::Result<Url> {
 
 fn find_client_token(api_url: &Url) -> Option<AuthToken> {
     let hostname = api_url.host_str().unwrap_or("localhost");
-    if let Ok(hosts_file) = AuthTokensFile::read() {
-        if let Some(token) = hosts_file.get_token(hostname) {
-            return Some(token);
+    match AuthTokensFile::read() {
+        Ok(hosts_file) => {
+            if let Some(token) = hosts_file.get_token(hostname) {
+                return Some(token);
+            }
         }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Err(e) => eprintln!("Warning: failed to read tokens file: {e}"),
     }
 
     AuthToken::master()

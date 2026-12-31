@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 20:22+0000\n"
-"PO-Revision-Date: 2026-10-20 15:13+0000\n"
+"POT-Creation-Date: 2026-12-23 13:31+0000\n"
+"PO-Revision-Date: 2026-12-24 05:14+0000\n"
 "Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
 "Language-Team: Indonesian <https://l10n.opensuse.org/projects/agama/agama-"
 "rust-master/id/>\n"
@@ -17,9 +17,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.10.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
-#: agama-autoinstall/src/auto_loader.rs:142
+#: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
 "Configuration cannot be applied because it is invalid or could not be "
 "reached."
@@ -27,34 +27,46 @@ msgstr ""
 "Konfigurasi tidak dapat diterapkan karena tidak valid atau tidak dapat "
 "dijangkau."
 
-#: agama-autoinstall/src/questions.rs:47
+#: agama-autoinstall/src/auto_loader.rs:169
+msgid "Configuration error"
+msgstr "Kesalahan konfigurasi"
+
+#: agama-autoinstall/src/questions.rs:49
 msgid "Reload configuration"
 msgstr "Muat ulang konfigurasi"
 
-#: agama-autoinstall/src/questions.rs:48
+#: agama-autoinstall/src/questions.rs:50
 msgid "Skip and configure manually"
 msgstr "Lewati dan konfigurasikan secara manual"
 
-#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:372
+#: agama-autoinstall/src/questions.rs:79 agama-cli/src/config.rs:411
 msgid "Found unsupported elements in the AutoYaST profile:"
 msgstr "Ditemukan elemen yang tidak didukung dalam profil AutoYaST:"
 
-#: agama-autoinstall/src/questions.rs:92
-#: agama-software/src/callbacks/install.rs:81
-msgid "Continue"
-msgstr "Lanjutkan"
+#: agama-autoinstall/src/questions.rs:94
+msgid "Load the profile"
+msgstr "Muat profil"
 
-#: agama-autoinstall/src/questions.rs:93
-msgid "Abort"
-msgstr "Batalkan"
+#: agama-autoinstall/src/questions.rs:95
+#: agama-software/src/callbacks/security.rs:120
+msgid "Skip"
+msgstr "Lewati"
+
+#: agama-autoinstall/src/questions.rs:97
+msgid "Unsupported AutoYaST elements"
+msgstr "Elemen AutoYaST tidak didukung"
 
 #. TRANSLATORS: {0} is a URL
-#: agama-autoinstall/src/scripts.rs:135
+#: agama-autoinstall/src/scripts.rs:136
 msgid ""
 "It was not possible to load the script from {0}. Do you want to try again?"
 msgstr ""
 "Tidak memungkinkan untuk memuat skrip dari {0}. Apakah Anda ingin mencoba "
 "lagi?"
+
+#: agama-autoinstall/src/scripts.rs:139
+msgid "Configuration script failed"
+msgstr "Skrip konfigurasi gagal"
 
 #. TRANSLATORS: CLI help for: agama auth
 #: agama-cli/src/auth.rs:65
@@ -124,7 +136,7 @@ msgid "Please enter the root password:"
 msgstr "Silakan masukkan kata sandi root:"
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
 msgstr "Belum terotentikasi di {0}"
 
@@ -263,12 +275,12 @@ msgid "Display the events in a more human-readable way"
 msgstr "Tampilkan peristiwa dengan cara yang lebih mudah dibaca manusia"
 
 #. TRANSLATORS: CLI help for: agama config
-#: agama-cli/src/config.rs:46
+#: agama-cli/src/config.rs:53
 msgid "Inspect or change the installation settings"
 msgstr "Periksa atau ubah pengaturan instalasi"
 
 #. TRANSLATORS: CLI help for: agama config (details)
-#: agama-cli/src/config.rs:48
+#: agama-cli/src/config.rs:55
 msgid ""
 "You can inspect and change installation settings from the command-line. The "
 "\"show\" subcommand generates a \"profile\" which is a JSON document "
@@ -285,23 +297,23 @@ msgstr ""
 "(lengkap atau sebagian) menggunakan subperintah \"load\"."
 
 #. TRANSLATORS: CLI help for: agama config load
-#: agama-cli/src/config.rs:64
+#: agama-cli/src/config.rs:71
 msgid "Read and load a profile"
 msgstr "Baca dan muat profil"
 
 #. TRANSLATORS: CLI help for: agama config load <URL_OR_PATH>
 #. TRANSLATORS: CLI help for: agama config generate <URL_OR_PATH>
-#: agama-cli/src/config.rs:70 agama-cli/src/config.rs:166
+#: agama-cli/src/config.rs:77 agama-cli/src/config.rs:173
 msgid "JSON file: URL or path or `-` for standard input"
 msgstr "Berkas JSON: URL atau path atau `-` untuk masukan standar"
 
 #. TRANSLATORS: CLI help for: agama config show
-#: agama-cli/src/config.rs:80
+#: agama-cli/src/config.rs:87
 msgid "Generate an installation profile with the current settings"
 msgstr "Hasilkan profil instalasi dengan pengaturan saat ini"
 
 #. TRANSLATORS: CLI help for: agama config show (details)
-#: agama-cli/src/config.rs:85
+#: agama-cli/src/config.rs:92
 msgid ""
 "It is possible that many configuration settings do not have a value. Those "
 "settings are not included in the output.\n"
@@ -315,17 +327,17 @@ msgstr ""
 "load\"."
 
 #. TRANSLATORS: CLI help for: agama config show --output <FILE_PATH>
-#: agama-cli/src/config.rs:103
+#: agama-cli/src/config.rs:110
 msgid "Save the output here (goes to stdout if not given)"
 msgstr "Simpan keluaran di sini (akan dikirim ke stdout jika tidak diberikan)"
 
 #. TRANSLATORS: CLI help for: agama config validate
-#: agama-cli/src/config.rs:110
+#: agama-cli/src/config.rs:117
 msgid "Validate a profile using JSON Schema"
 msgstr "Validasi profil menggunakan JSON Schema"
 
 #. TRANSLATORS: CLI help for: agama config validate (details)
-#: agama-cli/src/config.rs:115
+#: agama-cli/src/config.rs:122
 msgid ""
 "Schema is available at /usr/share/agama/openapi/nightly/schemas/"
 "config.schema.json Note: validation is always done as part of all other "
@@ -336,12 +348,12 @@ msgstr ""
 "semua perintah \"agama config\" lainnya."
 
 #. TRANSLATORS: CLI help for: agama config validate <URL_OR_PATH>
-#: agama-cli/src/config.rs:129
+#: agama-cli/src/config.rs:136
 msgid "JSON file, URL or path or `-` for standard input"
 msgstr "Berkas JSON, URL atau path atau `-` untuk masukan standar"
 
 #. TRANSLATORS: CLI help for: agama config validate --local
-#: agama-cli/src/config.rs:137
+#: agama-cli/src/config.rs:144
 msgid ""
 "Run subcommands (if possible) in local mode - without trying to connect to "
 "remote agama server"
@@ -350,7 +362,7 @@ msgstr ""
 "terhubung ke server agama jarak jauh"
 
 #. TRANSLATORS: CLI help for: agama config generate
-#: agama-cli/src/config.rs:144
+#: agama-cli/src/config.rs:151
 msgid ""
 "Generate and print a native Agama JSON configuration from any kind and "
 "location"
@@ -359,7 +371,7 @@ msgstr ""
 "pun"
 
 #. TRANSLATORS: CLI help for: agama config generate (details)
-#: agama-cli/src/config.rs:146
+#: agama-cli/src/config.rs:153
 msgid ""
 "Kinds:\n"
 "- JSON\n"
@@ -388,36 +400,81 @@ msgstr ""
 "profile.jsonnet"
 
 #. TRANSLATORS: CLI help for: agama config edit
-#: agama-cli/src/config.rs:172
+#: agama-cli/src/config.rs:179
 msgid "Edit and update installation option using an external editor"
 msgstr "Edit dan perbarui opsi instalasi menggunakan editor eksternal"
 
 #. TRANSLATORS: CLI help for: agama config edit (details)
-#: agama-cli/src/config.rs:177
+#: agama-cli/src/config.rs:184
 msgid ""
 "The changes are not applied if the editor exits with an error code.\n"
+"\n"
+"If the edited content is not valid or the configuration cannot be applied, "
+"the error is displayed and you can choose to open the editor again with your "
+"changes. If you decide to quit, the content is saved to a temporary file "
+"(readable only by you) and its path is displayed. You can resume editing it "
+"later with the --resume option.\n"
 "\n"
 "If an editor is not specified, it honors the EDITOR environment variable. It "
 "falls back to `/usr/bin/vi` as a last resort."
 msgstr ""
-"Perubahan tidak akan diterapkan jika editor keluar dengan kode galat.\n"
+"Perubahan tidak diterapkan jika editor keluar dengan kode kesalahan.\n"
 "\n"
-"Jika editor tidak ditentukan, perintah ini akan mengikuti variabel "
-"lingkungan EDITOR. Sebagai pilihan terakhir, perintah ini akan menggunakan `/"
-"usr/bin/vi`."
+"Jika konten yang diedit tidak valid atau konfigurasi tidak dapat diterapkan, "
+"kesalahan akan ditampilkan dan Anda dapat memilih untuk membuka kembali "
+"editor dengan perubahan Anda. Jika Anda memutuskan untuk keluar, konten akan "
+"disimpan ke file sementara (hanya dapat dibaca oleh Anda) dan path-nya akan "
+"ditampilkan. Anda dapat melanjutkan pengeditannya nanti dengan opsi --"
+"resume.\n"
+"\n"
+"Jika editor tidak ditentukan, sistem akan menggunakan variabel lingkungan "
+"EDITOR. Sebagai pilihan terakhir, sistem akan menggunakan `/usr/bin/vi`."
 
 #. TRANSLATORS: CLI help for: agama config edit --editor <EDITOR>
-#: agama-cli/src/config.rs:194
+#: agama-cli/src/config.rs:206
 msgid "Editor command (including additional arguments if needed)"
 msgstr "Perintah editor (termasuk argumen tambahan jika diperlukan)"
 
-#: agama-cli/src/config.rs:217
+#. TRANSLATORS: CLI help for: agama config edit --resume <PATH>
+#: agama-cli/src/config.rs:216
+msgid ""
+"Start editing from a file saved by a previous run instead of the current "
+"configuration"
+msgstr ""
+"Mulai mengedit dari file yang disimpan oleh eksekusi sebelumnya, bukan dari "
+"konfigurasi saat ini"
+
+#: agama-cli/src/config.rs:240
 msgid "It is not a valid JSON file"
 msgstr "Ini bukan berkas JSON yang valid"
 
-#: agama-cli/src/config.rs:435
-msgid "Ignoring the changes because the editor was closed with an error code."
-msgstr "Mengabaikan perubahan karena editor ditutup dengan kode galat."
+#. TRANSLATORS: {0} is a file path
+#: agama-cli/src/config.rs:271
+msgid "Could not read {0}"
+msgstr "Tidak dapat membaca {0}"
+
+#. TRANSLATORS: {0} is a file path
+#: agama-cli/src/config.rs:529
+msgid ""
+"The configuration was not applied. Your changes were saved to {0}. Use "
+"\"agama config edit --resume {0}\" to continue editing them and remove the "
+"file when you do not need it anymore"
+msgstr ""
+"Konfigurasi tidak diterapkan. Perubahan Anda telah disimpan ke {0}. Gunakan "
+"\"agama config edit --resume {0}\" untuk melanjutkan pengeditan, dan hapus "
+"file tersebut jika sudah tidak diperlukan"
+
+#: agama-cli/src/config.rs:539
+msgid "The content is not valid JSON"
+msgstr "Konten bukan JSON yang valid"
+
+#: agama-cli/src/config.rs:591
+msgid "Error"
+msgstr "Kesalahan"
+
+#: agama-cli/src/config.rs:593
+msgid "Do you want to edit the content again?"
+msgstr "Apakah Anda ingin mengedit konten tersebut lagi?"
 
 #. TRANSLATORS: CLI help for: agama
 #: agama-cli/src/lib.rs:92
@@ -595,7 +652,7 @@ msgstr "Keamanan"
 #. TRANSLATORS: fallback for a scope not known to this client version
 #: agama-cli/src/monitor/ui.rs:77 agama-cli/src/monitor/ui/summary.rs:106
 msgid "Unknown"
-msgstr ""
+msgstr "Tidak diketahui"
 
 #: agama-cli/src/monitor/ui/content.rs:64
 msgid "Installation complete."
@@ -644,7 +701,7 @@ msgstr "dari"
 #. TRANSLATORS: additional data that question passed to user beside main question message
 #: agama-cli/src/monitor/ui/question.rs:307
 msgid "Technical details"
-msgstr "Detail teknis"
+msgstr "Rincian teknis"
 
 #. TRANSLATORS: CLI hint how to scroll through additional data
 #: agama-cli/src/monitor/ui/question.rs:317
@@ -653,7 +710,7 @@ msgstr "gunakan PageUp/PageDown untuk menggulir"
 
 #: agama-cli/src/monitor/ui/question.rs:371
 msgid "Password"
-msgstr "Kata sandi"
+msgstr "kata sandi"
 
 #: agama-cli/src/monitor/ui/question.rs:377
 msgid "Location"
@@ -668,6 +725,8 @@ msgid ""
 "This question needs a kind of answer this client version does not support. "
 "Choosing an action below might not answer it as intended."
 msgstr ""
+"Pertanyaan ini memerlukan jenis jawaban yang tidak didukung oleh versi klien "
+"ini. Memilih tindakan di bawah mungkin tidak menjawabnya sesuai harapan."
 
 #: agama-cli/src/monitor/ui/summary.rs:47
 msgid "Host: "
@@ -818,15 +877,27 @@ msgstr ""
 "Ada pertanyaan yang belum dijawab. Gunakan perintah \"agama monitor\" atau "
 "antarmuka web untuk menjawabnya:"
 
+#: agama-files/src/runner.rs:152
+msgid "Failed to run a script"
+msgstr "Gagal menjalankan skrip"
+
 #. TRANSLATORS: %s is replaced by the script name.
 #: agama-files/src/service.rs:183
 msgid "Failed to retrieve the script %s. Do you want to try again?"
 msgstr "Gagal mengambil skrip %s. Apakah Anda ingin mencoba lagi?"
 
+#: agama-files/src/service.rs:186
+msgid "Script fetching error"
+msgstr "Kesalahan pengambilan skrip"
+
 #. TRANSLATORS: %s is replaced by the script name.
-#: agama-files/src/service.rs:207
+#: agama-files/src/service.rs:208
 msgid "Failed to write the file %s. Do you want to try again?"
 msgstr "Gagal menulis file %s. Apakah Anda ingin mencoba lagi?"
+
+#: agama-files/src/service.rs:210
+msgid "File write error"
+msgstr "Kesalahan penulisan berkas"
 
 #: agama-manager/src/actions.rs:78
 msgid "Prepare the system"
@@ -932,15 +1003,101 @@ msgstr "Menyimpan pengaturan bootloader"
 msgid "Preparing the software proposal"
 msgstr "Menyiapkan usulan perangkat lunak"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "Mengkonfigurasi SELinux"
+#: agama-manager/src/actions.rs:777
+msgid "Configuring the security module"
+msgstr "Mengonfigurasi modul keamanan"
 
-#: agama-network/src/service.rs:163
+#. TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
+#: agama-network/src/issues.rs:144
+msgid ""
+"The network configuration was not applied: the connection {0} is not valid"
+msgstr "Konfigurasi jaringan tidak diterapkan: koneksi {0} tidak valid"
+
+#: agama-network/src/issues.rs:151
+msgid "The network configuration was not applied, as it is not valid"
+msgstr "Konfigurasi jaringan tidak diterapkan karena tidak valid"
+
+#: agama-network/src/issues.rs:161
+msgid "The network configuration could not be applied"
+msgstr "Konfigurasi jaringan tidak dapat diterapkan"
+
+#. TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
+#: agama-network/src/issues.rs:172
+msgid "The connection {0} could not be removed"
+msgstr "Koneksi {0} tidak dapat dihapus"
+
+#. TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
+#: agama-network/src/issues.rs:186
+msgid "The connection {0} could not be activated"
+msgstr "Koneksi {0} tidak dapat diaktifkan"
+
+#. TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0", and {1} by
+#. the reason, e.g. "the cable is unplugged".
+#: agama-network/src/issues.rs:206
+msgid "The connection {0} could not be activated: {1}"
+msgstr "Koneksi {0} tidak dapat diaktifkan: {1}"
+
+#. TRANSLATORS: reason why a network connection could not be activated; {0} is replaced
+#. by a network device name, e.g. "eth1".
+#: agama-network/src/issues.rs:225
+msgid "the device {0} was not found"
+msgstr "perangkat {0} tidak ditemukan"
+
+#: agama-network/src/issues.rs:258
+msgid "the device could not be configured"
+msgstr "perangkat tidak dapat dikonfigurasi"
+
+#: agama-network/src/issues.rs:259
+msgid "no IP configuration could be obtained"
+msgstr "tidak ada konfigurasi IP yang dapat diperoleh"
+
+#: agama-network/src/issues.rs:260
+msgid "the password or other secrets are missing or wrong"
+msgstr "kata sandi atau secret lainnya hilang atau salah"
+
+#: agama-network/src/issues.rs:261
+msgid "the authentication failed"
+msgstr "autentikasi gagal"
+
+#: agama-network/src/issues.rs:262
+msgid "the authentication settings are not valid"
+msgstr "pengaturan autentikasi tidak valid"
+
+#: agama-network/src/issues.rs:263
+msgid "the authentication service failed"
+msgstr "layanan autentikasi gagal"
+
+#: agama-network/src/issues.rs:264
+msgid "the authentication timed out"
+msgstr "autentikasi kehabisan waktu"
+
+#: agama-network/src/issues.rs:266
+msgid "no address could be obtained via DHCP"
+msgstr "tidak ada alamat yang dapat diperoleh melalui DHCP"
+
+#: agama-network/src/issues.rs:268
+msgid "the cable is unplugged"
+msgstr "kabel tidak terpasang"
+
+#: agama-network/src/issues.rs:269
+msgid "the wireless network was not found"
+msgstr "jaringan nirkabel tidak ditemukan"
+
+#. TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
+#: agama-network/src/issues.rs:280
+msgid "The connection {0} did not come up in time"
+msgstr "Koneksi {0} tidak aktif tepat waktu"
+
+#. TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
+#: agama-network/src/issues.rs:293
+msgid "The connection {0} could not be deactivated"
+msgstr "Koneksi {0} tidak dapat dinonaktifkan"
+
+#: agama-network/src/service.rs:169
 msgid "Writing network configuration"
 msgstr "Menulis konfigurasi jaringan"
 
-#: agama-network/src/service.rs:164
+#: agama-network/src/service.rs:170
 msgid "Syncing the network service state"
 msgstr "Menyinkronkan status layanan jaringan"
 
@@ -949,55 +1106,80 @@ msgid "Reject"
 msgstr "Tolak"
 
 #: agama-security/src/service.rs:227
-#: agama-software/src/callbacks/security.rs:119
+#: agama-software/src/callbacks/security.rs:120
 msgid "Trust"
 msgstr "Percayai"
 
-#: agama-security/src/service.rs:228
+#: agama-security/src/service.rs:229
 msgid ""
-"Trying to import a self-signed certificate. Do you want to trust it and "
-"register the product?"
+"The registration server uses a self-signed certificate. Do you want to trust "
+"the certificate?"
 msgstr ""
-"Mencoba mengimpor sertifikat yang ditandatangani sendiri. Apakah Anda ingin "
-"mempercayainya dan mendaftarkan produk?"
+"Server registrasi menggunakan sertifikat yang ditandatangani sendiri. Apakah "
+"Anda ingin mempercayai sertifikat ini?"
 
-#: agama-server/src/profile/web.rs:92
+#: agama-security/src/service.rs:234
+msgid "Self-signed certificate"
+msgstr "Sertifikat yang ditandatangani sendiri"
+
+#: agama-server/src/profile/web.rs:97
 msgid "Profile validation failed"
 msgstr "Validasi profil gagal"
 
-#: agama-server/src/profile/web.rs:95
+#: agama-server/src/profile/web.rs:100
 msgid "Could not retrieve profile"
 msgstr "Tidak dapat mengambil profil"
 
-#: agama-server/src/profile/web.rs:98
+#: agama-server/src/profile/web.rs:103
 msgid "Invalid profile encoding"
 msgstr "Pengodean profil tidak valid"
 
-#: agama-server/src/profile/web.rs:103
+#: agama-server/src/profile/web.rs:108
 msgid "Invalid profile request"
 msgstr "Permintaan profil tidak valid"
 
-#: agama-server/src/profile/web.rs:106
+#: agama-server/src/profile/web.rs:111
 msgid "AutoYaST conversion failed"
 msgstr "Konversi AutoYaST gagal"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
+#: agama-software/src/callbacks/commit_download.rs:46
+msgid "Package download failed"
+msgstr "Gagal mengunduh paket"
+
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:95
 msgid "Ignore"
 msgstr "Abaikan"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
-#: agama-software/src/callbacks/install.rs:81
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:93
 msgid "Retry"
 msgstr "Coba lagi"
 
-#: agama-software/src/callbacks/install.rs:78
-msgid "There was a problem running a package script."
-msgstr "Terjadi masalah saat menjalankan skrip paket."
+#: agama-software/src/callbacks/install.rs:55
+msgid "Package installation error"
+msgstr "Kesalahan instalasi paket"
+
+#: agama-software/src/callbacks/install.rs:83
+msgid ""
+"There was a problem running a package script. You can try running the script "
+"again or ignore the error and continue."
+msgstr ""
+"Terjadi masalah saat menjalankan skrip paket. Anda dapat mencoba menjalankan "
+"skrip lagi atau mengabaikan kesalahan dan melanjutkan."
+
+#: agama-software/src/callbacks/install.rs:88
+msgid "Package script error"
+msgstr "Kesalahan skrip paket"
+
+#: agama-software/src/callbacks/security.rs:68
+msgid "Unsigned file"
+msgstr "Berkas tidak bertanda tangan"
 
 #. TRANSLATORS: substituting: key ID, (key name), fingerprint
-#: agama-software/src/callbacks/security.rs:112
+#: agama-software/src/callbacks/security.rs:113
 msgid ""
 "The key {0} ({1}) with fingerprint {2} is unknown. Do you want to trust this "
 "key?"
@@ -1006,8 +1188,25 @@ msgstr ""
 "mempercayai kunci ini?"
 
 #: agama-software/src/callbacks/security.rs:119
-msgid "Skip"
-msgstr "Lewati"
+#: agama-software/src/callbacks/security.rs:160
+msgid "Unknown GPG key"
+msgstr "Kunci GPG tidak dikenal"
+
+#: agama-software/src/callbacks/security.rs:203
+msgid "Signature check failed"
+msgstr "Pemeriksaan tanda tangan gagal"
+
+#: agama-software/src/callbacks/security.rs:226
+msgid "Missing checksum"
+msgstr "Checksum tidak ada"
+
+#: agama-software/src/callbacks/security.rs:248
+msgid "Unknown checksum"
+msgstr "Checksum tidak dikenal"
+
+#: agama-software/src/callbacks/security.rs:267
+msgid "Wrong checksum"
+msgstr "Checksum salah"
 
 #: agama-software/src/service.rs:297
 msgid ""
@@ -1021,56 +1220,60 @@ msgid "Starting packages installation"
 msgstr "Memulai instalasi paket"
 
 #: agama-software/src/zypp_server.rs:313
-msgid "Packages download and installation failed. Would you like to retry?"
-msgstr "Unduhan dan instalasi paket gagal. Apakah Anda ingin mencoba lagi?"
+msgid "Packages download and installation failed. Would you like to try again?"
+msgstr "Gagal mengunduh dan menginstal paket. Apakah Anda ingin mencoba lagi?"
 
-#: agama-software/src/zypp_server.rs:368
+#: agama-software/src/zypp_server.rs:315
+msgid "Packages installation failed"
+msgstr "Instalasi paket gagal"
+
+#: agama-software/src/zypp_server.rs:373
 msgid "Updating the list of repositories"
 msgstr "Memperbarui daftar repositori"
 
-#: agama-software/src/zypp_server.rs:369
+#: agama-software/src/zypp_server.rs:374
 msgid "Refreshing metadata from the repositories"
 msgstr "Menyegarkan metadata dari repositori"
 
-#: agama-software/src/zypp_server.rs:370
+#: agama-software/src/zypp_server.rs:375
 msgid "Calculating the software proposal"
 msgstr "Menghitung usulan perangkat lunak"
 
-#: agama-software/src/zypp_server.rs:373
+#: agama-software/src/zypp_server.rs:378
 msgid "Registering the system"
 msgstr "Mendaftarkan sistem"
 
 #. TRANSLATORS: %s is the alias of the repository.
-#: agama-software/src/zypp_server.rs:451
+#: agama-software/src/zypp_server.rs:456
 msgid "Could not remove the repository %s"
 msgstr "Tidak dapat menghapus repositori %s"
 
-#: agama-software/src/zypp_server.rs:471
+#: agama-software/src/zypp_server.rs:477
 msgid "Could not read the repositories"
 msgstr "Tidak dapat membaca repositori"
 
-#: agama-software/src/zypp_server.rs:507
+#: agama-software/src/zypp_server.rs:513
 msgid ""
 "Failed to find the product in the repositories. You might need to register "
 "the system."
 msgstr ""
 "Gagal menemukan produk di repositori. Anda mungkin perlu mendaftarkan sistem."
 
-#: agama-software/src/zypp_server.rs:510
+#: agama-software/src/zypp_server.rs:516
 msgid "Failed to find the product in the repositories."
 msgstr "Gagal menemukan produk di repositori."
 
-#: agama-software/src/zypp_server.rs:573
+#: agama-software/src/zypp_server.rs:579
 msgid "There are conflicts in the software selection"
 msgstr "Terdapat konflik dalam pemilihan perangkat lunak"
 
 #. TRANSLATORS: the first %s is the kind of resolvable (e.g., "package")
 #. and the second %s is the name of the resolvable.
-#: agama-software/src/zypp_server.rs:600
+#: agama-software/src/zypp_server.rs:606
 msgid "Could not select %s '%s' for installation"
 msgstr "Tidak dapat memilih %s '%s' untuk instalasi"
 
-#: agama-software/src/zypp_server.rs:1018
+#: agama-software/src/zypp_server.rs:1024
 msgid "Failed to register the system"
 msgstr "Gagal mendaftarkan sistem"
 
@@ -1107,7 +1310,7 @@ msgstr "Tidak diizinkan"
 
 #: agama-utils/src/api/problem_details.rs:205
 msgid "An error occurred that this client version doesn't recognize"
-msgstr ""
+msgstr "Terjadi galat yang tidak dikenali oleh versi klien ini"
 
 #: agama-utils/src/api/problem_details.rs:221
 msgid "Error:"
@@ -1117,11 +1320,15 @@ msgstr "Galat:"
 msgid "Details:"
 msgstr "Detail:"
 
-#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:254
+msgid "Question"
+msgstr "Pertanyaan"
+
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Tidak"
 
-#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Ya"
 
@@ -1137,11 +1344,36 @@ msgstr "pola"
 msgid "product"
 msgstr "produk"
 
+#~ msgid ""
+#~ "The changes are not applied if the editor exits with an error code.\n"
+#~ "\n"
+#~ "If an editor is not specified, it honors the EDITOR environment variable. "
+#~ "It falls back to `/usr/bin/vi` as a last resort."
+#~ msgstr ""
+#~ "Perubahan tidak akan diterapkan jika editor keluar dengan kode galat.\n"
+#~ "\n"
+#~ "Jika editor tidak ditentukan, perintah ini akan mengikuti variabel "
+#~ "lingkungan EDITOR. Sebagai pilihan terakhir, perintah ini akan "
+#~ "menggunakan `/usr/bin/vi`."
+
+#~ msgid ""
+#~ "Ignoring the changes because the editor was closed with an error code."
+#~ msgstr "Mengabaikan perubahan karena editor ditutup dengan kode galat."
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "Mengkonfigurasi SELinux"
+
+#~ msgid "Continue"
+#~ msgstr "Lanjutkan"
+
+#~ msgid "Abort"
+#~ msgstr "Batalkan"
+
+#~ msgid "There was a problem running a package script."
+#~ msgstr "Terjadi masalah saat menjalankan skrip paket."
+
 #~ msgid "Missing Language Tag"
 #~ msgstr "Tag Bahasa Hilang"
-
-#~ msgid "Profile error"
-#~ msgstr "Kesalahan Profil"
 
 #~ msgid "Additional data"
 #~ msgstr "Data tambahan"

@@ -104,6 +104,7 @@ export default function VolumeGroupsTable({
       selectionMode={selectionMode}
       sortedBy={sortedBy}
       updateSorting={setSortedBy}
+      contentAlignment="centerSelection"
     />
   );
 }

@@ -75,7 +75,6 @@ export {
   useProposal,
   useProposalChanges,
 };
-export * as l10n from "~/hooks/model/proposal/l10n";
 export * as network from "~/hooks/model/proposal/network";
 export * as storage from "~/hooks/model/proposal/storage";
 export * as software from "~/hooks/model/proposal/software";

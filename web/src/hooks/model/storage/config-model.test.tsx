@@ -29,10 +29,7 @@ import {
   useIsGrub2WithTpm,
   useIsTpmAvailable,
   useMissingMountPaths,
-  useDevice,
   usePartitionable,
-  useDrive,
-  useMdRaid,
   useVolumeGroup,
   useSetBootDevice,
   useSetDefaultBootDevice,
@@ -477,54 +474,6 @@ describe("config-model hooks", () => {
     });
   });
 
-  describe("useDevice", () => {
-    const config: ConfigModel.Config = {
-      drives: [{ name: "/dev/sda" }, { name: "/dev/sdb" }],
-      mdRaids: [{ name: "/dev/md0" }],
-      volumeGroups: [{ name: "vg0", vgName: "vg0", targetDevices: [] }],
-    };
-
-    it("returns device from drives collection", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-
-      const { result } = renderHook(() => useDevice("drives", 0), { wrapper });
-
-      expect(result.current?.name).toBe("/dev/sda");
-    });
-
-    it("returns device from mdRaids collection", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-
-      const { result } = renderHook(() => useDevice("mdRaids", 0), { wrapper });
-
-      expect(result.current?.name).toBe("/dev/md0");
-    });
-
-    it("returns device from volumeGroups collection", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-
-      const { result } = renderHook(() => useDevice("volumeGroups", 0), { wrapper });
-
-      expect(result.current?.name).toBe("vg0");
-    });
-
-    it("returns null when index is out of bounds", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-
-      const { result } = renderHook(() => useDevice("drives", 10), { wrapper });
-
-      expect(result.current).toBeNull();
-    });
-
-    it("returns null when config is null", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], null);
-
-      const { result } = renderHook(() => useDevice("drives", 0), { wrapper });
-
-      expect(result.current).toBeNull();
-    });
-  });
-
   describe("useSolvedConfigModel", () => {
     it("solves the config model", () => {
       const config: ConfigModel.Config = {
@@ -580,50 +529,6 @@ describe("config-model hooks", () => {
       queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], null);
 
       const { result } = renderHook(() => usePartitionable("drives", 0), { wrapper });
-
-      expect(result.current).toBeNull();
-    });
-  });
-
-  describe("useDrive", () => {
-    it("returns drive at index", () => {
-      const config: ConfigModel.Config = {
-        drives: [{ name: "/dev/sda" }, { name: "/dev/sdb" }],
-      };
-
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-
-      const { result } = renderHook(() => useDrive(1), { wrapper });
-
-      expect(result.current?.name).toBe("/dev/sdb");
-    });
-
-    it("returns null when config is null", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], null);
-
-      const { result } = renderHook(() => useDrive(0), { wrapper });
-
-      expect(result.current).toBeNull();
-    });
-  });
-
-  describe("useMdRaid", () => {
-    it("returns mdRaid at index", () => {
-      const config: ConfigModel.Config = {
-        mdRaids: [{ name: "/dev/md0" }, { name: "/dev/md1" }],
-      };
-
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
-
-      const { result } = renderHook(() => useMdRaid(1), { wrapper });
-
-      expect(result.current?.name).toBe("/dev/md1");
-    });
-
-    it("returns null when config is null", () => {
-      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], null);
-
-      const { result } = renderHook(() => useMdRaid(0), { wrapper });
 
       expect(result.current).toBeNull();
     });
@@ -956,6 +861,123 @@ describe("config-model hooks", () => {
     });
   });
 
+  describe("taking a mount path over for a partition", () => {
+    const config: ConfigModel.Config = {
+      drives: [
+        { name: "/dev/sda", partitions: [{ mountPath: "swap" }] },
+        { name: "/dev/vdb", partitions: [{ name: "/dev/vdb2", mountPath: "/data" }] },
+      ],
+    };
+
+    it("takes the mount path from its holder and adds the partition in one write", () => {
+      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
+      const { result } = renderHook(() => useAddPartition(), { wrapper });
+
+      result.current("drives", 1, { name: "/dev/vdb1", mountPath: "swap" });
+
+      expect(mockPutStorageModel).toHaveBeenCalledTimes(1);
+      const saved = mockPutStorageModel.mock.calls[0][0];
+      expect(saved.drives[0].partitions).toEqual([]);
+      expect(saved.drives[1].partitions).toContainEqual(
+        expect.objectContaining({ name: "/dev/vdb1", mountPath: "swap" }),
+      );
+    });
+
+    it("takes the mount path from its holder and edits the partition in one write", () => {
+      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
+      const { result } = renderHook(() => useEditPartition(), { wrapper });
+
+      result.current("drives", 1, "/data", { name: "/dev/vdb2", mountPath: "swap" });
+
+      const saved = mockPutStorageModel.mock.calls[0][0];
+      expect(saved.drives[0].partitions).toEqual([]);
+      expect(saved.drives[1].partitions).toEqual([
+        expect.objectContaining({ name: "/dev/vdb2", mountPath: "swap" }),
+      ]);
+    });
+
+    it("keeps the partition when its mount path does not change", () => {
+      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
+      const { result } = renderHook(() => useEditPartition(), { wrapper });
+
+      result.current("drives", 1, "/data", { name: "/dev/vdb2", mountPath: "/data" });
+
+      const saved = mockPutStorageModel.mock.calls[0][0];
+      expect(saved.drives[0].partitions).toEqual([{ mountPath: "swap" }]);
+      expect(saved.drives[1].partitions).toEqual([
+        expect.objectContaining({ name: "/dev/vdb2", mountPath: "/data" }),
+      ]);
+    });
+  });
+
+  describe("taking a mount path over for a logical volume", () => {
+    const config: ConfigModel.Config = {
+      drives: [{ name: "/dev/sda", partitions: [{ mountPath: "/home" }] }],
+      volumeGroups: [
+        { vgName: "system", targetDevices: [], logicalVolumes: [{ mountPath: "/var" }] },
+      ],
+    };
+
+    it("takes the mount path from its holder and adds the logical volume in one write", () => {
+      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
+      const { result } = renderHook(() => useAddLogicalVolume(), { wrapper });
+
+      result.current(0, { mountPath: "/home", lvName: "home" });
+
+      expect(mockPutStorageModel).toHaveBeenCalledTimes(1);
+      const saved = mockPutStorageModel.mock.calls[0][0];
+      expect(saved.drives[0].partitions).toEqual([]);
+      expect(saved.volumeGroups[0].logicalVolumes).toContainEqual(
+        expect.objectContaining({ mountPath: "/home", lvName: "home" }),
+      );
+    });
+
+    it("takes the mount path from its holder and edits the logical volume in one write", () => {
+      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
+      const { result } = renderHook(() => useEditLogicalVolume(), { wrapper });
+
+      result.current(0, "/var", { mountPath: "/home", lvName: "var" });
+
+      const saved = mockPutStorageModel.mock.calls[0][0];
+      expect(saved.drives[0].partitions).toEqual([]);
+      expect(saved.volumeGroups[0].logicalVolumes).toEqual([
+        expect.objectContaining({ mountPath: "/home" }),
+      ]);
+    });
+  });
+
+  describe("taking a mount path over for a whole device", () => {
+    it("takes the mount path from its holder and formats the device in one write", () => {
+      const config: ConfigModel.Config = {
+        drives: [{ name: "/dev/sda", partitions: [{ mountPath: "/srv" }] }, { name: "/dev/sdb" }],
+      };
+      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
+      const { result } = renderHook(() => useSetFilesystem(), { wrapper });
+
+      result.current("drives", 1, { mountPath: "/srv", filesystem: { type: "xfs" } });
+
+      expect(mockPutStorageModel).toHaveBeenCalledTimes(1);
+      const saved = mockPutStorageModel.mock.calls[0][0];
+      expect(saved.drives[0].partitions).toEqual([]);
+      expect(saved.drives[1]).toMatchObject({ mountPath: "/srv" });
+    });
+
+    it("keeps the device formatted when its mount path does not change", () => {
+      const config: ConfigModel.Config = {
+        drives: [
+          { name: "/dev/sda", mountPath: "/srv", filesystem: { type: "xfs", default: false } },
+        ],
+      };
+      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
+      const { result } = renderHook(() => useSetFilesystem(), { wrapper });
+
+      result.current("drives", 0, { mountPath: "/srv", filesystem: { type: "ext4" } });
+
+      const saved = mockPutStorageModel.mock.calls[0][0];
+      expect(saved.drives[0]).toMatchObject({ mountPath: "/srv", filesystem: { type: "ext4" } });
+    });
+  });
+
   describe("useDeletePartition", () => {
     it("calls putStorageModel to delete partition", () => {
       const config: ConfigModel.Config = {
@@ -1001,6 +1023,27 @@ describe("config-model hooks", () => {
       result.current("drives", 0, { type: "keep" });
 
       expect(mockPutStorageModel).toHaveBeenCalled();
+    });
+
+    it("releases a reused entry in the same request", () => {
+      const config: ConfigModel.Config = {
+        drives: [{ name: "/dev/sda", partitions: [{ name: "/dev/sda2", mountPath: "/home" }] }],
+      };
+
+      queryClient.setQueryData([STORAGE_MODEL_QUERY_KEY], config);
+
+      const { result } = renderHook(() => useSetSpacePolicy(), { wrapper });
+
+      result.current("drives", 0, {
+        type: "custom",
+        actions: [{ deviceName: "/dev/sda2", value: "delete" }],
+        release: "/dev/sda2",
+      });
+
+      expect(mockPutStorageModel).toHaveBeenCalledTimes(1);
+      expect(mockPutStorageModel.mock.calls[0][0].drives[0].partitions).toEqual([
+        { name: "/dev/sda2", delete: true, resizeIfNeeded: false },
+      ]);
     });
   });
 

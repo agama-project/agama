@@ -82,15 +82,11 @@ function filterVolumeGroups(config: ConfigModel.Config, device: Device): ConfigM
   );
 }
 
-function filterConfiguredExistingPartitions(device: Device): ConfigModel.Partition[] {
-  if (device.spacePolicy === "custom")
-    return device.partitions.filter(
-      (p) =>
-        !configModel.volume.isNew(p) &&
-        (configModel.volume.isUsed(p) || configModel.volume.isUsedBySpacePolicy(p)),
-    );
-
-  return device.partitions.filter(configModel.volume.isReused);
+function filterReusedPartitions(device: Device): ConfigModel.Partition[] {
+  /* Optional in the model, and absent on a device the configuration says
+     nothing about the insides of. */
+  const partitions = device.partitions || [];
+  return partitions.filter(configModel.volume.isReused);
 }
 
 function usedMountPaths(device: Device): string[] {
@@ -171,7 +167,10 @@ function convert(
     return config;
   }
 
-  const [newPartitions, existingPartitions] = fork(device.partitions, configModel.volume.isNew);
+  const [newPartitions, existingPartitions] = fork(
+    device.partitions || [],
+    configModel.volume.isNew,
+  );
   const reusedPartitions = existingPartitions.filter(configModel.volume.isReused);
   const keepEntry =
     configModel.boot.hasExplicitDevice(config, device.name) || reusedPartitions.length;
@@ -287,7 +286,7 @@ export default {
   findLocation,
   findPartition,
   filterVolumeGroups,
-  filterConfiguredExistingPartitions,
+  filterReusedPartitions,
   usedMountPaths,
   isUsed,
   isAddingPartitions,

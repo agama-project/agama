@@ -21,7 +21,7 @@
  */
 
 import React from "react";
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { installerRender } from "~/test-utils";
 import { _ } from "~/i18n";
 import SimpleDropdown from "./SimpleDropdown";
@@ -83,7 +83,7 @@ describe("SimpleDropdown", () => {
     );
     await user.click(screen.getByRole("button", { name: "Actions for 0.0.0160" }));
     await user.click(screen.getByRole("menuitem", { name: "Activate" }));
-    expect(screen.queryByRole("menuitem", { name: "Activate" })).not.toBeVisible();
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
   });
 
   it("renders danger items", async () => {

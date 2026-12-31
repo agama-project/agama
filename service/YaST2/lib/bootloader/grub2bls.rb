@@ -6,7 +6,6 @@ require "bootloader/bls"
 require "bootloader/bls_sections"
 
 Yast.import "Arch"
-Yast.import "Report"
 Yast.import "Stage"
 
 module Bootloader
@@ -26,20 +25,6 @@ module Bootloader
       @sections = ::Bootloader::BlsSections.new
       @is_read = false
       @is_proposed = false
-    end
-
-    # Display bootloader summary
-    # @return a list of summary lines
-    def summary(*)
-      result = [
-        Yast::Builtins.sformat(
-          _("Boot Loader Type: %1"),
-          "GRUB2 BLS"
-        )
-      ]
-      result << secure_boot_summary if Systeminfo.secure_boot_available?(name)
-      result << update_nvram_summary if Systeminfo.nvram_available?(name)
-      result
     end
 
     # @return bootloader name
@@ -123,8 +108,8 @@ module Bootloader
       raise "Invalid merge argument #{other.name} for #{name}" if name != other.name
 
       log.info "merging: timeout: #{grub_default.timeout}=>#{other.grub_default.timeout}"
-      log.info "         mitigations: #{cpu_mitigations.to_human_string}=>" \
-               "#{other.cpu_mitigations.to_human_string}"
+      log.info "         mitigations: #{cpu_mitigations.value}=>" \
+               "#{other.cpu_mitigations.value}"
       log.info "         pmbr_action: #{pmbr_action}=>#{other.pmbr_action}"
       log.info "         secure boot: #{other.secure_boot}"
       log.info "         update_nvram: #{update_nvram}=>#{other.update_nvram}"
@@ -140,7 +125,7 @@ module Bootloader
       self.update_nvram = other.update_nvram unless other.update_nvram.nil?
 
       log.info "merging result: timeout: #{grub_default.timeout}"
-      log.info "                mitigations: #{cpu_mitigations.to_human_string}"
+      log.info "                mitigations: #{cpu_mitigations.value}"
       log.info "                kernel_params: #{grub_default.kernel_params.serialize}"
       log.info "                pmbr_action: #{pmbr_action}"
       log.info "                secure boot: #{secure_boot}"

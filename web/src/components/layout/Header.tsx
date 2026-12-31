@@ -27,7 +27,6 @@ import {
   Masthead,
   MastheadContent,
   MastheadMain,
-  Title,
   Toolbar,
   ToolbarContent,
   ToolbarGroup,
@@ -50,25 +49,19 @@ import textStyles from "@patternfly/react-styles/css/utilities/Text/text";
 /**
  * Props for the Header component.
  *
- * The layout follows a horizontal structure where the heading (title or
+ * The layout follows a horizontal structure where the heading (the
  * breadcrumbs) sits on the leading edge and the additional content is grouped
  * at the trailing edge of the toolbar:
  *
- * [Title | Breadcrumbs]..............................[additionalContent]
+ * [Breadcrumbs].................................[additionalContent]
  *
  * openSUSE Tumbleweed..........................Option v | English/US
  */
 export type HeaderProps = {
   /**
-   * Page title rendered as the main heading (h1).
-   *
-   * If provided, the title takes precedence over breadcrumbs.
-   * If omitted, breadcrumbs are rendered instead, and the final
-   * item acts as the main heading (h1).
+   * Breadcrumb navigation items, where the final item is the current page and
+   * acts as the main heading (h1).
    */
-  title?: React.ReactNode;
-
-  /** Breadcrumb navigation items shown when 'title' is not provided. */
   breadcrumbs?: BreadcrumbProps[];
 
   /**
@@ -87,18 +80,15 @@ export type HeaderProps = {
    * buttons...).
    */
   additionalContent?: React.ReactNode;
-
-  /** Whether to hide the "Skip to content" accessibility link. */
-  hideSkipToContent?: boolean;
 };
 
 /**
  * Main breadcrumb navigation for the page, shown together with the product
  * logo and name.
  *
- * Used when the header has no explicit title; the last breadcrumb item is the
- * current page and acts as the heading (h1). A leading "Installation" item
- * linking back to the main page is prepended unless `hideSummaryLink` is set.
+ * The last breadcrumb item is the current page and acts as the heading (h1).
+ * A leading "Installation" item linking back to the main page is prepended
+ * unless `hideSummaryLink` is set.
  */
 function MainBreadcrumbs({
   breadcrumbs,
@@ -163,25 +153,22 @@ function MainBreadcrumbs({
  * Page header (masthead) with the heading on the leading edge and the
  * additional content on the trailing edge.
  *
- * The heading is either the given `title` or, when omitted, the main
- * breadcrumb navigation with the product logo and name.
+ * The heading is the main breadcrumb navigation with the product logo and name.
  *
  * Built on top of {@link https://www.patternfly.org/components/masthead | PF/Masthead}
  */
 export default function Header({
-  title,
   breadcrumbs,
   hideSummaryLink = false,
   additionalContent,
-  hideSkipToContent = false,
 }: HeaderProps): React.ReactNode {
   const { isOpen: isTerminalOpen, restore: restoreTerminal } = useTerminal();
 
   return (
     <Masthead>
       <MastheadMain className={spacingStyles.pXs}>
-        {!hideSkipToContent && <SkipTo />}
-        {!hideSkipToContent && isTerminalOpen && (
+        <SkipTo />
+        {isTerminalOpen && (
           // The terminal sits at the very end of the page, after everything
           // else, so reaching it with the keyboard takes a long walk. A
           // collapsed panel is expanded on the way, so the link always lands
@@ -191,13 +178,7 @@ export default function Header({
             {_("Skip to terminal")}
           </SkipTo>
         )}
-        {title ? (
-          <Title headingLevel="h1" className={textStyles.fontSizeXl}>
-            {title}
-          </Title>
-        ) : (
-          <MainBreadcrumbs breadcrumbs={breadcrumbs} hideSummaryLink={hideSummaryLink} />
-        )}
+        <MainBreadcrumbs breadcrumbs={breadcrumbs} hideSummaryLink={hideSummaryLink} />
       </MastheadMain>
       <MastheadContent>
         <Toolbar isFullHeight>

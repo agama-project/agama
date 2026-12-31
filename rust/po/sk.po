@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 20:22+0000\n"
-"PO-Revision-Date: 2026-11-09 18:13+0000\n"
+"POT-Creation-Date: 2026-12-23 13:31+0000\n"
+"PO-Revision-Date: 2026-12-16 17:20+0000\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <https://l10n.opensuse.org/projects/agama/agama-rust-"
 "master/sk/>\n"
@@ -17,41 +17,53 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.11.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
-#: agama-autoinstall/src/auto_loader.rs:142
+#: agama-autoinstall/src/auto_loader.rs:167
 msgid ""
 "Configuration cannot be applied because it is invalid or could not be "
 "reached."
 msgstr ""
 "Konfiguráciu nie je možné použiť, pretože je neplatná alebo nie je dostupná."
 
-#: agama-autoinstall/src/questions.rs:47
+#: agama-autoinstall/src/auto_loader.rs:169
+msgid "Configuration error"
+msgstr "Chyba konfigurácie"
+
+#: agama-autoinstall/src/questions.rs:49
 msgid "Reload configuration"
 msgstr "Opätovne načítať konfiguráciu"
 
-#: agama-autoinstall/src/questions.rs:48
+#: agama-autoinstall/src/questions.rs:50
 msgid "Skip and configure manually"
 msgstr "Preskočiť a konfigurovať ručne"
 
-#: agama-autoinstall/src/questions.rs:77 agama-cli/src/config.rs:372
+#: agama-autoinstall/src/questions.rs:79 agama-cli/src/config.rs:411
 msgid "Found unsupported elements in the AutoYaST profile:"
 msgstr "V profile AutoYaST boli nájdené nepodporované prvky:"
 
-#: agama-autoinstall/src/questions.rs:92
-#: agama-software/src/callbacks/install.rs:81
-msgid "Continue"
-msgstr "Pokračovať"
+#: agama-autoinstall/src/questions.rs:94
+msgid "Load the profile"
+msgstr "Načítať profil"
 
-#: agama-autoinstall/src/questions.rs:93
-msgid "Abort"
-msgstr "Prerušiť"
+#: agama-autoinstall/src/questions.rs:95
+#: agama-software/src/callbacks/security.rs:120
+msgid "Skip"
+msgstr "Preskočiť"
+
+#: agama-autoinstall/src/questions.rs:97
+msgid "Unsupported AutoYaST elements"
+msgstr "Nepodporované prvky AutoYaST"
 
 #. TRANSLATORS: {0} is a URL
-#: agama-autoinstall/src/scripts.rs:135
+#: agama-autoinstall/src/scripts.rs:136
 msgid ""
 "It was not possible to load the script from {0}. Do you want to try again?"
 msgstr "Nebolo možné načítať skript z {0}. Chcete to skúsiť znova?"
+
+#: agama-autoinstall/src/scripts.rs:139
+msgid "Configuration script failed"
+msgstr "Konfiguračný skript zlyhal"
 
 #. TRANSLATORS: CLI help for: agama auth
 #: agama-cli/src/auth.rs:65
@@ -119,7 +131,7 @@ msgid "Please enter the root password:"
 msgstr "Prosím, zadajte heslo správcu systému:"
 
 #. TRANSLATORS: {0} is a host name
-#: agama-cli/src/auth.rs:179
+#: agama-cli/src/auth.rs:191
 msgid "Not authenticated in {0}"
 msgstr "Bez overenia v {0}"
 
@@ -257,12 +269,12 @@ msgid "Display the events in a more human-readable way"
 msgstr "Zobrazí udalosti ľahšie čitateľným spôsobom"
 
 #. TRANSLATORS: CLI help for: agama config
-#: agama-cli/src/config.rs:46
+#: agama-cli/src/config.rs:53
 msgid "Inspect or change the installation settings"
 msgstr "Prezrieť alebo zmeniť nastavenia inštalácie"
 
 #. TRANSLATORS: CLI help for: agama config (details)
-#: agama-cli/src/config.rs:48
+#: agama-cli/src/config.rs:55
 msgid ""
 "You can inspect and change installation settings from the command-line. The "
 "\"show\" subcommand generates a \"profile\" which is a JSON document "
@@ -279,23 +291,23 @@ msgstr ""
 "(úplný alebo čiastočný) pomocou podpríkazu \"load\"."
 
 #. TRANSLATORS: CLI help for: agama config load
-#: agama-cli/src/config.rs:64
+#: agama-cli/src/config.rs:71
 msgid "Read and load a profile"
 msgstr "Prečítať a načítať profil"
 
 #. TRANSLATORS: CLI help for: agama config load <URL_OR_PATH>
 #. TRANSLATORS: CLI help for: agama config generate <URL_OR_PATH>
-#: agama-cli/src/config.rs:70 agama-cli/src/config.rs:166
+#: agama-cli/src/config.rs:77 agama-cli/src/config.rs:173
 msgid "JSON file: URL or path or `-` for standard input"
 msgstr "Súbor JSON: URL alebo cesta alebo `-` pre štandardný vstup"
 
 #. TRANSLATORS: CLI help for: agama config show
-#: agama-cli/src/config.rs:80
+#: agama-cli/src/config.rs:87
 msgid "Generate an installation profile with the current settings"
 msgstr "Generovať inštalačný profil s aktuálnymi nastaveniami"
 
 #. TRANSLATORS: CLI help for: agama config show (details)
-#: agama-cli/src/config.rs:85
+#: agama-cli/src/config.rs:92
 msgid ""
 "It is possible that many configuration settings do not have a value. Those "
 "settings are not included in the output.\n"
@@ -308,17 +320,17 @@ msgstr ""
 "Výstup príkazu je možné použiť ako vstup pre \"agama config load\"."
 
 #. TRANSLATORS: CLI help for: agama config show --output <FILE_PATH>
-#: agama-cli/src/config.rs:103
+#: agama-cli/src/config.rs:110
 msgid "Save the output here (goes to stdout if not given)"
 msgstr "Výstup uložiť sem (ak nie je zadané, výstup sa odošle do stdout)"
 
 #. TRANSLATORS: CLI help for: agama config validate
-#: agama-cli/src/config.rs:110
+#: agama-cli/src/config.rs:117
 msgid "Validate a profile using JSON Schema"
 msgstr "Overiť profil pomocou schémy JSON"
 
 #. TRANSLATORS: CLI help for: agama config validate (details)
-#: agama-cli/src/config.rs:115
+#: agama-cli/src/config.rs:122
 msgid ""
 "Schema is available at /usr/share/agama/openapi/nightly/schemas/"
 "config.schema.json Note: validation is always done as part of all other "
@@ -329,12 +341,12 @@ msgstr ""
 "ostatných príkazov \"agama config\"."
 
 #. TRANSLATORS: CLI help for: agama config validate <URL_OR_PATH>
-#: agama-cli/src/config.rs:129
+#: agama-cli/src/config.rs:136
 msgid "JSON file, URL or path or `-` for standard input"
 msgstr "Súbor JSON, URL alebo cesta alebo `-` pre štandardný vstup"
 
 #. TRANSLATORS: CLI help for: agama config validate --local
-#: agama-cli/src/config.rs:137
+#: agama-cli/src/config.rs:144
 msgid ""
 "Run subcommands (if possible) in local mode - without trying to connect to "
 "remote agama server"
@@ -343,7 +355,7 @@ msgstr ""
 "pripojenie k vzdialenému serveru agama"
 
 #. TRANSLATORS: CLI help for: agama config generate
-#: agama-cli/src/config.rs:144
+#: agama-cli/src/config.rs:151
 msgid ""
 "Generate and print a native Agama JSON configuration from any kind and "
 "location"
@@ -352,7 +364,7 @@ msgstr ""
 "formy a umiestnenia"
 
 #. TRANSLATORS: CLI help for: agama config generate (details)
-#: agama-cli/src/config.rs:146
+#: agama-cli/src/config.rs:153
 msgid ""
 "Kinds:\n"
 "- JSON\n"
@@ -381,35 +393,68 @@ msgstr ""
 "profile.jsonnet"
 
 #. TRANSLATORS: CLI help for: agama config edit
-#: agama-cli/src/config.rs:172
+#: agama-cli/src/config.rs:179
 msgid "Edit and update installation option using an external editor"
 msgstr "Upraviť a aktualizovať možnosť inštalácie pomocou externého editora"
 
 #. TRANSLATORS: CLI help for: agama config edit (details)
-#: agama-cli/src/config.rs:177
+#: agama-cli/src/config.rs:184
 msgid ""
 "The changes are not applied if the editor exits with an error code.\n"
+"\n"
+"If the edited content is not valid or the configuration cannot be applied, "
+"the error is displayed and you can choose to open the editor again with your "
+"changes. If you decide to quit, the content is saved to a temporary file "
+"(readable only by you) and its path is displayed. You can resume editing it "
+"later with the --resume option.\n"
 "\n"
 "If an editor is not specified, it honors the EDITOR environment variable. It "
 "falls back to `/usr/bin/vi` as a last resort."
 msgstr ""
-"Zmeny sa neuplatnia, ak sa editor ukončí s chybovým kódom.\n"
-"\n"
-"Ak nie je špecifikovaný editor, použije sa hodnota premennej prostredia "
-"EDITOR. Ako posledná možnosť sa použije `/usr/bin/vi`."
 
 #. TRANSLATORS: CLI help for: agama config edit --editor <EDITOR>
-#: agama-cli/src/config.rs:194
+#: agama-cli/src/config.rs:206
 msgid "Editor command (including additional arguments if needed)"
 msgstr "Príkaz editora (vrátane ďalších argumentov, ak treba)"
 
-#: agama-cli/src/config.rs:217
+#. TRANSLATORS: CLI help for: agama config edit --resume <PATH>
+#: agama-cli/src/config.rs:216
+msgid ""
+"Start editing from a file saved by a previous run instead of the current "
+"configuration"
+msgstr ""
+
+#: agama-cli/src/config.rs:240
 msgid "It is not a valid JSON file"
 msgstr "Nie je to platný súbor JSON"
 
-#: agama-cli/src/config.rs:435
-msgid "Ignoring the changes because the editor was closed with an error code."
-msgstr "Ignorovanie zmien, pretože editor bol zatvorený s chybovým kódom."
+#. TRANSLATORS: {0} is a file path
+#: agama-cli/src/config.rs:271
+#, fuzzy
+msgid "Could not read {0}"
+msgstr "Nepodarilo sa prečítať repozitáre"
+
+#. TRANSLATORS: {0} is a file path
+#: agama-cli/src/config.rs:529
+msgid ""
+"The configuration was not applied. Your changes were saved to {0}. Use "
+"\"agama config edit --resume {0}\" to continue editing them and remove the "
+"file when you do not need it anymore"
+msgstr ""
+
+#: agama-cli/src/config.rs:539
+#, fuzzy
+msgid "The content is not valid JSON"
+msgstr "Nie je to platný súbor JSON"
+
+#: agama-cli/src/config.rs:591
+#, fuzzy
+msgid "Error"
+msgstr "Chyba:"
+
+#: agama-cli/src/config.rs:593
+msgid "Do you want to edit the content again?"
+msgstr ""
 
 #. TRANSLATORS: CLI help for: agama
 #: agama-cli/src/lib.rs:92
@@ -806,15 +851,27 @@ msgstr ""
 "Existujú nezodpovedané otázky. Na ich zodpovedanie použite príkaz \"agama "
 "monitor\" alebo webové rozhranie:"
 
+#: agama-files/src/runner.rs:152
+msgid "Failed to run a script"
+msgstr "Nepodarilo sa spustiť skript"
+
 #. TRANSLATORS: %s is replaced by the script name.
 #: agama-files/src/service.rs:183
 msgid "Failed to retrieve the script %s. Do you want to try again?"
 msgstr "Nepodarilo sa získavať skript %s. Chcete to skúsiť znova?"
 
+#: agama-files/src/service.rs:186
+msgid "Script fetching error"
+msgstr "Chyba načítania skriptu"
+
 #. TRANSLATORS: %s is replaced by the script name.
-#: agama-files/src/service.rs:207
+#: agama-files/src/service.rs:208
 msgid "Failed to write the file %s. Do you want to try again?"
 msgstr "Nepodarilo sa zapísať súbor %s. Chcete to skúsiť znova?"
+
+#: agama-files/src/service.rs:210
+msgid "File write error"
+msgstr "Chyba zápisu súboru"
 
 #: agama-manager/src/actions.rs:78
 msgid "Prepare the system"
@@ -920,15 +977,104 @@ msgstr "Ukladanie nastavení správcu štartu"
 msgid "Preparing the software proposal"
 msgstr "Príprava softvérového návrhu"
 
-#: agama-manager/src/actions.rs:769
-msgid "Configuring SELinux"
-msgstr "Konfigurácia SELinux"
+#: agama-manager/src/actions.rs:777
+msgid "Configuring the security module"
+msgstr "Konfigurácia bezpečnostného modulu"
 
-#: agama-network/src/service.rs:163
+#. TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
+#: agama-network/src/issues.rs:144
+msgid ""
+"The network configuration was not applied: the connection {0} is not valid"
+msgstr ""
+
+#: agama-network/src/issues.rs:151
+msgid "The network configuration was not applied, as it is not valid"
+msgstr ""
+
+#: agama-network/src/issues.rs:161
+msgid "The network configuration could not be applied"
+msgstr ""
+
+#. TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
+#: agama-network/src/issues.rs:172
+msgid "The connection {0} could not be removed"
+msgstr ""
+
+#. TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
+#: agama-network/src/issues.rs:186
+msgid "The connection {0} could not be activated"
+msgstr ""
+
+#. TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0", and {1} by
+#. the reason, e.g. "the cable is unplugged".
+#: agama-network/src/issues.rs:206
+msgid "The connection {0} could not be activated: {1}"
+msgstr ""
+
+#. TRANSLATORS: reason why a network connection could not be activated; {0} is replaced
+#. by a network device name, e.g. "eth1".
+#: agama-network/src/issues.rs:225
+msgid "the device {0} was not found"
+msgstr ""
+
+#: agama-network/src/issues.rs:258
+msgid "the device could not be configured"
+msgstr ""
+
+#: agama-network/src/issues.rs:259
+msgid "no IP configuration could be obtained"
+msgstr ""
+
+#: agama-network/src/issues.rs:260
+msgid "the password or other secrets are missing or wrong"
+msgstr ""
+
+#: agama-network/src/issues.rs:261
+#, fuzzy
+msgid "the authentication failed"
+msgstr "Overenie schémy zlyhalo"
+
+#: agama-network/src/issues.rs:262
+msgid "the authentication settings are not valid"
+msgstr ""
+
+#: agama-network/src/issues.rs:263
+#, fuzzy
+msgid "the authentication service failed"
+msgstr "Konfiguračný skript zlyhal"
+
+#: agama-network/src/issues.rs:264
+#, fuzzy
+msgid "the authentication timed out"
+msgstr "Bez overenia v {0}"
+
+#: agama-network/src/issues.rs:266
+msgid "no address could be obtained via DHCP"
+msgstr ""
+
+#: agama-network/src/issues.rs:268
+msgid "the cable is unplugged"
+msgstr ""
+
+#: agama-network/src/issues.rs:269
+msgid "the wireless network was not found"
+msgstr ""
+
+#. TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
+#: agama-network/src/issues.rs:280
+msgid "The connection {0} did not come up in time"
+msgstr ""
+
+#. TRANSLATORS: {0} is replaced by a network connection ID, e.g. "eth0".
+#: agama-network/src/issues.rs:293
+msgid "The connection {0} could not be deactivated"
+msgstr ""
+
+#: agama-network/src/service.rs:169
 msgid "Writing network configuration"
 msgstr "Zapisovanie konfigurácie siete"
 
-#: agama-network/src/service.rs:164
+#: agama-network/src/service.rs:170
 msgid "Syncing the network service state"
 msgstr "Synchronizácia stavu sieťovej služby"
 
@@ -937,55 +1083,80 @@ msgid "Reject"
 msgstr "Zamietnuť"
 
 #: agama-security/src/service.rs:227
-#: agama-software/src/callbacks/security.rs:119
+#: agama-software/src/callbacks/security.rs:120
 msgid "Trust"
 msgstr "Dôverovať"
 
-#: agama-security/src/service.rs:228
+#: agama-security/src/service.rs:229
 msgid ""
-"Trying to import a self-signed certificate. Do you want to trust it and "
-"register the product?"
+"The registration server uses a self-signed certificate. Do you want to trust "
+"the certificate?"
 msgstr ""
-"Snaha o import certifikátu s vlastným podpisom. Chcete mu dôverovať a "
-"zaregistrovať produkt?"
+"Registračný server používa certifikát podpísaný samým sebou. Chcete "
+"certifikátu dôverovať?"
 
-#: agama-server/src/profile/web.rs:92
+#: agama-security/src/service.rs:234
+msgid "Self-signed certificate"
+msgstr "Certifikát podpísaný samým sebou"
+
+#: agama-server/src/profile/web.rs:97
 msgid "Profile validation failed"
 msgstr "Overenie profilu zlyhalo"
 
-#: agama-server/src/profile/web.rs:95
+#: agama-server/src/profile/web.rs:100
 msgid "Could not retrieve profile"
 msgstr "Profil sa nepodarilo načítať"
 
-#: agama-server/src/profile/web.rs:98
+#: agama-server/src/profile/web.rs:103
 msgid "Invalid profile encoding"
 msgstr "Neplatné kódovanie profilu"
 
-#: agama-server/src/profile/web.rs:103
+#: agama-server/src/profile/web.rs:108
 msgid "Invalid profile request"
 msgstr "Neplatná žiadosť profilu"
 
-#: agama-server/src/profile/web.rs:106
+#: agama-server/src/profile/web.rs:111
 msgid "AutoYaST conversion failed"
 msgstr "Konverzia AutoYaST zlyhala"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
+#: agama-software/src/callbacks/commit_download.rs:46
+msgid "Package download failed"
+msgstr "Stiahnutie balíka sa nepodarilo"
+
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:95
 msgid "Ignore"
 msgstr "Ignorovať"
 
-#: agama-software/src/callbacks/commit_download.rs:47
-#: agama-software/src/callbacks/install.rs:56
-#: agama-software/src/callbacks/install.rs:81
+#: agama-software/src/callbacks/commit_download.rs:52
+#: agama-software/src/callbacks/install.rs:60
+#: agama-software/src/callbacks/install.rs:93
 msgid "Retry"
 msgstr "Znovu"
 
-#: agama-software/src/callbacks/install.rs:78
-msgid "There was a problem running a package script."
-msgstr "Pri spúšťaní skriptu balíka nastal problém."
+#: agama-software/src/callbacks/install.rs:55
+msgid "Package installation error"
+msgstr "Chyba inštalácie balíkov"
+
+#: agama-software/src/callbacks/install.rs:83
+msgid ""
+"There was a problem running a package script. You can try running the script "
+"again or ignore the error and continue."
+msgstr ""
+"Pri spúšťaní skriptu balíka nastal problém. Môžete skúsiť spustiť skript "
+"znovu alebo chybu ignorovať a pokračovať ďalej."
+
+#: agama-software/src/callbacks/install.rs:88
+msgid "Package script error"
+msgstr "Chyba skriptu balíka"
+
+#: agama-software/src/callbacks/security.rs:68
+msgid "Unsigned file"
+msgstr "Nepodpísaný súbor"
 
 #. TRANSLATORS: substituting: key ID, (key name), fingerprint
-#: agama-software/src/callbacks/security.rs:112
+#: agama-software/src/callbacks/security.rs:113
 msgid ""
 "The key {0} ({1}) with fingerprint {2} is unknown. Do you want to trust this "
 "key?"
@@ -993,8 +1164,25 @@ msgstr ""
 "Kľúč {0} ({1}) s odtlačkom {2} nie je známy. Chcete tomuto kľúču dôverovať?"
 
 #: agama-software/src/callbacks/security.rs:119
-msgid "Skip"
-msgstr "Preskočiť"
+#: agama-software/src/callbacks/security.rs:160
+msgid "Unknown GPG key"
+msgstr "Neznámy kľúč GPG"
+
+#: agama-software/src/callbacks/security.rs:203
+msgid "Signature check failed"
+msgstr "Overenie podpisu zlyhalo"
+
+#: agama-software/src/callbacks/security.rs:226
+msgid "Missing checksum"
+msgstr "Chýbajúci kontrolný súčet"
+
+#: agama-software/src/callbacks/security.rs:248
+msgid "Unknown checksum"
+msgstr "Neznámy kontrolný súčet"
+
+#: agama-software/src/callbacks/security.rs:267
+msgid "Wrong checksum"
+msgstr "Nesprávny kontrolný súčet"
 
 #: agama-software/src/service.rs:297
 msgid ""
@@ -1006,35 +1194,39 @@ msgid "Starting packages installation"
 msgstr "Spustenie inštalácie balíkov"
 
 #: agama-software/src/zypp_server.rs:313
-msgid "Packages download and installation failed. Would you like to retry?"
+msgid "Packages download and installation failed. Would you like to try again?"
 msgstr "Zlyhalo stiahnutie a inštalácia balíkov. Chcete to skúsiť znova?"
 
-#: agama-software/src/zypp_server.rs:368
+#: agama-software/src/zypp_server.rs:315
+msgid "Packages installation failed"
+msgstr "Inštalácia balíkov zlyhala"
+
+#: agama-software/src/zypp_server.rs:373
 msgid "Updating the list of repositories"
 msgstr "Aktualizovanie zoznamu repozitárov"
 
-#: agama-software/src/zypp_server.rs:369
+#: agama-software/src/zypp_server.rs:374
 msgid "Refreshing metadata from the repositories"
 msgstr "Obnovovanie metadát z repozitárov"
 
-#: agama-software/src/zypp_server.rs:370
+#: agama-software/src/zypp_server.rs:375
 msgid "Calculating the software proposal"
 msgstr "Kalkulácia softvérového návrhu"
 
-#: agama-software/src/zypp_server.rs:373
+#: agama-software/src/zypp_server.rs:378
 msgid "Registering the system"
 msgstr "Registrovanie systému"
 
 #. TRANSLATORS: %s is the alias of the repository.
-#: agama-software/src/zypp_server.rs:451
+#: agama-software/src/zypp_server.rs:456
 msgid "Could not remove the repository %s"
 msgstr "Nepodarilo sa odstrániť repozitár %s"
 
-#: agama-software/src/zypp_server.rs:471
+#: agama-software/src/zypp_server.rs:477
 msgid "Could not read the repositories"
 msgstr "Nepodarilo sa prečítať repozitáre"
 
-#: agama-software/src/zypp_server.rs:507
+#: agama-software/src/zypp_server.rs:513
 msgid ""
 "Failed to find the product in the repositories. You might need to register "
 "the system."
@@ -1042,21 +1234,21 @@ msgstr ""
 "Zlyhalo vyhľadanie produktu v repozitároch. Možno bude potrebné "
 "zaregistrovať systém."
 
-#: agama-software/src/zypp_server.rs:510
+#: agama-software/src/zypp_server.rs:516
 msgid "Failed to find the product in the repositories."
 msgstr "Zlyhalo vyhľadanie produktu v repozitároch."
 
-#: agama-software/src/zypp_server.rs:573
+#: agama-software/src/zypp_server.rs:579
 msgid "There are conflicts in the software selection"
 msgstr "Pri výbere softvéru dochádza ku konfliktom"
 
 #. TRANSLATORS: the first %s is the kind of resolvable (e.g., "package")
 #. and the second %s is the name of the resolvable.
-#: agama-software/src/zypp_server.rs:600
+#: agama-software/src/zypp_server.rs:606
 msgid "Could not select %s '%s' for installation"
 msgstr "Nepodarilo sa vybrať %s '%s' pre inštaláciu"
 
-#: agama-software/src/zypp_server.rs:1018
+#: agama-software/src/zypp_server.rs:1024
 msgid "Failed to register the system"
 msgstr "Zlyhala registrácia systému"
 
@@ -1103,11 +1295,15 @@ msgstr "Chyba:"
 msgid "Details:"
 msgstr "Podrobnosti:"
 
-#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:254
+msgid "Question"
+msgstr "Otázka"
+
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "No"
 msgstr "Nie"
 
-#: agama-utils/src/api/question.rs:347 agama-utils/src/question/start.rs:48
+#: agama-utils/src/api/question.rs:359 agama-utils/src/question/start.rs:48
 msgid "Yes"
 msgstr "Áno"
 
@@ -1123,11 +1319,35 @@ msgstr "šablóna"
 msgid "product"
 msgstr "produkt"
 
+#~ msgid ""
+#~ "The changes are not applied if the editor exits with an error code.\n"
+#~ "\n"
+#~ "If an editor is not specified, it honors the EDITOR environment variable. "
+#~ "It falls back to `/usr/bin/vi` as a last resort."
+#~ msgstr ""
+#~ "Zmeny sa neuplatnia, ak sa editor ukončí s chybovým kódom.\n"
+#~ "\n"
+#~ "Ak nie je špecifikovaný editor, použije sa hodnota premennej prostredia "
+#~ "EDITOR. Ako posledná možnosť sa použije `/usr/bin/vi`."
+
+#~ msgid ""
+#~ "Ignoring the changes because the editor was closed with an error code."
+#~ msgstr "Ignorovanie zmien, pretože editor bol zatvorený s chybovým kódom."
+
+#~ msgid "Configuring SELinux"
+#~ msgstr "Konfigurácia SELinux"
+
+#~ msgid "Continue"
+#~ msgstr "Pokračovať"
+
+#~ msgid "Abort"
+#~ msgstr "Prerušiť"
+
+#~ msgid "There was a problem running a package script."
+#~ msgstr "Pri spúšťaní skriptu balíka nastal problém."
+
 #~ msgid "Missing Language Tag"
 #~ msgstr "Chýbajúca značka jazyka"
-
-#~ msgid "Profile error"
-#~ msgstr "Chyba profilu"
 
 #~ msgid "Waiting for these to be resolved."
 #~ msgstr "Čakanie na vyriešenie týchto nedostatkov."

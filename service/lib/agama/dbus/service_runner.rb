@@ -19,7 +19,6 @@
 # To contact SUSE LLC about this file by physical or electronic mail, you may
 # find current contact information at www.suse.com.
 
-require "eventmachine"
 require "logger"
 require "dbus"
 
@@ -55,24 +54,21 @@ module Agama
         # TODO: implement a #start method in all services,
         # which is equivalent to #export in most cases.
         service.respond_to?(:start) ? service.start : service.export
-        EventMachine.run do
-          EventMachine::PeriodicTimer.new(0.1) do
-            service.dispatch
-            ::DBus::SystemBus.instance.dispatch_message_queue
-          end
-        end
+
+        @main_loop = ::DBus::Main.new
+        @main_loop << service.bus
+        @main_loop.run
       end
 
     private
 
-      attr_reader :name, :logger
-
-      attr_reader :service
+      attr_reader :name, :logger, :service, :main_loop
 
       # Stops the service.
       def stop
         puts "Stopping #{name} service ..."
         service.tear_down if service.respond_to?(:tear_down)
+        main_loop&.quit
         exit
       end
 
@@ -80,7 +76,7 @@ module Agama
       #
       # @param name [Symbol] Service name (ie, :users)
       # @param logger [Logger] Service logger
-      # @return [#export,#dispatch] Class that implements #export and #dispatch methods.
+      # @return [#export,#bus] Class that implements #export and #bus methods.
       def build_service(name, logger)
         require "agama/dbus/#{name}_service"
         klass = Agama::DBus.const_get("#{name.capitalize}Service")

@@ -20,9 +20,13 @@
 
 //! This module implements a set of utilities for tests.
 
-use std::sync::Arc;
+use std::{collections::HashMap, sync::Arc};
 
-use agama_utils::{actor::Handler, api::bootloader::Config, issue, BoxFuture, Resolvable};
+use agama_utils::{
+    actor::Handler,
+    api::bootloader::{Config, Proposal},
+    issue, BoxFuture, Resolvable,
+};
 use async_trait::async_trait;
 use tokio::sync::Mutex;
 
@@ -35,6 +39,8 @@ use crate::{
 #[derive(Default, Clone)]
 pub struct TestClientState {
     pub config: Config,
+    pub proposal: Option<Proposal>,
+    pub kernel_args: HashMap<String, String>,
 }
 
 /// Storage test client.
@@ -83,12 +89,21 @@ impl BootloaderClient for TestClient {
         Ok(state.config.clone())
     }
 
+    async fn get_proposal(&self) -> Result<Option<Proposal>, Error> {
+        let state = self.state.lock().await;
+        Ok(state.proposal.clone())
+    }
+
     async fn get_system(&self) -> Result<Option<serde_json::Value>, Error> {
         Ok(None)
     }
 
     async fn get_resolvables(&self) -> Result<Vec<Resolvable>, Error> {
         Ok(vec![])
+    }
+
+    async fn get_kernel_arg(&self, id: &str) -> Result<Option<String>, Error> {
+        Ok(self.state.lock().await.kernel_args.get(id).cloned())
     }
 
     async fn set_config(&mut self, config: &Config) -> Result<BoxFuture<Result<(), Error>>, Error> {
@@ -99,9 +114,10 @@ impl BootloaderClient for TestClient {
 
     async fn set_kernel_arg(
         &mut self,
-        _id: String,
-        _value: String,
+        id: String,
+        value: String,
     ) -> Result<BoxFuture<Result<(), Error>>, Error> {
+        self.state.lock().await.kernel_args.insert(id, value);
         Ok(Box::pin(async { Ok(()) }))
     }
 }

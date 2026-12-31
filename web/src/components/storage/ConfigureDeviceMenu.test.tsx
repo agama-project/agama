@@ -23,6 +23,7 @@
 import React from "react";
 import { screen, within } from "@testing-library/react";
 import { mockNavigateFn, installerRender } from "~/test-utils";
+import { _ } from "~/i18n";
 import type { Storage } from "~/model/proposal";
 import type { ConfigModel } from "~/model/storage/config-model";
 import ConfigureDeviceMenu from "./ConfigureDeviceMenu";
@@ -106,6 +107,19 @@ describe("ConfigureDeviceMenu", () => {
     mockUseAvailableDevices.mockReturnValue([vda, vdb]);
   });
 
+  it("keeps its own wording where the caller has nothing to add", () => {
+    installerRender(<ConfigureDeviceMenu />);
+
+    screen.getByRole("button", { name: "More devices" });
+  });
+
+  it("takes the words its surroundings need", () => {
+    installerRender(<ConfigureDeviceMenu label={_("Add more devices")} />);
+
+    screen.getByRole("button", { name: "Add more devices" });
+    expect(screen.queryByRole("button", { name: "More devices" })).not.toBeInTheDocument();
+  });
+
   it("renders an initially closed menu ", async () => {
     const { user } = installerRender(<ConfigureDeviceMenu />);
     const toggler = screen.getByRole("button", { name: "More devices", expanded: false });
@@ -130,7 +144,7 @@ describe("ConfigureDeviceMenu", () => {
         const { user } = installerRender(<ConfigureDeviceMenu />);
         const toggler = screen.getByRole("button", { name: /More devices/ });
         await user.click(toggler);
-        const disksMenuItem = screen.getByRole("menuitem", { name: "Add device menu" });
+        const disksMenuItem = screen.getByRole("menuitem", { name: "Select a disk" });
         await user.click(disksMenuItem);
         const dialog = screen.getByRole("dialog", { name: /Select a disk/ });
         const confirmButton = screen.getByRole("button", { name: /Add/ });
@@ -145,7 +159,7 @@ describe("ConfigureDeviceMenu", () => {
         const { user } = installerRender(<ConfigureDeviceMenu />);
         const toggler = screen.getByRole("button", { name: /More devices/ });
         await user.click(toggler);
-        await user.click(screen.getByRole("menuitem", { name: "Add device menu" }));
+        await user.click(screen.getByRole("menuitem", { name: "Select a disk" }));
         within(screen.getByRole("dialog")).getByText("Start configuring a basic installation");
       });
 
@@ -153,7 +167,7 @@ describe("ConfigureDeviceMenu", () => {
         const { user } = installerRender(<ConfigureDeviceMenu />);
         const toggler = screen.getByRole("button", { name: /More devices/ });
         await user.click(toggler);
-        await user.click(screen.getByRole("menuitem", { name: "Add device menu" }));
+        await user.click(screen.getByRole("menuitem", { name: "Select a disk" }));
         await user.click(screen.getByRole("button", { name: "Cancel" }));
         expect(screen.queryByRole("dialog")).toBeNull();
         expect(mockAddDrive).not.toHaveBeenCalled();
@@ -169,7 +183,7 @@ describe("ConfigureDeviceMenu", () => {
         const { user } = installerRender(<ConfigureDeviceMenu />);
         const toggler = screen.getByRole("button", { name: /More devices/ });
         await user.click(toggler);
-        const disksMenuItem = screen.getByRole("menuitem", { name: "Add device menu" });
+        const disksMenuItem = screen.getByRole("menuitem", { name: "Select another disk" });
         await user.click(disksMenuItem);
         const dialog = screen.getByRole("dialog", { name: /Select another disk/ });
         const confirmButton = screen.getByRole("button", { name: /Add/ });
@@ -192,9 +206,11 @@ describe("ConfigureDeviceMenu", () => {
       const { user } = installerRender(<ConfigureDeviceMenu />);
       const toggler = screen.getByRole("button", { name: /More devices/ });
       await user.click(toggler);
-      const disksMenuItem = screen.getByRole("menuitem", { name: "Add device menu" });
-      expect(disksMenuItem).toBeDisabled();
-      within(disksMenuItem).getByText("Already using all available disks");
+      const disksMenuItem = screen.getByRole("menuitem", { name: "Select another disk" });
+      expect(disksMenuItem).toHaveAttribute("aria-disabled", "true");
+      expect(disksMenuItem).toHaveAccessibleDescription("Already using all available disks");
+      await user.click(disksMenuItem);
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
   });
 
@@ -207,7 +223,7 @@ describe("ConfigureDeviceMenu", () => {
       const { user } = installerRender(<ConfigureDeviceMenu />);
       const toggler = screen.getByRole("button", { name: /More devices/ });
       await user.click(toggler);
-      await user.click(screen.getByRole("menuitem", { name: "Add device menu" }));
+      await user.click(screen.getByRole("menuitem", { name: "Select an existing device" }));
       const dialog = screen.getByRole("dialog");
       await user.click(within(dialog).getByRole("tab", { name: "RAID" }));
       await user.click(screen.getByRole("button", { name: /Add/ }));

@@ -50,8 +50,10 @@ describe ::Installation::FinishClient do
         expect(subject.run).to eq "info"
       end
 
-      it "raise NotImplementedError exception if abstract method not defined" do
-        expect { ::Installation::FinishClient.run }.to raise_error(NotImplementedError)
+      it "returns default metadata if called on base class" do
+        expect(::Installation::FinishClient.run).to eq(
+          "when" => nil, "steps" => 1, "title" => ""
+        )
       end
     end
 

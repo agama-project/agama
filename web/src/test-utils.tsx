@@ -32,7 +32,7 @@ import React from "react";
 import { MemoryRouter, useParams } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import userEvent from "@testing-library/user-event";
-import { render, renderHook, within } from "@testing-library/react";
+import { act, render, renderHook, within } from "@testing-library/react";
 import { isObject, noop } from "radashi";
 import { createClient } from "~/client/index";
 import { TerminalProvider } from "~/context/terminal";
@@ -538,8 +538,61 @@ const getAnnouncements = (): string[] =>
     .map((node) => node.textContent)
     .filter((text) => text !== "");
 
+/**
+ * Waits for the messages just sent to reach the live regions.
+ *
+ * Only needed when nothing else is awaited after sending them, as with a
+ * `rerender`: user events already wait. Use it also before checking that
+ * nothing was announced.
+ *
+ * @example
+ * ```ts
+ * rerender(<Summary />);
+ * await waitForAnnouncements();
+ * expect(getAnnouncements()).toEqual([]);
+ * ```
+ */
+const waitForAnnouncements = () => act(() => new Promise((resolve) => setTimeout(resolve)));
+
+/**
+ * Text query options that leave ARIA live regions out of the search.
+ *
+ * Use it when the same text is both shown and announced, so a query matches
+ * only what is on the page.
+ *
+ * @example
+ * ```ts
+ * screen.getByText('"/home" is already assigned to vda2', outsideLiveRegions);
+ * ```
+ */
+const outsideLiveRegions = { ignore: "[aria-live], script, style" };
+
+/**
+ * Sets the index of the current entry in the browser's Navigation API history,
+ * which jsdom does not provide. An index above 0 means there is an earlier
+ * page to go back to; `undefined` removes the API, as in browsers without it.
+ *
+ * @example
+ * ```ts
+ * mockHistoryIndex(1);
+ * afterEach(() => mockHistoryIndex(undefined));
+ * ```
+ */
+const mockHistoryIndex = (index: number | undefined) => {
+  if (index === undefined) {
+    delete (window as { navigation?: unknown }).navigation;
+    return;
+  }
+
+  Object.defineProperty(window, "navigation", {
+    value: { currentEntry: { index } },
+    configurable: true,
+  });
+};
+
 export {
   plainRender,
+  mockHistoryIndex,
   installerRender,
   installerRenderHook,
   createCallbackMock,
@@ -552,6 +605,8 @@ export {
   resetLocalStorage,
   getColumnValues,
   getAnnouncements,
+  waitForAnnouncements,
+  outsideLiveRegions,
   mockProgresses,
   mockStage,
   mockTasks,

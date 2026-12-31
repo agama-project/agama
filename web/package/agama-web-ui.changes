@@ -1,11 +1,216 @@
 -------------------------------------------------------------------
-Wed Nov 18 05:55:00 UTC 2026 - Aaryan Pawar <pawararyan989@gmail.com>
+Thu Dec 31 16:34:56 UTC 2026 - Aaryan Pawar <pawararyan989@gmail.com>
 
 - Move the form to configure an LVM volume group to the new form
   stack. The disks are chosen from a list, or from a dialog showing
   their details (gh#agama-project/agama#4166).
 - Check the name of an LVM volume group against what LVM accepts
   (gh#agama-project/agama#2652).
+
+-------------------------------------------------------------------
+Wed Dec 30 13:12:11 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Drop Babel from the build, which makes the web UI smaller and
+  its package need fewer dependencies (gh#agama-project/agama#4472).
+
+-------------------------------------------------------------------
+Wed Dec 30 11:49:49 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Update TypeScript to version 6 (gh#agama-project/agama#4471).
+
+-------------------------------------------------------------------
+Wed Dec 30 11:23:10 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Keep the text of each overview section right under its title
+  (gh#agama-project/agama#4470).
+
+-------------------------------------------------------------------
+Wed Dec 30 10:48:35 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Remove dependencies used only by the PO converter, which already
+  has its own (gh#agama-project/agama#4469).
+
+-------------------------------------------------------------------
+Wed Dec 30 10:34:48 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Update web dependencies to their latest versions, except some
+  majors that need their own migration
+  (gh#agama-project/agama#4467).
+
+-------------------------------------------------------------------
+Tue Dec 29 08:45:47 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let screen readers know the value of a dropdown, not only its
+  label (gh#agama-project/agama#4440).
+
+-------------------------------------------------------------------
+Tue Dec 29 08:38:10 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let screen readers hear the announcements: they were hidden by a
+  CSS rule or sent just before the focus moved
+  (gh#agama-project/agama#4439).
+
+-------------------------------------------------------------------
+Thu Dec 24 12:19:41 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Upgrade React to version 19 (gh#agama-project/agama#4436).
+
+-------------------------------------------------------------------
+Wed Dec 23 16:21:55 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Name the menu items that have a description by their title, and
+  tell screen reader users why the storage add device item is
+  unavailable (gh#agama-project/agama#4417).
+
+-------------------------------------------------------------------
+Tue Dec 15 20:40:34 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Name the logical volume and its volume group when telling where
+  a mount point is already assigned (gh#agama-project/agama#4415).
+
+-------------------------------------------------------------------
+Tue Dec 15 17:39:57 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Keep buttons that wait for something focusable: the install
+  button, the device selectors' confirm, the storage add device
+  item, unavailable question actions and the product selection
+  submit (gh#agama-project/agama#4412).
+
+-------------------------------------------------------------------
+Tue Dec 15 16:56:53 UTC 2026 - Michal Filka <mfilka@suse.com>
+
+- Version 26
+
+-------------------------------------------------------------------
+Tue Dec 15 08:19:30 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Go up to the storage or network page after saving one of their
+  forms when there is no earlier page to go back to
+  (gh#agama-project/agama#4376, gh#agama-project/agama#4394).
+
+-------------------------------------------------------------------
+Mon Dec 14 20:02:09 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Remove unused options from the page container
+  (gh#agama-project/agama#4389).
+
+-------------------------------------------------------------------
+Mon Dec 14 19:56:29 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Translate the breadcrumb of the language page
+  (gh#agama-project/agama#4388).
+
+-------------------------------------------------------------------
+Mon Dec 14 19:48:42 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Improve the styling of the product logo, also allowing themes to
+  influence its aspect ratio (gh#agama-project/agama#4387).
+
+-------------------------------------------------------------------
+Mon Dec 14 19:41:44 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Stop the header blinking on every page change in dark mode for
+  products without a dark logo (gh#agama-project/agama#4385).
+
+-------------------------------------------------------------------
+Mon Dec 14 14:45:42 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Offer to take over a mount point already assigned to another
+  device in the storage forms (gh#agama-project/agama#4281).
+
+-------------------------------------------------------------------
+Thu Dec 11 17:36:18 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Close the storage device selector without changing anything when
+  keeping the current device (gh#agama-project/agama#4370).
+
+-------------------------------------------------------------------
+Fri Dec 11 16:24:52 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Go back to the previous page after saving the localization,
+  system or authentication settings (gh#agama-project/agama#4355,
+  gh#agama-project/agama#4376).
+
+-------------------------------------------------------------------
+Fri Dec 11 13:38:18 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Mark the selected rows of selection tables with a tint and a bar,
+  and center the radio in network and storage selectors
+  (gh#agama-project/agama#4369).
+
+-------------------------------------------------------------------
+Fri Dec 11 12:59:23 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Rework the encryption page (gh#agama-project/agama#4373).
+
+-------------------------------------------------------------------
+Fri Dec 11 12:48:47 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Paint tables and tab bars in dialogs with the dialog color in dark
+  and high contrast themes (gh#agama-project/agama#4371).
+
+-------------------------------------------------------------------
+Fri Dec 11 12:43:17 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
+
+- Fixed a bug when reusing a partition or logical volume under some
+  circumstances (gh#agama-project/agama#4379).
+
+-------------------------------------------------------------------
+Wed Dec 9 17:37:39 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let products color highlighted table rows, and highlight rows
+  in high contrast themes (gh#agama-project/agama#4366).
+
+-------------------------------------------------------------------
+Wed Dec  9 14:30:21 UTC 2026 - Ancor Gonzalez Sosa <ancor@suse.com>
+
+- Revamp the interface of the storage section (bsc#1291148,
+  gh#agama-project/agama#4361).
+
+-------------------------------------------------------------------
+Wed Dec 9 09:14:24 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Stop table rows staying highlighted after a click, and tell when
+  a row actions menu is open (gh#agama-project/agama#4360).
+
+-------------------------------------------------------------------
+Thu Nov 26 10:06:56 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let translations reorder the values of a sentence with numbered
+  placeholders (gh#agama-project/agama#4212).
+
+-------------------------------------------------------------------
+Thu Nov 26 08:28:30 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Stop highlighting the first option of a menu opened with a click
+  (gh#agama-project/agama#4307).
+
+-------------------------------------------------------------------
+Tue Nov 25 11:47:08 UTC 2026 - Imobach Gonzalez Sosa <igonzalezsosa@suse.com>
+
+- Improve the questions presentation (gh#agama-project/agama#2028,
+  gh#agama-project/agama#4278):
+  - Extend the GenericQuestion component to include the technical
+    details.
+  - Drop the StorageCommitErrorQuestion component and use
+    GenericQuestion instead.
+  - Fix the "Organization" label in RegistrationCertificateQuestion.
+  - Do not use icons on questions titles.
+  - Use blank lines to split the text into paragraphs.
+
+-------------------------------------------------------------------
+Wed Nov 25 10:04:49 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Recognize a port of a bond or a bridge listed by its connection
+  id, not only by its interface name, and drop every IP setting,
+  including ignoreAutoDns, from a port (gh#agama-project/agama#3996).
+
+-------------------------------------------------------------------
+Tue Nov 24 16:59:01 UTC 2026 - Knut Anderssen <kanderssen@suse.com>
+
+- Handle the ports of bonds and bridges nested in their controller,
+  listing and editing them like any other connection
+  (gh#agama-project/agama#3996).
 
 -------------------------------------------------------------------
 Mon Nov 16 08:50:23 UTC 2026 - Michal Filka <mfilka@suse.com>
@@ -35,7 +240,7 @@ Thu Nov  5 11:11:43 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Keep the options menu divider out of the terminal entry
   (gh#agama-project/agama#4186).
-  
+
 -------------------------------------------------------------------
 Wed Nov  4 09:18:57 UTC 2026 - David Diaz <dgonzalez@suse.com>
 

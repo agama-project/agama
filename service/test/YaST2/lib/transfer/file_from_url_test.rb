@@ -123,9 +123,6 @@ describe Yast::Transfer::FileFromUrl do
               .and_return(exists ? { "size" => 1 } : {})
           end
 
-          allow(Yast::SCR).to receive(:Dir)
-            .with(path(".product.features.section")).and_return([])
-
           # only up to sda5 because that is when we find the file
           mount_points = {
             # device    => [prior mount point, temporary mount point]

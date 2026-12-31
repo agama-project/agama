@@ -22,11 +22,9 @@
 
 import { useSuspenseQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Connection, NetworkConfig } from "~/types/network";
-import { Network, Proposal } from "~/model/proposal";
 import { Config } from "~/model/config";
 import { patchConfig } from "~/api";
 import { configQuery, extendedConfigQuery } from "../config";
-import { proposalQuery } from "../proposal";
 
 /**
  * Hook that builds a mutation to update a network connection
@@ -39,8 +37,12 @@ const useConnectionMutation = () => {
     mutationFn: async (newConnection: Connection) => {
       const currentConfig = (await queryClient.fetchQuery(configQuery)) || {};
       const networkConfig = NetworkConfig.fromApi(currentConfig.network || {});
+      // The config only holds what was changed, so the controllers of a port
+      // may not be there. The extended config has them all.
+      const extendedConfig = (await queryClient.fetchQuery(extendedConfigQuery)) || {};
+      const known = NetworkConfig.fromApi(extendedConfig.network || {}).connections;
 
-      networkConfig.addOrUpdateConnection(newConnection);
+      networkConfig.addOrUpdateConnection(newConnection, known);
 
       const config: Config = { ...currentConfig, network: networkConfig.toApi() };
       return patchConfig(config);
@@ -53,26 +55,6 @@ const useConnectionMutation = () => {
   };
   return useMutation(query);
 };
-/**
- * Hook that builds a mutation to update a network connection
- *
- * It does not require to call `useMutation`.
- */
-const useConfigMutation = () => {
-  const queryClient = useQueryClient();
-  const query = {
-    mutationFn: patchConfig,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["config"] });
-      queryClient.invalidateQueries({ queryKey: ["proposal"] });
-      queryClient.invalidateQueries({ queryKey: ["system"] });
-    },
-  };
-  return useMutation(query);
-};
-
-const selectConnections = (data: Network.Proposal): Connection[] =>
-  data.connections.filter((c) => c.status !== "removed").map((c) => Connection.fromApi(c));
 
 const useConfig = (): NetworkConfig => {
   const { data } = useSuspenseQuery({
@@ -96,25 +78,4 @@ const useExtendedConfig = (): NetworkConfig => {
   return data;
 };
 
-const useConnections = (): Connection[] => {
-  const { data } = useSuspenseQuery({
-    ...proposalQuery,
-    select: (d: Proposal) => selectConnections(d.network),
-  });
-  return data;
-};
-
-const useConnection = (name: string) => {
-  const connection = useConnections().find((c) => c.id === name);
-
-  return connection;
-};
-
-export {
-  useConnectionMutation,
-  useConfigMutation,
-  useConnection,
-  useConnections,
-  useConfig,
-  useExtendedConfig,
-};
+export { useConnectionMutation, useConfig, useExtendedConfig };

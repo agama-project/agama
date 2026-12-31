@@ -32,7 +32,7 @@ BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: libzypp-devel
-%ifnarch %ix86 s390 armv6 armv7
+%ifnarch %ix86 s390 %arm32
 BuildRequires: libsuseconnect
 %endif
 
@@ -76,6 +76,8 @@ Requires:       agama-yast
 Requires:       agama-common
 # required for importing SSL certificates
 Requires:       ca-certificates
+# required for NFS transfers (mount.nfs)
+Requires:       nfs-client
 %ifarch s390x
 # s390 specific frame title that is read from readvalues from s390-tools
 # needed also for tests, so build require it
@@ -102,7 +104,7 @@ auto-installation service.
 #               This will be set by osc services, that will run after this.
 Version:        0
 Release:        0
-Summary:        Common files for Agama server and CLI.
+Summary:        Common files for Agama server and CLI
 License:        GPL-2.0-only
 Url:            https://github.com/agama-project/agama
 Requires:       agama-openapi-nightly
@@ -132,7 +134,7 @@ Requires:       bash-completion
 BuildArch:      noarch
 
 %description -n agama-cli-bash-completion
-Bash command-line completion support for %{name}.
+Bash command-line completion support for %{name}-cli.
 
 %package -n agama-cli-fish-completion
 Summary:        Fish Completion for %{name}-cli

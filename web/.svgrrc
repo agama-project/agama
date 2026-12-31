@@ -1,4 +1,0 @@
-{
-  "icon": "1.2em",
-  "plugins": ["@svgr/plugin-jsx"]
-}

@@ -49,36 +49,4 @@ describe Yast::ShadowConfig do
       end
     end
   end
-
-  describe "#set" do
-    context "when the value is defined" do
-      it "sets the attribute to the given value" do
-        expect { subject.set(:encrypt_method, "SHA256") }
-          .to change { subject.fetch(:encrypt_method) }
-          .from("SHA512").to("SHA256")
-      end
-    end
-
-    context "when the value is unknown" do
-      it "raises an exception" do
-        expect { subject.set(:unknown, "unknown") }
-          .to raise_error(Yast::ShadowConfigClass::UnknownAttributeError)
-      end
-    end
-  end
-
-  describe "#write" do
-    let(:shadow_config) { CFA::ShadowConfig.new }
-
-    before do
-      allow(CFA::ShadowConfig).to receive(:new)
-        .and_return(shadow_config)
-      subject.reset
-    end
-
-    it "saves the changes" do
-      expect(shadow_config).to receive(:save)
-      subject.write
-    end
-  end
 end

@@ -156,10 +156,6 @@ const extendedConfigQuery = {
   queryFn: getExtendedConfig,
 };
 
-function useExtendedConfig(): Config | null {
-  return useSuspenseQuery(extendedConfigQuery)?.data;
-}
-
 export {
   CONFIG_QUERY_KEY,
   EXTENDED_CONFIG_QUERY_KEY,
@@ -167,7 +163,6 @@ export {
   extendedConfigQuery,
   useConfig,
   useUpdateConfig,
-  useExtendedConfig,
 };
 export * as network from "~/hooks/model/config/network";
 export * as product from "~/hooks/model/config/product";

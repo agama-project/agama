@@ -127,11 +127,9 @@ export function AppearanceProvider({ children }: React.PropsWithChildren): React
   }, [apply, colorScheme, contrast]);
 
   return (
-    <AppearanceContext.Provider
-      value={{ colorScheme, setColorScheme, contrast, setContrast, isDark }}
-    >
+    <AppearanceContext value={{ colorScheme, setColorScheme, contrast, setContrast, isDark }}>
       {children}
-    </AppearanceContext.Provider>
+    </AppearanceContext>
   );
 }
 

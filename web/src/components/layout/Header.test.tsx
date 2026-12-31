@@ -54,12 +54,7 @@ jest.mock("~/hooks/model/config/product", () => ({
 }));
 
 describe("Header", () => {
-  it("renders given title as heading level 1", () => {
-    plainRender(<Header title={tumbleweed.name} />);
-    screen.getByRole("heading", { name: tumbleweed.name, level: 1 });
-  });
-
-  it("renders the product name and the 'Installation' breadcrumb when no title is given", () => {
+  it("renders the product name and the 'Installation' breadcrumb", () => {
     installerRender(<Header breadcrumbs={[{ label: "Authentication", path: "/auth" }]} />);
     screen.getByText(tumbleweed.name);
     screen.getByRole("link", { name: "Installation" });
@@ -75,13 +70,6 @@ describe("Header", () => {
   it("renders skip to content link", async () => {
     plainRender(<Header />);
     screen.getByRole("link", { name: "Skip to content" });
-  });
-
-  it("does not render skip to content link when hideSkipToContent is truthy", async () => {
-    const { rerender } = plainRender(<Header hideSkipToContent />);
-    expect(screen.queryByRole("link", { name: "Skip to content" })).toBeNull();
-    rerender(<Header hideSkipToContent={false} />);
-    screen.queryByRole("link", { name: "Skip to content" });
   });
 
   it("renders a skip to terminal link while the terminal is open", async () => {
@@ -128,7 +116,6 @@ describe("Header", () => {
   it("renders the given additional content", () => {
     plainRender(
       <Header
-        title="Storage"
         additionalContent={
           <>
             <div role="progressbar" aria-label="Installation progress" />

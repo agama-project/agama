@@ -45,11 +45,84 @@ impl GenericHandler {
             handle.ssl_verify_host(false)?;
         }
 
+        // Returning 0 signals to curl that write failed so it aborts the transfer;
+        // stash the inner I/O error to report it instead of curl's generic transfer error.
+        let mut write_err = None;
         let mut transfer = handle.transfer();
-        transfer.write_function(|buf| Ok(out_fd.write(buf).unwrap()))?;
-        transfer
-            .perform()
-            .map_err(|e| Error::CurlTransferError(url.to_string(), e))?;
-        Ok(())
+        transfer.write_function(|buf| match out_fd.write_all(buf) {
+            Ok(()) => Ok(buf.len()),
+            Err(e) => {
+                write_err = Some(e);
+                Ok(0)
+            }
+        })?;
+        let res = transfer.perform();
+        drop(transfer);
+        res.map_err(|e| {
+            write_err
+                .map(Error::IO)
+                .unwrap_or_else(|| Error::CurlTransferError(url.to_string(), e))
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io;
+    use tempfile::NamedTempFile;
+
+    struct FailingWriter;
+
+    impl Write for FailingWriter {
+        fn write(&mut self, _buf: &[u8]) -> io::Result<usize> {
+            Err(io::Error::new(io::ErrorKind::StorageFull, "disk full"))
+        }
+
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+
+    struct PartialWriter(Vec<u8>);
+
+    impl Write for PartialWriter {
+        fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+            let n = std::cmp::min(2, buf.len());
+            self.0.extend_from_slice(&buf[..n]);
+            Ok(n)
+        }
+
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn test_get_write_error() {
+        let temp_file = NamedTempFile::new().unwrap();
+        std::fs::write(temp_file.path(), b"test content").unwrap();
+
+        let url = Url::from_file_path(temp_file.path()).unwrap();
+        let mut writer = FailingWriter;
+        let result = GenericHandler::default().get(url, &mut writer, false);
+
+        match result {
+            Err(Error::IO(e)) => assert_eq!(e.kind(), io::ErrorKind::StorageFull),
+            other => panic!("expected Error::IO, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn test_get_partial_writer() {
+        let temp_file = NamedTempFile::new().unwrap();
+        std::fs::write(temp_file.path(), b"test content").unwrap();
+
+        let url = Url::from_file_path(temp_file.path()).unwrap();
+        let mut writer = PartialWriter(Vec::new());
+        let result = GenericHandler::default().get(url, &mut writer, false);
+
+        assert!(result.is_ok());
+        assert_eq!(writer.0, b"test content");
     }
 }

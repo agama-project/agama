@@ -523,8 +523,8 @@ impl SetConfigAction {
                 .set_software_config(Arc::clone(&product), &config, &software_deps)
                 .await;
 
-            // SELinux configuration - depends on software configuration
-            self.set_selinux_config(software_task).await;
+            // LSM configuration - depends on software configuration
+            self.set_lsm_config(software_task).await;
         }
 
         Ok(())
@@ -757,34 +757,47 @@ impl SetConfigAction {
             .await
     }
 
-    /// Helper to spawn SELinux configuration task
-    async fn set_selinux_config(&self, depends_on: TaskId) -> TaskId {
+    /// Helper to spawn the Linux Security Module (SELinux, AppArmor) configuration task
+    ///
+    /// 1. If the `selinux` pattern is selected, it enables SELinux.
+    /// 2. If the `apparmor` pattern is selected and the `selinux` is not, it enables Apparmor.
+    /// 3. Otherwise, it disables any LSM.
+    ///
+    /// * `depends_on`: do not start until the given task is finished.
+    async fn set_lsm_config(&self, depends_on: TaskId) -> TaskId {
+        // The order is important because it enables the first found LSM.
+        const KNOWN_LSMS: [&str; 2] = ["selinux", "apparmor"];
         let software_handler = self.software.clone();
         let bootloader_handler = self.bootloader.clone();
 
         self.task_manager
             .task(
-                "selinux_config",
+                "lsm_config",
                 Scope::Security,
-                gettext("Configuring SELinux"),
+                gettext("Configuring the security module"),
             )
             .depends_on(&[depends_on])
             .run(move || async move {
-                let selinux_selected = software_handler
-                    .call(software::message::IsPatternSelected::new(
-                        "selinux".to_string(),
-                    ))
-                    .await
-                    .map_err(TaskError::from_error)?;
+                let mut installed_lsm = None;
+                for lsm in KNOWN_LSMS.iter() {
+                    let selected = software_handler
+                        .call(software::message::IsPatternSelected::new(lsm.to_string()))
+                        .await
+                        .map_err(TaskError::from_error)?;
+                    if selected {
+                        installed_lsm = Some(lsm);
+                        break;
+                    }
+                }
 
-                let value = if selinux_selected {
-                    "security=selinux"
+                let value = if let Some(lsm) = installed_lsm {
+                    format!("security={lsm}")
                 } else {
-                    "security="
+                    "security=".to_string()
                 };
                 let message = agama_bootloader::message::SetKernelArg {
-                    id: "selinux".to_string(),
-                    value: value.to_string(),
+                    id: "lsm".to_string(),
+                    value,
                 };
 
                 bootloader_handler

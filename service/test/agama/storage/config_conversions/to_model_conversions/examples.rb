@@ -351,7 +351,7 @@ shared_examples "device name" do |device_config_fn = nil, complex_condition_json
 
     let(:device) do
       if device_config.is_a?(Agama::Storage::Configs::VolumeGroup)
-        instance_double(Y2Storage::LvmVg, name: "/dev/test")
+        instance_double(Y2Storage::LvmVg, name: "/dev/test", vg_name: "test")
       else
         instance_double(Y2Storage::BlkDevice, name: "/dev/test")
       end
@@ -537,7 +537,7 @@ shared_examples "space policy" do |device_config_fn = nil|
 
     let(:device) do
       if device_config.is_a?(Agama::Storage::Configs::VolumeGroup)
-        instance_double(Y2Storage::LvmVg, name: "/dev/test")
+        instance_double(Y2Storage::LvmVg, name: "/dev/test", vg_name: "test")
       else
         instance_double(Y2Storage::BlkDevice, name: "/dev/test")
       end

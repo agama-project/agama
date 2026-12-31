@@ -68,7 +68,6 @@ export default function InstallerOptionsMenu({ hideLabel = false }: InstallerOpt
   const location = useLocation();
 
   const installationPaths = [
-    ROOT.installation,
     ROOT.installationProgress,
     ROOT.installationFinished,
     ROOT.installationReboot,

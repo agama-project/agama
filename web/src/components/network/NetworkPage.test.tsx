@@ -54,7 +54,6 @@ jest.mock("~/hooks/model/system/network", () => ({
 }));
 
 jest.mock("~/hooks/model/config/network", () => ({
-  useConnections: () => [],
   useConnectionMutation: () => ({ mutateAsync: jest.fn() }),
 }));
 

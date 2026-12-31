@@ -42,7 +42,7 @@ function addDevice(config: Config | null, device: Device): Config {
   return {
     ...baseConfig,
     devices: replaceOrAppend(
-      baseConfig.devices,
+      baseConfig.devices || [],
       device,
       (d) => d.channel === device.channel && d.wwpn === device.wwpn && d.lun === device.lun,
     ),

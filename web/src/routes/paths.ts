@@ -49,7 +49,6 @@ const REGISTRATION = {
 const ROOT = {
   root: "/",
   login: "/login",
-  installation: "/installation",
   installationProgress: "/installation/progress",
   installationFinished: "/installation/finished",
   installationReboot: "/installation/reboot",
@@ -60,29 +59,21 @@ const ROOT = {
 
 const USER = {
   root: "/users",
-  firstUser: {
-    create: "/users/first",
-    edit: "/users/first/edit",
-  },
-  rootUser: {
-    edit: "/users/root/edit",
-  },
 };
 
 const SOFTWARE = {
   root: "/software",
   desktopSelection: "/software/desktops/select",
   patternsSelection: "/software/patterns/select",
-  conflicts: "/software/conflicts",
 };
 
 const STORAGE = {
   root: "/storage",
   editBootDevice: "/storage/boot-device/edit",
   editEncryption: "/storage/encryption/edit",
-  editSpacePolicy: "/storage/:collection/:index/space-policy/edit",
   formatDevice: "/storage/:collection/:index/format",
   addPartition: "/storage/:collection/:index/partitions/add",
+  reusePartition: "/storage/:collection/:index/partitions/:deviceName/use",
   editPartition: "/storage/:collection/:index/partitions/:partitionId/edit",
   selectDevice: "/storage/devices/select",
   volumeGroup: {
@@ -90,6 +81,7 @@ const STORAGE = {
     edit: "/storage/volume-groups/:id/edit",
     logicalVolume: {
       add: "/storage/volume-groups/:id/logical-volumes/add",
+      reuse: "/storage/volume-groups/:id/logical-volumes/:deviceName/use",
       edit: "/storage/volume-groups/:id/logical-volumes/:logicalVolumeId/edit",
     },
   },

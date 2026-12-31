@@ -40,11 +40,14 @@
 //!   `{"type": "killed", "signal": 11}` when it was killed by an unhandled
 //!   signal instead (e.g., a crash).
 
+use crate::web::{auth::TokenSource, origin::handshake_allowed};
 use aide::axum::ApiRouter;
 use axum::{
     extract::ws::{Message, WebSocket, WebSocketUpgrade},
-    response::IntoResponse,
+    http::{HeaderMap, HeaderValue, StatusCode},
+    response::{IntoResponse, Response},
     routing::get,
+    Extension,
 };
 use pty_process::{OwnedReadPty, OwnedWritePty};
 use serde::{Deserialize, Serialize};
@@ -94,11 +97,40 @@ enum ServerMessage {
 }
 
 /// Returns the axum service exposing the terminal WebSocket at `/ws`.
-pub fn terminal_service() -> ApiRouter {
-    ApiRouter::new().route("/ws", get(ws_handler))
+///
+/// * `allowed_origin`: extra origin allowed to open the terminal, besides the
+///   server's own (the value given to `--enable-cors`). It must be an origin
+///   (scheme, host and optional port), or the wildcard (`*`) to allow any
+///   origin when the token is sent explicitly (the `token` query parameter or
+///   the `Authorization` header), not in the cookie. Other patterns never
+///   match.
+pub fn terminal_service(allowed_origin: Option<HeaderValue>) -> ApiRouter {
+    ApiRouter::new().route(
+        "/ws",
+        // A closure is used because axum handlers can only take extractors as arguments.
+        get(
+            move |token_source: Option<Extension<TokenSource>>,
+                  headers: HeaderMap,
+                  ws: WebSocketUpgrade| async move {
+                let token_source = token_source.map(|Extension(source)| source);
+                ws_handler(headers, ws, allowed_origin.as_ref(), token_source).await
+            },
+        ),
+    )
 }
 
-async fn ws_handler(ws: WebSocketUpgrade) -> impl IntoResponse {
+async fn ws_handler(
+    headers: HeaderMap,
+    ws: WebSocketUpgrade,
+    allowed_origin: Option<&HeaderValue>,
+    token_source: Option<TokenSource>,
+) -> Response {
+    // Browsers do not apply the same-origin policy to WebSocket handshakes, so
+    // reject cross-origin ones (Cross-Site WebSocket Hijacking).
+    if !handshake_allowed(&headers, allowed_origin, token_source) {
+        tracing::warn!("terminal: rejecting a cross-origin WebSocket connection");
+        return StatusCode::FORBIDDEN.into_response();
+    }
     ws.on_upgrade(handle_socket)
 }
 
