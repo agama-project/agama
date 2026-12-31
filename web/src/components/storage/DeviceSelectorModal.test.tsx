@@ -746,6 +746,22 @@ describe("DeviceSelectorModal", () => {
       expect(onConfirmMock).toHaveBeenCalledWith([sdb, sda]);
     });
 
+    it("confirms the given devices when they are left as they are", async () => {
+      const { user } = installerRender(
+        <DeviceSelectorModal
+          selectionMode="multiple"
+          disks={[sda, sdb]}
+          selected={[sda]}
+          title="Select"
+          onCancel={onCancelMock}
+          onConfirm={onConfirmMock}
+        />,
+      );
+      await user.click(screen.getByRole("button", { name: "Accept" }));
+      expect(onConfirmMock).toHaveBeenCalledWith([sda]);
+      expect(onCancelMock).not.toHaveBeenCalled();
+    });
+
     it("lets the user unselect a device", async () => {
       const { user } = installerRender(
         <DeviceSelectorModal

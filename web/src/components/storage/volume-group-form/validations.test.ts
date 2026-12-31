@@ -86,7 +86,7 @@ describe("validations", () => {
       it("returns error when the name is already used by another volume group", () => {
         const result = validate({ ...createBaseFields(), vgName: "system" }, ["system", "data"]);
         expect(result?.fields?.vgName).toBe(
-          "Volume group 'system' already exists. Enter a different name.",
+          'Volume group "system" already exists. Enter a different name.',
         );
       });
 

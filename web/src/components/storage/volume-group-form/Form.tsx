@@ -20,7 +20,7 @@
  */
 
 import React from "react";
-import { useNavigate, useParams } from "react-router";
+import { useParams } from "react-router";
 import { ActionGroup, Alert, Content, Flex, Form } from "@patternfly/react-core";
 import Page from "~/components/layout/Page";
 import Icon from "~/components/layout/Icon";
@@ -108,11 +108,10 @@ function useVolumeGroupFormContentQuery(): VolumeGroupFormContentQuery {
 /**
  * Inner form for creating or editing a volume group.
  *
- * Receives frozen query data as props via withFrozenQuery. Mutation hooks and
- * navigation are called internally and intentionally not frozen.
+ * Receives frozen query data as props via withFrozenQuery. Mutation hooks are
+ * called internally and intentionally not frozen.
  */
 function VolumeGroupFormContent({ config, volumeGroup, devices }: VolumeGroupFormContentQuery) {
-  const navigate = useNavigate();
   const addVolumeGroup = useAddVolumeGroup();
   const editVolumeGroup = useEditVolumeGroup();
 
@@ -122,7 +121,6 @@ function VolumeGroupFormContent({ config, volumeGroup, devices }: VolumeGroupFor
   const { onSubmitAsync, AlertSubscribe, formSubmitHandler } = useFormSubmit<
     typeof defaultOptions.defaultValues
   >({
-    scrollOnSuccess: false,
     onSubmit: async (values) => {
       const payload = buildPayload(values);
 
@@ -132,11 +130,8 @@ function VolumeGroupFormContent({ config, volumeGroup, devices }: VolumeGroupFor
         } else {
           addVolumeGroup(payload, values.moveMountPoints);
         }
-
-        navigate(STORAGE.root);
-        return { patched: true as const };
       } catch (error) {
-        return { error: error instanceof Error ? error.message : String(error) };
+        return error instanceof Error ? error.message : String(error);
       }
     },
   });

@@ -31,6 +31,7 @@
 import { shake } from "radashi";
 import { sprintf } from "sprintf-js";
 import { requiredString } from "~/components/form/validation-helpers";
+import { formattedName } from "~/components/storage/utils";
 import { _ } from "~/i18n";
 import type {
   ValidationResult,
@@ -74,8 +75,11 @@ function vgNameError(vgName: string, usedNames: string[]): string | undefined {
   }
 
   if (usedNames.includes(vgName)) {
-    // TRANSLATORS: error message, %s is replaced with a volume group name, e.g. "system"
-    return sprintf(_("Volume group '%s' already exists. Enter a different name."), vgName);
+    return sprintf(
+      // TRANSLATORS: %s is a volume group name, such as "system"
+      _("Volume group %s already exists. Enter a different name."),
+      formattedName(vgName),
+    );
   }
 
   return undefined;

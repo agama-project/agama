@@ -23,7 +23,6 @@ import React from "react";
 import { screen, waitFor, within } from "@testing-library/react";
 import { installerRender, mockNavigateFn, mockParams } from "~/test-utils";
 import { gib } from "~/components/storage/utils";
-import { STORAGE } from "~/routes/paths";
 
 import type { ConfigModel } from "~/model/storage/config-model";
 import type { Storage as System } from "~/model/system";
@@ -203,7 +202,7 @@ describe("VolumeGroupForm", () => {
       const { user } = installerRender(<VolumeGroupForm />);
       await user.click(acceptButton());
 
-      await waitFor(() => expect(mockNavigateFn).toHaveBeenCalledWith(STORAGE.root));
+      await waitFor(() => expect(mockNavigateFn).toHaveBeenCalledWith("..", { replace: true }));
     });
 
     it("does not add anything while the form is invalid", async () => {
@@ -424,7 +423,7 @@ describe("VolumeGroupForm", () => {
         targetDevices: ["/dev/sda"],
       });
       expect(mockAddVolumeGroup).not.toHaveBeenCalled();
-      await waitFor(() => expect(mockNavigateFn).toHaveBeenCalledWith(STORAGE.root));
+      await waitFor(() => expect(mockNavigateFn).toHaveBeenCalledWith("..", { replace: true }));
     });
 
     it("does not report its own name as already used", async () => {
