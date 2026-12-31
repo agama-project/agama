@@ -3,13 +3,6 @@ require "yast2/systemd/socket_finder"
 
 module Yast2
   module Systemd
-    # Respresent missed socket
-    class SocketNotFound < StandardError
-      def initialize(socket_name)
-        super "Socket unit '#{socket_name}' not found"
-      end
-    end
-
     #  API to manage a systemd.socket unit
     #
     #  @example How to use it in other yast libraries
@@ -74,17 +67,6 @@ module Yast2
           return nil if socket.properties.not_found?
 
           socket
-        end
-
-        # @param propmap [Yast2::Systemd::UnitPropMap]
-        def find!(socket_name, propmap = {})
-          find(socket_name, propmap) || raise(Systemd::SocketNotFound, socket_name)
-        end
-
-        # @param propmap [Yast2::Systemd::UnitPropMap]
-        def all(propmap = {})
-          sockets = Systemctl.socket_units.map { |s| new(s, propmap) }
-          sockets.select { |s| s.properties.supported? }
         end
 
         # Returns the socket for a given service

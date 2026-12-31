@@ -29,39 +29,16 @@
 # This module provides GPG key related functions. It is a wrapper around gpg
 # binary. It uses caching for reading GPG keys from the keyrings.
 require "yast"
-require "shellwords"
 
 module Yast
   class GPGClass < Module
     def main
-      Yast.import "UI"
-
       Yast.import "String"
-      Yast.import "Report"
-      Yast.import "FileUtils"
 
       textdomain "base"
 
       # value for --homedir gpg option, empty string means default home directory
       @home = ""
-
-      # key cache
-      @public_keys = nil
-      # key cache
-      @private_keys = nil
-
-      # Map for parsing gpg output. Key is regexp, value is the key returned
-      # in the result of the parsing.
-      @parsing_map = {
-        # secret key ID
-        "^sec  .*/([^ ]*) "             => "id",
-        # public key id
-        "^pub  .*/([^ ]*) "             => "id",
-        # user id
-        "^uid *(.*)"                    => "uid",
-        # fingerprint
-        "^      Key fingerprint = (.*)" => "fingerprint"
-      }
     end
 
     # Build GPG option string
@@ -88,8 +65,6 @@ module Yast
       deep_copy(ret)
     end
 
-    XTERM_PATH = "/usr/bin/xterm".freeze
-
     # Decrypts file with symmetric cipher.
     # @param [String] file encrypted file
     # @param [String] password to use
@@ -107,21 +82,6 @@ module Yast
     def encrypted_symmetric?(file)
       File.readlines(file).first&.strip == "-----BEGIN PGP MESSAGE-----"
     end
-
-    # Encrypts file with symmetric cipher.
-    # @param [String] input_file file to encrypt
-    # @param [String] output_file where result is written
-    # @param [String] password to use
-    # @return [void]
-    # @note exception is raised even if file exist
-    # @raise [GPGFailed] when encryption failed
-    def encrypt_symmetric(input_file, output_file, password)
-      out = callGPG("--armor --batch --symmetric --passphrase '#{String.Quote(password)}' " \
-                    "--output '#{String.Quote(output_file)}' '#{String.Quote(input_file)}'")
-
-      raise GPGFailed, out["stderr"] if out["exit"] != 0
-    end
-
   end
 
   # Exception raised when GPG failed

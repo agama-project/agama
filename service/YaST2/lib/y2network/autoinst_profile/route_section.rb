@@ -64,17 +64,6 @@ module Y2Network
       # @!attribute netmask
       #  @return [String] Netmask
 
-      # Clones a network route into an AutoYaST route section
-      #
-      # @param parent [SectionWithAttributes,nil] Parent section
-      # @param route [Y2Network::Route] Network route
-      # @return [RouteSection]
-      def self.new_from_network(route, parent = nil)
-        result = new(parent)
-        result.init_from_route(route)
-        result
-      end
-
       # Method used by {.new_from_hashes} to populate the attributes.
       #
       # @param hash [Hash] see {.new_from_hashes}
@@ -86,19 +75,6 @@ module Y2Network
         @device = device_from_hash(hash)
         @extrapara = hash["extrapara"]
 
-        true
-      end
-
-      # Method used by {.new_from_network} to populate the attributes when cloning a network route
-      #
-      # @param route [Y2Network::Route] Network route
-      # @return [Boolean]
-      def init_from_route(route)
-        @destination = destination_from_route(route)
-        @netmask = netmask_from_route(route)
-        @device = device_from_route(route)
-        @gateway = gateway_from_route(route)
-        @extrapara = extrapara_from_route(route)
         true
       end
 
@@ -125,56 +101,6 @@ module Y2Network
 
       def device_from_hash(hash)
         hash["device"] if hash["device"] != "-"
-      end
-
-      # Returns the destination for the given route
-      #
-      # @param route [Route] Route to get the destination from
-      # @return [String] Route destination
-      def destination_from_route(route)
-        route.default? ? "default" : route.to.to_s
-      end
-
-      IPV4_MASK = "255.255.255.255".freeze
-      IPV6_MASK = "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff".freeze
-
-      # Returns the netmask
-      #
-      # @param route [Route] Route to get the destination from
-      # @return [String] Route netmask
-      def netmask_from_route(route)
-        return "-" if route.default?
-
-        mask = route.to.ipv4? ? IPV4_MASK : IPV6_MASK
-        IPAddr.new(mask).mask(route.to.prefix).to_s
-      end
-
-      # Returns the device (interface) for the given route
-      #
-      # @param route [Route] Route to get the device from
-      # @return [String] Device name
-      def device_from_route(route)
-        return "-" unless route.interface.respond_to?(:name)
-
-        route.interface.name
-      end
-
-      # Returns the gateway for the given route
-      #
-      # @param route [Route] Route to get the gateway from
-      # @return [String] Gateway address
-      def gateway_from_route(route)
-        return "-" unless route.gateway
-
-        route.gateway.to_s
-      end
-
-      # Returns the extra parameters for the given route
-      #
-      # @param route [Route] Route to get the options from
-      # @return [String] Extra parameters
-      def extrapara_from_route(route)
-        route.options.to_s
       end
     end
   end

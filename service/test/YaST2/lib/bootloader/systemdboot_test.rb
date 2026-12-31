@@ -58,7 +58,7 @@ describe Bootloader::SystemdBoot do
     it "reads entries from /etc/kernel/cmdline" do
       subject.read
 
-      expect(subject.cpu_mitigations.to_human_string).to eq "Off"
+      expect(subject.cpu_mitigations.value).to eq :off
       expect(subject.kernel_params.serialize).to eq cmdline_content
     end
   end
@@ -114,7 +114,7 @@ describe Bootloader::SystemdBoot do
       subject.write
       # Checking written kernel parameters
       subject.read
-      expect(subject.cpu_mitigations.to_human_string).to eq "Off"
+      expect(subject.cpu_mitigations.value).to eq :off
       expect(subject.kernel_params.serialize).to include cmdline_content
     end
 
@@ -152,18 +152,6 @@ describe Bootloader::SystemdBoot do
     end
   end
 
-  describe "#summary" do
-    it "returns line with boot loader type specified" do
-      expect(subject.summary).to include("Boot Loader Type: Systemd Boot")
-    end
-
-    it "returns line with secure boot option specified" do
-      subject.secure_boot = false
-
-      expect(subject.summary).to include(match(/Secure Boot: disabled/))
-    end
-  end
-
   describe "#merge" do
     it "overwrite secure boot, mitigations and menu timeout if specified in merged one" do
       other_cmdline = "splash=silent quiet mitigations=auto"
@@ -182,7 +170,7 @@ describe Bootloader::SystemdBoot do
       expect(subject.secure_boot).to eq true
       expect(subject.timeout).to eq 12
       expect(subject.update_nvram).to eq true
-      expect(subject.cpu_mitigations.to_human_string).to eq "Auto"
+      expect(subject.cpu_mitigations.value).to eq :auto
       expect(subject.kernel_params.serialize)
         .to include "security=apparmor splash=silent quiet mitigations=auto"
     end

@@ -35,8 +35,6 @@ describe Yast::AutoInstallRules do
   before do
     Y2Storage::StorageManager.create_test_instance
     allow(profile_checker).to receive(:valid_profile?).and_return(true)
-    # do not crash on reporting errors
-    allow(Yast::Report).to receive(:Error)
   end
 
   describe "#ProbeRules" do
@@ -202,9 +200,9 @@ describe Yast::AutoInstallRules do
       subject.Read
     end
 
-    it "shows an error popup when the XML is not valid" do
+    it "logs an error when the XML is not valid" do
       allow(Yast::XML).to receive(:XMLToYCPFile).and_raise(Yast::XMLDeserializationError)
-      expect(Yast::Popup).to receive(:Error)
+      expect(subject.log).to receive(:error).with(/Parsing rules file failed/)
 
       subject.Read
     end
@@ -594,8 +592,8 @@ describe Yast::AutoInstallRules do
       context "and the files cannot be obtained correctly" do
         let(:get_rules) { false }
 
-        it "reports an error" do
-          expect(Yast::Report).to receive(:Error)
+        it "logs an error" do
+          expect(subject.log).to receive(:error).with(/User-defined classes could not be retrieved/)
 
           subject.Process(output)
         end

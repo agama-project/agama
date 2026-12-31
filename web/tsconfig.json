@@ -1,10 +1,11 @@
 {
   "compilerOptions": {
     "module": "ES2022",
-    "baseUrl": "./",
+    "strict": false,
+    "rootDir": "src/",
     "outDir": "dist/",
     "isolatedModules": true,
-    "target": "esnext",
+    "target": "ES2025",
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "esModuleInterop": true,
@@ -13,10 +14,10 @@
     "allowSyntheticDefaultImports": true,
     "types": ["node", "jest", "@testing-library/jest-dom", "webpack-env"],
     "paths": {
-      "~/*": ["src/*"],
-      "~/client": ["src/client/index.js"],
-      "@icons/*": ["node_modules/@material-symbols/svg-400/outlined/*"],
-      "@bolderIcons/*": ["node_modules/@material-symbols/svg-700/outlined/*"]
+      "~/*": ["./src/*"],
+      "~/client": ["./src/client/index.js"],
+      "@icons/*": ["./node_modules/@material-symbols/svg-400/outlined/*"],
+      "@bolderIcons/*": ["./node_modules/@material-symbols/svg-700/outlined/*"]
     }
   },
   "include": ["src", "custom.d.ts"]

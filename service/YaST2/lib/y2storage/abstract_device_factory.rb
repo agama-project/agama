@@ -349,6 +349,12 @@ module Y2Storage
         end
       rescue Storage::WrongNumberOfChildren
         raise HierarchyError, "Wrong number of children for #{parent} when creating #{name}"
+      rescue RuntimeError => e
+        # In Ruby 4.1, SWIG bindings can raise RuntimeError with the C++ exception message
+        # instead of the specific Storage::WrongNumberOfChildren class.
+        raise unless e.message =~ /wrong.*children/i
+
+        raise HierarchyError, "Wrong number of children for #{parent} when creating #{name}"
       end
     end
 

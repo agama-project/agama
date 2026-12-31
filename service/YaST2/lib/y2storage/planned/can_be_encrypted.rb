@@ -18,7 +18,7 @@
 # find current contact information at www.suse.com.
 
 require "yast"
-require "y2storage/secret_attributes"
+require "yast2/secret_attributes"
 require "y2storage/encryption"
 
 module Y2Storage
@@ -26,7 +26,7 @@ module Y2Storage
     # Mixin for planned devices that can have an encryption layer on top.
     # @see Planned::Device
     module CanBeEncrypted
-      include SecretAttributes
+      include Yast2::SecretAttributes
 
       # This value matches Storage::Luks.v1_metadata_size, which is not exposed in
       # the libstorage API

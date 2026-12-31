@@ -111,45 +111,6 @@ module Y2Network
         end
         result
       end
-
-      # Creates an instance based on the network configuration representation
-      #
-      # @param config [Y2Network::Config]
-      # @return [NetworkingSection]
-      def self.new_from_network(config)
-        result = new
-        return result unless config
-
-        result.managed = config.backend?(:network_manager)
-        result.backend = config.backend&.id.to_s if config.backend
-        build_dns = config.dns || config.hostname
-
-        result.routing = RoutingSection.new_from_network(config.routing) if config.routing
-        result.dns = DNSSection.new_from_network(config.dns, config.hostname) if build_dns
-        result.interfaces = InterfacesSection.new_from_network(config.connections, result)
-        result.udev_rules = UdevRulesSection.new_from_network(config.interfaces)
-        result.s390_devices = S390DevicesSection.new_from_network(config.connections)
-        result
-      end
-
-      # Export the section to a hash so it might be used when cloning the system
-      #
-      # @return [Hash]
-      def to_hashes
-        result = {}
-        result["dns"] = dns&.to_hashes || {}
-        unless managed
-          result["routing"] = routing&.to_hashes || {}
-          result["net-udev"] = udev_rules&.udev_rules&.map(&:to_hashes) || []
-          result["interfaces"] = interfaces&.interfaces&.map(&:to_hashes) || []
-          result["s390-devices"] = s390_devices&.to_hashes&.fetch("devices", []) || []
-        end
-
-        result.each_key { |k| result.delete(k) if result[k].empty? }
-        result["managed"] = true if managed
-        result["backend"] = backend if backend
-        result
-      end
     end
   end
 end

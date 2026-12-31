@@ -58,19 +58,6 @@ module Y2Network
       # @!attribute name
       #  @return [String] device name that should be used.
 
-      # Clones a network interface into an AutoYaST udev rule section
-      #
-      # @param interface [Y2Network::Interface]
-      # @param parent [SectionWithAttributes,nil] Parent section
-      # @return [InterfacesSection, nil] Udev rule section or nil if udev naming is not implemented
-      #   for interface
-      def self.new_from_network(interface, parent = nil)
-        return if interface.renaming_mechanism == :none
-        return unless interface.hardware
-
-        new(parent).tap { |r| r.init_from_config(interface) }
-      end
-
       def initialize(*_args)
         super
 
@@ -85,22 +72,6 @@ module Y2Network
         mac:    "ATTR{address}",
         bus_id: "KERNELS"
       }.freeze
-
-      # mapping of renaming_mechanism to method to obtain value
-      VALUE_MAPPING = {
-        mac:    :mac,
-        bus_id: :busid
-      }.freeze
-
-      # Method used by {.new_from_network} to populate the attributes when cloning a udev rule
-      #
-      # @param interface [Y2Network::Interface]
-      def init_from_config(interface)
-        @name = interface.name
-        @rule = RULE_MAPPING[interface.renaming_mechanism] or
-          raise("invalid renaming mechanism #{interface.renaming_mechanism}")
-        @value = interface.hardware.public_send(VALUE_MAPPING[interface.renaming_mechanism])
-      end
 
       # helper to get mechanism symbol from rule
       # @return [Symbol] mechanism corresponding to {Interface#renaming_mechanism}

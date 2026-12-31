@@ -52,15 +52,6 @@ module Y2Network
       # @!attribute udev_rules
       #   @return [Array<UdevRuleSection>]
 
-      # Clones network interfaces settings into an AutoYaST interfaces section
-      #
-      # @param interfaces [Y2Network::InterfacesCollection] interfaces to detect udev rules
-      # @param parent [SectionWithAttributes,nil] Parent section
-      # @return [UdevRulesSection]
-      def self.new_from_network(interfaces, parent = nil)
-        new(parent).tap { |r| r.init_from_network(interfaces) }
-      end
-
       # Constructor
       def initialize(*_args)
         super
@@ -72,14 +63,6 @@ module Y2Network
       # @param hash [Array] see {.new_from_hashes}. In this case it is array of udev_rules
       def init_from_hashes(hash)
         @udev_rules = udev_rules_from_hash(hash)
-      end
-
-      # Method used by {.new_from_network} to populate the attributes when cloning udev rules
-      # settings
-      #
-      # @param interfaces [Y2Network::InterfacesCollection] Network settings
-      def init_from_network(interfaces)
-        @udev_rules = udev_rules_section(interfaces)
       end
 
       # Returns the section name
@@ -100,17 +83,6 @@ module Y2Network
           log.info "udev rules section #{res.inspect} load from hash #{h.inspect}"
           res
         end
-      end
-
-      # @param interfaces [Y2Network::InterfacesCollection] interfaces to detect udev rules
-      def udev_rules_section(interfaces)
-        result = interfaces
-          .map { |i| Y2Network::AutoinstProfile::UdevRuleSection.new_from_network(i, self) }
-          .compact
-
-        log.info "udev rules for interfaces: #{interfaces.inspect} => #{result.inspect}"
-
-        result
       end
     end
   end

@@ -33,9 +33,6 @@ require "y2storage/storage_env"
 require "yast2/fs_snapshot"
 require "y2issues/list"
 
-Yast.import "Mode"
-Yast.import "Stage"
-
 module Y2Storage
   # Singleton class to provide access to the libstorage Storage object and
   # to store related state information.
@@ -128,12 +125,11 @@ module Y2Storage
     # technology is forwarded to the user using pop up dialogs. In addition,
     # errors reported by libstorage-ng are stored in the {#activate_issues} list.
     #
-    # @param callbacks [Callbacks::Activate, nil]
+    # @param callbacks [Storage::ActivateCallbacksLuks] callback object implementing libstorage-ng callbacks
     # @return [Boolean] whether activation was successful
-    def activate(callbacks = nil)
-      activate_callbacks = callbacks || Callbacks::Activate.new
-      @storage.activate(activate_callbacks)
-      @activate_issues = activate_callbacks.issues
+    def activate(callbacks)
+      @storage.activate(callbacks)
+      @activate_issues = callbacks.issues
       true
     rescue Storage::Exception
       false
@@ -520,11 +516,6 @@ module Y2Storage
     #
     # @return [Boolean]
     def configure_snapper?
-      if !Yast::Mode.installation || !Yast::Stage.initial
-        log.info "Not a fresh installation. Don't configure Snapper."
-        return false
-      end
-
       root = staging.filesystems.find(&:root?)
       if !root
         log.info "No root filesystem in staging. Don't configure Snapper."
@@ -552,28 +543,16 @@ module Y2Storage
 
     # Class methods
     class << self
-      # Initializes storage with a specific access mode (read-only or read-write)
+      # Initializes storage
       #
       # With the default callbacks, the user is asked whether to retry or abort
       # when lock cannot be acquired.
       #
-      # @raise [AccessModeError] if the requested mode is incompatible with the
-      #   already created instance (i.e., current instance is ro but rw is requested).
-      #
-      # @param mode [Symbol, nil] :ro, :rw. If nil, a default mode is used, see
-      #   {.default_storage_mode}.
       # @param callbacks [Callbacks::Initialize, nil]
       #
-      # @return [Boolean] true if the storage instance was correctly created for
-      #   the given mode; false otherwise.
-      def setup(mode: nil, callbacks: nil)
-        # In case of mode is not given, it is necessary to initialize it with the
-        # default mode due to {.instance} without mode returns the current storage
-        # instance. In some cases, the current instance might not be valid for the
-        # default mode (e.g., current is read-only but {.setup} is called without
-        # mode during installation).
-        mode ||= default_storage_mode
-        Y2Storage::StorageManager.instance(mode: mode, callbacks: callbacks)
+      # @return [Boolean] true if the storage instance was correctly created; false otherwise.
+      def setup(callbacks: nil)
+        Y2Storage::StorageManager.instance(callbacks: callbacks)
         true
       rescue Yast::AbortException
         false
@@ -592,32 +571,19 @@ module Y2Storage
       # @see .create_test_instance if you just need to create an instance that
       #   ensures not real hardware probing, even calling to #probe.
       #
-      # @raise [AccessModeError] if the requested mode is incompatible with the
-      #   already created instance (i.e., current instance is ro but rw is requested).
-      #
       # @raise [Yast::AbortException] if the storage lock cannot be acquired and
       #   the user decides to abort.
       #
-      # @param mode [Symbol, nil] :ro, :rw. If nil, a default mode is used, see
-      #   {.default_storage_mode}.
       # @param callbacks [Callbacks::Initialize, nil]
       #
       # @return [StorageManager]
-      def instance(mode: nil, callbacks: nil)
-        return @instance if @instance && mode.nil?
+      def instance(callbacks: nil)
+        return @instance if @instance
 
-        mode ||= default_storage_mode
-
-        if @instance
-          return @instance if valid_instance?(mode)
-
-          raise AccessModeError,
-            "Unexpected storage mode: current is #{@instance.mode}, requested is #{mode}"
-        elsif StorageEnv.instance.test_mode?
+        if StorageEnv.instance.test_mode?
           create_test_instance
         else
-          read_only = mode == :ro
-          create_instance(Storage::Environment.new(read_only), callbacks)
+          create_instance(callbacks: callbacks)
         end
       end
 
@@ -638,12 +604,13 @@ module Y2Storage
       #   one process can access in read-write mode. If a process is accessing in
       #   read-write mode, no other process can create a new instance.
       #
-      # @param environment [Storage::Environment, nil]
+      # @param environment [Storage::Environment, nil] Defaults to read-write environment
       # @param callbacks [Callbacks::Initialize, nil]
       #
       # @return [StorageManager] singleton instance
-      def create_instance(environment = nil, callbacks = nil)
-        environment ||= Storage::Environment.new(true)
+      def create_instance(environment: nil, callbacks: nil)
+        # Default to read-write (read_only = false) for installation
+        environment ||= Storage::Environment.new(false)
         create_logger
         log.info "Creating Storage object"
         @instance = new(environment)
@@ -658,7 +625,7 @@ module Y2Storage
       #
       # @return [StorageManager] singleton instance
       def create_test_instance
-        create_instance(test_environment)
+        create_instance(environment: test_environment)
       end
 
       # Make sure only .instance can be used to create objects
@@ -676,32 +643,6 @@ module Y2Storage
         # garbage collector from cleaning too much
         @logger = StorageLogger.new
         ::Storage.logger = @logger
-      end
-
-      # Default access mode (read-only or read-write)
-      #
-      # @note During installation, access mode should be read-write.
-      #
-      # @return [Symbol] :ro, :rw
-      def default_storage_mode
-        Yast::Mode.installation ? :rw : :ro
-      end
-
-      # Checks whether the current instance can be used for the requested access mode
-      #
-      # A read-write instance can be always used independendly of the requested mode.
-      # In case of a read-only instance, it is only valid if requested mode is read-only.
-      #
-      # @note The instance is always considered as valid when it is created for
-      #   testing purposes.
-      #
-      # @param requested_mode [Symbol] :ro, :rw
-      # @return [Boolean]
-      def valid_instance?(requested_mode)
-        return false unless @instance
-        return true if test_instance?
-
-        @instance.mode == :rw || requested_mode == :ro
       end
 
       # Whether the current instance is for testing

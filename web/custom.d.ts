@@ -29,3 +29,7 @@ declare module "*.svg?component" {
   const content: React.FunctionComponent<React.SVGAttributes<SVGElement>>;
   export default content;
 }
+
+// Stylesheets are imported only for their side effects: webpack bundles them.
+declare module "*.css";
+declare module "*.scss";

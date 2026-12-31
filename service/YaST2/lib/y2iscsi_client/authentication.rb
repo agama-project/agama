@@ -56,7 +56,6 @@ module Y2IscsiClient
   #
   # This class allows to encapsulates that information and the associated logic.
   class Authentication
-    include Yast
     include Yast::Logger
     include Yast2::SecretAttributes
 

@@ -50,20 +50,12 @@ module Y2Network
     # @param name [String] Wireless mode name
     # @param short_name [String] Wireles mode short name (e.g., "ad-hoc")
     def initialize(name, short_name)
-      textdomain "network"
       @name = name
       @short_name = short_name
     end
 
-    # Returns the translated name
-    #
-    # @return [String]
-    def to_human_string
-      _(name)
-    end
-
-    AD_HOC = new(N_("Add-hoc"), "ad-hoc")
-    MANAGED = new(N_("Managed"), "managed")
-    MASTER = new(N_("Master"), "master")
+    AD_HOC = new("Add-hoc", "ad-hoc")
+    MANAGED = new("Managed", "managed")
+    MASTER = new("Master", "master")
   end
 end

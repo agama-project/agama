@@ -19,13 +19,13 @@
 
 require "yast2/execute"
 require "yast2/systemd/service"
-require "y2storage/secret_attributes"
+require "yast2/secret_attributes"
 
 module Y2Storage
   module EncryptionProcesses
     # Auxiliary class to interact with the utilities provided by the fde-tools package
     class FdeTools
-      include SecretAttributes
+      include Yast2::SecretAttributes
       include Yast::Logger
 
       # Location of the fdectl command

@@ -53,7 +53,6 @@ describe Yast::Installation do
     context "in a running system" do
       before do
         # mock a running system
-        allow(Yast::Stage).to receive(:cont).and_return(false)
         allow(Yast::Stage).to receive(:initial).and_return(false)
 
         allow(Yast::WFM).to receive(:scr_root).and_return(scr_chroot)

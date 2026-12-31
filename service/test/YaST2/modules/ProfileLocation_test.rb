@@ -35,7 +35,6 @@ describe Yast::ProfileLocation do
         "http://download.opensuse.org/distribution/leap/15.1/repo/oss/"
       )
       allow(Yast::SCR).to receive(:Read).and_return("test")
-      allow(Yast::Report).to receive(:Error) # test is already quite weak and some errors are shown
     end
 
     let(:filepath) { "autoinst.xml" }
@@ -69,7 +68,7 @@ describe Yast::ProfileLocation do
         # #expect_any_instance_of needs to add a singleton method to the actual instance
         # returned by Yast::SCR.Read.
         expect_any_instance_of(String).to receive(:valid_encoding?).and_return(false)
-        expect(Yast::Report).to receive(:Error).with(/has no valid encoding or is corrupted/)
+        expect(subject.log).to receive(:error).with(/has no valid encoding or is corrupted/)
         subject.Process
       end
     end

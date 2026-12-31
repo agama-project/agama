@@ -19,13 +19,6 @@ module Bootloader
       manual: nil
     }.freeze
 
-    HUMAN_MAPPING = {
-      nosmt:  N_("Auto + No SMT"),
-      auto:   N_("Auto"),
-      off:    N_("Off"),
-      manual: N_("Manually")
-    }.freeze
-
     attr_reader :value
 
     def initialize(value)
@@ -34,8 +27,6 @@ module Bootloader
       @value = value
     end
 
-    # NOTE: order of ALL is used also in UI as order of combobox.
-    ALL = KERNEL_MAPPING.keys.map { |k| CpuMitigations.new(k) }
     DEFAULT = CpuMitigations.new(:auto)
 
     def self.from_kernel_params(kernel_params)
@@ -57,10 +48,6 @@ module Bootloader
       raise "Unknown mitigations value #{string.inspect}" unless KERNEL_MAPPING.key?(string.to_sym)
 
       new(string.to_sym)
-    end
-
-    def to_human_string
-      _(HUMAN_MAPPING[value])
     end
 
     def kernel_value

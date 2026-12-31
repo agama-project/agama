@@ -35,8 +35,6 @@ module Yast
 
       Yast.import "IP"
       Yast.import "String"
-      Yast.import "FileUtils"
-      Yast.import "Stage"
 
       # i18n characters in domain names are still not allowed
       #

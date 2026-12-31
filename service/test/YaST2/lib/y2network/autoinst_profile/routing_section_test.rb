@@ -25,45 +25,7 @@ require "y2network/autoinst_profile/routing_section"
 describe Y2Network::AutoinstProfile::RoutingSection do
   subject(:section) { described_class.new }
 
-  describe ".new_from_network" do
-    # Y2Network::Routing is not vendored (see service/YaST2/README.md). #init_from_network only
-    # relies on a handful of duck-typed methods, so a plain double is used instead of the
-    # (unavailable) `instance_double`.
-    let(:routing) do
-      double("Y2Network::Routing", routes: [route1], forward_ipv4: true, forward_ipv6: true)
-    end
-    let(:route1) { double("Y2Network::Route") }
-    let(:route_section) { double("Y2Network::AutoinstProfile::RouteSection") }
-    let(:parent) { double("parent section") }
-
-    before do
-      allow(Y2Network::AutoinstProfile::RouteSection).to receive(:new_from_network)
-        .with(route1, Y2Network::AutoinstProfile::RoutingSection)
-        .and_return(route_section)
-    end
-
-    it "sets the ipv4_forward attribute" do
-      section = described_class.new_from_network(routing)
-      expect(section.ipv4_forward).to eq(true)
-    end
-
-    it "sets the ipv6_forward attribute" do
-      section = described_class.new_from_network(routing)
-      expect(section.ipv6_forward).to eq(true)
-    end
-
-    it "sets the routing section" do
-      section = described_class.new_from_network(routing)
-      expect(section.routes).to eq([route_section])
-    end
-
-    it "sets the parent section" do
-      section = described_class.new_from_network(routing, parent)
-      expect(section.parent).to eq(parent)
-    end
-  end
-
-  describe ".new_from_hashes" do
+  describe "#.new_from_hashes" do
     let(:hash) do
       {
         "ipv4_forward" => true,

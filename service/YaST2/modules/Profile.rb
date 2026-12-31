@@ -84,12 +84,10 @@ module Yast
     include Yast::Logger
 
     def main
-      Yast.import "UI"
       textdomain "autoinst"
 
       Yast.import "AutoinstConfig"
       Yast.import "GPG"
-      Yast.import "Stage"
       Yast.import "XML"
 
       Yast.include self, "autoinstall/xml.rb"
@@ -97,18 +95,8 @@ module Yast
       # The Complete current Profile
       @current = Yast::ProfileHash.new
 
-      Profile()
-    end
-
-    # Constructor
-    # @return [void]
-    def Profile
-      #
-      # setup profile XML parameters for writing
-      #
       profileSetup
-      SCR.Execute(path(".target.mkdir"), AutoinstConfig.profile_dir) if Stage.initial
-      nil
+      SCR.Execute(path(".target.mkdir"), AutoinstConfig.profile_dir)
     end
 
     def softwareCompat
@@ -316,13 +304,11 @@ module Yast
 
       # FIXME: rethink and check for sanity of that!
       # save decrypted profile for modifying pre-scripts
-      if Stage.initial
-        SCR.Write(
-          path(".target.string"),
-          file,
-          content
-        )
-      end
+      SCR.Write(
+        path(".target.string"),
+        file,
+        content
+      )
 
       Import(@current)
       true

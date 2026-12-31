@@ -22,7 +22,6 @@
 
 import React, { useId, useState } from "react";
 import { Flex, HelperText, HelperTextItem, Stack } from "@patternfly/react-core";
-import { first } from "radashi";
 import Popup from "~/components/core/Popup";
 import SelectableDataTable from "~/components/core/SelectableDataTable";
 import Text from "~/components/core/Text";
@@ -125,7 +124,7 @@ export default function DeviceSelectorModal({
   // behind the user's back on confirm.
   const defaultSelection = (): Device[] => {
     if (isMultiple) return [];
-    const firstDevice = first(devices);
+    const firstDevice = devices[0];
     return firstDevice ? [firstDevice] : [];
   };
   const [selection, setSelection] = useState<Device[]>(selected ?? defaultSelection());

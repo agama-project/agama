@@ -21,8 +21,7 @@
 #
 # It includes:
 #
-# * A set of classes to represent the issues ({Y2Issues::Issue},
-#   {Y2Issues::InvalidValue}).
+# * A class to represent the issues ({Y2Issues::Issue}).
 # * A class to collect errors ({Y2Issues::List}).
 #
 # @example Registering an error
@@ -36,4 +35,3 @@ require "y2issues/location"
 
 # Issues types
 require "y2issues/issue"
-require "y2issues/invalid_value"

@@ -1,4 +1,47 @@
 -------------------------------------------------------------------
+Wed Dec 30 13:12:11 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Drop Babel from the build, which makes the web UI smaller and
+  its package need fewer dependencies (gh#agama-project/agama#4472).
+
+-------------------------------------------------------------------
+Wed Dec 30 11:49:49 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Update TypeScript to version 6 (gh#agama-project/agama#4471).
+
+-------------------------------------------------------------------
+Wed Dec 30 11:23:10 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Keep the text of each overview section right under its title
+  (gh#agama-project/agama#4470).
+
+-------------------------------------------------------------------
+Wed Dec 30 10:48:35 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Remove dependencies used only by the PO converter, which already
+  has its own (gh#agama-project/agama#4469).
+
+-------------------------------------------------------------------
+Wed Dec 30 10:34:48 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Update web dependencies to their latest versions, except some
+  majors that need their own migration
+  (gh#agama-project/agama#4467).
+
+-------------------------------------------------------------------
+Tue Dec 29 08:45:47 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let screen readers know the value of a dropdown, not only its
+  label (gh#agama-project/agama#4440).
+
+-------------------------------------------------------------------
+Tue Dec 29 08:38:10 UTC 2026 - David Díaz <dgonzalez@suse.com>
+
+- Let screen readers hear the announcements: they were hidden by a
+  CSS rule or sent just before the focus moved
+  (gh#agama-project/agama#4439).
+
+-------------------------------------------------------------------
 Thu Dec 24 12:19:41 UTC 2026 - David Díaz <dgonzalez@suse.com>
 
 - Upgrade React to version 19 (gh#agama-project/agama#4436).

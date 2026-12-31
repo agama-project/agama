@@ -26,8 +26,6 @@ require "yast2/execute"
 require "y2s390/dasds_collection"
 require "y2s390/hwinfo_reader"
 
-Yast.import "Mode"
-
 module Y2S390
   # Reads information about DASD devices in the system
   class DasdsReader
@@ -51,14 +49,9 @@ module Y2S390
         next unless entry.start_with?(/\d/)
 
         id, status, name, _, type, = entry.split
-        attrs = Yast::Mode.config ? {} : { status: status, device_name: name, type: type }
+        attrs = { status: status, device_name: name, type: type }
         dasd = Y2S390::Dasd.new(id, **attrs).tap do |d|
-          if Yast::Mode.config
-            d.diag_wanted = d.use_diag = use_diag?(d)
-            d.format_wanted = false
-          else
-            update_additional_info(d)
-          end
+          update_additional_info(d)
         end
 
         arr << dasd

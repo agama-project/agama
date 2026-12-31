@@ -163,10 +163,6 @@ describe Y2Storage::SetupChecker do
       end
 
       context "but there is any warning because failing security policy rules" do
-        before do
-          allow(Yast::Mode).to receive(:installation).and_return(true)
-        end
-
         let(:policy) { double("Y2Security::SecurityPolicies::DisaStigPolicy", name: "STIG") }
 
         let(:policy_failing_rules) do
@@ -280,10 +276,6 @@ describe Y2Storage::SetupChecker do
     end
 
     context "when there are failing rules for the enabled security policy" do
-      before do
-        allow(Yast::Mode).to receive(:installation).and_return(true)
-      end
-
       let(:boot_warnings) { [] }
 
       let(:policy) { double("Y2Security::SecurityPolicies::DisaStigPolicy", name: "STIG") }
@@ -517,28 +509,12 @@ describe Y2Storage::SetupChecker do
           ]
         end
 
-        context "and the mode is not installation" do
-          before do
-            allow(Yast::Mode).to receive(:installation).and_return(false)
-          end
-
-          it "returns an empty list" do
-            expect(subject.security_policy_failing_rules).to eq([])
-          end
-        end
-
-        context "and the mode is installation" do
-          before do
-            allow(Yast::Mode).to receive(:installation).and_return(true)
-          end
-
-          it "returns a list with the failing rules of the enabled policy" do
-            failing_rules = subject.security_policy_failing_rules
-            expect(failing_rules.map(&:description)).to include(
-              an_object_matching(/policy rule 1/),
-              an_object_matching(/policy rule 2/)
-            )
-          end
+        it "returns a list with the failing rules of the enabled policy" do
+          failing_rules = subject.security_policy_failing_rules
+          expect(failing_rules.map(&:description)).to include(
+            an_object_matching(/policy rule 1/),
+            an_object_matching(/policy rule 2/)
+          )
         end
       end
     end
