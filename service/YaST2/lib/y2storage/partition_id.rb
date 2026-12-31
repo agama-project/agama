@@ -97,10 +97,20 @@ module Y2Storage
       SORT_ORDER.find_index(self) || SORT_ORDER.size
     end
 
+    # Coercion for comparisons with Integer.
+    # Ruby's Array#sort requires symmetric <=> and raises ArgumentError
+    # in Ruby 4.1 if Integer <=> PartitionId returns nil.
+    # @param other [Integer]
+    # @return [Array(PartitionId, PartitionId)]
+    def coerce(other)
+      [self.class.new(other), self]
+    end
+
     # Comparison operator for sorting.
-    # @return [Integer] -1, 0, 1
+    # @return [Integer, nil] -1, 0, 1
     def <=>(other)
-      return -1 unless other.respond_to?(:sort_order)
+      other = self.class.new(other) if other.is_a?(::Integer)
+      return nil unless other.respond_to?(:sort_order)
 
       sort_order <=> other.sort_order
     end
