@@ -34,7 +34,7 @@ use axum_extra::{
     headers::{self, authorization::Bearer},
     TypedHeader,
 };
-use pam::PamError;
+use nonstick::ErrorCode as PamError;
 use serde::Deserialize;
 use thiserror::Error;
 

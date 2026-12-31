@@ -29,9 +29,10 @@ use axum::{
     response::IntoResponse,
     Json,
 };
-use pam::Client;
+use nonstick::{AuthnFlags, ConversationAdapter, Transaction, TransactionBuilder};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
+use std::ffi::{OsStr, OsString};
 
 #[derive(Serialize, JsonSchema)]
 pub struct PingResponse {
@@ -59,15 +60,36 @@ pub struct LoginRequest {
     pub password: String,
 }
 
+/// PAM conversation that answers any masked prompt with the given password.
+struct PasswordConversation {
+    password: String,
+}
+
+impl ConversationAdapter for PasswordConversation {
+    fn prompt(&self, _request: impl AsRef<OsStr>) -> nonstick::Result<OsString> {
+        Ok(OsString::from("root"))
+    }
+
+    fn masked_prompt(&self, _request: impl AsRef<OsStr>) -> nonstick::Result<OsString> {
+        Ok(OsString::from(&self.password))
+    }
+
+    fn error_msg(&self, _message: impl AsRef<OsStr>) {}
+
+    fn info_msg(&self, _message: impl AsRef<OsStr>) {}
+}
+
 pub async fn login(
     State(state): State<ServiceState>,
     Json(login): Json<LoginRequest>,
 ) -> Result<impl IntoResponse, AuthError> {
-    let mut pam_client = Client::with_password("agama")?;
-    pam_client
-        .conversation_mut()
-        .set_credentials("root", login.password);
-    pam_client.authenticate()?;
+    let conversation = PasswordConversation {
+        password: login.password,
+    };
+    let mut transaction = TransactionBuilder::new_with_service("agama")
+        .username("root")
+        .build(conversation.into_conversation())?;
+    transaction.authenticate(AuthnFlags::empty())?;
 
     let token = AuthToken::generate(&state.config.jwt_secret)?;
     let content = Json(AuthResponse {
