@@ -19,8 +19,18 @@
 // find current contact information at www.suse.com.
 
 use merge::Merge;
-use schemars::JsonSchema;
+use schemars::{json_schema, JsonSchema, Schema, SchemaGenerator};
 use serde::{Deserialize, Serialize};
+
+/// Schema for the static hostname field: a valid hostname (up to 64 characters), or an
+/// empty string (to clear the static hostname and fall back to transient mode).
+fn static_hostname_schema(_gen: &mut SchemaGenerator) -> Schema {
+    json_schema!({
+        "type": "string",
+        "if": { "minLength": 1 },
+        "then": { "format": "hostname", "maxLength": 64 }
+    })
+}
 
 /// Hostname config.
 #[derive(Clone, Debug, Default, Merge, Serialize, Deserialize, PartialEq, JsonSchema)]
@@ -28,12 +38,15 @@ use serde::{Deserialize, Serialize};
 #[schemars(rename = "hostname.Config", title = "Hostname settings")]
 pub struct Config {
     /// System static hostname.
-    #[schemars(example = &"agama-host.example.com")]
-    #[serde(skip_serializing_if = "Option::is_none")]
+    ///
+    /// An empty value removes the static hostname. In that case, the system falls
+    /// back to the transient hostname, which can then be set through `hostname`.
+    #[schemars(example = &"agama-host.example.com", schema_with = "static_hostname_schema")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     #[merge(strategy = merge::option::overwrite_none)]
     pub r#static: Option<String>,
     /// System transient hostname.
-    #[schemars(example = &"agama-host")]
+    #[schemars(example = &"agama-host", length(max = 64), extend("format" = "hostname"))]
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(alias = "transient")]
     #[merge(strategy = merge::option::overwrite_none)]
