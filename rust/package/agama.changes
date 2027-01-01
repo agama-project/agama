@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Jan  1 19:33:30 UTC 2027 - Samuel Ayibatarri <samuelayibatarri.t@gmail.com>
+
+- Validate hostname values in the JSON schema and enable format
+  validation in the profile validator (gh#agama-project/agama#4309).
+
+-------------------------------------------------------------------
 Thu Dec 17 14:27:23 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
 
 - Allow authenticating the WebSockets with the token passed as
